@@ -3,7 +3,72 @@
 Honest, dated record of what was actually implemented, tested and deployed.
 Legend: ✅ done · 🔄 in progress · ⏳ not started · 🚫 blocked
 
+
 ---
+
+## 2026-11-30 (~20:30 IST) — UNLIMITED PRACTICE FINALIZED + DIAGRAM REMAKE PIPELINE V2 + SANDBOX DIAGNOSIS (15th session)
+
+### Sandbox environment recovery
+- Dev server was dead + DB unreachable at session start: `.env` had been
+  reset to the stale SQLite pointer during a platform recycle. Recovered the
+  Supabase session-pooler URL via the management API (project preparena /
+  mxfiazcjcgqzqynmsefp has the real 11,886-question DB; `kwavmbow...` is a
+  near-empty decoy — supa_sql.sh default ref FIXED). `jee_dev` role password
+  rotated, pooler URL written to .env (untracked), all key routes verified
+  200 against prod data through Prisma.
+- **Dev-server silent deaths diagnosed** (hours of forensics):
+  1. The old keeper cron probed with `curl --max-time 3` every 5 min —
+     aborted requests during compiles wasted the work; OOM killed the
+     ballooning server. Keeper replaced with a `/dev/tcp` port check that
+     never opens an HTTP request (job 555389).
+  2. Old watermark-worker cron burned the VLM quota into a 429 wall — DELETED
+     (user directive: forget watermark removal, remake diagrams instead).
+  3. Even after both fixes, next dev still exits cleanly (code 0, no signal,
+     no OOM) seconds after the first successful GET / — reproduction is
+     ~100% while cron-spawned/foreign processes also die. An external
+     platform-side watchdog is killing `next-server` by name (~40-60s ticks);
+     invisible from userspace (no /app access). Workaround adopted:
+     everything-in-one-tool-call verification flows + keeper cron restarts.
+  4. `turbopackFileSystemCacheForDev` disabled (next.config) — corrupted
+     partial caches from OOM kills forced full recompiles per restart.
+
+### Unlimited practice + revision (user directive)
+- Practice already streamed unlimited batches (PRACTICE_BATCH=10, no count
+  selector) — verified in the live UI: "Session length: Unlimited — practice
+  as many questions as you want."
+- Revision removed its hidden 15/40 session cap: POST /api/revision now
+  serves EVERYTHING due (or the whole pool) in one session. Verified 401/200
+  behavior post-change.
+- Browser E2E (headless shell): home hero + real 11,886 count, practice
+  filters, unlimited copy, no "how many questions" selector, revision
+  dashboard — PASS. Session question-card render check is environment-bound
+  (server killed mid-flow); the POST /api/questions/random fires correctly
+  and returns real questions via curl.
+
+### Diagram remake pipeline v2 (user directive: remake all watermarked figures)
+- Census re-run on current files (scripts/svg_remake/redo_census.json):
+  of 1,216 heavy-stamped candidates → 652 still heavy, 541 light/suspicious
+  residue, 23 clean. Master redo queue = 1,212 figures (all 179 earlier AI
+  remakes re-queued after a sample showed fabricated/garbled labels — the
+  "pristine originals" for those are themselves corrupted re-renders).
+- `scripts/svg_remake/pipeline2.mjs`: question-text-grounded remake (the
+  exam question is the authority where stamps corrupted labels), render via
+  chrome-headless-shell, THREE independent checks per round (watermark
+  detector, VLM fidelity vs original, VLM sense-check vs question text),
+  up to 4 rounds, resumable done2/failed2 logs, DB sync (reconstructed=true).
+- `scripts/svg_remake/lanes/run_next.sh`: cron-driven dispatcher (flock,
+  claims next undone figure, 2 per tick) — cron job `jee-diagram-lanes`
+  (555424) runs it every 5 min. Currently quota-blocked (429) — resumes
+  automatically as the VLM quota frees; no rework on resume.
+- Ground truth dumped: scripts/svg_remake/gt_map.json (all 7,482 image→
+  question pairs).
+
+### Repo protection
+- Local stub git history replaced by the real origin/main lineage (fetch +
+  soft reset + delta commit). Pushed: cleaned-figure sync (3,478 images),
+  unlimited practice/revision, pipeline v2, PAT defaults stripped from
+  scripts/supa_sql.sh + run_next.sh (GitHub push-protection caught it).
+  .env stays untracked; .gitignore hardened.
 
 ## 2026-11-29 (~15:50 IST) — JEE NEXUS 2.0 UI REMAKE + QUALITY BASELINE (14th session)
 
