@@ -62,6 +62,16 @@ signup (live username validation) → practice session (answer/submit/solution)
 + revisit date) → revision dashboard (1 scheduled) → leaderboard (real podium)
 → community chat send → admin console stats. Light+dark, desktop+mobile (390px).
 
+### Image policy decision (Part B) — 14th session
+- AI watermark-remake TESTED on a heavy-stamped figure (mnsik7f6-3): the
+  output fabricated geometry (hexagons → circles, garbled label text).
+  The stamp destroyed the underlying figure, so any "remake" invents content
+  → **REJECTED on the no-fabrication red line**. heavy_ai_queue.txt built
+  (3,854 entries) but NOT processed; originals restored.
+- Policy instead: all 5,195 triage-hidden images UNHIDDEN — students see the
+  authentic (watermarked) original figure rather than nothing; reconstructed
+  count stays 0. Watermark report retained for reference.
+
 ### Deployment status
 - Local: committed (72764b9 + follow-ups). CF token invalid (expired) —
   production deploy pending valid credentials (CI cron owns deploys).
