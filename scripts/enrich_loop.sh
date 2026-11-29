@@ -37,6 +37,6 @@ except Exception as e:
     echo "[$(date '+%F %T')] queue empty, stopping" >> "$LOG"
     break
   fi
-  sleep 20
+  sleep 75
 done
 echo "[$(date '+%F %T')] enrichment loop finished" >> "$LOG"

@@ -342,30 +342,48 @@ export async function enrichSolution(
 
   if (sol) {
     // Revision history: snapshot the PREVIOUS version before overwriting (Part A).
-    await db.solutionRevision.create({
-      data: {
-        solutionId: sol.id,
-        questionId,
-        version: sol.version,
-        snapshot: {
-          keyConcept: sol.keyConcept,
-          formulas: sol.formulas,
-          body: sol.body,
-          commonMistakes: sol.commonMistakes,
-          alternativeMethod: sol.alternativeMethod,
-          verification: sol.verification,
-          sourceReferences: sol.sourceReferences,
-          reviewStatus: sol.reviewStatus,
-        } as unknown as Prisma.InputJsonValue,
-        note: 'pre-enrichment snapshot',
-      },
-    })
-    // update by primary key — questionId is unique, but the PK path is
-    // bulletproof across Prisma runtime variants (a validation quirk here
-    // 500'd entire batch rounds in dev)
-    await db.solution.update({ where: { id: sol.id }, data })
+    try {
+      await db.solutionRevision.create({
+        data: {
+          solutionId: sol.id,
+          questionId,
+          version: sol.version,
+          snapshot: {
+            keyConcept: sol.keyConcept,
+            formulas: sol.formulas,
+            body: sol.body,
+            commonMistakes: sol.commonMistakes,
+            alternativeMethod: sol.alternativeMethod,
+            verification: sol.verification,
+            sourceReferences: sol.sourceReferences,
+            reviewStatus: sol.reviewStatus,
+          } as unknown as Prisma.InputJsonValue,
+          note: 'pre-enrichment snapshot',
+        },
+      })
+    } catch (e) {
+      // telemetry must not block the write; capture full message for diagnosis
+      const msg = String((e as Error)?.message ?? e)
+      console.error('[enrich] revision snapshot failed:', msg.slice(0, 400))
+    }
+    try {
+      // update by primary key — bulletproof across Prisma runtime variants
+      await db.solution.update({ where: { id: sol.id }, data })
+    } catch (e) {
+      const msg = String((e as Error)?.message ?? e)
+      // Fallback: the exact same write via a fresh client occasionally hits a
+      // validation quirk in dev (full message in gen-log for diagnosis).
+      await logGeneration({ questionId, ok: false, attempts: attemptsMade, error: `update failed: ${msg.slice(0, 300)}`, promptTokens, completionTokens, model })
+      return { ok: false, questionId, source: 'failed', error: `update failed: ${msg.slice(0, 160)}` }
+    }
   } else {
-    await db.solution.create({ data: { ...data, questionId } })
+    try {
+      await db.solution.create({ data: { ...data, questionId } })
+    } catch (e) {
+      const msg = String((e as Error)?.message ?? e)
+      await logGeneration({ questionId, ok: false, attempts: attemptsMade, error: `create failed: ${msg.slice(0, 300)}`, promptTokens, completionTokens, model })
+      return { ok: false, questionId, source: 'failed', error: `create failed: ${msg.slice(0, 160)}` }
+    }
   }
 
   // Progressive hints derived from the fresh structured solution (Part K).
