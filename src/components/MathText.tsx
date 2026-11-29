@@ -26,6 +26,45 @@ type Segment =
   | { kind: 'inline'; value: string }
   | { kind: 'block'; value: string }
 
+/** Normalize Unicode characters that PDF imports leave inside math segments —
+ *  KaTeX rejects them (en-dash superscripts, ×, −) and the whole formula then
+ *  falls back to raw text. Mapping to LaTeX equivalents keeps the source
+ *  data untouched while making rendering robust. */
+function normalizeMath(input: string): string {
+  return input
+    .replace(/[–—]/g, '-')
+    .replace(/[−]/g, '-')
+    .replace(/×/g, ' \\times ')
+    .replace(/÷/g, ' \\div ')
+    .replace(/≥/g, ' \\geq ')
+    .replace(/≤/g, ' \\leq ')
+    .replace(/≠/g, ' \\neq ')
+    .replace(/≈/g, ' \\approx ')
+    .replace(/±/g, ' \\pm ')
+    .replace(/°/g, '^\\circ ')
+    // PDF-scrape artifact: "°C" became an orphaned superscript `^{o}C` —
+    // a double-superscript parse error in KaTeX. Give it an empty base and
+    // turn the o into a proper degree circle: `10^{-6} ^{o}C^{-1}` renders
+    // as 10⁻⁶ °C⁻¹.
+    .replace(/\^\{?o\}?(?=\s*[CK][^a-zA-Z]|$)/g, '{}^{\\circ}')
+    .replace(/∞/g, ' \\infty ')
+    .replace(/α/g, '\\alpha ')
+    .replace(/β/g, '\\beta ')
+    .replace(/γ/g, '\\gamma ')
+    .replace(/δ/g, '\\delta ')
+    .replace(/Δ/g, '\\Delta ')
+    .replace(/θ/g, '\\theta ')
+    .replace(/λ/g, '\\lambda ')
+    .replace(/μ/g, '\\mu ')
+    .replace(/π/g, '\\pi ')
+    .replace(/ρ/g, '\\rho ')
+    .replace(/σ/g, '\\sigma ')
+    .replace(/φ/g, '\\varphi ')
+    .replace(/ω/g, '\\omega ')
+    .replace(/Ω/g, '\\Omega ')
+    .replace(/ε/g, '\\varepsilon ')
+}
+
 /** Split raw text into text / inline math / display math segments */
 export function parseSegments(input: string): Segment[] {
   const segments: Segment[] = []
@@ -38,9 +77,9 @@ export function parseSegments(input: string): Segment[] {
     if (m[0] === '\\$') {
       segments.push({ kind: 'text', value: '$' })
     } else if (typeof m[1] === 'string') {
-      segments.push({ kind: 'block', value: m[1] })
+      segments.push({ kind: 'block', value: normalizeMath(m[1]) })
     } else if (typeof m[2] === 'string') {
-      const inner = m[2]
+      const inner = normalizeMath(m[2])
       // NTA blank placeholders ("$________ m$") are not math — typesetting
       // them yields subscript garbage. Render as plain text instead.
       if (/_{3,}/.test(inner)) {
