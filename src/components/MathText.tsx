@@ -40,7 +40,14 @@ export function parseSegments(input: string): Segment[] {
     } else if (typeof m[1] === 'string') {
       segments.push({ kind: 'block', value: m[1] })
     } else if (typeof m[2] === 'string') {
-      segments.push({ kind: 'inline', value: m[2] })
+      const inner = m[2]
+      // NTA blank placeholders ("$________ m$") are not math — typesetting
+      // them yields subscript garbage. Render as plain text instead.
+      if (/_{3,}/.test(inner)) {
+        segments.push({ kind: 'text', value: inner })
+      } else {
+        segments.push({ kind: 'inline', value: inner })
+      }
     }
     last = re.lastIndex
   }

@@ -5,6 +5,69 @@ Legend: ✅ done · 🔄 in progress · ⏳ not started · 🚫 blocked
 
 ---
 
+## 2026-11-29 (~15:50 IST) — JEE NEXUS 2.0 UI REMAKE + QUALITY BASELINE (14th session)
+
+### Sandbox restore (14th recycle)
+- Local src was missing 57 files (lib/client, 6 views, 15 API routes) vs the
+  /tmp build copy — full rsync restore, deps reinstalled, Prisma clients
+  regenerated for both runtimes.
+- `jee_dev` DB password stale again → rotated via management SQL endpoint
+  (session pooler verified from the sandbox; propagation lag ~10s noted).
+
+### UI/UX remake (user feedback: "didn't like the UI/UX — remake it")
+- **Design system rebuilt** (globals.css): light-first identity ("clean study
+  desk") — warm paper background, ink text, layered card elevation tokens
+  (`--shadow-card`/`--shadow-pop`), dark mode kept as refined blue-slate.
+  Space Grotesk display font added for headings; aurora/orb/grid utilities
+  re-tuned via color-mix on tokens (auto-adapts to theme).
+- **App shell rebuilt** (page.tsx): cryptic 12-icon header strip replaced by a
+  labeled grouped sidebar (Study/Prepare/Community/Insights) with collapse
+  toggle (persisted), slimmer header with page label, grouped mobile sheet +
+  bottom tabs, richer footer with nav columns. Sticky footer kept.
+- All 14 views polished for light+dark by 4 parallel agents: status colors
+  converted to light-deep/dark-light pairs, recharts themed via CSS vars,
+  NTA exam runner restyled as clean exam-hall paper, chat bubbles adaptive,
+  admin verification pills themed. 0 logic changes (class/JSX only).
+- ESLint ignores fixed (.open-next, generated) — `bun run lint` green again.
+
+### Content-quality bugs found & fixed (browser E2E)
+1. **mhchem never registered**: `katex/contrib/mhchem` import resolved to a
+   source dir under the 0.19 exports map; AND react-katex nested its own
+   katex 0.16.47 while contrib loaded 0.19.1 → two instances → every \ce
+   threw "Undefined control sequence". Fix: override katex→0.16.47
+   (single instance) + import `katex/dist/contrib/mhchem.js` (UMD, resolves
+   to the SAME CJS instance react-katex renders with). 0 parse errors now.
+2. **147/159 formula_cards rows double-escaped** (`\dfrac` stored where
+   `\dfrac` intended) → repaired in DB (solutions/questions/options verified
+   clean — the doubles there are legit row separators).
+3. **PYQ list previews stripped math** ("frac{V}{I}") → replaced with MathText
+   + dollar-balanced safe truncation helper.
+4. **NTA blanks garbled**: 9,600 questions wrap "________" in $…$ → MathText
+   now renders ≥3-underscore segments as plain text.
+5. **2 zero-byte PYQ images** (lvb2acnh-1, lvb2acuc-3) → restored from
+   pyq_originals.
+6. **Enrichment update path 500'd** (Prisma validation quirk on update-by-
+   questionId) → switched to update-by-PK; batch loop now 10/10 ok.
+
+### Solution enrichment (Part A) running
+- Admin QA access restored (password rotated, creds in .secrets/).
+- `scripts/enrich_loop.sh`: bounded batches (10/run, usage-prioritized),
+  runs in background — 55 → 108+ rich solutions during session, telemetry
+  in solution_gen_log, revision history snapshots, hints auto-derived.
+
+### Verified live in browser (fresh sessions)
+signup (live username validation) → practice session (answer/submit/solution)
+→ PYQ browse + math → CBT mock (palette, timer, −1 negative marking, submit)
+→ performance analytics (real data) → mistake notebook auto-capture (category
++ revisit date) → revision dashboard (1 scheduled) → leaderboard (real podium)
+→ community chat send → admin console stats. Light+dark, desktop+mobile (390px).
+
+### Deployment status
+- Local: committed (72764b9 + follow-ups). CF token invalid (expired) —
+  production deploy pending valid credentials (CI cron owns deploys).
+
+---
+
 ## 2026-11-29 (~02:15 IST) — PERSONALIZATION MEGA-RELEASE (13th session)
 
 ### Session start (13th sandbox recycle — full restore again)

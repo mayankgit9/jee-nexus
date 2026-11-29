@@ -89,10 +89,10 @@ function CountUp({ value, suffix = '' }: { value: number; suffix?: string }) {
 /** brief accuracy ring thresholds, as chip tones */
 const accuracyTone = (acc: number) =>
   acc >= 70
-    ? 'border-emerald-400/30 bg-emerald-400/10 text-emerald-400'
+    ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
     : acc >= 50
-      ? 'border-amber-400/30 bg-amber-400/10 text-amber-400'
-      : 'border-rose-400/30 bg-rose-400/10 text-rose-400'
+      ? 'border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-300'
+      : 'border-rose-500/30 bg-rose-500/10 text-rose-700 dark:text-rose-300'
 
 // greeting by IST time of day — via useSyncExternalStore so the server
 // snapshot ('Welcome') hydrates cleanly and the client picks the real one
@@ -297,7 +297,7 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
                 <div key={tile.label} className="surface surface-hover rounded-xl p-4">
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">{tile.label}</span>
-                    <tile.icon className={cn('h-4 w-4 shrink-0', tile.hot ? 'text-amber-400' : 'text-primary/70')} aria-hidden="true" />
+                    <tile.icon className={cn('h-4 w-4 shrink-0', tile.hot ? 'text-amber-600 dark:text-amber-400' : 'text-primary/70')} aria-hidden="true" />
                   </div>
                   <div className="mt-2 truncate bg-gradient-to-r from-primary to-chart-2 bg-clip-text font-mono text-2xl font-bold leading-none text-transparent">
                     {tile.value}
@@ -368,11 +368,11 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
                   )}
                 >
                   {dailyDone?.isCorrect === true ? (
-                    <CheckCircle2 className="h-6 w-6 text-emerald-400" />
+                    <CheckCircle2 className="h-6 w-6 text-emerald-600 dark:text-emerald-400" />
                   ) : dailyDone?.isCorrect === false ? (
-                    <XCircle className="h-6 w-6 text-rose-400" />
+                    <XCircle className="h-6 w-6 text-rose-600 dark:text-rose-400" />
                   ) : (
-                    <Flame className="h-6 w-6 text-amber-400" />
+                    <Flame className="h-6 w-6 text-amber-600 dark:text-amber-400" />
                   )}
                 </div>
                 {!dailyDone && (
@@ -392,7 +392,7 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
                           ? 'Daily challenge — reviewed'
                           : 'Daily challenge — revealed'
                       : 'Daily Challenge'}
-                    <Badge variant="outline" className="border-amber-400/40 bg-amber-400/10 px-1.5 py-0 text-[10px] font-semibold text-amber-400">QOTD</Badge>
+                    <Badge variant="outline" className="border-amber-500/40 bg-amber-500/10 px-1.5 py-0 text-[10px] font-semibold text-amber-700 dark:text-amber-300">QOTD</Badge>
                   </span>
                   <span className="truncate text-xs text-muted-foreground">
                     {formatDailyDate(daily.data!.date)} · {dq.subject.name} · {dq.chapter.name}
@@ -568,8 +568,8 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
               </div>
               <Badge variant="outline" className={cn(
                 'shrink-0 text-[11px]',
-                a.isCorrect === true && 'border-emerald-400/30 bg-emerald-400/10 text-emerald-400',
-                a.isCorrect === false && 'border-rose-400/30 bg-rose-400/10 text-rose-400',
+                a.isCorrect === true && 'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300',
+                a.isCorrect === false && 'border-rose-500/30 bg-rose-500/10 text-rose-700 dark:text-rose-300',
                 a.isCorrect === null && 'text-muted-foreground'
               )}>
                 {a.isCorrect === true ? 'correct' : a.isCorrect === false ? 'wrong' : 'skipped'}
