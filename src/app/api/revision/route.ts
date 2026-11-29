@@ -144,14 +144,14 @@ export async function POST(req: NextRequest) {
     await rateLimit(`revision-start:${user.id}`, 20, 60_000)
     const body = await req.json()
     const source = String(body.source ?? 'due')
-    const count = Math.min(Math.max(Number(body.count ?? 15), 1), 40)
+    // Unlimited revision sessions — no question-count selection. Everything due
+    // (or everything in the chosen pool) is served in one go.
     const now = new Date()
 
     if (source === 'due') {
       const due = await db.revisionSchedule.findMany({
         where: { userId: user.id, active: true, dueAt: { lte: now } },
         orderBy: { dueAt: 'asc' },
-        take: count,
         include: {
           question: {
             include: {
@@ -216,7 +216,6 @@ export async function POST(req: NextRequest) {
     const due = await db.revisionSchedule.findMany({
       where: { userId: user.id, questionId: { in: ids }, active: true, dueAt: { lte: new Date() } },
       orderBy: [{ lastReviewedAt: 'asc' }, { dueAt: 'asc' }],
-      take: count,
       include: {
         question: {
           include: {

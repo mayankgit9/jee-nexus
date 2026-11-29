@@ -29,6 +29,11 @@ REPORT = os.path.join(BASE, "scripts", "watermark_report.json")
 BACKUP = os.path.join(BASE, "pyq_originals")
 FAIL_QUEUE = os.path.join(BASE, "scripts", "heavy_ai_queue.txt")
 
+# per-run queue override so parallel slice runs never clobber one another
+_qidx = [i for i, a in enumerate(sys.argv) if a == "--queue"]
+if _qidx:
+    FAIL_QUEUE = sys.argv[_qidx[0] + 1]
+
 INK_AFTER_MIN = 0.006
 INK_AFTER_MAX = 0.35
 THICK_STROKE_PX = 16
@@ -167,10 +172,11 @@ def build_wm_mask(a: np.ndarray) -> tuple[np.ndarray, dict]:
     if dy is not None and dx is None:
         mask |= tile_vote(ink, 268, dy)
 
-    # 1b) single-occurrence stamps via template matching — ONLY when the
-    # tile-vote did NOT already cover the canvas (dense-tile images are fully
-    # handled above; skipping template here cuts per-image time ~4x)
-    if mask.mean() < 0.08:
+    # 1b) single-occurrence stamps via template matching — when the tile-vote
+    # did NOT already cover the canvas, or when giant stamp text was detected
+    # (the boxed ExamGOAL stamp often sits outside the periodic tile grid, so
+    # dense-tile images still need the template pass to erase it)
+    if mask.mean() < 0.08 or stats.get("hasGiant"):
         mask |= stamp_template_mask(ink)
 
     # 3) frame border (both edges required)
@@ -200,6 +206,9 @@ def residual_giant_text(arr_rgb: np.ndarray) -> bool:
 
 def process(rel: str):
     path = os.path.join(BASE, "public", rel)
+    # idempotent chunks: a backup copy means this file was already cleaned
+    if os.path.exists(os.path.join(BACKUP, rel)):
+        return rel, "skip"
     # re-runnable: prefer the pristine backup when one exists (audit re-cleans)
     src = os.path.join(BACKUP, rel)
     source = src if os.path.exists(src) else path
@@ -253,12 +262,41 @@ def _year_of(rel: str) -> int:
 
 
 def main():
+    # --from/--to: process a slice of the (year-sorted) target list so long
+    # runs can be chunked into execution windows without losing progress.
+    # --append-fail merges failures into the queue file instead of replacing it.
+    # --redo-giant: delete backups of files flagged 'giant' so the improved
+    # pipeline (template pass on dense tiles) re-cleans them from the pristine
+    # original instead of skipping (idempotent-skip only checks the backup).
+    from_idx, to_idx = 0, None
+    append_fail = "--append-fail" in sys.argv
+    redo_giant = "--redo-giant" in sys.argv
+    list_file = None
+    if "--list" in sys.argv:
+        list_file = sys.argv[sys.argv.index("--list") + 1]
+    if "--from" in sys.argv:
+        from_idx = int(sys.argv[sys.argv.index("--from") + 1])
+    if "--to" in sys.argv:
+        to_idx = int(sys.argv[sys.argv.index("--to") + 1])
     with open(REPORT) as f:
         data = json.load(f)
-    targets = [rel for rel, info in data["images"].items() if info.get("class") == "heavy"]
-    # newest exams first — 2026/2025 figures are what aspirants hit most
-    targets.sort(key=lambda rel: -_year_of(rel))
-    print(f"structural clean on {len(targets)} heavy images...", flush=True)
+    if list_file:
+        with open(list_file) as f:
+            targets = [ln.strip() for ln in f if ln.strip()]
+    else:
+        targets = [rel for rel, info in data["images"].items() if info.get("class") == "heavy"]
+        # newest exams first — 2026/2025 figures are what aspirants hit most
+        targets.sort(key=lambda rel: -_year_of(rel))
+        targets = targets[from_idx:to_idx]
+    if redo_giant:
+        removed = 0
+        for rel in targets:
+            b = os.path.join(BACKUP, rel)
+            if os.path.exists(b):
+                os.remove(b)
+                removed += 1
+        print(f"redo-giant: cleared {removed} backups in slice (re-cleans from pristine)", flush=True)
+    print(f"structural clean on {len(targets)} heavy images (slice {from_idx}:{to_idx})...", flush=True)
     os.makedirs(BACKUP, exist_ok=True)
     counts: dict[str, int] = {}
     fails = []
@@ -268,10 +306,14 @@ def main():
             counts[key] = counts.get(key, 0) + 1
             if key in ("ai", "error", "giant"):
                 fails.append(rel)
-            if (i + 1) % 400 == 0:
+            if (i + 1) % 100 == 0:
                 print(f"  {i + 1}/{len(targets)} {counts}", flush=True)
-    with open(FAIL_QUEUE, "w") as f:
-        f.write("\n".join(fails))
+    if append_fail and os.path.exists(FAIL_QUEUE):
+        with open(FAIL_QUEUE, "a") as f:
+            f.write("\n" + "\n".join(fails))
+    else:
+        with open(FAIL_QUEUE, "w") as f:
+            f.write("\n".join(fails))
     print("done:", counts)
     print(f"AI fallback queue: {len(fails)} -> {FAIL_QUEUE}")
 

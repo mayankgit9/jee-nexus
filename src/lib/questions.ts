@@ -134,8 +134,10 @@ const VALID_TYPES = ['mcq_single', 'mcq_multi', 'numerical'] as const
  * unless revision mode is requested.
  */
 export async function selectRandomQuestions(f: RandomFilters): Promise<PublicQuestion[]> {
-  // non-finite counts (NaN from garbage input) would make Prisma `take` blow up
-  const count = Math.min(Math.max(Number.isFinite(f.count) ? (f.count as number) : 1, 1), 20)
+  // No user-facing question limit — practice sessions are unlimited and the
+  // client streams questions in batches. This bound is ONLY a transport guard
+  // so a hand-crafted API call cannot request a 50k-question JSON bomb.
+  const count = Math.min(Math.max(Number.isFinite(f.count) ? (f.count as number) : 1, 1), 200)
 
   // drop invalid enum values instead of letting Postgres reject the whole query
   const difficulties = f.difficulties?.filter((d): d is Difficulty =>

@@ -23,7 +23,7 @@ BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PUBLIC = os.path.join(BASE, "public")
 REPORT = os.path.join(BASE, "scripts", "watermark_report.json")
 BACKUP = os.path.join(BASE, "pyq_originals")
-AI_QUEUE = os.path.join(BASE, "scripts", "heavy_ai_queue.txt")
+AI_QUEUE = os.path.join(BASE, "scripts", "light_ai_queue.txt")
 
 MIN_STROKE_AFTER = 0.015  # <1.5% ink after cleanup -> something broke
 MAX_STROKE_AFTER = 0.45   # >45% ink -> threshold too loose
@@ -94,12 +94,19 @@ def process(rel: str):
 
 def main():
     global report
+    # --from/--to: slice the light target list into execution windows.
+    from_idx, to_idx = 0, None
+    if "--from" in sys.argv:
+        from_idx = int(sys.argv[sys.argv.index("--from") + 1])
+    if "--to" in sys.argv:
+        to_idx = int(sys.argv[sys.argv.index("--to") + 1])
     with open(REPORT) as f:
         data = json.load(f)
     report = data
     # only 'light' here — heavy images go through clean_heavy_structural.py
     targets = [rel for rel, info in data["images"].items() if info.get("class") == "light"]
-    print(f"cleaning {len(targets)} light images...", flush=True)
+    targets = targets[from_idx:to_idx]
+    print(f"cleaning {len(targets)} light images (slice {from_idx}:{to_idx})...", flush=True)
 
     os.makedirs(BACKUP, exist_ok=True)
     results = {"light": 0, "heavy": 0, "skip": 0, "fail-low": 0, "ai": 0}
@@ -109,11 +116,15 @@ def main():
             results[status] = results.get(status, 0) + 1
             if status == "ai":
                 ai_queue.append(rel)
-            if (i + 1) % 500 == 0:
+            if (i + 1) % 200 == 0:
                 print(f"  {i + 1}/{len(targets)} {dict(results)}", flush=True)
 
-    with open(AI_QUEUE, "w") as f:
-        f.write("\n".join(ai_queue))
+    if "--append-ai" in sys.argv and os.path.exists(AI_QUEUE):
+        with open(AI_QUEUE, "a") as f:
+            f.write("\n" + "\n".join(ai_queue))
+    else:
+        with open(AI_QUEUE, "w") as f:
+            f.write("\n".join(ai_queue))
     print("done:", results)
     print(f"AI remake queue: {len(ai_queue)} -> {AI_QUEUE}")
 

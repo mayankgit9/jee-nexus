@@ -1,0 +1,480 @@
+[aiworker] 445 of 445 pending (parallel=2)
+Failed to make image edit request: 307 |                 headers: headers,
+308 |                 body: JSON.stringify(requestBody),
+309 |             });
+310 |             if (!response.ok) {
+311 |                 const errorBody = await response.text();
+312 |                 throw new Error(`API request failed with status ${response.status}: ${errorBody}`);
+                                ^
+error: API request failed with status 400: {"contentFilter":[{"level":2,"role":"user"}],"error":{"code":"1301","message":"系统检测到输入或生成内容可能包含不安全或敏感内容，请您避免输入易产生敏感内容的提示语，感谢您的配合。"}}
+      at createImageEdit (/home/z/my-project/node_modules/z-ai-web-dev-sdk/dist/index.js:312:27)
+      at async editWithRetry (/home/z/my-project/scripts/ai_watermark_worker.mjs:103:43)
+      at async processOne (/home/z/my-project/scripts/ai_watermark_worker.mjs:131:30)
+      at async lane (/home/z/my-project/scripts/ai_watermark_worker.mjs:192:23)
+      at async main (/home/z/my-project/scripts/ai_watermark_worker.mjs:197:17)
+
+[aiworker w0] 1/445 ok (light) ok=1 fail=0 pyq/jee-main-2021-online-24th-february-morning-slot/CctLvYFl1Ev2YXQG8W1klrexqta-0.png
+[aiworker] 444 of 445 pending (parallel=1)
+[aiworker] 444 of 445 pending (parallel=1)
+[aiworker w0] 1/444 ok (clean) ok=1 fail=0 pyq/jee-main-2021-online-24th-february-morning-slot/fle61OqBeWId3MqtE91klrf9elk-5.png
+[aiworker w0] 2/444 ok (light) ok=2 fail=0 pyq/jee-main-2021-online-24th-february-morning-slot/fYTdCPGXwGKwJN0tV61klrheni9-0.png
+[aiworker w0] 3/444 ok (clean) ok=3 fail=0 pyq/jee-main-2021-online-24th-february-morning-slot/iwOfMk3zYso6QPykaT1klrhy7on-4.png
+[aiworker w0] 4/444 ok (light) ok=4 fail=0 pyq/jee-main-2021-online-24th-february-morning-slot/BQ7VEXfXYCGCZakZoT1klrgamb1-6.png
+[aiworker w0] 5/444 ok (light) ok=5 fail=0 pyq/jee-main-2021-online-24th-february-morning-slot/PGLMsl7rJFTER4ZNpx1klre2fzp-0.png
+[aiworker w0] 6/444 ok (light) ok=6 fail=0 pyq/jee-main-2021-online-24th-february-morning-slot/EKaV5tgy5LpJBSzVaQ1klrersrg-3.png
+[aiworker] 438 of 445 pending (parallel=2)
+Failed to make image edit request: 307 |                 headers: headers,
+308 |                 body: JSON.stringify(requestBody),
+309 |             });
+310 |             if (!response.ok) {
+311 |                 const errorBody = await response.text();
+312 |                 throw new Error(`API request failed with status ${response.status}: ${errorBody}`);
+                                ^
+error: API request failed with status 429: {"error":"Too many requests, please try again later"}
+      at createImageEdit (/home/z/my-project/node_modules/z-ai-web-dev-sdk/dist/index.js:312:27)
+      at async editWithRetry (/home/z/my-project/scripts/ai_watermark_worker.mjs:103:43)
+      at async processOne (/home/z/my-project/scripts/ai_watermark_worker.mjs:131:30)
+      at async lane (/home/z/my-project/scripts/ai_watermark_worker.mjs:192:23)
+      at async main (/home/z/my-project/scripts/ai_watermark_worker.mjs:197:17)
+
+[aiworker] rate-limited, waiting 69.642s (waits=1/7)
+[aiworker w0] 1/438 ok (light) ok=1 fail=0 pyq/jee-main-2021-online-24th-february-morning-slot/iwOfMk3zYso6QPykaT1klrhy7on-3.png
+[aiworker w0] 3/438 ok (light) ok=2 fail=0 pyq/jee-main-2021-online-24th-february-morning-slot/Q34clvSr68zMRvgOr01klrhi7ds-0.png
+[aiworker w0] 4/438 ok (light) ok=3 fail=0 pyq/jee-main-2021-online-24th-february-morning-slot/R4TDSdsbcq2EURGhuN1klrir6gs-0.png
+[aiworker w0] 5/438 ok (light) ok=4 fail=0 pyq/jee-main-2021-online-24th-february-morning-slot/BQ7VEXfXYCGCZakZoT1klrgamb1-1.png
+[aiworker w1] 2/438 ok (light) ok=5 fail=0 pyq/jee-main-2021-online-24th-february-morning-slot/xszbeKnotO7BDQbSuw1klrgd7em-0.png
+Failed to make image edit request: 307 |                 headers: headers,
+308 |                 body: JSON.stringify(requestBody),
+309 |             });
+310 |             if (!response.ok) {
+311 |                 const errorBody = await response.text();
+312 |                 throw new Error(`API request failed with status ${response.status}: ${errorBody}`);
+                                ^
+error: API request failed with status 429: {"error":"Too many requests, please try again later"}
+      at createImageEdit (/home/z/my-project/node_modules/z-ai-web-dev-sdk/dist/index.js:312:27)
+      at async editWithRetry (/home/z/my-project/scripts/ai_watermark_worker.mjs:103:43)
+      at async processOne (/home/z/my-project/scripts/ai_watermark_worker.mjs:131:30)
+      at async lane (/home/z/my-project/scripts/ai_watermark_worker.mjs:192:23)
+      at async main (/home/z/my-project/scripts/ai_watermark_worker.mjs:197:17)
+
+[aiworker] rate-limited, waiting 73.249s (waits=1/7)
+[aiworker w0] 6/438 ok (clean) ok=6 fail=0 pyq/jee-main-2026-online-23rd-january-morning-shift/ml8t8nl4-0.webp
+Failed to make image edit request: 307 |                 headers: headers,
+308 |                 body: JSON.stringify(requestBody),
+309 |             });
+310 |             if (!response.ok) {
+311 |                 const errorBody = await response.text();
+312 |                 throw new Error(`API request failed with status ${response.status}: ${errorBody}`);
+                                ^
+error: API request failed with status 429: {"error":"Too many requests, please try again later"}
+      at createImageEdit (/home/z/my-project/node_modules/z-ai-web-dev-sdk/dist/index.js:312:27)
+      at async editWithRetry (/home/z/my-project/scripts/ai_watermark_worker.mjs:103:43)
+      at async processOne (/home/z/my-project/scripts/ai_watermark_worker.mjs:131:30)
+      at async lane (/home/z/my-project/scripts/ai_watermark_worker.mjs:192:23)
+      at async main (/home/z/my-project/scripts/ai_watermark_worker.mjs:197:17)
+
+[aiworker] rate-limited, waiting 63.781s (waits=1/7)
+Failed to make image edit request: 307 |                 headers: headers,
+308 |                 body: JSON.stringify(requestBody),
+309 |             });
+310 |             if (!response.ok) {
+311 |                 const errorBody = await response.text();
+312 |                 throw new Error(`API request failed with status ${response.status}: ${errorBody}`);
+                                ^
+error: API request failed with status 429: {"error":"Too many requests, please try again later"}
+      at createImageEdit (/home/z/my-project/node_modules/z-ai-web-dev-sdk/dist/index.js:312:27)
+      at async editWithRetry (/home/z/my-project/scripts/ai_watermark_worker.mjs:103:43)
+      at async processOne (/home/z/my-project/scripts/ai_watermark_worker.mjs:131:30)
+      at async lane (/home/z/my-project/scripts/ai_watermark_worker.mjs:192:23)
+      at async main (/home/z/my-project/scripts/ai_watermark_worker.mjs:197:17)
+
+[aiworker] rate-limited, waiting 72.833s (waits=2/7)
+Failed to make image edit request: 307 |                 headers: headers,
+308 |                 body: JSON.stringify(requestBody),
+309 |             });
+310 |             if (!response.ok) {
+311 |                 const errorBody = await response.text();
+312 |                 throw new Error(`API request failed with status ${response.status}: ${errorBody}`);
+                                ^
+error: API request failed with status 429: {"error":"Too many requests, please try again later"}
+      at createImageEdit (/home/z/my-project/node_modules/z-ai-web-dev-sdk/dist/index.js:312:27)
+      at async editWithRetry (/home/z/my-project/scripts/ai_watermark_worker.mjs:103:43)
+      at async processOne (/home/z/my-project/scripts/ai_watermark_worker.mjs:131:30)
+      at async lane (/home/z/my-project/scripts/ai_watermark_worker.mjs:192:23)
+      at async main (/home/z/my-project/scripts/ai_watermark_worker.mjs:197:17)
+
+[aiworker] rate-limited, waiting 76.537s (waits=2/7)
+[aiworker w1] 7/438 ok (light) ok=7 fail=0 pyq/jee-main-2026-online-21st-january-morning-shift/ml89h52q-1.png
+[aiworker w0] 8/438 ok (light) ok=8 fail=0 pyq/jee-main-2019-online-10th-april-morning-slot/38FxkrwXCFYJmpL3oV3rsa0w2w9jwvhfh6v-1.png
+[aiworker w1] 9/438 ok (light) ok=9 fail=0 pyq/jee-main-2019-online-10th-april-morning-slot/38FxkrwXCFYJmpL3oV3rsa0w2w9jwvhfh6v-2.png
+[aiworker w0] 10/438 ok (light) ok=10 fail=0 pyq/jee-main-2019-online-10th-april-morning-slot/38FxkrwXCFYJmpL3oV3rsa0w2w9jwvhfh6v-3.png
+[aiworker w1] 11/438 ok (light) ok=11 fail=0 pyq/jee-main-2021-online-31st-august-evening-shift/1ktkeocfd-0.png
+Failed to make image edit request: 307 |                 headers: headers,
+308 |                 body: JSON.stringify(requestBody),
+309 |             });
+310 |             if (!response.ok) {
+311 |                 const errorBody = await response.text();
+312 |                 throw new Error(`API request failed with status ${response.status}: ${errorBody}`);
+                                ^
+error: API request failed with status 400: {"contentFilter":[{"level":2,"role":"user"}],"error":{"code":"1301","message":"系统检测到输入或生成内容可能包含不安全或敏感内容，请您避免输入易产生敏感内容的提示语，感谢您的配合。"}}
+      at createImageEdit (/home/z/my-project/node_modules/z-ai-web-dev-sdk/dist/index.js:312:27)
+      at async editWithRetry (/home/z/my-project/scripts/ai_watermark_worker.mjs:103:43)
+      at async processOne (/home/z/my-project/scripts/ai_watermark_worker.mjs:131:30)
+      at async lane (/home/z/my-project/scripts/ai_watermark_worker.mjs:192:23)
+      at async main (/home/z/my-project/scripts/ai_watermark_worker.mjs:197:17)
+
+[aiworker w1] 13/438 ok (light) ok=12 fail=0 pyq/jee-main-2021-online-31st-august-evening-shift/1ktjxce0b-1.png
+[aiworker w0] 12/438 ok (light) ok=13 fail=0 pyq/jee-main-2021-online-31st-august-evening-shift/1ktjxce0b-5.png
+[aiworker w1] 14/438 ok (light) ok=14 fail=0 pyq/jee-main-2021-online-31st-august-evening-shift/1ktjxce0b-3.png
+[aiworker w0] 15/438 ok (light) ok=15 fail=0 pyq/jee-main-2020-online-6th-september-evening-slot/hYKZOGZN7piMyzBRecjgy2xukg393x5t-3.png
+[aiworker w1] 16/438 ok (light) ok=16 fail=0 pyq/jee-main-2022-online-27th-june-evening-shift/1l56w796n-0.png
+Failed to make image edit request: 307 |                 headers: headers,
+308 |                 body: JSON.stringify(requestBody),
+309 |             });
+310 |             if (!response.ok) {
+311 |                 const errorBody = await response.text();
+312 |                 throw new Error(`API request failed with status ${response.status}: ${errorBody}`);
+                                ^
+error: API request failed with status 400: {"contentFilter":[{"level":2,"role":"assistant"}],"error":{"code":"1301","message":"系统检测到输入或生成内容可能包含不安全或敏感内容，请您避免输入易产生敏感内容的提示语，感谢您的配合。"}}
+      at createImageEdit (/home/z/my-project/node_modules/z-ai-web-dev-sdk/dist/index.js:312:27)
+      at async editWithRetry (/home/z/my-project/scripts/ai_watermark_worker.mjs:103:43)
+      at async processOne (/home/z/my-project/scripts/ai_watermark_worker.mjs:131:30)
+      at async lane (/home/z/my-project/scripts/ai_watermark_worker.mjs:192:23)
+      at async main (/home/z/my-project/scripts/ai_watermark_worker.mjs:197:17)
+
+Failed to make image edit request: 307 |                 headers: headers,
+308 |                 body: JSON.stringify(requestBody),
+309 |             });
+310 |             if (!response.ok) {
+311 |                 const errorBody = await response.text();
+312 |                 throw new Error(`API request failed with status ${response.status}: ${errorBody}`);
+                                ^
+error: API request failed with status 400: {"contentFilter":[{"level":2,"role":"assistant"}],"error":{"code":"1301","message":"系统检测到输入或生成内容可能包含不安全或敏感内容，请您避免输入易产生敏感内容的提示语，感谢您的配合。"}}
+      at createImageEdit (/home/z/my-project/node_modules/z-ai-web-dev-sdk/dist/index.js:312:27)
+      at async editWithRetry (/home/z/my-project/scripts/ai_watermark_worker.mjs:103:43)
+      at async processOne (/home/z/my-project/scripts/ai_watermark_worker.mjs:131:30)
+      at async lane (/home/z/my-project/scripts/ai_watermark_worker.mjs:192:23)
+      at async main (/home/z/my-project/scripts/ai_watermark_worker.mjs:197:17)
+
+Failed to make image edit request: 307 |                 headers: headers,
+308 |                 body: JSON.stringify(requestBody),
+309 |             });
+310 |             if (!response.ok) {
+311 |                 const errorBody = await response.text();
+312 |                 throw new Error(`API request failed with status ${response.status}: ${errorBody}`);
+                                ^
+error: API request failed with status 400: {"contentFilter":[{"level":2,"role":"assistant"}],"error":{"code":"1301","message":"系统检测到输入或生成内容可能包含不安全或敏感内容，请您避免输入易产生敏感内容的提示语，感谢您的配合。"}}
+      at createImageEdit (/home/z/my-project/node_modules/z-ai-web-dev-sdk/dist/index.js:312:27)
+      at async editWithRetry (/home/z/my-project/scripts/ai_watermark_worker.mjs:103:43)
+      at async processOne (/home/z/my-project/scripts/ai_watermark_worker.mjs:131:30)
+      at async lane (/home/z/my-project/scripts/ai_watermark_worker.mjs:192:23)
+      at async main (/home/z/my-project/scripts/ai_watermark_worker.mjs:197:17)
+
+[aiworker w0] 17/438 fail ok=16 fail=1 pyq/jee-main-2022-online-27th-june-evening-shift/1l56xxno6-5.png
+[aiworker w1] 18/438 ok (light) ok=17 fail=1 pyq/jee-main-2022-online-27th-june-evening-shift/1l56wkk9o-0.png
+Failed to make image edit request: 307 |                 headers: headers,
+308 |                 body: JSON.stringify(requestBody),
+309 |             });
+310 |             if (!response.ok) {
+311 |                 const errorBody = await response.text();
+312 |                 throw new Error(`API request failed with status ${response.status}: ${errorBody}`);
+                                ^
+error: API request failed with status 429: {"error":"Too many requests, please try again later"}
+      at createImageEdit (/home/z/my-project/node_modules/z-ai-web-dev-sdk/dist/index.js:312:27)
+      at async editWithRetry (/home/z/my-project/scripts/ai_watermark_worker.mjs:103:43)
+      at async processOne (/home/z/my-project/scripts/ai_watermark_worker.mjs:131:30)
+      at async lane (/home/z/my-project/scripts/ai_watermark_worker.mjs:192:23)
+      at async main (/home/z/my-project/scripts/ai_watermark_worker.mjs:197:17)
+
+[aiworker] rate-limited, waiting 66.184s (waits=1/7)
+[aiworker w0] 19/438 ok (light) ok=18 fail=1 pyq/jee-main-2022-online-27th-june-evening-shift/1l56y3abw-1.png
+Failed to make image edit request: 307 |                 headers: headers,
+308 |                 body: JSON.stringify(requestBody),
+309 |             });
+310 |             if (!response.ok) {
+311 |                 const errorBody = await response.text();
+312 |                 throw new Error(`API request failed with status ${response.status}: ${errorBody}`);
+                                ^
+error: API request failed with status 429: {"error":"Too many requests, please try again later"}
+      at createImageEdit (/home/z/my-project/node_modules/z-ai-web-dev-sdk/dist/index.js:312:27)
+      at async editWithRetry (/home/z/my-project/scripts/ai_watermark_worker.mjs:103:43)
+      at async processOne (/home/z/my-project/scripts/ai_watermark_worker.mjs:131:30)
+      at async lane (/home/z/my-project/scripts/ai_watermark_worker.mjs:192:23)
+      at async main (/home/z/my-project/scripts/ai_watermark_worker.mjs:197:17)
+
+[aiworker] rate-limited, waiting 62.21s (waits=1/7)
+Failed to make image edit request: 307 |                 headers: headers,
+308 |                 body: JSON.stringify(requestBody),
+309 |             });
+310 |             if (!response.ok) {
+311 |                 const errorBody = await response.text();
+312 |                 throw new Error(`API request failed with status ${response.status}: ${errorBody}`);
+                                ^
+error: API request failed with status 429: {"error":"Too many requests, please try again later"}
+      at createImageEdit (/home/z/my-project/node_modules/z-ai-web-dev-sdk/dist/index.js:312:27)
+      at async editWithRetry (/home/z/my-project/scripts/ai_watermark_worker.mjs:103:43)
+      at async processOne (/home/z/my-project/scripts/ai_watermark_worker.mjs:131:30)
+      at async lane (/home/z/my-project/scripts/ai_watermark_worker.mjs:192:23)
+      at async main (/home/z/my-project/scripts/ai_watermark_worker.mjs:197:17)
+
+[aiworker] rate-limited, waiting 60.3s (waits=2/7)
+Failed to make image edit request: 307 |                 headers: headers,
+308 |                 body: JSON.stringify(requestBody),
+309 |             });
+310 |             if (!response.ok) {
+311 |                 const errorBody = await response.text();
+312 |                 throw new Error(`API request failed with status ${response.status}: ${errorBody}`);
+                                ^
+error: API request failed with status 429: {"error":"Too many requests, please try again later"}
+      at createImageEdit (/home/z/my-project/node_modules/z-ai-web-dev-sdk/dist/index.js:312:27)
+      at async editWithRetry (/home/z/my-project/scripts/ai_watermark_worker.mjs:103:43)
+      at async processOne (/home/z/my-project/scripts/ai_watermark_worker.mjs:131:30)
+      at async lane (/home/z/my-project/scripts/ai_watermark_worker.mjs:192:23)
+      at async main (/home/z/my-project/scripts/ai_watermark_worker.mjs:197:17)
+
+[aiworker] rate-limited, waiting 78.083s (waits=2/7)
+Failed to make image edit request: 307 |                 headers: headers,
+308 |                 body: JSON.stringify(requestBody),
+309 |             });
+310 |             if (!response.ok) {
+311 |                 const errorBody = await response.text();
+312 |                 throw new Error(`API request failed with status ${response.status}: ${errorBody}`);
+                                ^
+error: API request failed with status 429: {"error":"Too many requests, please try again later"}
+      at createImageEdit (/home/z/my-project/node_modules/z-ai-web-dev-sdk/dist/index.js:312:27)
+      at async editWithRetry (/home/z/my-project/scripts/ai_watermark_worker.mjs:103:43)
+      at async processOne (/home/z/my-project/scripts/ai_watermark_worker.mjs:131:30)
+      at async lane (/home/z/my-project/scripts/ai_watermark_worker.mjs:192:23)
+      at async main (/home/z/my-project/scripts/ai_watermark_worker.mjs:197:17)
+
+[aiworker] rate-limited, waiting 62.833s (waits=3/7)
+Failed to make image edit request: 307 |                 headers: headers,
+308 |                 body: JSON.stringify(requestBody),
+309 |             });
+310 |             if (!response.ok) {
+311 |                 const errorBody = await response.text();
+312 |                 throw new Error(`API request failed with status ${response.status}: ${errorBody}`);
+                                ^
+error: API request failed with status 429: {"error":"Too many requests, please try again later"}
+      at createImageEdit (/home/z/my-project/node_modules/z-ai-web-dev-sdk/dist/index.js:312:27)
+      at async editWithRetry (/home/z/my-project/scripts/ai_watermark_worker.mjs:103:43)
+      at async processOne (/home/z/my-project/scripts/ai_watermark_worker.mjs:131:30)
+      at async lane (/home/z/my-project/scripts/ai_watermark_worker.mjs:192:23)
+      at async main (/home/z/my-project/scripts/ai_watermark_worker.mjs:197:17)
+
+[aiworker] rate-limited, waiting 62.012s (waits=3/7)
+Failed to make image edit request: 307 |                 headers: headers,
+308 |                 body: JSON.stringify(requestBody),
+309 |             });
+310 |             if (!response.ok) {
+311 |                 const errorBody = await response.text();
+312 |                 throw new Error(`API request failed with status ${response.status}: ${errorBody}`);
+                                ^
+error: API request failed with status 429: {"error":"Too many requests, please try again later"}
+      at createImageEdit (/home/z/my-project/node_modules/z-ai-web-dev-sdk/dist/index.js:312:27)
+      at async editWithRetry (/home/z/my-project/scripts/ai_watermark_worker.mjs:103:43)
+      at async processOne (/home/z/my-project/scripts/ai_watermark_worker.mjs:131:30)
+      at async lane (/home/z/my-project/scripts/ai_watermark_worker.mjs:192:23)
+      at async main (/home/z/my-project/scripts/ai_watermark_worker.mjs:197:17)
+
+[aiworker] rate-limited, waiting 73.871s (waits=4/7)
+Failed to make image edit request: 307 |                 headers: headers,
+308 |                 body: JSON.stringify(requestBody),
+309 |             });
+310 |             if (!response.ok) {
+311 |                 const errorBody = await response.text();
+312 |                 throw new Error(`API request failed with status ${response.status}: ${errorBody}`);
+                                ^
+error: API request failed with status 429: {"error":"Too many requests, please try again later"}
+      at createImageEdit (/home/z/my-project/node_modules/z-ai-web-dev-sdk/dist/index.js:312:27)
+      at async editWithRetry (/home/z/my-project/scripts/ai_watermark_worker.mjs:103:43)
+      at async processOne (/home/z/my-project/scripts/ai_watermark_worker.mjs:131:30)
+      at async lane (/home/z/my-project/scripts/ai_watermark_worker.mjs:192:23)
+      at async main (/home/z/my-project/scripts/ai_watermark_worker.mjs:197:17)
+
+[aiworker] rate-limited, waiting 70.929s (waits=4/7)
+Failed to make image edit request: 307 |                 headers: headers,
+308 |                 body: JSON.stringify(requestBody),
+309 |             });
+310 |             if (!response.ok) {
+311 |                 const errorBody = await response.text();
+312 |                 throw new Error(`API request failed with status ${response.status}: ${errorBody}`);
+                                ^
+error: API request failed with status 429: {"error":"Too many requests, please try again later"}
+      at createImageEdit (/home/z/my-project/node_modules/z-ai-web-dev-sdk/dist/index.js:312:27)
+      at async editWithRetry (/home/z/my-project/scripts/ai_watermark_worker.mjs:103:43)
+      at async processOne (/home/z/my-project/scripts/ai_watermark_worker.mjs:131:30)
+      at async lane (/home/z/my-project/scripts/ai_watermark_worker.mjs:192:23)
+      at async main (/home/z/my-project/scripts/ai_watermark_worker.mjs:197:17)
+
+[aiworker] rate-limited, waiting 71.805s (waits=5/7)
+Failed to make image edit request: 307 |                 headers: headers,
+308 |                 body: JSON.stringify(requestBody),
+309 |             });
+310 |             if (!response.ok) {
+311 |                 const errorBody = await response.text();
+312 |                 throw new Error(`API request failed with status ${response.status}: ${errorBody}`);
+                                ^
+error: API request failed with status 429: {"error":"Too many requests, please try again later"}
+      at createImageEdit (/home/z/my-project/node_modules/z-ai-web-dev-sdk/dist/index.js:312:27)
+      at async editWithRetry (/home/z/my-project/scripts/ai_watermark_worker.mjs:103:43)
+      at async processOne (/home/z/my-project/scripts/ai_watermark_worker.mjs:131:30)
+      at async lane (/home/z/my-project/scripts/ai_watermark_worker.mjs:192:23)
+      at async main (/home/z/my-project/scripts/ai_watermark_worker.mjs:197:17)
+
+[aiworker] rate-limited, waiting 74.487s (waits=5/7)
+Failed to make image edit request: 307 |                 headers: headers,
+308 |                 body: JSON.stringify(requestBody),
+309 |             });
+310 |             if (!response.ok) {
+311 |                 const errorBody = await response.text();
+312 |                 throw new Error(`API request failed with status ${response.status}: ${errorBody}`);
+                                ^
+error: API request failed with status 429: {"error":"Too many requests, please try again later"}
+      at createImageEdit (/home/z/my-project/node_modules/z-ai-web-dev-sdk/dist/index.js:312:27)
+      at async editWithRetry (/home/z/my-project/scripts/ai_watermark_worker.mjs:103:43)
+      at async processOne (/home/z/my-project/scripts/ai_watermark_worker.mjs:131:30)
+      at async lane (/home/z/my-project/scripts/ai_watermark_worker.mjs:192:23)
+      at async main (/home/z/my-project/scripts/ai_watermark_worker.mjs:197:17)
+
+[aiworker] rate-limited, waiting 73s (waits=6/7)
+Failed to make image edit request: 307 |                 headers: headers,
+308 |                 body: JSON.stringify(requestBody),
+309 |             });
+310 |             if (!response.ok) {
+311 |                 const errorBody = await response.text();
+312 |                 throw new Error(`API request failed with status ${response.status}: ${errorBody}`);
+                                ^
+error: API request failed with status 429: {"error":"Too many requests, please try again later"}
+      at createImageEdit (/home/z/my-project/node_modules/z-ai-web-dev-sdk/dist/index.js:312:27)
+      at async editWithRetry (/home/z/my-project/scripts/ai_watermark_worker.mjs:103:43)
+      at async processOne (/home/z/my-project/scripts/ai_watermark_worker.mjs:131:30)
+      at async lane (/home/z/my-project/scripts/ai_watermark_worker.mjs:192:23)
+      at async main (/home/z/my-project/scripts/ai_watermark_worker.mjs:197:17)
+
+[aiworker] rate-limited, waiting 75.102s (waits=6/7)
+Failed to make image edit request: 307 |                 headers: headers,
+308 |                 body: JSON.stringify(requestBody),
+309 |             });
+310 |             if (!response.ok) {
+311 |                 const errorBody = await response.text();
+312 |                 throw new Error(`API request failed with status ${response.status}: ${errorBody}`);
+                                ^
+error: API request failed with status 429: {"error":"Too many requests, please try again later"}
+      at createImageEdit (/home/z/my-project/node_modules/z-ai-web-dev-sdk/dist/index.js:312:27)
+      at async editWithRetry (/home/z/my-project/scripts/ai_watermark_worker.mjs:103:43)
+      at async processOne (/home/z/my-project/scripts/ai_watermark_worker.mjs:131:30)
+      at async lane (/home/z/my-project/scripts/ai_watermark_worker.mjs:192:23)
+      at async main (/home/z/my-project/scripts/ai_watermark_worker.mjs:197:17)
+
+[aiworker] rate-limited, waiting 76.312s (waits=7/7)
+Failed to make image edit request: 307 |                 headers: headers,
+308 |                 body: JSON.stringify(requestBody),
+309 |             });
+310 |             if (!response.ok) {
+311 |                 const errorBody = await response.text();
+312 |                 throw new Error(`API request failed with status ${response.status}: ${errorBody}`);
+                                ^
+error: API request failed with status 400: {"contentFilter":[{"level":2,"role":"user"}],"error":{"code":"1301","message":"系统检测到输入或生成内容可能包含不安全或敏感内容，请您避免输入易产生敏感内容的提示语，感谢您的配合。"}}
+      at createImageEdit (/home/z/my-project/node_modules/z-ai-web-dev-sdk/dist/index.js:312:27)
+      at async editWithRetry (/home/z/my-project/scripts/ai_watermark_worker.mjs:103:43)
+      at async processOne (/home/z/my-project/scripts/ai_watermark_worker.mjs:131:30)
+      at async lane (/home/z/my-project/scripts/ai_watermark_worker.mjs:192:23)
+      at async main (/home/z/my-project/scripts/ai_watermark_worker.mjs:197:17)
+
+[aiworker w0] 21/438 ok (light) ok=19 fail=1 pyq/jee-main-2022-online-27th-june-evening-shift/1l56xwjwn-2.png
+[aiworker w0] 22/438 ok (light) ok=20 fail=1 pyq/jee-main-2022-online-27th-june-evening-shift/1l56xvxit-4.png
+[aiworker w0] 23/438 ok (light) ok=21 fail=1 pyq/jee-main-2022-online-27th-june-evening-shift/1l56ukhcs-0.png
+[aiworker w1] 20/438 ok (light) ok=22 fail=1 pyq/jee-main-2022-online-27th-june-evening-shift/1l56y9in6-0.png
+[aiworker w0] 24/438 ok (light) ok=23 fail=1 pyq/jee-main-2026-online-23rd-january-evening-shift/ml8t8pto-0.webp
+Failed to make image edit request: 307 |                 headers: headers,
+308 |                 body: JSON.stringify(requestBody),
+309 |             });
+310 |             if (!response.ok) {
+311 |                 const errorBody = await response.text();
+312 |                 throw new Error(`API request failed with status ${response.status}: ${errorBody}`);
+                                ^
+error: API request failed with status 429: {"error":"Too many requests, please try again later"}
+      at createImageEdit (/home/z/my-project/node_modules/z-ai-web-dev-sdk/dist/index.js:312:27)
+      at async editWithRetry (/home/z/my-project/scripts/ai_watermark_worker.mjs:103:43)
+      at async processOne (/home/z/my-project/scripts/ai_watermark_worker.mjs:131:30)
+      at async lane (/home/z/my-project/scripts/ai_watermark_worker.mjs:192:23)
+      at async main (/home/z/my-project/scripts/ai_watermark_worker.mjs:197:17)
+
+[aiworker] rate-limited, waiting 64.941s (waits=1/7)
+[aiworker w1] 25/438 ok (light) ok=24 fail=1 pyq/jee-main-2021-online-16th-march-evening-shift/LnmES6OKMekV2y3cOn1kmitgbw3-1.png
+Failed to make image edit request: 307 |                 headers: headers,
+308 |                 body: JSON.stringify(requestBody),
+309 |             });
+310 |             if (!response.ok) {
+311 |                 const errorBody = await response.text();
+312 |                 throw new Error(`API request failed with status ${response.status}: ${errorBody}`);
+                                ^
+error: API request failed with status 429: {"error":"Too many requests, please try again later"}
+      at createImageEdit (/home/z/my-project/node_modules/z-ai-web-dev-sdk/dist/index.js:312:27)
+      at async editWithRetry (/home/z/my-project/scripts/ai_watermark_worker.mjs:103:43)
+      at async processOne (/home/z/my-project/scripts/ai_watermark_worker.mjs:131:30)
+      at async lane (/home/z/my-project/scripts/ai_watermark_worker.mjs:192:23)
+      at async main (/home/z/my-project/scripts/ai_watermark_worker.mjs:197:17)
+
+[aiworker] rate-limited, waiting 62.26s (waits=1/7)
+Failed to make image edit request: 307 |                 headers: headers,
+308 |                 body: JSON.stringify(requestBody),
+309 |             });
+310 |             if (!response.ok) {
+311 |                 const errorBody = await response.text();
+312 |                 throw new Error(`API request failed with status ${response.status}: ${errorBody}`);
+                                ^
+error: API request failed with status 429: {"error":"Too many requests, please try again later"}
+      at createImageEdit (/home/z/my-project/node_modules/z-ai-web-dev-sdk/dist/index.js:312:27)
+      at async editWithRetry (/home/z/my-project/scripts/ai_watermark_worker.mjs:103:43)
+      at async processOne (/home/z/my-project/scripts/ai_watermark_worker.mjs:131:30)
+      at async lane (/home/z/my-project/scripts/ai_watermark_worker.mjs:192:23)
+      at async main (/home/z/my-project/scripts/ai_watermark_worker.mjs:197:17)
+
+[aiworker] rate-limited, waiting 65.504s (waits=2/7)
+Failed to make image edit request: 307 |                 headers: headers,
+308 |                 body: JSON.stringify(requestBody),
+309 |             });
+310 |             if (!response.ok) {
+311 |                 const errorBody = await response.text();
+312 |                 throw new Error(`API request failed with status ${response.status}: ${errorBody}`);
+                                ^
+error: API request failed with status 429: {"error":"Too many requests, please try again later"}
+      at createImageEdit (/home/z/my-project/node_modules/z-ai-web-dev-sdk/dist/index.js:312:27)
+      at async editWithRetry (/home/z/my-project/scripts/ai_watermark_worker.mjs:103:43)
+      at async processOne (/home/z/my-project/scripts/ai_watermark_worker.mjs:131:30)
+      at async lane (/home/z/my-project/scripts/ai_watermark_worker.mjs:192:23)
+      at async main (/home/z/my-project/scripts/ai_watermark_worker.mjs:197:17)
+
+[aiworker] rate-limited, waiting 61.233s (waits=2/7)
+Failed to make image edit request: 307 |                 headers: headers,
+308 |                 body: JSON.stringify(requestBody),
+309 |             });
+310 |             if (!response.ok) {
+311 |                 const errorBody = await response.text();
+312 |                 throw new Error(`API request failed with status ${response.status}: ${errorBody}`);
+                                ^
+error: API request failed with status 429: {"error":"Too many requests, please try again later"}
+      at createImageEdit (/home/z/my-project/node_modules/z-ai-web-dev-sdk/dist/index.js:312:27)
+      at async editWithRetry (/home/z/my-project/scripts/ai_watermark_worker.mjs:103:43)
+      at async processOne (/home/z/my-project/scripts/ai_watermark_worker.mjs:131:30)
+      at async lane (/home/z/my-project/scripts/ai_watermark_worker.mjs:192:23)
+      at async main (/home/z/my-project/scripts/ai_watermark_worker.mjs:197:17)
+
+[aiworker] rate-limited, waiting 68.075s (waits=3/7)
+Failed to make image edit request: 307 |                 headers: headers,
+308 |                 body: JSON.stringify(requestBody),
+309 |             });
+310 |             if (!response.ok) {
+311 |                 const errorBody = await response.text();
+312 |                 throw new Error(`API request failed with status ${response.status}: ${errorBody}`);
+                                ^
+error: API request failed with status 429: {"error":"Too many requests, please try again later"}
+      at createImageEdit (/home/z/my-project/node_modules/z-ai-web-dev-sdk/dist/index.js:312:27)
+      at async editWithRetry (/home/z/my-project/scripts/ai_watermark_worker.mjs:103:43)
+      at async processOne (/home/z/my-project/scripts/ai_watermark_worker.mjs:131:30)
+      at async lane (/home/z/my-project/scripts/ai_watermark_worker.mjs:192:23)
+      at async main (/home/z/my-project/scripts/ai_watermark_worker.mjs:197:17)
+
+[aiworker] rate-limited, waiting 77.897s (waits=3/7)

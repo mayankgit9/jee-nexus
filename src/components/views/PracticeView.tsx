@@ -9,7 +9,6 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Label } from '@/components/ui/label'
-import { Slider } from '@/components/ui/slider'
 import { Skeleton } from '@/components/ui/skeleton'
 import { ScrollArea } from '@/components/ui/scroll-area'
 import { Separator } from '@/components/ui/separator'
@@ -32,6 +31,9 @@ interface DailyPayload {
   answered: { isCorrect: boolean | null; selectedOptions?: number[]; numericalValue?: string; submittedAt: string } | null
   solution?: QuestionSolution | null
 }
+
+/** Questions fetched per background batch — sessions themselves are unlimited. */
+const PRACTICE_BATCH = 10
 
 /** "26 Nov 2026" — pinned to IST noon so the date never shifts with the viewer's TZ */
 const formatDailyDate = (iso: string) =>
@@ -102,7 +104,9 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
   const [years, setYears] = useState<number[]>([])
   const [difficulties, setDifficulties] = useState<string[]>([])
   const [types, setTypes] = useState<string[]>([])
-  const [count, setCount] = useState(10)
+  // Unlimited practice: no question-count selection. Sessions stream
+  // questions in background batches and continue until the bank under the
+  // chosen filters is exhausted (or the user ends the session).
   const [includeAttempted, setIncludeAttempted] = useState(false)
 
   // ---------- mistake-notebook retry mode (Part C) ----------
@@ -138,6 +142,8 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
   const [results, setResults] = useState<{ result: SubmittedResult; time: number }[]>([])
   const [loading, setLoading] = useState(false)
   const [showFilters, setShowFilters] = useState(true)
+  // true once a batch came back empty — every question under the filters has been served
+  const [exhausted, setExhausted] = useState(false)
   const servedIds = useRef<Set<string>>(new Set())
 
   const activeSubject = taxonomy?.find((s) => s.key === subject)
@@ -147,20 +153,25 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
     [activeSubject]
   )
 
+  /** Build the /api/questions/random body from the current filters. */
+  const randomBody = (batch: number): Record<string, unknown> => {
+    const body: Record<string, unknown> = {
+      subject,
+      count: batch,
+      excludeQuestionIds: [...servedIds.current].slice(-400),
+      includeAttempted,
+    }
+    if (chapters.length) body.chapterKeys = chapters
+    if (years.length) body.years = years
+    if (difficulties.length) body.difficulties = difficulties
+    if (types.length) body.types = types
+    return body
+  }
+
   const start = async () => {
     setLoading(true)
     try {
-      const body: Record<string, unknown> = {
-        subject,
-        count,
-        excludeQuestionIds: [...servedIds.current].slice(-400),
-        includeAttempted,
-      }
-      if (chapters.length) body.chapterKeys = chapters
-      if (years.length) body.years = years
-      if (difficulties.length) body.difficulties = difficulties
-      if (types.length) body.types = types
-      const r = await api<{ questions: PublicQuestion[]; message?: string }>('/api/questions/random', body)
+      const r = await api<{ questions: PublicQuestion[]; message?: string }>('/api/questions/random', randomBody(PRACTICE_BATCH))
       if (!r.questions.length) {
         toast({
           title: 'No questions found',
@@ -172,6 +183,7 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
       setSession(r.questions)
       setQIndex(0)
       setResults([])
+      setExhausted(false)
       setShowFilters(false)
     } catch (e) {
       toast({ title: 'Failed to load questions', description: (e as Error).message, variant: 'destructive' })
@@ -202,10 +214,36 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
     setResults((r) => [...r, { result, time }])
   }
 
-  const next = () => {
+  // ---------- unlimited session flow ----------
+  // "Next" past the last loaded question fetches the next batch in the
+  // background and keeps the session running. Summary appears only when the
+  // user ends the session or the bank under the filters is exhausted.
+  const next = async () => {
     if (!session) return
-    if (qIndex + 1 < session.length) setQIndex(qIndex + 1)
-    else setQIndex(session.length) // summary screen
+    if (qIndex + 1 < session.length) {
+      setQIndex(qIndex + 1)
+      return
+    }
+    if (exhausted) {
+      setQIndex(session.length) // summary screen
+      return
+    }
+    setLoading(true)
+    try {
+      const r = await api<{ questions: PublicQuestion[]; message?: string }>('/api/questions/random', randomBody(PRACTICE_BATCH))
+      if (!r.questions.length) {
+        setExhausted(true)
+        setQIndex(session.length)
+        return
+      }
+      r.questions.forEach((q) => servedIds.current.add(q.id))
+      setSession([...session, ...r.questions])
+      setQIndex(qIndex + 1)
+    } catch (e) {
+      toast({ title: 'Could not load more questions', description: (e as Error).message, variant: 'destructive' })
+    } finally {
+      setLoading(false)
+    }
   }
 
   // ---------- daily: already completed today → review card ----------
@@ -425,10 +463,10 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
           <CardContent>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               {[
-                { label: 'Questions', value: session.length, icon: Layers },
-                { label: 'Answered', value: answered, icon: Target },
-                { label: 'Correct', value: correct, icon: Trophy },
-                { label: 'Accuracy', value: `${accuracy}%`, icon: Target },
+                { label: 'Attempted', value: answered, icon: Layers },
+                { label: 'Correct', value: correct, icon: Target },
+                { label: 'Wrong', value: wrong, icon: XCircle },
+                { label: 'Accuracy', value: `${accuracy}%`, icon: Trophy },
               ].map((s) => (
                 <div key={s.label} className="rounded-xl border border-border bg-muted/40 p-4 text-center">
                   <s.icon className="mx-auto mb-1.5 h-4 w-4 text-primary" />
@@ -488,15 +526,15 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
             <div className="mb-4 flex items-center justify-between gap-3">
               <div className="flex items-center gap-2 text-sm text-muted-foreground">
                 <Dice5 className="h-4 w-4 text-primary" />
-                <span>{results.length} answered · {session.length - results.length} left</span>
+                <span>Question {qIndex + 1} · {results.length} answered</span>
               </div>
-              <Button variant="ghost" size="sm" onClick={() => { setSession(null); setShowFilters(true) }}>
+              <Button variant="ghost" size="sm" onClick={() => setQIndex(session.length)}>
                 End session
               </Button>
             </div>
-            <div className="mb-5 h-1.5 overflow-hidden rounded-full bg-muted">
-              <div className="h-full rounded-full bg-primary transition-all" style={{ width: `${(qIndex / session.length) * 100}%` }} />
-            </div>
+            <p className="mb-4 text-xs text-muted-foreground">
+              Unlimited session — questions keep streaming in. End any time for your summary.
+            </p>
           </>
         )}
 
@@ -504,15 +542,14 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
           key={q.id}
           question={q}
           index={qIndex}
-          total={session.length}
           onSubmit={recordResult}
           loggedIn={loggedIn}
           onRequireAuth={onRequireAuth}
         />
 
         <div className="mt-5 flex justify-end">
-          <Button onClick={next} size="lg" className="min-w-[180px]">
-            {qIndex + 1 < session.length ? 'Next question' : 'Finish session'}
+          <Button onClick={next} size="lg" className="min-w-[180px]" disabled={loading}>
+            {loading ? 'Loading more…' : 'Next question'}
             <ArrowRight className="ml-2 h-4 w-4" />
           </Button>
         </div>
@@ -646,18 +683,10 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
           <Separator />
 
           <div>
-            <div className="flex items-center justify-between">
-              <Label className="text-sm font-semibold">Number of questions</Label>
-              <Badge variant="secondary" className="font-mono">{count}</Badge>
-            </div>
-            <Slider
-              className="mt-3"
-              min={1}
-              max={20}
-              step={1}
-              value={[count]}
-              onValueChange={([v]) => setCount(v)}
-            />
+            <Label className="text-sm font-semibold">Session length</Label>
+            <p className="mt-1.5 text-sm text-muted-foreground">
+              Unlimited — practice as many questions as you want. New questions stream in automatically; end the session whenever you&apos;re done.
+            </p>
           </div>
 
           <label className="flex cursor-pointer items-center gap-2.5 text-sm">

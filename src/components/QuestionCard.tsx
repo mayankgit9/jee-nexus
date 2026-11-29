@@ -561,8 +561,8 @@ export function QuestionCard({
       {/* header */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/60 px-5 py-3.5">
         <div className="flex items-center gap-3">
-          {index != null && total != null && (
-            <span className="text-xs text-muted-foreground">Question {index + 1} / {total}</span>
+          {index != null && (
+            <span className="text-xs text-muted-foreground">Question {index + 1}{total != null ? ` / ${total}` : ''}</span>
           )}
           <span
             className="inline-flex items-center rounded-md px-2 py-0.5 text-xs font-semibold"

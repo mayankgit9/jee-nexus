@@ -1,0 +1,132 @@
+[audit] 62 items [0..end)
+[audit] FAIL pyq/jee-main-2022-online-29th-june-morning-shift/1l549ofvx-2.png
+[audit] FAIL pyq/jee-main-2019-online-10th-january-evening-slot/O2JgxI4uOUk1fqsQBQPaM-4.png
+[audit] NO-ORIGINAL pyq/jee-main-2019-online-10th-january-evening-slot/O2JgxI4uOUk1fqsQBQPaM-1.png
+[audit] PASS pyq/jee-main-2022-online-29th-june-morning-shift/1l549l3h8-5.png
+[audit] FAIL pyq/jee-main-2019-online-10th-january-evening-slot/O2JgxI4uOUk1fqsQBQPaM-3.png
+[audit] PASS pyq/jee-main-2019-online-10th-january-evening-slot/O2JgxI4uOUk1fqsQBQPaM-2.png
+[audit] FAIL pyq/jee-main-2026-online-21st-january-evening-shift/ml7sny68-1.webp
+[audit] FAIL pyq/jee-main-2022-online-29th-june-morning-shift/1l549ofvx-4.png
+[audit] FAIL pyq/jee-main-2021-online-25th-february-evening-slot/KUZ5uhS8NaNi6g5iLt1kltb3bda-1.png
+[audit] PASS pyq/jee-main-2021-online-25th-february-evening-slot/iUkWqMAH0xTL4z6Kp81kltba0ui-5.png
+[audit] PASS pyq/jee-main-2022-online-29th-june-morning-shift/1l546xdsu-0.png
+[audit] FAIL pyq/jee-main-2021-online-25th-february-evening-slot/KUZ5uhS8NaNi6g5iLt1kltb3bda-2.png
+[audit] FAIL pyq/jee-main-2021-online-25th-february-evening-slot/FqGRwI4XzJ9WzHkQ7v1kltc4ylc-0.png
+[audit] 50 pending of 62 (skipped 12 already audited)
+[audit] NO-ORIGINAL pyq/jee-main-2019-online-10th-january-evening-slot/O2JgxI4uOUk1fqsQBQPaM-1.png
+Failed to make vision API request: 143 |                 headers: headers,
+144 |                 body: JSON.stringify(requestBody),
+145 |             });
+146 |             if (!response.ok) {
+147 |                 const errorBody = await response.text();
+148 |                 throw new Error(`API request failed with status ${response.status}: ${errorBody}`);
+                                ^
+error: API request failed with status 429: {"error":"Too many requests, please try again later"}
+      at createChatCompletionVision (/home/z/my-project/node_modules/z-ai-web-dev-sdk/dist/index.js:148:27)
+      at async vlm (/home/z/my-project/scripts/svg_remake/pipeline.mjs:58:44)
+      at async auditOne (/home/z/my-project/scripts/svg_remake/pipeline.mjs:238:28)
+      at async main (/home/z/my-project/scripts/svg_remake/pipeline.mjs:256:23)
+
+Failed to make vision API request: 143 |                 headers: headers,
+144 |                 body: JSON.stringify(requestBody),
+145 |             });
+146 |             if (!response.ok) {
+147 |                 const errorBody = await response.text();
+148 |                 throw new Error(`API request failed with status ${response.status}: ${errorBody}`);
+                                ^
+error: API request failed with status 429: {"error":"Too many requests, please try again later"}
+      at createChatCompletionVision (/home/z/my-project/node_modules/z-ai-web-dev-sdk/dist/index.js:148:27)
+      at async vlm (/home/z/my-project/scripts/svg_remake/pipeline.mjs:58:44)
+      at async auditOne (/home/z/my-project/scripts/svg_remake/pipeline.mjs:238:28)
+      at async main (/home/z/my-project/scripts/svg_remake/pipeline.mjs:256:23)
+
+Failed to make vision API request: 143 |                 headers: headers,
+144 |                 body: JSON.stringify(requestBody),
+145 |             });
+146 |             if (!response.ok) {
+147 |                 const errorBody = await response.text();
+148 |                 throw new Error(`API request failed with status ${response.status}: ${errorBody}`);
+                                ^
+error: API request failed with status 429: {"error":"Too many requests, please try again later"}
+      at createChatCompletionVision (/home/z/my-project/node_modules/z-ai-web-dev-sdk/dist/index.js:148:27)
+      at async vlm (/home/z/my-project/scripts/svg_remake/pipeline.mjs:58:44)
+      at async auditOne (/home/z/my-project/scripts/svg_remake/pipeline.mjs:238:28)
+      at async main (/home/z/my-project/scripts/svg_remake/pipeline.mjs:256:23)
+
+Failed to make vision API request: 143 |                 headers: headers,
+144 |                 body: JSON.stringify(requestBody),
+145 |             });
+146 |             if (!response.ok) {
+147 |                 const errorBody = await response.text();
+148 |                 throw new Error(`API request failed with status ${response.status}: ${errorBody}`);
+                                ^
+error: API request failed with status 429: {"error":"Too many requests, please try again later"}
+      at createChatCompletionVision (/home/z/my-project/node_modules/z-ai-web-dev-sdk/dist/index.js:148:27)
+      at async vlm (/home/z/my-project/scripts/svg_remake/pipeline.mjs:58:44)
+      at async auditOne (/home/z/my-project/scripts/svg_remake/pipeline.mjs:238:28)
+      at async main (/home/z/my-project/scripts/svg_remake/pipeline.mjs:256:23)
+
+Failed to make vision API request: 143 |                 headers: headers,
+144 |                 body: JSON.stringify(requestBody),
+145 |             });
+146 |             if (!response.ok) {
+147 |                 const errorBody = await response.text();
+148 |                 throw new Error(`API request failed with status ${response.status}: ${errorBody}`);
+                                ^
+error: API request failed with status 429: {"error":"Too many requests, please try again later"}
+      at createChatCompletionVision (/home/z/my-project/node_modules/z-ai-web-dev-sdk/dist/index.js:148:27)
+      at async vlm (/home/z/my-project/scripts/svg_remake/pipeline.mjs:58:44)
+      at async auditOne (/home/z/my-project/scripts/svg_remake/pipeline.mjs:238:28)
+      at async main (/home/z/my-project/scripts/svg_remake/pipeline.mjs:256:23)
+
+Failed to make vision API request: 143 |                 headers: headers,
+144 |                 body: JSON.stringify(requestBody),
+145 |             });
+146 |             if (!response.ok) {
+147 |                 const errorBody = await response.text();
+148 |                 throw new Error(`API request failed with status ${response.status}: ${errorBody}`);
+                                ^
+error: API request failed with status 429: {"error":"Too many requests, please try again later"}
+      at createChatCompletionVision (/home/z/my-project/node_modules/z-ai-web-dev-sdk/dist/index.js:148:27)
+      at async vlm (/home/z/my-project/scripts/svg_remake/pipeline.mjs:58:44)
+      at async auditOne (/home/z/my-project/scripts/svg_remake/pipeline.mjs:238:28)
+      at async main (/home/z/my-project/scripts/svg_remake/pipeline.mjs:256:23)
+
+Failed to make vision API request: 143 |                 headers: headers,
+144 |                 body: JSON.stringify(requestBody),
+145 |             });
+146 |             if (!response.ok) {
+147 |                 const errorBody = await response.text();
+148 |                 throw new Error(`API request failed with status ${response.status}: ${errorBody}`);
+                                ^
+error: API request failed with status 429: {"error":"Too many requests, please try again later"}
+      at createChatCompletionVision (/home/z/my-project/node_modules/z-ai-web-dev-sdk/dist/index.js:148:27)
+      at async vlm (/home/z/my-project/scripts/svg_remake/pipeline.mjs:58:44)
+      at async auditOne (/home/z/my-project/scripts/svg_remake/pipeline.mjs:238:28)
+      at async main (/home/z/my-project/scripts/svg_remake/pipeline.mjs:256:23)
+
+PIPELINE FATAL API request failed with status 429: {"error":"Too many requests, please try again later"}
+[audit] ERROR pyq/jee-main-2022-online-29th-june-morning-shift/1l549ofvx-3.png: Command failed: bun scripts/svg_remake/pipeline.mjs audit pyq/jee-main-2022-online-29th-june-morning-shift/1l549ofvx-3.p
+Failed to make vision API request: 143 |                 headers: headers,
+144 |                 body: JSON.stringify(requestBody),
+145 |             });
+146 |             if (!response.ok) {
+147 |                 const errorBody = await response.text();
+148 |                 throw new Error(`API request failed with status ${response.status}: ${errorBody}`);
+                                ^
+error: API request failed with status 429: {"error":"Too many requests, please try again later"}
+      at createChatCompletionVision (/home/z/my-project/node_modules/z-ai-web-dev-sdk/dist/index.js:148:27)
+      at async vlm (/home/z/my-project/scripts/svg_remake/pipeline.mjs:58:44)
+      at async auditOne (/home/z/my-project/scripts/svg_remake/pipeline.mjs:238:28)
+      at async main (/home/z/my-project/scripts/svg_remake/pipeline.mjs:256:23)
+
+[audit] FAIL pyq/jee-main-2021-online-25th-february-evening-slot/KUZ5uhS8NaNi6g5iLt1kltb3bda-0.png
+[audit] FAIL pyq/jee-main-2021-online-25th-february-evening-slot/J5V2MxZKBw3M7JtYg81kltbjh7x-0.png
+[audit] FAIL pyq/jee-main-2021-online-25th-february-evening-slot/GY79PprET9C2uLQMjO1kltbqcng-4.png
+[audit] PASS pyq/jee-main-2022-online-29th-july-morning-shift/1l6p43wr0-0.png
+[audit] FAIL pyq/jee-main-2021-online-22th-july-evening-shift/1krsv7oe0-5.png
+[audit] FAIL pyq/jee-main-2022-online-29th-june-morning-shift/1l547zpzh-0.png
+[audit] FAIL pyq/jee-main-2022-online-29th-june-morning-shift/1l549k6lc-0.png
+[audit] FAIL pyq/jee-main-2021-online-22th-july-evening-shift/1krsv7oe0-4.png
+[audit] FAIL pyq/jee-main-2021-online-22th-july-evening-shift/1krsv7oe0-2.png
+[audit] FAIL pyq/jee-main-2022-online-29th-june-morning-shift/1l549ofvx-6.png
