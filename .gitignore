@@ -1,2 +1,106 @@
-skills/
-node_modules/
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+!.env.example
+
+# vercel
+.vercel
+
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+local-*
+.claude
+.z-ai-config
+*.log
+/dev.log
+dev.out.log
+test
+prompt
+
+server.log
+
+# JEE NEXUS — secrets & runtime artifacts (NEVER commit)
+.secrets/
+db/*.db
+db/*.db-journal
+.zscripts/
+agent-ctx/
+# Skills directory
+/skills/
+# playwright
+/test-results/
+/playwright-report/
+
+# generated cloudflare worker prisma client (regenerated at deploy time)
+src/generated/
+# opennext (cloudflare workers) build output
+.open-next/
+
+# embedded postgres runtime (scripts/pg_ensure.py)
+db/pgdata/
+
+# wrangler local dev secrets (production-mimic testing)
+.dev.vars
+
+# wrangler local state
+.wrangler/
+
+# transient agent tool outputs
+tool-results/
+
+# 2026-11-28: local runtime secrets & artifacts (NEVER commit)
+.env
+.env.local
+.secrets*/
+*.secret*
+pyq_originals/
+db/
+*.db
+dev-supervised.log
+server.log
+tool-results/
+.zscripts/dev.pid
+
+# secrets & local artifacts
+.env
+.dbpw
+.secrets/
+.tmp_build/
+.initial_snapshot.json
+enrich_loop.log
+enrich_thin.log
+*.log
+tool-results/

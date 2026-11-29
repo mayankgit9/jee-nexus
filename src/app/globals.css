@@ -1,0 +1,458 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-display: var(--font-display);
+  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  /* JEE NEXUS subject colors */
+  --color-subj-physics: var(--subj-physics);
+  --color-subj-chemistry: var(--subj-chemistry);
+  --color-subj-mathematics: var(--subj-mathematics);
+}
+
+/* =====================================================================
+   JEE NEXUS 2.0 design system — "clean study desk"
+   ---------------------------------------------------------------------
+   Remake rationale (user feedback 2026-11-29): the previous all-dark
+   mint maze felt monotonous and hard to read for long study sessions.
+   The new identity is LIGHT-FIRST: a warm paper workspace with crisp
+   ink text, layered card elevation and a deeper teal brand primary.
+   Dark mode remains a first-class refined theme (not an afterthought):
+   deep blue-slate canvas with clearly elevated surfaces.
+   Subject identity (kept): physics=cyan, chemistry=violet, math=amber.
+   ===================================================================== */
+:root {
+  --radius: 0.8rem;
+  /* light theme tokens */
+  --background: oklch(0.976 0.006 95);
+  --foreground: oklch(0.24 0.019 250);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.24 0.019 250);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.24 0.019 250);
+  --primary: oklch(0.56 0.128 173);
+  --primary-foreground: oklch(0.99 0.005 170);
+  --secondary: oklch(0.955 0.008 110);
+  --secondary-foreground: oklch(0.3 0.019 250);
+  --muted: oklch(0.952 0.008 110);
+  --muted-foreground: oklch(0.5 0.02 250);
+  --accent: oklch(0.945 0.028 173);
+  --accent-foreground: oklch(0.34 0.07 173);
+  --destructive: oklch(0.555 0.21 27);
+  --border: oklch(0.9 0.01 110);
+  --input: oklch(0.88 0.012 110);
+  --ring: oklch(0.56 0.128 173);
+  --chart-1: oklch(0.56 0.128 173);
+  --chart-2: oklch(0.62 0.13 75);
+  --chart-3: oklch(0.55 0.16 305);
+  --chart-4: oklch(0.58 0.12 230);
+  --chart-5: oklch(0.62 0.18 30);
+  --sidebar: oklch(0.992 0.004 110);
+  --sidebar-foreground: oklch(0.28 0.019 250);
+  --sidebar-primary: oklch(0.56 0.128 173);
+  --sidebar-primary-foreground: oklch(0.99 0.005 170);
+  --sidebar-accent: oklch(0.945 0.02 173);
+  --sidebar-accent-foreground: oklch(0.32 0.06 173);
+  --sidebar-border: oklch(0.905 0.01 110);
+  --sidebar-ring: oklch(0.56 0.128 173);
+  --subj-physics: oklch(0.55 0.12 235);
+  --subj-chemistry: oklch(0.53 0.16 305);
+  --subj-mathematics: oklch(0.6 0.13 70);
+  /* elevation (light) */
+  --shadow-card: 0 1px 2px oklch(0.3 0.02 250 / 5%), 0 4px 16px -6px oklch(0.3 0.02 250 / 8%);
+  --shadow-pop: 0 4px 12px -4px oklch(0.3 0.02 250 / 10%), 0 16px 44px -16px oklch(0.3 0.02 250 / 16%);
+}
+
+.dark {
+  /* dark theme tokens — deep blue-slate with elevated surfaces */
+  --background: oklch(0.155 0.018 250);
+  --foreground: oklch(0.935 0.01 130);
+  --card: oklch(0.2 0.02 250);
+  --card-foreground: oklch(0.935 0.01 130);
+  --popover: oklch(0.21 0.02 250);
+  --popover-foreground: oklch(0.935 0.01 130);
+  --primary: oklch(0.78 0.14 172);
+  --primary-foreground: oklch(0.17 0.03 172);
+  --secondary: oklch(0.25 0.02 250);
+  --secondary-foreground: oklch(0.935 0.01 130);
+  --muted: oklch(0.245 0.019 250);
+  --muted-foreground: oklch(0.67 0.018 130);
+  --accent: oklch(0.28 0.03 172);
+  --accent-foreground: oklch(0.9 0.05 172);
+  --destructive: oklch(0.64 0.2 25);
+  --border: oklch(1 0 0 / 9%);
+  --input: oklch(1 0 0 / 13%);
+  --ring: oklch(0.72 0.13 172);
+  --chart-1: oklch(0.78 0.14 172);
+  --chart-2: oklch(0.8 0.14 85);
+  --chart-3: oklch(0.72 0.16 305);
+  --chart-4: oklch(0.75 0.12 230);
+  --chart-5: oklch(0.7 0.18 30);
+  --sidebar: oklch(0.185 0.019 250);
+  --sidebar-foreground: oklch(0.935 0.01 130);
+  --sidebar-primary: oklch(0.78 0.14 172);
+  --sidebar-primary-foreground: oklch(0.17 0.03 172);
+  --sidebar-accent: oklch(0.26 0.02 250);
+  --sidebar-accent-foreground: oklch(0.935 0.01 130);
+  --sidebar-border: oklch(1 0 0 / 8%);
+  --sidebar-ring: oklch(0.72 0.13 172);
+  --subj-physics: oklch(0.78 0.12 235);
+  --subj-chemistry: oklch(0.74 0.15 305);
+  --subj-mathematics: oklch(0.81 0.14 80);
+  --shadow-card: 0 1px 2px oklch(0 0 0 / 24%), 0 6px 20px -8px oklch(0 0 0 / 34%);
+  --shadow-pop: 0 6px 16px -6px oklch(0 0 0 / 38%), 0 20px 50px -18px oklch(0 0 0 / 5%);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "ss01" on, "cv11" on;
+  }
+  /* headings use the display face everywhere by default */
+  h1, h2, h3 {
+    font-family: var(--font-display), var(--font-geist-sans), sans-serif;
+    letter-spacing: -0.015em;
+  }
+  /* refined keyboard focus — consistent ring on every interactive element */
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+/* NEXUS utility flourishes */
+.nexus-grid-bg {
+  background-image:
+    linear-gradient(oklch(0.3 0.02 250 / 4.5%) 1px, transparent 1px),
+    linear-gradient(90deg, oklch(0.3 0.02 250 / 4.5%) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+.dark .nexus-grid-bg {
+  background-image:
+    linear-gradient(oklch(1 0 0 / 2.6%) 1px, transparent 1px),
+    linear-gradient(90deg, oklch(1 0 0 / 2.6%) 1px, transparent 1px);
+}
+
+.nexus-glow {
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--primary) 22%, transparent),
+    0 8px 40px -12px color-mix(in oklab, var(--primary) 28%, transparent);
+}
+
+.text-gradient-nexus {
+  background: linear-gradient(120deg, var(--foreground) 10%, var(--primary) 60%, var(--subj-mathematics));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: color-mix(in oklab, var(--foreground) 18%, transparent);
+  border-radius: 8px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in oklab, var(--foreground) 30%, transparent);
+  background-clip: content-box;
+}
+
+/* KaTeX rendering */
+.katex {
+  font-size: 1.06em;
+  /* keep tall fractions aligned with surrounding text without clipping */
+  display: inline-block;
+  line-height: 1.2;
+}
+.katex-display {
+  margin: 0.75rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 2px;
+  max-width: 100%;
+}
+
+/* --- Overflow hardening (fixes "text overridden/overlapping" artifacts) ---
+   MathText renders inside .math-text: long words / long \text{} runs wrap
+   instead of overflowing their card; inline formulas that are genuinely
+   wider than the card scroll horizontally instead of pushing the layout. */
+.math-text {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  max-width: 100%;
+  min-width: 0;
+}
+.math-text .katex-display > .katex {
+  display: inline-block;
+  max-width: 100%;
+}
+/* inline formula wrapper — scrolls only when the formula truly overflows */
+.katex-inline-scroll {
+  display: inline-block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  vertical-align: middle;
+  scrollbar-width: thin;
+}
+.katex-inline-scroll::-webkit-scrollbar {
+  height: 4px;
+}
+
+/* Solution markdown-lite */
+.sol-body {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  min-width: 0;
+}
+.sol-body p {
+  margin: 0.5rem 0;
+  line-height: 1.75;
+}
+.sol-body ul {
+  margin: 0.5rem 0 0.5rem 1.25rem;
+  list-style: disc;
+}
+.sol-body li {
+  margin: 0.25rem 0;
+  line-height: 1.7;
+}
+.sol-body h4 {
+  margin-top: 1rem;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+/* ------------------------------------------------------------------
+   UI polish pass — smoother theme switching, hero orbs, selection,
+   reduced-motion, custom light/dark ambience
+------------------------------------------------------------------ */
+html {
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--primary) 26%, transparent);
+}
+
+/* light-mode grid visibility */
+.light .nexus-grid-bg {
+  background-image:
+    linear-gradient(oklch(0.3 0.02 250 / 4%) 1px, transparent 1px),
+    linear-gradient(90deg, oklch(0.3 0.02 250 / 4%) 1px, transparent 1px);
+}
+
+/* floating gradient orbs for hero sections */
+.nexus-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(70px);
+  opacity: 0.5;
+  pointer-events: none;
+  animation: nexus-orb-float 14s ease-in-out infinite;
+}
+.nexus-orb-1 {
+  width: 340px; height: 340px;
+  background: radial-gradient(circle, color-mix(in oklab, var(--primary) 30%, transparent), transparent 70%);
+  top: -120px; left: -80px;
+  animation-delay: 0s;
+}
+.nexus-orb-2 {
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, color-mix(in oklab, var(--subj-chemistry) 24%, transparent), transparent 70%);
+  bottom: -110px; right: -60px;
+  animation-delay: -5s;
+}
+.nexus-orb-3 {
+  width: 240px; height: 240px;
+  background: radial-gradient(circle, color-mix(in oklab, var(--subj-mathematics) 20%, transparent), transparent 70%);
+  top: 30%; right: 18%;
+  animation-delay: -9s;
+}
+@keyframes nexus-orb-float {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(18px, -24px, 0) scale(1.06); }
+}
+
+/* shimmer for loading states (apply alongside Skeleton) */
+.nexus-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.nexus-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--foreground) 7%, transparent), transparent);
+  animation: nexus-shimmer-sweep 1.8s infinite;
+}
+@keyframes nexus-shimmer-sweep {
+  100% { transform: translateX(100%); }
+}
+
+/* unread badge pulse (chat) */
+.nexus-pulse {
+  animation: nexus-pulse-soft 2.4s ease-in-out infinite;
+}
+@keyframes nexus-pulse-soft {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--primary) 45%, transparent); }
+  50% { box-shadow: 0 0 0 5px color-mix(in oklab, var(--primary) 0%, transparent); }
+}
+
+/* --- Elevation system (2.0) --- */
+.surface {
+  background: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+}
+.surface-hover {
+  transition: transform .2s cubic-bezier(.2,.8,.2,1), border-color .2s, box-shadow .2s;
+}
+.surface-hover:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in oklab, var(--primary) 35%, var(--border));
+  box-shadow: var(--shadow-pop);
+}
+
+/* glow accent for primary CTAs */
+.glow-primary {
+  box-shadow: 0 0 24px -6px var(--primary);
+}
+.glow-primary:hover {
+  box-shadow: 0 0 28px -4px var(--primary);
+}
+
+/* --- Sidebar shell helpers --- */
+.nx-sidebar-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  border-radius: calc(var(--radius) - 2px);
+  padding: 0.5rem 0.625rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--muted-foreground);
+  transition: color .15s ease, background-color .15s ease;
+  min-height: 2.25rem;
+}
+.nx-sidebar-item:hover {
+  color: var(--foreground);
+  background: color-mix(in oklab, var(--foreground) 5%, transparent);
+}
+.nx-sidebar-item[data-active="true"] {
+  color: var(--primary);
+  font-weight: 600;
+  background: color-mix(in oklab, var(--primary) 10%, transparent);
+}
+.nx-sidebar-item[data-active="true"]::before {
+  content: '';
+  position: absolute;
+  left: -0.625rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 1.1rem;
+  border-radius: 9999px;
+  background: var(--primary);
+}
+.nx-sidebar-label {
+  padding: 0.875rem 0.625rem 0.25rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: color-mix(in oklab, var(--muted-foreground) 80%, transparent);
+}
+
+/* --- Animated ambience layer for the shell ---
+   CSS-only, fixed, pointer-events-none, very low opacity; drifts slowly.
+   Reduced-motion users get a static layer via the media query below. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(42rem 30rem at 10% -6%, color-mix(in oklab, var(--primary) 5%, transparent), transparent 62%),
+    radial-gradient(38rem 26rem at 92% 10%, color-mix(in oklab, var(--subj-chemistry) 3.5%, transparent), transparent 62%),
+    radial-gradient(46rem 32rem at 55% 112%, color-mix(in oklab, var(--subj-mathematics) 3%, transparent), transparent 62%);
+  animation: aurora-drift 28s ease-in-out infinite alternate;
+  will-change: transform;
+}
+.dark body::before {
+  background:
+    radial-gradient(42rem 30rem at 10% -6%, color-mix(in oklab, var(--primary) 6.5%, transparent), transparent 62%),
+    radial-gradient(38rem 26rem at 92% 10%, color-mix(in oklab, var(--subj-chemistry) 4.5%, transparent), transparent 62%),
+    radial-gradient(46rem 32rem at 55% 112%, color-mix(in oklab, var(--subj-mathematics) 3.5%, transparent), transparent 62%);
+}
+@keyframes aurora-drift {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-1.4%, 1.4%, 0) scale(1.04) rotate(0.4deg); }
+  100% { transform: translate3d(1.4%, -1%, 0) scale(1.02) rotate(-0.4deg); }
+}
+
+/* accessibility: honour reduced motion everywhere */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html { scroll-behavior: auto; }
+  /* ambience layer becomes a static wash */
+  body::before { animation: none !important; }
+}
