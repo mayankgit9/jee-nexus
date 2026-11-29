@@ -4,7 +4,7 @@
 # Called by the cron lane runner; each invocation handles up to 2 figures
 # within its timeout budget. Progress is resumable via done2.txt/failed2.txt.
 cd /home/z/my-project || exit 0
-export SUPABASE_PAT="${SUPABASE_PAT:-sbp_fc15bae178f48989df669f8854756e918c786263}"
+export SUPABASE_PAT="${SUPABASE_PAT:-${SUPABASE_PAT}}"
 
 DONE="scripts/svg_remake/done2.txt"
 FAIL="scripts/svg_remake/failed2.txt"
