@@ -1,0 +1,287 @@
+'use client'
+
+// JEE NEXUS — AI Doubt Solver chat (session 16).
+// A dedicated tutor conversation inside the Community section. History is
+// client-side (localStorage) — the /api/ai-chat route is stateless.
+
+import { useEffect, useRef, useState } from 'react'
+import { Bot, Send, Sparkles, Trash2, User, Loader2, AlertTriangle } from 'lucide-react'
+import { MathText } from '@/components/MathText'
+import { Button } from '@/components/ui/button'
+import { useToast } from '@/hooks/use-toast'
+import { cn } from '@/lib/utils'
+
+const HISTORY_KEY = 'jee_ai_tutor_history_v1'
+const MAX_HISTORY = 60
+
+interface TutorTurn {
+  role: 'user' | 'assistant'
+  content: string
+}
+
+/** Fetch the streamed tutor reply (text/plain chunk stream). */
+async function fetchTutorReply(history: TutorTurn[], onDelta: (partial: string) => void): Promise<string> {
+  const res = await fetch('/api/ai-chat', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ messages: history.slice(-20).map((t) => ({ role: t.role, content: t.content })) }),
+  })
+  const contentType = res.headers.get('content-type') ?? ''
+  if (!res.ok) {
+    const data = await res.json().catch(() => ({}))
+    throw new Error(data?.error ?? `Request failed (${res.status})`)
+  }
+  if (!res.body || !contentType.includes('text/plain')) {
+    // non-streaming JSON fallback
+    const data = await res.json().catch(() => ({}))
+    return String(data.reply ?? '')
+  }
+  const reader = res.body.getReader()
+  const decoder = new TextDecoder()
+  let full = ''
+  for (;;) {
+    const { done, value } = await reader.read()
+    if (done) break
+    const delta = decoder.decode(value, { stream: true })
+    if (delta) {
+      full += delta
+      onDelta(full)
+    }
+  }
+  return full
+}
+
+const STARTERS = [
+  'Explain rotational inertia with a JEE-level example',
+  'Why does the hybridisation of NH3 differ from BF3?',
+  'Give me a 5-step method for definite-integral area questions',
+  'Common mistakes in thermodynamics first-law problems?',
+]
+
+function loadHistory(): TutorTurn[] {
+  try {
+    const raw = localStorage.getItem(HISTORY_KEY)
+    const arr = raw ? JSON.parse(raw) : []
+    return Array.isArray(arr) ? arr.filter((t) => t && typeof t.content === 'string') : []
+  } catch {
+    return []
+  }
+}
+
+export function AiTutorChat({ onBack }: { onBack: () => void }) {
+  const { toast } = useToast()
+  const [turns, setTurns] = useState<TutorTurn[]>([])
+  const [draft, setDraft] = useState('')
+  const [sending, setSending] = useState(false)
+  /** partial assistant text while streaming (null = not streaming) */
+  const [streamingReply, setStreamingReply] = useState<string | null>(null)
+  const listRef = useRef<HTMLDivElement | null>(null)
+  const composerRef = useRef<HTMLTextAreaElement | null>(null)
+  const [available, setAvailable] = useState<boolean | null>(null)
+
+  useEffect(() => {
+    setTurns(loadHistory())
+    fetch('/api/ai-chat')
+      .then((r) => r.json())
+      .then((d) => setAvailable(Boolean(d?.available)))
+      .catch(() => setAvailable(false))
+  }, [])
+
+  useEffect(() => {
+    const el = listRef.current
+    if (el) el.scrollTop = el.scrollHeight
+  }, [turns, sending, streamingReply])
+
+  const persist = (next: TutorTurn[]) => {
+    setTurns(next)
+    try {
+      localStorage.setItem(HISTORY_KEY, JSON.stringify(next.slice(-MAX_HISTORY)))
+    } catch { /* storage full/blocked — session-only fallback */ }
+  }
+
+  const send = async (text?: string) => {
+    const content = (text ?? draft).trim()
+    if (!content || sending) return
+    const next = [...turns, { role: 'user' as const, content }]
+    persist(next)
+    setDraft('')
+    setSending(true)
+    // live-updating assistant bubble while tokens stream in
+    setStreamingReply('')
+    try {
+      const reply = await fetchTutorReply(next, (partial) => setStreamingReply(partial))
+      setStreamingReply(null)
+      persist([...next, { role: 'assistant', content: reply }])
+    } catch (e) {
+      setStreamingReply(null)
+      toast({ title: 'Tutor unavailable', description: (e as Error).message, variant: 'destructive' })
+    } finally {
+      setSending(false)
+      composerRef.current?.focus()
+    }
+  }
+
+  const clearAll = () => {
+    persist([])
+    toast({ title: 'Conversation cleared' })
+  }
+
+  return (
+    <div className="flex h-full min-h-0 flex-col">
+      {/* header */}
+      <header className="flex items-center gap-3 border-b px-3 py-2.5 sm:px-4">
+        <button
+          type="button"
+          onClick={onBack}
+          className="rounded-lg p-1.5 text-muted-foreground hover:bg-muted md:hidden"
+          aria-label="Back to conversations"
+        >
+          <Send className="h-5 w-5 rotate-180" />
+        </button>
+        <span className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-violet-400/90 to-fuchsia-500/90 text-foreground dark:from-violet-600/90 dark:to-fuchsia-700/90">
+          <Bot className="h-4 w-4" />
+          <span className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full bg-violet-500 ring-2 ring-card dark:bg-violet-400" title="AI tutor" />
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className="truncate text-sm font-semibold">AI Doubt Solver</p>
+          <p className="truncate text-xs text-muted-foreground">
+            {available === false
+              ? 'Temporarily offline'
+              : 'Expert JEE Main tutor — physics, chemistry, maths'}
+          </p>
+        </div>
+        {turns.length > 0 && (
+          <Button variant="ghost" size="sm" onClick={clearAll} className="gap-1.5 text-muted-foreground">
+            <Trash2 className="h-3.5 w-3.5" /> <span className="hidden sm:inline">Clear</span>
+          </Button>
+        )}
+      </header>
+
+      {/* messages */}
+      <div ref={listRef} className="min-h-0 flex-1 space-y-4 overflow-y-auto p-4">
+        {available === false && (
+          <div className="mx-auto flex max-w-md items-start gap-2 rounded-xl border border-amber-400/30 bg-amber-500/10 p-3 text-xs text-amber-700 dark:text-amber-300">
+            <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+            <p>The tutor service is being configured. Your conversation is saved locally and will work once it&apos;s back.</p>
+          </div>
+        )}
+        {turns.length === 0 && (
+          <div className="flex h-full flex-col items-center justify-center gap-4 p-6 text-center">
+            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-violet-500/10">
+              <Sparkles className="h-7 w-7 text-violet-500 dark:text-violet-400" />
+            </div>
+            <div>
+              <p className="font-semibold">Ask anything about JEE Main</p>
+              <p className="mx-auto mt-1 max-w-sm text-sm text-muted-foreground">
+                Step-by-step solutions, concept explanations, mistake analysis — with proper math rendering.
+              </p>
+            </div>
+            <div className="grid w-full max-w-md gap-2 sm:grid-cols-2">
+              {STARTERS.map((s) => (
+                <button
+                  key={s}
+                  type="button"
+                  onClick={() => void send(s)}
+                  className="rounded-xl border border-border bg-background/60 p-3 text-left text-xs transition-colors hover:border-violet-400/50 hover:bg-violet-500/5"
+                >
+                  {s}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+        {turns.map((t, i) => (
+          <div key={i} className={cn('flex w-full gap-2.5', t.role === 'user' ? 'justify-end' : 'justify-start')}>
+            {t.role === 'assistant' && (
+              <span className="mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-violet-500/15 text-violet-600 dark:text-violet-300">
+                <Bot className="h-3.5 w-3.5" />
+              </span>
+            )}
+            <div
+              className={cn(
+                'max-w-[85%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed sm:max-w-[75%]',
+                t.role === 'user'
+                  ? 'rounded-br-md bg-primary text-primary-foreground'
+                  : 'rounded-bl-md border bg-background'
+              )}
+            >
+              {t.role === 'user' ? (
+                <p className="whitespace-pre-wrap break-words">{t.content}</p>
+              ) : (
+                <MathText text={t.content} className="[&>*:first-child]:mt-0 [&>*:last-child]:mb-0" />
+              )}
+            </div>
+            {t.role === 'user' && (
+              <span className="mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary/15 text-primary">
+                <User className="h-3.5 w-3.5" />
+              </span>
+            )}
+          </div>
+        ))}
+        {sending && streamingReply !== null && (
+          <div className="flex gap-2.5">
+            <span className="mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-violet-500/15 text-violet-600 dark:text-violet-300">
+              <Bot className="h-3.5 w-3.5" />
+            </span>
+            <div className="max-w-[85%] rounded-2xl rounded-bl-md border bg-background px-3.5 py-2.5 text-sm leading-relaxed sm:max-w-[75%]">
+              {streamingReply.trim()
+                ? <MathText text={streamingReply} className="[&>*:first-child]:mt-0 [&>*:last-child]:mb-0" />
+                : (
+                  <span className="flex items-center gap-1.5 py-1">
+                    <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-muted-foreground/60 [animation-delay:0ms]" />
+                    <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-muted-foreground/60 [animation-delay:150ms]" />
+                    <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-muted-foreground/60 [animation-delay:300ms]" />
+                  </span>
+                )}
+            </div>
+          </div>
+        )}
+        {sending && streamingReply === null && (
+          <div className="flex gap-2.5">
+            <span className="mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-violet-500/15 text-violet-600 dark:text-violet-300">
+              <Bot className="h-3.5 w-3.5" />
+            </span>
+            <div className="flex items-center gap-1.5 rounded-2xl rounded-bl-md border bg-background px-4 py-3">
+              <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-muted-foreground/60 [animation-delay:0ms]" />
+              <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-muted-foreground/60 [animation-delay:150ms]" />
+              <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-muted-foreground/60 [animation-delay:300ms]" />
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* composer */}
+      <div className="border-t p-3">
+        <div className="flex items-end gap-2">
+          <textarea
+            ref={composerRef}
+            value={draft}
+            onChange={(e) => setDraft(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault()
+                void send()
+              }
+            }}
+            rows={Math.min(4, draft.split('\n').length)}
+            placeholder="Ask a doubt — e.g. why is angular momentum conserved here?"
+            className="max-h-28 min-h-[42px] flex-1 resize-none rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm outline-none transition-colors placeholder:text-muted-foreground/70 focus:border-violet-400/60"
+            aria-label="Message the AI tutor"
+          />
+          <Button
+            onClick={() => void send()}
+            disabled={sending || !draft.trim()}
+            size="icon"
+            className="h-[42px] w-[42px] shrink-0 rounded-xl bg-violet-600 hover:bg-violet-500 dark:bg-violet-500 dark:hover:bg-violet-400"
+            aria-label="Send message"
+          >
+            {sending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
+          </Button>
+        </div>
+        <p className="mt-1.5 text-center text-[11px] text-muted-foreground">
+          AI-generated explanations — verify against your textbooks. History stays on this device.
+        </p>
+      </div>
+    </div>
+  )
+}

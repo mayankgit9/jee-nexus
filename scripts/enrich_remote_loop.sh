@@ -4,7 +4,7 @@
 # Each cycle processes a bounded batch (checkpoint prevents rework).
 # Logs: scripts/enrich_remote_loop.log
 
-cd /tmp/jee-live || exit 1
+cd /home/z/my-project || exit 1
 
 export JEE_ADMIN_USER="${JEE_ADMIN_USER:-session16admin}"
 export JEE_ADMIN_PASS="${JEE_ADMIN_PASS:-Session16#Admin}"

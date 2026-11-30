@@ -24,9 +24,12 @@
   // (see src/lib/db.ts). db.ts prefers this binding when present.
   // Fallback if the config is ever deleted: the DATABASE_URL worker secret
   // (direct TCP; requires Supabase SSL enforcement OFF) — see db.ts.
+  // Workers AI — powers the AI Doubt Solver chat (GLM via the AI binding,
+  // no credentials exposed; sandbox z-ai endpoint is unreachable from Workers).
+  "ai": { "binding": "AI" },
   "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "0c3c964027f94d12b2bfb56a9534dac8" }],
   "vars": {
-    "ADMIN_EMAILS": "admin@jee-nexus.dev"
+    "ADMIN_EMAILS": "admin@jee-nexus.dev,mayankgit9@gmail.com,session16@jee-nexus.dev"
   },
   "observability": {
     "enabled": true

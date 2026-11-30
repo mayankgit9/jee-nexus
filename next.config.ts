@@ -1,14 +1,13 @@
 import type { NextConfig } from "next";
 
-// Sandbox-preview proxy: when running `next dev` WITHOUT a Postgres
-// DATABASE_URL (the sandbox injects a stale SQLite pointer the app ignores),
-// proxy every /api/* request to the production worker so the preview panel
-// mirrors the live site with real data. Never active in production builds
-// (NODE_ENV=production) or when a real Postgres URL is configured.
+// Sandbox-preview proxy: when there is no Postgres DATABASE_URL (the sandbox
+// injects a stale SQLite pointer the app ignores), proxy every /api/* request
+// to the production worker so the preview mirrors the live site with real
+// data — in dev AND in the low-memory standalone production preview server.
+// On the deployed worker DATABASE_URL is always a postgres URL, so the
+// rewrites are never active in production there.
 const LIVE_API = "https://jee-nexus-app.jee-nexus.workers.dev";
-const useLiveApiProxy =
-  process.env.NODE_ENV === "development" &&
-  !(process.env.DATABASE_URL ?? "").startsWith("postgres");
+const useLiveApiProxy = !(process.env.DATABASE_URL ?? "").startsWith("postgres");
 
 const nextConfig: NextConfig = {
   output: "standalone",

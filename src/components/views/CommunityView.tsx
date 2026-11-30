@@ -16,7 +16,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { motion } from 'framer-motion'
 import {
-  ArrowDown, ArrowDownToLine, ArrowLeft, ArrowUpRight, Atom, Ban, Check, CheckCheck, Copy, CornerUpLeft, FileText, FlaskConical, Globe2,
+  ArrowDown, ArrowDownToLine, ArrowLeft, ArrowUpRight, Atom, Ban, Bot, Check, CheckCheck, Copy, CornerUpLeft, FileText, FlaskConical, Globe2,
   Hash, Loader2, LogIn, MessageSquare, MessageSquarePlus, MessagesSquare, Pencil, RefreshCw, Search, Send, Share2, Sigma, Smile,
   Trash2, Trophy, UserPlus, Users, X, type LucideIcon,
 } from 'lucide-react'
@@ -28,6 +28,7 @@ import { useToast } from '@/hooks/use-toast'
 import type { SessionUser } from '@/lib/types'
 import { api, navigate, SUBJECT_COLORS } from '@/lib/client'
 import { cn } from '@/lib/utils'
+import { AiTutorChat } from '@/components/chat/AiTutorChat'
 
 // ---------------------------------------------------------------- types
 
@@ -112,6 +113,8 @@ type Filter = 'all' | 'dm' | 'group'
 const LOBBY_ID = 'lobby'
 /** identity line shown in the lobby header + pinned sidebar card */
 const LOBBY_TAGLINE = 'General Chat — open to everyone'
+/** Pinned pseudo-conversation id for the AI Doubt Solver. */
+const AI_TUTOR_ID = 'ai-tutor'
 /** localStorage key for the guest display name in the lobby */
 const GUEST_NAME_KEY = 'jee_lobby_guest_name'
 
@@ -573,6 +576,20 @@ export function CommunityView({
     [loggedIn]
   )
 
+  /** open the AI tutor — clears conversation state so no chat polling runs */
+  const openAiTutor = useCallback(() => {
+    setActiveId(AI_TUTOR_ID)
+    setMessages([])
+    setMeta(null)
+    setTyping([])
+    setMessagesError(null)
+    setMessagesLoading(false)
+    setReplyTo(null)
+    setConfirmDelete(null)
+    setMention(null)
+    initialLoadDone.current = true
+  }, [])
+
   /** open a conversation: load latest page + mark read */
   const openConversation = useCallback(
     async (id: string) => {
@@ -684,7 +701,7 @@ export function CommunityView({
 
   /** incremental poll for the open conversation — messages + typing + presence + tombstones */
   const pollNew = useCallback(async () => {
-    if (!activeId || !messages.length) return
+    if (!activeId || activeId === AI_TUTOR_ID || !messages.length) return
     const last = messages[messages.length - 1]
     try {
       const r = await api<{
@@ -1324,6 +1341,34 @@ export function CommunityView({
               </span>
             </motion.button>
 
+            {/* ------------- pinned AI Doubt Solver (always second) ------------- */}
+            <motion.button
+              type="button"
+              initial={{ opacity: 0, y: 4 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.2, delay: 0.05 }}
+              whileTap={{ scale: 0.98 }}
+              onClick={() => openAiTutor()}
+              className={cn(
+                'mb-2 flex w-full items-center gap-3 rounded-xl border px-2.5 py-2.5 text-left transition-all hover:-translate-y-px',
+                activeId === AI_TUTOR_ID
+                  ? 'border-violet-400/60 bg-violet-500/10'
+                  : 'border-violet-400/25 bg-violet-500/[0.06] hover:border-violet-400/50'
+              )}
+              aria-label="Open the AI Doubt Solver"
+            >
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-violet-400/90 to-fuchsia-500/90 text-foreground dark:from-violet-600/90 dark:to-fuchsia-700/90">
+                <Bot className="h-[18px] w-[18px]" />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="flex min-w-0 items-center gap-1.5 text-sm font-semibold">
+                  <span className="truncate">AI Doubt Solver</span>
+                  <span className="h-2 w-2 shrink-0 rounded-full bg-violet-500 shadow-[0_0_0_2px_var(--card)] dark:bg-violet-400" title="AI tutor" aria-label="AI tutor" />
+                </span>
+                <span className="mt-0.5 block truncate text-xs text-violet-700 dark:text-violet-400">Step-by-step JEE tutor — ask anything</span>
+              </span>
+            </motion.button>
+
             {loggedIn ? (
               searchQ.trim().length >= 2 ? (
               /* ------------------------- message search results */
@@ -1493,7 +1538,9 @@ export function CommunityView({
 
         {/* ------------------------------------------------ chat pane */}
         <section className={cn('relative min-h-0 min-w-0 flex-col md:flex', activeId ? 'flex' : 'hidden')}>
-          {!activeId ? (
+          {activeId === AI_TUTOR_ID ? (
+            <AiTutorChat onBack={() => setActiveId(null)} />
+          ) : !activeId ? (
             <div className="flex h-full flex-col items-center justify-center gap-3 p-8 text-center">
               <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10">
                 <MessageSquare className="h-7 w-7 text-primary" />
