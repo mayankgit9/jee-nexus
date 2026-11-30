@@ -5,12 +5,58 @@ import type { Prisma, VerificationStatus } from '@prisma/client'
 
 /**
  * GET /api/admin/questions — list with filters + pagination (admin only).
+ *   ?id=<questionId> — full single-question fetch (options + answers + solution
+ *   body) for the remote enrichment pipeline (sandbox script → admin API).
  * PATCH /api/admin/questions — edit question fields / verify / reject.
  */
 export async function GET(req: NextRequest) {
   try {
     await requireAdmin()
     const sp = req.nextUrl.searchParams
+
+    // ---- single-question mode: everything the enrichment prompt needs ----
+    const byId = sp.get('id')
+    if (byId) {
+      const q = await db.question.findUnique({
+        where: { id: byId },
+        include: {
+          subject: { select: { key: true, name: true } },
+          chapter: { select: { name: true } },
+          options: { orderBy: { idx: 'asc' } },
+          solution: true,
+        },
+      })
+      if (!q) throw new HttpError(404, 'Question not found')
+      return Response.json({
+        question: {
+          id: q.id,
+          publicId: q.publicId,
+          subject: q.subject.name,
+          subjectKey: q.subject.key,
+          chapter: q.chapter.name,
+          type: q.type,
+          text: q.text,
+          options: q.options.map((o) => ({ idx: o.idx, text: o.text, isCorrect: o.isCorrect })),
+          correctOptions: q.correctOptions,
+          numericalAnswer: q.numericalAnswer,
+          numericalTolerance: q.numericalTolerance,
+          sourceExam: q.sourceExam,
+          sourceYear: q.sourceYear,
+          sourceShift: q.sourceShift,
+          solution: q.solution
+            ? {
+                id: q.solution.id,
+                keyConcept: q.solution.keyConcept,
+                formulas: q.solution.formulas,
+                body: q.solution.body,
+                commonMistakes: q.solution.commonMistakes,
+                verification: q.solution.verification,
+              }
+            : null,
+        },
+      })
+    }
+
     const page = Math.max(1, Number(sp.get('page') ?? 1))
     const status = sp.get('status') ?? undefined
     const search = sp.get('search') ?? undefined
