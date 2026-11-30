@@ -2,7 +2,7 @@
 
 // JEE NEXUS — mock test hub: exam list, custom test builder (Part F), attempt history
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
-import { ClipboardList, AlertTriangle, Plus, History, RotateCcw, Save, Trash2, Upload } from 'lucide-react'
+import { ClipboardList, AlertTriangle, Plus, History, RotateCcw, Save, Trash2, Upload, Library, Loader2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
@@ -35,6 +35,14 @@ interface TaxonomySubject {
   key: SubjectKey
   name: string
   chapters: { key: string; name: string; unit: string | null; questionCount: number }[]
+}
+
+/** One original paper available as a mock test (GET /api/exam/pyq-papers). */
+interface PyqPaper {
+  year: number
+  shift: string
+  total: number
+  subjects: Record<string, number>
 }
 
 // ---------- Custom Test Builder (Part F) ----------
@@ -96,6 +104,112 @@ function BuilderChip({ active, onClick, children }: { active: boolean; onClick: 
     >
       {children}
     </button>
+  )
+}
+
+// ---------- Previous Year Papers as mock tests (user request) ----------
+const SUBJECT_SPLIT: { key: SubjectKey; label: string }[] = [
+  { key: 'physics', label: 'P' },
+  { key: 'chemistry', label: 'C' },
+  { key: 'mathematics', label: 'M' },
+]
+
+/** Card for one original paper: shift, authentic question count, subject split, CTA. */
+function PaperCard({ paper, busy, onTake }: { paper: PyqPaper; busy: boolean; onTake: () => void }) {
+  return (
+    <Card className="transition-colors hover:border-primary/40">
+      <CardContent className="flex flex-col gap-3 p-4">
+        <div className="flex items-start justify-between gap-2">
+          <div>
+            <h4 className="font-semibold leading-tight">{paper.shift}</h4>
+            <p className="mt-0.5 text-xs text-muted-foreground">JEE Main {paper.year} · original paper</p>
+          </div>
+          <Badge variant="outline" className="shrink-0 border-primary/30 text-primary">PYQ</Badge>
+        </div>
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
+          <span className="font-medium text-foreground">{paper.total} questions</span>
+          <span aria-hidden>·</span>
+          {SUBJECT_SPLIT.map((s) => (
+            <span key={s.key}>{s.label} {paper.subjects[s.key] ?? 0}</span>
+          ))}
+          <span aria-hidden>·</span>
+          <span>180 min</span>
+        </div>
+        <Button size="sm" className="w-full" onClick={onTake} disabled={busy}>
+          {busy ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Preparing paper…</> : 'Take as Mock Test'}
+        </Button>
+      </CardContent>
+    </Card>
+  )
+}
+
+/** Section listing every original year+shift paper as a startable mock test. */
+function PyqPapersSection({ loggedIn, onTakePaper, startingKey }: {
+  loggedIn: boolean
+  onTakePaper: (paper: PyqPaper) => void
+  startingKey: string | null
+}) {
+  const papersApi = useApi<{ papers: PyqPaper[] }>('/api/exam/pyq-papers')
+  const [year, setYear] = useState<number | null>(null)
+
+  const papers = papersApi.data?.papers ?? []
+  const years = useMemo(() => [...new Set(papers.map((p) => p.year))].sort((a, b) => b - a), [papers])
+  // derived default: newest year until the user picks one (no effect needed)
+  const activeYear = year ?? years[0] ?? null
+  const visible = papers.filter((p) => p.year === activeYear)
+
+  return (
+    <section aria-labelledby="pyq-papers-title" className="rounded-xl border border-border bg-card/60 p-4 sm:p-5">
+      <div className="mb-1 flex items-center gap-2">
+        <Library className="h-5 w-5 text-primary" />
+        <h2 id="pyq-papers-title" className="text-lg font-semibold">Previous Year Papers</h2>
+        <Badge variant="secondary" className="ml-1">as mock tests</Badge>
+      </div>
+      <p className="mb-4 text-sm text-muted-foreground">
+        Sit the original JEE Main question papers — every shift, exact questions, authentic order, NTA marking and timer.
+      </p>
+
+      {papersApi.loading && <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3"><Skeleton className="h-36" /><Skeleton className="h-36" /><Skeleton className="h-36" /></div>}
+      {papersApi.error && <p className="text-sm text-rose-600 dark:text-rose-400">{papersApi.error}</p>}
+
+      {papers.length > 0 && (
+        <>
+          <div className="mb-4 flex flex-wrap gap-1.5" role="tablist" aria-label="Paper year">
+            {years.map((y) => (
+              <button
+                key={y}
+                type="button"
+                role="tab"
+                aria-selected={y === activeYear}
+                onClick={() => setYear(y)}
+                className={cn(
+                  'rounded-full border px-3 py-1.5 text-sm font-semibold transition-colors',
+                  y === activeYear
+                    ? 'border-primary bg-primary text-primary-foreground'
+                    : 'border-border text-muted-foreground hover:border-primary/40 hover:text-foreground'
+                )}
+              >
+                {y}
+              </button>
+            ))}
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {visible.map((p) => (
+              <PaperCard
+                key={`${p.year}-${p.shift}`}
+                paper={p}
+                busy={startingKey === `${p.year}::${p.shift}`}
+                onTake={() => onTakePaper(p)}
+              />
+            ))}
+          </div>
+          {!loggedIn && <p className="mt-3 text-xs text-muted-foreground">Sign in to start a paper — attempts are saved to your account.</p>}
+        </>
+      )}
+      {papersApi.data && papers.length === 0 && (
+        <p className="text-sm text-muted-foreground">No papers available yet.</p>
+      )}
+    </section>
   )
 }
 
@@ -176,6 +290,9 @@ function ExamListView({ list, history, loggedIn, onStart, onOpenResult, onRequir
   const [warnings, setWarnings] = useState<string[]>([])
   const [generatingFull, setGeneratingFull] = useState(false)
 
+  // previous-year-paper state: which paper is being materialised right now
+  const [startingPaperKey, setStartingPaperKey] = useState<string | null>(null)
+
   // saved-configuration actions
   const [saveName, setSaveName] = useState('')
   const [showSaveInput, setShowSaveInput] = useState(false)
@@ -211,6 +328,28 @@ function ExamListView({ list, history, loggedIn, onStart, onOpenResult, onRequir
   const exams = list.data?.exams ?? []
   const hasDefault = exams.some((e) => e.kind === 'full_length')
   const allSubjects = ctSubjects.length === 0 || ctSubjects.length === SUBJECT_CHIPS.length
+
+  /** Materialise an original paper as an Exam, then start it through the normal flow. */
+  const takePaper = async (paper: PyqPaper) => {
+    if (!loggedIn) { onRequireAuth(); return }
+    const key = `${paper.year}::${paper.shift}`
+    setStartingPaperKey(key)
+    try {
+      const r = await api<{ examId: string; questionCount: number }>('/api/exam/pyq-paper', {
+        year: paper.year,
+        shift: paper.shift,
+      })
+      toast({
+        title: `JEE Main ${paper.year} ${paper.shift} ready`,
+        description: `${r.questionCount} original questions · 180 minutes · +4/−1 NTA marking.`,
+      })
+      onStart(r.examId)
+    } catch (e) {
+      toast({ title: 'Could not open paper', description: (e as Error).message, variant: 'destructive' })
+    } finally {
+      setStartingPaperKey(null)
+    }
+  }
 
   const toggleSubject = (k: SubjectKey) =>
     setCtSubjects((ss) => (ss.includes(k) ? ss.filter((x) => x !== k) : [...ss, k]))
@@ -344,6 +483,11 @@ function ExamListView({ list, history, loggedIn, onStart, onOpenResult, onRequir
           {warnings.map((w, i) => <p key={i}><AlertTriangle className="mr-1.5 inline h-3.5 w-3.5" />{w}</p>)}
         </div>
       )}
+
+      {/* Previous Year Papers — original papers as mock tests (user request) */}
+      <div className="mb-8">
+        <PyqPapersSection loggedIn={loggedIn} onTakePaper={takePaper} startingKey={startingPaperKey} />
+      </div>
 
       {list.loading && <div className="space-y-3"><Skeleton className="h-28" /><Skeleton className="h-28" /></div>}
       {list.error && <p className="text-sm text-rose-600 dark:text-rose-400">{list.error}</p>}

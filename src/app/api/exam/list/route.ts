@@ -10,7 +10,7 @@ export async function GET() {
   try {
     await ensureDefaultPatterns()
     const exams = await db.exam.findMany({
-      where: { isPublished: true },
+      where: { isPublished: true, kind: { not: 'pyq_paper' } }, // PYQ papers live in their own dedicated section
       include: {
         pattern: true,
         _count: { select: { examQuestions: true, attempts: true } },
