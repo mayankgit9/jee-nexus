@@ -6,6 +6,38 @@ Legend: ✅ done · 🔄 in progress · ⏳ not started · 🚫 blocked
 
 ---
 
+## 2026-12-01 — SESSION 19 · 2019 PHYSICS CORPUS FINALIZED LIVE (462 q); PARALLEL AGENT FLEET FOR C/M
+
+### 2019 Physics — canonical set live (user priority #1)
+- Recovered the 8 questions whose VLM batch calls failed (JSON parse errors) by
+  hand-authoring them from the PDF text layer (scripts/pyq-pipeline/
+  hand_author_2019_physics.py): typed text, printed-answer fidelity, expanded
+  step-by-step solutions, diagram crops attached (incl. the graph-options
+  question PYQ19-0112-M-P-23 — option markers' PDF coordinates verified
+  against the detector crop boxes before mapping options (1)-(4) to crops).
+- Rebuild: 480 records -> 462 imported (18 bonus dropped, 0 bad options left);
+  answer-order verification: 230 ok / 5 remapped; PDF answer key authoritative
+  (1 mismatch, PDF wins).
+- Live reconciliation: stale first-pass import (461) deleted via admin bulk
+  DELETE (sourceYear 2019), canonical 462 re-imported in <=50-question chunks
+  (isolate 503/1101/1102 flapping after heavy DELETE — chunked imports +
+  isolate recycling recover it; final overview: 2019 physics = 462).
+- All 344 referenced diagram crops verified on disk AND serving live (200s);
+  no deploy needed (session-18 worker already carries them).
+- Spot-checked live: graph-options q (6 images, correct=[1]), He+ ionization
+  (13.60 eV), Ne-20 fission (11.9 MeV supplied) — all correct.
+
+### Parallel agent fleet (user direction: "use multiple agents in parallel")
+- z-ai VLM API is hard-throttled account-wide (instant 429s on every model,
+  incl. text) -> transcription engine switched to LLM hand-authoring agents:
+  each agent transcribes a disjoint pid chunk from the locate records (PDF
+  text layer) + figure manifests, writing the same schema as the VLM pipeline
+  (build_import.py consumes both identically). Skip-list for genuinely
+  vision-dependent questions -> VLM retry when the quota recovers.
+- Fleet: 2019 chemistry (204 pending) + 2019 mathematics (135 pending) +
+  2020 physics starters; then build/import/commit per subject in the user's
+  order.
+
 ## 2026-12-01 — SESSION 18 · CAREER-POINT CORPUS v2: TYPED QUESTIONS, DIAGRAM-ONLY FIGURES, CBT PRACTICE MODE
 
 ### Why (user direction)
