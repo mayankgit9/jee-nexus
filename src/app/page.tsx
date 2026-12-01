@@ -8,7 +8,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import {
   Home, Dice5, Library, BarChart3, BookMarked, User, LogIn, LogOut, Moon, Sun, Menu, X,
   ClipboardList, ShieldCheck, MessageSquare, MoreHorizontal, Search, Trophy, ChevronDown,
-  RefreshCw, NotebookPen, Sigma, CalendarCheck, ChevronsLeft, ChevronsRight,
+  RefreshCw, NotebookPen, Sigma, CalendarCheck, ChevronsLeft, ChevronsRight, MonitorPlay,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import {
@@ -22,6 +22,7 @@ import {
 import { HomeView } from '@/components/views/HomeView'
 import { PracticeView } from '@/components/views/PracticeView'
 import { PyqView } from '@/components/views/PyqView'
+import { PyqPracticeView } from '@/components/views/PyqPracticeView'
 import { PerformanceView } from '@/components/views/PerformanceView'
 import { BookmarksView } from '@/components/views/BookmarksView'
 import { ProfileView } from '@/components/views/ProfileView'
@@ -57,6 +58,7 @@ const NAV_GROUPS: { label: string; items: { view: string; label: string; icon: t
       { view: 'home', label: 'Home', icon: Home },
       { view: 'practice', label: 'Practice', icon: Dice5 },
       { view: 'pyq', label: 'PYQ Library', icon: Library },
+      { view: 'pyq-practice', label: 'PYQ Practice (CBT)', icon: MonitorPlay },
       { view: 'mock', label: 'Mock Tests', icon: ClipboardList },
     ],
   },
@@ -570,6 +572,16 @@ export default function App() {
                     onRequireAuth={() => navigate('/login')}
                   />
                 )}
+                {view === 'pyq-practice' && (
+                  <PyqPracticeView
+                    key={`pyq-practice-${paramsKey}`}
+                    yearParam={route.params.year}
+                    subjectParam={route.params.subject}
+                    chapterParam={route.params.chapter}
+                    loggedIn={!!user}
+                    onRequireAuth={() => navigate('/login')}
+                  />
+                )}
                 {view === 'performance' && <PerformanceView onRequireAuth={() => navigate('/login')} />}
                 {view === 'bookmarks' && <BookmarksView loggedIn={!!user} onRequireAuth={() => navigate('/login')} />}
                 {view === 'notebook' && <NotebookView />}
@@ -581,7 +593,7 @@ export default function App() {
                 {view === 'community' && <CommunityView user={user} loggedIn={!!user} onRequireAuth={() => navigate('/login')} />}
                 {view === 'leaderboard' && <LeaderboardView user={user} onRequireAuth={() => navigate('/login')} />}
                 {view === 'admin' && <AdminView isAdmin={user?.role === 'admin'} />}
-                {view !== 'home' && view !== 'practice' && view !== 'pyq' && view !== 'mock' && view !== 'performance' && view !== 'bookmarks' && view !== 'login' && view !== 'profile' && view !== 'admin' && view !== 'community' && view !== 'leaderboard' && view !== 'notebook' && view !== 'revision' && view !== 'formulas' && view !== 'study' && (
+                {view !== 'home' && view !== 'practice' && view !== 'pyq' && view !== 'pyq-practice' && view !== 'mock' && view !== 'performance' && view !== 'bookmarks' && view !== 'login' && view !== 'profile' && view !== 'admin' && view !== 'community' && view !== 'leaderboard' && view !== 'notebook' && view !== 'revision' && view !== 'formulas' && view !== 'study' && (
                   <div className="mx-auto max-w-lg rounded-2xl border border-dashed border-border bg-card p-10 text-center shadow-sm">
                     <h2 className="text-lg font-semibold">Page not found</h2>
                     <Button variant="outline" className="mt-4" onClick={() => navigate('/home')}>Go home</Button>

@@ -6,6 +6,80 @@ Legend: ✅ done · 🔄 in progress · ⏳ not started · 🚫 blocked
 
 ---
 
+## 2026-12-01 — SESSION 18 · CAREER-POINT CORPUS v2: TYPED QUESTIONS, DIAGRAM-ONLY FIGURES, CBT PRACTICE MODE
+
+### Why (user direction)
+The session-17 corpus shipped whole-question/whole-solution scan images with
+raw PDF text — the user rejected that: **only diagram images** may appear
+near a question/solution, everything else must be typed, clean and detailed.
+PYQ practice must be **CBT-based (Marks-app style), not a mock test**.
+
+### New pipeline (scripts/pyq-pipeline/, local sandbox — resumable)
+1. `locate.py` — re-derives every Career Point PDF block with per-question
+   page-space rects (identical publicIds to session 17; 2019: 1,410 records,
+   0 sequence anomalies, 16 sessions × 30 Q × 3 subjects).
+2. `scan_render.py` — one merged webp scan per part (question/solution) —
+   VLM input only, never deployed.
+3. `transcribe_batch.mjs` — GLM-4.6V, 3 questions per call (6 images),
+   global request pacer (13–14 s slots + 429 global cooldowns), checkpointed
+   (done.txt/failed.txt). Output per question: clean typed text with
+   LaTeX, options, printed answer, figure bboxes (percent of merged scan),
+   faithful printed-solution transcription + **expanded detailed solution**
+   (keyConcept / formulas / step-by-step body / commonMistakes / verification).
+4. `figures.py` — diagram-only crop extraction: vector-ink clustering with
+   math-rule rejection (fraction bars, radical hooks, dotted leaders),
+   text-coverage filters, label snapping, 3× renders. Career Point PDFs
+   render every text/math run ALSO as an image twin — raster blocks are
+   deliberately ignored; genuine figures are vector drawings.
+5. `build_import.py` — merges locate + transcribe + figures:
+   - answer integrity: option ORDER is verified against the PDF text layer
+     (remapped when the VLM shuffles; unverifiable orders fall back to the
+     VLM's own answer index for self-consistency); the printed PDF answer
+     key is authoritative when the order is verified.
+   - figures are attached only when the VLM's figure report confirms them
+     (count match → detector crops; mismatch → IoU matching, order fallback,
+     VLM-bbox crops rendered from the merged-scan geometry).
+   - chapter classification: fuzzy match vs the old corpus + keyword fallback.
+   - writes `data/questions/pyq<YY>-careerpoint-<subject>.json` (repo backup)
+     + ≤150-question batches.
+6. `upload.py` — posts batches to the live admin import API (agent18 session
+   cookie; Cloudflare WAF 403s python-urllib — UA header required).
+
+### PYQ CBT Practice (new nav destination)
+- `PyqPracticeView` + route `#/pyq-practice/<year>/<subject>`: year grid →
+  subject (+ optional chapter filter + session size) → **NTA-style CBT
+  runner**: sticky exam header (timer, live +4/−1 score, end session),
+  one question at a time with KaTeX text + diagram, A/B/C/D radio rows /
+  numerical input, check-answer → instant feedback banner + full detailed
+  solution inline, question palette with answered/correct/wrong states,
+  session summary (score, accuracy, time, avg per question) + review mode.
+- Reuses the existing /api/questions/random (year+chapter filters) and
+  /api/questions/submit (server-side grading, attempt recording).
+
+### Data state after this session
+- 2019 physics (Career Point): 462 gradeable questions (18 bonus dropped) —
+  typed text, typed options, printed-answer keys, diagram-only figure crops,
+  expanded detailed solutions. Imported live + committed as
+  `data/questions/pyq19-careerpoint-physics.json`.
+- Orphaned session-17 whole-scan images (232 MB) deleted from public/pyq —
+  the DB no longer references any of them.
+
+### Live-verified
+- `agent18` admin session works on the live site; 21-question smoke import
+  inserted cleanly (21/21, 0 rejected).
+- CBT practice flow browser-tested live: year grid → subject → session →
+  select option → check (server-graded) → "Incorrect — −1 mark · correct: C"
+  → detailed solution with KaTeX → palette states → summary. Figure crops
+  serve at /pyq/2019/*.webp (200s).
+
+### Known limits / next
+- VLM transcription throughput is the bottleneck: GLM-4.6V throttles hard
+  (~10/min burst, then 429 global cooldowns). Batched 3× calls keep it
+  ~10 questions/min sustained. 2019 chemistry + mathematics scans/figures
+  are pre-rendered; transcribe next, then 2020–2026 (same pipeline).
+
+---
+
 ## 2026-11-30 (~21:15 IST) — SESSION 16 · NEW ENVIRONMENT, PYQ PAPER MOCKS, AI DOUBT SOLVER, REMOTE ENRICHMENT (16th session)
 
 ### Environment recovery (new sandbox after app deletion)
