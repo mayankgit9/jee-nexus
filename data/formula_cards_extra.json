@@ -1,0 +1,2240 @@
+[
+ {
+  "subject": "physics",
+  "chapterKey": "physics:units-and-measurements",
+  "topic": null,
+  "title": "Dimensional analysis of a derived quantity",
+  "formula": "$[X] = [M^a L^b T^c]$",
+  "explanation": "Every mechanical quantity is a product of powers of M, L, T; equating dimensions on both sides of an equation checks its consistency and derives exponents.",
+  "conditions": "Only valid for equations where all terms have the same dimensions; cannot find dimensionless constants.",
+  "units": "a, b, c are pure numbers",
+  "tags": [
+   "dimensions"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "physics",
+  "chapterKey": "physics:units-and-measurements",
+  "topic": null,
+  "title": "Error propagation for products and quotients",
+  "formula": "$\\dfrac{\\Delta z}{z} = \\dfrac{\\Delta a}{a} + \\dfrac{\\Delta b}{b}$",
+  "explanation": "For $z = a\\cdot b$ or $z = a/b$ the relative errors ADD. For $z = a^n$ the relative error multiplies by n.",
+  "conditions": "Independent random errors; worst-case (maximum) addition.",
+  "units": null,
+  "tags": [
+   "errors"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "physics",
+  "chapterKey": "physics:kinematics",
+  "topic": null,
+  "title": "Second equation of motion",
+  "formula": "$s = ut + \\tfrac{1}{2}at^2$",
+  "explanation": "Displacement under constant acceleration follows from the area under the velocity–time graph (a trapezium with linear slope).",
+  "conditions": "Uniform acceleration along a straight line.",
+  "units": "s in m; u, a in m/s, m/s²; t in s",
+  "tags": [
+   "equations of motion"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "physics",
+  "chapterKey": "physics:kinematics",
+  "topic": null,
+  "title": "Third equation of motion",
+  "formula": "$v^2 = u^2 + 2as$",
+  "explanation": "Eliminating time between the first two equations gives a relation between speeds and displacement — useful when time is not given.",
+  "conditions": "Uniform acceleration only.",
+  "units": null,
+  "tags": [
+   "equations of motion"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "physics",
+  "chapterKey": "physics:kinematics",
+  "topic": null,
+  "title": "Projectile: time of flight, range, max height",
+  "formula": "$T = \\dfrac{2u\\sin\\theta}{g},\\quad R = \\dfrac{u^2\\sin 2\\theta}{g},\\quad H = \\dfrac{u^2\\sin^2\\theta}{2g}$",
+  "explanation": "Resolve the launch velocity; horizontal motion is uniform, vertical motion is uniformly accelerated. Range is maximum at θ = 45°.",
+  "conditions": "Flat ground, no air resistance.",
+  "units": "R, H in m; T in s",
+  "tags": [
+   "projectile"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "physics",
+  "chapterKey": "physics:kinematics",
+  "topic": null,
+  "title": "Relative velocity of approach along a line",
+  "formula": "$v_{rel} = v_A - v_B$",
+  "explanation": "Position of B in A’s frame changes at $v_A - v_B$; collision or meeting conditions follow from relative displacement divided by relative velocity.",
+  "conditions": "One-dimensional motion.",
+  "units": null,
+  "tags": [
+   "relative motion"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "physics",
+  "chapterKey": "physics:laws-of-motion",
+  "topic": null,
+  "title": "Banking of roads (no friction needed)",
+  "formula": "$\\tan\\theta = \\dfrac{v^2}{rg}$",
+  "explanation": "On a banked road the horizontal component of the normal reaction itself provides the centripetal force at this design speed.",
+  "conditions": "Frictionless banking; circular track of radius r.",
+  "units": null,
+  "tags": [
+   "circular motion",
+   "banking"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "physics",
+  "chapterKey": "physics:laws-of-motion",
+  "topic": null,
+  "title": "Maximum speed on a banked road with friction",
+  "formula": "$v_{\\max} = \\sqrt{rg\\,\\dfrac{\\tan\\theta + \\mu}{1 - \\mu\\tan\\theta}}$",
+  "explanation": "Friction acts down the slope at the limiting case; combine with the banking condition for the safe maximum speed.",
+  "conditions": " tyres on the verge of slipping.",
+  "units": null,
+  "tags": [
+   "circular motion",
+   "friction"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "physics",
+  "chapterKey": "physics:laws-of-motion",
+  "topic": null,
+  "title": "Conical pendulum",
+  "formula": "$T = 2\\pi\\sqrt{\\dfrac{L\\cos\\theta}{g}}$",
+  "explanation": "For a bob on a string revolving in a horizontal circle, resolving forces gives the period; note it DECREASES as the cone gets flatter (smaller θ).",
+  "conditions": "String makes angle θ with the vertical; length L.",
+  "units": null,
+  "tags": [
+   "circular motion"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "physics",
+  "chapterKey": "physics:work-energy-power",
+  "topic": null,
+  "title": "Work done by a variable force",
+  "formula": "$W = \\int_{x_1}^{x_2} F(x)\\,dx$",
+  "explanation": "Geometrically the area under the F–x graph; positive when force and displacement have the same sign.",
+  "conditions": "One-dimensional motion; for 3D use the dot-product integral.",
+  "units": "W in joule",
+  "tags": [
+   "work"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "physics",
+  "chapterKey": "physics:work-energy-power",
+  "topic": null,
+  "title": "Spring potential energy",
+  "formula": "$U = \\tfrac{1}{2}kx^2$",
+  "explanation": "Energy stored by stretching or compressing an ideal spring by x from natural length; the force is $F = -kx$ (Hooke’s law).",
+  "conditions": "Ideal (massless, linear) spring.",
+  "units": "U in J; k in N/m",
+  "tags": [
+   "spring",
+   "energy"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "physics",
+  "chapterKey": "physics:rotational-motion",
+  "topic": null,
+  "title": "Parallel axis theorem",
+  "formula": "$I = I_{cm} + Md^2$",
+  "explanation": "Moment of inertia about any axis parallel to one through the centre of mass equals the CM value plus $Md^2$ (d = separation of axes).",
+  "conditions": "Axes must be parallel; d is the perpendicular distance.",
+  "units": "I in kg·m²",
+  "tags": [
+   "moment of inertia"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "physics",
+  "chapterKey": "physics:rotational-motion",
+  "topic": null,
+  "title": "Perpendicular axis theorem",
+  "formula": "$I_z = I_x + I_y$",
+  "explanation": "For a planar (lamina) body, the moment about an axis perpendicular to the plane equals the sum of the moments about two perpendicular in-plane axes through the same point.",
+  "conditions": "Flat (2-D) bodies only.",
+  "units": null,
+  "tags": [
+   "moment of inertia"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "physics",
+  "chapterKey": "physics:rotational-motion",
+  "topic": null,
+  "title": "Rolling without slipping",
+  "formula": "$v_{cm} = \\omega R,\\quad KE_{total} = \\tfrac{1}{2}mv^2\\!\\left(1 + \\dfrac{k^2}{R^2}\\right)$",
+  "explanation": "The contact point is instantaneously at rest; total KE splits into translational plus rotational parts. For a ring k²/R² = 1, disc = 1/2, solid sphere = 2/5.",
+  "conditions": "Pure rolling (no sliding); R = radius, k = radius of gyration.",
+  "units": null,
+  "tags": [
+   "rolling"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "physics",
+  "chapterKey": "physics:rotational-motion",
+  "topic": null,
+  "title": "Acceleration of a body rolling down an incline",
+  "formula": "$a = \\dfrac{g\\sin\\theta}{1 + \\dfrac{k^2}{R^2}}$",
+  "explanation": "A solid sphere (k²/R² = 2/5) beats a disc (1/2), which beats a ring (1) down the same slope — mass and radius cancel out.",
+  "conditions": "Pure rolling, no slipping; friction is static only.",
+  "units": null,
+  "tags": [
+   "rolling",
+   "incline"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "physics",
+  "chapterKey": "physics:gravitation",
+  "topic": null,
+  "title": "Gravitational potential energy",
+  "formula": "$U = -\\dfrac{GMm}{r}$",
+  "explanation": "Negative because the zero is chosen at infinity; the magnitude equals the work needed to separate the masses to infinity.",
+  "conditions": "Point masses or spherically symmetric bodies, r between centres.",
+  "units": "U in joule",
+  "tags": [
+   "gravitation",
+   "energy"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "physics",
+  "chapterKey": "physics:gravitation",
+  "topic": null,
+  "title": "Escape speed",
+  "formula": "$v_e = \\sqrt{\\dfrac{2GM}{R}} = \\sqrt{2gR}$",
+  "explanation": "Minimum launch speed from the surface to reach infinity with zero speed — about 11.2 km/s for Earth, independent of direction (if it clears the planet).",
+  "conditions": "No atmosphere/drag; from the surface of a non-rotating body.",
+  "units": "v in m/s",
+  "tags": [
+   "gravitation"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "physics",
+  "chapterKey": "physics:gravitation",
+  "topic": null,
+  "title": "Kepler’s third law",
+  "formula": "$T^2 \\propto a^3 \\;\\Rightarrow\\; T^2 = \\dfrac{4\\pi^2 a^3}{GM}$",
+  "explanation": "The square of the orbital period equals a constant times the semi-major axis cubed; the constant depends only on the central mass.",
+  "conditions": "Bound elliptical orbits; M >> m.",
+  "units": "T in s; a in m",
+  "tags": [
+   "orbits"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "physics",
+  "chapterKey": "physics:gravitation",
+  "topic": null,
+  "title": "Energy of a satellite in circular orbit",
+  "formula": "$E = -\\dfrac{GMm}{2r} \\;\\; (K = -E,\\; U = 2E)$",
+  "explanation": "Total energy is negative (bound); kinetic energy is half the magnitude of the potential energy — a hallmark of inverse-square orbits.",
+  "conditions": "Circular orbit of radius r.",
+  "units": "E in joule",
+  "tags": [
+   "orbits",
+   "energy"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "physics",
+  "chapterKey": "physics:properties-of-solids-and-liquids",
+  "topic": null,
+  "title": "Stress, strain and Young’s modulus",
+  "formula": "$Y = \\dfrac{\\text{stress}}{\\text{strain}} = \\dfrac{F/A}{\\Delta L/L}$",
+  "explanation": "Within the elastic limit, Hooke’s law: strain is proportional to stress; Y measures stiffness of the material.",
+  "conditions": "Linear (tensile) regime, elastic limit not exceeded.",
+  "units": "Y in N/m² = Pa",
+  "tags": [
+   "elasticity"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "physics",
+  "chapterKey": "physics:properties-of-solids-and-liquids",
+  "topic": null,
+  "title": "Thermal stress in a clamped rod",
+  "formula": "$\\sigma = Y\\alpha\\,\\Delta T$",
+  "explanation": "A rod prevented from expanding develops stress YαΔT; the equivalent force is σA. Independent of the rod’s length.",
+  "conditions": "Both ends rigidly fixed; uniform temperature change.",
+  "units": "σ in Pa",
+  "tags": [
+   "elasticity",
+   "thermal"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "physics",
+  "chapterKey": "physics:properties-of-solids-and-liquids",
+  "topic": null,
+  "title": "Energy stored per unit volume in a stretched wire",
+  "formula": "$u = \\tfrac{1}{2}\\times\\text{stress}\\times\\text{strain} = \\dfrac{1}{2}Y(\\text{strain})^2$",
+  "explanation": "Elastic potential energy density — the area under the stress–strain graph per unit volume.",
+  "conditions": "Elastic limit not exceeded.",
+  "units": "u in J/m³",
+  "tags": [
+   "elasticity",
+   "energy"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "physics",
+  "chapterKey": "physics:properties-of-solids-and-liquids",
+  "topic": null,
+  "title": "Excess pressure inside a soap bubble and a liquid drop",
+  "formula": "$\\Delta P_{\\text{bubble}} = \\dfrac{4S}{r},\\quad \\Delta P_{\\text{drop}} = \\dfrac{2S}{r}$",
+  "explanation": "A soap bubble has two surfaces (inner + outer), so its excess pressure is double that of a liquid drop of the same radius.",
+  "conditions": "S = surface tension; spherical surfaces.",
+  "units": "ΔP in Pa; S in N/m",
+  "tags": [
+   "surface tension"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "physics",
+  "chapterKey": "physics:properties-of-solids-and-liquids",
+  "topic": null,
+  "title": "Capillary rise",
+  "formula": "$h = \\dfrac{2S\\cos\\theta}{r\\rho g}$",
+  "explanation": "Balance of surface-tension force around the meniscus circumference and the weight of the raised liquid column.",
+  "conditions": "Wetting liquid (θ < 90°); narrow tube; negligible meniscus mass.",
+  "units": "h in m",
+  "tags": [
+   "surface tension"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "physics",
+  "chapterKey": "physics:thermodynamics",
+  "topic": null,
+  "title": "First law of thermodynamics",
+  "formula": "$\\Delta U = Q - W$",
+  "explanation": "Energy conservation with sign convention Q > 0 (heat absorbed) and W > 0 (work done BY the gas).",
+  "conditions": "Closed system; quasi-static processes make W well-defined.",
+  "units": "All terms in joule",
+  "tags": [
+   "first law"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "physics",
+  "chapterKey": "physics:thermodynamics",
+  "topic": null,
+  "title": "Work done in an isothermal process",
+  "formula": "$W = nRT\\ln\\dfrac{V_2}{V_1}$",
+  "explanation": "At constant T the ideal-gas internal energy is unchanged, so Q = W; work depends only on the volume ratio.",
+  "conditions": "Ideal gas; constant temperature; reversible process.",
+  "units": "W in joule",
+  "tags": [
+   "isothermal"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "physics",
+  "chapterKey": "physics:thermodynamics",
+  "topic": null,
+  "title": "Work done in an adiabatic process",
+  "formula": "$W = \\dfrac{nR(T_1 - T_2)}{\\gamma - 1} = \\dfrac{P_1V_1 - P_2V_2}{\\gamma - 1}$",
+  "explanation": "With Q = 0 the work comes entirely from internal energy, so an adiabatic expansion cools the gas.",
+  "conditions": "Q = 0; ideal gas with constant γ.",
+  "units": "W in joule",
+  "tags": [
+   "adiabatic"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "physics",
+  "chapterKey": "physics:thermodynamics",
+  "topic": null,
+  "title": "Adiabatic relation (T–V form)",
+  "formula": "$TV^{\\gamma-1} = \\text{constant}$",
+  "explanation": "Companion forms: $PV^\\gamma = \\text{const}$ and $T^\\gamma P^{1-\\gamma} = \\text{const}$. For air γ ≈ 1.4.",
+  "conditions": "Reversible adiabatic, ideal gas.",
+  "units": null,
+  "tags": [
+   "adiabatic"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "physics",
+  "chapterKey": "physics:thermodynamics",
+  "topic": null,
+  "title": "Efficiency of a heat engine and Carnot engine",
+  "formula": "$\\eta = 1 - \\dfrac{Q_c}{Q_h},\\qquad \\eta_{\\text{Carnot}} = 1 - \\dfrac{T_c}{T_h}$",
+  "explanation": "No engine between two reservoirs can beat the Carnot efficiency; it depends only on the absolute reservoir temperatures.",
+  "conditions": "Kelvin temperatures; Carnot cycle is reversible.",
+  "units": "η dimensionless",
+  "tags": [
+   "carnot",
+   "engines"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "physics",
+  "chapterKey": "physics:thermodynamics",
+  "topic": null,
+  "title": "Coefficient of performance of a refrigerator",
+  "formula": "$\\text{COP} = \\dfrac{Q_c}{W} = \\dfrac{T_c}{T_h - T_c}$",
+  "explanation": "COP can exceed 1 — it is heat moved per unit work, not an efficiency; better (bigger) for smaller temperature gaps.",
+  "conditions": "Carnot (ideal) refrigerator; Kelvin temperatures.",
+  "units": null,
+  "tags": [
+   "refrigerator"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "physics",
+  "chapterKey": "physics:kinetic-theory",
+  "topic": null,
+  "title": "Equipartition and degrees of freedom",
+  "formula": "$U = \\dfrac{f}{2}nRT$",
+  "explanation": "Each quadratic degree of freedom stores (1/2)kT of energy per molecule: monatomic f = 3, diatomic f = 5, non-linear polyatomic f = 6.",
+  "conditions": "Ideal gas; temperatures where vibrational modes are frozen out.",
+  "units": "U in joule",
+  "tags": [
+   "degrees of freedom"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "physics",
+  "chapterKey": "physics:kinetic-theory",
+  "topic": null,
+  "title": "Mean free path",
+  "formula": "$\\lambda = \\dfrac{1}{\\sqrt{2}\\,n\\pi d^2}$",
+  "explanation": "Average distance between successive collisions; n is number density and d the molecular diameter.",
+  "conditions": "Hard-sphere molecules; equilibrium gas.",
+  "units": "λ in m",
+  "tags": [
+   "collisions"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "physics",
+  "chapterKey": "physics:oscillations",
+  "topic": null,
+  "title": "Simple pendulum",
+  "formula": "$T = 2\\pi\\sqrt{\\dfrac{L}{g}}$",
+  "explanation": "Small-angle approximation makes the motion exactly SHM; the period is independent of mass and amplitude.",
+  "conditions": "θ₀ < ~10°; massless string; point bob.",
+  "units": "T in s",
+  "tags": [
+   "shm"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "physics",
+  "chapterKey": "physics:oscillations",
+  "topic": null,
+  "title": "Spring–mass oscillator",
+  "formula": "$T = 2\\pi\\sqrt{\\dfrac{m}{k}}$",
+  "explanation": "From $ma = -kx$; series springs give $k_{eq} = (1/k_1 + 1/k_2)^{-1}$, parallel springs add.",
+  "conditions": "Ideal spring; no damping.",
+  "units": "T in s",
+  "tags": [
+   "shm"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "physics",
+  "chapterKey": "physics:oscillations",
+  "topic": null,
+  "title": "Damped oscillation amplitude",
+  "formula": "$A(t) = A_0 e^{-bt/2m}$",
+  "explanation": "Light damping (b < 2√(mk)) shrinks the envelope exponentially; the frequency shifts to $\\omega_d = \\sqrt{\\omega_0^2 - (b/2m)^2}$.",
+  "conditions": "Viscous damping force -bv.",
+  "units": "A in m",
+  "tags": [
+   "damping"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "physics",
+  "chapterKey": "physics:waves",
+  "topic": null,
+  "title": "Speed of a transverse wave on a string",
+  "formula": "$v = \\sqrt{\\dfrac{T}{\\mu}}$",
+  "explanation": "Tension over linear mass density; tighter or lighter strings carry waves faster.",
+  "conditions": "Flexible string, small amplitude.",
+  "units": "v in m/s; μ in kg/m",
+  "tags": [
+   "waves on strings"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "physics",
+  "chapterKey": "physics:waves",
+  "topic": null,
+  "title": "Beats",
+  "formula": "$f_{\\text{beat}} = |f_1 - f_2|$",
+  "explanation": "Two close frequencies alternately reinforce and cancel; the loudness repeats at the difference frequency.",
+  "conditions": "Small frequency difference (< ~10 Hz) to perceive beats.",
+  "units": "f in Hz",
+  "tags": [
+   "beats"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "physics",
+  "chapterKey": "physics:waves",
+  "topic": null,
+  "title": "Doppler effect (sound)",
+  "formula": "$f' = f\\,\\dfrac{v \\pm v_o}{v \\mp v_s}$",
+  "explanation": "Upper signs when the motion is TOWARD the other party: approach raises pitch, recession lowers it.",
+  "conditions": "Medium at rest; speeds along the line joining source and observer.",
+  "units": "f' in Hz",
+  "tags": [
+   "doppler"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "physics",
+  "chapterKey": "physics:waves",
+  "topic": null,
+  "title": "Closed and open organ pipe harmonics",
+  "formula": "$f_n^{\\text{closed}} = \\dfrac{(2n-1)v}{4L},\\quad f_n^{\\text{open}} = \\dfrac{nv}{2L}$",
+  "explanation": "A closed pipe supports only odd harmonics; an open pipe supports all — the same pipe sounds an octave higher when open.",
+  "conditions": "Displacement node at closed end, antinode at open end.",
+  "units": "f in Hz",
+  "tags": [
+   "organ pipes"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "physics",
+  "chapterKey": "physics:electrostatics",
+  "topic": null,
+  "title": "Coulomb’s law in vector form",
+  "formula": "$\\vec{F} = \\dfrac{1}{4\\pi\\varepsilon_0}\\dfrac{q_1q_2}{r^2}\\hat{r}$",
+  "explanation": "Action–reaction pair of forces along the line joining the charges; like charges repel (positive result).",
+  "conditions": "Point charges or spherically symmetric distributions.",
+  "units": "F in N; k = 9×10⁹ N·m²/C²",
+  "tags": [
+   "coulomb"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "physics",
+  "chapterKey": "physics:electrostatics",
+  "topic": null,
+  "title": "Field and potential of a dipole on the axis",
+  "formula": "$E_{\\text{axis}} = \\dfrac{2kp}{r^3},\\quad V_{\\text{axis}} = \\dfrac{kp}{r^2}$",
+  "explanation": "Both fall faster than a point charge’s; on the equatorial line E is half the axial value and V = 0.",
+  "conditions": "r >> separation of charges; p = q·(2a) is the dipole moment.",
+  "units": null,
+  "tags": [
+   "dipole"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "physics",
+  "chapterKey": "physics:electrostatics",
+  "topic": null,
+  "title": "Gauss’s law",
+  "formula": "$\\oint \\vec{E}\\cdot d\\vec{A} = \\dfrac{q_{enc}}{\\varepsilon_0}$",
+  "explanation": "The flux through any closed surface depends only on the enclosed charge — pick a symmetric Gaussian surface to extract E.",
+  "conditions": "Any closed surface in vacuum.",
+  "units": "Φ in N·m²/C",
+  "tags": [
+   "gauss"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "physics",
+  "chapterKey": "physics:electrostatics",
+  "topic": null,
+  "title": "Energy of a charged capacitor",
+  "formula": "$U = \\tfrac{1}{2}CV^2 = \\tfrac{1}{2}QV = \\dfrac{Q^2}{2C}$",
+  "explanation": "Work done by a battery charging a capacitor is QV, half of which is stored (the rest is dissipated during charging).",
+  "conditions": "Linear dielectric, constant capacitance.",
+  "units": "U in J",
+  "tags": [
+   "capacitor",
+   "energy"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "physics",
+  "chapterKey": "physics:electrostatics",
+  "topic": null,
+  "title": "Inserting a dielectric slab into a capacitor",
+  "formula": "$C’ = K C$",
+  "explanation": "With the battery CONNECTED, Q increases K×, V fixed; with the battery DISCONNECTED, V drops K×, Q fixed — energy changes differ accordingly.",
+  "conditions": "Slab fills the gap; dielectric constant K.",
+  "units": null,
+  "tags": [
+   "capacitor",
+   "dielectric"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "physics",
+  "chapterKey": "physics:current-electricity",
+  "topic": null,
+  "title": "Kirchhoff’s junction and loop rules",
+  "formula": "$\\sum I_{in} = \\sum I_{out},\\qquad \\sum \\Delta V_{\\text{loop}} = 0$",
+  "explanation": "Junction rule = charge conservation; loop rule = energy conservation. Assign signs consistently (drop across a resistor is −IR in the current direction).",
+  "conditions": "Steady currents; lumped elements.",
+  "units": null,
+  "tags": [
+   "kirchhoff"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "physics",
+  "chapterKey": "physics:current-electricity",
+  "topic": null,
+  "title": "Wheatstone bridge balance",
+  "formula": "$\\dfrac{P}{Q} = \\dfrac{R}{S}$",
+  "explanation": "At balance the galvanometer current is zero and the bridge effectively splits into two independent dividers.",
+  "conditions": "Balanced condition; resistive elements.",
+  "units": null,
+  "tags": [
+   "wheatstone"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "physics",
+  "chapterKey": "physics:current-electricity",
+  "topic": null,
+  "title": "Maximum power transfer theorem",
+  "formula": "$R_{\\text{load}} = r,\\quad P_{\\max} = \\dfrac{E^2}{4r}$",
+  "explanation": "A source of emf E and internal resistance r delivers maximum power when the load equals r — but the efficiency is then only 50%.",
+  "conditions": "Fixed source emf and internal resistance.",
+  "units": "P in W",
+  "tags": [
+   "power"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "physics",
+  "chapterKey": "physics:magnetic-effects-of-current",
+  "topic": null,
+  "title": "Biot–Savart law for a finite straight wire",
+  "formula": "$B = \\dfrac{\\mu_0 I}{4\\pi d}(\\sin\\theta_1 + \\sin\\theta_2)$",
+  "explanation": "For an infinitely long wire this reduces to $B = \\mu_0 I/2\\pi d$; θ₁, θ₂ are the angles subtended at the ends.",
+  "conditions": "Point at perpendicular distance d from the wire.",
+  "units": "B in tesla",
+  "tags": [
+   "magnetic field"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "physics",
+  "chapterKey": "physics:magnetic-effects-of-current",
+  "topic": null,
+  "title": "Force on a moving charge in a magnetic field",
+  "formula": "$\\vec{F} = q(\\vec{v} \\times \\vec{B})$",
+  "explanation": "The magnetic force is always perpendicular to velocity: it changes direction, not speed, hence does no work.",
+  "conditions": "Any speed; relativistic corrections negligible.",
+  "units": "F in N",
+  "tags": [
+   "lorentz force"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "physics",
+  "chapterKey": "physics:magnetic-effects-of-current",
+  "topic": null,
+  "title": "Cyclotron frequency",
+  "formula": "$f = \\dfrac{qB}{2\\pi m}$",
+  "explanation": "Independent of the particle’s speed and radius — the basis of the cyclotron; the KE grows as r².",
+  "conditions": "Non-relativistic speeds; uniform B.",
+  "units": "f in Hz",
+  "tags": [
+   "cyclotron"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "physics",
+  "chapterKey": "physics:electromagnetic-induction",
+  "topic": null,
+  "title": "Motional emf",
+  "formula": "$\\varepsilon = Blv$",
+  "explanation": "A rod of length l moving perpendicular to B sweeps area per second lv; Faraday’s law turns this into emf.",
+  "conditions": "Rod, velocity and B mutually perpendicular.",
+  "units": "ε in V",
+  "tags": [
+   "faraday"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "physics",
+  "chapterKey": "physics:electromagnetic-induction",
+  "topic": null,
+  "title": "Inductor energy and time constant",
+  "formula": "$U = \\tfrac{1}{2}LI^2,\\quad \\tau = \\dfrac{L}{R}$",
+  "explanation": "In an RL circuit the current approaches its final value as $I(t) = I_0(1 - e^{-t/\\tau})$; the stored magnetic energy cannot change instantly.",
+  "conditions": "Ideal inductor; series RL.",
+  "units": "U in J; τ in s",
+  "tags": [
+   "inductance"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "physics",
+  "chapterKey": "physics:electromagnetic-induction",
+  "topic": null,
+  "title": "Impedance of a series LCR circuit",
+  "formula": "$Z = \\sqrt{R^2 + (X_L - X_R)^2}$",
+  "explanation": "Careful: it is $X_L - X_C$. At resonance $X_L = X_C$, Z = R is minimum and current is maximum.",
+  "conditions": "Series circuit, sinusoidal steady state.",
+  "units": "Z in ohm; X_L = ωL, X_C = 1/ωC",
+  "tags": [
+   "impedance"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "physics",
+  "chapterKey": "physics:electromagnetic-induction",
+  "topic": null,
+  "title": "Resonant frequency of an LCR circuit",
+  "formula": "$\\omega_0 = \\dfrac{1}{\\sqrt{LC}},\\qquad f_0 = \\dfrac{1}{2\\pi\\sqrt{LC}}$",
+  "explanation": "Resonance depends only on L and C; the sharpness is set by the quality factor $Q = \\omega_0L/R$.",
+  "conditions": "Series RLC; R small for sharp resonance.",
+  "units": "f₀ in Hz",
+  "tags": [
+   "resonance"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "physics",
+  "chapterKey": "physics:electromagnetic-induction",
+  "topic": null,
+  "title": "Transformer relations",
+  "formula": "$\\dfrac{V_s}{V_p} = \\dfrac{N_s}{N_p} = \\dfrac{I_p}{I_s}$",
+  "explanation": "An ideal transformer conserves power; stepping up voltage steps down current.",
+  "conditions": "Ideal coupling, negligible resistance/leakage.",
+  "units": null,
+  "tags": [
+   "transformer"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "physics",
+  "chapterKey": "physics:ray-optics",
+  "topic": null,
+  "title": "Lens maker’s formula",
+  "formula": "$\\dfrac{1}{f} = (n - 1)\\left(\\dfrac{1}{R_1} - \\dfrac{1}{R_2}\\right)$",
+  "explanation": "Links focal length to refractive index and curvature; for a lens immersed in a medium use n_lens/n_medium.",
+  "conditions": "Thin lens; paraxial rays.",
+  "units": "f in m",
+  "tags": [
+   "lens"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "physics",
+  "chapterKey": "physics:ray-optics",
+  "topic": null,
+  "title": "Prism formula",
+  "formula": "$n = \\dfrac{\\sin\\left(\\frac{A + \\delta_m}{2}\\right)}{\\sin(A/2)}$",
+  "explanation": "At minimum deviation the ray passes symmetrically; A + δm = 2r and i = (A + δm)/2.",
+  "conditions": "Equilateral or any prism at minimum deviation.",
+  "units": "A, δm in degrees",
+  "tags": [
+   "prism"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "physics",
+  "chapterKey": "physics:ray-optics",
+  "topic": null,
+  "title": "Displacement method (thin lens)",
+  "formula": "$f = \\dfrac{D^2 - d^2}{4D}$",
+  "explanation": "For a fixed object–screen distance D > 4f, two lens positions give sharp images separated by d; this measures f without knowing the object distance.",
+  "conditions": "D > 4f; thin lens.",
+  "units": "D, d, f in m",
+  "tags": [
+   "lens"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "physics",
+  "chapterKey": "physics:wave-optics",
+  "topic": null,
+  "title": "Fringe width in Young’s double slit",
+  "formula": "$\\beta = \\dfrac{\\lambda D}{d}$",
+  "explanation": "Equally spaced bright/ddark fringes; immersing the apparatus in a medium shrinks β by the refractive index.",
+  "conditions": "d << D; paraxial viewing.",
+  "units": "β in m",
+  "tags": [
+   "interference"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "physics",
+  "chapterKey": "physics:wave-optics",
+  "topic": null,
+  "title": "Single-slit diffraction minima",
+  "formula": "$a\\sin\\theta = m\\lambda$",
+  "explanation": "Minima (not maxima) are at whole-number λ/a; the central maximum spans ±λ/a and carries most of the intensity.",
+  "conditions": "Fraunhofer (far-field) limit.",
+  "units": null,
+  "tags": [
+   "diffraction"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "physics",
+  "chapterKey": "physics:wave-optics",
+  "topic": null,
+  "title": "Malus’s law",
+  "formula": "$I = I_0\\cos^2\\theta$",
+  "explanation": "Intensity after an analyser whose axis is at θ to the polarisation direction; two crossed polarisers extinguish the beam.",
+  "conditions": "Ideal polarisers; unpolarised input through a polariser gives I₀/2.",
+  "units": "I in W/m²",
+  "tags": [
+   "polarisation"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "physics",
+  "chapterKey": "physics:dual-nature-of-matter",
+  "topic": null,
+  "title": "Einstein’s photoelectric equation",
+  "formula": "$K_{max} = h\\nu - \\phi = eV_s$",
+  "explanation": "Linear frequency dependence, threshold ν₀ = φ/h, and stopping potential measures K_max directly; intensity only changes current.",
+  "conditions": "Single photon absorption; metal at constant φ.",
+  "units": "K in eV; ν in Hz",
+  "tags": [
+   "photoelectric"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "physics",
+  "chapterKey": "physics:dual-nature-of-matter",
+  "topic": null,
+  "title": "de Broglie wavelength",
+  "formula": "$\\lambda = \\dfrac{h}{p} = \\dfrac{h}{\\sqrt{2mK}}$",
+  "explanation": "Matter waves: for an electron accelerated through V volts, λ ≈ 12.27/√V Å.",
+  "conditions": "Non-relativistic K; point particle.",
+  "units": "λ in m",
+  "tags": [
+   "de broglie"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "physics",
+  "chapterKey": "physics:atoms-and-nuclei",
+  "topic": null,
+  "title": "Bohr model: radii, energies and Rydberg formula",
+  "formula": "$r_n = 0.529\\,n^2/Z$ Å$,\\quad E_n = -13.6\\,Z^2/n^2$ eV$",
+  "explanation": "For H-like atoms (single electron). Photon lines: $1/\\lambda = RZ^2(1/n_1^2 - 1/n_2^2)$ with R ≈ 1.097×10⁷ m⁻¹.",
+  "conditions": "Hydrogen-like (one-electron) ions only.",
+  "units": "E in eV; r in Å",
+  "tags": [
+   "bohr model"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "physics",
+  "chapterKey": "physics:atoms-and-nuclei",
+  "topic": null,
+  "title": "Radioactive decay law and half-life",
+  "formula": "$N = N_0e^{-\\lambda t},\\quad t_{1/2} = \\dfrac{\\ln 2}{\\lambda} \\approx \\dfrac{0.693}{\\lambda}$",
+  "explanation": "The number of undecayed nuclei falls exponentially; activity A = λN obeys the same law.",
+  "conditions": "Pure (single-step) decay.",
+  "units": "t₁/₂ in s; λ in s⁻¹",
+  "tags": [
+   "radioactivity"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "physics",
+  "chapterKey": "physics:atoms-and-nuclei",
+  "topic": null,
+  "title": "Mass defect and binding energy",
+  "formula": "$\\Delta m = Zm_p + Nm_n - M_{\\text{nucleus}},\\quad E_b = \\Delta m c^2$",
+  "explanation": "1 u ≈ 931.5 MeV/c²; the binding energy per nucleon peaks near iron-56 (~8.8 MeV), explaining fusion and fission energy release.",
+  "conditions": "Atomic masses include electron masses — cancel them consistently.",
+  "units": "E_b in MeV",
+  "tags": [
+   "nuclear physics"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "physics",
+  "chapterKey": "physics:electronic-devices",
+  "topic": null,
+  "title": "Transistor amplifier gains",
+  "formula": "$\\beta = \\dfrac{I_C}{I_B},\\qquad A_V = -\\beta\\dfrac{R_C}{r_i}$",
+  "explanation": "Current gain β is typically 20–200; the voltage gain of a CE amplifier carries a 180° phase shift (minus sign).",
+  "conditions": "Active region; small-signal model.",
+  "units": null,
+  "tags": [
+   "transistor"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "physics",
+  "chapterKey": "physics:electronic-devices",
+  "topic": null,
+  "title": "Zener diode as a voltage regulator",
+  "formula": "$V_{out} = V_Z$ (for $I_{Z\\min} \\le I_Z \\le I_{Z\\max}$)",
+  "explanation": "In breakdown the Zener holds a nearly constant voltage; the series resistor absorbs the surplus.",
+  "conditions": "Reverse bias beyond breakdown; current limits respected.",
+  "units": null,
+  "tags": [
+   "zener"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "chemistry",
+  "chapterKey": "chemistry:some-basic-concepts",
+  "topic": null,
+  "title": "Mole concept bridge",
+  "formula": "$\\text{moles} = \\dfrac{\\text{mass}}{\\text{molar mass}} = \\dfrac{N}{N_A} = \\dfrac{V(L)}{22.4}\\ (\\text{STP gases})$",
+  "explanation": "One mole contains 6.022×10²³ particles and occupies 22.4 L at STP (1 bar def. 22.7 L) — the central unit of stoichiometry.",
+  "conditions": "Ideal gas at STP for the volume form.",
+  "units": null,
+  "tags": [
+   "mole"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "chemistry",
+  "chapterKey": "chemistry:some-basic-concepts",
+  "topic": null,
+  "title": "Molarity and molality",
+  "formula": "$M = \\dfrac{n_{solute}}{V_{soln}(L)},\\quad m = \\dfrac{n_{solute}}{w_{solvent}(kg)}$",
+  "explanation": "Molarity depends on temperature (volume expands); molality does not — prefer molality for colligative work.",
+  "conditions": "Volume/mass measured at the stated temperature.",
+  "units": "M in mol/L; m in mol/kg",
+  "tags": [
+   "concentration"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "chemistry",
+  "chapterKey": "chemistry:atomic-structure",
+  "topic": null,
+  "title": "de Broglie / Bohr quantisation of angular momentum",
+  "formula": "$mvr = \\dfrac{nh}{2\\pi}$",
+  "explanation": "Bohr’s quantisation is equivalent to fitting an integer number of de Broglie wavelengths around the orbit.",
+  "conditions": "Hydrogen-like orbits.",
+  "units": null,
+  "tags": [
+   "bohr"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "chemistry",
+  "chapterKey": "chemistry:atomic-structure",
+  "topic": null,
+  "title": "Energy, radius, velocity in Bohr orbits",
+  "formula": "$E_n = -\\dfrac{13.6Z^2}{n^2}$ eV$,\\; r_n \\propto \\dfrac{n^2}{Z},\\; v_n \\propto \\dfrac{Z}{n}$",
+  "explanation": "For H-like species; He⁺ and Li²⁺ lines are shifted by Z² relative to hydrogen.",
+  "conditions": "Single-electron species.",
+  "units": null,
+  "tags": [
+   "bohr"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "chemistry",
+  "chapterKey": "chemistry:chemical-bonding",
+  "topic": null,
+  "title": "Formal charge",
+  "formula": "$FC = V - N - \\dfrac{B}{2}$",
+  "explanation": "Valence electrons minus non-bonding minus half the bonding electrons; the lowest formal-charge structure usually dominates.",
+  "conditions": "Lewis structures only.",
+  "units": null,
+  "tags": [
+   "lewis structures"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "chemistry",
+  "chapterKey": "chemistry:chemical-bonding",
+  "topic": null,
+  "title": "Bond order from MO theory",
+  "formula": "$BO = \\dfrac{N_b - N_a}{2}$",
+  "explanation": "Homonuclear diatomics up to N₂ differ from O₂/F₂ in σ/π ordering; O₂ has two unpaired π* electrons (paramagnetic).",
+  "conditions": "Simple diatomics; s–p mixing assumed for Z ≤ 7.",
+  "units": null,
+  "tags": [
+   "molecular orbitals"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "chemistry",
+  "chapterKey": "chemistry:chemical-bonding",
+  "topic": null,
+  "title": "Dipole moment of a polyatomic molecule",
+  "formula": "$\\mu_{net} = \\sqrt{\\mu_1^2 + \\mu_2^2 + 2\\mu_1\\mu_2\\cos\\theta}$",
+  "explanation": "Vector addition of bond dipoles at angle θ; symmetric molecules (CO₂, BF₃, CH₄, PCl₅, SF₆) have μ = 0.",
+  "conditions": "Bond dipoles approximated as point vectors.",
+  "units": "μ in debye",
+  "tags": [
+   "dipole moment"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "chemistry",
+  "chapterKey": "chemistry:states-of-matter",
+  "topic": null,
+  "title": "van der Waals equation",
+  "formula": "$\\left(P + \\dfrac{an^2}{V^2}\\right)(V - nb) = nRT$",
+  "explanation": "a corrects for intermolecular attraction, b for finite molecular volume; at low P both corrections vanish (ideal gas).",
+  "conditions": "Real, non-ideal gases.",
+  "units": null,
+  "tags": [
+   "real gases"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "chemistry",
+  "chapterKey": "chemistry:states-of-matter",
+  "topic": null,
+  "title": "Critical temperature and compressibility",
+  "formula": "$Z = \\dfrac{PV}{nRT}$",
+  "explanation": "Z = 1 ideal; Z < 1 attractive forces dominate, Z > 1 repulsive/excluded volume dominates.",
+  "conditions": "Any gas; compare at the same reduced T, P.",
+  "units": null,
+  "tags": [
+   "compressibility"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "chemistry",
+  "chapterKey": "chemistry:thermodynamics",
+  "topic": null,
+  "title": "Enthalpy change and Hess’s law",
+  "formula": "$\\Delta H = \\Delta U + \\Delta n_gRT$",
+  "explanation": "Hess’s law: ΔH is path-independent, so formation enthalpies add along any route from elements to product.",
+  "conditions": "Ideal gases; Δn_g counts gaseous moles only.",
+  "units": "ΔH in kJ/mol",
+  "tags": [
+   "enthalpy"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "chemistry",
+  "chapterKey": "chemistry:thermodynamics",
+  "topic": null,
+  "title": "Gibbs energy and spontaneity",
+  "formula": "$\\Delta G = \\Delta H - T\\Delta S,\\qquad \\Delta G^\\circ = -RT\\ln K$",
+  "explanation": "ΔG < 0 spontaneous; at equilibrium ΔG = 0 (so T_eq = ΔH/ΔS for phase changes).",
+  "conditions": "Constant T, P.",
+  "units": "ΔG in kJ/mol",
+  "tags": [
+   "gibbs energy"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "chemistry",
+  "chapterKey": "chemistry:thermodynamics",
+  "topic": null,
+  "title": "Entropy change for phase transitions",
+  "formula": "$\\Delta S = \\dfrac{\\Delta H_{trans}}{T_{trans}}$",
+  "explanation": "At the transition temperature the process is reversible, so the heat divided by the temperature equals the entropy change.",
+  "conditions": "Reversible (equilibrium) transition.",
+  "units": "ΔS in J/K/mol",
+  "tags": [
+   "entropy"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "chemistry",
+  "chapterKey": "chemistry:equilibrium",
+  "topic": null,
+  "title": "Relation between Kp and Kc",
+  "formula": "$K_p = K_c(RT)^{\\Delta n}$",
+  "explanation": "Δn = (gaseous products − gaseous reactants) in the stoichiometric equation; Δn = 0 makes them equal.",
+  "conditions": "Ideal gases; consistent standard states.",
+  "units": null,
+  "tags": [
+   "equilibrium constant"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "chemistry",
+  "chapterKey": "chemistry:equilibrium",
+  "topic": null,
+  "title": "Ostwald dilution law for weak electrolytes",
+  "formula": "$K_a = \\dfrac{C\\alpha^2}{1-\\alpha} \\approx C\\alpha^2$",
+  "explanation": "Degree of ionisation α grows on dilution; the approximation α = √(K_a/C) holds when α << 1.",
+  "conditions": "Weak electrolyte, α small.",
+  "units": null,
+  "tags": [
+   "ionic equilibrium"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "chemistry",
+  "chapterKey": "chemistry:equilibrium",
+  "topic": null,
+  "title": "pH of a salt solution (hydrolysis)",
+  "formula": "$\\text{pH} = 7 + \\tfrac{1}{2}(pK_a^{\\text{acid}} - pK_b^{\\text{base}})$",
+  "explanation": "For a salt of weak acid + weak base; the solution is acidic when the acid is stronger (pKa < pKb).",
+  "conditions": "25 °C; dilute solutions.",
+  "units": null,
+  "tags": [
+   "hydrolysis"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "chemistry",
+  "chapterKey": "chemistry:equilibrium",
+  "topic": null,
+  "title": "Buffer pH (Henderson–Hasselbalch)",
+  "formula": "$\\text{pH} = pK_a + \\log\\dfrac{[\\text{salt}]}{[\\text{acid}]}$",
+  "explanation": "Best buffering occurs when [salt] = [acid] (pH = pKa); capacity is proportional to total concentration.",
+  "conditions": "Weak acid/conjugate base pair; pH within ±1 of pKa.",
+  "units": null,
+  "tags": [
+   "buffer"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "chemistry",
+  "chapterKey": "chemistry:equilibrium",
+  "topic": null,
+  "title": "Solubility product and precipitation",
+  "formula": "$K_{sp} = [A^{n+}]^m[B^{m-}]^n$; ionic product > $K_{sp}$ ⟹ precipitation",
+  "explanation": "Compare the ionic product with Ksp: below → unsaturated, equal → saturated, above → precipitate forms.",
+  "conditions": "Dilute solutions; no complexation.",
+  "units": null,
+  "tags": [
+   "ksp"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "chemistry",
+  "chapterKey": "chemistry:redox-reactions",
+  "topic": null,
+  "title": "Nernst equation",
+  "formula": "$E = E^\\circ - \\dfrac{0.059}{n}\\log Q\\;\\;(298\\,K)$",
+  "explanation": "Cell emf falls as the reaction quotient rises; at equilibrium E = 0 and Q = K.",
+  "conditions": "298 K; activities ≈ concentrations (dilute).",
+  "units": "E in volt",
+  "tags": [
+   "electrochemistry"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "chemistry",
+  "chapterKey": "chemistry:redox-reactions",
+  "topic": null,
+  "title": "Gibbs energy from cell emf",
+  "formula": "$\\Delta G^\\circ = -nFE^\\circ$",
+  "explanation": "With F = 96500 C/mol and E° from standard reduction potentials; spontaneity corresponds to a positive cell emf.",
+  "conditions": "Standard-state conditions.",
+  "units": "ΔG° in J/mol",
+  "tags": [
+   "electrochemistry"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "chemistry",
+  "chapterKey": "chemistry:redox-reactions",
+  "topic": null,
+  "title": "Faraday’s laws of electrolysis",
+  "formula": "$w = \\dfrac{EIt}{96500} = \\dfrac{ZIt}{F}$",
+  "explanation": "Mass deposited is proportional to charge passed; the same charge deposits masses in the ratio of equivalent weights.",
+  "conditions": "100% current efficiency.",
+  "units": "w in g",
+  "tags": [
+   "electrolysis"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "chemistry",
+  "chapterKey": "chemistry:redox-reactions",
+  "topic": null,
+  "title": "Conductivity and molar conductivity",
+  "formula": "$\\Lambda_m = \\dfrac{\\kappa \\times 1000}{C}$",
+  "explanation": "Molar conductivity (S·cm²/mol) rises on dilution; Kohlrausch’s law extrapolates strong electrolytes: Λ°m = Λm − b√C.",
+  "conditions": "κ in S/cm; C in mol/L.",
+  "units": null,
+  "tags": [
+   "conductance"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "chemistry",
+  "chapterKey": "chemistry:chemical-kinetics",
+  "topic": null,
+  "title": "First-order kinetics",
+  "formula": "$k = \\dfrac{2.303}{t}\\log\\dfrac{[A]_0}{[A]},\\quad t_{1/2} = \\dfrac{0.693}{k}$",
+  "explanation": "Half-life is concentration-independent for first order — the classic fingerprint (also used in radioactive dating).",
+  "conditions": "Elementary or pseudo-first-order conditions.",
+  "units": "k in s⁻¹",
+  "tags": [
+   "kinetics"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "chemistry",
+  "chapterKey": "chemistry:chemical-kinetics",
+  "topic": null,
+  "title": "Zero and second order kinetics",
+  "formula": "$[A] = [A]_0 - kt;\\quad \\dfrac{1}{[A]} = \\dfrac{1}{[A]_0} + kt$",
+  "explanation": "Zero order: half-life ∝ [A]₀ (enzyme-saturated, photochemical). Second order: t₁/2 ∝ 1/[A]₀.",
+  "conditions": "Constant temperature; simple rate laws.",
+  "units": null,
+  "tags": [
+   "kinetics"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "chemistry",
+  "chapterKey": "chemistry:chemical-kinetics",
+  "topic": null,
+  "title": "Arrhenius equation",
+  "formula": "$k = Ae^{-E_a/RT}$",
+  "explanation": "A plot of ln k vs 1/T is linear with slope −Ea/R; a 10 K rise can double or triple k for typical Ea.",
+  "conditions": "Ea constant over the range.",
+  "units": "Ea in J/mol",
+  "tags": [
+   "arrhenius"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "chemistry",
+  "chapterKey": "chemistry:solutions",
+  "topic": null,
+  "title": "Raoult’s law and ideal solutions",
+  "formula": "$P_{total} = P_A^\\circ x_A + P_B^\\circ x_B$",
+  "explanation": "Ideal: obeys Raoult at all compositions, ΔH_mix = 0, ΔV_mix = 0. Positive deviation → azeotrope with minimum boiling point.",
+  "conditions": "Volatile miscible liquids.",
+  "units": "P in mm Hg",
+  "tags": [
+   "raoult"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "chemistry",
+  "chapterKey": "chemistry:solutions",
+  "topic": null,
+  "title": "Elevation of boiling point",
+  "formula": "$\\Delta T_b = K_b\\,m\\,i$",
+  "explanation": "A colligative property — it counts solute particles (i = van’t Hoff factor), not their identity.",
+  "conditions": "Dilute, non-volatile solute; K_b solvent-specific.",
+  "units": "K_b in K·kg/mol",
+  "tags": [
+   "colligative"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "chemistry",
+  "chapterKey": "chemistry:solutions",
+  "topic": null,
+  "title": "Depression of freezing point",
+  "formula": "$\\Delta T_f = K_f\\,m\\,i$",
+  "explanation": "Same colligative logic; used to find molar masses (e.g. camphor has a huge K_f = 40 K·kg/mol).",
+  "conditions": "Dilute solution; no solid solution forms.",
+  "units": "K_f in K·kg/mol",
+  "tags": [
+   "colligative"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "chemistry",
+  "chapterKey": "chemistry:solutions",
+  "topic": null,
+  "title": "Osmotic pressure",
+  "formula": "$\\pi = iCRT$",
+  "explanation": "Isotonic solutions share π; for polymers/biomolecules osmotic pressure is the most sensitive colligative measurement.",
+  "conditions": "Semi-permeable membrane; dilute solutions.",
+  "units": "π in atm",
+  "tags": [
+   "osmosis"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "chemistry",
+  "chapterKey": "chemistry:periodic-table",
+  "topic": null,
+  "title": "Effective nuclear charge (Slater)",
+  "formula": "$Z_{eff} = Z - \\sigma$",
+  "explanation": "Screening by inner shells makes Z_eff rise slowly across a period but jump at a new shell — why atomic radii shrink across, grow down.",
+  "conditions": "Approximate; apply Slater rules for σ.",
+  "units": null,
+  "tags": [
+   "periodicity"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "chemistry",
+  "chapterKey": "chemistry:chemical-bonding",
+  "topic": null,
+  "title": "Hybridisation from steric number",
+  "formula": "steric no. $= \\tfrac{1}{2}(V + M - C + A)$",
+  "explanation": "V = valence electrons of the central atom, M = monovalent ligands, C = cation charge, A = anion charge. 2→sp, 3→sp², 4→sp³, 5→sp³d, 6→sp³d².",
+  "conditions": "Applies to main-group centres; lone pairs counted in the number.",
+  "units": null,
+  "tags": [
+   "hybridisation"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "chemistry",
+  "chapterKey": "chemistry:d-and-f-block-elements",
+  "topic": null,
+  "title": "Potassium dichromate oxidation in acid",
+  "formula": "$\\ce{Cr2O7^2- + 14H+ + 6e- -> 2Cr^3+ + 7H2O}$",
+  "explanation": "Orange dichromate → green Cr³⁺; E° ≈ 1.33 V. It oxidises Fe²⁺, Sn²⁺, I⁻, H₂S but not F⁻ (F₂ has a higher E°).",
+  "conditions": "Acidic medium required.",
+  "units": null,
+  "tags": [
+   "dichromate"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "chemistry",
+  "chapterKey": "chemistry:d-and-f-block-elements",
+  "topic": null,
+  "title": "Permanganate half-reactions",
+  "formula": "$\\ce{MnO4^- + 8H+ + 5e- -> Mn^2+ + 4H2O}$ (acid); $\\ce{3MnO4^- + H2O -> 2MnO2 + MnO4^2-}$ (neutral/weak alkali)",
+  "explanation": "Purple → colourless (acid), → brown MnO₂ precipitate (neutral), → green manganate (strong alkali).",
+  "conditions": "Medium determines the product.",
+  "units": null,
+  "tags": [
+   "permanganate"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "chemistry",
+  "chapterKey": "chemistry:coordination-compounds",
+  "topic": null,
+  "title": "Crystal field splitting (octahedral vs tetrahedral)",
+  "formula": "$\\Delta_t = \\tfrac{4}{9}\\Delta_o$",
+  "explanation": "Octahedral: t2g below eg; tetrahedral: e below t2g with no centre of symmetry. Strong-field ligands (CN⁻, CO) force low spin.",
+  "conditions": "Spectrochemical series context.",
+  "units": "Δ in cm⁻¹",
+  "tags": [
+   "cft"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "chemistry",
+  "chapterKey": "chemistry:coordination-compounds",
+  "topic": null,
+  "title": "CFSE calculation (octahedral)",
+  "formula": "$\\text{CFSE} = (-0.4\\,n_{t2g} + 0.6\\,n_{eg})\\Delta_o + P$",
+  "explanation": "P = pairing energy count; d⁵ high-spin has CFSE zero — one reason Mn²⁺ complexes are pale.",
+  "conditions": "Octahedral only.",
+  "units": null,
+  "tags": [
+   "cft"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "chemistry",
+  "chapterKey": "chemistry:coordination-compounds",
+  "topic": null,
+  "title": "EAN rule",
+  "formula": "$EAN = Z - \\text{ox.state} + 2 \\times CN$",
+  "explanation": "Stable carbonyls often reach the next noble-gas count (EAN 36 for Cr(CO)₆ since 24 − 0 + 12).",
+  "conditions": "Works best for π-acid ligands like CO.",
+  "units": null,
+  "tags": [
+   "organometallics"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "chemistry",
+  "chapterKey": "chemistry:salt-analysis",
+  "topic": null,
+  "title": "Ellingham diagram logic",
+  "formula": "$\\Delta G^\\circ = \\Delta H^\\circ - T\\Delta S^\\circ$; lower curve → better reductant",
+  "explanation": "Carbon monoxide reduces an oxide when its own oxidation curve lies below the metal’s — read off the crossover temperature.",
+  "conditions": "Standard states; ignore kinetics.",
+  "units": null,
+  "tags": [
+   "extraction"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "chemistry",
+  "chapterKey": "chemistry:hydrocarbons",
+  "topic": null,
+  "title": "Markovnikov addition",
+  "formula": "$\\ce{R-CH=CH2 + HX -> R-CHX-CH3}$",
+  "explanation": "H adds to the carbon with MORE hydrogens: the more stable carbocation forms — reversed by peroxides with HBr (anti-Markovnikov).",
+  "conditions": "HBr/peroxide works; HI and HCl do NOT show the peroxide effect.",
+  "units": null,
+  "tags": [
+   "electrophilic addition"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "chemistry",
+  "chapterKey": "chemistry:hydrocarbons",
+  "topic": null,
+  "title": "Ozonolysis of alkenes",
+  "formula": "$\\ce{R1R2C=CR3R4 ->[O3][Zn-H2O] R1R2C=O + R3R4C=O}$",
+  "explanation": "Cleaves the double bond into carbonyls — the standard structure-determination tool for unsaturation position.",
+  "conditions": "Reductive workup (Zn/H₂O) avoids further oxidation.",
+  "units": null,
+  "tags": [
+   "ozonolysis"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "chemistry",
+  "chapterKey": "chemistry:alcohols-phenols-ethers",
+  "topic": null,
+  "title": "Lucas test timing",
+  "formula": "3° alcohol → turbidity instantly; 2° → ~5 min; 1° → no reaction at RT",
+  "explanation": "Anhydrous ZnCl₂/HCl converts ROH to RCl via the carbocation — rate reflects carbocation stability.",
+  "conditions": "Only for aliphatic, water-soluble alcohols.",
+  "units": null,
+  "tags": [
+   "qualitative analysis"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "chemistry",
+  "chapterKey": "chemistry:aldehydes-ketones",
+  "topic": null,
+  "title": "Tollens’ and Fehling’s tests",
+  "formula": "$\\ce{RCHO + 2[Ag(NH3)2]+ -> RCOO^- + 2Ag(s)}$",
+  "explanation": "Silver mirror = Tollens (+); brick-red Cu₂O = Fehling (+). Aldehydes pass; ketones do not — formic acid and α-hydroxy ketones excepted.",
+  "conditions": "Warm alkaline conditions.",
+  "units": null,
+  "tags": [
+   "tests"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "chemistry",
+  "chapterKey": "chemistry:aldehydes-ketones",
+  "topic": null,
+  "title": "Aldol and Cannizzaro reactions",
+  "formula": "$\\ce{2HCHO + NaOH -> CH3OH + HCOONa}$",
+  "explanation": "Aldehydes WITH α-H give the aldol (addition) pathway; WITHOUT α-H (HCHO, R₃C-CHO, furfural) undergo Cannizzaro disproportionation.",
+  "conditions": "Concentrated base for Cannizzaro.",
+  "units": null,
+  "tags": [
+   "carbonyl reactions"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "chemistry",
+  "chapterKey": "chemistry:aldehydes-ketones",
+  "topic": null,
+  "title": "HVZ reaction",
+  "formula": "$\\ce{R-CH2-COOH ->[Cl2/PCl3] R-CHCl-COOH}$",
+  "explanation": "Hell–Volhard–Zelinsky: only ACIDS WITH α-H halogenate on the α-carbon — used to ascend the homologous series.",
+  "conditions": "Requires α-H; excess Cl₂ polysubstitutes.",
+  "units": null,
+  "tags": [
+   "alpha halogenation"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "chemistry",
+  "chapterKey": "chemistry:amines",
+  "topic": null,
+  "title": "Hinsberg test (amine classification)",
+  "formula": "1° amine → soluble sulfonamide; 2° → insoluble sulfonamide; 3° → no reaction",
+  "explanation": "Benzenesulfonyl chloride distinguishes the three classes: only primary amines give products soluble in alkali.",
+  "conditions": "Amines must be aliphatic/sec-aliphatic; sulfonyl chloride conditions.",
+  "units": null,
+  "tags": [
+   "tests"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "chemistry",
+  "chapterKey": "chemistry:amines",
+  "topic": null,
+  "title": "Carbylamine test",
+  "formula": "$\\ce{RNH2 + CHCl3 + 3KOH -> RNC + 3KCl + 3H2O}$",
+  "explanation": "Foul-smelling isocyanides form ONLY from primary amines — the standard 1° amine check.",
+  "conditions": "Primary aliphatic/aromatic amines only.",
+  "units": null,
+  "tags": [
+   "tests"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "chemistry",
+  "chapterKey": "chemistry:biomolecules",
+  "topic": null,
+  "title": "Anomers and mutarotation of glucose",
+  "formula": "α-D-glucose: $[\\alpha]_D = +112°$, β: $+19°$, equilibrium: $+52.7°$",
+  "explanation": "The equilibrium mixture is ~36% α, 64% β in water; both anomers interconvert via the open-chain form.",
+  "conditions": "In aqueous solution.",
+  "units": null,
+  "tags": [
+   "carbohydrates"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "chemistry",
+  "chapterKey": "chemistry:polymers",
+  "topic": null,
+  "title": "Condensation polymers and their monomers",
+  "formula": "Nylon-6,6: hexamethylenediamine + adipic acid; Dacron: ethylene glycol + terephthalic acid",
+  "explanation": "Condensation releases a small molecule (H₂O/NH₃/HCl); PHBV is a biodegradable polyester made from 3-hydroxybutanoic + 3-hydroxypentanoic acids.",
+  "conditions": null,
+  "units": null,
+  "tags": [
+   "polymers"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "chemistry",
+  "chapterKey": "chemistry:polymers",
+  "topic": null,
+  "title": "Free-radical addition vs condensation",
+  "formula": "LDPE: high P, trace O₂, radical initiator at ~350 K",
+  "explanation": "Addition polymers (PE, PVC, PS, PMMA, PAN) rebuild from C=C without eliminating anything; Ziegler–Natta TiCl₄/Al(C₂H₅)₃ gives linear HDPE.",
+  "conditions": null,
+  "units": null,
+  "tags": [
+   "polymers"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "chemistry",
+  "chapterKey": "chemistry:chemistry-in-everyday-life",
+  "topic": null,
+  "title": "Common drug classes (JEE favourites)",
+  "formula": "Aspirin (analgesic, antipyretic), Paracetamol (antipyretic), Ampicillin/Ciprofloxacin (antibiotics), Ranitidine/Omeprazole (antacid), Phenelzine (antidepressant)",
+  "explanation": "Aspirin is acetylsalicylic acid (blood thinner at low dose); morphine is a narcotic analgesic; sulphadiazine is an antimicrobial.",
+  "conditions": null,
+  "units": null,
+  "tags": [
+   "drugs"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "chemistry",
+  "chapterKey": "chemistry:some-basic-concepts",
+  "topic": null,
+  "title": "Freundlich adsorption isotherm",
+  "formula": "$\\dfrac{x}{m} = kP^{1/n}$",
+  "explanation": "Log(x/m) vs log P is a straight line; 1/n → 0 at high pressure when the surface saturates.",
+  "conditions": "Moderate pressures; physical adsorption.",
+  "units": null,
+  "tags": [
+   "adsorption"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "chemistry",
+  "chapterKey": "chemistry:some-basic-concepts",
+  "topic": null,
+  "title": "Tyndall effect and Brownian motion",
+  "formula": "Colloids scatter light (Tyndall); particles zig-zag (Brownian) — both prove colloids are heterogeneous.",
+  "explanation": "Particle size 1–1000 nm.",
+  "conditions": null,
+  "units": null,
+  "tags": [
+   "colloids"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "chemistry",
+  "chapterKey": "chemistry:basic-principles-of-organic-chemistry",
+  "topic": null,
+  "title": "Stability order of carbocations / free radicals",
+  "formula": "$3° > 2° > 1° > CH_3^+$;  benzyl/allyl are stabilised by resonance",
+  "explanation": "Same order for radicals and carbocations (hyperconjugation + inductive effect); carbanions REVERSE it.",
+  "conditions": null,
+  "units": null,
+  "tags": [
+   "intermediates"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "chemistry",
+  "chapterKey": "chemistry:basic-principles-of-organic-chemistry",
+  "topic": null,
+  "title": "Optical activity conditions",
+  "formula": "Chiral centre + non-superimposable mirror image; $[\\alpha] = \\dfrac{\\alpha_{obs}}{l \\times c}$",
+  "explanation": "A molecule with an internal plane of symmetry (meso) is optically inactive despite stereocentres; racemic mixtures cancel rotation.",
+  "conditions": "l in dm; c in g/mL.",
+  "units": null,
+  "tags": [
+   "stereochemistry"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "chemistry",
+  "chapterKey": "chemistry:basic-principles-of-organic-chemistry",
+  "topic": null,
+  "title": "Nucleophilicity vs basicity trend (protic solvents)",
+  "formula": "$I^- > Br^- > Cl^- > F^-$ (nucleophilicity in protic solvent)",
+  "explanation": "In polar protic solvents bigger anions are less solvated and better nucleophiles; in aprotic solvents the order follows basicity (F⁻ > Cl⁻ > Br⁻ > I⁻).",
+  "conditions": null,
+  "units": null,
+  "tags": [
+   "sn1",
+   "sn2"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "chemistry",
+  "chapterKey": "chemistry:haloalkanes",
+  "topic": null,
+  "title": "SN1 vs SN2 decision rules",
+  "formula": "SN1: 3° substrate, polar protic, racemisation; SN2: 1° (or methyl), polar aprotic, inversion",
+  "explanation": "Rate(SN1) = k[substrate]; rate(SN2) = k[substrate][nucleophile]. Neopentyl halides are slow in both.",
+  "conditions": null,
+  "units": null,
+  "tags": [
+   "substitution"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "chemistry",
+  "chapterKey": "chemistry:p-block-elements",
+  "topic": null,
+  "title": "Interhalogen and pseudohalide favourites",
+  "formula": "$\\ce{ClF3}$ (T-shaped, 2 lp), $\\ce{ICl2^-}$ (linear), $\\ce{I3^-}$ (linear)",
+  "explanation": "Structures follow VSEPR on the central atom: 5 electron pairs → trigonal bipyramidal arrangement with lone pairs equatorial.",
+  "conditions": null,
+  "units": null,
+  "tags": [
+   "vsepr"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "chemistry",
+  "chapterKey": "chemistry:p-block-elements",
+  "topic": null,
+  "title": "Oxoacids of chlorine acidity trend",
+  "formula": "$HClO < HClO_2 < HClO_3 < HClO_4$",
+  "explanation": "More terminal oxygens stabilise the conjugate base by −R (inductive withdrawal); pKa drops accordingly.",
+  "conditions": null,
+  "units": null,
+  "tags": [
+   "acidity"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "chemistry",
+  "chapterKey": "chemistry:s-block-elements",
+  "topic": null,
+  "title": "Thermal stability of carbonates and solubility of sulphates",
+  "formula": "Carbonates: $BeCO_3 < MgCO_3 < CaCO_3 < SrCO_3 < BaCO_3$",
+  "explanation": "Down the group the cation grows and polarises the carbonate less (less lattice strain) — carbonates get MORE stable; sulphates follow the same trend while hydroxide solubility increases.",
+  "conditions": null,
+  "units": null,
+  "tags": [
+   "group 2"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "chemistry",
+  "chapterKey": "chemistry:some-basic-concepts",
+  "topic": null,
+  "title": "Duma and Kjeldahl nitrogen estimation",
+  "formula": "Duma: $\\%N = \\dfrac{28}{22400} \\cdot \\dfrac{V}{w}$; Kjeldahl: $\\%N = \\dfrac{1.4\\,N_{acid}\\,V_{acid}}{w}$",
+  "explanation": "Kjeldahl fails for nitro, azo, cyano and pyridine-ring nitrogen (H₂SO₄ cannot digest them).",
+  "conditions": null,
+  "units": null,
+  "tags": [
+   "quantitative analysis"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "mathematics",
+  "chapterKey": "mathematics:complex-numbers",
+  "topic": null,
+  "title": "Roots and coefficients of a quadratic",
+  "formula": "$\\alpha+\\beta = -\\dfrac{b}{a},\\quad \\alpha\\beta = \\dfrac{c}{a}$",
+  "explanation": "For $ax^2+bx+c=0$; the discriminant $D = b^2-4ac$ decides the nature: D > 0 real distinct, D = 0 equal, D < 0 complex conjugates.",
+  "conditions": "a ≠ 0.",
+  "units": null,
+  "tags": [
+   "quadratic"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "mathematics",
+  "chapterKey": "mathematics:complex-numbers",
+  "topic": null,
+  "title": "Modulus–argument (polar) form operations",
+  "formula": "$z_1z_2: |z_1||z_2|,\\ \\arg z_1+\\arg z_2$;  $\\dfrac{z_1}{z_2}: \\dfrac{|z_1|}{|z_2|},\\ \\arg z_1-\\arg z_2$",
+  "explanation": "Multiplication adds arguments, division subtracts — the geometric heart of De Moivre: $(\\cos\\theta+i\\sin\\theta)^n = \\cos n\\theta + i\\sin n\\theta$.",
+  "conditions": null,
+  "units": null,
+  "tags": [
+   "polar form"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "mathematics",
+  "chapterKey": "mathematics:complex-numbers",
+  "topic": null,
+  "title": "Cube roots of unity",
+  "formula": "$\\omega = e^{2\\pi i/3},\\quad 1+\\omega+\\omega^2 = 0,\\quad \\omega^3 = 1$",
+  "explanation": "The three cube roots form an equilateral triangle on the unit circle; the identity above collapses many JEE sums.",
+  "conditions": null,
+  "units": null,
+  "tags": [
+   "roots of unity"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "mathematics",
+  "chapterKey": "mathematics:sequences-series",
+  "topic": null,
+  "title": "Sum of an AP and a GP",
+  "formula": "$S_n = \\dfrac{n}{2}(2a + (n-1)d)$;  $S_n = a\\dfrac{r^n-1}{r-1}$",
+  "explanation": "For an infinite GP with |r| < 1: S = a/(1−r). The AM ≥ GM inequality follows from $(a-b)^2 \\ge 0$.",
+  "conditions": null,
+  "units": null,
+  "tags": [
+   "progressions"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "mathematics",
+  "chapterKey": "mathematics:sequences-series",
+  "topic": null,
+  "title": "Standard limits for e and compound sequences",
+  "formula": "$\\lim_{n\\to\\infty}\\left(1+\\dfrac{x}{n}\\right)^n = e^x$",
+  "explanation": "Also $(1+x)^{1/x} \\to e$ as x→0; used constantly in sequence–limit problems.",
+  "conditions": null,
+  "units": null,
+  "tags": [
+   "limits of sequences"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "mathematics",
+  "chapterKey": "mathematics:permutations-combinations",
+  "topic": null,
+  "title": "Circular permutations",
+  "formula": "n distinct objects around a circle: $(n-1)!$;  necklace (flip allowed): $\\dfrac{(n-1)!}{2}$",
+  "explanation": "Fixing one object removes the rotational symmetry; reflection halves a necklace count.",
+  "conditions": null,
+  "units": null,
+  "tags": [
+   "counting"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "mathematics",
+  "chapterKey": "mathematics:permutations-combinations",
+  "topic": null,
+  "title": "Distribution into groups",
+  "formula": "n distinct into r groups of sizes $n_1,\\dots,n_r$: $\\dfrac{n!}{n_1!\\cdots n_r!}$; identical balls into distinct boxes: $\\binom{n+r-1}{r-1}$",
+  "explanation": "Divide by r! if the groups themselves are unlabelled and equal-sized.",
+  "conditions": null,
+  "units": null,
+  "tags": [
+   "counting"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "mathematics",
+  "chapterKey": "mathematics:binomial-theorem",
+  "topic": null,
+  "title": "General and middle terms",
+  "formula": "$T_{r+1} = \\binom{n}{r}a^{n-r}b^r$;  middle term of $(a+b)^{2m}$: $T_{m+1}$",
+  "explanation": "For an even index there is ONE middle term; for odd, TWO. Term independent of x: set the power of x to zero and solve for r.",
+  "conditions": null,
+  "units": null,
+  "tags": [
+   "binomial"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "mathematics",
+  "chapterKey": "mathematics:binomial-theorem",
+  "topic": null,
+  "title": "Sum of binomial coefficients",
+  "formula": "$\\sum_{r=0}^{n}\\binom{n}{r} = 2^n$;  $\\sum (-1)^r\\binom{n}{r} = 0$;  $r\\binom{n}{r} = n\\binom{n-1}{r-1}$",
+  "explanation": "Alternating sums pick even/odd subsets: $\\sum_{even} - \\sum_{odd} = 0$; the last identity is the workhorse of series sums.",
+  "conditions": null,
+  "units": null,
+  "tags": [
+   "binomial sums"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "mathematics",
+  "chapterKey": "mathematics:matrices-determinants",
+  "topic": null,
+  "title": "Determinant of a 3×3 matrix",
+  "formula": "$|A| = a_1(b_2c_3 - b_3c_2) - b_1(a_2c_3-a_3c_2) + c_1(a_2b_3-a_3b_2)$",
+  "explanation": "Cofactor expansion along the row/column with most zeros; |AB| = |A||B| but |A+B| ≠ |A|+|B|.",
+  "conditions": null,
+  "units": null,
+  "tags": [
+   "determinants"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "mathematics",
+  "chapterKey": "mathematics:matrices-determinants",
+  "topic": null,
+  "title": "Inverse of a 2×2 matrix",
+  "formula": "$A^{-1} = \\dfrac{1}{ad-bc}\\begin{pmatrix}d & -b\\\\-c & a\\end{pmatrix}$",
+  "explanation": "Exists only when $ad-bc \\ne 0$; in general $A^{-1} = \\text{adj}(A)/|A|$ and $(AB)^{-1} = B^{-1}A^{-1}$.",
+  "conditions": null,
+  "units": null,
+  "tags": [
+   "inverse"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "mathematics",
+  "chapterKey": "mathematics:matrices-determinants",
+  "topic": null,
+  "title": "Cramer’s rule",
+  "formula": "$x = \\dfrac{D_1}{D},\\; y = \\dfrac{D_2}{D},\\; z = \\dfrac{D_3}{D}$",
+  "explanation": "D ≠ 0 → unique solution; D = 0 with some Di ≠ 0 → inconsistent; all zero → infinitely many (check consistency).",
+  "conditions": null,
+  "units": null,
+  "tags": [
+   "linear systems"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "mathematics",
+  "chapterKey": "mathematics:mathematical-reasoning",
+  "topic": null,
+  "title": "Logical equivalences",
+  "formula": "$p \\Rightarrow q \\equiv \\sim q \\Rightarrow \\sim p \\equiv \\sim p \\vee q$",
+  "explanation": "Contrapositive ≡ original; converse ($q \\Rightarrow p$) and inverse ($\\sim p \\Rightarrow \\sim q$) are equivalent to each other only.",
+  "conditions": null,
+  "units": null,
+  "tags": [
+   "logic"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "mathematics",
+  "chapterKey": "mathematics:trigonometry",
+  "topic": null,
+  "title": "Compound and multiple angle formulas",
+  "formula": "$\\sin2\\theta = \\dfrac{2\\tan\\theta}{1+\\tan^2\\theta}$;  $\\cos2\\theta = \\dfrac{1-\\tan^2\\theta}{1+\\tan^2\\theta}$",
+  "explanation": "General solution families: $\\sin\\theta = \\sin\\alpha \\Rightarrow \\theta = n\\pi + (-1)^n\\alpha$; $\\cos\\theta = \\cos\\alpha \\Rightarrow \\theta = 2n\\pi \\pm \\alpha$; $\\tan\\theta = \\tan\\alpha \\Rightarrow \\theta = n\\pi+\\alpha$.",
+  "conditions": null,
+  "units": null,
+  "tags": [
+   "trigonometry"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "mathematics",
+  "chapterKey": "mathematics:coordinate-geometry",
+  "topic": null,
+  "title": "Distance of a point from a line",
+  "formula": "$d = \\dfrac{|ax_1+by_1+c|}{\\sqrt{a^2+b^2}}$",
+  "explanation": "Family of lines through the intersection of L₁ = 0 and L₂ = 0: $L_1 + \\lambda L_2 = 0$.",
+  "conditions": null,
+  "units": null,
+  "tags": [
+   "straight lines"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "mathematics",
+  "chapterKey": "mathematics:circles",
+  "topic": null,
+  "title": "Tangent length from an external point",
+  "formula": "$L = \\sqrt{S_1}$ where $S_1$ = power of the point",
+  "explanation": "Power of P(x₁,y₁) w.r.t. $x^2+y^2+2gx+2fy+c=0$ is obtained by substituting P into the left side.",
+  "conditions": null,
+  "units": null,
+  "tags": [
+   "circles"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "mathematics",
+  "chapterKey": "mathematics:conic-sections",
+  "topic": null,
+  "title": "Eccentricity definitions",
+  "formula": "ellipse $e<1$: $SP = e\\cdot PM$; hyperbola $e>1$: $SP = e\\cdot PM$",
+  "explanation": "PM = distance to the corresponding directrix; the focus–directrix property is the single definition JEE tests most.",
+  "conditions": null,
+  "units": null,
+  "tags": [
+   "conics"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "mathematics",
+  "chapterKey": "mathematics:conic-sections",
+  "topic": null,
+  "title": "Standard results for an ellipse",
+  "formula": "$b^2 = a^2(1-e^2)$;  LR $= \\dfrac{2b^2}{a}$;  foci $(\\pm ae, 0)$; directrices $x = \\pm a/e$",
+  "explanation": "For a hyperbola replace the minus: $b^2 = a^2(e^2-1)$; the hyperbola LR is $2b^2/a$ as well.",
+  "conditions": null,
+  "units": null,
+  "tags": [
+   "conics"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "mathematics",
+  "chapterKey": "mathematics:limits-continuity-differentiability",
+  "topic": null,
+  "title": "L’Hôpital’s rule",
+  "formula": "$\\lim \\dfrac{f}{g} = \\lim \\dfrac{f'}{g'}$ (for 0/0 or ∞/∞)",
+  "explanation": "Confirm the indeterminate form EACH time before differentiating; also the e-limit: $\\lim_{x\\to0}(1+x)^{1/x} = e$.",
+  "conditions": null,
+  "units": null,
+  "tags": [
+   "limits"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "mathematics",
+  "chapterKey": "mathematics:application-of-derivatives",
+  "topic": null,
+  "title": "Product, quotient and chain rules",
+  "formula": "$(uv)' = u'v + uv'$;  $\\left(\\dfrac{u}{v}\\right)' = \\dfrac{u'v-uv'}{v^2}$",
+  "explanation": "Chain rule: $\\dfrac{dy}{dx} = \\dfrac{dy}{du}\\cdot\\dfrac{du}{dx}$. Parametric: $\\dfrac{dy}{dx} = \\dfrac{dy/dt}{dx/dt}$.",
+  "conditions": null,
+  "units": null,
+  "tags": [
+   "derivatives"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "mathematics",
+  "chapterKey": "mathematics:application-of-derivatives",
+  "topic": null,
+  "title": "Tangent and normal to a curve",
+  "formula": "slope $= \\dfrac{dy}{dx}\\big|_{(x_1,y_1)}$; tangent: $y - y_1 = m(x-x_1)$",
+  "explanation": "The normal has slope −1/m; angle between two curves is the angle between their tangents.",
+  "conditions": null,
+  "units": null,
+  "tags": [
+   "applications"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "mathematics",
+  "chapterKey": "mathematics:application-of-derivatives",
+  "topic": null,
+  "title": "Maxima–minima second-derivative test",
+  "formula": "$f'(c)=0,\\ f''(c)<0$ → max; $f''(c)>0$ → min; $f''(c)=0$ → inconclusive",
+  "explanation": "Absolute extrema on [a,b] live at critical points or endpoints. Rolle’s / Lagrange’s MVT bridge the two: $f'(c) = \\frac{f(b)-f(a)}{b-a}$.",
+  "conditions": null,
+  "units": null,
+  "tags": [
+   "maxima minima"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "mathematics",
+  "chapterKey": "mathematics:integral-calculus",
+  "topic": null,
+  "title": "Integration by parts (ILATE order)",
+  "formula": "$\\displaystyle\\int u\\,dv = uv - \\int v\\,du$",
+  "explanation": "Choose u by ILATE (Inverse, Log, Algebraic, Trig, Exponential). Special: $\\int e^x(f+f’)dx = e^x f + C$.",
+  "conditions": null,
+  "units": null,
+  "tags": [
+   "integration"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "mathematics",
+  "chapterKey": "mathematics:integral-calculus",
+  "topic": null,
+  "title": "King’s rule for definite integrals",
+  "formula": "$\\displaystyle\\int_a^b f(x)\\,dx = \\int_a^b f(a+b-x)\\,dx$",
+  "explanation": "Adding the two forms often collapses the integral; for a symmetric interval use $f(-x)$.",
+  "conditions": null,
+  "units": null,
+  "tags": [
+   "definite integrals"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "mathematics",
+  "chapterKey": "mathematics:integral-calculus",
+  "topic": null,
+  "title": "Area under a curve",
+  "formula": "$A = \\displaystyle\\int_a^b |y|\\,dx$",
+  "explanation": "Between two curves: $\\int_a^b (y_{upper} - y_{lower})\\,dx$; find intersections first.",
+  "conditions": null,
+  "units": null,
+  "tags": [
+   "area"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "mathematics",
+  "chapterKey": "mathematics:differential-equations",
+  "topic": null,
+  "title": "Linear first-order ODE",
+  "formula": "$\\dfrac{dy}{dx} + Py = Q \\Rightarrow y\\,e^{\\int Pdx} = \\displaystyle\\int Qe^{\\int Pdx}dx + C$",
+  "explanation": "$e^{\\int Pdx}$ is the integrating factor; the same trick handles $\\frac{dx}{dy} + Px = Q$.",
+  "conditions": null,
+  "units": null,
+  "tags": [
+   "differential equations"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "mathematics",
+  "chapterKey": "mathematics:differential-equations",
+  "topic": null,
+  "title": "Variable separable",
+  "formula": "$\\dfrac{dy}{dx} = f(x)g(y) \\Rightarrow \\displaystyle\\int\\dfrac{dy}{g(y)} = \\int f(x)\\,dx + C$",
+  "explanation": "The simplest ODE type; homogeneous ODEs reduce to separable via y = vx.",
+  "conditions": null,
+  "units": null,
+  "tags": [
+   "differential equations"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "mathematics",
+  "chapterKey": "mathematics:vectors",
+  "topic": null,
+  "title": "Scalar and vector products",
+  "formula": "$\\vec a\\cdot\\vec b = ab\\cos\\theta$;  $|\\vec a\\times\\vec b| = ab\\sin\\theta$",
+  "explanation": "Cross product in determinant form; area of a triangle with vertices uses $\\tfrac12|\\vec{AB}\\times\\vec{AC}|$, parallelogram doubles it.",
+  "conditions": null,
+  "units": null,
+  "tags": [
+   "vectors"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "mathematics",
+  "chapterKey": "mathematics:vectors",
+  "topic": null,
+  "title": "Scalar triple product and coplanarity",
+  "formula": "$[\\vec a\\,\\vec b\\,\\vec c] = \\vec a\\cdot(\\vec b\\times\\vec c)$",
+  "explanation": "Volume of a parallelepiped; = 0 ⟺ vectors coplanar. Lagrange: $\\vec a\\times(\\vec b\\times\\vec c) = (\\vec a\\cdot\\vec c)\\vec b - (\\vec a\\cdot\\vec b)\\vec c$.",
+  "conditions": null,
+  "units": null,
+  "tags": [
+   "vectors"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "mathematics",
+  "chapterKey": "mathematics:three-dimensional-geometry",
+  "topic": null,
+  "title": "Plane and line forms",
+  "formula": "plane: $\\vec r\\cdot\\vec n = d$; line: $\\vec r = \\vec a + \\lambda\\vec b$",
+  "explanation": "Shortest distance between skew lines: $\\dfrac{|(\\vec a_2-\\vec a_1)\\cdot(\\vec b_1\\times\\vec b_2)|}{|\\vec b_1\\times\\vec b_2|}$.",
+  "conditions": null,
+  "units": null,
+  "tags": [
+   "3d geometry"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "mathematics",
+  "chapterKey": "mathematics:statistics",
+  "topic": null,
+  "title": "Variance and standard deviation",
+  "formula": "$\\sigma^2 = \\dfrac{\\sum x_i^2}{n} - \\left(\\dfrac{\\sum x_i}{n}\\right)^2$",
+  "explanation": "Adding a constant shifts nothing; multiplying by k scales σ by |k|. For first n naturals: $\\sigma = \\sqrt{(n^2-1)/12}$.",
+  "conditions": null,
+  "units": null,
+  "tags": [
+   "statistics"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "mathematics",
+  "chapterKey": "mathematics:probability",
+  "topic": null,
+  "title": "Bayes’ theorem",
+  "formula": "$P(E_i|A) = \\dfrac{P(E_i)P(A|E_i)}{\\sum_k P(E_k)P(A|E_k)}$",
+  "explanation": "Reverses conditional information; the denominator is the total probability of the evidence.",
+  "conditions": null,
+  "units": null,
+  "tags": [
+   "probability"
+  ],
+  "status": "published"
+ },
+ {
+  "subject": "mathematics",
+  "chapterKey": "mathematics:probability",
+  "topic": null,
+  "title": "Binomial distribution mean and variance",
+  "formula": "$\\mu = np,\\quad \\sigma^2 = npq$",
+  "explanation": "For n independent Bernoulli trials, q = 1−p; Poisson is the np → λ, n → ∞ limit.",
+  "conditions": null,
+  "units": null,
+  "tags": [
+   "probability"
+  ],
+  "status": "published"
+ }
+]

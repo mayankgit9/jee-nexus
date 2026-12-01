@@ -40,9 +40,19 @@ interface TaxonomySubject {
 /** One original paper available as a mock test (GET /api/exam/pyq-papers). */
 interface PyqPaper {
   year: number
+  date: string
   shift: string
   total: number
   subjects: Record<string, number>
+}
+
+/** Human label for a paper: '12 Jan 2026 · Morning'. */
+function paperLabel(p: PyqPaper): string {
+  const d = p.date && /^\d{4}-\d{2}-\d{2}$/.test(p.date) ? new Date(p.date + 'T00:00:00') : null
+  const dateLabel = d && !isNaN(d.getTime())
+    ? d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
+    : String(p.year)
+  return `${dateLabel} · ${p.shift}`
 }
 
 // ---------- Custom Test Builder (Part F) ----------
@@ -114,15 +124,16 @@ const SUBJECT_SPLIT: { key: SubjectKey; label: string }[] = [
   { key: 'mathematics', label: 'M' },
 ]
 
-/** Card for one original session: subject split + the two start formats. */
+/** Card for one original paper: subject split + the two start formats. */
 function PaperCard({ paper, busyKey, onTake }: { paper: PyqPaper; busyKey: string | null; onTake: (mode: 'simulated' | 'full') => void }) {
+  const busy = `${paper.year}-${paper.date}-${paper.shift}`
   return (
     <Card className="transition-colors hover:border-primary/40">
       <CardContent className="flex flex-col gap-3 p-4">
         <div className="flex items-start justify-between gap-2">
           <div>
-            <h4 className="font-semibold leading-tight">{paper.shift}</h4>
-            <p className="mt-0.5 text-xs text-muted-foreground">JEE Main {paper.year} · original session</p>
+            <h4 className="font-semibold leading-tight">{paperLabel(paper)}</h4>
+            <p className="mt-0.5 text-xs text-muted-foreground">JEE Main {paper.year} · real paper</p>
           </div>
           <Badge variant="outline" className="shrink-0 border-primary/30 text-primary">PYQ</Badge>
         </div>
@@ -134,19 +145,19 @@ function PaperCard({ paper, busyKey, onTake }: { paper: PyqPaper; busyKey: strin
           ))}
         </div>
         <div className="grid grid-cols-2 gap-2">
-          <Button size="sm" onClick={() => onTake('simulated')} disabled={busyKey !== null && busyKey.startsWith(`${paper.year}::${paper.shift}`)}>
-            {busyKey === `${paper.year}::${paper.shift}::sim`
+          <Button size="sm" onClick={() => onTake('simulated')} disabled={busyKey !== null && busyKey.startsWith(busy)}>
+            {busyKey === `${busy}::sim`
               ? <><Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" /> Preparing…</>
-              : 'NTA Mock · 75Q'}
+              : 'Timed Mock · 180 min'}
           </Button>
-          <Button size="sm" variant="outline" onClick={() => onTake('full')} disabled={busyKey !== null && busyKey.startsWith(`${paper.year}::${paper.shift}`)}>
-            {busyKey === `${paper.year}::${paper.shift}::full`
+          <Button size="sm" variant="outline" onClick={() => onTake('full')} disabled={busyKey !== null && busyKey.startsWith(busy)}>
+            {busyKey === `${busy}::full`
               ? <><Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" /> Preparing…</>
-              : <>Full Session</>}
+              : 'Self-paced'}
           </Button>
         </div>
         <p className="text-[11px] leading-snug text-muted-foreground">
-          NTA Mock: 25×3 questions · 180 min · +4/−1. Full Session: all {paper.total} · self-paced.
+          The complete original paper — {paper.total} authentic questions in original order. Timed: 180 min · +4/−1.
         </p>
       </CardContent>
     </Card>
@@ -176,7 +187,7 @@ function PyqPapersSection({ loggedIn, onTakePaper, startingKey }: {
         <Badge variant="secondary" className="ml-1">as mock tests</Badge>
       </div>
       <p className="mb-4 text-sm text-muted-foreground">
-        Sit the original JEE Main sessions — every question from the year&apos;s papers. Take an NTA-format mock (25×3 questions, 180 min) or grind the full session self-paced.
+        Sit the REAL original JEE Main papers — every dated shift from 2019 to 2026, its actual questions in original order, as a timed mock (180 min, +4/−1) or self-paced.
       </p>
 
       {papersApi.loading && <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3"><Skeleton className="h-36" /><Skeleton className="h-36" /><Skeleton className="h-36" /></div>}
@@ -206,7 +217,7 @@ function PyqPapersSection({ loggedIn, onTakePaper, startingKey }: {
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {visible.map((p) => (
               <PaperCard
-                key={`${p.year}-${p.shift}`}
+                key={`${p.year}-${p.date}-${p.shift}`}
                 paper={p}
                 busyKey={startingKey}
                 onTake={(mode) => onTakePaper(p, mode)}
@@ -342,19 +353,20 @@ function ExamListView({ list, history, loggedIn, onStart, onOpenResult, onRequir
   /** Materialise an original paper as an Exam, then start it through the normal flow. */
   const takePaper = async (paper: PyqPaper, mode: 'simulated' | 'full') => {
     if (!loggedIn) { onRequireAuth(); return }
-    const key = `${paper.year}::${paper.shift}::${mode}`
+    const key = `${paper.year}-${paper.date}-${paper.shift}::${mode}`
     setStartingPaperKey(key)
     try {
       const r = await api<{ examId: string; questionCount: number; mode: string }>('/api/exam/pyq-paper', {
         year: paper.year,
+        date: paper.date,
         shift: paper.shift,
         mode,
       })
       toast({
-        title: `${paper.year} ${paper.shift} ready`,
+        title: `${paperLabel(paper)} ready`,
         description: mode === 'simulated'
-          ? `${r.questionCount}-question NTA mock · 180 minutes · +4/−1 marking.`
-          : `${r.questionCount}-question full session · self-paced (240-minute ceiling).`,
+          ? `The real ${r.questionCount}-question paper · 180 minutes · +4/−1 marking.`
+          : `The real ${r.questionCount}-question paper · self-paced (240-minute ceiling).`,
       })
       onStart(r.examId)
     } catch (e) {

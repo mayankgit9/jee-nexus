@@ -223,3 +223,47 @@ export async function PATCH(req: NextRequest) {
     return jsonError(err)
   }
 }
+
+/**
+ * DELETE /api/admin/questions — bulk question removal (admin only).
+ *
+ * Body: { confirm: 'DELETE ALL QUESTIONS' }  — remove EVERY question
+ *    or { confirm: 'DELETE', prefix: 'PYQ' } — remove by publicId prefix
+ *    or { confirm: 'DELETE', sourceYear: 2019 } — remove by source year
+ *
+ * The explicit confirm phrase makes accidental mass deletion impossible via
+ * a stray request. Returns exact counts; attempts, hints, bookmarks and
+ * reports referencing the removed questions are cascade-deleted by the
+ * schema, so use this only for full corpus replacement cycles.
+ */
+export async function DELETE(req: NextRequest) {
+  try {
+    await requireAdmin()
+    const body = (await req.json()) as { confirm?: string; prefix?: string; sourceYear?: number }
+    if (body.confirm !== 'DELETE' && body.confirm !== 'DELETE ALL QUESTIONS') {
+      throw new HttpError(400, 'confirm phrase missing — send { confirm: "DELETE ALL QUESTIONS" }')
+    }
+    const where: Prisma.QuestionWhereInput = {}
+    if (body.sourceYear !== undefined) {
+      where.sourceYear = Number(body.sourceYear)
+    }
+    if (body.prefix !== undefined) {
+      if (typeof body.prefix !== 'string' || body.prefix.length < 2) {
+        throw new HttpError(400, 'prefix must be a string of at least 2 characters')
+      }
+      where.publicId = { startsWith: body.prefix }
+    }
+    if (body.confirm !== 'DELETE ALL QUESTIONS' && !body.prefix && body.sourceYear === undefined) {
+      throw new HttpError(400, 'provide prefix or sourceYear, or confirm: "DELETE ALL QUESTIONS"')
+    }
+    // children WITHOUT onDelete cascade must go first
+    await db.report.deleteMany({ where: { question: where } })
+    await db.attempt.deleteMany({ where: { question: where } })
+    await db.bookmark.deleteMany({ where: { question: where } })
+    await db.examQuestion.deleteMany({ where: { question: where } })
+    const result = await db.question.deleteMany({ where })
+    return Response.json({ ok: true, deleted: result.count })
+  } catch (err) {
+    return jsonError(err)
+  }
+}

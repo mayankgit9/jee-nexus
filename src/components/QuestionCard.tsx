@@ -63,7 +63,7 @@ export function SourceBadges({ q }: { q: PublicQuestion }) {
   )
 }
 
-function ZoomableImage({ src, alt, caption, attribution }: { src: string; alt: string; caption?: string; attribution?: string }) {
+function ZoomableImage({ src, alt, caption, attribution, tall }: { src: string; alt: string; caption?: string; attribution?: string; tall?: boolean }) {
   const [zoom, setZoom] = useState(false)
   const [failed, setFailed] = useState(false)
   const [loaded, setLoaded] = useState(false)
@@ -87,7 +87,7 @@ function ZoomableImage({ src, alt, caption, attribution }: { src: string; alt: s
           {/* aspect ratio preserved via natural sizing (w-auto/h-auto + object-contain) */}
           <img
             src={src} alt={alt}
-            className="mx-auto max-h-[420px] w-auto max-w-full object-contain p-2"
+            className={cn('mx-auto w-auto max-w-full object-contain p-2', tall ? 'max-h-[720px]' : 'max-h-[420px]')}
             loading="lazy" decoding="async"
             onLoad={() => setLoaded(true)}
             onError={() => setFailed(true)}
@@ -250,13 +250,24 @@ export function SolutionView({ solution, result, questionId, loggedIn, onRequire
         </div>
       )}
 
-      <div className="sol-body text-sm leading-relaxed">
-        <MathText text={current.body} />
-      </div>
-
       {current.solutionImages.map((img, i) => (
-        <ZoomableImage key={i} src={img.url} alt={img.altText} caption={img.caption} />
+        <ZoomableImage key={i} src={img.url} alt={img.altText} caption={img.caption} tall />
       ))}
+
+      {current.solutionImages.length > 0 ? (
+        <details className="sol-body mt-1">
+          <summary className="cursor-pointer select-none py-1 text-xs font-medium text-muted-foreground hover:text-foreground">
+            View text transcription of the solution
+          </summary>
+          <div className="mt-2 text-sm leading-relaxed text-muted-foreground">
+            <MathText text={current.body} />
+          </div>
+        </details>
+      ) : (
+        <div className="sol-body text-sm leading-relaxed">
+          <MathText text={current.body} />
+        </div>
+      )}
 
       {current.commonMistakes && (
         <div className="mt-4 rounded-lg border border-rose-500/25 bg-rose-500/[0.06] p-3.5">
@@ -595,13 +606,24 @@ export function QuestionCard({
       {/* body */}
       <div className="min-w-0 px-5 py-5">
         <SourceBadges q={question} />
-        <div className="mt-3.5 break-words text-[15px] leading-relaxed">
-          <MathText text={question.text} />
-        </div>
-
+        {/* original-paper scan first — the authoritative rendering */}
         {question.images.map((img, i) => (
-          <ZoomableImage key={i} src={img.url} alt={img.altText} caption={img.caption} attribution={img.attribution} />
+          <ZoomableImage key={i} src={img.url} alt={img.altText} caption={img.caption} attribution={img.attribution} tall={img.isOriginalExamImage} />
         ))}
+        {question.images.some((img) => img.isOriginalExamImage) ? (
+          <details className="mt-1 rounded-lg">
+            <summary className="cursor-pointer select-none py-1 text-xs font-medium text-muted-foreground hover:text-foreground">
+              View extracted text (for copy / search)
+            </summary>
+            <div className="mt-2 whitespace-pre-wrap break-words text-[14px] leading-relaxed text-muted-foreground">
+              <MathText text={question.text} />
+            </div>
+          </details>
+        ) : (
+          <div className="mt-3.5 break-words text-[15px] leading-relaxed">
+            <MathText text={question.text} />
+          </div>
+        )}
 
         {/* progressive hints (Part K) — before answering, never revealing the answer */}
         {enableHints && !result && !readOnly && (

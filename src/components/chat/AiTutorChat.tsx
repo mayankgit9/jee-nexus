@@ -1,29 +1,75 @@
 'use client'
 
-// JEE NEXUS — AI Doubt Solver chat (session 16).
+// JEE NEXUS — AI Doubt Solver chat (session 16; BYO-key in session 17).
 // A dedicated tutor conversation inside the Community section. History is
 // client-side (localStorage) — the /api/ai-chat route is stateless.
+// Students can plug in their own API key (Gemini / OpenRouter / OpenAI /
+// Groq / any OpenAI-compatible endpoint) — stored only in this browser and
+// sent per-request; without a key the built-in Workers AI tutor is used.
 
 import { useEffect, useRef, useState } from 'react'
-import { Bot, Send, Sparkles, Trash2, User, Loader2, AlertTriangle } from 'lucide-react'
+import { Bot, Send, Sparkles, Trash2, User, Loader2, AlertTriangle, KeyRound, X } from 'lucide-react'
 import { MathText } from '@/components/MathText'
 import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+import {
+  Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
+} from '@/components/ui/select'
 import { useToast } from '@/hooks/use-toast'
 import { cn } from '@/lib/utils'
 
 const HISTORY_KEY = 'jee_ai_tutor_history_v1'
 const MAX_HISTORY = 60
+const BYOK_KEY = 'jee_ai_tutor_byok_v1'
 
 interface TutorTurn {
   role: 'user' | 'assistant'
   content: string
 }
 
+interface Byok {
+  provider: string // '' = built-in | gemini | openrouter | openai | groq | custom
+  apiKey: string
+  model: string
+  baseUrl: string
+}
+
+const PROVIDERS: { value: string; label: string; hint: string; keyUrl: string; model: string }[] = [
+  { value: 'gemini', label: 'Google Gemini', hint: 'Free tier available from Google AI Studio', keyUrl: 'https://aistudio.google.com/apikey', model: 'gemini-2.0-flash' },
+  { value: 'openrouter', label: 'OpenRouter', hint: 'One key, many models (some free)', keyUrl: 'https://openrouter.ai/keys', model: 'google/gemini-2.0-flash-001' },
+  { value: 'openai', label: 'OpenAI', hint: 'Uses the Chat Completions API', keyUrl: 'https://platform.openai.com/api-keys', model: 'gpt-4o-mini' },
+  { value: 'groq', label: 'Groq', hint: 'Very fast open models, free tier', keyUrl: 'https://console.groq.com/keys', model: 'llama-3.3-70b-versatile' },
+  { value: 'custom', label: 'Custom (OpenAI-compatible)', hint: 'Any /v1/chat/completions endpoint', keyUrl: '', model: '' },
+]
+
+function loadByok(): Byok {
+  try {
+    const raw = localStorage.getItem(BYOK_KEY)
+    const v = raw ? JSON.parse(raw) : {}
+    return {
+      provider: typeof v.provider === 'string' ? v.provider : '',
+      apiKey: typeof v.apiKey === 'string' ? v.apiKey : '',
+      model: typeof v.model === 'string' ? v.model : '',
+      baseUrl: typeof v.baseUrl === 'string' ? v.baseUrl : '',
+    }
+  } catch {
+    return { provider: '', apiKey: '', model: '', baseUrl: '' }
+  }
+}
+
 /** Fetch the streamed tutor reply (text/plain chunk stream). */
-async function fetchTutorReply(history: TutorTurn[], onDelta: (partial: string) => void): Promise<string> {
+async function fetchTutorReply(history: TutorTurn[], byok: Byok, onDelta: (partial: string) => void): Promise<string> {
+  const headers: Record<string, string> = { 'Content-Type': 'application/json' }
+  if (byok.provider && byok.apiKey.trim()) {
+    headers['x-ai-provider'] = byok.provider
+    headers['x-ai-key'] = byok.apiKey.trim()
+    if (byok.model.trim()) headers['x-ai-model'] = byok.model.trim()
+    if (byok.baseUrl.trim()) headers['x-ai-base-url'] = byok.baseUrl.trim()
+  }
   const res = await fetch('/api/ai-chat', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers,
     body: JSON.stringify({ messages: history.slice(-20).map((t) => ({ role: t.role, content: t.content })) }),
   })
   const contentType = res.headers.get('content-type') ?? ''
@@ -78,12 +124,24 @@ export function AiTutorChat({ onBack }: { onBack: () => void }) {
   const listRef = useRef<HTMLDivElement | null>(null)
   const composerRef = useRef<HTMLTextAreaElement | null>(null)
   const [available, setAvailable] = useState<boolean | null>(null)
+  const [byok, setByok] = useState<Byok>({ provider: '', apiKey: '', model: '', baseUrl: '' })
+  const [showSettings, setShowSettings] = useState(false)
+  const [keyDraft, setKeyDraft] = useState('')
+  const [modelDraft, setModelDraft] = useState('')
+  const [baseUrlDraft, setBaseUrlDraft] = useState('')
+  const byokRef = useRef<Byok>(byok)
 
   useEffect(() => {
     setTurns(loadHistory())
+    const b = loadByok()
+    setByok(b)
+    byokRef.current = b
+    setKeyDraft(b.apiKey)
+    setModelDraft(b.model)
+    setBaseUrlDraft(b.baseUrl)
     fetch('/api/ai-chat')
       .then((r) => r.json())
-      .then((d) => setAvailable(Boolean(d?.available)))
+      .then((d) => setAvailable(Boolean(d?.available) || Boolean(b.apiKey)))
       .catch(() => setAvailable(false))
   }, [])
 
@@ -109,7 +167,7 @@ export function AiTutorChat({ onBack }: { onBack: () => void }) {
     // live-updating assistant bubble while tokens stream in
     setStreamingReply('')
     try {
-      const reply = await fetchTutorReply(next, (partial) => setStreamingReply(partial))
+      const reply = await fetchTutorReply(next, byokRef.current, (partial) => setStreamingReply(partial))
       setStreamingReply(null)
       persist([...next, { role: 'assistant', content: reply }])
     } catch (e) {
@@ -124,6 +182,40 @@ export function AiTutorChat({ onBack }: { onBack: () => void }) {
   const clearAll = () => {
     persist([])
     toast({ title: 'Conversation cleared' })
+  }
+
+  const saveByok = () => {
+    const next: Byok = {
+      provider: byok.provider,
+      apiKey: byok.provider ? keyDraft.trim() : '',
+      model: byok.provider ? modelDraft.trim() : '',
+      baseUrl: byok.provider ? baseUrlDraft.trim() : '',
+    }
+    setByok(next)
+    byokRef.current = next
+    try {
+      localStorage.setItem(BYOK_KEY, JSON.stringify(next))
+    } catch { /* storage blocked */ }
+    setShowSettings(false)
+    if (next.provider && next.apiKey) {
+      toast({ title: `${PROVIDERS.find((p) => p.value === next.provider)?.label ?? next.provider} key saved`, description: 'Stored only in this browser and sent only with your tutor requests.' })
+      setAvailable(true)
+    } else {
+      toast({ title: 'Using the built-in tutor' })
+    }
+  }
+
+  const clearByok = () => {
+    const next: Byok = { provider: '', apiKey: '', model: '', baseUrl: '' }
+    setByok(next)
+    byokRef.current = next
+    setKeyDraft('')
+    setModelDraft('')
+    setBaseUrlDraft('')
+    try {
+      localStorage.removeItem(BYOK_KEY)
+    } catch { /* ignore */ }
+    toast({ title: 'Back to the built-in tutor' })
   }
 
   return (
@@ -145,17 +237,114 @@ export function AiTutorChat({ onBack }: { onBack: () => void }) {
         <div className="min-w-0 flex-1">
           <p className="truncate text-sm font-semibold">AI Doubt Solver</p>
           <p className="truncate text-xs text-muted-foreground">
-            {available === false
-              ? 'Temporarily offline'
-              : 'Expert JEE Main tutor — physics, chemistry, maths'}
+            {byok.provider && byok.apiKey
+              ? `Your ${PROVIDERS.find((p) => p.value === byok.provider)?.label ?? byok.provider} key${byok.model ? ` · ${byok.model}` : ''}`
+              : available === false
+                ? 'Temporarily offline'
+                : 'Expert JEE Main tutor — physics, chemistry, maths'}
           </p>
         </div>
+        <Button
+          variant="ghost" size="sm"
+          onClick={() => setShowSettings((s) => !s)}
+          title="Use your own AI API key (Gemini, OpenRouter, OpenAI, Groq…)"
+          className={cn('gap-1.5', byok.provider && byok.apiKey ? 'text-emerald-600 dark:text-emerald-400' : 'text-muted-foreground')}
+        >
+          <KeyRound className="h-3.5 w-3.5" />
+          <span className="hidden sm:inline">AI key</span>
+        </Button>
         {turns.length > 0 && (
           <Button variant="ghost" size="sm" onClick={clearAll} className="gap-1.5 text-muted-foreground">
             <Trash2 className="h-3.5 w-3.5" /> <span className="hidden sm:inline">Clear</span>
           </Button>
         )}
       </header>
+
+      {/* bring-your-own-key settings */}
+      {showSettings && (
+        <div className="border-b bg-muted/30 p-4">
+          <div className="mx-auto max-w-lg space-y-3">
+            <div className="flex items-center justify-between">
+              <p className="text-sm font-semibold">Use your own AI provider</p>
+              <button type="button" onClick={() => setShowSettings(false)} className="rounded-md p-1 text-muted-foreground hover:bg-muted" aria-label="Close settings">
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            <p className="text-xs leading-relaxed text-muted-foreground">
+              Paste an API key from Google Gemini, OpenRouter, OpenAI, Groq or any
+              OpenAI-compatible endpoint. It is stored <strong>only in this browser</strong> and sent only
+              with your tutor requests. Without a key, the built-in tutor is used.
+            </p>
+            <div className="grid gap-1.5">
+              <Label htmlFor="byok-provider" className="text-xs">Provider</Label>
+              <Select
+                value={byok.provider || 'builtin'}
+                onValueChange={(v) => {
+                  const p = v === 'builtin' ? '' : v
+                  const meta = PROVIDERS.find((x) => x.value === p)
+                  setByok((b) => ({ ...b, provider: p }))
+                  if (!modelDraft && meta) setModelDraft(meta.model)
+                }}
+              >
+                <SelectTrigger id="byok-provider" className="text-sm">
+                  <SelectValue placeholder="Built-in tutor" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="builtin">Built-in tutor (no key needed)</SelectItem>
+                  {PROVIDERS.map((p) => (
+                    <SelectItem key={p.value} value={p.value}>{p.label}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+              {byok.provider && PROVIDERS.find((p) => p.value === byok.provider) && (
+                <p className="text-[11px] text-muted-foreground">
+                  {PROVIDERS.find((p) => p.value === byok.provider)!.hint}
+                  {PROVIDERS.find((p) => p.value === byok.provider)!.keyUrl && (
+                    <> · <a href={PROVIDERS.find((p) => p.value === byok.provider)!.keyUrl} target="_blank" rel="noreferrer" className="underline hover:text-foreground">get a key</a></>
+                  )}
+                </p>
+              )}
+            </div>
+            {byok.provider && (
+              <>
+                <div className="grid gap-1.5">
+                  <Label htmlFor="byok-key" className="text-xs">API key</Label>
+                  <Input
+                    id="byok-key" type="password" autoComplete="off" spellCheck={false}
+                    value={keyDraft} onChange={(e) => setKeyDraft(e.target.value)}
+                    placeholder="Paste your key — stays on this device"
+                    className="text-sm"
+                  />
+                </div>
+                <div className="grid gap-1.5">
+                  <Label htmlFor="byok-model" className="text-xs">Model <span className="text-muted-foreground/70">(optional)</span></Label>
+                  <Input
+                    id="byok-model" type="text" autoComplete="off" spellCheck={false}
+                    value={modelDraft} onChange={(e) => setModelDraft(e.target.value)}
+                    placeholder={PROVIDERS.find((p) => p.value === byok.provider)?.model || 'model id'}
+                    className="text-sm"
+                  />
+                </div>
+                {byok.provider === 'custom' && (
+                  <div className="grid gap-1.5">
+                    <Label htmlFor="byok-baseurl" className="text-xs">Base URL</Label>
+                    <Input
+                      id="byok-baseurl" type="text" autoComplete="off" spellCheck={false}
+                      value={baseUrlDraft} onChange={(e) => setBaseUrlDraft(e.target.value)}
+                      placeholder="https://your-endpoint.example.com/v1"
+                      className="text-sm"
+                    />
+                  </div>
+                )}
+                <div className="flex flex-wrap gap-2 pt-1">
+                  <Button size="sm" onClick={saveByok} disabled={!keyDraft.trim()} className="h-8">Save key</Button>
+                  <Button size="sm" variant="ghost" onClick={clearByok} className="h-8 text-muted-foreground">Use built-in tutor</Button>
+                </div>
+              </>
+            )}
+          </div>
+        </div>
+      )}
 
       {/* messages */}
       <div ref={listRef} className="min-h-0 flex-1 space-y-4 overflow-y-auto p-4">
