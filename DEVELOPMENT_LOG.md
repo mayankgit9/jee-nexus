@@ -6,6 +6,107 @@ Legend: ✅ done · 🔄 in progress · ⏳ not started · 🚫 blocked
 
 ---
 
+## 2026-12-02 — SESSION 20 · ENVIRONMENT REBUILT FROM GITHUB; 2019 CLOSED; ALL-YEAR LOCATOR; LIVE BUG FIXES; 2020-2026 VLM PIPELINE RUNNING
+
+### Disaster recovery (the previous sandbox was deleted mid-flight)
+- Cloned the repo (mayankgit9/jee-nexus, blobless, 19 MB pack) and rebuilt the
+  whole pipeline environment from the committed scripts: admin session recovered
+  via the identity-proof reset flow (username+email match → inline reset token),
+  new pipeline password set, cookie at /tmp/my-project/.cookies.txt.
+- Supabase PAT from the user is invalid — all DB work goes through the live
+  admin API (import, questions, bulk-status, DELETE) and the public APIs.
+- Deploy pipeline re-established: .secrets/deploy.env (Cloudflare token+account),
+  OpenNext build + wrangler deploy from the sandbox (needs the browser closed —
+  4 GB machine; NODE_OPTIONS=--max-old-space-size=2304).
+
+### locate2.py — one locator for every year's layout (2019-2026)
+The session-19 fleet never reached 2020+: the yearly PDFs differ wildly.
+- 2019/2020 CP format (validated: 2019 output byte-identical to the known-good
+  locate_2019.jsonl — same ids, answers, rects).
+- 2022: "24/June/2022 | Evening" slash dates, letter answers "Ans. [C]" for
+  (A)-(D) papers; mixed per-paper restart vs continuous numbering.
+- 2023/2024: chemistry/math numbered continuously (Q.31-60, Q.61-90) with
+  sections in VARYING order per attempt → per-section positional remap (the
+  printed answer key travels inside each question's own Ans row, so remapping
+  is safe).
+- 2025/2026: 75-question papers (25/subject); April 2025 papers are TWO-COLUMN
+  (adaptive gutter scan in locate2.reorder_two_col + columnar-evidence
+  detection); 2026 uses bare numbering ("1." "2.") with split "Ans."/"[2]" rows.
+- 2021 is a different publisher: each paper = QUESTIONS block + "Hints &
+  Solutions" block (27 pairs, answers from "N.[ans]" markers, NTA-official
+  override "* Official answer by NTA (n)"); the first Q-cover is mislabeled
+  (says "September 24" — actually Feb 24 M), pairing is by adjacency with the
+  S-block label winning.
+- MATHS header alias, "Held on July, 22, 2021" comma variants, Career Point
+  year-typos ("2019"-labeled 2020 January papers) forced back to the year.
+- Quality gates: per-section outlier-cluster filter kills spurious "1." matches
+  inside 51-75 chemistry sections (which used to cut real questions off from
+  their answer rows), answer-pattern extras ("Correct option (n)", "[n] Ans."
+  reversed rows, "Ans. [a]" letters).
+- Totals located: 2019 1,440 · 2020 1,200 · 2021 2,336 · 2022 1,978 · 2023
+  2,149 · 2024 1,800 · 2025 1,425 · 2026 751 (13,079 records, 0 anomalies).
+
+### figures.py over locate2 — all years' diagram crops live
+Re-ran figures for every year (single-column 2019/2020 output identical to the
+committed crops): ~10.4k new crops in public/pyq/{2020..2026} deployed as
+worker assets (8,761 uploaded + 1,762 already-present files on 2026-12-02).
+
+### 2019 corpus CLOSED (user priority #1)
+- True gap after fixing the pagination bug below: 2 P + 113 C + 2 M (the
+  earlier "25/133/24" audit was inflated by the pagination bug losing rows).
+- z-ai was hard-429 in the afternoon → agent-fleet hand-transcription
+  (SPEC.md, ~15 agents, 8-15 records/chunk; ~half the fleet infra calls timed
+  out — the completed agents produced excellent grounded transcriptions,
+  partial work persists across restarts).
+- z-ai recovered in the evening → transcribe_batch.mjs (with --pids filter +
+  skip-existing outputs so the agent fleet and VLM cooperate on the same
+  transcribe dir) finished the recovery list.
+- Final live: physics 464/464 · chemistry 466/478 · mathematics 477/477 =
+  1,407. The 12 remaining chemistry questions have drawn organic-structure
+  OPTIONS (image-only — a typed format cannot represent them; they stay on
+  vlm_recovery_2019.txt for a structure-crop option pass if ever wanted).
+- 48 hash-suffixed duplicate rows (agent re-transcriptions of already-live
+  pids that slipped the content-normalization dedup) deleted via admin DELETE.
+
+### LIVE BUGS found & fixed (deployed 2026-12-02)
+- **PYQ library pagination lost questions** (prod bug): /api/pyq's orderBy
+  [sourceShift, sourceQuestionNumber] is not unique (sourceShift has only 2
+  values) → skip/take over an unstable sort silently skipped ~65 rows per
+  subject at page boundaries (users could never reach them). Fixed with a
+  total order (+sourceDate, +publicId tiebreakers); verified: pagination now
+  collects 462/462, 365/365, 475/475 unique pids with zero duplicates.
+- **Markdown rendered literally**: solution bodies with **bold** / *italic*
+  (54+7 fields in the corpus) showed raw asterisks. MathText's TextChunk now
+  renders minimal inline markdown (<strong>/<em>); verified live.
+- React warning: RadioGroup uncontrolled→controlled in QuestionCard (value
+  undefined → '').
+- e2e_v2_suite: python-urllib UA is 403'd by Cloudflare WAF → suite now sends
+  a UA header (it reported "server never became ready" against prod).
+
+### 2020-2026 pipeline RUNNING (VLM engine, resumable supervisor)
+- scan_render over locate2 rects for every year; transcribe_batch (GLM-4.6V,
+  3 q/call, 14 s slots, 429 global cooldowns, --pids answerable-only filter).
+- run_vlm_pipeline.sh supervisor: renders scans → VLM-transcribes with
+  auto-restart + no-progress caps → build_import2 (LIVE-PID FILTERED — never
+  re-imports what's already live) → upload.py (re-login on 401, 5xx retries,
+  3s pacing) per subject per year, 2020→2026.
+- 22 agent-fleet-transcribed 2020 questions (13 C, 9 M) already live.
+- New feature: PYQ library question-list FILTER BAR (shift / type / chapter
+  server-side selects + Clear), deployed.
+
+### Live-verified today (agent-browser + API)
+- Home counts update live (486/443/487 → post-dedup 464/466/477).
+- PYQ year grid → subject → chapter → list → question detail: options,
+  grading, solution, references, figure crops serving (spot-checked
+  PYQ19-0109-M-P-04 webp + alt text), MathML/KaTeX rendering.
+- CBT practice runner end-to-end: session start, radio answer, +4/−1 scoring,
+  feedback, solution, palette. (innerText shows KaTeX a11y MathML duplicates —
+  visual rendering is correct; not a bug.)
+- All 20 public API endpoints smoke-tested (401/405 semantics correct).
+- Known minor: a few 2019 figure crops include a text sliver from the page
+  (e.g. PYQ19-0412-M-P-17) — figures.py crop boundary, cosmetic.
+
+
 ## 2026-12-01 — SESSION 19 · 2019 PHYSICS CORPUS FINALIZED LIVE (462 q); PARALLEL AGENT FLEET FOR C/M
 
 ### 2019 Physics — canonical set live (user priority #1)
