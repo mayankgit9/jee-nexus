@@ -266,6 +266,9 @@ def main():
             continue
 
         options = t.get('options') or []
+        # VLM sometimes echoes the printed (1)/(2) markers into the text
+        options = [re.sub(r'^\s*\(\s*[1-6A-D]\s*\)\s*', '', o).strip() for o in options] if options else []
+        options = [re.sub(r'^\s*[1-6]\s*[.)]\s+', '', o).strip() for o in options] if options else []
         if len(options) < 2 or any((not isinstance(o, str)) or (not o.strip()) or len(o) > 160 for o in options):
             log['bad_options'] += 1
             issues.append(f'{pid}: invalid options {options[:2]}')
@@ -273,7 +276,6 @@ def main():
         if len(options) > 6:
             log['bad_options'] += 1
             continue
-        options = [o.strip() for o in options]
         # option ORDER must match the printed paper (the printed answer key
         # refers to it) — remap when the VLM shuffled the order
         options, order_status = fix_option_order(options, r['qText'], pid, log)

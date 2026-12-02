@@ -17,7 +17,7 @@ from difflib import SequenceMatcher
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 OUT = '/home/z/my-project/pyq_out'
-REPO = '/home/z/my-project/repo'
+REPO = '/home/z/my-project/jee-nexus'
 
 # ---------------------------------------------------------------- types
 def detect_numbering(records):
@@ -65,42 +65,31 @@ def question_type(year, subject, qnum, sess_info=None):
 CLEAN_OPT = re.compile(r'^[A-Za-z0-9\s.,:;()%×÷±–—+\-*/=<>\u2192\u21d2\u00b0\u03bc\u03b1\u03b2\u03b3\u03c0\u03a9\u03bb\u03b8\u03c1\u03c3\u03c9\u0394\u03b5\u03c6\u03c8\u221a\u221e\u2264\u2265\u2260\u2192\'\"]+$')
 
 def extract_options(qtext, n=4):
-    """Try to pull clean option texts; return None if any option is not clean."""
-    # find the last complete run of (1)..(4) markers
+    """Pull clean option texts from the raw PDF question text (marker order =
+    printed order). Returns None if any option is missing/malformed."""
+    # drop the printed answer tail ("Ans. [2]") — it pollutes the last option
+    qtext = re.split(r'\bAns\b|\bNTA\b', qtext)[0]
     pos = {}
     for i in range(1, n + 1):
         ms = list(re.finditer(r'\(\s*%d\s*\)' % i, qtext))
         if not ms:
             return None
         pos[i] = ms[-1].end()
-    order = sorted(pos.items(), key=lambda kv: kv[1])
-    texts = []
-    for idx, (i, start) in enumerate(order):
-        end = order[idx + 1][1] - len(re.match(r'.*', qtext[max(0, order[idx+1][1]-12):order[idx+1][1]]).group(0)) if idx + 1 < len(order) else len(qtext)
-        # simpler: slice between marker ends
-    # simpler slicing: between consecutive marker end positions
-    spans = sorted((i, pos[i]) for i in pos)
-    for idx, (i, start) in enumerate(spans):
-        end = spans[idx + 1][1] - (spans[idx + 1][1] - spans[idx + 1][1]) if False else None
-    # (kept simple below)
     keys = sorted(pos)
+    texts = []
     for idx, i in enumerate(keys):
         start = pos[i]
-        # end at the START of the next marker
         if idx + 1 < len(keys):
             nxt = keys[idx + 1]
             ms = list(re.finditer(r'\(\s*%d\s*\)' % nxt, qtext))
-            # last occurrence before... actually use end boundary: last marker of nxt
             end = ms[-1].start() if ms else len(qtext)
         else:
             end = len(qtext)
         t = qtext[start:end]
         t = re.sub(r'^[\s.:;-]+|[\s.:;-]+$', '', t)
-        if not t or len(t) > 90 or t.count('\n') > 3:
+        if not t or len(t) > 120 or t.count('\n') > 3:
             return None
-        # collapse whitespace
         t = re.sub(r'\s*\n\s*', ' ', t)
-        # strip trailing Ans markers or blank markers
         t = re.sub(r'(_{2,}|\u2013{2,}|-{3,}).*$', '', t).strip()
         if not CLEAN_OPT.match(t):
             return None
