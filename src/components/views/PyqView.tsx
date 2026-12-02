@@ -9,6 +9,7 @@ import { Card, CardContent } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Input } from '@/components/ui/input'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { QuestionCard } from '@/components/QuestionCard'
 import { MathText } from '@/components/MathText'
 import { useApi, navigate, SUBJECT_COLORS } from '@/lib/client'
@@ -58,11 +59,20 @@ export function PyqView({ yearParam, subjectParam, chapterParam, loggedIn, onReq
     searchQuery && year == null ? `/api/pyq?q=${encodeURIComponent(searchQuery)}&page=${searchPage}` : null,
     [searchQuery, searchPage]
   )
-  const breakdown = useApi<YearBreakdown>(year != null && !subjectParam ? `/api/pyq?year=${year}` : null)
-  const listKey = year != null && subjectParam
-    ? `/api/pyq?year=${year}&subject=${subjectParam}${chapterParam ? `&chapter=${encodeURIComponent(chapterParam)}` : ''}`
-    : null
+  // fetched for the year view AND the subject list (chapter filter dropdown)
+  const breakdown = useApi<YearBreakdown>(year != null ? `/api/pyq?year=${year}` : null)
+  // list filters (server-side: the API supports shift / type / chapter)
+  const [shiftFilter, setShiftFilter] = useState('all')
+  const [typeFilter, setTypeFilter] = useState('all')
+  const [chapterFilter, setChapterFilter] = useState('all')
   const [page, setPage] = useState(1)
+  const listKey = year != null && subjectParam
+    ? `/api/pyq?year=${year}&subject=${subjectParam}` +
+      `${chapterParam ? `&chapter=${encodeURIComponent(chapterParam)}` : ''}` +
+      `${shiftFilter !== 'all' ? `&shift=${shiftFilter}` : ''}` +
+      `${typeFilter !== 'all' ? `&type=${typeFilter}` : ''}` +
+      `${chapterFilter !== 'all' ? `&chapter=${encodeURIComponent(chapterFilter)}` : ''}`
+    : null
   const list = useApi<QuestionList>(listKey ? `${listKey}&page=${page}` : null, [page])
 
   const openQuestion = async (q: PublicQuestion) => {
@@ -326,6 +336,47 @@ export function PyqView({ yearParam, subjectParam, chapterParam, loggedIn, onReq
         JEE Main {year} · <span style={{ color: SUBJECT_COLORS[subjectParam] }}>{subjectParam}</span>
       </h1>
       {chapterParam && <p className="mt-1 text-sm text-muted-foreground">Chapter filter: {chapterParam.split(':')[1]?.replace(/-/g, ' ')}</p>}
+
+      <div className="mt-4 flex flex-wrap items-center gap-2">
+        <Select value={shiftFilter} onValueChange={(v) => { setShiftFilter(v); setPage(1) }}>
+          <SelectTrigger className="h-9 w-[150px] text-xs"><SelectValue placeholder="Shift" /></SelectTrigger>
+          <SelectContent>
+            <SelectItem value="all">All shifts</SelectItem>
+            <SelectItem value="Morning">Morning shift</SelectItem>
+            <SelectItem value="Evening">Evening shift</SelectItem>
+          </SelectContent>
+        </Select>
+        <Select value={typeFilter} onValueChange={(v) => { setTypeFilter(v); setPage(1) }}>
+          <SelectTrigger className="h-9 w-[160px] text-xs"><SelectValue placeholder="Type" /></SelectTrigger>
+          <SelectContent>
+            <SelectItem value="all">All types</SelectItem>
+            <SelectItem value="mcq_single">Single correct</SelectItem>
+            <SelectItem value="mcq_multi">Multiple correct</SelectItem>
+            <SelectItem value="numerical">Numerical</SelectItem>
+          </SelectContent>
+        </Select>
+        <Select value={chapterFilter} onValueChange={(v) => { setChapterFilter(v); setPage(1) }}>
+          <SelectTrigger className="h-9 w-[220px] text-xs"><SelectValue placeholder="Chapter" /></SelectTrigger>
+          <SelectContent className="max-h-72">
+            <SelectItem value="all">All chapters</SelectItem>
+            {(breakdown.data?.subjects.find((s) => s.key === subjectParam)?.chapters ?? [])
+              .sort((a, b) => b.questionCount - a.questionCount)
+              .map((c) => (
+                <SelectItem key={c.key} value={c.key}>{c.name} ({c.questionCount})</SelectItem>
+              ))}
+          </SelectContent>
+        </Select>
+        {(shiftFilter !== 'all' || typeFilter !== 'all' || chapterFilter !== 'all') && (
+          <Button
+            variant="ghost"
+            size="sm"
+            className="h-9 text-xs"
+            onClick={() => { setShiftFilter('all'); setTypeFilter('all'); setChapterFilter('all'); setPage(1) }}
+          >
+            <X className="mr-1 h-3.5 w-3.5" /> Clear
+          </Button>
+        )}
+      </div>
 
       {list.loading && <div className="mt-6 space-y-3"><Skeleton className="h-28" /><Skeleton className="h-28" /></div>}
       {list.error && <p className="mt-6 text-sm text-rose-700 dark:text-rose-300">{list.error}</p>}

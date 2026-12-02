@@ -44,6 +44,7 @@ class Client:
         r = urllib.request.Request(url, data=data, method=method)
         if data is not None:
             r.add_header("Content-Type", "application/json")
+            r.add_header("User-Agent", "Mozilla/5.0 (e2e-suite)")
         if self.cookie:
             r.add_header("Cookie", self.cookie)
         try:
@@ -76,7 +77,7 @@ class Client:
 def wait_server():
     for _ in range(30):
         try:
-            urllib.request.urlopen(BASE + "/api/taxonomy", timeout=60)
+            urllib.request.urlopen(urllib.request.Request(BASE + "/api/taxonomy", headers={"User-Agent": "Mozilla/5.0 (e2e-suite)"}), timeout=60)
             return True
         except Exception:
             time.sleep(4)
