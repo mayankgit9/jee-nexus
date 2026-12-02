@@ -1,5 +1,5 @@
 // JEE NEXUS — solution enrichment service (server-only)
-// Takes questions whose solutions are thin (a short ExamSIDE-sourced body)
+// Takes questions whose solutions are thin (a short sourced body)
 // and regenerates deeply detailed, step-by-step solutions grounded with a
 // web search of the original exam question. Uses z-ai-web-dev-sdk — backend only.
 import ZAI from 'z-ai-web-dev-sdk'

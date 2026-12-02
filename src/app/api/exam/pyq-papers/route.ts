@@ -6,7 +6,7 @@ import { jsonError } from '@/lib/auth'
  * mock tests (user request: "take previous year paper as mock tests, a
  * separate section in mock tests").
  *
- * The corpus (session 17) is built from the Career Point PDFs: every real,
+ * The corpus is built from the original NTA papers: every real,
  * dated shift paper is its own entry — grouped by (sourceYear, sourceDate,
  * sourceShift) with per-subject counts. Public (no auth) so the section
  * renders before login; starting a paper still requires an account.

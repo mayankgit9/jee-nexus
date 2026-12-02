@@ -244,7 +244,7 @@ export function PyqView({ yearParam, subjectParam, chapterParam, loggedIn, onReq
               <div className="mt-3">
                 <div className="text-sm font-semibold">Every paper. Every shift.</div>
                 <div className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                  Original NTA questions with exam figures and attribution — morning and evening shifts for all listed years.
+                  Original NTA questions with exam figures — morning and evening shifts for all listed years.
                 </div>
               </div>
             </div>
