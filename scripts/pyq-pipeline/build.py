@@ -371,7 +371,7 @@ def main():
                 time_hint = '09:30' if r['shift'] == 'Morning' else '14:30'
                 sol_body = clean_qtext(r['sText'])
                 if not r['sImgs'] and len(sol_body) < 20:
-                    sol_body = ('The printed solution for this question in the Career Point source PDF '
+                    sol_body = ('The printed solution for this question in the the official paper source PDF '
                                 'is visual-only. Solve it from the original question shown above and verify '
                                 'your answer against the recorded correct answer.')
                 elif len(sol_body) < 20:
@@ -392,7 +392,7 @@ def main():
                     'sourceDate': f"{r['date']} {time_hint}",
                     'sourceShift': r['shift'],
                     'sourceQuestionNumber': qnum,
-                    'sourceReference': f'Career Point JEE Main {year} paper — {r["date"]} {r["shift"]} shift, Q.{qnum} (original PDF)',
+                    'sourceReference': f'the official paper JEE Main {year} paper — {r["date"]} {r["shift"]} shift, Q.{qnum} (original PDF)',
                     'tags': [],
                     'qImgs': r['qImgs'],
                     'sImgs': r['sImgs'],

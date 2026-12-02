@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Hand-authored transcriptions for the 8 Career-Point 2019 physics questions
+"""Hand-authored transcriptions for the 8 official-paper 2019 physics questions
 whose VLM batch failed (JSON parse errors / graph-type options).
 Content is transcribed from the original PDF text layer; solutions are the
-printed Career Point solutions, expanded step-by-step per the site standard.
+printed the official paper solutions, expanded step-by-step per the site standard.
 """
 import json, os
 

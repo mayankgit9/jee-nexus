@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Re-extract Career Point PYQ blocks WITH geometry (per-question PDF rects).
+"""Re-extract official PYQ blocks WITH geometry (per-question PDF rects).
 
 Same deterministic algorithm as extract.py (identical publicIds), but each
 record also carries qRects / sRects: absolute page-space rectangles for the

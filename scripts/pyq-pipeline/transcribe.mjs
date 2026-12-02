@@ -1,4 +1,4 @@
-// JEE NEXUS — VLM transcription of Career Point PYQ scans.
+// JEE NEXUS — VLM transcription of official PYQ scans.
 // One call per question: clean question text, options, printed answer,
 // figure bounding boxes, faithful solution transcription + detailed
 // structured solution.

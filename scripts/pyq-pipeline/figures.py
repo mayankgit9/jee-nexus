@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Diagram-only crop extraction from Career Point PYQ PDFs.
+"""Diagram-only crop extraction from official PYQ PDFs.
 
 For each located question/solution block:
   - collect vector drawings + raster images inside the block's page rects
@@ -58,7 +58,7 @@ def item_kind(it):
 def collect_ink(page, qrect, wm_centers, text_lines):
     """Split vector drawings inside the question region into ink / rule entries.
 
-    NOTE: raster blocks are deliberately IGNORED. In these Career Point PDFs
+    NOTE: raster blocks are deliberately IGNORED. In these official NTA PDFs
     every text/math run also exists as an image twin band, so raster blocks
     are text/math, not figures — genuine exam figures are vector drawings.
     """

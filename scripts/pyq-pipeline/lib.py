@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""lib.py — deterministic Career-Point-PDF layout parsing for the PYQ pipeline.
+"""lib.py — deterministic official-paper-PDF layout parsing for the PYQ pipeline.
 
 Rebuilt from the interfaces consumed by locate.py / figures.py / scan_render.py
 (see dev log session 17/18). A "row" is (fitz.Rect, text) in reading order.
 Page bands: HEADER_Y top (brand header) and FOOTER_Y bottom (brand footer) are
-dropped at load time, so no Career-Point band text ever enters a block.
+dropped at load time, so no official-paper band text ever enters a block.
 """
 import re
 

@@ -408,7 +408,7 @@ def main():
 
     # repo backup (full clean corpus)
     backup_dir = os.path.join(REPO, 'data/questions')
-    with open(os.path.join(backup_dir, f'pyq{yy}-careerpoint-{subject}.json'), 'w') as f:
+    with open(os.path.join(backup_dir, f'pyq{year}-{subject}.json'), 'w') as f:
         json.dump(final, f, ensure_ascii=False, indent=1)
 
     # import batches

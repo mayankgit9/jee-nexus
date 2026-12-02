@@ -1,4 +1,4 @@
-// JEE NEXUS — batched VLM transcription of Career Point PYQ scans.
+// JEE NEXUS — batched VLM transcription of official PYQ scans.
 // 3 questions per call (6 images) to cut request count 3x; falls back to
 // single-question calls (transcribe.mjs) for any group that fails.
 // Usage: bun transcribe_batch.mjs <year> <subject> [seconds] [--group 3] [--gap 14]
