@@ -99,10 +99,28 @@ export function parseSegments(input: string): Segment[] {
  *  SINGLE-LINE segments must stay INLINE: multi-line blocks around inline
  *  math ($...$ between two text segments) would push the formula onto its
  *  own line and visually "break" the sentence (prod bug 2026-11-28). */
+/** Minimal inline markdown for corpus solution bodies: **bold** and *italic*
+ *  (the corpus importers emit them; they used to render as literal
+ *  asterisks — prod bug 2026-12-02). */
+function renderLine(line: string): React.ReactNode {
+  if (line === '') return '\u00A0'
+  const parts = line.split(/(\*\*[^*]+\*\*|\*[^*\n]+\*)/g)
+  if (parts.length === 1) return line
+  return parts.map((p, i) => {
+    if (p.length > 4 && p.startsWith('**') && p.endsWith('**')) {
+      return <strong key={i}>{p.slice(2, -2)}</strong>
+    }
+    if (p.length > 2 && p.startsWith('*') && p.endsWith('*')) {
+      return <em key={i}>{p.slice(1, -1)}</em>
+    }
+    return p
+  })
+}
+
 function TextChunk({ value }: { value: string }) {
   const lines = value.split('\n')
   if (lines.length === 1) {
-    return <span className="inline whitespace-pre-wrap break-words">{value === '' ? '\u00A0' : value}</span>
+    return <span className="inline whitespace-pre-wrap break-words">{renderLine(value)}</span>
   }
   return (
     <>
@@ -111,7 +129,7 @@ function TextChunk({ value }: { value: string }) {
           key={li}
           className={cn('block whitespace-pre-wrap break-words', li !== lines.length - 1 && 'min-h-[0.9em]')}
         >
-          {line === '' ? '\u00A0' : line}
+          {renderLine(line)}
         </span>
       ))}
     </>

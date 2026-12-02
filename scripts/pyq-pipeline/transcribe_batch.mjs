@@ -128,9 +128,19 @@ async function processGroup(zai, group, files) {
 }
 
 async function main() {
+  // resume: done.txt checkpoint OR an already-written transcription JSON
+  // (the parallel agent fleet writes {pid}.json files directly)
   const done = new Set(existsSync(DONE_LOG) ? readFileSync(DONE_LOG, 'utf8').split('\n').filter(Boolean) : [])
+  // optional --pids file: restrict to this list (e.g. a VLM-recovery list);
+  // without it, every scan pid lacking an output file is (re)transcribed
+  let allow = null
+  if (A.includes('--pids')) {
+    allow = new Set(readFileSync(A[A.indexOf('--pids') + 1], 'utf8').split('\n').filter(Boolean))
+  }
   const files = readdirSync(SCANS)
-  const pids = [...new Set(files.map((f) => f.slice(0, 17)))].filter((p) => !done.has(p))
+  const pids = [...new Set(files.map((f) => f.slice(0, 17)))]
+    .filter((p) => !done.has(p) && !existsSync(`${OUT}/${p}.json`))
+    .filter((p) => allow === null || allow.has(p))
   // stable order: by scan mtime so re-runs process deterministically
   pids.sort((a, b) => statSync(`${SCANS}/${a}-q1.webp`).mtimeMs - statSync(`${SCANS}/${b}-q1.webp`).mtimeMs)
   const groups = []

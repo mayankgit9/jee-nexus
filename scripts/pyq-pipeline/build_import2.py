@@ -110,19 +110,88 @@ def fix_option_order(agent_options, raw_text, n_expected, log):
     return agent_options, 'suspect'
 
 
-def figure_images(agent_figs, det_files, year, log, part):
-    """Attach detector crops by agent-reported figure count (no bboxes)."""
+def _bbox_iou(a, b):
+    ax0, ay0, ax1, ay1 = a
+    bx0, by0, bx1, by1 = b
+    ix0, iy0 = max(ax0, bx0), max(ay0, by0)
+    ix1, iy1 = min(ax1, bx1), min(ay1, by1)
+    if ix1 <= ix0 or iy1 <= iy0:
+        return 0.0
+    inter = (ix1 - ix0) * (iy1 - iy0)
+    a_area = max(1e-6, (ax1 - ax0) * (ay1 - ay0))
+    b_area = max(1e-6, (bx1 - bx0) * (by1 - by0))
+    return inter / (a_area + b_area - inter)
+
+
+def figure_images(agent_figs, det_entries, year, log, part):
+    """Attach detector crops.
+
+    VLM outputs carry bbox [l%, t%, r%, b%] of the merged scan — match them
+    to detector crops by count and by IoU (geometrically exact when counts
+    agree). Agent-fleet outputs have no bboxes — attach min(count) crops in
+    detector order."""
     if not agent_figs:
-        if det_files:
-            log[f'fig_dropped_junk_{part}'] += len(det_files)
+        if det_entries:
+            log[f'fig_dropped_junk_{part}'] += len(det_entries)
         return []
     n = len(agent_figs)
-    d = len(det_files)
+    d = len(det_entries)
     images = []
+    if n == d and d > 0:
+        # perfect count match -> trust detector crops (geometrically exact)
+        for vf, de in zip(agent_figs, det_entries):
+            desc = (vf.get('description') if isinstance(vf, dict) else None) or 'Exam figure from the original paper'
+            images.append({
+                'url': f'/pyq/{year}/{de["file"]}',
+                'altText': desc[:180],
+                'kind': 'question' if part == 'q' else 'solution',
+                'isOriginalExamImage': True,
+            })
+        return images
+    has_bbox = any(isinstance(f, dict) and f.get('bbox') for f in agent_figs)
+    if has_bbox and d > 0:
+        # IoU-match VLM bboxes with detector crops (page-space box of the crop)
+        used = set()
+        for vf in agent_figs:
+            desc = (vf.get('description') or 'Exam figure from the original paper')[:180]
+            matched = False
+            for j, de in enumerate(det_entries):
+                if j in used:
+                    continue
+                if _bbox_iou(vf.get('bbox', [0, 0, 1, 1]), de.get('pagebox', de.get('box', [0, 0, 1, 1]))) > 0.2:
+                    used.add(j)
+                    images.append({
+                        'url': f'/pyq/{year}/{de["file"]}',
+                        'altText': desc,
+                        'kind': 'question' if part == 'q' else 'solution',
+                        'isOriginalExamImage': True,
+                    })
+                    matched = True
+                    break
+            if not matched:
+                for j in range(d):
+                    if j not in used:
+                        used.add(j)
+                        images.append({
+                            'url': f'/pyq/{year}/{det_entries[j]["file"]}',
+                            'altText': desc,
+                            'kind': 'question' if part == 'q' else 'solution',
+                            'isOriginalExamImage': True,
+                        })
+                        matched = True
+                        break
+        if d > n:
+            log[f'fig_dropped_extra_{part}'] += d - n
+        elif n > d:
+            log[f'fig_agent_extra_{part}'] += n - d
+        return images
+    # count-based fallback (agent fleet, no bboxes)
+    files = [e['file'] if isinstance(e, dict) else e for e in det_entries]
     for i in range(min(n, d)):
+        desc = (agent_figs[i].get('description') if isinstance(agent_figs[i], dict) else None) or 'Exam figure from the original paper'
         images.append({
-            'url': f'/pyq/{year}/{det_files[i]}',
-            'altText': (agent_figs[i].get('description') if isinstance(agent_figs[i], dict) else 'Exam figure from the original paper')[:180],
+            'url': f'/pyq/{year}/{files[i]}',
+            'altText': desc[:180],
             'kind': 'question' if part == 'q' else 'solution',
             'isOriginalExamImage': True,
         })
@@ -188,10 +257,39 @@ def _record(r, subject, ch, year, qtype, text, options, correct, num_ans, tol,
     }
 
 
+def live_pids(year, subject):
+    """pids already live for this year+subject (idempotent imports)."""
+    import urllib.request
+    out, page = set(), 1
+    while True:
+        for a in range(5):
+            try:
+                r = urllib.request.Request(
+                    f'https://jee-nexus-app.jee-nexus.workers.dev/api/pyq?year={year}&subject={subject}&page={page}',
+                    headers={'User-Agent': 'Mozilla/5.0 (jee-nexus-pipeline)'})
+                with urllib.request.urlopen(r, timeout=180) as resp:
+                    d = json.loads(resp.read().decode())
+                break
+            except Exception:
+                if a == 4:
+                    raise
+                import time
+                time.sleep(4 + a * 8)
+        for q in d.get('questions', []):
+            out.add(q.get('publicId'))
+        total = d.get('total', 0)
+        if page * 10 >= total:
+            return out
+        page += 1
+
+
 def main():
     year = int(sys.argv[1])
     subject = sys.argv[2]
     yy = year % 100
+
+    live = live_pids(year, subject)
+    print(f'live pids for {year} {subject}: {len(live)}')
 
     locate = f'{BASE}/locate2_{year}.jsonl'
     tdir = f'{BASE}/transcribe/{year}/{subject}'
@@ -227,6 +325,9 @@ def main():
         pid = r['publicId']
         if r['answerKind'] in ('bonus', None):
             log['skip_bonus'] += 1
+            continue
+        if pid in live:
+            log['skip_already_live'] += 1
             continue
         tpath = f'{tdir}/{pid}.json'
         if not os.path.exists(tpath):
@@ -264,8 +365,8 @@ def main():
                 issues.append(f'{pid}: solution body too short')
                 continue
             det = figures.get(pid, {'q': [], 's': []})
-            images = figure_images(t.get('questionFigures') or [], [e['file'] for e in det.get('q', [])], year, log, 'q') \
-                + figure_images(t.get('solutionFigures') or [], [e['file'] for e in det.get('s', [])], year, log, 's')
+            images = figure_images(t.get('questionFigures') or [], det.get('q', []), year, log, 'q') \
+                + figure_images(t.get('solutionFigures') or [], det.get('s', []), year, log, 's')
             words = set(norm_words(text[:400]))
             ch = _classify(subject, year, words, old, tax, log)
             tol = 0.01 if num_ans != int(num_ans) else 0
@@ -315,8 +416,8 @@ def main():
             continue
 
         det = figures.get(pid, {'q': [], 's': []})
-        images = figure_images(t.get('questionFigures') or [], [e['file'] for e in det.get('q', [])], year, log, 'q') \
-            + figure_images(t.get('solutionFigures') or [], [e['file'] for e in det.get('s', [])], year, log, 's')
+        images = figure_images(t.get('questionFigures') or [], det.get('q', []), year, log, 'q') \
+            + figure_images(t.get('solutionFigures') or [], det.get('s', []), year, log, 's')
 
         words = set(norm_words(text[:400]))
         ch = _classify(subject, year, words, old, tax, log)

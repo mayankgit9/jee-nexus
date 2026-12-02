@@ -1,0 +1,548 @@
+[
+ {
+  "publicId": "PYQ20-0107-M-C-01",
+  "subjectKey": "chemistry",
+  "chapterKey": "chemistry:amines",
+  "type": "mcq_single",
+  "text": "The increasing order of $pK_b$ for the following compounds will be –\n\n(A) $\\ce{NH2-CH=NH}$\n(B) imidazole\n(C) $\\ce{CH3NHCH3}$",
+  "options": [
+   "< (C) < (A)",
+   "< (A) < (B)",
+   "< (A) < (C)",
+   "< (B) < (C)"
+  ],
+  "correctOptions": [
+   1
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2020,
+  "sourceDate": "2020-01-07 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 1,
+  "sourceReference": "JEE Main 2020 official paper — 2020-01-07 Morning shift, Q.1 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2020/PYQ20-0107-M-C-01-fq1.webp",
+    "altText": "Structures of the three compounds: (A) formamidine, NH2–CH=NH; (B) imidazole, a five-membered aromatic ring containing one pyridine-type N and one pyrrole-type –NH–; (C) dimethylam",
+    "kind": "question",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "$pK_b = -\\log K_b$: the stronger the base (larger $K_b$), the smaller its $pK_b$, so the increasing order of $pK_b$ is the reverse of the order of basic strength.",
+   "formulas": [
+    "pK_b = -\\log K_b",
+    "K_b \\uparrow \\iff pK_b \\downarrow"
+   ],
+   "body": "$pK_b = -\\log_{10}K_b$: a stronger base has a larger $K_b$ and hence a SMALLER $pK_b$. The increasing order of $pK_b$ is therefore the reverse of the basic strength order.\n\nCompare the basic strengths:\n\n- (C) $\\ce{CH3NHCH3}$ (dimethylamine): an aliphatic secondary amine; the lone pair on the $sp^3$ nitrogen is fully available for protonation — the strongest base of the three.\n- (A) $\\ce{NH2-CH=NH}$ (formamidine): the nitrogen lone pair is delocalized over the N–C=N system, so it is less available than in the aliphatic amine — intermediate basicity.\n- (B) imidazole: the lone pair of the ring nitrogen is delocalized within the aromatic ring — the weakest base.\n\nHence the basic strength order is\n$$(C) > (A) > (B)$$\n\nso the $pK_b$ order is\n$$(B) > (A) > (C)$$\n\nThe increasing order of $pK_b$ is therefore\n$$(C) < (A) < (B)$$\n\nwhich is option (2).",
+   "commonMistakes": "Confusing the direction of the order: a stronger base has a SMALLER $pK_b$, so the increasing $pK_b$ sequence is the reverse of the basic strength sequence.",
+   "alternativeMethod": null,
+   "verification": "Basicity $(C) > (A) > (B)$ reversed gives the increasing $pK_b$ order $(C) < (A) < (B)$ — option (2).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2020 (2020-01-07 Morning), Q.1"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ20-0107-M-C-02",
+  "subjectKey": "chemistry",
+  "chapterKey": "chemistry:coordination-compounds",
+  "type": "mcq_single",
+  "text": "The IUPAC name of the complex $\\ce{[Pt(NH3)2Cl(NH2CH3)]Cl}$ is :",
+  "options": [
+   "Bisammine(methanamine)chloridoplatinum(II)chloride",
+   "Diammine(methanamine)chloridoplatinum(II)chloride",
+   "Diamminechlorido(methanamine)platinum(II)chloride",
+   "Diamminechlorido(aminomethane)platinum(II)chloride"
+  ],
+  "correctOptions": [
+   2
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2020,
+  "sourceDate": "2020-01-07 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 2,
+  "sourceReference": "JEE Main 2020 official paper — 2020-01-07 Morning shift, Q.2 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "In IUPAC naming of a coordination compound, the ligands are cited in alphabetical order (ignoring di-/bis- prefixes) with their proper names, followed by the metal with its oxidation state in Roman numerals.",
+   "formulas": [
+    "x + 0 + (-1) + 0 = +1"
+   ],
+   "body": "The given complex is $\\ce{[Pt(NH3)2Cl(NH2CH3)]Cl}$ — a complex cation balanced by one $\\ce{Cl^-}$ counter ion.\n\nOxidation state of Pt: $\\ce{NH3}$ is neutral, $\\ce{Cl^-}$ contributes $-1$, $\\ce{NH2CH3}$ (methylamine) is neutral, and the complex cation carries $+1$:\n$$x + 0 - 1 + 0 = +1 \\implies x = +2$$\n\nSo the metal is platinum(II).\n\nLigand names:\n- $\\ce{NH3}$ → ammine (two of them → diammine)\n- $\\ce{Cl^-}$ → chlorido\n- $\\ce{CH3NH2}$ (methylamine) → methanamine\n\nThe ligands are cited in ALPHABETICAL order (the multiplying prefix di- is ignored while ordering):\n$$\\text{ammine} < \\text{chlorido} < \\text{methanamine}$$\n\nHence the IUPAC name is diamminechlorido(methanamine)platinum(II)chloride — option (3).\n\n(Option (1) wrongly uses 'bisammine' — 'di-' is used for the simple ligand ammine; option (2) writes methanamine before chlorido, violating alphabetical order; option (4) uses the wrong ligand name 'aminomethane'.)",
+   "commonMistakes": "Citing the ligands in the order in which they appear in the formula instead of alphabetically, or using 'bisammine' instead of 'diammine'.",
+   "alternativeMethod": null,
+   "verification": "Alphabetical ligand order ammine < chlorido < methanamine gives 'diamminechlorido(methanamine)platinum(II)chloride' — option (3).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2020 (2020-01-07 Morning), Q.2"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ20-0107-M-C-03",
+  "subjectKey": "chemistry",
+  "chapterKey": "chemistry:periodic-table",
+  "type": "mcq_single",
+  "text": "Given that the standard potentials ($E^\\circ$) of $\\ce{Cu^{2+}/Cu}$ and $\\ce{Cu^{+}/Cu}$ are $0.34\\ \\text{V}$ and $0.522\\ \\text{V}$ respectively, the $E^\\circ$ of $\\ce{Cu^{2+}/Cu^{+}}$ is –",
+  "options": [
+   "$+0.158\\ \\text{V}$",
+   "$0.182\\ \\text{V}$",
+   "$-0.158\\ \\text{V}$",
+   "$-0.182\\ \\text{V}$"
+  ],
+  "correctOptions": [
+   0
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2020,
+  "sourceDate": "2020-01-07 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 3,
+  "sourceReference": "JEE Main 2020 official paper — 2020-01-07 Morning shift, Q.3 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Standard electrode potentials are not additive; $\\Delta G^\\circ = -nFE^\\circ$ is additive, so for coupled half-reactions the $nE^\\circ$ values add.",
+   "formulas": [
+    "\\Delta G^\\circ = -nFE^\\circ",
+    "n_{\\text{overall}}E^\\circ_{\\text{overall}} = n_1E^\\circ_1 + n_2E^\\circ_2"
+   ],
+   "body": "The three relevant half-reactions are\n$$\\ce{Cu^{2+} + 2e^- -> Cu}, \\qquad E^\\circ = 0.34\\ \\text{V} \\quad (n = 2)$$\n$$\\ce{Cu^+ + e^- -> Cu}, \\qquad E^\\circ = 0.522\\ \\text{V} \\quad (n = 1)$$\n$$\\ce{Cu^{2+} + e^- -> Cu^+}, \\qquad E^\\circ_1 = ? \\quad (n = 1)$$\n\nThe first reaction is the sum of the other two, so its $\\Delta G^\\circ$ equals the sum of the two $\\Delta G^\\circ$ values. Using $\\Delta G^\\circ = -nFE^\\circ$:\n$$-2F(0.34) = \\left[-1F(E^\\circ_1)\\right] + \\left[-1F(0.522)\\right]$$\n$$2 \\times 0.34 = E^\\circ_1 + 1 \\times 0.522$$\n$$E^\\circ_1 = 0.68 - 0.522 = 0.158\\ \\text{V}$$\n\nHence the $E^\\circ$ of the $\\ce{Cu^{2+}/Cu^{+}}$ couple is $+0.158\\ \\text{V}$ — option (1).",
+   "commonMistakes": "Directly subtracting the given potentials ($0.522 - 0.34 = 0.182$ V or $0.34 - 0.522 = -0.182$ V): standard potentials are not additive — only $nE^\\circ$ (i.e. $\\Delta G^\\circ$) is.",
+   "alternativeMethod": null,
+   "verification": "$2 \\times 0.34 = 0.68$ and $0.68 - 0.522 = 0.158$ V — option (1).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2020 (2020-01-07 Morning), Q.3"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ20-0107-M-C-04",
+  "subjectKey": "chemistry",
+  "chapterKey": "chemistry:periodic-table",
+  "type": "mcq_single",
+  "text": "Consider the following reactions :\n\n(a) $\\ce{(CH3)3CCH(OH)CH3 ->[\\text{conc. }H_2SO_4]}$\n\n(b) $\\ce{(CH3)2CHCH(Br)CH3 ->[\\text{conc. }KOH]}$\n\n(c) $\\ce{(CH3)2CHCH(Br)CH3 ->[(CH3)3COK]}$\n\n(d) $\\ce{(CH3)2C(OH)CH2CHO ->[\\Delta]}$\n\nWhich of these reaction(s) will not produce Saytzeff product ?",
+  "options": [
+   "(d) only",
+   "(c) only",
+   "(b) and (d)",
+   "(a), (c) and (d)"
+  ],
+  "correctOptions": [
+   1
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2020,
+  "sourceDate": "2020-01-07 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 4,
+  "sourceReference": "JEE Main 2020 official paper — 2020-01-07 Morning shift, Q.4 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Saytzeff (Zaitsev) elimination gives the more substituted alkene, whereas a bulky base abstracts the less hindered β-hydrogen and gives the Hofmann (less substituted) alkene.",
+   "formulas": [
+    "\\text{Saytzeff product} = \\text{more substituted alkene}",
+    "\\text{Bulky base} \\Rightarrow \\text{Hofmann product (less substituted alkene)}"
+   ],
+   "body": "Saytzeff elimination gives the MORE substituted alkene; with a bulky base the less hindered β-hydrogen is removed, giving the LESS substituted (Hofmann) alkene.\n\n(a) $\\ce{(CH3)3CCH(OH)CH3}$ with conc. $\\ce{H2SO4}$: acid-catalysed dehydration proceeds by E1 — the initially formed secondary carbocation rearranges by a 1,2-methyl shift to a more stable tertiary carbocation, and elimination then gives the more substituted alkene — Saytzeff product. ✓\n\n(b) $\\ce{(CH3)2CHCH(Br)CH3}$ with conc. KOH: a small, strong base — E2 elimination gives the more substituted alkene (2-methylbut-2-ene) — Saytzeff product. ✓\n\n(c) $\\ce{(CH3)2CHCH(Br)CH3}$ with $\\ce{(CH3)3COK}$ (potassium tert-butoxide): the bulky base abstracts the less hindered β-hydrogen, so the less substituted alkene (2-methylbut-1-ene), the Hofmann product, predominates — NOT the Saytzeff product. ✗\n\n(d) $\\ce{(CH3)2C(OH)CH2CHO}$ on heating ($\\Delta$): the β-hydroxy aldehyde undergoes aldol dehydration to the conjugated, more substituted $\\alpha,\\beta$-unsaturated aldehyde $\\ce{(CH3)2C=CHCHO}$ — Saytzeff-type product. ✓\n\nOnly reaction (c) fails to produce the Saytzeff product — option (2).",
+   "commonMistakes": "Assuming that every elimination gives the Saytzeff product; the bulky base $\\ce{(CH3)3COK}$ in (c) deliberately removes the less hindered β-hydrogen and gives the Hofmann alkene.",
+   "alternativeMethod": null,
+   "verification": "Only (c) uses the bulky base $\\ce{(CH3)3COK}$, so only (c) gives the Hofmann product — option (2).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2020 (2020-01-07 Morning), Q.4"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ20-0107-M-C-05",
+  "subjectKey": "chemistry",
+  "chapterKey": "chemistry:amines",
+  "type": "mcq_single",
+  "text": "Consider the following reaction :\n\n$$\\ce{H2N-C6H4-SO3H ->[\\text{NaNO2/HCl}] O3S-C6H4-N2+Cl- ->[\\text{N,N-dimethylaniline}][\\text{OH}^-] X}$$\n\nThe product 'X' is used –",
+  "options": [
+   "as food grade colourant",
+   "in laboratory test for phenols",
+   "in protein estimation as an alternative to ninhydrin",
+   "in acid base titration as an indicator"
+  ],
+  "correctOptions": [
+   3
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2020,
+  "sourceDate": "2020-01-07 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 5,
+  "sourceReference": "JEE Main 2020 official paper — 2020-01-07 Morning shift, Q.5 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2020/PYQ20-0107-M-C-05-fq1.webp",
+    "altText": "Printed reaction scheme: sulfanilic acid (benzene ring bearing NH2 and SO3H) is diazotised with NaNO2/HCl to the diazonium salt, which couples with N,N-dimethylaniline in the prese",
+    "kind": "question",
+    "isOriginalExamImage": true
+   },
+   {
+    "url": "/pyq/2020/PYQ20-0107-M-C-05-fs1.webp",
+    "altText": "Structure of the product X drawn in the solution: (CH3)2N–C6H4–N=N–C6H4–SO3Na (methyl orange), showing the azo (–N=N–) bridge.",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "Diazonium salts couple with activated aromatic rings in basic medium to form azo dyes; coupling of the sulfanilate diazonium salt with N,N-dimethylaniline gives methyl orange, a pH indicator.",
+   "formulas": [
+    "\\ce{Ar-N2+Cl- + Ar'-H -> Ar-N=N-Ar' + HCl}"
+   ],
+   "body": "Sulfanilic acid ($p$-aminobenzenesulfonic acid) is diazotised with $\\ce{NaNO2/HCl}$ (273–278 K) to give the diazonium salt:\n$$\\ce{H2N-C6H4-SO3H ->[NaNO2/HCl] O3S-C6H4-N2+Cl-}$$\n\nThe diazonium ion is a weak electrophile; it couples at the para position of the activated ring of N,N-dimethylaniline in the basic ($\\ce{OH^-}$) medium to form the azo dye:\n$$\\ce{O3S-C6H4-N2+Cl- + C6H5N(CH3)2 ->[OH^-] (CH3)2N-C6H4-N=N-C6H4-SO3Na}$$\n\nThe product X is therefore\n$$X = \\ce{(CH3)2N-C6H4-N=N-C6H4-SO3Na}$$\n\ni.e. the sodium salt of 4-[(4-dimethylaminophenyl)diazenyl]benzenesulfonic acid — methyl orange.\n\nMethyl orange is red below pH 3.1 and yellow above pH 4.4, so it is used in acid–base titrations as an indicator — option (4).",
+   "commonMistakes": "Misidentifying the azo dye: X is methyl orange (with the N(CH3)2 and SO3Na groups), which is an acid–base indicator — not a food colourant or a reagent for the laboratory test of phenols.",
+   "alternativeMethod": null,
+   "verification": "X = methyl orange, $\\ce{(CH3)2N-C6H4-N=N-C6H4-SO3Na}$, the classic acid–base titration indicator — option (4).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2020 (2020-01-07 Morning), Q.5"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ20-0107-M-C-13",
+  "subjectKey": "chemistry",
+  "chapterKey": "chemistry:periodic-table",
+  "type": "mcq_single",
+  "text": "The relative strength of interionic / intermolecular forces in decreasing order is",
+  "options": [
+   "ion-dipole > ion-ion > dipole-dipole",
+   "dipole-dipole > ion-dipole > ion-ion",
+   "ion-ion > ion-dipole > dipole-dipole",
+   "ion-dipole > dipole-dipole > ion-ion"
+  ],
+  "correctOptions": [
+   2
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2020,
+  "sourceDate": "2020-01-07 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 13,
+  "sourceReference": "JEE Main 2020 official paper — 2020-01-07 Morning shift, Q.13 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "The strength of non-bonded interactions decreases in the order ion-ion > ion-dipole > dipole-dipole: the potential energy falls off as $1/r$ for charge-charge, $1/r^{2}$ for ion-dipole and $1/r^{3}$ for dipole-dipole interactions.",
+   "formulas": [
+    "V_{\\text{ion-ion}} \\propto \\frac{q_1 q_2}{r}",
+    "V_{\\text{ion-dipole}} \\propto \\frac{q\\mu}{r^{2}}",
+    "V_{\\text{dipole-dipole}} \\propto \\frac{\\mu_1 \\mu_2}{r^{3}}"
+   ],
+   "body": "**Step 1 — Compare the distance dependence.** For the three types of interactions the potential energy varies as\n$$V_{\\text{ion-ion}} \\propto -\\frac{1}{r}, \\qquad V_{\\text{ion-dipole}} \\propto -\\frac{1}{r^{2}}, \\qquad V_{\\text{dipole-dipole}} \\propto -\\frac{1}{r^{3}}$$\nThe charge-charge (ion-ion) interaction involves full charges and falls off slowest with distance, so it is the strongest; the interaction between neutral polar molecules (dipole-dipole) is the weakest.\n**Step 2 — Compare typical magnitudes.**\n- ion-ion (e.g. lattice energy of $\\text{NaCl}$, $\\approx 780\\ \\text{kJ mol}^{-1}$): several hundred $\\text{kJ mol}^{-1}$\n- ion-dipole (e.g. $\\text{Na}^{+}\\cdots\\text{H}_2\\text{O}$ in hydration): $\\sim 40$-$600\\ \\text{kJ mol}^{-1}$\n- dipole-dipole (e.g. between two HCl molecules): $\\sim 5$-$25\\ \\text{kJ mol}^{-1}$\n**Step 3 — Write the decreasing order.**\n$$\\text{ion-ion} > \\text{ion-dipole} > \\text{dipole-dipole}$$\nwhich is option (3).",
+   "commonMistakes": "Placing ion-dipole above ion-ion (confusing interaction strength with the hydration of ions), or assuming dipole-dipole forces (including hydrogen bonding) are stronger than ion-ion attractions — hydrogen bonding is itself a dipole-dipole-type force and is still weaker than an ion-ion interaction.",
+   "alternativeMethod": null,
+   "verification": "The decreasing order ion-ion > ion-dipole > dipole-dipole corresponds to option (3), the printed key.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2020 (2020-01-07 Morning), Q.13"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ20-0107-M-C-14",
+  "subjectKey": "chemistry",
+  "chapterKey": "chemistry:periodic-table",
+  "type": "mcq_single",
+  "text": "The theory that can completely/properly explain the nature of bonding in $[\\text{Ni(CO)}_4]$ is",
+  "options": [
+   "Molecular orbital theory",
+   "Valence bond theory",
+   "Werner's theory",
+   "Crystal field theory"
+  ],
+  "correctOptions": [
+   0
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2020,
+  "sourceDate": "2020-01-07 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 14,
+  "sourceReference": "JEE Main 2020 official paper — 2020-01-07 Morning shift, Q.14 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Bonding in metal carbonyls such as $[\\text{Ni(CO)}_4]$ is synergic — $\\sigma$-donation from the CO lone pair into an empty metal orbital plus $\\pi$-back donation from filled metal $d$-orbitals into the CO $\\pi^{*}$ orbitals; only molecular orbital theory describes both simultaneously.",
+   "formulas": [
+    "\\text{Ni}^{0}: 3d^{8}4s^{2}",
+    "\\text{Total valence electrons} = 10\\ (\\text{Ni}) + 4\\times 2\\ (\\text{CO}) = 18"
+   ],
+   "body": "**Step 1 — Identify the complex.** $[\\text{Ni(CO)}_4]$ is tetracarbonylnickel(0): nickel is in the zero oxidation state ($3d^{8}4s^{2}$, giving an effective $d^{10}$ set) and the complex is tetrahedral and diamagnetic, obeying the 18-electron rule ($10$ electrons from Ni + $4 \\times 2 = 8$ electrons donated by the four CO ligands).\n**Step 2 — Nature of the Ni–CO bond.** The metal–carbonyl bond is synergic (two-way):\n- $\\sigma$-donation: the lone pair on the carbon of CO is donated into an empty metal orbital (CO $\\rightarrow$ Ni $\\sigma$-bond);\n- $\\pi$-back donation: the filled Ni $d$-orbitals donate electron density back into the empty $\\pi^{*}$ antibonding orbitals of CO (Ni $\\rightarrow$ CO $\\pi$-back bond).\n**Step 3 — Test each theory.**\n- Werner's theory: accounts only for primary/secondary valences and geometry — it says nothing about the electronic nature of bonding.\n- Valence bond theory: gives the $sp^{3}$ hybridisation and shape, but cannot describe the $\\pi$-back bonding or the bond energies.\n- Crystal field theory: treats metal–ligand bonding as purely electrostatic (point-charge ligands) — it fails for neutral, covalent $\\pi$-acceptor ligands like CO.\n- Molecular orbital theory: constructs the full bonding diagram including both CO $\\rightarrow$ Ni $\\sigma$-donation and Ni $\\rightarrow$ CO $\\pi$-back donation, and explains the bond orders, bond lengths and energies.\n**Step 4 — Conclusion.** Only molecular orbital theory completely explains the nature of bonding in $[\\text{Ni(CO)}_4]$ — option (1).",
+   "commonMistakes": "Choosing valence bond theory (it gives only the $sp^{3}$ geometry) or crystal field theory (purely electrostatic, wrong for neutral $\\pi$-acceptor carbonyl ligands) — neither can account for the metal-to-ligand $\\pi$-back bonding that MOT captures.",
+   "alternativeMethod": null,
+   "verification": "MOT — option (1) — is the printed key; it alone gives the complete bonding diagram ($\\sigma$-donation plus $\\pi$-back-donation) and the bond energies for $[\\text{Ni(CO)}_4]$.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2020 (2020-01-07 Morning), Q.14"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ20-0107-M-C-15",
+  "subjectKey": "chemistry",
+  "chapterKey": "chemistry:s-block-elements",
+  "type": "mcq_single",
+  "text": "Oxidation number of potassium in $\\text{K}_2\\text{O}$, $\\text{K}_2\\text{O}_2$ and $\\text{KO}_2$, respectively, is :",
+  "options": [
+   "+1, +2 and +4",
+   "+2, +1 and +1",
+   "+1, +1 and +1",
+   "+1, +4 and +2"
+  ],
+  "correctOptions": [
+   2
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2020,
+  "sourceDate": "2020-01-07 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 15,
+  "sourceReference": "JEE Main 2020 official paper — 2020-01-07 Morning shift, Q.15 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Oxygen has oxidation state $-2$ in normal oxides, $-1$ in peroxides ($\\text{O}_2^{2-}$) and $-\\frac{1}{2}$ in superoxides ($\\text{O}_2^{-}$); since the sum of oxidation states in a neutral compound is zero, potassium comes out $+1$ in $\\text{K}_2\\text{O}$, $\\text{K}_2\\text{O}_2$ and $\\text{KO}_2$ alike.",
+   "formulas": [
+    "2x + (-2) = 0 \\quad (\\text{K}_2\\text{O})",
+    "2x + 2(-1) = 0 \\quad (\\text{K}_2\\text{O}_2)",
+    "x + 2\\left(-\\tfrac{1}{2}\\right) = 0 \\quad (\\text{KO}_2)"
+   ],
+   "body": "**Step 1 — Fix the oxidation state of oxygen in each compound.**\n- Normal oxide $\\text{K}_2\\text{O}$: oxygen is $-2$.\n- Peroxide $\\text{K}_2\\text{O}_2$ (contains the $\\text{O}_2^{2-}$ ion): each oxygen is $-1$.\n- Superoxide $\\text{KO}_2$ (contains the $\\text{O}_2^{-}$ ion): each oxygen is $-\\frac{1}{2}$.\n**Step 2 — Apply 'sum of oxidation states = 0' with potassium = $x$.**\nFor $\\text{K}_2\\text{O}$:\n$$2x + (-2) = 0 \\;\\Rightarrow\\; 2x - 2 = 0 \\;\\Rightarrow\\; x = +1$$\nFor $\\text{K}_2\\text{O}_2$:\n$$2x + 2(-1) = 0 \\;\\Rightarrow\\; 2x - 2 = 0 \\;\\Rightarrow\\; x = +1$$\nFor $\\text{KO}_2$:\n$$x + 2\\left(-\\tfrac{1}{2}\\right) = 0 \\;\\Rightarrow\\; x - 1 = 0 \\;\\Rightarrow\\; x = +1$$\n**Step 3 — Conclusion.** The oxidation number of potassium is $+1, +1$ and $+1$ in $\\text{K}_2\\text{O}$, $\\text{K}_2\\text{O}_2$ and $\\text{KO}_2$ respectively — option (3).",
+   "commonMistakes": "Assuming oxygen is always $-2$; that ignores the peroxide ($\\text{O}_2^{2-}$, oxygen $-1$) and superoxide ($\\text{O}_2^{-}$, oxygen $-\\tfrac{1}{2}$) ions and gives wrong oxidation numbers for potassium in $\\text{K}_2\\text{O}_2$ and $\\text{KO}_2$.",
+   "alternativeMethod": null,
+   "verification": "Each equation gives $x = +1$, so the answer +1, +1, +1 is option (3), the printed key.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2020 (2020-01-07 Morning), Q.15"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ20-0107-M-C-22",
+  "subjectKey": "chemistry",
+  "chapterKey": "chemistry:periodic-table",
+  "type": "numerical",
+  "text": "Two solutions, A and B, each of $100\\ \\text{L}$ was made by dissolving $4\\ \\text{g}$ of $\\text{NaOH}$ and $9.8\\ \\text{g}$ of $\\text{H}_2\\text{SO}_4$ in water, respectively. The pH of the resultant solution obtained from mixing $40\\ \\text{L}$ of solution A and $10\\ \\text{L}$ of solution B is ______.",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 10.6,
+  "numericalTolerance": 0.01,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2020,
+  "sourceDate": "2020-01-07 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 22,
+  "sourceReference": "JEE Main 2020 official paper — 2020-01-07 Morning shift, Q.22 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Strong acid-strong base neutralization: H2SO4 is diprotic, so equivalents (not moles) of acid and base must be compared; the excess OH- divided by the total mixed volume gives [OH-], from which pOH and pH follow.",
+   "formulas": [
+    "M = \\frac{n}{V}",
+    "\\text{pOH} = -\\log[\\text{OH}^-]",
+    "\\text{pH} = 14 - \\text{pOH}"
+   ],
+   "body": "Molarities of the two prepared solutions:\n$$M_{\\text{NaOH}} = \\frac{4\\ \\text{g}}{40\\ \\text{g mol}^{-1}\\times100\\ \\text{L}} = 10^{-3}\\ \\text{M}$$\n$$M_{\\text{H}_2\\text{SO}_4} = \\frac{9.8\\ \\text{g}}{98\\ \\text{g mol}^{-1}\\times100\\ \\text{L}} = 10^{-3}\\ \\text{M}$$\nHydroxide taken from $40\\ \\text{L}$ of solution A:\n$$n_{\\text{OH}^-} = 40\\times10^{-3} = 0.04\\ \\text{mol}$$\nAcid taken from $10\\ \\text{L}$ of solution B (each $\\text{H}_2\\text{SO}_4$ supplies 2 $\\text{H}^+$):\n$$n_{\\text{H}^+} = 2\\times10\\times10^{-3} = 0.02\\ \\text{mol}$$\nAfter neutralization, hydroxide is in excess:\n$$n_{\\text{OH}^-}^{\\text{excess}} = 0.04 - 0.02 = 0.02\\ \\text{mol}$$\nTotal volume of the mixture $= 40 + 10 = 50\\ \\text{L}$, so\n$$[\\text{OH}^-] = \\frac{0.02}{50} = 4\\times10^{-4}\\ \\text{M}$$\n$$\\text{pOH} = -\\log(4\\times10^{-4}) = 3.39$$\n$$\\text{pH} = 14 - 3.39 = 10.6$$\nThe pH of the resultant solution is $10.6$.",
+   "commonMistakes": "Treating H2SO4 as monoprotic (which gives the wrong excess OH-), or forgetting to divide the excess OH- by the total 50 L of the mixture instead of by 40 L or 10 L alone.",
+   "alternativeMethod": null,
+   "verification": "[OH-] = (0.04 - 0.02) mol / 50 L = 4 x 10^-4 M, pOH = 3.40, pH = 14 - 3.40 = 10.6.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2020 (2020-01-07 Morning), Q.22"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ20-0107-M-C-23",
+  "subjectKey": "chemistry",
+  "chapterKey": "chemistry:periodic-table",
+  "type": "numerical",
+  "text": "During the nuclear explosion, one of the products is $^{90}\\text{Sr}$ with half-life of $6.93$ years. If $1\\ \\mu\\text{g}$ of $^{90}\\text{Sr}$ was absorbed in the bones of a newly born baby in place of Ca, how much time, in years, is required to reduce it by $90\\%$ if it is not lost metabolically ______.",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 23.03,
+  "numericalTolerance": 0.01,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2020,
+  "sourceDate": "2020-01-07 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 23,
+  "sourceReference": "JEE Main 2020 official paper — 2020-01-07 Morning shift, Q.23 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Radioactive decay follows first-order kinetics: the time for a given percentage of decay depends only on ln(N0/N) and the decay constant lambda = ln2/t(1/2), not on the initial amount.",
+   "formulas": [
+    "t = \\frac{1}{\\lambda}\\ln\\frac{N_0}{N}",
+    "\\lambda = \\frac{\\ln 2}{t_{1/2}}"
+   ],
+   "body": "Reducing the absorbed $^{90}\\text{Sr}$ by $90\\%$ means only $10\\%$ of it remains:\n$$\\frac{N_0}{N} = \\frac{100}{10} = 10$$\nThe decay constant from the given half-life $t_{1/2} = 6.93$ years:\n$$\\lambda = \\frac{\\ln 2}{t_{1/2}} = \\frac{0.693}{6.93} = 0.1\\ \\text{year}^{-1}$$\nTime required for $90\\%$ decay:\n$$t = \\frac{1}{\\lambda}\\ln\\frac{N_0}{N} = \\frac{\\ln 10}{0.1} = \\frac{2.303}{0.1} = 23.03\\ \\text{years}$$\nEquivalently, $t_{90\\%} = \\frac{\\ln 10}{\\ln 2}\\times t_{50\\%} = \\frac{2.303}{0.693}\\times6.93 = 23.03$ years.",
+   "commonMistakes": "Reading 'reduce by 90%' as N0/N = 100/90 instead of 10, or assuming 90% decay equals two half-lives (two half-lives remove only 75% of the sample).",
+   "alternativeMethod": null,
+   "verification": "t = ln(10)/lambda = 2.303/0.1 = 23.03 years, matching the printed answer.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2020 (2020-01-07 Morning), Q.23"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ20-0107-M-C-24",
+  "subjectKey": "chemistry",
+  "chapterKey": "chemistry:p-block-elements",
+  "type": "numerical",
+  "text": "The number of chiral carbons in chloramphenicol is ________.",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 2.0,
+  "numericalTolerance": 0,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2020,
+  "sourceDate": "2020-01-07 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 24,
+  "sourceReference": "JEE Main 2020 official paper — 2020-01-07 Morning shift, Q.24 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2020/PYQ20-0107-M-C-24-fs1.webp",
+    "altText": "Structure of chloramphenicol, O2N-C6H4-CH(OH)-CH(NHCOCHCl2)-CH2OH, with the two chiral carbons marked with asterisks.",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "A tetrahedral (sp3) carbon is a chiral centre only when it is bonded to four different groups.",
+   "formulas": [
+    "\\text{chiral carbon} \\Leftrightarrow 4\\ \\text{different substituents}"
+   ],
+   "body": "Write the structure of chloramphenicol:\n$$\\text{O}_2\\text{N}-\\text{C}_6\\text{H}_4-\\underset{*}{\\text{CH}}(\\text{OH})-\\underset{*}{\\text{CH}}(\\text{NHCOCHCl}_2)-\\text{CH}_2\\text{OH}$$\nNow check every carbon for four different substituents:\nCarbon 1, $\\text{CH}(\\text{OH})$: bonded to $\\text{OH}$, H, the p-nitrophenyl ring and the adjacent chain carbon - four different groups, hence chiral.\nCarbon 2, $\\text{CH}(\\text{NHCOCHCl}_2)$: bonded to $\\text{NHCOCHCl}_2$, H, $\\text{CH}(\\text{OH})\\text{Ar}$ and $\\text{CH}_2\\text{OH}$ - four different groups, hence chiral.\nThe $\\text{CH}_2\\text{OH}$ carbon carries two identical H atoms, and all benzene ring carbons are sp2 hybridized - none of these is chiral.\nTherefore chloramphenicol contains $2$ chiral carbons.",
+   "commonMistakes": "Counting the CH2OH carbon or the aromatic ring carbons as chiral, or missing one of the two CH centres (the OH-bearing and the amide-bearing carbons must both be counted).",
+   "alternativeMethod": null,
+   "verification": "Only C-1 (CH-OH) and C-2 (CH-NHCOCHCl2) carry four different groups, so the number of chiral carbons is 2.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2020 (2020-01-07 Morning), Q.24"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ20-0107-M-C-25",
+  "subjectKey": "chemistry",
+  "chapterKey": "chemistry:p-block-elements",
+  "type": "numerical",
+  "text": "Chlorine reacts with hot and concentrated $\\text{NaOH}$ and produces compounds (X) and (Y). Compound (X) gives white precipitate with silver nitrate solution. The average bond order between Cl and O atoms in (Y) is ______.",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 1.67,
+  "numericalTolerance": 0.01,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2020,
+  "sourceDate": "2020-01-07 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 25,
+  "sourceReference": "JEE Main 2020 official paper — 2020-01-07 Morning shift, Q.25 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Cl2 disproportionates in hot concentrated alkali to Cl- and ClO3-; the bond order of a resonance hybrid is the average of the total bond order over the equivalent bond positions.",
+   "formulas": [
+    "3\\text{Cl}_2 + 6\\text{NaOH} \\rightarrow 5\\text{NaCl} + \\text{NaClO}_3 + 3\\text{H}_2\\text{O}",
+    "\\text{Bond order} = \\frac{\\text{total bond order over equivalent positions}}{\\text{number of equivalent bonds}}"
+   ],
+   "body": "With hot and concentrated $\\text{NaOH}$, chlorine disproportionates to chloride and chlorate:\n$$3\\text{Cl}_2 + 6\\text{NaOH} \\rightarrow 5\\text{NaCl} + \\text{NaClO}_3 + 3\\text{H}_2\\text{O}$$\nSo the two compounds are $\\text{X} = \\text{NaCl}$ and $\\text{Y} = \\text{NaClO}_3$.\nCompound (X) is confirmed by the white precipitate with silver nitrate:\n$$\\text{NaCl} + \\text{AgNO}_3 \\rightarrow \\text{AgCl}\\downarrow + \\text{NaNO}_3$$\nHence $\\text{Y} = \\text{NaClO}_3$, which gives the chlorate ion $\\text{ClO}_3^{-}$ in solution.\nFor $\\text{ClO}_3^{-}$, the resonance structures contain two $\\text{Cl}=\\text{O}$ double bonds and one $\\text{Cl}-\\text{O}^{-}$ single bond, delocalized over the three equivalent Cl-O positions. The total bond order is $2 + 2 + 1 = 5$ shared among the 3 equivalent Cl-O bonds:\n$$\\text{Bond order} = \\frac{5}{3} = 1.67$$\nThe average bond order between Cl and O atoms in (Y) is $1.67$.",
+   "commonMistakes": "Using the cold/dilute-NaOH product NaClO (hypochlorite) instead of the hot/concentrated product NaClO3, or averaging only the one-double-bond form (4/3) instead of the two-double-bond form (5/3).",
+   "alternativeMethod": null,
+   "verification": "(2 + 2 + 1)/3 = 5/3 = 1.67, matching the printed answer.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2020 (2020-01-07 Morning), Q.25"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ20-0107-E-C-01",
+  "subjectKey": "chemistry",
+  "chapterKey": "chemistry:coordination-compounds",
+  "type": "mcq_single",
+  "text": "Among the statements (a)-(d), the incorrect ones are:\n(a) Octahedral Co(III) complexes with strong field ligands have very high magnetic moments\n(b) When $\\Delta_o < P$, the d-electron configuration of Co(III) in an octahedral complex is $t_{2g}^{4}e_g^{2}$\n(c) Wavelength of light absorbed by $[\\text{Co(en)}_3]^{3+}$ is lower than that of $[\\text{CoF}_6]^{3-}$\n(d) If the $\\Delta_o$ for an octahedral complex of Co(III) is $18{,}000\\ \\text{cm}^{-1}$, the $\\Delta_t$ for its tetrahedral complex with the same ligand will be $16{,}000\\ \\text{cm}^{-1}$",
+  "options": [
+   "(c) and (d) only",
+   "(a) and (d) only",
+   "(a) and (b) only",
+   "(b) and (c) only"
+  ],
+  "correctOptions": [
+   1
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2020,
+  "sourceDate": "2020-01-07 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 1,
+  "sourceReference": "JEE Main 2020 official paper — 2020-01-07 Evening shift, Q.1 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Crystal field theory for d6 Co(III): strong-field ligands give low-spin t2g6 (diamagnetic), weak field gives t2g4 eg2; a larger splitting means a shorter absorbed wavelength; and for the same ligand the tetrahedral splitting is Delta_t = (4/9) Delta_o.",
+   "formulas": [
+    "\\mu = \\sqrt{n(n+2)}\\ \\text{BM}",
+    "\\Delta_t = \\frac{4}{9}\\Delta_o",
+    "E = \\frac{hc}{\\lambda} = \\Delta_o"
+   ],
+   "body": "Co(III) is a $d^6$ ion. Test each statement.\n(a) With strong field ligands $\\Delta_o > P$, so the six d-electrons pair up in the lower $t_{2g}$ set: $t_{2g}^{6}e_g^{0}$ (low spin). All electrons are paired, giving $\\mu \\approx 0$ - a very LOW magnetic moment, not a high one. Statement (a) is incorrect.\n(b) When $\\Delta_o < P$ (weak field), pairing is unfavourable and $d^6$ fills as $t_{2g}^{4}e_g^{2}$ (high spin, 4 unpaired electrons). Statement (b) is correct.\n(c) In the spectrochemical series en lies above $\\text{F}^-$, so $\\Delta_o[\\text{Co(en)}_3^{3+}] > \\Delta_o[\\text{CoF}_6^{3-}]$. Since the absorbed energy $E = hc/\\lambda = \\Delta_o$, the larger splitting of $[\\text{Co(en)}_3]^{3+}$ corresponds to a shorter (lower) absorbed wavelength. Statement (c) is correct.\n(d) For the same metal ion and ligand, the tetrahedral splitting is\n$$\\Delta_t = \\frac{4}{9}\\Delta_o = \\frac{4}{9}\\times18000 = 8000\\ \\text{cm}^{-1}$$\nwhich is not $16{,}000\\ \\text{cm}^{-1}$. Statement (d) is incorrect.\nThe incorrect statements are (a) and (d) - option (2).",
+   "commonMistakes": "Using an incorrect Delta_o-Delta_t relation: statement (d) corresponds to Delta_o = 1.125 Delta_t (giving Delta_t = 16000 cm-1), whereas the correct relation for the same ligand is Delta_t = (4/9)Delta_o = 8000 cm-1; also forgetting that strong-field Co(III) complexes are low-spin and essentially diamagnetic.",
+   "alternativeMethod": null,
+   "verification": "Delta_t = (4/9) x 18000 = 8000 cm-1 (not 16000), and strong-field Co(III) is diamagnetic, so the incorrect statements are (a) and (d) = option (2).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2020 (2020-01-07 Evening), Q.1"
+   ],
+   "isAiGenerated": false
+  }
+ }
+]

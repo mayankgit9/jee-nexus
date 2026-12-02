@@ -680,7 +680,7 @@ export function QuestionCard({
         {/* answer area */}
         {question.type === 'mcq_single' && (
           <RadioGroup
-            value={selected[0] !== undefined ? String(selected[0]) : undefined}
+            value={selected[0] !== undefined ? String(selected[0]) : ''}
             onValueChange={(v) => !result && setSelected([Number(v)])}
             className="mt-5 space-y-2.5"
             disabled={!!result}

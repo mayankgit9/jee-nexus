@@ -1,0 +1,364 @@
+[
+ {
+  "publicId": "PYQ20-0107-M-M-11",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:sets-relations-functions",
+  "type": "mcq_single",
+  "text": "If $f(-7)=-3$ and $f'(x)\\le 2$, for all $x\\in(-7,0)$, then for all such functions $f$, $f(-1)+f(0)$ lies in the interval:",
+  "options": [
+   "$(-\\infty, 20]$",
+   "$[-6, 20]$",
+   "$[-3, 11]$",
+   "$(-\\infty, 11]$"
+  ],
+  "correctOptions": [
+   0
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2020,
+  "sourceDate": "2020-01-07 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 11,
+  "sourceReference": "JEE Main 2020 official paper — 2020-01-07 Morning shift, Q.11 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Lagrange's Mean Value Theorem: if $f$ is continuous on $[a,b]$ and differentiable on $(a,b)$, then $\\frac{f(b)-f(a)}{b-a}=f'(c)$ for some $c\\in(a,b)$; a one-sided bound on $f'$ gives a one-sided bound on $f$.",
+   "formulas": [
+    "\\frac{f(b)-f(a)}{b-a}=f'(c),\\quad c\\in(a,b)"
+   ],
+   "body": "Given: $f(-7)=-3$ and $f'(x)\\le 2$ for all $x\\in(-7,0)$.\nBy LMVT on $[-7,0]$, there exists $c\\in(-7,0)$ with\n$$\\frac{f(0)-f(-7)}{0-(-7)}=f'(c)\\le 2$$\n$$\\frac{f(0)+3}{7}\\le 2\\Rightarrow f(0)+3\\le 14\\Rightarrow f(0)\\le 11$$\nBy LMVT on $[-7,-1]$, there exists $c\\in(-7,-1)$ with\n$$\\frac{f(-1)-f(-7)}{-1-(-7)}=f'(c)\\le 2$$\n$$\\frac{f(-1)+3}{6}\\le 2\\Rightarrow f(-1)+3\\le 12\\Rightarrow f(-1)\\le 9$$\nAdding the two bounds:\n$$f(-1)+f(0)\\le 9+11=20$$\nSince $f'(x)\\le 2$ puts no lower bound on $f'$ (the function may decrease arbitrarily fast), $f(-1)+f(0)$ has no lower limit. Hence\n$$f(-1)+f(0)\\in(-\\infty, 20]$$\nwhich is option (1).",
+   "commonMistakes": "Assuming a two-sided bound — e.g. taking $f'(x)\\ge 0$ or $|f'(x)|\\le 2$ — which produces the wrong options $[-6,20]$ or $[-3,11]$; the condition $f'(x)\\le 2$ bounds $f$ only from above.",
+   "alternativeMethod": null,
+   "verification": "$f(0)\\le 11$ and $f(-1)\\le 9$ give $f(-1)+f(0)\\le 20$ with no lower bound — the interval $(-\\infty,20]$, option (1).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2020 (2020-01-07 Morning), Q.11"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ20-0107-M-M-12",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:trigonometry",
+  "type": "mcq_single",
+  "text": "Let P be a plane passing through the points $(2, 1, 0)$, $(4, 1, 1)$ and $(5, 0, 1)$ and R be any point $(2, 1, 6)$. Then the image of R in the plane P is:",
+  "options": [
+   "$(4, 3, 2)$",
+   "$(6, 5, 2)$",
+   "$(6, 5, -2)$",
+   "$(3, 4, -2)$"
+  ],
+  "correctOptions": [
+   2
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2020,
+  "sourceDate": "2020-01-07 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 12,
+  "sourceReference": "JEE Main 2020 official paper — 2020-01-07 Morning shift, Q.12 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Image of a point in a plane: reflect the point across the plane along the normal — for the plane $ax+by+cz+d=0$, the image of $(x_{1},y_{1},z_{1})$ is $(x_{1},y_{1},z_{1})-\\frac{2(ax_{1}+by_{1}+cz_{1}+d)}{a^{2}+b^{2}+c^{2}}(a,b,c)$.",
+   "formulas": [
+    "\\text{Image}=(x_{1},y_{1},z_{1})-\\frac{2(ax_{1}+by_{1}+cz_{1}+d)}{a^{2}+b^{2}+c^{2}}(a,b,c)"
+   ],
+   "body": "The plane through $(2,1,0)$, $(4,1,1)$ and $(5,0,1)$ is given by the determinant\n$$\\begin{vmatrix}x-2 & y-1 & z\\\\ 4-2 & 1-1 & 1-0\\\\ 5-2 & 0-1 & 1-0\\end{vmatrix}=0$$\nExpanding:\n$$(x-2)\\left(0\\cdot 1-1\\cdot(-1)\\right)-(y-1)\\left(2\\cdot 1-3\\cdot 1\\right)+z\\left(2(-1)-0\\cdot 3\\right)=0$$\n$$(x-2)+(y-1)-2z=0$$\n$$\\Rightarrow x+y-2z=3$$\nFor the image of $R(2,1,6)$ in the plane $x+y-2z-3=0$ (so $(a,b,c)=(1,1,-2)$, $d=-3$):\n$$D=ax_{1}+by_{1}+cz_{1}+d=1\\cdot 2+1\\cdot 1+(-2)\\cdot 6-3=2+1-12-3=-12$$\n$$\\frac{2D}{a^{2}+b^{2}+c^{2}}=\\frac{2(-12)}{1^{2}+1^{2}+2^{2}}=\\frac{-24}{6}=-4$$\nHence the image is\n$$(x,y,z)=R-\\frac{2D}{a^{2}+b^{2}+c^{2}}(a,b,c)=(2,1,6)-(-4)(1,1,-2)=(2,1,6)+4(1,1,-2)$$\n$$(x,y,z)=(2+4,\\ 1+4,\\ 6-8)=(6, 5, -2)$$\nSo the image of R in the plane P is $(6,5,-2)$ — option (3).",
+   "commonMistakes": "Stopping at the foot of the perpendicular $(4,3,2)$ — which is option (1) — instead of reflecting fully to the image; sign slips in $\\frac{2D}{a^{2}+b^{2}+c^{2}}$ also give the wrong options.",
+   "alternativeMethod": null,
+   "verification": "The midpoint of $R(2,1,6)$ and $(6,5,-2)$ is $(4,3,2)$, which satisfies $4+3-2(2)=3$ (lies on the plane), and the segment direction $(1,1,-2)$ is the normal — so $(6,5,-2)$ is indeed the image, option (3).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2020 (2020-01-07 Morning), Q.12"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ20-0107-M-M-13",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:probability",
+  "type": "mcq_single",
+  "text": "If $g(x)=x^{2}+x-1$ and $(gof)(x)=4x^{2}-10x+5$, then $f\\left(\\frac{5}{4}\\right)$ is equal to:",
+  "options": [
+   "$-\\frac{3}{2}$",
+   "$-\\frac{1}{2}$",
+   "$\\frac{3}{2}$",
+   "$\\frac{1}{2}$"
+  ],
+  "correctOptions": [
+   1
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2020,
+  "sourceDate": "2020-01-07 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 13,
+  "sourceReference": "JEE Main 2020 official paper — 2020-01-07 Morning shift, Q.13 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Composition of functions: $(gof)(x)=g(f(x))$. Since $g(t)=t^{2}+t-1$, evaluating the given quadratic at a chosen point yields an equation for $f$ at that point.",
+   "formulas": [
+    "(gof)(x)=g(f(x))",
+    "g(t)=t^{2}+t-1"
+   ],
+   "body": "Since $g(t)=t^{2}+t-1$,\n$$(gof)(x)=g(f(x))=f^{2}(x)+f(x)-1$$\nEvaluate $(gof)$ at $x=\\frac{5}{4}$ from the given quadratic:\n$$(gof)\\left(\\frac{5}{4}\\right)=4\\left(\\frac{5}{4}\\right)^{2}-10\\left(\\frac{5}{4}\\right)+5$$\n$$=4\\cdot\\frac{25}{16}-\\frac{50}{4}+5=\\frac{25}{4}-\\frac{25}{2}+5=\\frac{25-50+20}{4}=-\\frac{5}{4}$$\nBut from the composition form,\n$$(gof)\\left(\\frac{5}{4}\\right)=f^{2}\\left(\\frac{5}{4}\\right)+f\\left(\\frac{5}{4}\\right)-1$$\nEquating the two:\n$$f^{2}\\left(\\frac{5}{4}\\right)+f\\left(\\frac{5}{4}\\right)-1=-\\frac{5}{4}$$\n$$f^{2}\\left(\\frac{5}{4}\\right)+f\\left(\\frac{5}{4}\\right)+\\frac{1}{4}=0$$\n$$\\left(f\\left(\\frac{5}{4}\\right)+\\frac{1}{2}\\right)^{2}=0$$\n$$\\Rightarrow f\\left(\\frac{5}{4}\\right)=-\\frac{1}{2}$$\nThis is option (2).",
+   "commonMistakes": "Arithmetic slips in evaluating $4\\left(\\frac{5}{4}\\right)^{2}-10\\left(\\frac{5}{4}\\right)+5$, and treating $f^{2}+f+\\frac{1}{4}=0$ as having two distinct roots — the discriminant is zero, so the double root is $-\\frac{1}{2}$.",
+   "alternativeMethod": null,
+   "verification": "Check: $g\\left(-\\frac{1}{2}\\right)=\\frac{1}{4}-\\frac{1}{2}-1=-\\frac{5}{4}=(gof)\\left(\\frac{5}{4}\\right)$ — option (2).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2020 (2020-01-07 Morning), Q.13"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ20-0107-M-M-14",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:matrices-determinants",
+  "type": "mcq_single",
+  "text": "Let $\\alpha$ be a root of the equation $x^{2}+x+1=0$ and the matrix $A=\\frac{1}{\\sqrt{3}}\\begin{bmatrix}1 & 1 & 1\\\\ 1 & \\alpha & \\alpha^{2}\\\\ 1 & \\alpha^{2} & \\alpha^{4}\\end{bmatrix}$, then the matrix $A^{31}$ is equal to:",
+  "options": [
+   "$I_{3}$",
+   "$A^{3}$",
+   "$A^{2}$",
+   "$A$"
+  ],
+  "correctOptions": [
+   1
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2020,
+  "sourceDate": "2020-01-07 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 14,
+  "sourceReference": "JEE Main 2020 official paper — 2020-01-07 Morning shift, Q.14 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "A matrix built from the cube roots of unity has a short power cycle: compute $A^{2}$ using $1+\\omega+\\omega^{2}=0$ and $\\omega^{3}=1$, observe $A^{4}=I$, then reduce the exponent modulo 4.",
+   "formulas": [
+    "\\omega^{3}=1,\\quad 1+\\omega+\\omega^{2}=0",
+    "A^{31}=(A^{4})^{7}\\cdot A^{3}=A^{3}"
+   ],
+   "body": "$\\alpha$ is a root of $x^{2}+x+1=0$, so $\\alpha$ is a primitive cube root of unity; take $\\alpha=\\omega$ with\n$$\\omega^{3}=1,\\qquad 1+\\omega+\\omega^{2}=0$$\nThen (using $\\omega^{4}=\\omega$)\n$$A=\\frac{1}{\\sqrt{3}}\\begin{bmatrix}1 & 1 & 1\\\\ 1 & \\omega & \\omega^{2}\\\\ 1 & \\omega^{2} & \\omega^{4}\\end{bmatrix}$$\nCompute $A^{2}=A\\cdot A=\\frac{1}{3}M\\cdot M$ where $M=\\begin{bmatrix}1 & 1 & 1\\\\ 1 & \\omega & \\omega^{2}\\\\ 1 & \\omega^{2} & \\omega^{4}\\end{bmatrix}$:\n$$(M^{2})_{11}=1+1+1=3,\\quad (M^{2})_{12}=1+\\omega+\\omega^{2}=0,\\quad (M^{2})_{13}=1+\\omega^{2}+\\omega=0$$\n$$(M^{2})_{21}=1+\\omega+\\omega^{2}=0,\\quad (M^{2})_{22}=1+\\omega^{2}+\\omega^{4}=1+\\omega^{2}+\\omega=0$$\n$$(M^{2})_{23}=1+\\omega\\cdot\\omega^{2}+\\omega^{2}\\cdot\\omega^{4}=1+\\omega^{3}+\\omega^{6}=1+1+1=3$$\n$$(M^{2})_{32}=1+\\omega^{2}\\cdot\\omega+\\omega^{4}\\cdot\\omega^{2}=1+\\omega^{3}+\\omega^{6}=3,\\quad (M^{2})_{33}=1+\\omega^{4}+\\omega^{8}=1+\\omega+\\omega^{2}=0$$\nHence\n$$A^{2}=\\frac{1}{3}\\begin{bmatrix}3 & 0 & 0\\\\ 0 & 0 & 3\\\\ 0 & 3 & 0\\end{bmatrix}=\\begin{bmatrix}1 & 0 & 0\\\\ 0 & 0 & 1\\\\ 0 & 1 & 0\\end{bmatrix}$$\nThen\n$$A^{4}=A^{2}A^{2}=\\begin{bmatrix}1 & 0 & 0\\\\ 0 & 0 & 1\\\\ 0 & 1 & 0\\end{bmatrix}^{2}=\\begin{bmatrix}1 & 0 & 0\\\\ 0 & 1 & 0\\\\ 0 & 0 & 1\\end{bmatrix}=I$$\nSince $31=4\\times 7+3=28+3$:\n$$A^{31}=A^{28}\\cdot A^{3}=(A^{4})^{7}\\cdot A^{3}=I\\cdot A^{3}=A^{3}$$\nThus $A^{31}=A^{3}$ — option (2).",
+   "commonMistakes": "Reducing the exponent modulo 3 (thinking $A^{3}=I$ because $\\omega^{3}=1$); the matrix cycle is 4, not 3 — $A^{2}$ is the basis-swap matrix and only $A^{4}=I$.",
+   "alternativeMethod": null,
+   "verification": "$A^{4}=I$ and $31\\equiv 3\\pmod 4$, so $A^{31}=A^{3}$ — option (2).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2020 (2020-01-07 Morning), Q.14"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ20-0107-M-M-15",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:probability",
+  "type": "mcq_single",
+  "text": "Five numbers are in A.P., whose sum is 25 and product is 2520. If one of these five numbers is $-\\frac{1}{2}$, then the greatest number amongst them is:",
+  "options": [
+   "$7$",
+   "$16$",
+   "$\\frac{21}{2}$",
+   "$27$"
+  ],
+  "correctOptions": [
+   1
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2020,
+  "sourceDate": "2020-01-07 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 15,
+  "sourceReference": "JEE Main 2020 official paper — 2020-01-07 Morning shift, Q.15 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Represent five terms of an A.P. symmetrically as $a-2d,\\ a-d,\\ a,\\ a+d,\\ a+2d$; the sum fixes $a$, and the product pairs up as $a(a^{2}-d^{2})(a^{2}-4d^{2})$, giving a quadratic in $d^{2}$.",
+   "formulas": [
+    "t_{k}=a+kd",
+    "\\text{product}=a\\left(a^{2}-d^{2}\\right)\\left(a^{2}-4d^{2}\\right)"
+   ],
+   "body": "Let the five numbers in A.P. be\n$$a-2d,\\ a-d,\\ a,\\ a+d,\\ a+2d$$\nSum:\n$$5a=25\\ \\Rightarrow\\ a=5$$\nProduct (pairing the terms symmetrically):\n$$\\left(a^{2}-4d^{2}\\right)\\left(a^{2}-d^{2}\\right)\\cdot a=2520$$\n$$\\left(25-4d^{2}\\right)\\left(25-d^{2}\\right)\\cdot 5=2520$$\n$$\\left(25-4d^{2}\\right)\\left(25-d^{2}\\right)=504$$\n$$625-125d^{2}+4d^{4}=504$$\n$$4d^{4}-125d^{2}+121=0$$\n$$(d^{2}-1)\\left(4d^{2}-121\\right)=0$$\n$$d^{2}=1\\ \\text{or}\\ d^{2}=\\frac{121}{4}\\ \\Rightarrow\\ d=\\pm 1\\ \\text{or}\\ d=\\pm\\frac{11}{2}$$\nIf $d=\\pm 1$, the numbers are $3,4,5,6,7$ — the value $-\\frac{1}{2}$ does not occur among them, so this case is rejected.\nTaking $d=\\frac{11}{2}$ (choosing the sign that gives the greatest largest term):\n$$\\text{numbers}=5-11,\\ 5-\\frac{11}{2},\\ 5,\\ 5+\\frac{11}{2},\\ 5+11=-6,\\ -\\frac{1}{2},\\ 5,\\ \\frac{21}{2},\\ 16$$\n$-\\frac{1}{2}$ is indeed one of the terms, and the product checks out:\n$$(-6)\\left(-\\frac{1}{2}\\right)(5)\\left(\\frac{21}{2}\\right)(16)=2520$$\nGreatest number:\n$$5+2d=5+11=16$$\nHence the greatest number amongst them is 16 — option (2).",
+   "commonMistakes": "Choosing $d=\\pm 1$ (numbers 3, 4, 5, 6, 7), which also satisfies the sum and product but does not contain $-\\frac{1}{2}$ as a term; or taking $d=11$ instead of $\\frac{11}{2}$, which gives 27.",
+   "alternativeMethod": null,
+   "verification": "The five numbers $-6, -\\frac{1}{2}, 5, \\frac{21}{2}, 16$ have sum $25$ and product $2520$, and include $-\\frac{1}{2}$; the greatest is $16$ — option (2).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2020 (2020-01-07 Morning), Q.15"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ20-0107-M-M-22",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:probability",
+  "type": "numerical",
+  "text": "Let $A(1, 0)$, $B(6, 2)$ and $C\\left(\\frac{3}{2}, 6\\right)$ be the vertices of a triangle $ABC$. If $P$ is a point inside the triangle $ABC$ such that the triangles $APC$, $APB$ and $BPC$ have equal areas, then the length of the line segment $PQ$, where $Q$ is the point $\\left(-\\frac{7}{6}, -\\frac{1}{3}\\right)$, is __________.",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 5.0,
+  "numericalTolerance": 0,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2020,
+  "sourceDate": "2020-01-07 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 22,
+  "sourceReference": "JEE Main 2020 official paper — 2020-01-07 Morning shift, Q.22 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2020/PYQ20-0107-M-M-22-fs1.webp",
+    "altText": "Triangle ABC with vertices A(1, 0), B(6, 2) and C(3/2, 6) plotted on the coordinate plane, with the interior point P marked.",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "If a point P inside a triangle makes the three triangles formed with the vertices (APB, BPC, CPA) equal in area, then P is the centroid of the triangle; the required length then follows from the distance formula.",
+   "formulas": [
+    "P = \\left(\\frac{x_1 + x_2 + x_3}{3},\\ \\frac{y_1 + y_2 + y_3}{3}\\right)",
+    "PQ = \\sqrt{(x_2 - x_1)^{2} + (y_2 - y_1)^{2}}"
+   ],
+   "body": "**Step 1 — Locate P.** The three triangles APC, APB and BPC partition triangle ABC and have equal areas, so each is one-third of $[ABC]$; this happens precisely when P is the centroid of triangle ABC.\n**Step 2 — Centroid of $A(1, 0)$, $B(6, 2)$, $C\\left(\\frac{3}{2}, 6\\right)$.**\n$$P = \\left(\\frac{1 + 6 + \\frac{3}{2}}{3},\\ \\frac{0 + 2 + 6}{3}\\right) = \\left(\\frac{\\frac{17}{2}}{3},\\ \\frac{8}{3}\\right) = \\left(\\frac{17}{6},\\ \\frac{8}{3}\\right)$$\n**Step 3 — Distance PQ with $Q\\left(-\\frac{7}{6}, -\\frac{1}{3}\\right)$.**\n$$\\Delta x = \\frac{17}{6} - \\left(-\\frac{7}{6}\\right) = \\frac{24}{6} = 4$$\n$$\\Delta y = \\frac{8}{3} - \\left(-\\frac{1}{3}\\right) = \\frac{9}{3} = 3$$\n**Step 4 — Length of PQ.**\n$$PQ = \\sqrt{4^{2} + 3^{2}} = \\sqrt{16 + 9} = \\sqrt{25} = 5$$\nHence the length of the line segment PQ is $5$.",
+   "commonMistakes": "Taking P as the incentre or circumcentre instead of the centroid, or making sign errors while subtracting the negative coordinates of Q.",
+   "alternativeMethod": null,
+   "verification": "$\\sqrt{4^{2} + 3^{2}} = \\sqrt{25} = 5$, matching the printed answer [5].",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2020 (2020-01-07 Morning), Q.22"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ20-0107-M-M-23",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:probability",
+  "type": "numerical",
+  "text": "If the sum of the coefficients of all even powers of $x$ in the product $\\left(1 + x + x^{2} + \\ldots + x^{2n}\\right)\\left(1 - x + x^{2} - x^{3} + \\ldots + x^{2n}\\right)$ is 61, then $n$ is equal to __________.",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 30.0,
+  "numericalTolerance": 0,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2020,
+  "sourceDate": "2020-01-07 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 23,
+  "sourceReference": "JEE Main 2020 official paper — 2020-01-07 Morning shift, Q.23 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "For a polynomial $P(x) = a_{0} + a_{1}x + a_{2}x^{2} + \\ldots$, the sum of all coefficients is $P(1)$ and the alternating sum is $P(-1)$; hence the sum of the even-power coefficients is $\\frac{P(1) + P(-1)}{2}$.",
+   "formulas": [
+    "a_{0} + a_{2} + a_{4} + \\ldots = \\frac{P(1) + P(-1)}{2}"
+   ],
+   "body": "**Step 1 — Set up.** Write the product as\n$$P(x) = \\left(1 + x + x^{2} + \\ldots + x^{2n}\\right)\\left(1 - x + x^{2} - x^{3} + \\ldots + x^{2n}\\right) = a_{0} + a_{1}x + a_{2}x^{2} + \\ldots$$\nThe required sum of coefficients of even powers of $x$ is $a_{0} + a_{2} + a_{4} + \\ldots$\n**Step 2 — Evaluate $P(1)$.** First factor: $1 + 1 + \\ldots + 1$ ($2n+1$ terms) $= 2n + 1$. Second factor: $1 - 1 + 1 - 1 + \\ldots + 1$ ($2n+1$ terms, ending with the even power $x^{2n}$ with a $+$ sign) $= 1$.\n$$P(1) = (2n + 1)\\times 1 = a_{0} + a_{1} + a_{2} + \\ldots \\quad \\ldots(1)$$\n**Step 3 — Evaluate $P(-1)$.** First factor: $1 - 1 + 1 - \\ldots + 1 = 1$. Second factor: every odd-power term carries a minus sign, so at $x = -1$ each term equals $1$, giving $2n + 1$.\n$$P(-1) = 1 \\times (2n + 1) = a_{0} - a_{1} + a_{2} - \\ldots \\quad \\ldots(2)$$\n**Step 4 — Add (1) and (2).** The odd-power coefficients cancel:\n$$2\\left(a_{0} + a_{2} + \\ldots\\right) = (2n + 1) + (2n + 1) = 4n + 2$$\n**Step 5 — Use the given value 61.**\n$$a_{0} + a_{2} + \\ldots = \\frac{4n + 2}{2} = 2n + 1 = 61$$\n$$\\Rightarrow 2n = 60 \\Rightarrow n = 30$$",
+   "commonMistakes": "Assuming both brackets take the value $2n+1$ at $x = 1$ (the second bracket equals 1 at $x = 1$ and $2n+1$ only at $x = -1$), or forgetting to divide $4n + 2$ by 2.",
+   "alternativeMethod": null,
+   "verification": "$2n + 1 = 61 \\Rightarrow n = 30$, matching the printed answer [30].",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2020 (2020-01-07 Morning), Q.23"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ20-0107-M-M-24",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:statistics",
+  "type": "numerical",
+  "text": "If the variance of the first $n$ natural numbers is 10 and the variance of the first $m$ even natural numbers is 16, then $m + n$ is equal to __________.",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 18.0,
+  "numericalTolerance": 0,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2020,
+  "sourceDate": "2020-01-07 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 24,
+  "sourceReference": "JEE Main 2020 official paper — 2020-01-07 Morning shift, Q.24 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "The variance of the first $n$ natural numbers is $\\frac{n^{2} - 1}{12}$; variance scales with the square of a linear transformation, $\\text{var}(aX) = a^{2}\\,\\text{var}(X)$, so the first $m$ even natural numbers have 4 times the variance of $1, 2, \\ldots, m$.",
+   "formulas": [
+    "\\sigma^{2} = \\frac{\\sum x_{i}^{2}}{n} - \\left(\\frac{\\sum x_{i}}{n}\\right)^{2}",
+    "\\text{var}(1, 2, \\ldots, n) = \\frac{n^{2} - 1}{12}",
+    "\\text{var}(aX) = a^{2}\\ \\text{var}(X)"
+   ],
+   "body": "**Step 1 — Variance of the first $n$ natural numbers.**\n$$\\sigma^{2} = \\frac{1^{2} + 2^{2} + \\ldots + n^{2}}{n} - \\left(\\frac{1 + 2 + \\ldots + n}{n}\\right)^{2} = \\frac{(n+1)(2n+1)}{6} - \\left(\\frac{n+1}{2}\\right)^{2}$$\n$$= \\frac{(n+1)\\left[2(2n+1) - 3(n+1)\\right]}{12} = \\frac{(n+1)(n-1)}{12} = \\frac{n^{2} - 1}{12}$$\nSetting this equal to 10:\n$$\\frac{n^{2} - 1}{12} = 10 \\Rightarrow n^{2} = 121 \\Rightarrow n = 11$$\n**Step 2 — Variance of the first $m$ even natural numbers.** The set $2, 4, 6, \\ldots, 2m$ is $2 \\times (1, 2, \\ldots, m)$, and variance scales with the square of the multiplier:\n$$\\text{var}(2, 4, \\ldots, 2m) = 4\\ \\text{var}(1, 2, \\ldots, m) = 4 \\cdot \\frac{m^{2} - 1}{12} = \\frac{m^{2} - 1}{3}$$\nSetting this equal to 16:\n$$\\frac{m^{2} - 1}{3} = 16 \\Rightarrow \\text{var}(1, 2, \\ldots, m) = \\frac{m^{2} - 1}{12} = 4 \\Rightarrow m^{2} - 1 = 48$$\n$$\\Rightarrow m^{2} = 49 \\Rightarrow m = 7$$\n**Step 3 — Final answer.**\n$$m + n = 7 + 11 = 18$$",
+   "commonMistakes": "Using $\\text{var}(2, 4, \\ldots, 2m) = 2\\,\\text{var}(1, \\ldots, m)$ instead of $4\\,\\text{var}$ (variance scales as the square of the multiplier), which would give a wrong $m$.",
+   "alternativeMethod": null,
+   "verification": "$\\frac{11^{2} - 1}{12} = \\frac{120}{12} = 10$ and $\\frac{7^{2} - 1}{3} = \\frac{48}{3} = 16$; so $m + n = 18$, matching the printed answer [18].",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2020 (2020-01-07 Morning), Q.24"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ20-0107-E-M-01",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:sets-relations-functions",
+  "type": "mcq_single",
+  "text": "The number of ordered pairs $(r, k)$ for which $6 \\cdot {}^{35}C_{r} = (k^{2} - 3) \\cdot {}^{36}C_{r+1}$, where $k \\in I$ (the set of integers), is :",
+  "options": [
+   "$6$",
+   "$3$",
+   "$2$",
+   "$4$"
+  ],
+  "correctOptions": [
+   3
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2020,
+  "sourceDate": "2020-01-07 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 1,
+  "sourceReference": "JEE Main 2020 official paper — 2020-01-07 Evening shift, Q.1 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Use the ratio of consecutive binomial coefficients, $\\frac{{}^{36}C_{r+1}}{{}^{35}C_{r}} = \\frac{36}{r+1}$, to get $k^{2} = 3 + \\frac{r+1}{6}$; then require this to be a perfect square with $k$ an integer.",
+   "formulas": [
+    "\\frac{{}^{36}C_{r+1}}{{}^{35}C_{r}} = \\frac{36}{r+1}",
+    "k^{2} = 3 + \\frac{r+1}{6}"
+   ],
+   "body": "**Step 1 — Ratio of the binomial coefficients.**\n$$\\frac{{}^{36}C_{r+1}}{{}^{35}C_{r}} = \\frac{36!}{(r+1)!\\,(35-r)!} \\times \\frac{r!\\,(35-r)!}{35!} = \\frac{36}{r+1}$$\n**Step 2 — Solve for $k$.** From $6\\,{}^{35}C_{r} = (k^{2} - 3)\\,{}^{36}C_{r+1}$:\n$$k^{2} - 3 = \\frac{6\\,{}^{35}C_{r}}{{}^{36}C_{r+1}} = \\frac{6\\,(r+1)}{36} = \\frac{r+1}{6}$$\n$$k^{2} = 3 + \\frac{r+1}{6}$$\n**Step 3 — Integrality condition.** With $0 \\le r \\le 35$ (so that both binomial coefficients are defined) and $k \\in I$, $r + 1$ must be divisible by 6:\n$$r + 1 \\in \\{6, 12, 18, 24, 30, 36\\} \\Rightarrow r \\in \\{5, 11, 17, 23, 29, 35\\}$$\n**Step 4 — Check which values make $k^{2}$ a perfect square.**\n$$r = 5: k^{2} = 3 + 1 = 4 \\Rightarrow k = \\pm 2$$\n$$r = 11: k^{2} = 5;\\quad r = 17: k^{2} = 6;\\quad r = 23: k^{2} = 7;\\quad r = 29: k^{2} = 8 \\quad (\\text{not perfect squares})$$\n$$r = 35: k^{2} = 3 + 6 = 9 \\Rightarrow k = \\pm 3$$\n**Step 5 — Count the ordered pairs.**\n$$(r, k) \\in \\{(5, 2),\\ (5, -2),\\ (35, 3),\\ (35, -3)\\}$$\nThere are 4 such ordered pairs, which corresponds to option (4).",
+   "commonMistakes": "Counting only the positive values of $k$ (getting 2 pairs), or missing that $r + 1$ must be a multiple of 6 for $k^{2}$ to be an integer.",
+   "alternativeMethod": null,
+   "verification": "For $(r, k) = (5, 2)$: $k^{2} - 3 = 1 = \\frac{5+1}{6}$; for $(35, 3)$: $k^{2} - 3 = 6 = \\frac{35+1}{6}$; total 4 pairs — option (4), matching the printed key [4].",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2020 (2020-01-07 Evening), Q.1"
+   ],
+   "isAiGenerated": false
+  }
+ }
+]
