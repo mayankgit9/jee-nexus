@@ -48,8 +48,12 @@ def _merge_band(rows):
     return out
 
 
-def load_pages(doc):
-    """Per page: content rows (bbox, text) in reading order; header/footer dropped."""
+def load_pages(doc, two_col=None):
+    """Per page: content rows (bbox, text) in reading order; header/footer dropped.
+
+    two_col=None  -> legacy fixed-gutter two-column reorder (locate.py path)
+    two_col=False -> no reorder at all (locate2.py applies its own adaptive
+                     gutter scan — see locate2.reorder_two_col)"""
     pages = []
     for page in doc:
         raw = []
@@ -73,6 +77,9 @@ def load_pages(doc):
         # >=10 rows per side, and the right column spans nearly the full page
         # height (figure labels scattered left/right on single-column pages
         # must NOT trigger the reorder).
+        if two_col is False:
+            pages.append(rows)
+            continue
         mid = page.rect.width / 2
         left = [(r, t) for r, t in rows if r.x1 < mid - 25]
         right = [(r, t) for r, t in rows if r.x0 > mid + 25]

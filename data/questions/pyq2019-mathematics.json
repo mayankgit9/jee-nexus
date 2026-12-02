@@ -1,0 +1,619 @@
+[
+ {
+  "publicId": "PYQ19-0109-E-M-09",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:conic-sections",
+  "type": "mcq_single",
+  "text": "A hyperbola has its centre at the origin, passes through the point $(4, 2)$ and has transverse axis of length 4 along the x-axis. Then the eccentricity of the hyperbola is :",
+  "options": [
+   "$\\sqrt{2}$",
+   "$\\frac{2}{\\sqrt{3}}$",
+   "$\\sqrt{3}$",
+   "$\\frac{3}{2}$"
+  ],
+  "correctOptions": [
+   1
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2019,
+  "sourceDate": "2019-01-09 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 9,
+  "sourceReference": "JEE Main 2019 official paper — 2019-01-09 Evening shift, Q.9 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "For the standard hyperbola $\\frac{x^{2}}{a^{2}}-\\frac{y^{2}}{b^{2}}=1$, the eccentricity is $e=\\sqrt{1+\\frac{b^{2}}{a^{2}}}$; the transverse axis has length $2a$.",
+   "formulas": [
+    "\\frac{x^{2}}{a^{2}}-\\frac{y^{2}}{b^{2}}=1",
+    "e=\\sqrt{1+\\frac{b^{2}}{a^{2}}}",
+    "2a=4"
+   ],
+   "body": "The hyperbola is centred at the origin with its transverse axis along the x-axis, so its equation is\n$$\\frac{x^{2}}{a^{2}}-\\frac{y^{2}}{b^{2}}=1.$$\nThe transverse axis has length $2a=4$, hence\n$$a=2,\\qquad a^{2}=4.$$\nSince the hyperbola passes through the point $(4,2)$, substituting $x=4,\\ y=2$ gives\n$$\\frac{16}{4}-\\frac{4}{b^{2}}=1$$\n$$4-\\frac{4}{b^{2}}=1$$\n$$\\frac{4}{b^{2}}=3$$\n$$b^{2}=\\frac{4}{3}.$$\nTherefore the eccentricity is\n$$e=\\sqrt{1+\\frac{b^{2}}{a^{2}}}=\\sqrt{1+\\frac{4/3}{4}}=\\sqrt{1+\\frac{1}{3}}=\\sqrt{\\frac{4}{3}}=\\frac{2}{\\sqrt{3}}.$$\nSo the eccentricity of the hyperbola is $\\frac{2}{\\sqrt{3}}$, which is option (2).",
+   "commonMistakes": "Students often use $e=\\sqrt{1+\\frac{a^{2}}{b^{2}}}$ (the ellipse formula habit) or forget that the transverse axis length is $2a$, not $a$, which would give a wrong $a$.",
+   "alternativeMethod": null,
+   "verification": "Check: $a=2$, $b^{2}=4/3$; point $(4,2)$: $16/4-4/(4/3)=4-3=1$ ✓, and $e^{2}=1+\\frac{1}{3}=\\frac{4}{3}\\Rightarrow e=\\frac{2}{\\sqrt{3}}$ ✓ matches the printed key (option 2).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2019 (2019-01-09 Evening), Q.9"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ19-0109-E-M-28",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:sets-relations-functions",
+  "type": "mcq_single",
+  "text": "Let $A=\\{x\\in R : x$ is not a positive integer$\\}$. Define a function $f : A\\to R$ as $f(x)=\\frac{2x}{x-1}$, then $f$ is :",
+  "options": [
+   "not injective",
+   "surjective but not injective",
+   "injective but not surjective",
+   "neither injective nor surjective"
+  ],
+  "correctOptions": [
+   2
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2019,
+  "sourceDate": "2019-01-09 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 28,
+  "sourceReference": "JEE Main 2019 official paper — 2019-01-09 Evening shift, Q.28 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "A strictly monotonic function is one-one (injective); a function is onto (surjective) only if its range equals the co-domain $R$. Here $f(x)=\\frac{2x}{x-1}$ is strictly decreasing, but its range misses the values $y=\\frac{2N}{N-1}$ (and $y=2$), so it is not surjective.",
+   "formulas": [
+    "f(x)=\\frac{2x}{x-1}",
+    "f'(x)=\\frac{d}{dx}\\left(\\frac{2x}{x-1}\\right)=\\frac{-2}{(x-1)^{2}}",
+    "x=\\frac{y}{y-2}"
+   ],
+   "body": "Given $A=\\{x\\in R : x$ is not a positive integer$\\}$ and $f:A\\to R$ defined by\n$$f(x)=\\frac{2x}{x-1}.$$\n**Step 1 (Injectivity).** Differentiate using the quotient rule:\n$$f'(x)=\\frac{(x-1)\\cdot 2-2x\\cdot 1}{(x-1)^{2}}=\\frac{-2}{(x-1)^{2}}<0\\ \\ \\forall x\\in A.$$\nHence $f(x)$ is strictly decreasing on $A$, so $f$ is one-one (injective).\n**Step 2 (Range).** Let\n$$y=\\frac{2x}{x-1}.$$\nThen\n$$xy-y=2x$$\n$$x(y-2)=y$$\n$$x=\\frac{y}{y-2}.$$\nFor $y=2$ there is no solution ($0=2$ is impossible), so $2$ is not in the range.\n**Step 3 (Use the domain restriction).** The domain excludes positive integers, i.e. $x\\neq N$ for $N\\in \\mathbb{N}$. So we need\n$$\\frac{y}{y-2}\\neq N$$\n$$y\\neq N(y-2)=Ny-2N$$\n$$y(1-N)\\neq -2N$$\n$$y\\neq \\frac{2N}{N-1}.$$\nThus the range of $f$ excludes $y=2$ and all values $y=\\frac{2N}{N-1}$ (for example $y=4$ for $N=2$, since $x=2$ is excluded), so the range is a proper subset of $R$.\n**Conclusion.** $f$ is injective but not surjective, which is option (3).",
+   "commonMistakes": "Assuming $\\frac{2x}{x-1}$ (being one-one as a rational function) is also onto because 'it takes almost all real values'. The point of the domain restriction is that the values $y=\\frac{2N}{N-1}$ are exactly the ones lost, making the function into (not onto).",
+   "alternativeMethod": null,
+   "verification": "Check: $f(2)$ is undefined as $x=2\\notin A$; $y=4$ would need $x=\\frac{4}{2}=2\\notin A$, so $4$ is not attained — range $\\neq R$, while $f'<0$ gives injectivity ✓ matches the printed key (option 3).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2019 (2019-01-09 Evening), Q.28"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ19-0109-E-M-30",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:conic-sections",
+  "type": "mcq_single",
+  "text": "Let $A(4, -4)$ and $B(9, 6)$ be two points on the parabola $y^{2}=4x$ with vertex $O$, where $O$ is the origin. If $C(t^{2}, 2t)$, $t\\in R$, is a point on this parabola such that the area of $\\triangle ACB$ is maximum, then the area (in sq. units) of $\\triangle ACB$ is :",
+  "options": [
+   "$32\\frac{3}{4}$",
+   "$31\\frac{1}{2}$",
+   "30",
+   "$31\\frac{1}{4}$"
+  ],
+  "correctOptions": [
+   3
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2019,
+  "sourceDate": "2019-01-09 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 30,
+  "sourceReference": "JEE Main 2019 official paper — 2019-01-09 Evening shift, Q.30 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2019/PYQ19-0109-E-M-30-fs1.webp",
+    "altText": "Diagram of the parabola y² = 4x with vertex O at the origin, showing the points A(4, –4), B(9, 6) and the variable point C(t², 2t) on the curve",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "The area of a triangle with vertices $(x_1,y_1),(x_2,y_2),(x_3,y_3)$ is $\\frac{1}{2}|x_1(y_2-y_3)+x_2(y_3-y_1)+x_3(y_1-y_2)|$; here $C(t^{2},2t)$ lies on the parabola $y^{2}=4x$, and the area becomes a quadratic in $t$ that is maximized where its derivative vanishes.",
+   "formulas": [
+    "\\text{Area}=\\frac{1}{2}\\begin{vmatrix} x_1 & y_1 & 1\\\\ x_2 & y_2 & 1\\\\ x_3 & y_3 & 1\\end{vmatrix}",
+    "D=60+10t-10t^{2}",
+    "\\frac{dD}{dt}=0\\Rightarrow t=\\frac{1}{2}"
+   ],
+   "body": "The points are $A(4,-4)$, $B(9,6)$ and the variable point $C(t^{2},2t)$ on the parabola $y^{2}=4x$.\n**Step 1.** Area of $\\triangle ACB$ using the determinant formula:\n$$\\Delta=\\frac{1}{2}\\begin{vmatrix} 4 & -4 & 1\\\\ 9 & 6 & 1\\\\ t^{2} & 2t & 1\\end{vmatrix}$$\n$$=\\frac{1}{2}\\left|4(6-2t)+9(2t+4)+t^{2}(-4-6)\\right|$$\n$$=\\frac{1}{2}\\left|24-8t+18t+36-10t^{2}\\right|$$\n$$=\\frac{1}{2}\\left|60+10t-10t^{2}\\right|.$$\nLet\n$$D=60+10t-10t^{2}$$\nso that $\\Delta=\\frac{1}{2}D$ (positive for the relevant $t$).\n**Step 2.** Maximize $D$:\n$$\\frac{dD}{dt}=10-20t=0\\ \\Rightarrow\\ t=\\frac{1}{2}$$\n$$\\frac{d^{2}D}{dt^{2}}=-20<0,$$\nso $D$ is maximum at $t=\\frac{1}{2}$.\n**Step 3.** Maximum area:\n$$\\Delta_{\\max}=\\frac{1}{2}\\left(60+10\\cdot\\frac{1}{2}-10\\cdot\\frac{1}{4}\\right)=\\frac{1}{2}\\left(60+5-\\frac{5}{2}\\right)=\\frac{1}{2}\\left(65-\\frac{5}{2}\\right)$$\n$$=\\frac{1}{2}\\times\\frac{125}{2}=\\frac{125}{4}=31\\frac{1}{4}\\ \\text{sq. units}.$$\nHence the maximum area of $\\triangle ACB$ is $\\frac{125}{4}=31\\frac{1}{4}$ sq. units, which is option (4).",
+   "commonMistakes": "Solving $\\frac{dD}{dt}=0$ carelessly gives $t=2$ instead of $t=\\frac{1}{2}$ (misplacing the factor 2), and forgetting the overall factor $\\frac{1}{2}$ in the area changes $\\frac{125}{4}$ into a wrong value.",
+   "alternativeMethod": null,
+   "verification": "Check at $t=\\frac{1}{2}$: $C=(\\frac{1}{4},1)$; area $=\\frac{1}{2}|4(6-1)+9(1+4)+\\frac{1}{4}(-4-6)|=\\frac{1}{2}|20+45-2.5|=\\frac{1}{2}(62.5)=31.25=\\frac{125}{4}=31\\frac{1}{4}$ ✓ matches the printed key (option 4).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2019 (2019-01-09 Evening), Q.30"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ19-0110-E-M-08",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:sets-relations-functions",
+  "type": "mcq_single",
+  "text": "Let $a_{1}, a_{2}, a_{3}, \\ldots a_{10}$ be in G.P. with $a_{i}>0$ for $i=1,2,\\ldots,10$ and $S$ be the set of pairs $(r, k)$, $r, k\\in N$ (the set of natural numbers) for which\n$$\\begin{vmatrix} \\log_{e}a_{1}^{r}a_{2}^{k} & \\log_{e}a_{2}^{r}a_{3}^{k} & \\log_{e}a_{3}^{r}a_{4}^{k}\\\\ \\log_{e}a_{4}^{r}a_{5}^{k} & \\log_{e}a_{5}^{r}a_{6}^{k} & \\log_{e}a_{6}^{r}a_{7}^{k}\\\\ \\log_{e}a_{7}^{r}a_{8}^{k} & \\log_{e}a_{8}^{r}a_{9}^{k} & \\log_{e}a_{9}^{r}a_{10}^{k}\\end{vmatrix}=0.$$\nThen the number of elements in $S$ is -",
+  "options": [
+   "10",
+   "4",
+   "2",
+   "infinitely many"
+  ],
+  "correctOptions": [
+   3
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2019,
+  "sourceDate": "2019-01-10 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 8,
+  "sourceReference": "JEE Main 2019 official paper — 2019-01-10 Evening shift, Q.8 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Write the G.P. as $a_{i}=aR^{i-1}$ ($a>0$, $R>0$). Then each determinant entry becomes $\\ln(a^{r+k}R^{ir+(i+1)k})$, which is linear in $i$; hence after the row operations $R_{2}\\to R_{2}-R_{1}$, $R_{3}\\to R_{3}-R_{2}$, two rows become identical for every $(r,k)$.",
+   "formulas": [
+    "a_{i}=aR^{i-1}",
+    "\\log_{e}a_{i}^{r}a_{i+1}^{k}=\\ln\\left(a^{r+k}R^{(i-1)r+ik}\\right)",
+    "R_{2}\\to R_{2}-R_{1},\\ R_{3}\\to R_{3}-R_{2}"
+   ],
+   "body": "Let the G.P. have first term $a$ and common ratio $R$ ($a>0$, $R>0$), so $a_{i}=aR^{i-1}$.\n**Step 1.** Compute the entries of the determinant:\n$$a_{1}^{r}a_{2}^{k}=a^{r}(aR)^{k}=a^{r+k}R^{k}$$\n$$a_{2}^{r}a_{3}^{k}=(aR)^{r}(aR^{2})^{k}=a^{r+k}R^{r+2k}$$\n$$a_{3}^{r}a_{4}^{k}=(aR^{2})^{r}(aR^{3})^{k}=a^{r+k}R^{2r+3k}$$\nand in general $a_{i}^{r}a_{i+1}^{k}=a^{r+k}R^{(i-1)r+ik}$, giving the exponents of $R$:\n$$k,\\ r+2k,\\ 2r+3k;\\qquad 3r+4k,\\ 4r+5k,\\ 5r+6k;\\qquad 6r+7k,\\ 7r+8k,\\ 8r+9k.$$\nSo the determinant is\n$$\\begin{vmatrix} \\ln(a^{r+k}R^{k}) & \\ln(a^{r+k}R^{r+2k}) & \\ln(a^{r+k}R^{2r+3k})\\\\ \\ln(a^{r+k}R^{3r+4k}) & \\ln(a^{r+k}R^{4r+5k}) & \\ln(a^{r+k}R^{5r+6k})\\\\ \\ln(a^{r+k}R^{6r+7k}) & \\ln(a^{r+k}R^{7r+8k}) & \\ln(a^{r+k}R^{8r+9k})\\end{vmatrix}.$$\n**Step 2.** Apply $R_{2}\\to R_{2}-R_{1}$ and $R_{3}\\to R_{3}-R_{2}$ (the value of the determinant is unchanged):\nNew row 2 entries: $\\ln\\dfrac{a^{r+k}R^{3r+4k}}{a^{r+k}R^{k}}=\\ln R^{3r+3k}$, $\\ln\\dfrac{a^{r+k}R^{4r+5k}}{a^{r+k}R^{r+2k}}=\\ln R^{3r+3k}$, $\\ln\\dfrac{a^{r+k}R^{5r+6k}}{a^{r+k}R^{2r+3k}}=\\ln R^{3r+3k}$.\nNew row 3 entries: $\\ln\\dfrac{a^{r+k}R^{6r+7k}}{a^{r+k}R^{3r+4k}}=\\ln R^{3r+3k}$, $\\ln\\dfrac{a^{r+k}R^{7r+8k}}{a^{r+k}R^{4r+5k}}=\\ln R^{3r+3k}$, $\\ln\\dfrac{a^{r+k}R^{8r+9k}}{a^{r+k}R^{5r+6k}}=\\ln R^{3r+3k}$.\nSo rows 2 and 3 both become\n$$\\left[\\ln(R^{3r+3k})\\ \\ \\ln(R^{3r+3k})\\ \\ \\ln(R^{3r+3k})\\right],$$\ni.e. they are identical.\n**Step 3.** A determinant with two identical rows equals $0$. This happens for **every** pair $(r,k)\\in\\mathbb{N}\\times\\mathbb{N}$, so\n$$S=\\mathbb{N}\\times\\mathbb{N},$$\nwhich contains infinitely many elements. The number of elements in $S$ is infinitely many — option (4).",
+   "commonMistakes": "Trying to expand the $3\\times 3$ determinant directly or searching for specific $(r,k)$ values that make it zero. The row operations show the determinant vanishes identically for all natural pairs, so the answer is 'infinitely many', not a finite count like 2, 4 or 10.",
+   "alternativeMethod": null,
+   "verification": "Check: for any $(r,k)$, each entry after $R_{2}\\to R_{2}-R_{1}$, $R_{3}\\to R_{3}-R_{2}$ is $\\ln R^{3r+3k}$, so rows 2 and 3 coincide and the determinant is $0$ for every pair — hence infinitely many elements ✓ matches the printed key (option 4).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2019 (2019-01-10 Evening), Q.8"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ19-0111-E-M-13",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:integral-calculus",
+  "type": "mcq_single",
+  "text": "If $\\int(x+1)(2x-1)^{-\\frac{1}{2}}\\,dx=f(x)+C$, where $C$ is a constant of integration, then $f(x)$ is equal to :",
+  "options": [
+   "$\\frac{2(x-4)}{3}(2x-1)^{1/2}$",
+   "$\\frac{x+4}{3}(2x-1)^{1/2}$",
+   "$\\frac{x+1}{3}(2x-1)^{1/2}$",
+   "$\\frac{2(x+2)}{3}(2x-1)^{1/2}$"
+  ],
+  "correctOptions": [
+   1
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2019,
+  "sourceDate": "2019-01-11 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 13,
+  "sourceReference": "JEE Main 2019 official paper — 2019-01-11 Evening shift, Q.13 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Use the substitution $t^{2}=2x-1$ to rationalize the square root; the integral then reduces to the integral of a quadratic polynomial in $t$.",
+   "formulas": [
+    "t^{2}=2x-1",
+    "dx=t\\,dt",
+    "\\int\\frac{x+1}{\\sqrt{2x-1}}dx=\\frac{1}{2}\\int(t^{2}+3)\\,dt"
+   ],
+   "body": "We evaluate\n$$I=\\int(x+1)(2x-1)^{-1/2}\\,dx=\\int\\frac{x+1}{\\sqrt{2x-1}}\\,dx.$$\n**Step 1.** Substitute $2x-1=t^{2}$:\n$$2x-1=t^{2}$$\n$$2\\,dx=2t\\,dt\\ \\Rightarrow\\ dx=t\\,dt.$$\n**Step 2.** Express the integrand in terms of $t$: since $x=\\frac{t^{2}+1}{2}$, we get $x+1=\\frac{t^{2}+1}{2}+1=\\frac{t^{2}+3}{2}$ and $\\sqrt{2x-1}=t$. Hence\n$$I=\\int\\left(\\frac{t^{2}+1}{2}+1\\right)\\times\\frac{1}{t}\\cdot t\\,dt=\\int\\left(\\frac{t^{2}+1}{2}+1\\right)dt=\\frac{1}{2}\\int(t^{2}+3)\\,dt.$$\n**Step 3.** Integrate:\n$$I=\\frac{1}{2}\\left(\\frac{t^{3}}{3}+3t\\right)+c=\\frac{t^{3}}{6}+\\frac{3t}{2}+c.$$\n**Step 4.** Substitute back $t=(2x-1)^{1/2}$:\n$$I=\\frac{(2x-1)^{3/2}}{6}+\\frac{3(2x-1)^{1/2}}{2}+c=\\frac{(2x-1)^{1/2}}{6}\\left[(2x-1)+9\\right]+c$$\n$$=\\frac{(2x+8)(2x-1)^{1/2}}{6}+c=\\frac{2(x+4)(2x-1)^{1/2}}{6}+c$$\n$$=\\frac{(x+4)}{3}(2x-1)^{1/2}+c.$$\nTherefore\n$$f(x)=\\frac{x+4}{3}(2x-1)^{1/2},$$\nwhich is option (2).",
+   "commonMistakes": "Writing $x+1$ as $\\frac{t^{2}+1}{2}$ (forgetting the extra $+1$) gives $\\frac{x+1}{3}\\sqrt{2x-1}$ — the trap in option (3). Also, mishandling the factor $2$ in $2\\,dx=2t\\,dt$ spoils the coefficient.",
+   "alternativeMethod": null,
+   "verification": "Check by differentiating: $\\frac{d}{dx}\\left[\\frac{(x+4)}{3}\\sqrt{2x-1}\\right]=\\frac{1}{3}\\sqrt{2x-1}+\\frac{(x+4)}{3}\\cdot\\frac{1}{\\sqrt{2x-1}}=\\frac{(2x-1)+(x+4)}{3\\sqrt{2x-1}}=\\frac{3x+3}{3\\sqrt{2x-1}}=\\frac{x+1}{\\sqrt{2x-1}}$ ✓ matches the printed key (option 2).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2019 (2019-01-11 Evening), Q.13"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ19-0111-E-M-17",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:trigonometry",
+  "type": "mcq_single",
+  "text": "$$\\int_{\\pi/6}^{\\pi/4}\\frac{dx}{\\sin 2x\\left(\\tan^{5}x+\\cot^{5}x\\right)}$$\nequals :",
+  "options": [
+   "$\\frac{1}{40}$",
+   "$\\frac{1}{20}\\left[\\frac{\\pi}{4}-\\tan^{-1}\\frac{1}{9\\sqrt{3}}\\right]$",
+   "$\\frac{1}{10}\\left[\\frac{\\pi}{4}-\\tan^{-1}\\frac{1}{9\\sqrt{3}}\\right]$",
+   "$\\frac{1}{5}\\left[\\frac{\\pi}{4}-\\tan^{-1}\\frac{1}{9\\sqrt{3}}\\right]$"
+  ],
+  "correctOptions": [
+   2
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2019,
+  "sourceDate": "2019-01-11 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 17,
+  "sourceReference": "JEE Main 2019 official paper — 2019-01-11 Evening shift, Q.17 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Convert everything to $t=\\tan x$ (so $\\sec^{2}x\\,dx=dt$) using $\\frac{1}{\\sin 2x}=\\frac{1+\\tan^{2}x}{2\\tan x}$; the integral becomes $\\frac{1}{2}\\int\\frac{t^{4}}{1+t^{10}}dt$, which the substitution $u=t^{5}$ turns into an arctangent.",
+   "formulas": [
+    "\\frac{1}{\\sin 2x}=\\frac{1+\\tan^{2}x}{2\\tan x}",
+    "t=\\tan x,\\ dt=(1+\\tan^{2}x)dx",
+    "u=t^{5},\\ du=5t^{4}dt",
+    "\\int\\frac{du}{1+u^{2}}=\\tan^{-1}u+c"
+   ],
+   "body": "Let\n$$I=\\int_{\\pi/6}^{\\pi/4}\\frac{dx}{\\sin 2x\\left(\\tan^{5}x+\\cot^{5}x\\right)}.$$\n**Step 1.** Use $\\sin 2x=\\frac{2\\tan x}{1+\\tan^{2}x}$, i.e. $\\frac{1}{\\sin 2x}=\\frac{1+\\tan^{2}x}{2\\tan x}$:\n$$I=\\int_{\\pi/6}^{\\pi/4}\\frac{(1+\\tan^{2}x)\\,dx}{2\\tan x\\left(\\tan^{5}x+\\cot^{5}x\\right)}.$$\n**Step 2.** Substitute $t=\\tan x$, so $(1+\\tan^{2}x)dx=dt$; the limits become $\\tan\\frac{\\pi}{6}=\\frac{1}{\\sqrt{3}}$ and $\\tan\\frac{\\pi}{4}=1$:\n$$I=\\int_{1/\\sqrt{3}}^{1}\\frac{dt}{2t\\left(t^{5}+t^{-5}\\right)}.$$\nSince $2t\\left(t^{5}+t^{-5}\\right)=\\frac{2t\\left(t^{10}+1\\right)}{t^{5}}=\\frac{2\\left(1+t^{10}\\right)}{t^{4}}$,\n$$I=\\int_{1/\\sqrt{3}}^{1}\\frac{t^{4}\\,dt}{2\\left(1+t^{10}\\right)}.$$\n**Step 3.** Substitute $t^{5}=u$, so $5t^{4}dt=du$, i.e. $t^{4}dt=\\frac{du}{5}$; the limits become $u=\\left(\\frac{1}{\\sqrt{3}}\\right)^{5}=\\frac{1}{9\\sqrt{3}}$ and $u=1^{5}=1$:\n$$I=\\frac{1}{2}\\cdot\\frac{1}{5}\\int_{1/9\\sqrt{3}}^{1}\\frac{du}{1+u^{2}}=\\frac{1}{10}\\int_{1/9\\sqrt{3}}^{1}\\frac{du}{1+u^{2}}.$$\n**Step 4.** Integrate:\n$$I=\\frac{1}{10}\\left[\\tan^{-1}u\\right]_{\\frac{1}{9\\sqrt{3}}}^{1}=\\frac{1}{10}\\left[\\tan^{-1}(1)-\\tan^{-1}\\frac{1}{9\\sqrt{3}}\\right]=\\frac{1}{10}\\left[\\frac{\\pi}{4}-\\tan^{-1}\\frac{1}{9\\sqrt{3}}\\right].$$\nHence the integral equals $\\frac{1}{10}\\left[\\frac{\\pi}{4}-\\tan^{-1}\\frac{1}{9\\sqrt{3}}\\right]$, which is option (3).",
+   "commonMistakes": "Two slips are common: dropping the factor $\\frac{1}{2}$ coming from $\\sin 2x$ (giving the $\\frac{1}{5}$ variant in option 4) or mishandling the factor $5$ from $u=t^{5}$ (giving $\\frac{1}{20}$ in option 2).",
+   "alternativeMethod": null,
+   "verification": "Check: with $u=t^{5}$, $t: \\frac{1}{\\sqrt{3}}\\to 1$ maps to $u: \\frac{1}{9\\sqrt{3}}\\to 1$, and the total factor is $\\frac{1}{2}\\times\\frac{1}{5}=\\frac{1}{10}$ ✓ matches the printed key (option 3).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2019 (2019-01-11 Evening), Q.17"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ19-0111-E-M-27",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:trigonometry",
+  "type": "mcq_single",
+  "text": "Given $\\frac{b+c}{11}=\\frac{c+a}{12}=\\frac{a+b}{13}$ for a $\\triangle ABC$ with usual notation. If $\\frac{\\cos A}{\\alpha}=\\frac{\\cos B}{\\beta}=\\frac{\\cos C}{\\gamma}=\\lambda$, then the ordered triad $(\\alpha, \\beta, \\gamma)$ has a value :",
+  "options": [
+   "(7, 19, 25)",
+   "(19, 7, 25)",
+   "(5, 12, 13)",
+   "(3, 4, 5)"
+  ],
+  "correctOptions": [
+   0
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2019,
+  "sourceDate": "2019-01-11 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 27,
+  "sourceReference": "JEE Main 2019 official paper — 2019-01-11 Evening shift, Q.27 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "From the equal ratios, the sides come out proportional to a 5–6–7 triangle; then use the cosine rule to get $\\cos A:\\cos B:\\cos C$, which (via the given condition) is the same ratio as $(\\alpha,\\beta,\\gamma)$.",
+   "formulas": [
+    "b+c=11k,\\ a+c=12k,\\ a+b=13k",
+    "a+b+c=18k",
+    "\\cos A=\\frac{b^{2}+c^{2}-a^{2}}{2bc}",
+    "\\alpha:\\beta:\\gamma=\\cos A:\\cos B:\\cos C"
+   ],
+   "body": "Given, for a $\\triangle ABC$ with usual notation,\n$$\\frac{b+c}{11}=\\frac{c+a}{12}=\\frac{a+b}{13}=k\\ (\\text{say}).$$\n**Step 1.** Then\n$$b+c=11k,\\qquad a+c=12k,\\qquad a+b=13k.$$\nAdding all three:\n$$2(a+b+c)=36k\\ \\Rightarrow\\ a+b+c=18k.$$\nHence\n$$a=18k-(b+c)=18k-11k=7k,$$\n$$b=18k-(a+c)=18k-12k=6k,$$\n$$c=18k-(a+b)=18k-13k=5k.$$\n**Step 2.** Compute the cosines by the cosine rule:\n$$\\cos A=\\frac{b^{2}+c^{2}-a^{2}}{2bc}=\\frac{36k^{2}+25k^{2}-49k^{2}}{2\\times 6k\\times 5k}=\\frac{12k^{2}}{60k^{2}}=\\frac{1}{5},$$\n$$\\cos B=\\frac{c^{2}+a^{2}-b^{2}}{2ca}=\\frac{25k^{2}+49k^{2}-36k^{2}}{2\\times 5k\\times 7k}=\\frac{38k^{2}}{70k^{2}}=\\frac{19}{35},$$\n$$\\cos C=\\frac{a^{2}+b^{2}-c^{2}}{2ab}=\\frac{49k^{2}+36k^{2}-25k^{2}}{2\\times 7k\\times 6k}=\\frac{60k^{2}}{84k^{2}}=\\frac{5}{7}.$$\n**Step 3.** The second condition gives\n$$\\frac{\\lambda}{\\alpha}=\\frac{1}{5},\\qquad \\frac{\\lambda}{\\beta}=\\frac{19}{35},\\qquad \\frac{\\lambda}{\\gamma}=\\frac{5}{7},$$\nso that\n$$\\alpha=\\frac{1\\cdot\\lambda}{5},\\qquad \\beta=\\frac{19\\cdot\\lambda}{35},\\qquad \\gamma=\\frac{5\\cdot\\lambda}{7}.$$\n**Step 4.** Therefore\n$$\\alpha:\\beta:\\gamma=\\frac{1}{5}:\\frac{19}{35}:\\frac{5}{7}.$$\nPutting everything over the common denominator $35$:\n$$\\alpha:\\beta:\\gamma=\\frac{7}{35}:\\frac{19}{35}:\\frac{25}{35}=7:19:25.$$\nHence the ordered triad $(\\alpha,\\beta,\\gamma)$ is $(7, 19, 25)$, which is option (1).",
+   "commonMistakes": "Swapping $\\cos A$ and $\\cos B$ (i.e. writing $38k^{2}$ over $2bc$ or $12k^{2}$ over $2ca$) gives the distractor $(19,7,25)$; also, forgetting to convert $\\frac{1}{5}:\\frac{19}{35}:\\frac{5}{7}$ to the common denominator $35$ hides the neat $7:19:25$ ratio.",
+   "alternativeMethod": null,
+   "verification": "Check: sides $7k, 6k, 5k$ satisfy $b+c=11k$, $a+c=12k$, $a+b=13k$ ✓; $\\cos A:\\cos B:\\cos C=7:19:25$ after multiplying by 35 ✓ matches the printed key (option 1).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2019 (2019-01-11 Evening), Q.27"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ19-0112-E-M-04",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:sequences-series",
+  "type": "mcq_single",
+  "text": "If the sum of the first 15 terms of the series\n$$\\left(\\frac{3\\times 1}{4}\\right)^{3}+\\left(\\frac{3\\times 2}{4}\\right)^{3}+\\left(\\frac{3\\times 3}{4}\\right)^{3}+\\ldots$$\nis equal to $225k$, then $k$ is equal to :",
+  "options": [
+   "9",
+   "108",
+   "27",
+   "54"
+  ],
+  "correctOptions": [
+   2
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2019,
+  "sourceDate": "2019-01-12 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 4,
+  "sourceReference": "JEE Main 2019 official paper — 2019-01-12 Evening shift, Q.4 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Each term is $\\left(\\frac{3n}{4}\\right)^{3}=\\left(\\frac{3}{4}\\right)^{3}n^{3}$, so the sum of the first 15 terms is $\\left(\\frac{3}{4}\\right)^{3}\\sum_{n=1}^{15}n^{3}$, using $\\sum_{n=1}^{m}n^{3}=\\left(\\frac{m(m+1)}{2}\\right)^{2}$.",
+   "formulas": [
+    "\\sum_{n=1}^{15}\\left(\\frac{3n}{4}\\right)^{3}=\\left(\\frac{3}{4}\\right)^{3}\\sum_{n=1}^{15}n^{3}",
+    "\\sum_{n=1}^{m}n^{3}=\\left(\\frac{m(m+1)}{2}\\right)^{2}",
+    "\\left(\\frac{3}{4}\\right)^{3}=\\frac{27}{64}"
+   ],
+   "body": "The $n$-th term of the series is $\\left(\\frac{3\\times n}{4}\\right)^{3}=\\left(\\frac{3}{4}\\right)^{3}n^{3}=\\frac{27}{64}n^{3}$, i.e. the series is\n$$\\left(\\frac{3}{4}\\right)^{3}+\\left(\\frac{6}{4}\\right)^{3}+\\left(\\frac{9}{4}\\right)^{3}+\\ldots$$\n**Step 1.** Sum of the first 15 terms:\n$$S_{15}=\\left(\\frac{3}{4}\\right)^{3}\\left[1^{3}+2^{3}+3^{3}+\\ldots+15^{3}\\right].$$\n**Step 2.** Using the sum-of-cubes formula $\\sum_{n=1}^{m}n^{3}=\\left(\\frac{m(m+1)}{2}\\right)^{2}$ with $m=15$:\n$$\\sum_{n=1}^{15}n^{3}=\\left(\\frac{15\\times 16}{2}\\right)^{2}=(15\\times 8)^{2}=120^{2}=14400.$$\n**Step 3.** Therefore\n$$S_{15}=\\frac{27}{64}\\times(15\\times 8)^{2}=\\frac{27\\times 14400}{64}=\\frac{388800}{64}=6075.$$\n**Step 4.** The question states $S_{15}=225k$:\n$$6075=225k$$\n$$k=\\frac{6075}{225}=27.$$\nHence $k=27$, which is option (3).",
+   "commonMistakes": "Using $\\sum n^{3}=\\left(\\frac{n(n+1)}{2}\\right)^{2}$ with the wrong $n$, or dropping the cube on $\\frac{3}{4}$ (which turns $\\frac{27}{64}$ into $\\frac{27}{4}$ and gives the distractor 108).",
+   "alternativeMethod": null,
+   "verification": "Check: $\\frac{27}{64}\\times 14400 = 27\\times 225 = 6075 = 225\\times 27$ ✓, so $k=27$ matches the printed key (option 3).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2019 (2019-01-12 Evening), Q.4"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ19-0112-E-M-17",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:probability",
+  "type": "mcq_single",
+  "text": "In a class of 60 students, 40 opted for NCC, 30 opted for NSS and 20 opted for both NCC and NSS. If one of these students is selected at random, then the probability that the student selected has opted neither for NCC nor for NSS is :",
+  "options": [
+   "$\\frac{1}{3}$",
+   "$\\frac{1}{6}$",
+   "$\\frac{2}{3}$",
+   "$\\frac{5}{6}$"
+  ],
+  "correctOptions": [
+   1
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2019,
+  "sourceDate": "2019-01-12 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 17,
+  "sourceReference": "JEE Main 2019 official paper — 2019-01-12 Evening shift, Q.17 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2019/PYQ19-0112-E-M-17-fs1.webp",
+    "altText": "Venn diagram with two intersecting circles A (opted NCC, 40) and B (opted NSS, 30), showing only NCC 20, both 20, only NSS 10, and 10 students outside both circles",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "Use the set formula $n(A\\cup B)=n(A)+n(B)-n(A\\cap B)$ on the two sets (NCC and NSS) to find how many students lie in neither set, then divide by the total number of students.",
+   "formulas": [
+    "n(A\\cup B)=n(A)+n(B)-n(A\\cap B)",
+    "n(\\text{neither})=n(U)-n(A\\cup B)",
+    "P=\\frac{\\text{favourable}}{\\text{total}}=\\frac{n(\\text{neither})}{60}"
+   ],
+   "body": "Let $A$ be the set of students who opted for NCC and $B$ the set of students who opted for NSS.\nGiven:\n$$n(A)=40,\\qquad n(B)=30,\\qquad n(A\\cap B)=20,\\qquad n(U)=60.$$\n**Step 1.** Students in exactly one or both:\n$$n(A\\cup B)=n(A)+n(B)-n(A\\cap B)=40+30-20=50.$$\nSo $50$ students opted for NCC or NSS (or both).\n**Step 2.** Students who opted for neither:\n$$n(\\text{neither})=n(U)-n(A\\cup B)=60-50=10.$$\n**Step 3.** Probability that a randomly selected student opted for neither:\n$$P(\\text{neither NCC nor NSS})=\\frac{10}{60}=\\frac{1}{6}.$$\nHence the required probability is $\\frac{1}{6}$, which is option (2).",
+   "commonMistakes": "Adding $40+30=70$ without subtracting the $20$ who opted for both (giving $60-70$, impossible), or computing $P(\\text{neither})=1-\\frac{50}{60}$ and simplifying incorrectly.",
+   "alternativeMethod": null,
+   "verification": "Check: only NCC $=20$, both $=20$, only NSS $=10$, neither $=10$; total $=20+20+10+10=60$ ✓ and $P=\\frac{10}{60}=\\frac{1}{6}$ ✓ matches the printed key (option 2).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2019 (2019-01-12 Evening), Q.17"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ19-0408-E-M-07",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:limits-continuity-differentiability",
+  "type": "mcq_single",
+  "text": "Let $f:[-1,3]\\to R$ be defined as\n$$f(x)=\\begin{cases}|x|+[x], & -1\\le x<1\\\\ x+|x|, & 1\\le x<2\\\\ x+[x], & 2\\le x\\le 3\\end{cases}$$\nwhere $[t]$ denotes the greatest integer less than or equal to $t$. Then, $f$ is discontinuous at -",
+  "options": [
+   "four or more points",
+   "only three points",
+   "only two points",
+   "only one point"
+  ],
+  "correctOptions": [
+   1
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2019,
+  "sourceDate": "2019-04-08 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 7,
+  "sourceReference": "JEE Main 2019 official paper — 2019-04-08 Evening shift, Q.7 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "A piecewise function can break only where a piece changes formula or where $[x]$ (the greatest-integer function) jumps, i.e. at integers. Check one-sided limits at $x=-1, 0, 1, 2, 3$.",
+   "formulas": [
+    "[x]=\\text{greatest integer}\\le x",
+    "\\lim_{x\\to a^{-}}f(x)=\\lim_{x\\to a^{+}}f(x)=f(a)\\ \\text{for continuity}"
+   ],
+   "body": "The pieces change at $x=1, 2$, and $[x]$ jumps at every integer; so the only candidates for discontinuity in $[-1,3]$ are $x=-1,0,1,2,3$.\n**At $x=-1$:** $f(-1)=|-1|+[-1]=1-1=0$; as $x\\to -1^{+}$, $f(x)=|x|+[x]\\to 1+(-1)=0$. Continuous (endpoint).\n**At $x=0$:** Left limit: for $-1\\le x<0$, $[x]=-1$, so $f(x)=|x|-1\\to 0-1=-1$ as $x\\to 0^{-}$. Right limit: for $0\\le x<1$, $[x]=0$, so $f(x)=|x|\\to 0$ as $x\\to 0^{+}$. Also $f(0)=0$. Since\n$$\\lim_{x\\to0^{-}}f(x)=-1\\neq 0=\\lim_{x\\to0^{+}}f(x),$$\n$f$ is discontinuous at $x=0$.\n**At $x=1$:** Left limit: for $x\\to1^{-}$, $f(x)=|x|+[x]\\to 1+0=1$. Right limit: for $1\\le x<2$, $f(x)=x+|x|=2x\\to 2$; also $f(1)=1+|1|=2$. Since $1\\neq2$,\n$f$ is discontinuous at $x=1$.\n**At $x=2$:** Left limit: $f(x)=2x\\to 4$. For $2\\le x\\le 3$: $f(x)=x+[x]=x+2\\to 4$ as $x\\to2^{+}$; also $f(2)=2+[2]=4$. All equal, so $f$ is continuous at $x=2$.\n**At $x=3$:** Left limit: $f(x)=x+[x]=x+2\\to 5$ as $x\\to3^{-}$. But $f(3)=3+[3]=3+3=6$. Since $5\\neq6$,\n$f$ is discontinuous at $x=3$.\n**Conclusion.** $f$ is discontinuous exactly at $x=0,\\ 1,\\ 3$ — only three points, which is option (2).",
+   "commonMistakes": "Forgetting that $[x]$ jumps at $x=0$ inside the first piece (many students only check the breakpoints $x=1,2$), and forgetting that $f(3)=3+[3]=6\\neq 3+2$, missing the discontinuity at the endpoint $x=3$.",
+   "alternativeMethod": null,
+   "verification": "Check: discontinuities at $x=0$ (left limit $-1$, value $0$), $x=1$ (left limit $1$, value $2$), $x=3$ (left limit $5$, value $6$); continuous at $-1$ and $2$ — exactly three points ✓ matches the printed key (option 2).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2019 (2019-04-08 Evening), Q.7"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ19-0408-E-M-09",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:sets-relations-functions",
+  "type": "mcq_single",
+  "text": "$$\\sum_{k=1}^{20}\\frac{k}{2^{k}}$$\nis equal to",
+  "options": [
+   "$2-\\frac{21}{2^{20}}$",
+   "$1-\\frac{11}{2^{20}}$",
+   "$2-\\frac{3}{2^{17}}$",
+   "$2-\\frac{11}{2^{19}}$"
+  ],
+  "correctOptions": [
+   3
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2019,
+  "sourceDate": "2019-04-08 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 9,
+  "sourceReference": "JEE Main 2019 official paper — 2019-04-08 Evening shift, Q.9 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "This is an arithmetico-geometric sum. Multiply $S$ by $\\frac{1}{2}$, subtract term by term (shifted alignment), collapse the remaining geometric series, and finally double.",
+   "formulas": [
+    "S=\\sum_{k=1}^{20}\\frac{k}{2^{k}}",
+    "\\frac{S}{2}=\\sum_{k=1}^{20}\\frac{k}{2^{k+1}}",
+    "\\sum_{j=1}^{n}\\frac{1}{2^{j}}=1-\\frac{1}{2^{n}}"
+   ],
+   "body": "Let\n$$S=\\sum_{k=1}^{20}\\frac{k}{2^{k}}=\\frac{1}{2}+\\frac{2}{2^{2}}+\\frac{3}{2^{3}}+\\ldots\\ldots+\\frac{20}{2^{20}}\\ \\ldots..(i)$$\n**Step 1.** Multiply both sides by $\\frac{1}{2}$ and shift each term one place right:\n$$\\frac{S}{2}=\\frac{1}{2^{2}}+\\frac{2}{2^{3}}+\\frac{3}{2^{4}}+\\ldots\\ldots+\\frac{19}{2^{20}}+\\frac{20}{2^{21}}\\ \\ldots..(ii)$$\n**Step 2.** Subtract equation (ii) from equation (i) — all middle terms cancel in pairs:\n$$S-\\frac{S}{2}=\\frac{1}{2}+\\frac{1}{2^{2}}+\\frac{1}{2^{3}}+\\ldots\\ldots+\\frac{1}{2^{20}}-\\frac{20}{2^{21}}$$\n$$\\frac{S}{2}=\\left(\\frac{1}{2}+\\frac{1}{2^{2}}+\\ldots+\\frac{1}{2^{20}}\\right)-\\frac{20}{2^{21}}$$\n**Step 3.** The bracket is a geometric series with sum $1-\\frac{1}{2^{20}}$:\n$$\\frac{S}{2}=1\\left(1-\\frac{1}{2^{20}}\\right)-\\frac{20}{2^{21}}$$\n$$\\frac{S}{2}=1-\\frac{1}{2^{20}}-\\frac{20}{2^{21}}$$\n**Step 4.** Put everything over $2^{20}$ (using $\\frac{20}{2^{21}}=\\frac{10}{2^{20}}$):\n$$\\frac{S}{2}=1-\\frac{1}{2^{20}}-\\frac{10}{2^{20}}=1-\\frac{11}{2^{20}}$$\n**Step 5.** Multiply by 2:\n$$S=2-\\frac{11}{2^{19}}$$\nHence $\\sum_{k=1}^{20}\\frac{k}{2^{k}}=2-\\frac{11}{2^{19}}$, which is option (4).",
+   "commonMistakes": "Forgetting the leftover last term $\\frac{20}{2^{21}}$ when subtracting (which yields $2-\\frac{21}{2^{20}}$, option 1), or forgetting to double at the end (which yields $1-\\frac{11}{2^{20}}$, option 2).",
+   "alternativeMethod": null,
+   "verification": "Check: $\\frac{S}{2}=1-\\frac{11}{2^{20}}\\Rightarrow S=2-\\frac{22}{2^{20}}=2-\\frac{11}{2^{19}}$ ✓ matches the printed key (option 4).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2019 (2019-04-08 Evening), Q.9"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ19-0408-E-M-18",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:sets-relations-functions",
+  "type": "mcq_single",
+  "text": "Let $f(x)=a^{x}$, which is written as $f(x)=f_{1}(x)+f_{2}(x)$, where $f_{1}$ is an even function and $f_{2}$ is an odd function. Then $f_{1}(x+y)+f_{1}(x-y)$ equals",
+  "options": [
+   "$2f_{1}(x+y)f_{2}(x-y)$",
+   "$2f_{1}(x+y)f_{1}(x-y)$",
+   "$2f_{1}(x)f_{2}(y)$",
+   "$2f_{1}(x)f_{1}(y)$"
+  ],
+  "correctOptions": [
+   3
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2019,
+  "sourceDate": "2019-04-08 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 18,
+  "sourceReference": "JEE Main 2019 official paper — 2019-04-08 Evening shift, Q.18 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Every function $f$ decomposes uniquely into an even part $f_{1}(x)=\\frac{f(x)+f(-x)}{2}$ and an odd part $f_{2}(x)=\\frac{f(x)-f(-x)}{2}$. For $f(x)=a^{x}$, the even part is the hyperbolic-cosine type function $f_{1}(x)=\\frac{a^{x}+a^{-x}}{2}$, which converts sums into products.",
+   "formulas": [
+    "f_{1}(x)=\\frac{f(x)+f(-x)}{2}",
+    "f_{1}(x)=\\frac{a^{x}+a^{-x}}{2}",
+    "f_{1}(x+y)+f_{1}(x-y)=2f_{1}(x)f_{1}(y)"
+   ],
+   "body": "Since $f(x)=f_{1}(x)+f_{2}(x)$ with $f_{1}$ even and $f_{2}$ odd, the standard decomposition gives\n$$f_{1}(x)=\\frac{f(x)+f(-x)}{2}\\ \\ (\\text{even part}),\\qquad f_{2}(x)=\\frac{f(x)-f(-x)}{2}\\ \\ (\\text{odd part}).$$\n**Step 1.** For $f(x)=a^{x}$, $f(-x)=a^{-x}$, so\n$$f_{1}(x)=\\frac{a^{x}+a^{-x}}{2}.$$\n**Step 2.** Compute $f_{1}(x+y)+f_{1}(x-y)$:\n$$f_{1}(x+y)+f_{1}(x-y)=\\frac{a^{x+y}+a^{-(x+y)}}{2}+\\frac{a^{x-y}+a^{-(x-y)}}{2}$$\n$$=\\frac{a^{x+y}+a^{-x-y}+a^{x-y}+a^{-x+y}}{2}.$$\n**Step 3.** Group the terms by factoring $a^{x}$ and $a^{-x}$:\n$$=\\frac{a^{x}\\left(a^{y}+a^{-y}\\right)+a^{-x}\\left(a^{y}+a^{-y}\\right)}{2}$$\n$$=\\frac{\\left(a^{x}+a^{-x}\\right)\\left(a^{y}+a^{-y}\\right)}{2}.$$\n**Step 4.** Recognize the even parts:\n$$=2\\left(\\frac{a^{x}+a^{-x}}{2}\\right)\\left(\\frac{a^{y}+a^{-y}}{2}\\right)=2f_{1}(x)f_{1}(y).$$\nHence $f_{1}(x+y)+f_{1}(x-y)=2f_{1}(x)f_{1}(y)$, which is option (4).",
+   "commonMistakes": "Confusing the even part with the odd part (leading to the $f_{2}$ distractors) or expanding $f_{1}(x\\pm y)$ and failing to regroup as a product; note the identity is the analogue of $2\\cosh x\\cosh y=\\cosh(x+y)+\\cosh(x-y)$.",
+   "alternativeMethod": null,
+   "verification": "Check with $a=e$: $f_{1}=\\cosh$ and indeed $\\cosh(x+y)+\\cosh(x-y)=2\\cosh x\\cosh y$ ✓ matches the printed key (option 4).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2019 (2019-04-08 Evening), Q.18"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ19-0408-E-M-23",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:integral-calculus",
+  "type": "mcq_single",
+  "text": "The number of integral values of $m$ for which the equation $(1+m^{2})x^{2}-2(1+3m)x+(1+8m)=0$ does not have any real root is -",
+  "options": [
+   "1",
+   "infinitely many",
+   "3",
+   "2"
+  ],
+  "correctOptions": [
+   1
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2019,
+  "sourceDate": "2019-04-08 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 23,
+  "sourceReference": "JEE Main 2019 official paper — 2019-04-08 Evening shift, Q.23 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "A real quadratic $ax^{2}+bx+c=0$ (with $a\\neq 0$) has no real root exactly when its discriminant $D=b^{2}-4ac$ is negative. Here $a=1+m^{2}>0$ always, so the condition reduces to $D<0$.",
+   "formulas": [
+    "D=b^{2}-4ac",
+    "D=4(1+3m)^{2}-4(1+m^{2})(1+8m)",
+    "8m^{3}-8m^{2}+2m=2m(2m-1)^{2}"
+   ],
+   "body": "Consider the quadratic equation in $x$:\n$$(1+m^{2})x^{2}-2(1+3m)x+(1+8m)=0,$$\nwhere $m$ is an integer. Comparing with $ax^{2}+bx+c=0$:\n$$a=1+m^{2},\\qquad b=-2(1+3m),\\qquad c=1+8m.$$\nSince $a=1+m^{2}\\ge 1>0$ for every $m$, the equation has no real root exactly when the discriminant is negative:\n$$D=b^{2}-4ac=4(1+3m)^{2}-4(1+m^{2})(1+8m)<0.$$\n**Step 1.** Expand both parts:\n$$(1+3m)^{2}=1+6m+9m^{2},$$\n$$(1+m^{2})(1+8m)=1+8m+m^{2}+8m^{3}.$$\nSo\n$$4\\left[(1+6m+9m^{2})-(1+8m+m^{2}+8m^{3})\\right]<0$$\n$$1+9m^{2}+6m-(1+8m+m^{2}+8m^{3})<0$$\n$$-8m^{3}+8m^{2}-2m<0.$$\n**Step 2.** Multiply by $-1$ (reversing the inequality):\n$$8m^{3}-8m^{2}+2m>0$$\n$$2m\\left(4m^{2}-4m+1\\right)>0$$\n$$2m(2m-1)^{2}>0.$$\nSince $(2m-1)^{2}>0$ whenever $m\\neq \\frac{1}{2}$, and $m$ is an integer (so $m\\neq\\frac{1}{2}$ automatically), we need\n$$m>0.$$\n**Step 3.** Count the integral values: every positive integer $m=1,2,3,\\ldots$ satisfies the condition, and there are infinitely many of them.\nHence the number of integral values of $m$ is infinitely many, which is option (2).",
+   "commonMistakes": "Expanding $(1+m^{2})(1+8m)$ incorrectly, or stopping at $8m^{3}-8m^{2}+2m>0$ and trying to count roots instead of factoring out $2m(2m-1)^{2}$; also, forgetting that $m=\\frac{1}{2}$ (where $D=0$, equal real roots) is not an integer anyway.",
+   "alternativeMethod": null,
+   "verification": "Check with $m=1$: equation $2x^{2}-8x+9=0$, $D=64-72=-8<0$ ✓ no real root; with $m=0$: $x^{2}-2x+1=(x-1)^{2}=0$ has a real root ✓ excluded — so all positive integers work, infinitely many ✓ matches the printed key (option 2).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2019 (2019-04-08 Evening), Q.23"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ19-0408-E-M-26",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:trigonometry",
+  "type": "mcq_single",
+  "text": "If the eccentricity of the standard hyperbola passing through the point $(4, 6)$ is $2$, then the equation of the tangent to the hyperbola at $(4, 6)$ is -",
+  "options": [
+   "$2x-y-2=0$",
+   "$3x-2y=0$",
+   "$2x-3y+10=0$",
+   "$x-2y+8=0$"
+  ],
+  "correctOptions": [
+   0
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2019,
+  "sourceDate": "2019-04-08 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 26,
+  "sourceReference": "JEE Main 2019 official paper — 2019-04-08 Evening shift, Q.26 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "For the standard hyperbola $\\frac{x^{2}}{a^{2}}-\\frac{y^{2}}{b^{2}}=1$, $e=\\sqrt{1+\\frac{b^{2}}{a^{2}}}$, and the tangent at $(x_{1},y_{1})$ on it is $\\frac{xx_{1}}{a^{2}}-\\frac{yy_{1}}{b^{2}}=1$.",
+   "formulas": [
+    "\\frac{x^{2}}{a^{2}}-\\frac{y^{2}}{b^{2}}=1",
+    "e=\\sqrt{1+\\frac{b^{2}}{a^{2}}}=2",
+    "\\frac{xx_{1}}{a^{2}}-\\frac{yy_{1}}{b^{2}}=1"
+   ],
+   "body": "Let the standard hyperbola be\n$$\\frac{x^{2}}{a^{2}}-\\frac{y^{2}}{b^{2}}=1.$$\n**Step 1.** It passes through the point $(4, 6)$, so\n$$\\frac{16}{a^{2}}-\\frac{36}{b^{2}}=1\\ \\ldots.(1)$$\n**Step 2.** The eccentricity is 2:\n$$e=\\sqrt{1+\\frac{b^{2}}{a^{2}}}=2\\ \\Rightarrow\\ 1+\\frac{b^{2}}{a^{2}}=4\\ \\Rightarrow\\ \\frac{b^{2}}{a^{2}}=3$$\n$$\\Rightarrow\\ b^{2}=3a^{2}\\ \\ldots.(ii)$$\n**Step 3.** Substitute (ii) in (1):\n$$\\frac{16}{a^{2}}-\\frac{36}{3a^{2}}=1$$\n$$\\frac{16-12}{a^{2}}=1$$\n$$\\frac{4}{a^{2}}=1\\ \\Rightarrow\\ a^{2}=4,$$\nand then\n$$b^{2}=3a^{2}=12.$$\nSo the hyperbola is\n$$\\frac{x^{2}}{4}-\\frac{y^{2}}{12}=1.$$\n**Step 4.** The tangent at the point $(x_{1},y_{1})=(4,6)$ on the hyperbola is\n$$\\frac{xx_{1}}{a^{2}}-\\frac{yy_{1}}{b^{2}}=1,$$\nso\n$$\\frac{4x}{4}-\\frac{6y}{12}=1$$\n$$x-\\frac{y}{2}=1$$\n$$2x-y-2=0.$$\nHence the tangent is $2x-y-2=0$, which is option (1).",
+   "commonMistakes": "Using the ellipse relation $b^{2}=a^{2}(1-e^{2})$ instead of the hyperbola relation $b^{2}=a^{2}(e^{2}-1)$, or plugging the point into the tangent formula with $a, b$ instead of $a^{2}, b^{2}$.",
+   "alternativeMethod": null,
+   "verification": "Check: $a^{2}=4, b^{2}=12$: point $(4,6)$ gives $\\frac{16}{4}-\\frac{36}{12}=4-3=1$ ✓; $e=\\sqrt{1+\\frac{12}{4}}=\\sqrt{4}=2$ ✓; and $(4,6)$ lies on $2x-y-2=0$: $8-6-2=0$ ✓ matches the printed key (option 1).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2019 (2019-04-08 Evening), Q.26"
+   ],
+   "isAiGenerated": false
+  }
+ }
+]
