@@ -226,15 +226,46 @@ def main():
         t = json.load(open(tpath))
 
         text = (t.get('question') or '').strip()
-        options = t.get('options') or []
         vlm_answer = t.get('answer')
         sol = t.get('solution') or {}
 
-        # ---- question text / options validation
+        # ---- question text validation (common to both kinds)
         if len(text) < 15:
             log['bad_text'] += 1
             issues.append(f'{pid}: question text too short')
             continue
+
+        # ---- NUMERICAL (Section-B integer type): no options, printed value wins
+        if r['answerKind'] == 'numerical':
+            try:
+                num_ans = float(r['answerVal'])
+            except (TypeError, ValueError):
+                log['bad_answer'] += 1
+                issues.append(f'{pid}: bad numerical answer {r["answerVal"]}')
+                continue
+            vlm_num = t.get('numericalAnswer')
+            if vlm_num is not None and str(vlm_num).strip() != '':
+                try:
+                    if abs(float(vlm_num) - num_ans) > 1e-6:
+                        log['num_answer_mismatch_pdf_wins'] += 1
+                        issues.append(f'{pid}: VLM num {vlm_num}, PDF {num_ans} (PDF wins)')
+                except (TypeError, ValueError):
+                    pass
+            body = (sol.get('body') or '').strip()
+            if len(body) < 60:
+                log['bad_solution'] += 1
+                issues.append(f'{pid}: solution body too short')
+                continue
+            formulas = [f for f in (sol.get('formulas') or []) if isinstance(f, str) and f.strip()]
+            images = _figure_images(r, t, figures, year, img_dir, doc, log, pid)
+            words = set(norm_words(text[:400]))
+            ch = _classify(subject, year, words, old, tax, log)
+            tol = 0.01 if num_ans != int(num_ans) else 0
+            final.append(_record(r, subject, ch, year, 'numerical', text, [], None,
+                                 num_ans, tol, images, sol, log))
+            continue
+
+        options = t.get('options') or []
         if len(options) < 2 or any((not isinstance(o, str)) or (not o.strip()) or len(o) > 160 for o in options):
             log['bad_options'] += 1
             issues.append(f'{pid}: invalid options {options[:2]}')
@@ -360,55 +391,11 @@ def main():
 
         # ---- chapter classification
         words = set(norm_words(text[:400]))
-        ch, score = classify_fuzzy(subject, year, words, old)
-        if ch is None or score < 0.55:
-            ch2, score2 = classify_keywords(subject, text.lower())
-            if ch is None or score2 >= 2:
-                ch = ch2
-                log['kw_classified'] += 1
-            else:
-                log['fuzzy_classified'] += 1
-        else:
-            log['fuzzy_classified'] += 1
-        if ch not in tax:
-            ch = SUBJECT_DEFAULT[subject]
-            log['default_chapter'] += 1
+        ch = _classify(subject, year, words, old, tax, log)
 
         qtype = 'mcq_single' if r['answerKind'] == 'mcq' else 'mcq_multi'
-        shift_label = r['shift']
-        time_hint = '09:30' if r['shift'] == 'Morning' else '14:30'
-        final.append({
-            'publicId': pid,
-            'subjectKey': subject,
-            'chapterKey': ch,
-            'type': qtype,
-            'text': text,
-            'options': options,
-            'correctOptions': correct,
-            'numericalAnswer': None,
-            'numericalTolerance': None,
-            'difficulty': 'medium',
-            'sourceExam': 'JEE Main',
-            'sourceYear': year,
-            'sourceDate': f"{r['date']} {time_hint}",
-            'sourceShift': shift_label,
-            'sourceQuestionNumber': r['qnum'],
-            'sourceReference': f'Career Point JEE Main {year} paper — {r["date"]} {r["shift"]} shift, Q.{r["qnum"]} (original PDF)',
-            'tags': [],
-            'images': images,
-            'solution': {
-                'keyConcept': (sol.get('keyConcept') or '').strip() or None,
-                'formulas': formulas,
-                'body': body,
-                'commonMistakes': (sol.get('commonMistakes') or '').strip() or None,
-                'alternativeMethod': None,
-                'verification': (sol.get('verification') or '').strip() or None,
-                'sourceReferences': [
-                    f'Career Point printed solution — JEE Main {year} ({r["date"]} {r["shift"]}), Q.{r["qnum"]}',
-                ],
-                'isAiGenerated': False,
-            },
-        })
+        final.append(_record(r, subject, ch, year, qtype, text, options,
+                             correct, None, None, images, sol, log))
 
     print(f'records: {len(records)} -> imported: {len(final)}')
     print(dict(log))
@@ -429,6 +416,137 @@ def main():
         with open(os.path.join(bdir, f'batch_{i // 150:03d}.json'), 'w') as f:
             json.dump(final[i:i + 150], f, ensure_ascii=False)
     print(f'batches: {(len(final) + 149) // 150} in {bdir}')
+
+
+def _classify(subject, year, words, old, tax, log):
+    ch, score = classify_fuzzy(subject, year, words, old)
+    if ch is None or score < 0.55:
+        ch2, score2 = classify_keywords(subject, ' '.join(sorted(words)).lower())
+        if ch is None or score2 >= 2:
+            ch = ch2
+            log['kw_classified'] += 1
+        else:
+            log['fuzzy_classified'] += 1
+    else:
+        log['fuzzy_classified'] += 1
+    if ch not in tax:
+        ch = SUBJECT_DEFAULT[subject]
+        log['default_chapter'] += 1
+    return ch
+
+
+def _figure_images(r, t, figures, year, img_dir, doc, log, pid):
+    """Detector crops cross-checked against the VLM figure report."""
+    images = []
+    det = figures.get(pid, {'q': [], 's': []})
+    for part, key, vlm_figs, base_rects in (
+        ('q', 'question', t.get('questionFigures') or [], r['qRects']),
+        ('s', 'solution', t.get('solutionFigures') or [], r['sRects']),
+    ):
+        det_entries = det.get(part, [])
+        vlm_n = len(vlm_figs)
+        if vlm_n == 0:
+            if det_entries:
+                log[f'fig_dropped_junk_{part}'] += len(det_entries)
+            continue
+        if len(det_entries) == vlm_n:
+            for vf, de in zip(vlm_figs, det_entries):
+                images.append({
+                    'url': f'/pyq/{year}/{de["file"]}',
+                    'altText': (vf.get('description') or 'Exam figure from the original paper')[:180],
+                    'kind': key,
+                    'isOriginalExamImage': True,
+                })
+            continue
+        det_boxes = [de['box'] for de in det_entries]
+        used = set()
+        for vf in vlm_figs:
+            bbox = vf.get('bbox')
+            desc = (vf.get('description') or 'Exam figure from the original paper')[:180]
+            matched = False
+            if bbox and base_rects:
+                absb = pct_bbox_to_abs(bbox, base_rects)
+                best_iou, best_j = 0.0, None
+                for j, db in enumerate(det_boxes):
+                    if j in used:
+                        continue
+                    iou = bbox_iou(absb, db)
+                    if iou > best_iou:
+                        best_iou, best_j = iou, j
+                if best_j is not None and best_iou > 0.2:
+                    used.add(best_j)
+                    images.append({
+                        'url': f'/pyq/{year}/{det_entries[best_j]["file"]}',
+                        'altText': desc,
+                        'kind': key,
+                        'isOriginalExamImage': True,
+                    })
+                    matched = True
+            if not matched:
+                for j in range(len(det_entries)):
+                    if j not in used:
+                        used.add(j)
+                        images.append({
+                            'url': f'/pyq/{year}/{det_entries[j]["file"]}',
+                            'altText': desc,
+                            'kind': key,
+                            'isOriginalExamImage': True,
+                        })
+                        matched = True
+                        break
+            if not matched and bbox and base_rects:
+                data = render_bbox_crop(doc, bbox, base_rects)
+                if data:
+                    fn = f'{pid}-f{part}{len(images) + 1}v.webp'
+                    with open(os.path.join(img_dir, fn), 'wb') as f:
+                        f.write(data)
+                    images.append({
+                        'url': f'/pyq/{year}/{fn}',
+                        'altText': desc,
+                        'kind': key,
+                        'isOriginalExamImage': True,
+                    })
+        if len(det_entries) > vlm_n:
+            log[f'fig_dropped_extra_{part}'] += len(det_entries) - vlm_n
+    return images
+
+
+def _record(r, subject, ch, year, qtype, text, options, correct, num_ans, tol,
+            images, sol, log):
+    shift_label = r['shift']
+    time_hint = '09:30' if r['shift'] == 'Morning' else '14:30'
+    return {
+        'publicId': r['publicId'],
+        'subjectKey': subject,
+        'chapterKey': ch,
+        'type': qtype,
+        'text': text,
+        'options': options,
+        'correctOptions': correct,
+        'numericalAnswer': num_ans,
+        'numericalTolerance': tol,
+        'difficulty': 'medium',
+        'sourceExam': 'JEE Main',
+        'sourceYear': year,
+        'sourceDate': f"{r['date']} {time_hint}",
+        'sourceShift': shift_label,
+        'sourceQuestionNumber': r['qnum'],
+        'sourceReference': f'JEE Main {year} official paper — {r["date"]} {shift_label} shift, Q.{r["qnum"]} (original PDF)',
+        'tags': [],
+        'images': images,
+        'solution': {
+            'keyConcept': (sol.get('keyConcept') or '').strip() or None,
+            'formulas': [f for f in (sol.get('formulas') or []) if isinstance(f, str) and f.strip()],
+            'body': (sol.get('body') or '').strip(),
+            'commonMistakes': (sol.get('commonMistakes') or '').strip() or None,
+            'alternativeMethod': None,
+            'verification': (sol.get('verification') or '').strip() or None,
+            'sourceReferences': [
+                f'Printed official solution — JEE Main {year} ({r["date"]} {shift_label}), Q.{r["qnum"]}',
+            ],
+            'isAiGenerated': False,
+        },
+    }
 
 
 if __name__ == '__main__':

@@ -72,7 +72,7 @@ def main():
             continue
         q_text = '\n'.join(range_text(pages, r) for r in q_ranges)
         s_text = '\n'.join(range_text(pages, r) for r in s_ranges)
-        kind, val = parse_answer(q_text, s_text)
+        kind, val = parse_answer(q_text, s_text, qnum=b['qnum'])
         s = b['session']
         sub = b['subject']
         pid = f"PYQ{year % 100:02d}-{s.date[5:].replace('-', '')}-{'M' if s.shift == 'Morning' else 'E'}-{SUBJ_CODE[sub]}-{b['qnum']:02d}"

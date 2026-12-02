@@ -15,6 +15,7 @@ Only diagram images are produced — never whole-question scans.
 Usage: python3 figures.py <locate.jsonl> <pdf> <year> [--subject physics]
 """
 import fitz
+import re
 import io
 import json
 import os
@@ -27,7 +28,7 @@ HEADER_Y = 55.0
 FOOTER_Y = 703.0
 LABEL_MAX_W = 150.0
 CLUSTER_GAP = 10.0
-MARGIN = 8.0
+MARGIN = 14.0
 TEXT_COVER_MAX = 0.55
 
 
@@ -197,6 +198,9 @@ def region_box(box, page, qrect):
     cap = fitz.Rect(box) + (-box.width * 0.7 - 6, -box.height * 0.7 - 6,
                             box.width * 0.7 + 6, box.height * 0.7 + 6)
     labels = []
+    opt_rows = []
+    opt_re = re.compile(r'^\s*(\(\s*[1-6A-D]\s*\)\s*\S|[1-6]\s*[.)]\s+\S)')
+    opt_any = re.compile(r'\(\s*[1-4]\s*\)')
     d = page.get_text('dict')
     for b in d['blocks']:
         if b.get('type') != 0:
@@ -205,7 +209,15 @@ def region_box(box, page, qrect):
             txt = ''.join(s.get('text', '') for s in l.get('spans', []))
             r = fitz.Rect(l['bbox'])
             if HEADER_Y < r.y0 and r.y1 < FOOTER_Y and r.width <= LABEL_MAX_W and r.height <= 14:
+                if opt_re.match(txt) or opt_any.search(txt):
+                    opt_rows.append(r)  # option row / fragment
+                    continue
                 labels.append((r, norm_line(txt)))
+    # fragments of a split option row share its visual band — drop them too
+    labels = [(r, t) for (r, t) in labels
+              if not any(abs((r.y0 + r.y1) / 2 - (o.y0 + o.y1) / 2) < 3.5
+                         and r.x1 >= o.x0 - 60 and r.x0 <= o.x1 + 60
+                         for o in opt_rows)]
     for _ in range(3):
         grew = False
         for lr, txt in labels:
@@ -223,6 +235,31 @@ def region_box(box, page, qrect):
                     grew = True
         if not grew:
             break
+    # never include sliver-clipped text rows at the box boundary (option rows
+    # starting a few pt below the figure get top-half glyphs into the crop)
+    for b in d['blocks']:
+        if b.get('type') != 0:
+            continue
+        for l in b.get('lines', []):
+            dirv = l.get('dir', (1, 0))
+            if dirv != (1, 0):
+                continue  # rotated text = figure label, never trim it
+            r = fitz.Rect(l['bbox'])
+            if not (HEADER_Y < r.y0 and r.y1 < FOOTER_Y):
+                continue
+            inter = r & out
+            if inter.is_empty or r.height < 6:
+                continue
+            if inter.height < 0.75 * r.height:
+                if r.y0 >= out.y1 - 20 and r.y1 > out.y1:
+                    out.y1 = r.y0 - 1.5
+                elif r.y1 <= out.y0 + 20 and r.y0 < out.y0:
+                    out.y0 = r.y1 + 1.5
+            if inter.width < 0.75 * r.width:
+                if r.x0 >= out.x1 - 20 and r.x1 > out.x1:
+                    out.x1 = r.x0 - 1.5
+                elif r.x1 <= out.x0 + 20 and r.x0 < out.x0:
+                    out.x0 = r.x1 + 1.5
     out = out & (qrect + (-2, -2, 2, 2))
     if out.is_empty or out.width < 16 or out.height < 12:
         return None
