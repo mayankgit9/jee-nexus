@@ -1,280 +1,15 @@
 [
  {
-  "publicId": "PYQ21-0226-E-P-01",
-  "subjectKey": "physics",
-  "chapterKey": "physics:units-and-measurements",
-  "type": "mcq_single",
-  "text": "If 'C' and 'V' represent capacity and voltage respectively then what are the dimensions of $\\lambda$, where $\\lambda = \\frac{C}{V}$ ?",
-  "options": [
-   "$[M^{-2}L^{-3}I^{2}T^{6}]$",
-   "$[M^{-3}L^{-4}I^{3}T^{7}]$",
-   "$[M^{-1}L^{-3}I^{-2}T^{-7}]$",
-   "$[M^{-2}L^{-4}I^{3}T^{7}]$"
-  ],
-  "correctOptions": [
-   3
-  ],
-  "numericalAnswer": null,
-  "numericalTolerance": null,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-02-26 14:30",
-  "sourceShift": "Evening",
-  "sourceQuestionNumber": 1,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-26 Evening shift, Q.1 (original PDF)",
-  "tags": [],
-  "images": [],
-  "solution": {
-   "keyConcept": "Express capacity and voltage through basic quantities: $C = Q/V$, $V = W/Q$, $Q = It$; the dimensions of $\\lambda = C/V$ then follow by dimensional algebra.",
-   "formulas": [
-    "C = \\frac{Q}{V}",
-    "V = \\frac{W}{Q}",
-    "Q = It",
-    "\\lambda = \\frac{C}{V} = \\frac{Q^{3}}{W^{2}}"
-   ],
-   "body": "Given $\\lambda = \\dfrac{C}{V}$, where $C$ is the capacity (capacitance) and $V$ the voltage.\n\nStep 1 — Write the defining relations:\n$$C = \\frac{Q}{V}, \\qquad V = \\frac{W}{Q}, \\qquad Q = It$$\n\nStep 2 — Substitute $C = Q/V$ and $V = W/Q$ into $\\lambda = C/V$:\n$$\\lambda = \\frac{Q/V}{V} = \\frac{Q}{V^{2}} = \\frac{Q}{(W/Q)^{2}} = \\frac{Q^{3}}{W^{2}}$$\n\nStep 3 — Insert $Q = It$ (charge = current × time):\n$$\\lambda = \\frac{(It)^{3}}{W^{2}} = \\frac{I^{3}T^{3}}{W^{2}}$$\n\nStep 4 — Work = force × displacement, so $W = [MLT^{-2}][L] = [ML^{2}T^{-2}]$, hence $W^{2} = [M^{2}L^{4}T^{-4}]$.\n\nStep 5 — Divide:\n$$\\lambda = \\frac{[I^{3}T^{3}]}{[M^{2}L^{4}T^{-4}]} = [M^{-2}L^{-4}I^{3}T^{7}]$$\n\nHence the dimensions of $\\lambda$ are $[M^{-2}L^{-4}I^{3}T^{7}]$ — printed option (4).",
-   "commonMistakes": "Multiplying instead of dividing (the dimensions of $CV$ are those of charge, not $C/V$), or mishandling the algebra $C/V = Q/V^{2}$ and ending with wrong powers of $T$.",
-   "alternativeMethod": null,
-   "verification": "Directly, $[C]/[V] = [M^{-1}L^{-2}T^{4}I^{2}]/[ML^{2}T^{-3}I^{-1}] = [M^{-2}L^{-4}I^{3}T^{7}]$ — matches option (4). ✓",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-26 Evening), Q.1"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0226-E-P-04",
+  "publicId": "PYQ21-0226-E-P-12",
   "subjectKey": "physics",
   "chapterKey": "physics:waves",
   "type": "mcq_single",
-  "text": "A tuning fork A of unknown frequency produces 5 beats/s with a fork of known frequency 340 Hz. When fork A is filed, the beat frequency decreases to 2 beats/s. What is the frequency of fork A ?",
+  "text": "In the following circuit (as shown in figure), the peak current and the resonant frequency respectively are :",
   "options": [
-   "342 Hz",
-   "345 Hz",
-   "335 Hz",
-   "338 Hz"
-  ],
-  "correctOptions": [
-   2
-  ],
-  "numericalAnswer": null,
-  "numericalTolerance": null,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-02-26 14:30",
-  "sourceShift": "Evening",
-  "sourceQuestionNumber": 4,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-26 Evening shift, Q.4 (original PDF)",
-  "tags": [],
-  "images": [],
-  "solution": {
-   "keyConcept": "Beat frequency equals the difference of the two fork frequencies, and filing a tuning fork slightly increases its frequency; the post-filing beat count must be consistent with this increase.",
-   "formulas": [
-    "\\text{beat frequency} = |\\nu_{A} - 340|",
-    "\\nu'_{A} > \\nu_{A} \\text{ (after filing)}"
-   ],
-   "body": "Step 1 — The initial beat frequency of 5 beats/s means fork A differs from the known 340 Hz fork by 5 Hz:\n$$\\nu_{A} = 340 \\pm 5 = 345\\ \\text{Hz} \\ \\text{or}\\ 335\\ \\text{Hz}$$\n\nStep 2 — Filing a tuning fork (removing material from the prongs) slightly INCREASES its frequency:\n$$\\nu'_{A} > \\nu_{A}$$\n\nStep 3 — After filing, the beat frequency is 2 beats/s, so the new frequency of A differs from 340 Hz by 2 Hz:\n$$\\nu'_{A} = 340 \\pm 2 = 342\\ \\text{Hz}\\ \\text{or}\\ 338\\ \\text{Hz}$$\n\nStep 4 — Check consistency with Step 2:\n- If $\\nu_{A} = 345$ Hz, filing must raise it above 345 Hz, but both candidates 342 Hz and 338 Hz lie below 345 Hz, so the beats could not drop to 2 Hz. ✗\n- If $\\nu_{A} = 335$ Hz, filing raises it to $\\nu'_{A} = 338$ Hz, and $|338 - 340| = 2$ Hz ✓.\n\nHence the original frequency of fork A is $335\\ \\text{Hz}$ — printed option (3).",
-   "commonMistakes": "Choosing 345 Hz (the other algebraic solution of 340 ± 5) while ignoring that filing raises a fork's frequency; only 335 Hz → 338 Hz reproduces the observed drop of the beat frequency to 2 Hz.",
-   "alternativeMethod": null,
-   "verification": "$|335 - 340| = 5$ beats/s initially; after filing to 338 Hz, $|338 - 340| = 2$ beats/s ✓ — option (3), 335 Hz.",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-26 Evening), Q.4"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0226-E-P-07",
-  "subjectKey": "physics",
-  "chapterKey": "physics:laws-of-motion",
-  "type": "mcq_single",
-  "text": "A cord is wound round the circumference of wheel of radius $r$. The axis of the wheel is horizontal and the moment of inertia about it is $I$. A weight $mg$ is attached to the cord at the end. The weight falls from rest. After falling through a distance '$h$', the square of angular velocity of wheel will be :",
-  "options": [
-   "$\\frac{2mgh}{I + 2mr^{2}}$",
-   "$\\frac{2mgh}{I + mr^{2}}$",
-   "$2gh$",
-   "$\\frac{2gh}{I + mr^{2}}$"
-  ],
-  "correctOptions": [
-   1
-  ],
-  "numericalAnswer": null,
-  "numericalTolerance": null,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-02-26 14:30",
-  "sourceShift": "Evening",
-  "sourceQuestionNumber": 7,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-26 Evening shift, Q.7 (original PDF)",
-  "tags": [],
-  "images": [],
-  "solution": {
-   "keyConcept": "Energy conservation for the wheel–weight system: the loss of gravitational PE ($mgh$) equals the rotational KE of the wheel ($\\frac{1}{2}I\\omega^{2}$) plus the translational KE of the weight ($\\frac{1}{2}mv^{2}$), with the no-slip string constraint $v = \\omega r$.",
-   "formulas": [
-    "mgh = \\frac{1}{2}I\\omega^{2} + \\frac{1}{2}mv^{2}",
-    "v = \\omega r",
-    "\\omega^{2} = \\frac{2mgh}{I + mr^{2}}"
-   ],
-   "body": "Step 1 — The weight starts from rest and falls through a height $h$, so the system's energy is\n$$mgh = \\frac{1}{2}I\\omega^{2} + \\frac{1}{2}mv^{2}$$\nwhere $\\frac{1}{2}I\\omega^{2}$ is the rotational KE of the wheel and $\\frac{1}{2}mv^{2}$ the translational KE of the falling weight.\n\nStep 2 — The cord unwinds without slipping, so the weight's speed equals the rim speed of the wheel:\n$$v = \\omega r$$\n\nStep 3 — Substitute $v = \\omega r$ into the energy equation:\n$$mgh = \\frac{1}{2}I\\omega^{2} + \\frac{1}{2}m\\omega^{2}r^{2} = \\frac{1}{2}\\omega^{2}\\left(I + mr^{2}\\right)$$\n\nStep 4 — Solve for the square of the angular velocity:\n$$\\omega^{2} = \\frac{2mgh}{I + mr^{2}}$$\n\nHence the square of the angular velocity of the wheel is $\\dfrac{2mgh}{I + mr^{2}}$ — printed option (2).",
-   "commonMistakes": "Omitting the falling weight's own translational KE (which gives $\\omega^{2} = 2mgh/I$), or writing the effective inertia as $I + 2mr^{2}$ (option 1); the mass of the weight adds exactly one $mr^{2}$ to the rotational inertia.",
-   "alternativeMethod": null,
-   "verification": "Units: $\\frac{mgh}{I + mr^{2}}$ has units $\\frac{\\text{N·m}}{\\text{kg·m}^{2}} = \\text{s}^{-2}$, correct for $\\omega^{2}$; with $I \\to 0$ it reduces to $\\omega^{2} = 2gh/r^{2}$ (free-fall rim speed) ✓ — option (2).",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-26 Evening), Q.7"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0226-E-P-08",
-  "subjectKey": "physics",
-  "chapterKey": "physics:kinematics",
-  "type": "mcq_single",
-  "text": "The internal energy (U), pressure (P) and volume (V) of an ideal gas are related as U = 3PV + 4. The gas is :",
-  "options": [
-   "Diatomic only",
-   "Polyatomic only",
-   "Either monoatomic or diatomic",
-   "Monoatomic only"
-  ],
-  "correctOptions": [
-   1
-  ],
-  "numericalAnswer": null,
-  "numericalTolerance": null,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-02-26 14:30",
-  "sourceShift": "Evening",
-  "sourceQuestionNumber": 8,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-26 Evening shift, Q.8 (original PDF)",
-  "tags": [],
-  "images": [],
-  "solution": {
-   "keyConcept": "For an ideal gas $U = \\frac{nf}{2}RT = \\frac{f}{2}PV$; comparing with the given U–PV relation fixes the number of degrees of freedom $f$, which identifies the gas (monoatomic $f = 3$, diatomic $f = 5$, polyatomic $f \\geq 6$).",
-   "formulas": [
-    "U = \\frac{nf}{2}RT",
-    "PV = nRT",
-    "\\frac{f}{2}PV = 3PV + 4",
-    "f = 6 + \\frac{8}{PV}"
-   ],
-   "body": "Step 1 — Internal energy of an ideal gas ($f$ = degrees of freedom per molecule, $n$ moles):\n$$U = \\frac{nf}{2}RT$$\n\nStep 2 — Use the ideal-gas equation $PV = nRT$:\n$$U = \\frac{nf}{2}\\cdot\\frac{PV}{n} = \\frac{f}{2}PV$$\n\nStep 3 — Impose the given relation $U = 3PV + 4$:\n$$\\frac{f}{2}PV = 3PV + 4$$\n\nStep 4 — Solve for $f$:\n$$f\\,PV = 6PV + 8 \\implies f = 6 + \\frac{8}{PV}$$\n\nStep 5 — Interpret: since $\\frac{8}{PV} > 0$, we get $f > 6$. A monoatomic gas has $f = 3$ and a rigid diatomic gas $f = 5$; $f > 6$ is possible only for a polyatomic molecule (more atoms give more degrees of freedom).\n\nHence the gas is polyatomic only — printed option (2).",
-   "commonMistakes": "Dropping the \"+4\" and stopping at $U = 3PV \\Rightarrow f = 6$, then calling the gas diatomic; the extra term forces $f = 6 + \\frac{8}{PV} > 6$, i.e. polyatomic.",
-   "alternativeMethod": null,
-   "verification": "$\\frac{f}{2}PV = 3PV + 4 \\Rightarrow f = 6 + \\frac{8}{PV} > 6$ for every state $(P, V)$, so the molecule must have more than six degrees of freedom — polyatomic only, the printed key (2). ✓",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-26 Evening), Q.8"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0226-E-P-09",
-  "subjectKey": "physics",
-  "chapterKey": "physics:ray-optics",
-  "type": "mcq_single",
-  "text": "Given below are two statements : one is labelled as Assertion A and the other is labelled as Reason R.\n\nAssertion (A) : For a simple microscope, the angular size of the object equals the angular size of the image.\n\nReason (R) : Magnification is achieved as the small object can be kept much closer to the eye than 25 cm and hence it subtends a large angle.\n\nIn the light of the above statements, choose the most appropriate answer from the options given below :",
-  "options": [
-   "A is true but R is false",
-   "Both A and R are true but R is NOT the correct explanation of A.",
-   "Both A and R are true and R is the correct explanation of A.",
-   "A is false but R is true."
-  ],
-  "correctOptions": [
-   1
-  ],
-  "numericalAnswer": null,
-  "numericalTolerance": null,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-02-26 14:30",
-  "sourceShift": "Evening",
-  "sourceQuestionNumber": 9,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-26 Evening shift, Q.9 (original PDF)",
-  "tags": [],
-  "images": [],
-  "solution": {
-   "keyConcept": "In a simple microscope the final image subtends the same angle at the eye as the object does at the lens ($\\theta' = \\theta$); the magnification $m = D/u_{0} > 1$ comes from holding the object nearer than the near point $D = 25$ cm.",
-   "formulas": [
-    "m = \\frac{D}{u_{0}}",
-    "u_{0} < D \\Rightarrow m > 1",
-    "\\theta' = \\theta"
-   ],
-   "body": "Step 1 — Assertion A: with a simple microscope the object is placed just inside the focal length and the eye views the virtual image. Rays from the object passing through the optical centre of the lens pass undeviated, so the angle subtended at the eye by the image equals the angle subtended by the object:\n$$\\theta' = \\theta$$\nThe angular size of the object equals the angular size of the image — Assertion A is TRUE.\n\nStep 2 — Reason R: the unaided eye can focus an object only down to the near point $D = 25$ cm. Using the lens, the object can be held at $u_{0} < D$, so it subtends a much larger angle than it would at the near point, giving\n$$m = \\frac{h'}{h} = \\frac{D}{u_{0}} > 1 \\qquad (u_{0} < D)$$\nMagnification is thus achieved — Reason R is TRUE.\n\nStep 3 — Connection: R explains why magnification is obtained (the object can be brought closer than 25 cm), but it does not explain the equality of the angular sizes stated in A — that equality follows from the lens geometry, not from the nearness of the object. Hence R is NOT the correct explanation of A.\n\nTherefore both A and R are true but R is not the correct explanation of A — printed option (2).",
-   "commonMistakes": "Marking A false by assuming the lens must enlarge the angular size of the image relative to the object at the eye, or choosing option (3) by assuming R explains A — R accounts for the magnification, not for the equality of the angular sizes.",
-   "alternativeMethod": null,
-   "verification": "Both statements are true, and R addresses the origin of the magnification rather than the angular-size equality — exactly option (2), the printed key. ✓",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-26 Evening), Q.9"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0226-E-P-10",
-  "subjectKey": "physics",
-  "chapterKey": "physics:electrostatics",
-  "type": "mcq_single",
-  "text": "Given below are two statements :\n\nStatement I : An electric dipole is placed at the centre of a hollow sphere. The flux of electric field through the sphere is zero but the electric field is not zero anywhere in the sphere.\n\nStatement II : If R is the radius of a solid metallic sphere and Q be the total charge on it. The electric field at any point on the spherical surface of radius r (< R) is zero but the electric flux passing through this closed spherical surface of radius r is not zero.\n\nIn the light of the above statements, choose the correct answer from the options given below :",
-  "options": [
-   "Both Statement I and Statement II are true",
-   "Statement I is true but Statement II is false",
-   "Both Statement I and Statement II are false",
-   "Statement I is false but Statement II is true."
-  ],
-  "correctOptions": [
-   1
-  ],
-  "numericalAnswer": null,
-  "numericalTolerance": null,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-02-26 14:30",
-  "sourceShift": "Evening",
-  "sourceQuestionNumber": 10,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-26 Evening shift, Q.10 (original PDF)",
-  "tags": [],
-  "images": [
-   {
-    "url": "/pyq/2021/PYQ21-0226-E-P-10-fs1.webp",
-    "altText": "Hollow sphere with an electric dipole at its centre, shown as a Gaussian surface",
-    "kind": "solution",
-    "isOriginalExamImage": true
-   }
-  ],
-  "solution": {
-   "keyConcept": "Gauss's law: $\\phi = \\oint \\vec{E}\\cdot d\\vec{s} = q_{\\text{enc}}/\\varepsilon_{0}$. A dipole encloses zero net charge (zero flux) yet has a nonzero field; inside a charged conductor $\\vec{E} = 0$ and an interior Gaussian sphere encloses no charge (zero flux).",
-   "formulas": [
-    "\\phi = \\oint \\vec{E}\\cdot d\\vec{s} = \\frac{q_{\\text{enc}}}{\\varepsilon_{0}}",
-    "\\vec{E} = 0 \\ \\text{inside a conductor in electrostatic equilibrium}"
-   ],
-   "body": "Statement I — Dipole at the centre of a hollow sphere:\n\nStep 1 — The net charge enclosed by the sphere is zero (the dipole's $+q$ and $-q$ cancel):\n$$\\phi = \\oint \\vec{E}\\cdot d\\vec{s} = \\frac{q_{\\text{in}}}{\\varepsilon_{0}} = 0$$\n\nStep 2 — Zero flux does not mean zero field: inside the sphere the dipole's field is the superposition of the fields of $+q$ and $-q$, which never cancels (for a dipole field $|\\vec{E}|^{2} \\propto 1 + 3\\cos^{2}\\theta > 0$). For a small section $ds$, $\\vec{E}\\cdot d\\vec{s} \\neq 0$; only the integral over the entire closed surface vanishes.\n⟹ Statement I is TRUE.\n\nStatement II — Solid metallic sphere of radius R carrying total charge Q:\n\nStep 3 — In electrostatic equilibrium the field inside a conductor is zero, so at any point on a spherical surface of radius $r < R$, $\\vec{E} = 0$ ✓.\n\nStep 4 — But the flux through that closed surface is\n$$\\phi = \\oint \\vec{E}\\cdot d\\vec{s} = \\frac{q_{\\text{enclosed}}}{\\varepsilon_{0}} = 0$$\nbecause all the charge $Q$ resides on the outer surface ($r = R$), so the Gaussian surface of radius $r < R$ encloses no charge.\n⟹ The flux IS zero, so the claim that it \"is not zero\" is FALSE — Statement II is FALSE.\n\nTherefore Statement I is true but Statement II is false — printed option (2).",
-   "commonMistakes": "Equating zero flux with zero field (Statement I) — a dipole gives zero net enclosed charge and hence zero flux, but its field is nonzero everywhere inside; and assuming that because $E = 0$ inside the metal the flux must somehow be nonzero — an interior Gaussian sphere encloses no charge, so the flux is zero.",
-   "alternativeMethod": null,
-   "verification": "I: $\\phi = 0$ with $\\vec{E} \\neq 0$ (true). II: $\\vec{E} = 0$ but $\\phi = 0$ as well, so its nonzero-flux claim is false. ⟹ option (2). ✓",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-26 Evening), Q.10"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0226-E-P-11",
-  "subjectKey": "physics",
-  "chapterKey": "physics:dual-nature-of-matter",
-  "type": "mcq_single",
-  "text": "The recoil speed of a hydrogen atom after it emits a photon in going from n = 5 state to n = 1 state will be :",
-  "options": [
-   "4.17 m/s",
-   "2.19 m/s",
-   "3.25 m/s",
-   "4.34 m/s"
+   "0.2 A and 50 Hz",
+   "0.2 A and 100 Hz",
+   "2 A and 100 Hz",
+   "2 A and 50 Hz"
   ],
   "correctOptions": [
    0
@@ -286,23 +21,272 @@
   "sourceYear": 2021,
   "sourceDate": "2021-02-26 14:30",
   "sourceShift": "Evening",
-  "sourceQuestionNumber": 11,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-26 Evening shift, Q.11 (original PDF)",
+  "sourceQuestionNumber": 12,
+  "sourceReference": "JEE Main 2021 official paper — 2021-02-26 Evening shift, Q.12 (original PDF)",
   "tags": [],
   "images": [],
   "solution": {
-   "keyConcept": "Photon emission conserves momentum: the emitted photon carries momentum $p = h/\\lambda = \\Delta E/c$, so the hydrogen atom recoils with $MV_{\\text{recoil}} = \\Delta E/c$.",
+   "keyConcept": "In a series LCR circuit the impedance is $z=\\sqrt{R^2+(x_L-x_C)^2}$, the peak current is $i_{peak}=\\Delta v/z$, and the resonant frequency is $f_r=1/\\left(2\\pi\\sqrt{LC}\\right)$.",
    "formulas": [
-    "\\Delta E = E_{5} - E_{1} = 13.06\\ \\text{eV}",
-    "p_{\\gamma} = \\frac{h}{\\lambda} = \\frac{\\Delta E}{c}",
-    "MV_{\\text{recoil}} = \\frac{h}{\\lambda} \\Rightarrow V_{\\text{recoil}} = \\frac{\\Delta E}{Mc}"
+    "z = \\sqrt{R^2 + (x_L - x_C)^2}",
+    "i_{peak} = \\frac{\\Delta v}{z}",
+    "f_r = \\frac{1}{2\\pi\\sqrt{LC}}"
    ],
-   "body": "Step 1 — Energy of the emitted photon for the transition $n = 5 \\to n = 1$ (with $E_{1} = -13.6$ eV, $E_{5} = -0.54$ eV):\n$$\\Delta E = 13.6 - 0.54 = 13.06\\ \\text{eV}$$\n\nStep 2 — Momentum conservation: initially the atom is at rest, so the photon's forward momentum equals the atom's recoil momentum in magnitude:\n$$0 = \\frac{h}{\\lambda} - MV_{\\text{recoil}} \\implies MV_{\\text{recoil}} = \\frac{h}{\\lambda}$$\n\nStep 3 — Photon energy–momentum relation $\\Delta E = \\frac{hc}{\\lambda} = \\frac{h}{\\lambda}\\cdot c$ gives, on substituting $\\frac{h}{\\lambda} = MV_{\\text{recoil}}$:\n$$McV_{\\text{recoil}} = \\Delta E$$\n\nStep 4 — Recoil speed of the hydrogen atom:\n$$V_{\\text{recoil}} = \\frac{\\Delta E}{Mc}$$\n\nStep 5 — Substitute $\\Delta E = 13.06 \\times 1.6 \\times 10^{-19}$ J, $M = 1.67 \\times 10^{-27}$ kg, $c = 3 \\times 10^{8}$ m/s:\n$$V_{\\text{recoil}} = \\frac{13.06 \\times 1.6 \\times 10^{-19}}{1.67 \\times 10^{-27} \\times 3 \\times 10^{8}} = \\frac{2.09 \\times 10^{-18}}{5.01 \\times 10^{-19}} \\approx 4.17\\ \\text{m/s}$$\n\nHence the recoil speed of the hydrogen atom is about $4.17\\ \\text{m/s}$ — printed option (1).",
-   "commonMistakes": "Using $\\Delta E = 13.6$ eV (the $n = \\infty \\to 1$ energy) instead of 13.06 eV, or treating the photon's energy as its momentum and forgetting the division by $c$.",
+   "body": "Step 1 — From the figure, the series LCR circuit is connected across an alternating source of peak voltage $\\Delta v = 30\\ \\text{V}$ at angular frequency $\\omega = 100\\ \\text{rad/s}$, with $R = 120\\ \\Omega$, $L = 100\\ \\text{mH} = 100\\times10^{-3}\\ \\text{H}$ and $C = 100\\ \\mu\\text{F} = 100\\times10^{-6}\\ \\text{F}$.\n\nStep 2 — Inductive reactance:\n$$x_L=\\omega L=100\\times100\\times10^{-3}=10\\ \\Omega$$\n\nStep 3 — Capacitive reactance:\n$$x_C=\\frac{1}{\\omega C}=\\frac{1}{100\\times100\\times10^{-6}}=\\frac{1}{10^{-2}}=100\\ \\Omega$$\n\nStep 4 — Impedance of the series circuit:\n$$z=\\sqrt{R^2+(x_L-x_C)^2}=\\sqrt{120^2+(10-100)^2}=\\sqrt{14400+8100}=\\sqrt{22500}=150\\ \\Omega$$\n\nStep 5 — Peak current drawn from the source:\n$$i_{peak}=\\frac{\\Delta v}{z}=\\frac{30}{150}=\\frac{1}{5}=0.2\\ \\text{A}$$\n\nStep 6 — Resonant frequency, where $x_L=x_C$ (i.e. $\\omega L=\\frac{1}{\\omega C}$):\n$$\\omega=\\frac{1}{\\sqrt{LC}}=\\frac{1}{\\sqrt{100\\times10^{-3}\\times100\\times10^{-6}}}=\\frac{1}{\\sqrt{10^{-5}}}=100\\sqrt{10}\\ \\text{rad/s}$$\n$$f_r=\\frac{\\omega}{2\\pi}=\\frac{100\\sqrt{10}}{2\\pi}\\simeq 50\\ \\text{Hz}$$\n\nHence the peak current and the resonant frequency are $0.2\\ \\text{A}$ and $50\\ \\text{Hz}$ respectively — printed option (1).",
+   "commonMistakes": "Treating the given $\\omega=100\\ \\text{rad/s}$ as 100 Hz, or forgetting the square root over $R^2+(x_L-x_C)^2$ (which gives $z=15\\ \\Omega$ and the wrong 2 A answers).",
    "alternativeMethod": null,
-   "verification": "$V_{\\text{recoil}} = \\frac{2.09\\times10^{-18}}{5.01\\times10^{-19}} \\approx 4.17\\ \\text{m/s}$ ✓ — option (1).",
+   "verification": "$\\sqrt{90^2+120^2}=150\\ \\Omega \\Rightarrow 30/150=0.2\\ \\text{A}$; $\\sqrt{LC}=\\sqrt{10^{-5}}=3.16\\times10^{-3}\\ \\text{s} \\Rightarrow f_r=1/(2\\pi\\times3.16\\times10^{-3})\\approx 50\\ \\text{Hz}$ — matches option (1).",
    "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-26 Evening), Q.11"
+    "Printed official solution — JEE Main 2021 (2021-02-26 Evening), Q.12"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ21-0226-E-P-14",
+  "subjectKey": "physics",
+  "chapterKey": "physics:kinematics",
+  "type": "mcq_single",
+  "text": "Two masses A and B, each of mass M, are fixed together by a massless spring. A force F acts on the mass B as shown in figure. If the mass A starts moving away from mass B with acceleration 'a', then the acceleration of mass B will be :-",
+  "options": [
+   "$\\frac{Ma-F}{M}$",
+   "$\\frac{MF}{F+Ma}$",
+   "$\\frac{F+Ma}{M}$",
+   "$\\frac{F-Ma}{M}$"
+  ],
+  "correctOptions": [
+   3
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2021,
+  "sourceDate": "2021-02-26 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 14,
+  "sourceReference": "JEE Main 2021 official paper — 2021-02-26 Evening shift, Q.14 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "For a system of particles, $a_{cm}=\\frac{F_{ext}}{m_1+m_2}=\\frac{m_1a_1+m_2a_2}{m_1+m_2}$; the spring force is internal, so only the external force F accelerates the centre of mass.",
+   "formulas": [
+    "a_{cm} = \\frac{F_{ext}}{m_1+m_2}",
+    "a_{cm} = \\frac{m_1a_1+m_2a_2}{m_1+m_2}"
+   ],
+   "body": "Step 1 — Masses A and B, each of mass M, are joined by a massless spring; an external force F acts on B. Mass A moves away with acceleration a; let the acceleration of B be $a_B$.\n\nStep 2 — The only external force on the (A + spring + B) system is F, so the centre of mass accelerates at\n$$a_{cm}=\\frac{F}{M+M}=\\frac{F}{2M}$$\n\nStep 3 — The same centre-of-mass acceleration equals the mass-weighted average of the accelerations of the two blocks:\n$$a_{cm}=\\frac{m_1a_1+m_2a_2}{m_1+m_2}=\\frac{Ma+Ma_B}{2M}$$\n\nStep 4 — Equating the two expressions:\n$$\\frac{Ma+Ma_B}{2M}=\\frac{F}{2M}$$\n$$Ma+Ma_B=F$$\n$$Ma_B=F-Ma$$\n\nStep 5 — Acceleration of mass B:\n$$a_B=\\frac{F-Ma}{M}$$\n\nHence the acceleration of mass B is $\\frac{F-Ma}{M}$ — printed option (4).",
+   "commonMistakes": "Applying $F=Ma_B$ to block B alone and forgetting that the stretched spring also pulls B back, or assuming both blocks move with the same acceleration.",
+   "alternativeMethod": null,
+   "verification": "With $a_B=\\frac{F-Ma}{M}$: $a_{cm}=\\frac{Ma+(F-Ma)}{2M}=\\frac{F}{2M}$, exactly the value the external force F requires — consistent, so option (4) is correct.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2021 (2021-02-26 Evening), Q.14"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ21-0226-E-P-16",
+  "subjectKey": "physics",
+  "chapterKey": "physics:atoms-and-nuclei",
+  "type": "mcq_single",
+  "text": "A radioactive sample is undergoing decay. At any time $t_{1}$, its activity is A and at another time $t_{2}$, the activity is $\\frac{A}{5}$. What is the average life time for the sample ?",
+  "options": [
+   "$\\frac{t_{1}-t_{2}}{\\ln 5}$",
+   "$\\frac{\\ln 5}{t_{2}-t_{1}}$",
+   "$\\frac{t_{2}-t_{1}}{\\ln 5}$",
+   "$\\frac{t_{2}-t_{1}}{\\ln 2}$"
+  ],
+  "correctOptions": [
+   2
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2021,
+  "sourceDate": "2021-02-26 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 16,
+  "sourceReference": "JEE Main 2021 official paper — 2021-02-26 Evening shift, Q.16 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Activity obeys the exponential decay law $A=A_0e^{-\\lambda t}$; the average (mean) life of the sample is $\\tau=1/\\lambda$.",
+   "formulas": [
+    "A = A_0 e^{-\\lambda t}",
+    "\\tau = \\frac{1}{\\lambda}"
+   ],
+   "body": "Step 1 — Let the initial activity be $A_0$ and the decay constant be $\\lambda$. The activity at any time t is\n$$A(t)=A_0e^{-\\lambda t}$$\n\nStep 2 — At time $t_1$ the activity is A:\n$$A=A_0e^{-\\lambda t_1}\\ \\ldots(i)$$\n\nStep 3 — At time $t_2$ the activity is $A/5$:\n$$\\frac{A}{5}=A_0e^{-\\lambda t_2}\\ \\ldots(ii)$$\n\nStep 4 — Dividing (i) by (ii):\n$$\\frac{A}{A/5}=\\frac{A_0e^{-\\lambda t_1}}{A_0e^{-\\lambda t_2}}$$\n$$5=e^{\\lambda\\left(t_2-t_1\\right)}$$\n\nStep 5 — Taking natural logarithm of both sides:\n$$\\lambda\\left(t_2-t_1\\right)=\\ln 5$$\n$$\\lambda=\\frac{\\ln 5}{t_2-t_1}$$\n\nStep 6 — Average (mean) life time of the sample:\n$$\\tau=\\frac{1}{\\lambda}=\\frac{t_2-t_1}{\\ln 5}$$\n\nHence the average life time for the sample is $\\frac{t_2-t_1}{\\ln 5}$ — printed option (3).",
+   "commonMistakes": "A sign error, $5=e^{-\\lambda(t_2-t_1)}$, which leads to $\\frac{t_1-t_2}{\\ln 5}$; or reporting the decay constant $\\frac{\\ln 5}{t_2-t_1}$ instead of the mean life $\\tau=1/\\lambda$.",
+   "alternativeMethod": null,
+   "verification": "The activity falls by a factor of 5 between $t_1$ and $t_2$, so $t_2-t_1=\\tau\\ln 5 \\Rightarrow \\tau=\\frac{t_2-t_1}{\\ln 5}$ — matches option (3).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2021 (2021-02-26 Evening), Q.16"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ21-0226-E-P-17",
+  "subjectKey": "physics",
+  "chapterKey": "physics:laws-of-motion",
+  "type": "mcq_single",
+  "text": "A scooter accelerates from rest for time $t_{1}$ at constant rate $a_{1}$ and then retards at constant rate $a_{2}$ for time $t_{2}$ and comes to rest. The correct value of $\\frac{t_{1}}{t_{2}}$ will be :",
+  "options": [
+   "$\\frac{a_{1}+a_{2}}{2}$",
+   "$\\frac{a_{2}}{a_{1}}$",
+   "$\\frac{a_{1}}{a_{2}}$",
+   "$\\frac{a_{1}+a_{2}}{a_{1}}$"
+  ],
+  "correctOptions": [
+   1
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2021,
+  "sourceDate": "2021-02-26 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 17,
+  "sourceReference": "JEE Main 2021 official paper — 2021-02-26 Evening shift, Q.17 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "In the v-t graph the slopes are the accelerations; both phases share the same maximum speed, so $a_1t_1=a_2t_2$.",
+   "formulas": [
+    "v_{max} = a_1 t_1",
+    "v_{max} = a_2 t_2",
+    "\\frac{t_1}{t_2} = \\frac{a_2}{a_1}"
+   ],
+   "body": "Step 1 — Draw the v-t curve of the journey: starting from rest, the scooter accelerates uniformly at rate $a_1$ for time $t_1$ and reaches a maximum speed $v_{max}$; it then retards uniformly at rate $a_2$ for time $t_2$ and comes to rest.\n\nStep 2 — For the acceleration phase, the slope of the v-t graph gives\n$$a_1=\\tan\\theta_1=\\frac{v_{max}-0}{t_1-0}=\\frac{v_{max}}{t_1}$$\n\nStep 3 — For the retardation phase:\n$$a_2=\\tan\\theta_2=\\frac{v_{max}-0}{t_2-0}=\\frac{v_{max}}{t_2}$$\n\nStep 4 — Both phases involve the same maximum speed, so\n$$a_1t_1=v_{max}=a_2t_2$$\n\nStep 5 — Dividing the two relations:\n$$\\frac{t_1}{t_2}=\\frac{a_2}{a_1}$$\n\nHence the correct value of $\\frac{t_1}{t_2}$ is $\\frac{a_2}{a_1}$ — printed option (2).",
+   "commonMistakes": "Inverting the ratio to $a_1/a_2$ by pairing the wrong subscripts, or assuming the acceleration and retardation phases last for equal times.",
+   "alternativeMethod": null,
+   "verification": "$a_1t_1=a_2t_2 \\Rightarrow \\frac{t_1}{t_2}=\\frac{a_2}{a_1}$ — matches option (2).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2021 (2021-02-26 Evening), Q.17"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ21-0226-E-P-18",
+  "subjectKey": "physics",
+  "chapterKey": "physics:oscillations",
+  "type": "mcq_single",
+  "text": "Given below are two statements :\n\nStatement I : A second's pendulum has a time period of 1 second.\n\nStatement II : It takes precisely one second to move between the two extreme positions.\n\nIn the light of the above statements, choose the correct answer from the options given below :",
+  "options": [
+   "Both Statement I and Statement II are false.",
+   "Statement I is false but Statement II is true.",
+   "Statement I is true but Statement II is false.",
+   "Both Statement I and Statement II are true."
+  ],
+  "correctOptions": [
+   1
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2021,
+  "sourceDate": "2021-02-26 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 18,
+  "sourceReference": "JEE Main 2021 official paper — 2021-02-26 Evening shift, Q.18 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "A second's pendulum has a time period of 2 s; going from one extreme position to the other takes half a period, $T/2 = 1$ s.",
+   "formulas": [
+    "T_{\\text{second's pendulum}} = 2\\ \\text{s}",
+    "t_{\\text{extreme to extreme}} = \\frac{T}{2}"
+   ],
+   "body": "Step 1 — A second's pendulum is defined as a pendulum whose time period is 2 seconds (each one-way swing takes one second, which is why it is called a second's pendulum).\n\nStep 2 — So Statement I, which claims a time period of 1 second, is false:\n$$T=2\\ \\text{s}\\neq 1\\ \\text{s}$$\n\nStep 3 — The motion from one extreme position to the other extreme position is half of one complete oscillation, so it takes\n$$t=\\frac{T}{2}=\\frac{2\\ \\text{s}}{2}=1\\ \\text{second}$$\n\nStep 4 — So Statement II, that it takes precisely one second to move between the two extreme positions, is true.\n\nHence Statement I is false but Statement II is true — printed option (2).",
+   "commonMistakes": "Believing a 'second's pendulum' has a period of 1 s (it is 2 s — one second per swing), or counting a full period for the extreme-to-extreme journey.",
+   "alternativeMethod": null,
+   "verification": "$T=2\\ \\text{s}\\Rightarrow T/2=1\\ \\text{s}$ for extreme-to-extreme motion, so I is false and II is true — option (2).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2021 (2021-02-26 Evening), Q.18"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ21-0226-E-P-19",
+  "subjectKey": "physics",
+  "chapterKey": "physics:current-electricity",
+  "type": "mcq_single",
+  "text": "A wire of $1\\ \\Omega$ has a length of $1\\ \\text{m}$. It is stretched till its length increases by 25%. The percentage change in resistance to the nearest integer is :",
+  "options": [
+   "56%",
+   "25%",
+   "12.5%",
+   "76%"
+  ],
+  "correctOptions": [
+   0
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2021,
+  "sourceDate": "2021-02-26 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 19,
+  "sourceReference": "JEE Main 2021 official paper — 2021-02-26 Evening shift, Q.19 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "On stretching, the volume of the wire stays constant, so $A\\ell$ is constant and $R=\\rho\\ell/A\\propto\\ell^2$.",
+   "formulas": [
+    "A_0\\ell_0 = A_1\\ell_1",
+    "R = \\frac{\\rho\\ell}{A}",
+    "\\frac{R_1}{R_0} = \\left(\\frac{\\ell_1}{\\ell_0}\\right)^2"
+   ],
+   "body": "Step 1 — Initial values:\n$$R_0=1\\ \\Omega,\\quad \\ell_0=1\\ \\text{m}$$\n\nStep 2 — The length increases by 25% on stretching:\n$$\\ell_1=1.25\\times\\ell_0=1.25\\ \\text{m}$$\n\nStep 3 — Since the volume of the wire remains constant during stretching:\n$$A_0\\ell_0=A_1\\ell_1\\ \\Rightarrow\\ A_1=\\frac{A_0\\ell_0}{\\ell_1}$$\n\nStep 4 — Resistance of a wire of resistivity $\\rho$:\n$$R=\\frac{\\rho\\ell}{A}$$\n\nStep 5 — Ratio of new to old resistance:\n$$\\frac{R_1}{R_0}=\\frac{\\rho\\ell_1/A_1}{\\rho\\ell_0/A_0}=\\frac{\\ell_1}{\\ell_0}\\cdot\\frac{A_0}{A_1}=\\frac{\\ell_1}{\\ell_0}\\cdot\\frac{\\ell_1}{\\ell_0}=\\left(\\frac{\\ell_1}{\\ell_0}\\right)^2$$\n\nStep 6 — Substituting the values:\n$$\\frac{R_1}{R_0}=(1.25)^2=1.5625$$\n$$R_1=1\\times1.5625=1.5625\\ \\Omega$$\n\nStep 7 — Percentage change in resistance:\n$$\\%\\text{ change}=\\frac{R_1-R_0}{R_0}\\times100=\\frac{1.5625-1}{1}\\times100=56.25\\%$$\n\nTo the nearest integer, the percentage change in resistance is 56% — printed option (1).",
+   "commonMistakes": "Changing only the length and forgetting that the cross-sectional area decreases on stretching (which would give +25%), instead of using $R\\propto\\ell^2$ at constant volume.",
+   "alternativeMethod": null,
+   "verification": "$(1.25)^2=1.5625\\Rightarrow+56.25\\%\\approx 56\\%$ — matches option (1).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2021 (2021-02-26 Evening), Q.19"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ21-0226-E-P-21",
+  "subjectKey": "physics",
+  "chapterKey": "physics:waves",
+  "type": "numerical",
+  "text": "The volume V of a given mass of monoatomic gas changes with temperature T according to the relation $V=KT^{2/3}$. The work done when temperature changes by 90 K will be xR. The value of x is ______.\n\n[R = universal gas constant]",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 60.0,
+  "numericalTolerance": 0,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2021,
+  "sourceDate": "2021-02-26 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 21,
+  "sourceReference": "JEE Main 2021 official paper — 2021-02-26 Evening shift, Q.21 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "The quasi-static work of a gas is $W=\\int P\\,dV$ with $P=nRT/V$; the given $V$-$T$ relation converts this integral into a simple integral over $T$.",
+   "formulas": [
+    "W = \\int P\\,dV",
+    "P = \\frac{nRT}{V}",
+    "V = KT^{2/3} \\Rightarrow \\frac{dV}{dT} = \\frac{2}{3}KT^{-1/3}",
+    "W = \\frac{2}{3}nR\\left(T_2-T_1\\right)"
+   ],
+   "body": "Step 1 — For the ideal gas,\n$$PV=nRT\\ \\Rightarrow\\ P=\\frac{nRT}{V}$$\n\nStep 2 — Work done by the gas:\n$$W=\\int P\\,dV=\\int\\frac{nRT}{V}\\,dV$$\n\nStep 3 — The volume changes with temperature as $V=KT^{2/3}$, so\n$$\\frac{dV}{dT}=\\frac{2}{3}KT^{-1/3}$$\nand\n$$\\frac{T}{V}=\\frac{T}{KT^{2/3}}=\\frac{T^{1/3}}{K}$$\n\nStep 4 — Convert the integral to dT:\n$$W=\\int\\frac{nRT^{1/3}}{K}\\cdot\\frac{2}{3}KT^{-1/3}\\,dT=\\frac{2}{3}nR\\int T^{1/3}T^{-1/3}\\,dT=\\frac{2}{3}nR\\int dT$$\n\nStep 5 — Integrating between the two temperatures:\n$$W=\\frac{2}{3}nR\\left(T_2-T_1\\right)$$\n\nStep 6 — The temperature changes by\n$$T_2-T_1=90\\ \\text{K}$$\nso\n$$W=\\frac{2}{3}\\times nR\\times90=60\\,nR$$\n\nStep 7 — For the given mass of gas, taking $n=1$ mole:\n$$W=60R$$\n\nComparing with $W=xR$, the value of $x$ is 60.",
+   "commonMistakes": "Assuming an isobaric process ($W=P\\Delta V$ with constant P) or blindly using $W=nR\\Delta T$; here the pressure varies along the given $V$-$T$ path, so the integral must actually be evaluated.",
+   "alternativeMethod": null,
+   "verification": "$W=\\frac{2}{3}\\times1\\times R\\times90=60R\\Rightarrow x=60$ — matches the printed answer.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2021 (2021-02-26 Evening), Q.21"
    ],
    "isAiGenerated": false
   }
