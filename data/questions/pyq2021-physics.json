@@ -1,141 +1,59 @@
 [
  {
-  "publicId": "PYQ21-0226-M-P-11",
+  "publicId": "PYQ21-0226-E-P-01",
   "subjectKey": "physics",
-  "chapterKey": "physics:properties-of-solids-and-liquids",
+  "chapterKey": "physics:units-and-measurements",
   "type": "mcq_single",
-  "text": "Given below are two statements : one is labelled as Assertion A and the other is labelled as Reason R.\n\nAssertion A : Body 'P' having mass $M$ moving with speed 'u' has head-on collision elastically with another body 'Q' having mass 'm' initially at rest. If $m \\ll M$, body 'Q' will have a maximum speed equal to '$2u$' after collision.\n\nReason R : During elastic collision, the momentum and kinetic energy are both conserved.\n\nIn the light of the above statements, choose the most appropriate answer from the options given below :",
+  "text": "If 'C' and 'V' represent capacity and voltage respectively then what are the dimensions of $\\lambda$, where $\\lambda = \\frac{C}{V}$ ?",
   "options": [
-   "A is not correct but R is correct.",
-   "Both A and R are correct but R is NOT the correct explanation of A.",
-   "Both A and R are correct and R is the correct explanation of A.",
-   "A is correct but R is not correct."
+   "$[M^{-2}L^{-3}I^{2}T^{6}]$",
+   "$[M^{-3}L^{-4}I^{3}T^{7}]$",
+   "$[M^{-1}L^{-3}I^{-2}T^{-7}]$",
+   "$[M^{-2}L^{-4}I^{3}T^{7}]$"
   ],
   "correctOptions": [
-   2
+   3
   ],
   "numericalAnswer": null,
   "numericalTolerance": null,
   "difficulty": "medium",
   "sourceExam": "JEE Main",
   "sourceYear": 2021,
-  "sourceDate": "2021-02-26 09:30",
-  "sourceShift": "Morning",
-  "sourceQuestionNumber": 11,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-26 Morning shift, Q.11 (original PDF)",
+  "sourceDate": "2021-02-26 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 1,
+  "sourceReference": "JEE Main 2021 official paper — 2021-02-26 Evening shift, Q.1 (original PDF)",
   "tags": [],
   "images": [],
   "solution": {
-   "keyConcept": "In a head-on elastic collision (e = 1) with the second body initially at rest, conserving momentum and kinetic energy gives the struck body's final speed $v_2 = \\frac{2m_1u}{m_1+m_2}$; for $m_2 \\ll m_1$ this approaches the maximum value $2u$.",
+   "keyConcept": "Express capacity and voltage through basic quantities: $C = Q/V$, $V = W/Q$, $Q = It$; the dimensions of $\\lambda = C/V$ then follow by dimensional algebra.",
    "formulas": [
-    "v_2 = \\frac{2m_1u}{m_1+m_2}",
-    "m_1u = m_1v_1 + m_2v_2",
-    "\\frac{1}{2}m_1u^{2} = \\frac{1}{2}m_1v_1^{2} + \\frac{1}{2}m_2v_2^{2}"
+    "C = \\frac{Q}{V}",
+    "V = \\frac{W}{Q}",
+    "Q = It",
+    "\\lambda = \\frac{C}{V} = \\frac{Q^{3}}{W^{2}}"
    ],
-   "body": "Body P (mass $M$, speed $u$) undergoes a head-on elastic collision ($e = 1$) with body Q (mass $m$) initially at rest, where $m \\ll M$.\n\nStep 1 — Conservation of momentum:\n$$Mu = Mv_1 + mv_2$$\nStep 2 — Conservation of kinetic energy (elastic collision):\n$$\\frac{1}{2}Mu^{2} = \\frac{1}{2}Mv_1^{2} + \\frac{1}{2}mv_2^{2}$$\nStep 3 — Solving these two equations (equivalently, using restitution $e = \\frac{v_2 - v_1}{u} = 1$), the speed of the initially resting body Q after the collision is\n$$v_2 = \\frac{2Mu}{M+m} = \\frac{2u}{1 + \\frac{m}{M}}$$\nStep 4 — Since $m \\ll M$, $\\frac{m}{M} \\to 0$, so the maximum speed of Q is\n$$v_2 \\to 2u$$\nHence Assertion A is correct. The result $v_2 = \\frac{2Mu}{M+m}$ is obtained precisely by using conservation of momentum together with conservation of kinetic energy, so Reason R is correct and is the correct explanation of A.\n\nTherefore both A and R are correct and R is the correct explanation of A — option (3).",
-   "commonMistakes": "Using the perfectly inelastic result $v_2 = \\frac{Mu}{M+m}$, or arguing that A is false because $v_2$ is strictly less than $2u$ for finite $m$ — the limiting (maximum) value as $m/M \\to 0$ is exactly $2u$.",
+   "body": "Given $\\lambda = \\dfrac{C}{V}$, where $C$ is the capacity (capacitance) and $V$ the voltage.\n\nStep 1 — Write the defining relations:\n$$C = \\frac{Q}{V}, \\qquad V = \\frac{W}{Q}, \\qquad Q = It$$\n\nStep 2 — Substitute $C = Q/V$ and $V = W/Q$ into $\\lambda = C/V$:\n$$\\lambda = \\frac{Q/V}{V} = \\frac{Q}{V^{2}} = \\frac{Q}{(W/Q)^{2}} = \\frac{Q^{3}}{W^{2}}$$\n\nStep 3 — Insert $Q = It$ (charge = current × time):\n$$\\lambda = \\frac{(It)^{3}}{W^{2}} = \\frac{I^{3}T^{3}}{W^{2}}$$\n\nStep 4 — Work = force × displacement, so $W = [MLT^{-2}][L] = [ML^{2}T^{-2}]$, hence $W^{2} = [M^{2}L^{4}T^{-4}]$.\n\nStep 5 — Divide:\n$$\\lambda = \\frac{[I^{3}T^{3}]}{[M^{2}L^{4}T^{-4}]} = [M^{-2}L^{-4}I^{3}T^{7}]$$\n\nHence the dimensions of $\\lambda$ are $[M^{-2}L^{-4}I^{3}T^{7}]$ — printed option (4).",
+   "commonMistakes": "Multiplying instead of dividing (the dimensions of $CV$ are those of charge, not $C/V$), or mishandling the algebra $C/V = Q/V^{2}$ and ending with wrong powers of $T$.",
    "alternativeMethod": null,
-   "verification": "$v_2 = \\frac{2u}{1+m/M} \\to 2u$ for $m \\ll M$, derived from both conservation laws — option (3), the printed key.",
+   "verification": "Directly, $[C]/[V] = [M^{-1}L^{-2}T^{4}I^{2}]/[ML^{2}T^{-3}I^{-1}] = [M^{-2}L^{-4}I^{3}T^{7}]$ — matches option (4). ✓",
    "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-26 Morning), Q.11"
+    "Printed official solution — JEE Main 2021 (2021-02-26 Evening), Q.1"
    ],
    "isAiGenerated": false
   }
  },
  {
-  "publicId": "PYQ21-0226-M-P-12",
-  "subjectKey": "physics",
-  "chapterKey": "physics:electrostatics",
-  "type": "mcq_single",
-  "text": "Four identical solid spheres each of mass 'm' and radius 'a' are placed with their centres on the four corners of a square of side 'b'. The moment of inertia of the system about one side of square where the axis of rotation is parallel to the plane of the square is :",
-  "options": [
-   "$\\frac{4}{5}ma^{2} + 2mb^{2}$",
-   "$\\frac{8}{5}ma^{2} + mb^{2}$",
-   "$\\frac{8}{5}ma^{2} + 2mb^{2}$",
-   "$\\frac{4}{5}ma^{2}$"
-  ],
-  "correctOptions": [
-   2
-  ],
-  "numericalAnswer": null,
-  "numericalTolerance": null,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-02-26 09:30",
-  "sourceShift": "Morning",
-  "sourceQuestionNumber": 12,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-26 Morning shift, Q.12 (original PDF)",
-  "tags": [],
-  "images": [],
-  "solution": {
-   "keyConcept": "Moments of inertia are additive; a solid sphere about its diameter has $I = \\frac{2}{5}ma^{2}$, and a sphere whose centre is at perpendicular distance $d$ from the axis contributes $\\frac{2}{5}ma^{2} + md^{2}$ (parallel-axis theorem).",
-   "formulas": [
-    "I_{\\text{sphere}} = \\frac{2}{5}ma^{2}",
-    "I = I_{cm} + md^{2}"
-   ],
-   "body": "The axis of rotation is one side of the square, parallel to the plane of the square; it passes through the centres of the two spheres located on that side.\n\nStep 1 — Moment of inertia of a solid sphere about a diameter:\n$$I_{cm} = \\frac{2}{5}ma^{2}$$\nStep 2 — The two spheres whose centres lie on the axis (perpendicular distance 0) contribute only their own inertia:\n$$I_1 = 2\\times\\frac{2}{5}ma^{2} = \\frac{4}{5}ma^{2}$$\nStep 3 — The two spheres at the other two corners are each at perpendicular distance $b$ from the axis, so by the parallel-axis theorem each contributes $\\frac{2}{5}ma^{2} + mb^{2}$:\n$$I_2 = 2\\left[\\frac{2}{5}ma^{2} + mb^{2}\\right] = \\frac{4}{5}ma^{2} + 2mb^{2}$$\nStep 4 — Total moment of inertia of the system about the given side:\n$$I = I_1 + I_2 = \\frac{4}{5}ma^{2} + \\frac{4}{5}ma^{2} + 2mb^{2} = \\frac{8}{5}ma^{2} + 2mb^{2}$$\nThe moment of inertia of the system is $\\frac{8}{5}ma^{2} + 2mb^{2}$ — option (3).",
-   "commonMistakes": "Omitting the inertia of the two spheres whose centres lie on the axis (this gives option 2), or omitting the $mb^{2}$ parallel-axis terms of the two far spheres (this gives option 4).",
-   "alternativeMethod": null,
-   "verification": "$(4/5 + 4/5)ma^{2} + 2mb^{2} = \\frac{8}{5}ma^{2} + 2mb^{2}$ — option (3), the printed key.",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-26 Morning), Q.12"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0226-M-P-13",
+  "publicId": "PYQ21-0226-E-P-04",
   "subjectKey": "physics",
   "chapterKey": "physics:waves",
   "type": "mcq_single",
-  "text": "In a Young's double slit experiment two slits are separated by $2\\ \\text{mm}$ and the screen is placed one meter away. When a light of wavelength $500\\ \\text{nm}$ is used, the fringe separation will be :",
+  "text": "A tuning fork A of unknown frequency produces 5 beats/s with a fork of known frequency 340 Hz. When fork A is filed, the beat frequency decreases to 2 beats/s. What is the frequency of fork A ?",
   "options": [
-   "$0.25\\ \\text{mm}$",
-   "$0.50\\ \\text{mm}$",
-   "$0.75\\ \\text{mm}$",
-   "$1\\ \\text{mm}$"
-  ],
-  "correctOptions": [
-   0
-  ],
-  "numericalAnswer": null,
-  "numericalTolerance": null,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-02-26 09:30",
-  "sourceShift": "Morning",
-  "sourceQuestionNumber": 13,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-26 Morning shift, Q.13 (original PDF)",
-  "tags": [],
-  "images": [],
-  "solution": {
-   "keyConcept": "In Young's double slit experiment the fringe width is $\\beta = \\frac{\\lambda D}{d}$ — proportional to the wavelength and the slit-screen distance, inversely proportional to the slit separation.",
-   "formulas": [
-    "\\beta = \\frac{\\lambda D}{d}"
-   ],
-   "body": "Given: slit separation $d = 2\\ \\text{mm} = 2\\times10^{-3}\\ \\text{m}$; screen distance $D = 1\\ \\text{m}$; wavelength $\\lambda = 500\\ \\text{nm} = 500\\times10^{-9}\\ \\text{m}$.\n\nStep 1 — Fringe width formula:\n$$\\beta = \\frac{\\lambda D}{d}$$\nStep 2 — Substitute the values with consistent units:\n$$\\beta = \\frac{500\\times10^{-9}\\times1}{2\\times10^{-3}} = 2.5\\times10^{-4}\\ \\text{m}$$\nStep 3 — Convert to millimetres:\n$$\\beta = 2.5\\times10^{-4}\\ \\text{m} = 2.5\\times10^{-1}\\ \\text{mm} = 0.25\\ \\text{mm}$$\nThe fringe separation is $0.25\\ \\text{mm}$ — option (1).",
-   "commonMistakes": "Unit slips — writing $d = 2\\times10^{-2}\\ \\text{m}$ or $\\lambda = 500\\times10^{-12}\\ \\text{m}$, which give 0.025 mm or 250 mm instead of 0.25 mm.",
-   "alternativeMethod": null,
-   "verification": "$\\beta = \\frac{500\\times10^{-9}\\times1}{2\\times10^{-3}} = 2.5\\times10^{-4}\\ \\text{m} = 0.25\\ \\text{mm}$ — option (1), the printed key.",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-26 Morning), Q.13"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0226-M-P-14",
-  "subjectKey": "physics",
-  "chapterKey": "physics:electrostatics",
-  "type": "mcq_single",
-  "text": "Find the electric field at point P (as shown in figure) on the perpendicular bisector of a uniformly charged thin wire of length $L$ carrying a charge $Q$. The distance of the point P from the centre of the rod is $a = \\frac{\\sqrt{3}}{2}L$.",
-  "options": [
-   "$\\frac{\\sqrt{3}Q}{4\\pi\\epsilon_{0}L^{2}}$",
-   "$\\frac{Q}{\\sqrt{3}\\pi\\epsilon_{0}L^{2}}$",
-   "$\\frac{Q}{2\\sqrt{3}\\pi\\epsilon_{0}L^{2}}$",
-   "$\\frac{Q}{4\\pi\\epsilon_{0}L^{2}}$"
+   "342 Hz",
+   "345 Hz",
+   "335 Hz",
+   "338 Hz"
   ],
   "correctOptions": [
    2
@@ -145,122 +63,125 @@
   "difficulty": "medium",
   "sourceExam": "JEE Main",
   "sourceYear": 2021,
-  "sourceDate": "2021-02-26 09:30",
-  "sourceShift": "Morning",
-  "sourceQuestionNumber": 14,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-26 Morning shift, Q.14 (original PDF)",
+  "sourceDate": "2021-02-26 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 4,
+  "sourceReference": "JEE Main 2021 official paper — 2021-02-26 Evening shift, Q.4 (original PDF)",
   "tags": [],
   "images": [],
   "solution": {
-   "keyConcept": "The electric field of a uniformly charged finite wire, at a point on its perpendicular bisector at distance $a$ from the centre, is $E = \\frac{\\lambda}{4\\pi\\epsilon_{0}a}(\\sin\\theta_1 + \\sin\\theta_2)$, where $\\theta_1, \\theta_2$ are the angles subtended by the two halves of the wire at the point.",
+   "keyConcept": "Beat frequency equals the difference of the two fork frequencies, and filing a tuning fork slightly increases its frequency; the post-filing beat count must be consistent with this increase.",
    "formulas": [
-    "E = \\frac{\\lambda}{4\\pi\\epsilon_{0}a}\\left(\\sin\\theta_1 + \\sin\\theta_2\\right)",
-    "\\lambda = \\frac{Q}{L}"
+    "\\text{beat frequency} = |\\nu_{A} - 340|",
+    "\\nu'_{A} > \\nu_{A} \\text{ (after filing)}"
    ],
-   "body": "Let $\\lambda = \\frac{Q}{L}$ be the linear charge density, and let P lie on the perpendicular bisector at distance $a = \\frac{\\sqrt{3}}{2}L$ from the centre of the wire.\n\nStep 1 — Field of a finite charged wire at a point on its perpendicular bisector:\n$$E = \\frac{\\lambda}{4\\pi\\epsilon_{0}a}(\\sin\\theta_1 + \\sin\\theta_2)$$\nBy symmetry $\\theta_1 = \\theta_2 = \\theta$, so\n$$E = \\frac{1}{4\\pi\\epsilon_{0}}\\times\\frac{Q}{L}\\times\\frac{1}{\\frac{\\sqrt{3}}{2}L}\\times(2\\sin\\theta)$$\nStep 2 — Find $\\theta$ from the geometry ($\\theta$ is the angle between the bisector and the line from P to one end of the wire):\n$$\\tan\\theta = \\frac{L/2}{a} = \\frac{L/2}{\\frac{\\sqrt{3}}{2}L} = \\frac{1}{\\sqrt{3}} \\Rightarrow \\theta = 30^{\\circ}$$\n$$\\therefore \\sin\\theta = \\frac{1}{2}$$\nStep 3 — Substitute $\\sin\\theta = \\frac{1}{2}$ and $\\frac{1}{a} = \\frac{2}{\\sqrt{3}L}$:\n$$E = \\frac{1}{4\\pi\\epsilon_{0}}\\times\\frac{Q}{L}\\times\\frac{2}{\\sqrt{3}L}\\times2\\times\\frac{1}{2} = \\frac{2Q}{4\\sqrt{3}\\,\\pi\\epsilon_{0}L^{2}}$$\nStep 4 — Simplify:\n$$E = \\frac{Q}{2\\sqrt{3}\\,\\pi\\epsilon_{0}L^{2}}$$\nThe electric field at P is $\\frac{Q}{2\\sqrt{3}\\pi\\epsilon_{0}L^{2}}$ — option (3).",
-   "commonMistakes": "Forgetting the $\\sin\\theta$ factors (this gives $\\frac{Q}{\\sqrt{3}\\pi\\epsilon_{0}L^{2}}$, option 2) or treating the whole charge as a point charge; the essential step here is $\\sin\\theta = \\frac{1}{2}$ at $\\theta = 30^{\\circ}$.",
+   "body": "Step 1 — The initial beat frequency of 5 beats/s means fork A differs from the known 340 Hz fork by 5 Hz:\n$$\\nu_{A} = 340 \\pm 5 = 345\\ \\text{Hz} \\ \\text{or}\\ 335\\ \\text{Hz}$$\n\nStep 2 — Filing a tuning fork (removing material from the prongs) slightly INCREASES its frequency:\n$$\\nu'_{A} > \\nu_{A}$$\n\nStep 3 — After filing, the beat frequency is 2 beats/s, so the new frequency of A differs from 340 Hz by 2 Hz:\n$$\\nu'_{A} = 340 \\pm 2 = 342\\ \\text{Hz}\\ \\text{or}\\ 338\\ \\text{Hz}$$\n\nStep 4 — Check consistency with Step 2:\n- If $\\nu_{A} = 345$ Hz, filing must raise it above 345 Hz, but both candidates 342 Hz and 338 Hz lie below 345 Hz, so the beats could not drop to 2 Hz. ✗\n- If $\\nu_{A} = 335$ Hz, filing raises it to $\\nu'_{A} = 338$ Hz, and $|338 - 340| = 2$ Hz ✓.\n\nHence the original frequency of fork A is $335\\ \\text{Hz}$ — printed option (3).",
+   "commonMistakes": "Choosing 345 Hz (the other algebraic solution of 340 ± 5) while ignoring that filing raises a fork's frequency; only 335 Hz → 338 Hz reproduces the observed drop of the beat frequency to 2 Hz.",
    "alternativeMethod": null,
-   "verification": "$E = \\frac{2Q}{4\\sqrt{3}\\pi\\epsilon_{0}L^{2}} = \\frac{Q}{2\\sqrt{3}\\pi\\epsilon_{0}L^{2}} \\approx 0.289\\,\\frac{Q}{\\pi\\epsilon_{0}L^{2}}$ — option (3), the printed key.",
+   "verification": "$|335 - 340| = 5$ beats/s initially; after filing to 338 Hz, $|338 - 340| = 2$ beats/s ✓ — option (3), 335 Hz.",
    "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-26 Morning), Q.14"
+    "Printed official solution — JEE Main 2021 (2021-02-26 Evening), Q.4"
    ],
    "isAiGenerated": false
   }
  },
  {
-  "publicId": "PYQ21-0226-M-P-15",
+  "publicId": "PYQ21-0226-E-P-07",
   "subjectKey": "physics",
-  "chapterKey": "physics:electrostatics",
+  "chapterKey": "physics:laws-of-motion",
   "type": "mcq_single",
-  "text": "If two similar springs each of spring constant $K_1$ are joined in series, the new spring constant and time period would be changed by a factor :",
+  "text": "A cord is wound round the circumference of wheel of radius $r$. The axis of the wheel is horizontal and the moment of inertia about it is $I$. A weight $mg$ is attached to the cord at the end. The weight falls from rest. After falling through a distance '$h$', the square of angular velocity of wheel will be :",
   "options": [
-   "$\\frac{1}{2}, \\sqrt{2}$",
-   "$\\frac{1}{4}, \\sqrt{2}$",
-   "$2, \\frac{1}{\\sqrt{2}}$",
-   "$2, \\frac{1}{2}$"
+   "$\\frac{2mgh}{I + 2mr^{2}}$",
+   "$\\frac{2mgh}{I + mr^{2}}$",
+   "$2gh$",
+   "$\\frac{2gh}{I + mr^{2}}$"
   ],
   "correctOptions": [
-   0
+   1
   ],
   "numericalAnswer": null,
   "numericalTolerance": null,
   "difficulty": "medium",
   "sourceExam": "JEE Main",
   "sourceYear": 2021,
-  "sourceDate": "2021-02-26 09:30",
-  "sourceShift": "Morning",
-  "sourceQuestionNumber": 15,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-26 Morning shift, Q.15 (original PDF)",
+  "sourceDate": "2021-02-26 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 7,
+  "sourceReference": "JEE Main 2021 official paper — 2021-02-26 Evening shift, Q.7 (original PDF)",
   "tags": [],
   "images": [],
   "solution": {
-   "keyConcept": "Springs in series add compliances: $\\frac{1}{k_{eq}} = \\frac{1}{k_1}+\\frac{1}{k_2}$; since the time period of a mass on a spring is $T = 2\\pi\\sqrt{M/k}$, halving the spring constant increases the time period by $\\sqrt{2}$.",
+   "keyConcept": "Energy conservation for the wheel–weight system: the loss of gravitational PE ($mgh$) equals the rotational KE of the wheel ($\\frac{1}{2}I\\omega^{2}$) plus the translational KE of the weight ($\\frac{1}{2}mv^{2}$), with the no-slip string constraint $v = \\omega r$.",
    "formulas": [
-    "\\frac{1}{k_{eq}} = \\frac{1}{k_1}+\\frac{1}{k_2}",
-    "T = 2\\pi\\sqrt{\\frac{M}{k}}"
+    "mgh = \\frac{1}{2}I\\omega^{2} + \\frac{1}{2}mv^{2}",
+    "v = \\omega r",
+    "\\omega^{2} = \\frac{2mgh}{I + mr^{2}}"
    ],
-   "body": "Two similar springs, each of spring constant $K_1$, are joined in series and a mass $M$ oscillates on the combination.\n\nStep 1 — Equivalent spring constant of a series combination:\n$$\\frac{1}{k'} = \\frac{1}{K_1}+\\frac{1}{K_1} = \\frac{2}{K_1}$$\n$$\\Rightarrow k' = \\frac{K_1}{2}$$\nSo the new spring constant is $k' = \\frac{K_1}{2}$ — it is changed by a factor $\\frac{1}{2}$.\n\nStep 2 — Time period of the mass-spring system before joining:\n$$T = 2\\pi\\sqrt{\\frac{M}{K_1}}$$\nStep 3 — Time period with the series combination:\n$$T' = 2\\pi\\sqrt{\\frac{M}{k'}} = 2\\pi\\sqrt{\\frac{M}{K_1/2}} = 2\\pi\\sqrt{\\frac{2M}{K_1}} = \\sqrt{2}\\times2\\pi\\sqrt{\\frac{M}{K_1}}$$\n$$\\Rightarrow T' = \\sqrt{2}\\,T$$\nSo the time period is changed by a factor $\\sqrt{2}$.\n\nHence the new spring constant and time period are changed by the factors $\\left(\\frac{1}{2},\\ \\sqrt{2}\\right)$ — option (1).",
-   "commonMistakes": "Adding the spring constants as if the springs were in parallel (factor 2 instead of $\\frac{1}{2}$), or assuming $T \\propto \\frac{1}{k}$ so that T changes by 2 instead of $\\sqrt{2}$.",
+   "body": "Step 1 — The weight starts from rest and falls through a height $h$, so the system's energy is\n$$mgh = \\frac{1}{2}I\\omega^{2} + \\frac{1}{2}mv^{2}$$\nwhere $\\frac{1}{2}I\\omega^{2}$ is the rotational KE of the wheel and $\\frac{1}{2}mv^{2}$ the translational KE of the falling weight.\n\nStep 2 — The cord unwinds without slipping, so the weight's speed equals the rim speed of the wheel:\n$$v = \\omega r$$\n\nStep 3 — Substitute $v = \\omega r$ into the energy equation:\n$$mgh = \\frac{1}{2}I\\omega^{2} + \\frac{1}{2}m\\omega^{2}r^{2} = \\frac{1}{2}\\omega^{2}\\left(I + mr^{2}\\right)$$\n\nStep 4 — Solve for the square of the angular velocity:\n$$\\omega^{2} = \\frac{2mgh}{I + mr^{2}}$$\n\nHence the square of the angular velocity of the wheel is $\\dfrac{2mgh}{I + mr^{2}}$ — printed option (2).",
+   "commonMistakes": "Omitting the falling weight's own translational KE (which gives $\\omega^{2} = 2mgh/I$), or writing the effective inertia as $I + 2mr^{2}$ (option 1); the mass of the weight adds exactly one $mr^{2}$ to the rotational inertia.",
    "alternativeMethod": null,
-   "verification": "$k' = \\frac{K_1}{2}$ (factor $\\frac{1}{2}$) and $T' = 2\\pi\\sqrt{\\frac{M}{K_1/2}} = \\sqrt{2}\\,T$ (factor $\\sqrt{2}$) — option (1), the printed key.",
+   "verification": "Units: $\\frac{mgh}{I + mr^{2}}$ has units $\\frac{\\text{N·m}}{\\text{kg·m}^{2}} = \\text{s}^{-2}$, correct for $\\omega^{2}$; with $I \\to 0$ it reduces to $\\omega^{2} = 2gh/r^{2}$ (free-fall rim speed) ✓ — option (2).",
    "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-26 Morning), Q.15"
+    "Printed official solution — JEE Main 2021 (2021-02-26 Evening), Q.7"
    ],
    "isAiGenerated": false
   }
  },
  {
-  "publicId": "PYQ21-0226-M-P-16",
+  "publicId": "PYQ21-0226-E-P-08",
   "subjectKey": "physics",
-  "chapterKey": "physics:current-electricity",
+  "chapterKey": "physics:kinematics",
   "type": "mcq_single",
-  "text": "The temperature $\\theta$ at the junction of two insulating sheets, having thermal resistances $R_1$ and $R_2$ as well as top and bottom temperatures $\\theta_1$ and $\\theta_2$ (as shown in figure) is given by :",
+  "text": "The internal energy (U), pressure (P) and volume (V) of an ideal gas are related as U = 3PV + 4. The gas is :",
   "options": [
-   "$\\frac{\\theta_2R_2 - \\theta_1R_1}{R_2 - R_1}$",
-   "$\\frac{\\theta_1R_2 - \\theta_2R_1}{R_2 - R_1}$",
-   "$\\frac{\\theta_1R_2 + \\theta_2R_1}{R_1 + R_2}$",
-   "$\\frac{\\theta_1R_1 + \\theta_2R_2}{R_1 + R_2}$"
+   "Diatomic only",
+   "Polyatomic only",
+   "Either monoatomic or diatomic",
+   "Monoatomic only"
   ],
   "correctOptions": [
-   2
+   1
   ],
   "numericalAnswer": null,
   "numericalTolerance": null,
   "difficulty": "medium",
   "sourceExam": "JEE Main",
   "sourceYear": 2021,
-  "sourceDate": "2021-02-26 09:30",
-  "sourceShift": "Morning",
-  "sourceQuestionNumber": 16,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-26 Morning shift, Q.16 (original PDF)",
+  "sourceDate": "2021-02-26 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 8,
+  "sourceReference": "JEE Main 2021 official paper — 2021-02-26 Evening shift, Q.8 (original PDF)",
   "tags": [],
   "images": [],
   "solution": {
-   "keyConcept": "The two sheets are in thermal series, so in the steady state the heat current through both is the same: $\\frac{\\theta_1-\\theta}{R_1} = \\frac{\\theta-\\theta_2}{R_2}$ — the thermal analogue of series resistors, with $\\theta$ playing the role of the junction potential.",
+   "keyConcept": "For an ideal gas $U = \\frac{nf}{2}RT = \\frac{f}{2}PV$; comparing with the given U–PV relation fixes the number of degrees of freedom $f$, which identifies the gas (monoatomic $f = 3$, diatomic $f = 5$, polyatomic $f \\geq 6$).",
    "formulas": [
-    "\\frac{\\theta_1-\\theta}{R_1} = \\frac{\\theta-\\theta_2}{R_2}",
-    "\\theta = \\frac{\\theta_1R_2 + \\theta_2R_1}{R_1+R_2}"
+    "U = \\frac{nf}{2}RT",
+    "PV = nRT",
+    "\\frac{f}{2}PV = 3PV + 4",
+    "f = 6 + \\frac{8}{PV}"
    ],
-   "body": "The two sheets are stacked, so the same heat current flows through both. Let $\\theta_1$ = top temperature, $\\theta$ = junction temperature and $\\theta_2$ = bottom temperature.\n\nStep 1 — Equate the heat currents through the two sheets:\n$$\\frac{\\theta_1 - \\theta}{R_1} = \\frac{\\theta - \\theta_2}{R_2}$$\nStep 2 — Cross-multiply:\n$$R_2(\\theta_1 - \\theta) = R_1(\\theta - \\theta_2)$$\n$$R_2\\theta_1 - R_2\\theta = R_1\\theta - R_1\\theta_2$$\nStep 3 — Collect the $\\theta$ terms on one side:\n$$R_2\\theta_1 + R_1\\theta_2 = R_1\\theta + R_2\\theta = \\theta(R_1 + R_2)$$\nStep 4 — Solve for the junction temperature:\n$$\\theta = \\frac{\\theta_1R_2 + \\theta_2R_1}{R_1 + R_2}$$\nThe temperature at the junction is $\\frac{\\theta_1R_2 + \\theta_2R_1}{R_1+R_2}$ — option (3).",
-   "commonMistakes": "Weighting the temperatures by the resistances the wrong way round ($\\frac{\\theta_1R_1+\\theta_2R_2}{R_1+R_2}$, option 4) or subtracting instead of adding the resistances (options 1 and 2).",
+   "body": "Step 1 — Internal energy of an ideal gas ($f$ = degrees of freedom per molecule, $n$ moles):\n$$U = \\frac{nf}{2}RT$$\n\nStep 2 — Use the ideal-gas equation $PV = nRT$:\n$$U = \\frac{nf}{2}\\cdot\\frac{PV}{n} = \\frac{f}{2}PV$$\n\nStep 3 — Impose the given relation $U = 3PV + 4$:\n$$\\frac{f}{2}PV = 3PV + 4$$\n\nStep 4 — Solve for $f$:\n$$f\\,PV = 6PV + 8 \\implies f = 6 + \\frac{8}{PV}$$\n\nStep 5 — Interpret: since $\\frac{8}{PV} > 0$, we get $f > 6$. A monoatomic gas has $f = 3$ and a rigid diatomic gas $f = 5$; $f > 6$ is possible only for a polyatomic molecule (more atoms give more degrees of freedom).\n\nHence the gas is polyatomic only — printed option (2).",
+   "commonMistakes": "Dropping the \"+4\" and stopping at $U = 3PV \\Rightarrow f = 6$, then calling the gas diatomic; the extra term forces $f = 6 + \\frac{8}{PV} > 6$, i.e. polyatomic.",
    "alternativeMethod": null,
-   "verification": "Limits check: if $R_2 \\to 0$, $\\theta \\to \\theta_2$; if $R_1 = R_2$, $\\theta = \\frac{\\theta_1+\\theta_2}{2}$ — the correct weighted-average behaviour; matches option (3), the printed key.",
+   "verification": "$\\frac{f}{2}PV = 3PV + 4 \\Rightarrow f = 6 + \\frac{8}{PV} > 6$ for every state $(P, V)$, so the molecule must have more than six degrees of freedom — polyatomic only, the printed key (2). ✓",
    "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-26 Morning), Q.16"
+    "Printed official solution — JEE Main 2021 (2021-02-26 Evening), Q.8"
    ],
    "isAiGenerated": false
   }
  },
  {
-  "publicId": "PYQ21-0226-M-P-17",
+  "publicId": "PYQ21-0226-E-P-09",
   "subjectKey": "physics",
-  "chapterKey": "physics:waves",
+  "chapterKey": "physics:ray-optics",
   "type": "mcq_single",
-  "text": "Given below are two statements : one is labelled as Assertion A and the other is labelled as Reason R.\n\nAssertion A : An electron microscope can achieve better resolving power than an optical microscope.\n\nReason R : The de Broglie's wavelength of the electrons emitted from an electron gun is much less than wavelength of visible light.\n\nIn the light of the above statements, choose the correct answer from the options given below :",
+  "text": "Given below are two statements : one is labelled as Assertion A and the other is labelled as Reason R.\n\nAssertion (A) : For a simple microscope, the angular size of the object equals the angular size of the image.\n\nReason (R) : Magnification is achieved as the small object can be kept much closer to the eye than 25 cm and hence it subtends a large angle.\n\nIn the light of the above statements, choose the most appropriate answer from the options given below :",
   "options": [
-   "A is true but R is false.",
-   "Both A and R are true and R is the correct explanation of A.",
+   "A is true but R is false",
    "Both A and R are true but R is NOT the correct explanation of A.",
+   "Both A and R are true and R is the correct explanation of A.",
    "A is false but R is true."
   ],
   "correctOptions": [
@@ -271,151 +192,117 @@
   "difficulty": "medium",
   "sourceExam": "JEE Main",
   "sourceYear": 2021,
-  "sourceDate": "2021-02-26 09:30",
-  "sourceShift": "Morning",
-  "sourceQuestionNumber": 17,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-26 Morning shift, Q.17 (original PDF)",
+  "sourceDate": "2021-02-26 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 9,
+  "sourceReference": "JEE Main 2021 official paper — 2021-02-26 Evening shift, Q.9 (original PDF)",
   "tags": [],
   "images": [],
   "solution": {
-   "keyConcept": "The resolving power of a microscope varies inversely as the wavelength of the radiation used to illuminate the object: $\\text{R.P.} \\propto \\frac{1}{\\lambda}$; the de Broglie wavelength of energetic electrons is far smaller than visible-light wavelengths.",
+   "keyConcept": "In a simple microscope the final image subtends the same angle at the eye as the object does at the lens ($\\theta' = \\theta$); the magnification $m = D/u_{0} > 1$ comes from holding the object nearer than the near point $D = 25$ cm.",
    "formulas": [
-    "\\text{R.P.} \\propto \\frac{1}{\\lambda}",
-    "\\lambda = \\frac{h}{mv}"
+    "m = \\frac{D}{u_{0}}",
+    "u_{0} < D \\Rightarrow m > 1",
+    "\\theta' = \\theta"
    ],
-   "body": "Step 1 — Resolving power of any microscope is inversely proportional to the wavelength of the probing radiation:\n$$\\text{Resolving power} \\propto \\frac{1}{\\lambda}$$\nStep 2 — For an electron microscope, the object is illuminated by electron waves. The de Broglie wavelength of electrons emitted from an electron gun (accelerated through a large potential difference) is of the order of $10^{-12}$–$10^{-11}\\ \\text{m}$, which is much smaller than the wavelength of visible light ($\\approx 4\\times10^{-7}$ to $7\\times10^{-7}\\ \\text{m}$).\nStep 3 — Since $\\lambda_{\\text{electron}} \\ll \\lambda_{\\text{visible light}}$, an electron microscope achieves a much better (smaller) resolution limit, i.e. better resolving power than an optical microscope.\n\nThus A is true, R is true, and R is exactly the reason why A holds — R is the correct explanation of A. Correct answer: option (2).",
-   "commonMistakes": "Choosing option (3) by treating R as a merely related true statement — in fact the smaller electron wavelength is precisely the cause of the better resolving power, so R does explain A.",
+   "body": "Step 1 — Assertion A: with a simple microscope the object is placed just inside the focal length and the eye views the virtual image. Rays from the object passing through the optical centre of the lens pass undeviated, so the angle subtended at the eye by the image equals the angle subtended by the object:\n$$\\theta' = \\theta$$\nThe angular size of the object equals the angular size of the image — Assertion A is TRUE.\n\nStep 2 — Reason R: the unaided eye can focus an object only down to the near point $D = 25$ cm. Using the lens, the object can be held at $u_{0} < D$, so it subtends a much larger angle than it would at the near point, giving\n$$m = \\frac{h'}{h} = \\frac{D}{u_{0}} > 1 \\qquad (u_{0} < D)$$\nMagnification is thus achieved — Reason R is TRUE.\n\nStep 3 — Connection: R explains why magnification is obtained (the object can be brought closer than 25 cm), but it does not explain the equality of the angular sizes stated in A — that equality follows from the lens geometry, not from the nearness of the object. Hence R is NOT the correct explanation of A.\n\nTherefore both A and R are true but R is not the correct explanation of A — printed option (2).",
+   "commonMistakes": "Marking A false by assuming the lens must enlarge the angular size of the image relative to the object at the eye, or choosing option (3) by assuming R explains A — R accounts for the magnification, not for the equality of the angular sizes.",
    "alternativeMethod": null,
-   "verification": "$\\lambda_{\\text{electron}} \\sim 10^{-12}\\ \\text{m} \\ll \\lambda_{\\text{visible}} \\sim 5\\times10^{-7}\\ \\text{m}$, so R.P. is about $10^{5}$ times better — A true, R true, R explains A — option (2), the printed key.",
+   "verification": "Both statements are true, and R addresses the origin of the magnification rather than the angular-size equality — exactly option (2), the printed key. ✓",
    "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-26 Morning), Q.17"
+    "Printed official solution — JEE Main 2021 (2021-02-26 Evening), Q.9"
    ],
    "isAiGenerated": false
   }
  },
  {
-  "publicId": "PYQ21-0226-M-P-18",
+  "publicId": "PYQ21-0226-E-P-10",
   "subjectKey": "physics",
-  "chapterKey": "physics:waves",
+  "chapterKey": "physics:electrostatics",
   "type": "mcq_single",
-  "text": "LED is constructed from Ga-As-P semiconducting material. The energy gap of this LED is $1.9\\ \\text{eV}$. Calculate the wavelength of light emitted and its colour.\n\n$[h = 6.63 \\times 10^{-34}\\ \\text{Js}$ and $c = 3 \\times 10^{8}\\ \\text{ms}^{-1}]$",
+  "text": "Given below are two statements :\n\nStatement I : An electric dipole is placed at the centre of a hollow sphere. The flux of electric field through the sphere is zero but the electric field is not zero anywhere in the sphere.\n\nStatement II : If R is the radius of a solid metallic sphere and Q be the total charge on it. The electric field at any point on the spherical surface of radius r (< R) is zero but the electric flux passing through this closed spherical surface of radius r is not zero.\n\nIn the light of the above statements, choose the correct answer from the options given below :",
   "options": [
-   "$1046\\ \\text{nm}$ and red colour",
-   "$654\\ \\text{nm}$ and orange colour",
-   "$1046\\ \\text{nm}$ and blue colour",
-   "$654\\ \\text{nm}$ and red colour"
+   "Both Statement I and Statement II are true",
+   "Statement I is true but Statement II is false",
+   "Both Statement I and Statement II are false",
+   "Statement I is false but Statement II is true."
   ],
   "correctOptions": [
-   3
+   1
   ],
   "numericalAnswer": null,
   "numericalTolerance": null,
   "difficulty": "medium",
   "sourceExam": "JEE Main",
   "sourceYear": 2021,
-  "sourceDate": "2021-02-26 09:30",
-  "sourceShift": "Morning",
-  "sourceQuestionNumber": 18,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-26 Morning shift, Q.18 (original PDF)",
+  "sourceDate": "2021-02-26 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 10,
+  "sourceReference": "JEE Main 2021 official paper — 2021-02-26 Evening shift, Q.10 (original PDF)",
   "tags": [],
-  "images": [],
+  "images": [
+   {
+    "url": "/pyq/2021/PYQ21-0226-E-P-10-fs1.webp",
+    "altText": "Hollow sphere with an electric dipole at its centre, shown as a Gaussian surface",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
   "solution": {
-   "keyConcept": "In an LED the photon energy equals the band gap of the material: $E_g = \\frac{hc}{\\lambda}$; converting the gap from eV to joules gives the emitted wavelength and hence the colour.",
+   "keyConcept": "Gauss's law: $\\phi = \\oint \\vec{E}\\cdot d\\vec{s} = q_{\\text{enc}}/\\varepsilon_{0}$. A dipole encloses zero net charge (zero flux) yet has a nonzero field; inside a charged conductor $\\vec{E} = 0$ and an interior Gaussian sphere encloses no charge (zero flux).",
    "formulas": [
-    "E = \\frac{hc}{\\lambda}",
-    "1\\ \\text{eV} = 1.6\\times10^{-19}\\ \\text{J}"
+    "\\phi = \\oint \\vec{E}\\cdot d\\vec{s} = \\frac{q_{\\text{enc}}}{\\varepsilon_{0}}",
+    "\\vec{E} = 0 \\ \\text{inside a conductor in electrostatic equilibrium}"
    ],
-   "body": "Energy gap of the Ga-As-P LED: $E = 1.9\\ \\text{eV}$.\n\nStep 1 — Convert the energy gap to joules:\n$$E = 1.9\\times1.6\\times10^{-19} = 3.04\\times10^{-19}\\ \\text{J}$$\nStep 2 — Photon energy relation:\n$$E = \\frac{hc}{\\lambda} \\Rightarrow \\lambda = \\frac{hc}{E}$$\nStep 3 — Substitute $h = 6.63\\times10^{-34}\\ \\text{Js}$, $c = 3\\times10^{8}\\ \\text{ms}^{-1}$:\n$$\\lambda = \\frac{6.63\\times10^{-34}\\times3\\times10^{8}}{1.9\\times1.6\\times10^{-19}} = \\frac{1.989\\times10^{-25}}{3.04\\times10^{-19}} = 6.54\\times10^{-7}\\ \\text{m}$$\nStep 4 — Convert to nanometres:\n$$\\lambda = 654\\ \\text{nm}$$\nA wavelength of 654 nm lies at the long-wavelength end of the visible spectrum — red light.\n\nHence the light emitted has wavelength $654\\ \\text{nm}$ and red colour — option (4).",
-   "commonMistakes": "Forgetting to convert eV to joules (this gives about 1046 nm, options 1 and 3) or misidentifying the colour: 654 nm is red, not orange.",
+   "body": "Statement I — Dipole at the centre of a hollow sphere:\n\nStep 1 — The net charge enclosed by the sphere is zero (the dipole's $+q$ and $-q$ cancel):\n$$\\phi = \\oint \\vec{E}\\cdot d\\vec{s} = \\frac{q_{\\text{in}}}{\\varepsilon_{0}} = 0$$\n\nStep 2 — Zero flux does not mean zero field: inside the sphere the dipole's field is the superposition of the fields of $+q$ and $-q$, which never cancels (for a dipole field $|\\vec{E}|^{2} \\propto 1 + 3\\cos^{2}\\theta > 0$). For a small section $ds$, $\\vec{E}\\cdot d\\vec{s} \\neq 0$; only the integral over the entire closed surface vanishes.\n⟹ Statement I is TRUE.\n\nStatement II — Solid metallic sphere of radius R carrying total charge Q:\n\nStep 3 — In electrostatic equilibrium the field inside a conductor is zero, so at any point on a spherical surface of radius $r < R$, $\\vec{E} = 0$ ✓.\n\nStep 4 — But the flux through that closed surface is\n$$\\phi = \\oint \\vec{E}\\cdot d\\vec{s} = \\frac{q_{\\text{enclosed}}}{\\varepsilon_{0}} = 0$$\nbecause all the charge $Q$ resides on the outer surface ($r = R$), so the Gaussian surface of radius $r < R$ encloses no charge.\n⟹ The flux IS zero, so the claim that it \"is not zero\" is FALSE — Statement II is FALSE.\n\nTherefore Statement I is true but Statement II is false — printed option (2).",
+   "commonMistakes": "Equating zero flux with zero field (Statement I) — a dipole gives zero net enclosed charge and hence zero flux, but its field is nonzero everywhere inside; and assuming that because $E = 0$ inside the metal the flux must somehow be nonzero — an interior Gaussian sphere encloses no charge, so the flux is zero.",
    "alternativeMethod": null,
-   "verification": "Using $hc = 1240\\ \\text{eV}\\cdot\\text{nm}$: $\\lambda = \\frac{1240}{1.9} \\approx 653\\ \\text{nm}$ — red — option (4), the printed key.",
+   "verification": "I: $\\phi = 0$ with $\\vec{E} \\neq 0$ (true). II: $\\vec{E} = 0$ but $\\phi = 0$ as well, so its nonzero-flux claim is false. ⟹ option (2). ✓",
    "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-26 Morning), Q.18"
+    "Printed official solution — JEE Main 2021 (2021-02-26 Evening), Q.10"
    ],
    "isAiGenerated": false
   }
  },
  {
-  "publicId": "PYQ21-0226-M-P-19",
+  "publicId": "PYQ21-0226-E-P-11",
   "subjectKey": "physics",
-  "chapterKey": "physics:laws-of-motion",
+  "chapterKey": "physics:dual-nature-of-matter",
   "type": "mcq_single",
-  "text": "A large number of water drops, each of radius $r$, combine to have a drop of radius $R$. If the surface tension is $T$ and mechanical equivalent of heat is $J$, the rise in heat energy per unit volume will be :",
+  "text": "The recoil speed of a hydrogen atom after it emits a photon in going from n = 5 state to n = 1 state will be :",
   "options": [
-   "$\\frac{2T}{J}\\left(\\frac{1}{r}-\\frac{1}{R}\\right)$",
-   "$\\frac{2T}{rJ}$",
-   "$\\frac{3T}{rJ}$",
-   "$\\frac{3T}{J}\\left(\\frac{1}{r}-\\frac{1}{R}\\right)$"
+   "4.17 m/s",
+   "2.19 m/s",
+   "3.25 m/s",
+   "4.34 m/s"
   ],
   "correctOptions": [
-   3
+   0
   ],
   "numericalAnswer": null,
   "numericalTolerance": null,
   "difficulty": "medium",
   "sourceExam": "JEE Main",
   "sourceYear": 2021,
-  "sourceDate": "2021-02-26 09:30",
-  "sourceShift": "Morning",
-  "sourceQuestionNumber": 19,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-26 Morning shift, Q.19 (original PDF)",
+  "sourceDate": "2021-02-26 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 11,
+  "sourceReference": "JEE Main 2021 official paper — 2021-02-26 Evening shift, Q.11 (original PDF)",
   "tags": [],
   "images": [],
   "solution": {
-   "keyConcept": "On coalescence, volume is conserved ($nr^{3} = R^{3}$) while total surface area decreases, so surface energy is released as heat; dividing the released energy ($\\div J$) by the volume of the big drop gives the heat per unit volume.",
+   "keyConcept": "Photon emission conserves momentum: the emitted photon carries momentum $p = h/\\lambda = \\Delta E/c$, so the hydrogen atom recoils with $MV_{\\text{recoil}} = \\Delta E/c$.",
    "formulas": [
-    "nr^{3} = R^{3}",
-    "\\Delta U = 4\\pi T\\left(nr^{2}-R^{2}\\right)",
-    "\\frac{\\Delta U/V}{J} = \\frac{3T}{J}\\left(\\frac{1}{r}-\\frac{1}{R}\\right)"
+    "\\Delta E = E_{5} - E_{1} = 13.06\\ \\text{eV}",
+    "p_{\\gamma} = \\frac{h}{\\lambda} = \\frac{\\Delta E}{c}",
+    "MV_{\\text{recoil}} = \\frac{h}{\\lambda} \\Rightarrow V_{\\text{recoil}} = \\frac{\\Delta E}{Mc}"
    ],
-   "body": "Let $n$ small drops of radius $r$ coalesce into one big drop of radius $R$.\n\nStep 1 — Volume conservation:\n$$n\\times\\frac{4}{3}\\pi r^{3} = \\frac{4}{3}\\pi R^{3} \\Rightarrow nr^{3} = R^{3}$$\nStep 2 — Total change in surface energy (surface area decreases on coalescence):\n$$\\Delta U = \\left(n\\times4\\pi r^{2} - 4\\pi R^{2}\\right)T = 4\\pi T\\left(nr^{2}-R^{2}\\right)$$\nStep 3 — This energy is released as heat, so heat produced $= \\frac{\\Delta U}{J}$. Rise in heat energy per unit volume of the big drop:\n$$\\frac{\\Delta U}{J\\times\\frac{4}{3}\\pi R^{3}} = \\frac{4\\pi T\\left(nr^{2}-R^{2}\\right)}{\\frac{4}{3}\\pi R^{3}J} = \\frac{3T\\left(nr^{2}-R^{2}\\right)}{JR^{3}}$$\nStep 4 — Put $nr^{3} = R^{3}$, i.e. $nr^{2} = \\frac{R^{3}}{r}$:\n$$nr^{2}-R^{2} = \\frac{R^{3}}{r}-R^{2} = \\frac{R^{2}(R-r)}{r}$$\nStep 5 — Substitute:\n$$\\frac{3T}{JR^{3}}\\times\\frac{R^{2}(R-r)}{r} = \\frac{3T}{J}\\times\\frac{R-r}{rR} = \\frac{3T}{J}\\left(\\frac{1}{r}-\\frac{1}{R}\\right)$$\nThe rise in heat energy per unit volume is $\\frac{3T}{J}\\left(\\frac{1}{r}-\\frac{1}{R}\\right)$ — option (4).",
-   "commonMistakes": "Losing the factor 3 that comes from the drop volume (giving the $\\frac{2T}{J}$ forms) or forgetting to divide by $J$ (mechanical equivalent of heat); also dropping the $-\\frac{1}{R}$ term by approximating $R \\gg r$.",
+   "body": "Step 1 — Energy of the emitted photon for the transition $n = 5 \\to n = 1$ (with $E_{1} = -13.6$ eV, $E_{5} = -0.54$ eV):\n$$\\Delta E = 13.6 - 0.54 = 13.06\\ \\text{eV}$$\n\nStep 2 — Momentum conservation: initially the atom is at rest, so the photon's forward momentum equals the atom's recoil momentum in magnitude:\n$$0 = \\frac{h}{\\lambda} - MV_{\\text{recoil}} \\implies MV_{\\text{recoil}} = \\frac{h}{\\lambda}$$\n\nStep 3 — Photon energy–momentum relation $\\Delta E = \\frac{hc}{\\lambda} = \\frac{h}{\\lambda}\\cdot c$ gives, on substituting $\\frac{h}{\\lambda} = MV_{\\text{recoil}}$:\n$$McV_{\\text{recoil}} = \\Delta E$$\n\nStep 4 — Recoil speed of the hydrogen atom:\n$$V_{\\text{recoil}} = \\frac{\\Delta E}{Mc}$$\n\nStep 5 — Substitute $\\Delta E = 13.06 \\times 1.6 \\times 10^{-19}$ J, $M = 1.67 \\times 10^{-27}$ kg, $c = 3 \\times 10^{8}$ m/s:\n$$V_{\\text{recoil}} = \\frac{13.06 \\times 1.6 \\times 10^{-19}}{1.67 \\times 10^{-27} \\times 3 \\times 10^{8}} = \\frac{2.09 \\times 10^{-18}}{5.01 \\times 10^{-19}} \\approx 4.17\\ \\text{m/s}$$\n\nHence the recoil speed of the hydrogen atom is about $4.17\\ \\text{m/s}$ — printed option (1).",
+   "commonMistakes": "Using $\\Delta E = 13.6$ eV (the $n = \\infty \\to 1$ energy) instead of 13.06 eV, or treating the photon's energy as its momentum and forgetting the division by $c$.",
    "alternativeMethod": null,
-   "verification": "As $R \\to r$ (no coalescence) the expression $\\frac{3T}{J}\\left(\\frac{1}{r}-\\frac{1}{R}\\right) \\to 0$, as expected; dimensionally $\\frac{T/J}{\\text{length}}$ is heat per unit volume — option (4), the printed key.",
+   "verification": "$V_{\\text{recoil}} = \\frac{2.09\\times10^{-18}}{5.01\\times10^{-19}} \\approx 4.17\\ \\text{m/s}$ ✓ — option (1).",
    "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-26 Morning), Q.19"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0226-M-P-20",
-  "subjectKey": "physics",
-  "chapterKey": "physics:current-electricity",
-  "type": "mcq_single",
-  "text": "Five equal resistances are connected in a network as shown in figure. The net resistance between the points A and B is :",
-  "options": [
-   "$2R$",
-   "$\\frac{R}{2}$",
-   "$\\frac{3R}{2}$",
-   "$R$"
-  ],
-  "correctOptions": [
-   3
-  ],
-  "numericalAnswer": null,
-  "numericalTolerance": null,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-02-26 09:30",
-  "sourceShift": "Morning",
-  "sourceQuestionNumber": 20,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-26 Morning shift, Q.20 (original PDF)",
-  "tags": [],
-  "images": [],
-  "solution": {
-   "keyConcept": "The five equal resistances form a Wheatstone bridge between A and B; since all four arms are equal the bridge is balanced, the middle resistance carries no current, and the network reduces to two $2R$ branches in parallel.",
-   "formulas": [
-    "\\frac{P}{Q} = \\frac{S}{R} \\text{ (balanced Wheatstone bridge)}",
-    "R_{eq} = \\frac{(2R)(2R)}{2R+2R}"
-   ],
-   "body": "The five equal resistances are connected as a bridge between points A and B: two series arms of $R + R = 2R$ each between A and B, with the fifth resistance $R$ connecting the midpoints of the two arms.\n\nStep 1 — Identify the network: it is a Wheatstone bridge with all four bridge arms equal to $R$.\n\nStep 2 — Check the balance condition:\n$$\\frac{R}{R} = \\frac{R}{R}$$\nThe bridge is balanced, so the potential difference across the middle (fifth) resistance is zero and it carries no current. It can be removed (or treated as absent) without changing the equivalent resistance.\n\nStep 3 — The remaining network between A and B is two resistances of $2R$ each in parallel:\n$$R_{eq} = \\frac{(2R)\\times(2R)}{2R+2R} = \\frac{4R^{2}}{4R} = R$$\nThe net resistance between A and B is $R$ — option (4).",
-   "commonMistakes": "Missing the balanced-bridge symmetry and attempting blind series-parallel combinations (which give 2R or R/2), or wrongly including the middle resistance in the series-parallel reduction.",
-   "alternativeMethod": null,
-   "verification": "All four arms equal $\\Rightarrow$ bridge balanced $\\Rightarrow$ middle R inactive $\\Rightarrow 2R \\parallel 2R = R$ — option (4), the printed key.",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-26 Morning), Q.20"
+    "Printed official solution — JEE Main 2021 (2021-02-26 Evening), Q.11"
    ],
    "isAiGenerated": false
   }

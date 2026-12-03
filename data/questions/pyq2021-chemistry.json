@@ -1,713 +1,759 @@
 [
  {
-  "publicId": "PYQ21-0317-E-C-30",
+  "publicId": "PYQ21-0318-E-C-11",
+  "subjectKey": "chemistry",
+  "chapterKey": "chemistry:alcohols-phenols-ethers",
+  "type": "mcq_single",
+  "text": "Consider the given reaction, percentage yield of :",
+  "options": [
+   "C > A > B",
+   "B > C > A",
+   "A > C > B",
+   "C > B > A"
+  ],
+  "correctOptions": [
+   3
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2021,
+  "sourceDate": "2021-03-18 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 11,
+  "sourceReference": "JEE Main 2021 official paper — 2021-03-18 Evening shift, Q.11 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2021/PYQ21-0318-E-C-11-fq1.webp",
+    "altText": "Reactant side of the given reaction scheme: aniline (a benzene ring bearing an NH2 group), with the reagents HNO3, H2SO4 written over the reaction arrow and 288 K written below it",
+    "kind": "question",
+    "isOriginalExamImage": true
+   },
+   {
+    "url": "/pyq/2021/PYQ21-0318-E-C-11-fq2.webp",
+    "altText": "Product side of the given reaction scheme: three benzene-ring products labelled (A), (B) and (C), each carrying an NH2 group with a NO2 group attached at the ortho, meta and para p",
+    "kind": "question",
+    "isOriginalExamImage": true
+   },
+   {
+    "url": "/pyq/2021/PYQ21-0318-E-C-11-fs1.webp",
+    "altText": "Printed solution scheme, reactant side: aniline structure (benzene ring with NH2) with HNO3 + H2SO4 and 288 K marked on the arrow",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   },
+   {
+    "url": "/pyq/2021/PYQ21-0318-E-C-11-fs2.webp",
+    "altText": "Product (A) in the printed solution: benzene ring with NH2 and NO2 in the ortho position, labelled (2%)",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   },
+   {
+    "url": "/pyq/2021/PYQ21-0318-E-C-11-fs3.webp",
+    "altText": "Product (B) in the printed solution: benzene ring with NH2 and NO2 in the meta position, labelled (47%)",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   },
+   {
+    "url": "/pyq/2021/PYQ21-0318-E-C-11-fs4.webp",
+    "altText": "Product (C) in the printed solution: benzene ring with NH2 and NO2 in the para position, labelled (51%)",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "In the strongly acidic nitrating mixture aniline is largely protonated to the anilinium ion, which is deactivating and meta-directing; only the small amount of free aniline (o,p-directing) yields ortho/para products, with para dominating because the ortho position is sterically hindered.",
+   "formulas": [
+    "\\ce{C6H5NH2 + H+ <=> C6H5NH3+}"
+   ],
+   "body": "The nitrating mixture $\\ce{HNO3 + H2SO4}$ generates the nitronium ion $\\ce{NO2+}$ and is strongly acidic.\n\nStep 1 — Protonation of the basic amine : in this medium aniline exists mostly as the anilinium ion,\n$$\\ce{C6H5NH2 + H+ <=> C6H5NH3+}$$\nThe $\\ce{-NH3+}$ group is strongly deactivating and meta-directing, so attack of $\\ce{NO2+}$ on the anilinium ion gives the meta product.\n\nStep 2 — The small fraction of unprotonated aniline still carries the strongly activating, o,p-directing $\\ce{-NH2}$ group; it is nitrated at the ortho and para positions. The ortho position is sterically crowded, so para dominates over ortho.\n\nStep 3 — Printed percentage yields at 288 K : ortho product (A) = 2%, meta product (B) = 47%, para product (C) = 51%.\n\nStep 4 — Order of percentage yield : C (51%) > B (47%) > A (2%), i.e. C > B > A.\n\nHence the correct order is C > B > A — option (4).",
+   "commonMistakes": "Treating aniline as an ordinary activating o,p-director and expecting the ortho/para products to dominate (i.e. choosing C > A > B), forgetting that in the acidic nitrating medium it is converted into the meta-directing anilinium ion.",
+   "alternativeMethod": null,
+   "verification": "Yields A (ortho) = 2% < B (meta) = 47% < C (para) = 51% ⇒ C > B > A — option (4), matching the printed key 41.[4].",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2021 (2021-03-18 Evening), Q.11"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ21-0318-E-C-12",
+  "subjectKey": "chemistry",
+  "chapterKey": "chemistry:basic-principles-of-organic-chemistry",
+  "type": "mcq_single",
+  "text": "The charges on the colloidal $\\ce{CdS}$ sol and $\\ce{TiO2}$ sol are, respectively :",
+  "options": [
+   "positive and positive",
+   "positive and negative",
+   "negative and negative",
+   "negative and positive"
+  ],
+  "correctOptions": [
+   3
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2021,
+  "sourceDate": "2021-03-18 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 12,
+  "sourceReference": "JEE Main 2021 official paper — 2021-03-18 Evening shift, Q.12 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "A lyophobic sol acquires its charge by preferential adsorption of common ions : metal sulphide sols adsorb sulphide ions (negative sols), while metal oxide/hydroxide sols such as TiO2 adsorb H⁺/metal ions (positive sols).",
+   "formulas": [],
+   "body": "Step 1 — The sign of charge on a colloidal particle is decided by the ion it preferentially adsorbs from the medium — usually an ion common with the particle itself.\n\nStep 2 — CdS is a metal sulphide sol : its particles preferentially adsorb $\\ce{S^{2-}}$ ions, so the CdS sol is negatively charged. (CdS is a standard example of a negative sol, like $\\ce{As2S3}$, $\\ce{Sb2S3}$, gold sol, starch and clay sols.)\n\nStep 3 — $\\ce{TiO2}$ is a metal oxide sol : its particles preferentially adsorb $\\ce{H+}$ ions, so the $\\ce{TiO2}$ sol is positively charged. ($\\ce{TiO2}$ is a standard example of a positive sol, like $\\ce{Fe(OH)3}$, $\\ce{Al(OH)3}$ and haemoglobin.)\n\nHence the CdS sol is negative and the $\\ce{TiO2}$ sol is positive — option (4).",
+   "commonMistakes": "Assuming both sols carry the same sign of charge just because both are inorganic 'metal' sols; the sign depends on which ion — S²⁻ versus H⁺ — is preferentially adsorbed.",
+   "alternativeMethod": null,
+   "verification": "CdS → –ve, TiO₂ → +ve is 'negative and positive' — option (4), matching the printed key 42.[4].",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2021 (2021-03-18 Evening), Q.12"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ21-0318-E-C-15",
+  "subjectKey": "chemistry",
+  "chapterKey": "chemistry:chemistry-in-everyday-life",
+  "type": "mcq_single",
+  "text": "Match List-I with List-II :\n\n| List-I | List-II |\n|---|---|\n| (A) Be | (i) Treatment of cancer |\n| (B) Mg | (ii) Extraction of metals |\n| (C) Ca | (iii) Incendiary bombs and signals |\n| (D) Ra | (iv) Windows of X-ray tubes |\n|  | (v) Bearings for motor engines |\n\nChoose the most appropriate answer from the options given below :",
+  "options": [
+   "A-iv, B-iii, C-i, D-ii",
+   "A-iv, B-iii, C-ii, D-i",
+   "A-iii, B-iv, C-v, D-ii",
+   "A-iii, B-iv, C-ii, D-v"
+  ],
+  "correctOptions": [
+   1
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2021,
+  "sourceDate": "2021-03-18 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 15,
+  "sourceReference": "JEE Main 2021 official paper — 2021-03-18 Evening shift, Q.15 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Characteristic uses of the alkaline-earth metals : Be — X-ray tube windows (transparent to X-rays); Mg — incendiary bombs, flares and signals; Ca — reducing agent in the extraction of metals; Ra — treatment of cancer.",
+   "formulas": [],
+   "body": "Step 1 — (A) Be : beryllium metal is transparent to X-rays, so thin Be sheets are used for the windows of X-ray tubes → (iv).\n\nStep 2 — (B) Mg : magnesium burns in air with a dazzling white light, so it is used in incendiary bombs, flares, fireworks and signals → (iii).\n\nStep 3 — (C) Ca : calcium is a strong reducing agent (its oxide $\\ce{CaO}$ is extremely stable), so it is used as a reducing agent in the extraction of metals → (ii).\n\nStep 4 — (D) Ra : radium is radioactive, and its radiation destroys malignant cells, so radium is used in the treatment of cancer → (i).\n\nStep 5 — Item (v) 'Bearings for motor engines' is the extra entry of List-II left unmatched.\n\nHence the correct matching is A-iv, B-iii, C-ii, D-i — option (2).",
+   "commonMistakes": "Pairing Ca or Be with 'treatment of cancer' — only radium (radioactive) is used in radiotherapy, while calcium plays a metallurgical role as a reducing agent in the extraction of metals.",
+   "alternativeMethod": null,
+   "verification": "Be → X-ray tube windows, Mg → incendiary bombs and signals, Ca → extraction of metals, Ra → treatment of cancer gives A-iv, B-iii, C-ii, D-i — option (2), matching the printed key 45.[2].",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2021 (2021-03-18 Evening), Q.15"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ21-0318-E-C-16",
+  "subjectKey": "chemistry",
+  "chapterKey": "chemistry:basic-principles-of-organic-chemistry",
+  "type": "mcq_single",
+  "text": "Given below are two statements :\nStatement I : $\\ce{C2H5OH}$ and AgCN both can generate nucleophile.\nStatement II : KCN and AgCN both will generate nitrile nucleophile with all reaction conditions.\nChoose the most appropriate option :",
+  "options": [
+   "Statement I is true but Statement II is false",
+   "Both Statement I and Statement II are true",
+   "Statement I is false but Statement II is true",
+   "Both Statement I and Statement II are false"
+  ],
+  "correctOptions": [
+   0
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2021,
+  "sourceDate": "2021-03-18 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 16,
+  "sourceReference": "JEE Main 2021 official paper — 2021-03-18 Evening shift, Q.16 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "KCN is ionic and furnishes free $\\ce{CN-}$, which attacks alkyl halides through the carbon end to give nitriles ($\\ce{R-CN}$); covalent AgCN delivers the nucleophile through the nitrogen end, giving isocyanides ($\\ce{R-NC}$). Alcohols generate alkoxide ($\\ce{RO-}$) nucleophiles with active metals.",
+   "formulas": [
+    "\\ce{R-X + KCN -> R-CN + KX}",
+    "\\ce{R-X + AgCN -> R-NC + AgX}"
+   ],
+   "body": "Step 1 — Ethanol as a nucleophile source : with active metals such as sodium (or with strong base) ethanol furnishes the ethoxide ion, a strong nucleophile :\n$$\\ce{2C2H5OH + 2Na -> 2C2H5O- Na+ + H2}$$\nSo $\\ce{C2H5OH}$ can generate a nucleophile.\n\nStep 2 — AgCN as a nucleophile source : silver cyanide is covalent (Ag–CN); with alkyl halides the attack occurs through the nitrogen end of the ambident cyanide group, so AgCN generates the isocyanide nucleophile :\n$$\\ce{R-X + AgCN -> R-NC + AgX}$$\nSo AgCN can also generate a nucleophile.\n⇒ Statement I is TRUE.\n\nStep 3 — Testing Statement II : KCN is ionic ($\\ce{K+ CN-}$), so the free cyanide ion attacks through the carbon end and gives nitriles $\\ce{R-CN}$. But AgCN gives isocyanides $\\ce{R-NC}$, not nitriles. Therefore KCN and AgCN do NOT both generate the nitrile nucleophile under all reaction conditions.\n⇒ Statement II is FALSE.\n\nHence Statement I is true but Statement II is false — option (1).",
+   "commonMistakes": "Treating AgCN like KCN because both contain the CN group : AgCN is covalent and attacks through nitrogen, so it gives isocyanides (R–NC) and never nitriles under ordinary conditions.",
+   "alternativeMethod": null,
+   "verification": "Statement I true (ethoxide from ethanol; N-attack from AgCN) and Statement II false (AgCN → R–NC, not R–CN) give option (1), matching the printed key 46.[1].",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2021 (2021-03-18 Evening), Q.16"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ21-0318-E-C-17",
+  "subjectKey": "chemistry",
+  "chapterKey": "chemistry:atomic-structure",
+  "type": "mcq_single",
+  "text": "Given below are two statements :\nStatement I : Non-biodegradable wastes are generated by the thermal power plants.\nStatement II : Bio-degradable detergents lead to eutrophication.\nIn the light of the above statements, choose the most appropriate answer from the option given below :",
+  "options": [
+   "Both Statement I and Statement II are false",
+   "Statement I is true but Statement II is false",
+   "Statement I is false but Statement II is true",
+   "Both Statement I and Statement II are true"
+  ],
+  "correctOptions": [
+   3
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2021,
+  "sourceDate": "2021-03-18 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 17,
+  "sourceReference": "JEE Main 2021 official paper — 2021-03-18 Evening shift, Q.17 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Coal-fired thermal power plants generate fly ash (a non-biodegradable waste); detergent residues add nutrients (phosphates) to water bodies, causing algal blooms — eutrophication — which deplete the dissolved oxygen and kill aquatic life.",
+   "formulas": [],
+   "body": "Step 1 — Statement I : thermal power plants burn coal, and the residue left behind is fly ash (and slag). These inorganic wastes cannot be decomposed by micro-organisms, i.e. they are non-biodegradable. ⇒ Statement I is TRUE.\n\nStep 2 — Statement II : detergents (including biodegradable ones) carry phosphate and other nutrient additives. When their residues enter lakes and rivers they fertilise the water, so algae and hydrophytes grow explosively (algal bloom). When this biomass decays, the dissolved oxygen of the water is consumed and fish and other aquatic animals die of oxygen starvation — this process is eutrophication. ⇒ Statement II is TRUE.\n\nStep 3 — Both statements are true — option (4).",
+   "commonMistakes": "Marking Statement II false on the belief that only non-biodegradable detergents pollute water; even biodegradable detergents contribute nutrients that trigger eutrophication.",
+   "alternativeMethod": null,
+   "verification": "Fly ash (non-biodegradable waste of thermal power plants) and nutrient-driven eutrophication make both statements true — option (4), matching the printed key 47.[4].",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2021 (2021-03-18 Evening), Q.17"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ21-0318-E-C-18",
+  "subjectKey": "chemistry",
+  "chapterKey": "chemistry:some-basic-concepts",
+  "type": "mcq_single",
+  "text": "Match List-I with List-II :\n\n| List-I | List-II |\n|---|---|\n| (A) Mercury | (i) Vapour phase refining |\n| (B) Copper | (ii) Distillation refining |\n| (C) Silicon | (iii) Electrolytic refining |\n| (D) Nickel | (iv) Zone refining |\n\nChoose the most appropriate answer from the options given below :",
+  "options": [
+   "A-i, B-iv, C-ii, D-iii",
+   "A-ii, B-iii, C-i, D-iv",
+   "A-ii, B-iii, C-iv, D-i",
+   "A-ii, B-iv, C-iii, D-i"
+  ],
+  "correctOptions": [
+   2
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2021,
+  "sourceDate": "2021-03-18 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 18,
+  "sourceReference": "JEE Main 2021 official paper — 2021-03-18 Evening shift, Q.18 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Each refining method suits the metal's properties : volatile mercury is refined by distillation; copper by electrolysis; semiconductor-grade silicon by zone refining; nickel by the Mond (vapour phase) process through volatile $\\ce{Ni(CO)4}$.",
+   "formulas": [
+    "\\ce{Ni + 4CO ->[330-350 K] Ni(CO)4 ->[450-470 K] Ni + 4CO}"
+   ],
+   "body": "Step 1 — (A) Mercury : a low-boiling metal (b.p. 357 °C). It is volatilised and condensed away from the non-volatile impurities → Distillation refining → A-ii.\n\nStep 2 — (B) Copper : refined by electrolysis — a thick impure Cu rod as the anode, a strip of pure Cu as the cathode, and acidified $\\ce{CuSO4}$ solution as the electrolyte; copper dissolves at the anode and pure copper deposits on the cathode → B-iii.\n\nStep 3 — (C) Silicon : semiconductor-grade silicon is purified by zone refining — a movable heater melts a narrow zone of the rod; the impurities are more soluble in the melt and are swept along to one end, which is cut off and discarded → C-iv.\n\nStep 4 — (D) Nickel : refined by vapour phase (Mond) process — impure nickel reacts with $\\ce{CO}$ at 330–350 K to give volatile nickel tetracarbonyl, which decomposes on heating to 450–470 K, depositing pure nickel :\n$$\\ce{Ni + 4CO ->[330-350 K] Ni(CO)4 ->[450-470 K] Ni + 4CO}$$\n→ D-i.\n\nHence the matching is A-ii, B-iii, C-iv, D-i — option (3).",
+   "commonMistakes": "Swapping zone refining (used for silicon) with vapour phase refining (used for nickel) — the Mond process is specific to nickel, while zone refining yields ultrapure Si (and Ge) for semiconductors.",
+   "alternativeMethod": null,
+   "verification": "Hg → distillation (ii), Cu → electrolytic (iii), Si → zone refining (iv), Ni → vapour phase (i) gives A-ii, B-iii, C-iv, D-i — option (3), matching the printed key 48.[3].",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2021 (2021-03-18 Evening), Q.18"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ21-0318-E-C-19",
+  "subjectKey": "chemistry",
+  "chapterKey": "chemistry:chemical-bonding",
+  "type": "mcq_single",
+  "text": "In the following molecules, hybridisation of carbon a, b and c respectively are :",
+  "options": [
+   "$sp^{3}, sp, sp$",
+   "$sp^{3}, sp^{2}, sp$",
+   "$sp^{3}, sp^{2}, sp^{2}$",
+   "$sp^{3}, sp, sp^{2}$"
+  ],
+  "correctOptions": [
+   2
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2021,
+  "sourceDate": "2021-03-18 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 19,
+  "sourceReference": "JEE Main 2021 official paper — 2021-03-18 Evening shift, Q.19 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2021/PYQ21-0318-E-C-19-fq1.webp",
+    "altText": "Structure of the given molecule drawn with labelled atoms : CH₃–CH=CH–OH (an enol), in which the carbon of the CH₃ group is labelled a, the doubly-bonded carbon adjacent to it is l",
+    "kind": "question",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "Hybridisation of an atom is given by the number of σ bonds plus lone pairs to be accommodated in hybrid orbitals : a saturated carbon (4 σ bonds) is sp³, while each carbon of a C=C double bond (3 σ bonds + 1 π bond) is sp² — the π bond uses the unhybridised p orbital.",
+   "formulas": [
+    "\\text{number of hybrid orbitals} = (\\text{number of } \\sigma \\text{ bonds}) + (\\text{number of lone pairs})"
+   ],
+   "body": "The molecule is $\\ce{H3C-CH=CH-OH}$ with the carbons labelled a (the $\\ce{CH3}$ carbon), b and c (the two doubly-bonded carbons, c carrying the $\\ce{-OH}$ group).\n\nStep 1 — Carbon a ($\\ce{CH3}$ carbon) : it forms four σ bonds (three C–H bonds and one C–C bond) → 4 hybrid orbitals → hybridisation $sp^{3}$.\n\nStep 2 — Carbon b (first carbon of the C = C unit) : it forms three σ bonds (one C–C σ bond, one C–H bond and the σ component of the C = C bond) plus one π bond → 3 hybrid orbitals → hybridisation $sp^{2}$. The π bond is formed by the unhybridised p orbital, which is not counted for hybridisation.\n\nStep 3 — Carbon c (second carbon of the C = C unit, bearing $\\ce{-OH}$) : it forms three σ bonds (the σ component of C = C, one C–H bond and one C–O bond) plus one π bond → 3 hybrid orbitals → hybridisation $sp^{2}$.\n\nHence the hybridisations of carbons a, b and c are $sp^{3}, sp^{2}, sp^{2}$ respectively — option (3).",
+   "commonMistakes": "Counting the π bond as a hybrid orbital (which would wrongly give sp for the doubly-bonded carbons), or labelling the oxygen instead of carbon c as the third atom.",
+   "alternativeMethod": null,
+   "verification": "$\\ce{CH3}$ (a)–CH (b)=CH (c)–OH ⇒ $sp^{3}, sp^{2}, sp^{2}$ — option (3), matching the printed key 49.[3].",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2021 (2021-03-18 Evening), Q.19"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ21-0318-E-C-20",
+  "subjectKey": "chemistry",
+  "chapterKey": "chemistry:atomic-structure",
+  "type": "mcq_single",
+  "text": "A hard substance melts at high temperature and is an insulator in both solid and in molten state. This solid is most likely to be a / an :",
+  "options": [
+   "Ionic solid",
+   "Molecular solid",
+   "Metallic solid",
+   "Covalent solid"
+  ],
+  "correctOptions": [
+   3
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2021,
+  "sourceDate": "2021-03-18 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 20,
+  "sourceReference": "JEE Main 2021 official paper — 2021-03-18 Evening shift, Q.20 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Covalent (network) solids — quartz ($\\ce{SiO2}$), $\\ce{SiC}$, C (diamond), Si, Ge — are giant molecules in which atoms are linked throughout the crystal by strong directional covalent bonds : they are very hard, melt only at very high temperature, and having neither free electrons nor mobile ions they are insulators in the solid and molten states.",
+   "formulas": [],
+   "body": "Step 1 — Ionic solids : hard and high-melting, but in the molten (or aqueous) state their ions become mobile, so they conduct electricity. They are insulators only in the solid state → does not fit.\n\nStep 2 — Molecular solids : soft and low-melting, because their particles are held only by weak van der Waals / hydrogen-bond forces → does not fit 'hard, high melting'.\n\nStep 3 — Metallic solids : good conductors of heat and electricity in both the solid and molten states because of free electrons → does not fit.\n\nStep 4 — Covalent (network) solids : the atoms are joined by strong covalent bonds into a giant three-dimensional network (e.g. $\\ce{SiO2}$ quartz, $\\ce{SiC}$, diamond, Si, Ge). They are very hard, melt only at very high temperature, and possess no free electrons or mobile ions in any state, so they remain insulators in both the solid and the molten form → fits.\n\nHence the solid is a covalent solid — option (4).",
+   "commonMistakes": "Choosing 'ionic solid' on the strength of 'hard with high melting point' and forgetting that ionic solids do conduct electricity in the molten state.",
+   "alternativeMethod": null,
+   "verification": "Only network covalent solids remain insulators in both solid and molten states — option (4), matching the printed key 50.[4].",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2021 (2021-03-18 Evening), Q.20"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ21-0318-E-C-21",
   "subjectKey": "chemistry",
   "chapterKey": "chemistry:basic-principles-of-organic-chemistry",
   "type": "numerical",
-  "text": "$$\\underset{0.140\\ \\text{g}}{\\text{C}_6\\text{H}_5\\text{COCl}} + \\underset{0.388\\ \\text{g}}{(\\text{C}_6\\text{H}_5)_2\\text{NH}} \\longrightarrow \\underset{0.210\\ \\text{g}}{\\text{C}_6\\text{H}_5\\text{CON}(\\text{C}_6\\text{H}_5)_2} + \\text{HCl}$$\n\nConsider the above reaction. The percentage yield of amide product is _______. (Round off to the Nearest Integer).",
+  "text": "A reaction has a half life of 1 min. The time required for 99.9% completion of the reaction is ______ min. (Round off to the Nearest Integer)\n[Use : $\\ln 2 = 0.69$, $\\ln 10 = 2.3$]",
   "options": [],
   "correctOptions": null,
-  "numericalAnswer": 77.0,
+  "numericalAnswer": 10.0,
   "numericalTolerance": 0,
   "difficulty": "medium",
   "sourceExam": "JEE Main",
   "sourceYear": 2021,
-  "sourceDate": "2021-03-17 14:30",
+  "sourceDate": "2021-03-18 14:30",
   "sourceShift": "Evening",
-  "sourceQuestionNumber": 30,
-  "sourceReference": "JEE Main 2021 official paper — 2021-03-17 Evening shift, Q.30 (original PDF)",
-  "tags": [],
-  "images": [
-   {
-    "url": "/pyq/2021/PYQ21-0317-E-C-30-fq1.webp",
-    "altText": "Reaction scheme: benzoyl chloride (labelled 0.140 g) reacting with diphenylamine (labelled 0.388 g) to give the amide product N,N-diphenylbenzamide (labelled 0.210 g) and HCl",
-    "kind": "question",
-    "isOriginalExamImage": true
-   },
-   {
-    "url": "/pyq/2021/PYQ21-0317-E-C-30-fs1.webp",
-    "altText": "Solution scheme annotated with molar masses: benzoyl chloride (1 mole = 140.5 g) + diphenylamine (1 mole = 169 g) → amide product (1 mole = 273 g) + HCl",
-    "kind": "solution",
-    "isOriginalExamImage": true
-   },
-   {
-    "url": "/pyq/2021/PYQ21-0317-E-C-30-fs2.webp",
-    "altText": "Alternative (OR) scheme: Ph–COCl (0.140 g) + (C6H5)2NH (0.388 g, excess) → amide product (0.210 g)",
-    "kind": "solution",
-    "isOriginalExamImage": true
-   }
-  ],
-  "solution": {
-   "keyConcept": "The theoretical yield of a product is fixed by the limiting reagent; percentage yield = (actual mass obtained / theoretical mass) × 100. Here benzoyl chloride reacts 1:1 with diphenylamine and is the limiting reagent.",
-   "formulas": [
-    "\\%\\ \\text{yield} = \\frac{\\text{actual mass of product}}{\\text{theoretical mass of product}} \\times 100",
-    "n = \\frac{m}{M}"
-   ],
-   "body": "Step 1 — Balanced reaction and molar masses :\n$$\\text{C}_6\\text{H}_5\\text{COCl} + (\\text{C}_6\\text{H}_5)_2\\text{NH} \\rightarrow \\text{C}_6\\text{H}_5\\text{CON}(\\text{C}_6\\text{H}_5)_2 + \\text{HCl}$$\nThe reaction is $1 : 1 : 1 : 1$ with molar masses : benzoyl chloride $= 140.5\\ \\text{g mol}^{-1}$, diphenylamine $= 169\\ \\text{g mol}^{-1}$, amide product $= 273\\ \\text{g mol}^{-1}$.\n\nStep 2 — Identify the limiting reagent :\n$$n(\\text{PhCOCl}) = \\frac{0.140}{140.5} \\approx 1.0 \\times 10^{-3}\\ \\text{mol}, \\quad n\\big((\\text{C}_6\\text{H}_5)_2\\text{NH}\\big) = \\frac{0.388}{169} \\approx 2.3 \\times 10^{-3}\\ \\text{mol}$$\nDiphenylamine needed for $0.140$ g of benzoyl chloride :\n$$0.140 \\times \\frac{169}{140.5} = 0.169\\ \\text{g} < 0.388\\ \\text{g}$$\nSo diphenylamine is in excess and benzoyl chloride is the limiting reagent (L.R.).\n\nStep 3 — Theoretical yield of the amide (based on the limiting reagent) :\n$$m_{\\text{theoretical}} = 0.140 \\times \\frac{273}{140.5} = 0.272\\ \\text{g}$$\n\nStep 4 — Percentage yield (actual mass = 0.210 g) :\n$$\\%\\ \\text{yield} = \\frac{\\text{actual mass}}{\\text{theoretical mass}} \\times 100 = \\frac{0.210}{0.272} \\times 100 = 77.2 \\approx 77$$\n\nHence the percentage yield of the amide product is 77.",
-   "commonMistakes": "Using the mass of diphenylamine (0.388 g) as the basis of the theoretical yield, or dividing the actual mass (0.210 g) by the mass of a reactant instead of the theoretical product mass (0.272 g); the 1:1 stoichiometry must be applied through the molar masses.",
-   "alternativeMethod": null,
-   "verification": "0.210/0.272 × 100 = 77.2 → nearest integer 77, matching the printed key 60.[77].",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-03-17 Evening), Q.30"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0318-M-C-02",
-  "subjectKey": "chemistry",
-  "chapterKey": "chemistry:states-of-matter",
-  "type": "mcq_single",
-  "text": "The ionic radius of $\\text{Na}^{+}$ ions is 1.02 Å. The ionic radii (in Å) of $\\text{Mg}^{2+}$ and $\\text{Al}^{3+}$, respectively, are :",
-  "options": [
-   "1.05 and 0.99",
-   "0.72 and 0.54",
-   "0.85 and 0.99",
-   "0.68 and 0.72"
-  ],
-  "correctOptions": [
-   1
-  ],
-  "numericalAnswer": null,
-  "numericalTolerance": null,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-03-18 09:30",
-  "sourceShift": "Morning",
-  "sourceQuestionNumber": 2,
-  "sourceReference": "JEE Main 2021 official paper — 2021-03-18 Morning shift, Q.2 (original PDF)",
+  "sourceQuestionNumber": 21,
+  "sourceReference": "JEE Main 2021 official paper — 2021-03-18 Evening shift, Q.21 (original PDF)",
   "tags": [],
   "images": [],
   "solution": {
-   "keyConcept": "$\\text{Na}^{+}$, $\\text{Mg}^{2+}$ and $\\text{Al}^{3+}$ are isoelectronic (10 electrons each); for isoelectronic species the ionic radius decreases as the nuclear charge increases.",
+   "keyConcept": "For a first-order reaction the time needed for any given fractional completion is a fixed multiple of the half-life; 99.9% completion corresponds to 10 half-lives, since the reactant must fall to 1/1000 of its initial value.",
    "formulas": [
-    "r \\propto \\frac{1}{Z} \\quad (\\text{isoelectronic species})"
+    "k = \\frac{\\ln 2}{t_{1/2}}",
+    "t = \\frac{1}{k}\\ln\\frac{[A]_0}{[A]}"
    ],
-   "body": "Step 1 — Compare the species : $\\text{Na}^{+}$, $\\text{Mg}^{2+}$ and $\\text{Al}^{3+}$ each contain 10 electrons ($1s^{2}\\,2s^{2}\\,2p^{6}$, the neon configuration), so they are isoelectronic.\n\nStep 2 — Trend for isoelectronic ions : the nuclear charges are $Z_{\\text{Na}} = 11 < Z_{\\text{Mg}} = 12 < Z_{\\text{Al}} = 13$. With the same number of electrons held by an increasingly larger nuclear charge, the ionic radius decreases :\n$$r_{\\text{Na}^{+}} > r_{\\text{Mg}^{2+}} > r_{\\text{Al}^{3+}}$$\n\nStep 3 — Apply the given value : with $r(\\text{Na}^{+}) = 1.02$ Å, both $r(\\text{Mg}^{2+})$ and $r(\\text{Al}^{3+})$ must be smaller than 1.02 Å, and $r(\\text{Al}^{3+})$ must be smaller still than $r(\\text{Mg}^{2+})$. The only option satisfying this order is\n$$r(\\text{Mg}^{2+}) = 0.72\\ \\text{Å}, \\quad r(\\text{Al}^{3+}) = 0.54\\ \\text{Å}$$\n\nHence option (2) is correct.",
-   "commonMistakes": "Choosing option (4) (0.68 and 0.72), which reverses the $\\text{Mg}^{2+}$/$\\text{Al}^{3+}$ order, or option (1) (1.05 and 0.99), which gives radii larger than $\\text{Na}^{+}$ — forgetting that for isoelectronic species the radius falls as nuclear charge (and positive charge on the ion) rises.",
+   "body": "The reaction is treated as first order (its completion time is fixed by the half-life alone).\n\nRate constant from the half-life:\n$$k = \\frac{\\ln 2}{t_{1/2}} = \\frac{0.69}{1\\ \\text{min}} = 0.69\\ \\text{min}^{-1}$$\n\n99.9% completion means only 0.1% of the reactant is left:\n$$\\frac{[A]}{[A]_0} = \\frac{0.1}{100} = \\frac{1}{1000}$$\n\nFirst-order integrated rate law:\n$$t = \\frac{1}{k}\\ln\\frac{[A]_0}{[A]} = \\frac{\\ln 1000}{k} = \\frac{3\\ln 10}{0.69}\\ \\text{min} = \\frac{3 \\times 2.3}{0.69}\\ \\text{min} = 10\\ \\text{min}$$\n\nEquivalently, $t = \\frac{\\ln 1000}{\\ln 2} \\times t_{50\\%} = 10 \\times t_{1/2} = 10 \\times 1\\ \\text{min} = 10$ min, because $2^{10} = 1024 \\approx 1000$.\n\nFinal answer : 10 min.",
+   "commonMistakes": "Assuming 99.9% completion takes only 3 half-lives (3 half-lives give just 87.5% completion); the reactant must fall to 1/1000 of its initial value, which requires 10 half-lives.",
    "alternativeMethod": null,
-   "verification": "0.72 < 1.02 and 0.54 < 0.72, consistent with $\\text{Na}^{+} > \\text{Mg}^{2+} > \\text{Al}^{3+}$ — option (2), matching the printed key.",
+   "verification": "After 10 half-lives the fraction remaining is $2^{-10} = 1/1024 \\approx 0.001$ (0.1%), i.e. 99.9% complete — matches the printed answer 10 min.",
    "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-03-18 Morning), Q.2"
+    "Printed official solution — JEE Main 2021 (2021-03-18 Evening), Q.21"
    ],
    "isAiGenerated": false
   }
  },
  {
-  "publicId": "PYQ21-0318-M-C-04",
-  "subjectKey": "chemistry",
-  "chapterKey": "chemistry:amines",
-  "type": "mcq_single",
-  "text": "Reagent, 1-naphthylamine and sulphanilic acid in acetic acid is used for the detection of :",
-  "options": [
-   "$\\text{N}_2\\text{O}$",
-   "$\\text{NO}_3^{-}$",
-   "$\\text{NO}$",
-   "$\\text{NO}_2^{-}$"
-  ],
-  "correctOptions": [
-   3
-  ],
-  "numericalAnswer": null,
-  "numericalTolerance": null,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-03-18 09:30",
-  "sourceShift": "Morning",
-  "sourceQuestionNumber": 4,
-  "sourceReference": "JEE Main 2021 official paper — 2021-03-18 Morning shift, Q.4 (original PDF)",
-  "tags": [],
-  "images": [
-   {
-    "url": "/pyq/2021/PYQ21-0318-M-C-04-fs1.webp",
-    "altText": "Diazotization scheme: sulphanilic acid solution in acetic acid (NH2, SO3H on the ring) protonated to the ammonium acetate salt and diazotized by HNO2 to the diazotized acid (HO3S–C",
-    "kind": "solution",
-    "isOriginalExamImage": true
-   },
-   {
-    "url": "/pyq/2021/PYQ21-0318-M-C-04-fs2.webp",
-    "altText": "Coupling scheme: the diazotized acid coupling with 1-naphthylamine (drawn with NH2) to give the azo dye with the HO3S–C6H4–N=N–C10H6–NH2 framework",
-    "kind": "solution",
-    "isOriginalExamImage": true
-   }
-  ],
-  "solution": {
-   "keyConcept": "Griess–Ilosvay test: in acetic acid medium the nitrite ion generates $\\text{HNO}_2$, which diazotizes sulphanilic acid; the diazonium (diazo acetate) species then couples with 1-naphthylamine to give a pink/red azo dye. This is a specific test for $\\text{NO}_2^{-}$.",
-   "formulas": [
-    "\\text{NO}_2^{-} + \\text{CH}_3\\text{COOH} \\rightarrow \\text{HNO}_2 + \\text{CH}_3\\text{COO}^{-}",
-    "\\text{ArNH}_2 + \\text{HNO}_2 + 2\\text{H}^{+} \\rightarrow \\text{ArN}_{2}^{+} + 2\\text{H}_2\\text{O}"
-   ],
-   "body": "Step 1 — Generation of nitrous acid in the test medium : in acetic acid solution the nitrite ion produces nitrous acid,\n$$\\text{NO}_2^{-} + \\text{CH}_3\\text{COOH} \\rightarrow \\text{HNO}_2 + \\text{CH}_3\\text{COO}^{-}$$\n\nStep 2 — Diazotization of sulphanilic acid : sulphanilic acid ($\\text{H}_2\\text{N}-\\text{C}_6\\text{H}_4-\\text{SO}_3\\text{H}$) is protonated in the acetic acid medium, and the nitrous acid then diazotizes the aromatic amine, giving the diazonium (diazo acetate) species :\n$$\\text{H}_2\\text{N}-\\text{C}_6\\text{H}_4-\\text{SO}_3\\text{H} + \\text{HNO}_2 \\rightarrow \\text{HO}_3\\text{S}-\\text{C}_6\\text{H}_4-\\text{N}=\\text{N}-\\text{OCOCH}_3 + 2\\text{H}_2\\text{O}$$\n\nStep 3 — Coupling with 1-naphthylamine : the diazotized sulphanilic acid couples with 1-naphthylamine (at its activated position) to form an intensely pink/red azo dye :\n$$\\text{HO}_3\\text{S}-\\text{C}_6\\text{H}_4-\\text{N}=\\text{N}-\\text{OCOCH}_3 + \\text{H}_2\\text{N}-\\text{C}_{10}\\text{H}_7 \\rightarrow \\text{HO}_3\\text{S}-\\text{C}_6\\text{H}_4-\\text{N}=\\text{N}-\\text{C}_{10}\\text{H}_6-\\text{NH}_2$$\n\nStep 4 — Conclusion : the pink/red azo colouration is produced only by $\\text{NO}_2^{-}$ (nitrite), so the reagent — 1-naphthylamine and sulphanilic acid in acetic acid — is used for the detection of $\\text{NO}_2^{-}$, i.e. option (4).",
-   "commonMistakes": "Confusing nitrate ($\\text{NO}_3^{-}$) with nitrite ($\\text{NO}_2^{-}$): only the $\\text{HNO}_2$ produced from nitrite can diazotize sulphanilic acid under these mild acetic-acid conditions, so nitrate does not give the colour.",
-   "alternativeMethod": null,
-   "verification": "The sulphanilic acid/1-naphthylamine (Griess) reagent is the standard nitrite test reagent → $\\text{NO}_2^{-}$, option (4), matching the printed key 34.[4].",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-03-18 Morning), Q.4"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0318-M-C-05",
-  "subjectKey": "chemistry",
-  "chapterKey": "chemistry:states-of-matter",
-  "type": "mcq_single",
-  "text": "A non-reducing sugar \"A\" hydrolyses to give two reducing mono saccharides. Sugar A is :",
-  "options": [
-   "Fructose",
-   "Galactose",
-   "Glucose",
-   "Sucrose"
-  ],
-  "correctOptions": [
-   3
-  ],
-  "numericalAnswer": null,
-  "numericalTolerance": null,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-03-18 09:30",
-  "sourceShift": "Morning",
-  "sourceQuestionNumber": 5,
-  "sourceReference": "JEE Main 2021 official paper — 2021-03-18 Morning shift, Q.5 (original PDF)",
-  "tags": [],
-  "images": [],
-  "solution": {
-   "keyConcept": "A non-reducing sugar has both anomeric carbons locked in the glycosidic bond (no free hemiacetal/hemiketal group); hydrolysis frees the anomeric centres and gives reducing monosaccharides. Sucrose (α-D-glucose linked to β-D-fructose) is the classic example.",
-   "formulas": [
-    "\\text{C}_{12}\\text{H}_{22}\\text{O}_{11} + \\text{H}_2\\text{O} \\rightarrow \\text{C}_6\\text{H}_{12}\\text{O}_6 + \\text{C}_6\\text{H}_{12}\\text{O}_6"
-   ],
-   "body": "Step 1 — Criterion for a non-reducing sugar : a sugar is non-reducing when it has no free anomeric carbon (no hemiacetal/hemiketal –OH), so it cannot open to an aldehyde/ketone form and cannot reduce Tollens' or Fehling's reagent. This happens in disaccharides whose glycosidic bond involves the anomeric carbons of both monosaccharide units.\n\nStep 2 — Apply to sucrose : in sucrose the glycosidic linkage is between C1 of $\\alpha$-D-glucose and C2 of $\\beta$-D-fructose, i.e. both anomeric carbons are used up in the linkage. Hence sucrose is a non-reducing sugar.\n\nStep 3 — Hydrolysis of sucrose :\n$$\\underset{\\text{(Non reducing sugar)}}{\\text{Sucrose}} + \\text{H}_2\\text{O} \\rightarrow \\underset{\\text{(Reducing sugar)}}{\\text{glucose}} + \\underset{\\text{(Reducing sugar)}}{\\text{Fructose}}$$\nBoth products are monosaccharides with a free anomeric carbon, so both are reducing sugars (the equimolar mixture is invert sugar).\n\nStep 4 — Check the other options : fructose, galactose and glucose are themselves reducing monosaccharides — they cannot be the non-reducing sugar 'A'. Hence sugar A is sucrose, option (4).",
-   "commonMistakes": "Choosing a monosaccharide (glucose/fructose/galactose) — these are already reducing sugars and cannot themselves hydrolyse into two monosaccharides; only the disaccharide sucrose fits both conditions.",
-   "alternativeMethod": null,
-   "verification": "Sucrose + H2O → glucose + fructose (two reducing monosaccharides) — matches option (4) and the printed key 35.[4].",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-03-18 Morning), Q.5"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0318-M-C-06",
-  "subjectKey": "chemistry",
-  "chapterKey": "chemistry:chemistry-in-everyday-life",
-  "type": "mcq_single",
-  "text": "Match the List-I with List-II :\n\n| List-I (Class of Drug) | List-II (Example) |\n|---|---|\n| (a) Antacid | (i) Novestrol |\n| (b) Artificial sweetener | (ii) Cimetidine |\n| (c) Antifertility | (iii) Valium |\n| (d) Tranquilizers | (iv) Alitame |",
-  "options": [
-   "(a) – (ii), (b) – (iv), (c) – (i), (d) – (iii)",
-   "(a) – (iv), (b) – (i), (c) – (ii), (d) – (iii)",
-   "(a) – (iv), (b) – (iii), (c) – (i), (d) – (ii)",
-   "(a) – (ii), (b) – (iv), (c) – (iii), (d) – (i)"
-  ],
-  "correctOptions": [
-   0
-  ],
-  "numericalAnswer": null,
-  "numericalTolerance": null,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-03-18 09:30",
-  "sourceShift": "Morning",
-  "sourceQuestionNumber": 6,
-  "sourceReference": "JEE Main 2021 official paper — 2021-03-18 Morning shift, Q.6 (original PDF)",
-  "tags": [],
-  "images": [],
-  "solution": {
-   "keyConcept": "Classification of common drugs with their standard examples: antacid — cimetidine; artificial sweetener — alitame; antifertility — novestrol; tranquilizer — valium.",
-   "formulas": [],
-   "body": "Step 1 — Match each class with its example :\n(a) Antacid : cimetidine is a histamine $\\text{H}_2$-receptor antagonist that suppresses gastric acid secretion and is used as an antacid → (a) – (ii).\n(b) Artificial sweetener : alitame is a high-intensity artificial sweetener → (b) – (iv).\n(c) Antifertility : novestrol is used as an antifertility (oral contraceptive) drug → (c) – (i).\n(d) Tranquilizers : valium (diazepam) is a tranquilizer → (d) – (iii).\n\nStep 2 — Pick the option carrying this combination : (a) – (ii), (b) – (iv), (c) – (i), (d) – (iii), which is option (1).",
-   "commonMistakes": "Swapping cimetidine (antacid) with novestrol (antifertility), or pairing valium with the sweetener class instead of tranquilizers — these two pairs are the ones usually interchanged.",
-   "alternativeMethod": null,
-   "verification": "(a)–(ii), (b)–(iv), (c)–(i), (d)–(iii) equals option (1), matching the printed key 36.[1].",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-03-18 Morning), Q.6"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0318-M-C-08",
-  "subjectKey": "chemistry",
-  "chapterKey": "chemistry:s-block-elements",
-  "type": "mcq_single",
-  "text": "Match List-I with List-II :\n\n| List-I | List-II |\n|---|---|\n| (a) Chlorophyll | (i) Ruthenium |\n| (b) Vitamin-B12 | (ii) Platinum |\n| (c) Anticancer drug | (iii) Cobalt |\n| (d) Grubbs catalyst | (iv) Magnesium |\n\nChoose the correct answer from the options given below :",
-  "options": [
-   "a-iii, b-ii, c-iv, d-i",
-   "a-iv, b-iii, c-ii, d-i",
-   "a-iv, b-iii, c-i, d-ii",
-   "a-iv, b-ii, c-iii, d-i"
-  ],
-  "correctOptions": [
-   1
-  ],
-  "numericalAnswer": null,
-  "numericalTolerance": null,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-03-18 09:30",
-  "sourceShift": "Morning",
-  "sourceQuestionNumber": 8,
-  "sourceReference": "JEE Main 2021 official paper — 2021-03-18 Morning shift, Q.8 (original PDF)",
-  "tags": [],
-  "images": [],
-  "solution": {
-   "keyConcept": "Important coordination compounds and their central metal ions: chlorophyll — magnesium; vitamin B12 (cyanocobalamin) — cobalt; the anticancer drug cisplatin — platinum; Grubbs catalyst (olefin metathesis) — ruthenium.",
-   "formulas": [
-    "\\text{cis-}[\\text{Pt}(\\text{NH}_3)_2\\text{Cl}_2]"
-   ],
-   "body": "Step 1 — Chlorophyll : the green photosynthetic pigment chlorophyll has $\\text{Mg}^{2+}$ at the centre of a chlorin (porphyrin-type) ring → (a) – (iv).\n\nStep 2 — Vitamin B12 : vitamin B12 (cyanocobalamin) contains a cobalt ion coordinated in a corrin ring → (b) – (iii).\n\nStep 3 — Anticancer drug : cisplatin, $\\text{cis-}[\\text{Pt}(\\text{NH}_3)_2\\text{Cl}_2]$, the well-known anticancer drug, is a coordination compound of platinum → (c) – (ii).\n\nStep 4 — Grubbs catalyst : the Grubbs catalyst used for olefin metathesis is a ruthenium carbene complex → (d) – (i).\n\nHence the correct match is a-iv, b-iii, c-ii, d-i, i.e. option (2).",
-   "commonMistakes": "Interchanging the platinum and ruthenium entries (the anticancer drug is the Pt compound cisplatin, while Grubbs catalyst is Ru), or assigning cobalt to chlorophyll instead of to vitamin B12.",
-   "alternativeMethod": null,
-   "verification": "a-iv, b-iii, c-ii, d-i = option (2), matching the printed key 38.[2].",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-03-18 Morning), Q.8"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0318-M-C-09",
-  "subjectKey": "chemistry",
-  "chapterKey": "chemistry:s-block-elements",
-  "type": "mcq_single",
-  "text": "Match List-I with List-II :\n\n| List-I (Chemicals) | List-II (Use / Preparation / Constituent) |\n|---|---|\n| (a) Alcoholic potassium hydroxide | (i) Electrodes in batteries |\n| (b) $\\text{Pd}/\\text{BaSO}_4$ | (ii) Obtained by addition reaction |\n| (c) BHC (Benzene hexachloride) | (iii) Used for β-elimination reaction |\n| (d) Polyacetylene | (iv) Lindlar's catalyst |\n\nChoose the most appropriate match :",
-  "options": [
-   "a-ii, b-i, c-iv, d-iii",
-   "a-iii, b-iv, c-ii, d-i",
-   "a-iii, b-i, c-iv, d-ii",
-   "a-ii, b-iv, c-i, d-iii"
-  ],
-  "correctOptions": [
-   1
-  ],
-  "numericalAnswer": null,
-  "numericalTolerance": null,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-03-18 09:30",
-  "sourceShift": "Morning",
-  "sourceQuestionNumber": 9,
-  "sourceReference": "JEE Main 2021 official paper — 2021-03-18 Morning shift, Q.9 (original PDF)",
-  "tags": [],
-  "images": [],
-  "solution": {
-   "keyConcept": "Named reagents/materials with their characteristic roles: alcoholic KOH — β-elimination (dehydrohalogenation); Pd/BaSO4 — Lindlar's catalyst; BHC — addition product of chlorine with benzene; polyacetylene — conducting polymer used for battery electrodes.",
-   "formulas": [
-    "\\text{C}_6\\text{H}_6 + 3\\text{Cl}_2 \\xrightarrow{\\text{UV light}} \\text{C}_6\\text{H}_6\\text{Cl}_6 \\ (\\text{BHC})"
-   ],
-   "body": "Step 1 — (a) Alcoholic potassium hydroxide : with an alkyl halide, alcoholic KOH removes HX by β-elimination (dehydrohalogenation) to give an alkene → (a) – (iii).\n\nStep 2 — (b) Pd/BaSO4 : palladium supported on barium sulphate (a poisoned catalyst) is Lindlar's catalyst, used for partial hydrogenation of alkynes to cis-alkenes → (b) – (iv).\n\nStep 3 — (c) BHC (benzene hexachloride) : $\\text{C}_6\\text{H}_6\\text{Cl}_6$ is obtained by the addition reaction of chlorine to benzene under UV light (in the dark/sunlight conditions of the electrophilic/radical addition) → (c) – (ii).\n\nStep 4 — (d) Polyacetylene : the conducting polymer polyacetylene is used as electrode material in batteries → (d) – (i).\n\nHence the most appropriate match is a-iii, b-iv, c-ii, d-i, i.e. option (2).",
-   "commonMistakes": "Confusing alcoholic KOH (β-elimination) with aqueous KOH (substitution/hydrolysis), and swapping BHC with polyacetylene — BHC is the addition product of $\\text{Cl}_2$ and benzene, while polyacetylene is the conducting polymer used in battery electrodes.",
-   "alternativeMethod": null,
-   "verification": "a-iii, b-iv, c-ii, d-i = option (2), matching the printed key 39.[2].",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-03-18 Morning), Q.9"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0318-M-C-10",
-  "subjectKey": "chemistry",
-  "chapterKey": "chemistry:states-of-matter",
-  "type": "mcq_single",
-  "text": "The statements that are TRUE :\n(A) Methane leads to both global warming and photochemical smog\n(B) Methane is generated from paddy fields\n(C) Methane is a stronger global warming gas than $\\text{CO}_2$\n(D) Methane is a part of reducing smog\n\nChoose the most appropriate answer from the options given below :",
-  "options": [
-   ", (B), (C) only",
-   "and (B) only",
-   ", (C), (D) only",
-   ", (B), (D) only"
-  ],
-  "correctOptions": [
-   0
-  ],
-  "numericalAnswer": null,
-  "numericalTolerance": null,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-03-18 09:30",
-  "sourceShift": "Morning",
-  "sourceQuestionNumber": 10,
-  "sourceReference": "JEE Main 2021 official paper — 2021-03-18 Morning shift, Q.10 (original PDF)",
-  "tags": [],
-  "images": [],
-  "solution": {
-   "keyConcept": "Methane is a greenhouse gas with a much higher per-molecule global warming potential than CO2; it is emitted in large amounts from paddy fields (rice cultivation) and participates in photochemical (oxidizing) smog, not reducing smog.",
-   "formulas": [
-    "\\text{GWP}(\\text{CH}_4) \\approx 25 \\times \\text{GWP}(\\text{CO}_2)"
-   ],
-   "body": "Check each statement.\n\nStatement (A) : Methane is a greenhouse gas — it absorbs infrared radiation and contributes to global warming. It is also a hydrocarbon (VOC) that takes part, along with $\\text{NO}_x$ and sunlight, in the chemistry of photochemical (oxidizing) smog. Hence (A) is TRUE.\n\nStatement (B) : Waterlogged paddy fields provide anaerobic conditions in which methanogenic bacteria decompose organic matter and generate methane; rice cultivation is a major natural–anthropogenic source of $\\text{CH}_4$. Hence (B) is TRUE.\n\nStatement (C) : Per molecule, $\\text{CH}_4$ has a global warming potential roughly 25 times that of $\\text{CO}_2$. Also, $\\text{CO}_2$ is continuously removed from the air by photosynthesis (and by rain/ocean uptake leading to acid formation), while no comparable sink activity exists for methane. Hence methane is a stronger global warming gas than $\\text{CO}_2$, and (C) is TRUE.\n\nStatement (D) : Reducing smog (London-type smog) consists of $\\text{SO}_2$, CO and smoke/particulate matter. Methane is associated with photochemical smog, not reducing smog. Hence (D) is FALSE.\n\nTherefore (A), (B) and (C) only are true, i.e. option (1).",
-   "commonMistakes": "Treating methane as a component of reducing smog (it belongs to photochemical-smog chemistry), or assuming CO2 is the stronger greenhouse gas per molecule.",
-   "alternativeMethod": null,
-   "verification": "(A), (B), (C) true and (D) false corresponds exactly to option (1), matching the printed key 40.[1].",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-03-18 Morning), Q.10"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0318-M-C-11",
-  "subjectKey": "chemistry",
-  "chapterKey": "chemistry:chemistry-in-everyday-life",
-  "type": "mcq_single",
-  "text": "Match List-I with List-II\n\n| List-I | List-II |\n|---|---|\n| (a) $\\text{Ca(OCl)}_2$ | (i) Antacid |\n| (b) $\\text{CaSO}_4 \\cdot \\frac{1}{2}\\text{H}_2\\text{O}$ | (ii) Cement |\n| (c) CaO | (iii) Bleach |\n| (d) $\\text{CaCO}_3$ | (iv) Plaster of paris |\n\nChoose the most appropriate answer from the options given below :",
-  "options": [
-   "a-i, b-iv, c-iii, d-ii",
-   "a-iii, b-ii, c-iv, d-i",
-   "a-iii, b-iv, c-ii, d-i",
-   "a-iii, b-ii, c-i, d-iv"
-  ],
-  "correctOptions": [
-   2
-  ],
-  "numericalAnswer": null,
-  "numericalTolerance": null,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-03-18 09:30",
-  "sourceShift": "Morning",
-  "sourceQuestionNumber": 11,
-  "sourceReference": "JEE Main 2021 official paper — 2021-03-18 Morning shift, Q.11 (original PDF)",
-  "tags": [],
-  "images": [],
-  "solution": {
-   "keyConcept": "Common calcium compounds and their uses: bleaching powder Ca(OCl)2, plaster of paris CaSO4·½H2O, cement (chief component CaO) and the antacid CaCO3.",
-   "formulas": [
-    "\\text{CaOCl}_2 \\ (\\text{bleaching powder})",
-    "\\text{CaSO}_4 \\cdot \\tfrac{1}{2}\\text{H}_2\\text{O} \\ (\\text{plaster of paris})"
-   ],
-   "body": "Step 1 — (a) $\\text{Ca(OCl)}_2$ (calcium oxychloride, $\\text{CaOCl}_2$) is bleaching powder → (a) – (iii) Bleach.\n\nStep 2 — (b) $\\text{CaSO}_4 \\cdot \\frac{1}{2}\\text{H}_2\\text{O}$ is plaster of paris → (b) – (iv) Plaster of paris.\n\nStep 3 — (c) CaO (quicklime) is the major component of cement → (c) – (ii) Cement.\n\nStep 4 — (d) $\\text{CaCO}_3$ is used as an antacid → (d) – (i) Antacid.\n\nHence the correct matching is a-iii, b-iv, c-ii, d-i, i.e. option (3).",
-   "commonMistakes": "Confusing CaO (a chief constituent of cement) with CaCO3 (the antacid), or pairing Ca(OCl)2 with plaster of paris.",
-   "alternativeMethod": null,
-   "verification": "a-iii, b-iv, c-ii, d-i = option (3), matching the printed key 41.[3].",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-03-18 Morning), Q.11"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0318-M-C-12",
-  "subjectKey": "chemistry",
-  "chapterKey": "chemistry:atomic-structure",
-  "type": "mcq_single",
-  "text": "Compound with molecular formula $\\text{C}_3\\text{H}_6\\text{O}$ can show :",
-  "options": [
-   "Positional isomerism",
-   "Both positional isomerism and metamerism",
-   "Metamerism",
-   "Functional group isomerism"
-  ],
-  "correctOptions": [
-   3
-  ],
-  "numericalAnswer": null,
-  "numericalTolerance": null,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-03-18 09:30",
-  "sourceShift": "Morning",
-  "sourceQuestionNumber": 12,
-  "sourceReference": "JEE Main 2021 official paper — 2021-03-18 Morning shift, Q.12 (original PDF)",
-  "tags": [],
-  "images": [],
-  "solution": {
-   "keyConcept": "C3H6O exists as propanal (aldehyde) and propanone (ketone) — same molecular formula, different functional groups — so the formula shows functional group isomerism.",
-   "formulas": [
-    "\\text{CH}_3\\text{CH}_2\\text{CHO}",
-    "\\text{CH}_3\\text{COCH}_3"
-   ],
-   "body": "Step 1 — Write the carbonyl structures with the formula $\\text{C}_3\\text{H}_6\\text{O}$ (one degree of unsaturation taken as C=O):\n$$\\text{CH}_3\\text{–CH}_2\\text{–CHO} \\quad (\\text{propanal, an aldehyde})$$\n$$\\text{CH}_3\\text{–CO–CH}_3 \\quad (\\text{propanone, a ketone})$$\n\nStep 2 — Propanal and propanone have the same molecular formula but different functional groups (aldehyde vs ketone). Hence $\\text{C}_3\\text{H}_6\\text{O}$ shows functional group isomerism.\n\nStep 3 — Metamerism requires two different alkyl groups on either side of a functional group (e.g. $\\text{R–O–R}'$), which needs more than three carbons; with only 3 carbons the only split about the carbonyl is $\\text{CH}_3$/$\\text{CH}_3$ (propanone), so metamerism is not possible here.\n\nHence the compound shows functional group isomerism, i.e. option (4).",
-   "commonMistakes": "Choosing metamerism (or positional isomerism) — with three carbons it is impossible to place two different alkyl groups around the functional group; the actual pair of isomers, propanal and propanone, differ in the functional group itself.",
-   "alternativeMethod": null,
-   "verification": "Propanal and propanone share $\\text{C}_3\\text{H}_6\\text{O}$ but differ in functional group → functional group isomerism → option (4), matching the printed key 42.[4].",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-03-18 Morning), Q.12"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0318-M-C-14",
-  "subjectKey": "chemistry",
-  "chapterKey": "chemistry:atomic-structure",
-  "type": "mcq_single",
-  "text": "A certain orbital has no angular nodes and two radial nodes. The orbital is :",
-  "options": [
-   "2s",
-   "3s",
-   "3p",
-   "2p"
-  ],
-  "correctOptions": [
-   1
-  ],
-  "numericalAnswer": null,
-  "numericalTolerance": null,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-03-18 09:30",
-  "sourceShift": "Morning",
-  "sourceQuestionNumber": 14,
-  "sourceReference": "JEE Main 2021 official paper — 2021-03-18 Morning shift, Q.14 (original PDF)",
-  "tags": [],
-  "images": [],
-  "solution": {
-   "keyConcept": "For an atomic orbital, the number of angular (planar) nodes equals the azimuthal quantum number l, and the number of radial (spherical) nodes equals n − l − 1.",
-   "formulas": [
-    "\\text{angular nodes} = l",
-    "\\text{radial nodes} = n - l - 1",
-    "\\text{total nodes} = n - 1"
-   ],
-   "body": "Step 1 — Use the angular-node condition. Number of angular nodes $= l = 0$, so the orbital must be an s-orbital ($l = 0$); p-orbitals ($l = 1$) are ruled out.\n\nStep 2 — Use the radial-node condition.\n$$n - l - 1 = 2$$\n$$n - 0 - 1 = 2$$\n$$n = 3$$\n\nStep 3 — With $n = 3$ and $l = 0$ the orbital is $3s$. (Check : total nodes $= n - 1 = 2 = 0$ angular $+ 2$ radial, consistent.)\n\nHence the orbital is $3s$, i.e. option (2).",
-   "commonMistakes": "Swapping the two node-counting formulas (using radial nodes = l), or counting the total nodes ($n - 1 = 2$) as the radial nodes and picking 2s.",
-   "alternativeMethod": null,
-   "verification": "3s has l = 0 → 0 angular nodes, and n − l − 1 = 3 − 0 − 1 = 2 radial nodes — exactly as stated; it is option (2), matching the printed key 44.[2].",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-03-18 Morning), Q.14"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0318-M-C-15",
-  "subjectKey": "chemistry",
-  "chapterKey": "chemistry:states-of-matter",
-  "type": "mcq_single",
-  "text": "Considering the above chemical reaction, identify the product \"X\" :",
-  "options": [
-   "$\\text{CH}_3\\text{O}$–$\\text{C}_6\\text{H}_4$–CHO (4-methoxybenzaldehyde)",
-   "$\\text{CH}_3\\text{O}$–$\\text{C}_6\\text{H}_4$–$\\text{CH}_2$OH (4-methoxybenzyl alcohol)",
-   "$\\text{CH}_3\\text{O}$–$\\text{C}_6\\text{H}_4$–COOH (4-methoxybenzoic acid)",
-   "$\\text{CH}_3\\text{O}$–$\\text{C}_6\\text{H}_4$–OH (4-methoxyphenol)"
-  ],
-  "correctOptions": [
-   2
-  ],
-  "numericalAnswer": null,
-  "numericalTolerance": null,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-03-18 09:30",
-  "sourceShift": "Morning",
-  "sourceQuestionNumber": 15,
-  "sourceReference": "JEE Main 2021 official paper — 2021-03-18 Morning shift, Q.15 (original PDF)",
-  "tags": [],
-  "images": [
-   {
-    "url": "/pyq/2021/PYQ21-0318-M-C-15-fq1.webp",
-    "altText": "Reaction scheme: 4-methylanisole (benzene ring carrying a CH3 group para to an OCH3 group) treated with alkaline KMnO4 followed by H+, giving the product labelled X",
-    "kind": "question",
-    "isOriginalExamImage": true
-   },
-   {
-    "url": "/pyq/2021/PYQ21-0318-M-C-15-fq2.webp",
-    "altText": "Option structure: benzene ring bearing para OCH3 and CHO groups",
-    "kind": "question",
-    "isOriginalExamImage": true
-   },
-   {
-    "url": "/pyq/2021/PYQ21-0318-M-C-15-fq3.webp",
-    "altText": "Option structure: benzene ring bearing para OCH3 and CH2OH groups",
-    "kind": "question",
-    "isOriginalExamImage": true
-   },
-   {
-    "url": "/pyq/2021/PYQ21-0318-M-C-15-fq4.webp",
-    "altText": "Option structure: benzene ring bearing para OCH3 and COOH groups",
-    "kind": "question",
-    "isOriginalExamImage": true
-   }
-  ],
-  "solution": {
-   "keyConcept": "Hot alkaline KMnO4 followed by acidification oxidizes any benzylic alkyl side chain possessing an α-hydrogen completely to a carboxylic (–COOH) group, while the methoxy group on the ring remains intact.",
-   "formulas": [
-    "\\text{Ar–CH}_3 \\xrightarrow[\\text{H}^+]{\\text{alkaline KMnO}_4} \\text{Ar–COOH}"
-   ],
-   "body": "Step 1 — Identify the substrate from the scheme : 4-methylanisole, i.e. a benzene ring carrying a benzylic $\\text{CH}_3$ group and a para $\\text{OCH}_3$ group.\n\nStep 2 — The $\\text{CH}_3$ group is attached directly to the ring and has α-hydrogens, so alkaline $\\text{KMnO}_4$ (followed by $\\text{H}^+$ work-up) oxidizes it completely to a carboxylic acid group :\n$$\\text{Ar–CH}_3 \\xrightarrow[\\text{H}^+]{\\text{alkaline KMnO}_4} \\text{Ar–COOH}$$\n\nStep 3 — The $\\text{OCH}_3$ (methoxy) group on the aromatic ring is not attacked under these conditions, so it is retained in the product.\n\nStep 4 — Therefore product X is 4-methoxybenzoic acid, $\\text{CH}_3\\text{O–}\\text{C}_6\\text{H}_4\\text{–COOH}$, i.e. option (3).",
-   "commonMistakes": "Choosing the aldehyde (CHO) or benzyl alcohol (CH2OH) — KMnO4 oxidation does not stop at a partial-oxidation stage; or assuming the methoxy group is cleaved/oxidized under these conditions.",
-   "alternativeMethod": null,
-   "verification": "Benzylic CH3 → COOH with OCH3 retained gives 4-methoxybenzoic acid, which is option (3), matching the printed key 45.[3].",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-03-18 Morning), Q.15"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0318-M-C-16",
+  "publicId": "PYQ21-0318-E-C-22",
   "subjectKey": "chemistry",
   "chapterKey": "chemistry:p-block-elements",
-  "type": "mcq_single",
-  "text": "Match List-I (Process) with List-II (Catalyst)\n\n| List-I (Process) | List-II (Catalyst) |\n|---|---|\n| (a) Deacon's process | (i) ZSM-5 |\n| (b) Contact process | (ii) $\\text{CuCl}_2$ |\n| (c) Cracking of hydrocarbons | (iii) Particles 'Ni' |\n| (d) Hydrogenation of vegetable oils | (iv) $\\text{V}_2\\text{O}_5$ |\n\nChoose the most appropriate answer from the options given below -",
-  "options": [
-   "a-ii, b-iv, c-i, d-iii",
-   "a-i, b-iii, c-ii, d-iv",
-   "a-iii, b-i, c-iv, d-ii",
-   "a-iv, b-ii, c-i, d-iii"
-  ],
-  "correctOptions": [
-   0
-  ],
-  "numericalAnswer": null,
-  "numericalTolerance": null,
+  "type": "numerical",
+  "text": "The molar conductivities at infinite dilution of barium chloride, sulphuric acid and hydrochloric acid are 280, 860 and 426 $\\text{S cm}^{2}\\ \\text{mol}^{-1}$ respectively. The molar conductivity at infinite dilution of barium sulphate is ________ $\\text{S cm}^{2}\\ \\text{mol}^{-1}$. (Round off to the Nearest Integer).",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 288.0,
+  "numericalTolerance": 0,
   "difficulty": "medium",
   "sourceExam": "JEE Main",
   "sourceYear": 2021,
-  "sourceDate": "2021-03-18 09:30",
-  "sourceShift": "Morning",
-  "sourceQuestionNumber": 16,
-  "sourceReference": "JEE Main 2021 official paper — 2021-03-18 Morning shift, Q.16 (original PDF)",
+  "sourceDate": "2021-03-18 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 22,
+  "sourceReference": "JEE Main 2021 official paper — 2021-03-18 Evening shift, Q.22 (original PDF)",
   "tags": [],
   "images": [],
   "solution": {
-   "keyConcept": "Industrial catalysis: Deacon's process — CuCl2; Contact process (H2SO4 manufacture) — V2O5; cracking of hydrocarbons — zeolite ZSM-5; hydrogenation of vegetable oils — finely divided Ni.",
+   "keyConcept": "Kohlrausch's law of independent migration of ions: the limiting molar conductivity of any electrolyte is the sum of the limiting molar conductivities of its constituent ions, so the unknown $\\Lambda_m^{\\infty}(\\text{BaSO}_4)$ can be built from the known salts by cancelling the spectator ions $\\text{H}^+$ and $\\text{Cl}^-$.",
    "formulas": [
-    "4\\text{HCl} + \\text{O}_2 \\xrightarrow{\\text{CuCl}_2} 2\\text{Cl}_2 + 2\\text{H}_2\\text{O}",
-    "2\\text{SO}_2 + \\text{O}_2 \\xrightarrow{\\text{V}_2\\text{O}_5} 2\\text{SO}_3"
+    "\\Lambda_m^{\\infty}(\\text{BaSO}_4) = \\Lambda_m^{\\infty}(\\text{Ba}^{2+}) + \\Lambda_m^{\\infty}(\\text{SO}_4^{2-})",
+    "\\Lambda_m^{\\infty}(\\text{BaSO}_4) = \\Lambda_m^{\\infty}(\\text{BaCl}_2) + \\Lambda_m^{\\infty}(\\text{H}_2\\text{SO}_4) - 2\\Lambda_m^{\\infty}(\\text{HCl})"
    ],
-   "body": "Step 1 — (a) Deacon's process (oxidation of HCl by air to $\\text{Cl}_2$) uses $\\text{CuCl}_2$ as catalyst → (a) – (ii).\n\nStep 2 — (b) Contact process (oxidation of $\\text{SO}_2$ to $\\text{SO}_3$ in the manufacture of $\\text{H}_2\\text{SO}_4$) uses $\\text{V}_2\\text{O}_5$ → (b) – (iv).\n\nStep 3 — (c) Cracking of hydrocarbons uses the zeolite catalyst ZSM-5 → (c) – (i).\n\nStep 4 — (d) Hydrogenation of vegetable oils (fats) is carried out with finely divided Ni particles → (d) – (iii).\n\nHence the correct matching is a-ii, b-iv, c-i, d-iii, i.e. option (1).",
-   "commonMistakes": "Interchanging CuCl2 (Deacon's process) and V2O5 (Contact process), or assigning ZSM-5 to hydrogenation instead of cracking.",
+   "body": "By Kohlrausch's law, write each strong electrolyte in terms of its ions:\n$$\\Lambda_m^{\\infty}(\\text{BaCl}_2) = \\Lambda_m^{\\infty}(\\text{Ba}^{2+}) + 2\\Lambda_m^{\\infty}(\\text{Cl}^{-}) = 280\\ \\text{S cm}^{2}\\ \\text{mol}^{-1}$$\n$$\\Lambda_m^{\\infty}(\\text{H}_2\\text{SO}_4) = 2\\Lambda_m^{\\infty}(\\text{H}^{+}) + \\Lambda_m^{\\infty}(\\text{SO}_4^{2-}) = 860\\ \\text{S cm}^{2}\\ \\text{mol}^{-1}$$\n$$\\Lambda_m^{\\infty}(\\text{HCl}) = \\Lambda_m^{\\infty}(\\text{H}^{+}) + \\Lambda_m^{\\infty}(\\text{Cl}^{-}) = 426\\ \\text{S cm}^{2}\\ \\text{mol}^{-1}$$\n\nThe required salt needs only $\\text{Ba}^{2+}$ and $\\text{SO}_4^{2-}$, so add the first two equations and subtract twice the third to cancel the spectator ions $\\text{H}^+$ and $\\text{Cl}^-$:\n$$\\Lambda_m^{\\infty}(\\text{BaSO}_4) = \\Lambda_m^{\\infty}(\\text{BaCl}_2) + \\Lambda_m^{\\infty}(\\text{H}_2\\text{SO}_4) - 2\\Lambda_m^{\\infty}(\\text{HCl})$$\n$$= 280 + 860 - 2(426) = 1140 - 852 = 288\\ \\text{S cm}^{2}\\ \\text{mol}^{-1}$$\n\nFinal answer : $\\Lambda_m^{\\infty}(\\text{BaSO}_4) = 288\\ \\text{S cm}^{2}\\ \\text{mol}^{-1}$.",
+   "commonMistakes": "Subtracting only one $\\Lambda_m^{\\infty}(\\text{HCl})$ (which gives 714); the spectator ions $\\text{H}^+$ and $\\text{Cl}^-$ each appear twice, so $2 \\times 426$ must be subtracted.",
    "alternativeMethod": null,
-   "verification": "a-ii, b-iv, c-i, d-iii = option (1), matching the printed key 46.[1].",
+   "verification": "$280 + 860 - 852 = 288\\ \\text{S cm}^{2}\\ \\text{mol}^{-1}$ — matches the printed answer.",
    "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-03-18 Morning), Q.16"
+    "Printed official solution — JEE Main 2021 (2021-03-18 Evening), Q.22"
    ],
    "isAiGenerated": false
   }
  },
  {
-  "publicId": "PYQ21-0318-M-C-17",
+  "publicId": "PYQ21-0318-E-C-23",
   "subjectKey": "chemistry",
-  "chapterKey": "chemistry:states-of-matter",
-  "type": "mcq_single",
-  "text": "Given below are two statements : One is labelled as Assertion A and the other is labelled as Reason R.\n\nAssertion A : During the boiling of water having temporary hardness, $\\text{Mg(HCO}_3)_2$ is converted to $\\text{MgCO}_3$.\n\nReason R : The solubility product of $\\text{Mg(OH)}_2$ is greater than that of $\\text{MgCO}_3$.\n\nIn the light of the above statements, choose the most appropriate answer from the options given below :",
-  "options": [
-   "Both A and R are true but R is not the correct explanation of A",
-   "A is true but R is false",
-   "Both A and R are true and R is the correct explanation of A",
-   "A is false but R is true"
-  ],
-  "correctOptions": [
-   3
-  ],
-  "numericalAnswer": null,
-  "numericalTolerance": null,
+  "chapterKey": "chemistry:atomic-structure",
+  "type": "numerical",
+  "text": "The number of species below that have two lone pairs of electrons in their central atom is ______ (Round off to the Nearest integer)\n\n$\\text{SF}_4,\\ \\text{BF}_4^{-},\\ \\text{ClF}_3,\\ \\text{AsF}_3,\\ \\text{PCl}_5,\\ \\text{BrF}_5,\\ \\text{XeF}_4,\\ \\text{SF}_6$",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 2.0,
+  "numericalTolerance": 0,
   "difficulty": "medium",
   "sourceExam": "JEE Main",
   "sourceYear": 2021,
-  "sourceDate": "2021-03-18 09:30",
-  "sourceShift": "Morning",
-  "sourceQuestionNumber": 17,
-  "sourceReference": "JEE Main 2021 official paper — 2021-03-18 Morning shift, Q.17 (original PDF)",
+  "sourceDate": "2021-03-18 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 23,
+  "sourceReference": "JEE Main 2021 official paper — 2021-03-18 Evening shift, Q.23 (original PDF)",
   "tags": [],
   "images": [],
   "solution": {
-   "keyConcept": "On boiling, the temporary hardness caused by Mg(HCO3)2 is removed by precipitation of Mg(OH)2 (not MgCO3), since Mg(OH)2 is the less soluble species; hence the assertion is false and only the option stating A is false can be correct.",
+   "keyConcept": "VSEPR electron-pair counting on the central atom: lone pairs = (valence electrons of the central atom ± charge − number of σ-bonds)/2. Applying this to all eight species, only ClF₃ and XeF₄ carry two lone pairs on the central atom.",
    "formulas": [
-    "\\text{Mg(HCO}_3)_2 \\xrightarrow{\\Delta} \\text{Mg(OH)}_2 \\downarrow + 2\\text{CO}_2 \\uparrow"
+    "\\text{lone pairs on central atom} = \\frac{(\\text{valence e}^{-}\\ \\text{of central atom} \\pm \\text{charge}) - \\text{number of }\\sigma\\text{ bonds}}{2}"
    ],
-   "body": "Step 1 — Temporary hardness of water is due to the dissolved bicarbonates of Mg and Ca.\n\nStep 2 — On boiling, magnesium bicarbonate does not give the carbonate; the more soluble $\\text{MgCO}_3$ hydrolyses further and the insoluble hydroxide precipitates :\n$$\\text{Mg(HCO}_3)_2 \\xrightarrow{\\Delta} \\text{Mg(OH)}_2 \\downarrow + 2\\text{CO}_2 \\uparrow$$\nThe precipitate is $\\text{Mg(OH)}_2$, not $\\text{MgCO}_3$, because $\\text{Mg(OH)}_2$ is the less soluble (lower-$K_{sp}$) compound.\n\nStep 3 — Hence Assertion A (that $\\text{MgCO}_3$ is formed) is FALSE.\n\nStep 4 — Options (1), (2) and (3) each assert that A is true, so they are eliminated. The only option consistent with A being false is (4), 'A is false but R is true'.\n\nHence the correct option is (4).",
-   "commonMistakes": "Assuming Mg(HCO3)2 behaves like Ca(HCO3)2 (which does precipitate CaCO3 on boiling) — magnesium carbonate, being more soluble, is converted further to the much less soluble Mg(OH)2 on heating.",
+   "body": "Lone pairs on the central atom are obtained from\n$$\\text{lone pairs} = \\frac{(\\text{valence electrons of central atom} \\pm \\text{charge}) - \\text{number of }\\sigma\\text{ bonds}}{2}$$\n\n$\\text{SF}_4$ : S has 6 valence electrons, 4 bonds $\\Rightarrow \\frac{6-4}{2} = 1$ lone pair\n$\\text{BF}_4^{-}$ : $(3+1) = 4$ valence electrons, 4 bonds $\\Rightarrow \\frac{4-4}{2} = 0$ lone pair\n$\\text{ClF}_3$ : Cl has 7 valence electrons, 3 bonds $\\Rightarrow \\frac{7-3}{2} = 2$ lone pairs (T-shaped)\n$\\text{AsF}_3$ : As has 5 valence electrons, 3 bonds $\\Rightarrow \\frac{5-3}{2} = 1$ lone pair\n$\\text{PCl}_5$ : P has 5 valence electrons, 5 bonds $\\Rightarrow \\frac{5-5}{2} = 0$ lone pair\n$\\text{BrF}_5$ : Br has 7 valence electrons, 5 bonds $\\Rightarrow \\frac{7-5}{2} = 1$ lone pair\n$\\text{XeF}_4$ : Xe has 8 valence electrons, 4 bonds $\\Rightarrow \\frac{8-4}{2} = 2$ lone pairs (square planar)\n$\\text{SF}_6$ : S has 6 valence electrons, 6 bonds $\\Rightarrow \\frac{6-6}{2} = 0$ lone pair\n\nOnly $\\text{ClF}_3$ (3 bond pairs + 2 lone pairs = 5 electron domains) and $\\text{XeF}_4$ (4 bond pairs + 2 lone pairs = 6 electron domains) have exactly two lone pairs on the central atom.\n\nFinal answer : 2.",
+   "commonMistakes": "Counting the lone pairs on the terminal F/Cl atoms (or over the whole molecule) instead of only on the central atom; ClF₃ is also often mistakenly assigned only one lone pair.",
    "alternativeMethod": null,
-   "verification": "A is false (the product on boiling is Mg(OH)2, not MgCO3), so the answer must be the option with 'A is false' — option (4), matching the printed key 47.[4].",
+   "verification": "ClF₃: 3 bond pairs + 2 lone pairs (T-shaped); XeF₄: 4 bond pairs + 2 lone pairs (square planar) — exactly 2 species have two lone pairs on the central atom, matching the printed answer 2.",
    "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-03-18 Morning), Q.17"
+    "Printed official solution — JEE Main 2021 (2021-03-18 Evening), Q.23"
    ],
    "isAiGenerated": false
   }
  },
  {
-  "publicId": "PYQ21-0318-M-C-18",
+  "publicId": "PYQ21-0318-E-C-24",
   "subjectKey": "chemistry",
-  "chapterKey": "chemistry:p-block-elements",
-  "type": "mcq_single",
-  "text": "The number of ionisable hydrogens present in the product obtained from a reaction of phosphorus trichloride and phosphonic acid is :",
-  "options": [
-   "3",
-   "0",
-   "2",
-   "1"
-  ],
-  "correctOptions": [
-   2
-  ],
-  "numericalAnswer": null,
-  "numericalTolerance": null,
+  "chapterKey": "chemistry:atomic-structure",
+  "type": "numerical",
+  "text": "A xenon compound 'A' upon partial hydrolysis gives $\\text{XeO}_2\\text{F}_2$. The number of lone pair of electrons present in compound A is ______ (Round off to the Nearest integer)",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 19.0,
+  "numericalTolerance": 0,
   "difficulty": "medium",
   "sourceExam": "JEE Main",
   "sourceYear": 2021,
-  "sourceDate": "2021-03-18 09:30",
-  "sourceShift": "Morning",
-  "sourceQuestionNumber": 18,
-  "sourceReference": "JEE Main 2021 official paper — 2021-03-18 Morning shift, Q.18 (original PDF)",
+  "sourceDate": "2021-03-18 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 24,
+  "sourceReference": "JEE Main 2021 official paper — 2021-03-18 Evening shift, Q.24 (original PDF)",
   "tags": [],
-  "images": [],
+  "images": [
+   {
+    "url": "/pyq/2021/PYQ21-0318-E-C-24-fs1.webp",
+    "altText": "Lewis structure of XeF6 (compound A) drawn in the solution, showing one lone pair on the central Xe atom and three lone pairs on each of the six fluorine atoms",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
   "solution": {
-   "keyConcept": "PCl3 reacts with phosphonic (phosphorous) acid to give pyrophosphorous acid H4P2O5; in phosphorus oxoacids only the O–H hydrogens are ionisable — P–H hydrogens are not acidic.",
+   "keyConcept": "Partial hydrolysis of XeF₆ with limited water gives XeO₂F₂, so A is XeF₆; counting all lone pairs means summing the lone pair on the central Xe (1) with the three lone pairs on each of the six fluorine atoms (18).",
    "formulas": [
-    "\\text{PCl}_3 + \\text{H}_3\\text{PO}_3 \\rightarrow \\text{H}_4\\text{P}_2\\text{O}_5",
-    "\\text{H}_4\\text{P}_2\\text{O}_5 = \\text{HO–P}(=\\text{O})(\\text{H})\\text{–O–P}(=\\text{O})(\\text{H})\\text{–OH}"
+    "\\text{l.p. on central atom} = \\frac{V - B}{2}",
+    "\\text{total l.p.} = 1 + 6 \\times 3"
    ],
-   "body": "Step 1 — Write the reaction : phosphorus trichloride reacts with phosphonic (phosphorous) acid to give pyrophosphorous acid.\n$$\\text{PCl}_3 + \\text{H}_3\\text{PO}_3 \\rightarrow \\text{H}_4\\text{P}_2\\text{O}_5$$\n\nStep 2 — Draw the structure of the product $\\text{H}_4\\text{P}_2\\text{O}_5$ : two $\\text{P}(=\\text{O})(\\text{H})$ units joined through a bridging oxygen, with one terminal $\\text{–OH}$ on each phosphorus.\n$$\\text{HO–P}(=\\text{O})(\\text{H})\\text{–O–P}(=\\text{O})(\\text{H})\\text{–OH}$$\n\nStep 3 — Count the ionisable hydrogens : only the two hydrogens attached to oxygen (the $\\text{–OH}$ protons) are ionisable; the two P–H hydrogens are non-ionisable.\n\nStep 4 — Hence the number of ionisable hydrogens is $2$, i.e. option (3).",
-   "commonMistakes": "Counting all four hydrogens of H4P2O5 as ionisable — the two P–H hydrogens do not ionise; only the O–H protons of phosphorus oxoacids are acidic.",
+   "body": "Identify A : partial hydrolysis (limited water) of $\\text{XeF}_6$ gives $\\text{XeO}_2\\text{F}_2$:\n$$\\text{XeF}_6 + 2\\text{H}_2\\text{O} \\rightarrow \\text{XeO}_2\\text{F}_2 + 4\\text{HF}$$\nso compound A is $\\text{XeF}_6$.\n\nLone pairs on Xe : Xe has 8 valence electrons; 6 are used in the six Xe–F σ-bonds, leaving\n$$\\text{l.p. on Xe} = \\frac{8-6}{2} = 1$$\n\nLone pairs on each F : F has 7 valence electrons, one used in the Xe–F bond:\n$$\\text{l.p. per F} = \\frac{7-1}{2} = 3$$\n\nWith six fluorine atoms:\n$$6 \\times 3 = 18\\ \\text{lone pairs on F}$$\n\nTotal lone pairs present in compound A (XeF₆):\n$$1 + 18 = 19$$\n\nFinal answer : 19.",
+   "commonMistakes": "Counting only the single lone pair on Xe (1) or only the 18 lone pairs on the six F atoms; the question asks for all lone pairs of electrons present in compound A.",
    "alternativeMethod": null,
-   "verification": "H4P2O5 has exactly two –OH groups → 2 ionisable hydrogens → option (3), matching the printed key 48.[3].",
+   "verification": "1 (on Xe) + 6 × 3 (on F) = 19, matching the printed answer 19.",
    "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-03-18 Morning), Q.18"
+    "Printed official solution — JEE Main 2021 (2021-03-18 Evening), Q.24"
    ],
    "isAiGenerated": false
   }
  },
  {
-  "publicId": "PYQ21-0318-M-C-19",
+  "publicId": "PYQ21-0318-E-C-25",
+  "subjectKey": "chemistry",
+  "chapterKey": "chemistry:thermodynamics",
+  "type": "numerical",
+  "text": "The gas phase reaction $2\\text{A(g)} \\rightleftharpoons \\text{A}_2\\text{(g)}$ at 400 K has $\\Delta G^\\circ = +25.2\\ \\text{kJ mol}^{-1}$. The equilibrium constant $K_C$ for this reaction is ______ $\\times 10^{-2}$. (Round off to the Nearest integer)\n\n[Use : $R = 8.3\\ \\text{J mol}^{-1}\\text{K}^{-1}$, $\\ln 10 = 2.3$, $\\log_{10} 2 = 0.30$, 1 atm = 1 bar]\n[antilog($-0.3$) = 0.501]",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 2.0,
+  "numericalTolerance": 0,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2021,
+  "sourceDate": "2021-03-18 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 25,
+  "sourceReference": "JEE Main 2021 official paper — 2021-03-18 Evening shift, Q.25 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "First obtain $K_p$ from $\\Delta_r G^\\circ = -RT\\ln K_p$, then convert to $K_C$ using $K_p = K_C(RT)^{\\Delta n}$ with $\\Delta n = 1 - 2 = -1$ for $2\\text{A(g)} \\rightleftharpoons \\text{A}_2\\text{(g)}$.",
+   "formulas": [
+    "\\Delta_r G^\\circ = -RT\\ln K_p = -2.3\\,RT\\log K_p",
+    "K_p = K_C(RT)^{\\Delta n}"
+   ],
+   "body": "Step 1 — Find $K_p$ from the standard Gibbs energy change:\n$$\\Delta_r G^\\circ = -RT\\ln K_p = -2.3\\,RT\\log K_p$$\n$$25200 = -2.3 \\times 8.3 \\times 400 \\times \\log K_p$$\n$$\\log K_p = -\\frac{25200}{2.3 \\times 8.3 \\times 400} = -\\frac{25200}{7636} \\approx -3.3$$\n$$K_p = 10^{-3.3} = 10^{-3} \\times 10^{-0.3} = 10^{-3} \\times 0.501 = 5.01 \\times 10^{-4}\\ \\text{bar}^{-1}$$\n\nStep 2 — Convert to SI units ($1\\ \\text{bar} = 10^{5}\\ \\text{Pa}$):\n$$K_p = \\frac{5.01 \\times 10^{-4}}{10^{5}} = 5.01 \\times 10^{-9}\\ \\text{Pa}^{-1}$$\n\nStep 3 — Relate $K_p$ and $K_C$. For $2\\text{A(g)} \\rightleftharpoons \\text{A}_2\\text{(g)}$:\n$$\\Delta n = 1 - 2 = -1,\\qquad K_p = K_C(RT)^{\\Delta n} = \\frac{K_C}{RT}$$\n$$K_C = K_p \\times RT = 5.01 \\times 10^{-9} \\times 8.3 \\times 400$$\n$$= 5.01 \\times 10^{-9} \\times 3320 = 1.66 \\times 10^{-5}\\ \\text{m}^{3}\\ \\text{mol}^{-1}$$\n\nStep 4 — Convert to $\\text{L mol}^{-1}$ ($1\\ \\text{m}^{3} = 10^{3}\\ \\text{L}$):\n$$K_C = 1.66 \\times 10^{-2}\\ \\text{L mol}^{-1} \\approx 2 \\times 10^{-2}$$\n\nFinal answer : 2.",
+   "commonMistakes": "Using $\\Delta n = +1$ (i.e. $K_C = K_p/RT$) or forgetting to convert bar⁻¹ to Pa⁻¹ before multiplying by RT — either error shifts the answer by powers of ten.",
+   "alternativeMethod": null,
+   "verification": "$K_C = 5.01 \\times 10^{-9}\\ \\text{Pa}^{-1} \\times 3320\\ \\text{Pa m}^{3}\\text{mol}^{-1} = 1.66 \\times 10^{-5}\\ \\text{m}^{3}\\text{mol}^{-1} = 1.66 \\times 10^{-2}\\ \\text{L mol}^{-1} \\Rightarrow 2 \\times 10^{-2}$ — matches the printed answer.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2021 (2021-03-18 Evening), Q.25"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ21-0318-E-C-26",
+  "subjectKey": "chemistry",
+  "chapterKey": "chemistry:aldehydes-ketones",
+  "type": "numerical",
+  "text": "In Tollen's test for aldehyde, the overall number of electron(s) transferred to the Tollen's reagent formula $[\\text{Ag(NH}_3)_2]^{+}$ per aldehyde group to form silver mirror is ______. (Round off to the Nearest integer)",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 2.0,
+  "numericalTolerance": 0,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2021,
+  "sourceDate": "2021-03-18 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 26,
+  "sourceReference": "JEE Main 2021 official paper — 2021-03-18 Evening shift, Q.26 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2021/PYQ21-0318-E-C-26-fs1.webp",
+    "altText": "Drawn mechanism panel: oxidation of the aldehyde group R–CHO in presence of OH⁻ to the carboxylate R–COO⁻ with release of two electrons (2e⁻)",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   },
+   {
+    "url": "/pyq/2021/PYQ21-0318-E-C-26-fs2.webp",
+    "altText": "Drawn mechanism panel: the two released electrons accepted by two Ag⁺ ions of Tollens' reagent, depositing metallic silver (silver mirror)",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "In Tollens' test the aldehyde group is oxidised to a carboxylate while Ag⁺ is reduced to metallic silver. The aldehydic carbon goes from oxidation state +1 to +3, so 2 electrons are delivered to two Ag⁺ ions per –CHO group.",
+   "formulas": [
+    "\\text{Ag}^{+} + e^{-} \\rightarrow \\text{Ag}",
+    "\\text{R–CHO} + 2[\\text{Ag(NH}_3)_2]^{+} + 3\\text{OH}^{-} \\rightarrow \\text{R–COO}^{-} + 2\\text{Ag} + 4\\text{NH}_3 + 2\\text{H}_2\\text{O}"
+   ],
+   "body": "Tollens' reagent is the diamminesilver(I) complex $[\\text{Ag(NH}_3)_2]^{+}$, generated as:\n$$\\text{AgNO}_3 + \\text{NaOH} \\rightarrow \\text{AgOH} + \\text{NaNO}_3$$\n$$2\\text{AgOH} \\rightarrow \\text{Ag}_2\\text{O} + \\text{H}_2\\text{O}$$\n$$\\text{Ag}_2\\text{O} + 4\\text{NH}_3 + \\text{H}_2\\text{O} \\rightarrow 2[\\text{Ag(NH}_3)_2]^{+} + 2\\text{OH}^{-}$$\n\nOxidation state of the aldehydic carbon:\n• in R–CHO: C=O contributes +2 and C–H contributes −1, so the carbon is $+2 - 1 = +1$\n• in R–COO⁻: C=O contributes +2 and C–O⁻ contributes +1, so the carbon is $+2 + 1 = +3$\n\nHence each aldehyde group loses 2 electrons.\nEach $\\text{Ag}^{+}$ accepts one electron:\n$$\\text{Ag}^{+} + e^{-} \\rightarrow \\text{Ag}$$\nso two $[\\text{Ag(NH}_3)_2]^{+}$ ions are reduced per aldehyde group. Overall:\n$$\\text{R–CHO} + 2[\\text{Ag(NH}_3)_2]^{+} + 3\\text{OH}^{-} \\rightarrow \\text{R–COO}^{-} + 2\\text{Ag}\\downarrow + 4\\text{NH}_3 + 2\\text{H}_2\\text{O}$$\n\nFinal answer : 2 electrons are transferred to Tollens' reagent per aldehyde group.",
+   "commonMistakes": "Reporting 1 electron by thinking only one Ag⁺ is reduced per –CHO group; the carbon's oxidation state rises by 2 units (+1 → +3), so two Ag⁺ ions must each accept one electron.",
+   "alternativeMethod": null,
+   "verification": "Oxidation number change +1 → +3 means 2 electrons lost per –CHO group, reducing 2 Ag⁺ to 2 Ag — matches the printed answer 2.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2021 (2021-03-18 Evening), Q.26"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ21-0318-E-C-27",
   "subjectKey": "chemistry",
   "chapterKey": "chemistry:basic-principles-of-organic-chemistry",
-  "type": "mcq_single",
-  "text": "In a binary compound, atoms of element A form a hcp structure and those of element M occupy $\\frac{2}{3}$ of the tetrahedral voids of the hcp structure. The formula of the binary compound is :",
-  "options": [
-   "M$_2$A$_3$",
-   "M$_4$A$_3$",
-   "M$_4$A",
-   "MA$_3$"
-  ],
-  "correctOptions": [
-   1
-  ],
-  "numericalAnswer": null,
-  "numericalTolerance": null,
+  "type": "numerical",
+  "text": "The solubility of $\\text{CdSO}_4$ in water is $8.0 \\times 10^{-4}\\ \\text{mol L}^{-1}$. Its solubility in 0.01 M $\\text{H}_2\\text{SO}_4$ solution is ______ $\\times 10^{-6}\\ \\text{mol L}^{-1}$. (Round off to the Nearest integer) (Assume that solubility is much less than 0.01 M)",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 64.0,
+  "numericalTolerance": 0,
   "difficulty": "medium",
   "sourceExam": "JEE Main",
   "sourceYear": 2021,
-  "sourceDate": "2021-03-18 09:30",
-  "sourceShift": "Morning",
-  "sourceQuestionNumber": 19,
-  "sourceReference": "JEE Main 2021 official paper — 2021-03-18 Morning shift, Q.19 (original PDF)",
+  "sourceDate": "2021-03-18 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 27,
+  "sourceReference": "JEE Main 2021 official paper — 2021-03-18 Evening shift, Q.27 (original PDF)",
   "tags": [],
   "images": [],
   "solution": {
-   "keyConcept": "In a close-packed (hcp/ccp) structure the number of tetrahedral voids is twice the number of packing atoms; occupying a fraction of these voids fixes the M : A ratio.",
+   "keyConcept": "Common-ion effect: the $\\text{SO}_4^{2-}$ supplied by 0.01 M $\\text{H}_2\\text{SO}_4$ suppresses the solubility of $\\text{CdSO}_4$, while $K_{sp} = [\\text{Cd}^{2+}][\\text{SO}_4^{2-}]$ stays constant at its value in pure water.",
    "formulas": [
-    "\\text{tetrahedral voids} = 2 \\times (\\text{number of close-packed atoms})",
-    "\\text{M} : \\text{A} = \\frac{2}{3} \\times 2 : 1"
+    "K_{sp} = S^2 = (8 \\times 10^{-4})^2",
+    "K_{sp} = x(x + 0.01)"
    ],
-   "body": "Step 1 — An hcp unit cell contains 6 atoms of element A.\n\nStep 2 — Number of tetrahedral voids in the hcp structure :\n$$2 \\times 6 = 12$$\n\nStep 3 — Element M occupies $\\frac{2}{3}$ of these tetrahedral voids :\n$$\\frac{2}{3} \\times 12 = 8 \\ \\text{M atoms}$$\n\nStep 4 — The unit cell therefore contains 8 M atoms and 6 A atoms, giving\n$$\\text{M}_8\\text{A}_6 = \\text{M}_{8/2}\\text{A}_{6/2} = \\text{M}_4\\text{A}_3$$\n\nHence the formula of the binary compound is $\\text{M}_4\\text{A}_3$, i.e. option (2).",
-   "commonMistakes": "Using the octahedral-void count (equal to the number of atoms) instead of the tetrahedral-void count (twice the number of atoms), or multiplying 2/3 by the 6 A atoms instead of by the 12 tetrahedral voids.",
+   "body": "Step 1 — $K_{sp}$ from the solubility in pure water ($\\text{CdSO}_4$ dissociates 1 : 1):\n$$\\text{CdSO}_4(s) \\rightleftharpoons \\text{Cd}^{2+} + \\text{SO}_4^{2-},\\qquad S = 8.0 \\times 10^{-4}\\ \\text{M}$$\n$$K_{sp} = S \\times S = (8 \\times 10^{-4})^2 = 64 \\times 10^{-8}$$\n\nStep 2 — Common ion supplied by the acid:\n$$\\text{H}_2\\text{SO}_4 \\rightarrow 2\\text{H}^{+} + \\text{SO}_4^{2-} \\qquad (0.02\\ \\text{M},\\ 0.01\\ \\text{M})$$\n\nStep 3 — Let the solubility in 0.01 M $\\text{H}_2\\text{SO}_4$ be $x$; then $[\\text{SO}_4^{2-}] = x + 0.01$:\n$$K_{sp} = x(x + 0.01) = 64 \\times 10^{-8}$$\nSince the solubility is much less than 0.01 M (given),\n$$x + 0.01 \\cong 0.01\\ \\text{M}$$\n$$x(0.01) = 64 \\times 10^{-8}$$\n$$x = \\frac{64 \\times 10^{-8}}{10^{-2}} = 64 \\times 10^{-6}\\ \\text{M}$$\n\nFinal answer : 64 (i.e. solubility $= 64 \\times 10^{-6}\\ \\text{mol L}^{-1}$).",
+   "commonMistakes": "Taking $[\\text{SO}_4^{2-}] = 0.02$ M (the H⁺ concentration) which halves the answer to 32, or ignoring the common-ion effect and reporting the pure-water solubility $800 \\times 10^{-6}$.",
    "alternativeMethod": null,
-   "verification": "M : A = 8 : 6 = 4 : 3 → M4A3 = option (2), matching the printed key 49.[2].",
+   "verification": "$x(0.01) = 64 \\times 10^{-8} \\Rightarrow x = 64 \\times 10^{-6}$ M; the approximation holds since $64 \\times 10^{-6} \\ll 0.01$ — matches the printed answer.",
    "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-03-18 Morning), Q.19"
+    "Printed official solution — JEE Main 2021 (2021-03-18 Evening), Q.27"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ21-0318-E-C-28",
+  "subjectKey": "chemistry",
+  "chapterKey": "chemistry:basic-principles-of-organic-chemistry",
+  "type": "numerical",
+  "text": "A solute A dimerizes in water. The boiling point of a 2 molar solution of A is $100.52^{\\circ}\\text{C}$. The percentage association of A is ______. (Round off to the Nearest integer)\n\n[Use : $K_b$ for water = $0.52\\ \\text{K kg mol}^{-1}$, Boiling point of water = $100^{\\circ}\\text{C}$]",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 100.0,
+  "numericalTolerance": 0,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2021,
+  "sourceDate": "2021-03-18 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 28,
+  "sourceReference": "JEE Main 2021 official paper — 2021-03-18 Evening shift, Q.28 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Boiling-point elevation of an associating solute: $\\Delta T_b = i K_b m$ with the van't Hoff factor for dimerisation ($n = 2$) given by $i = 1 - \\alpha/2$, where $\\alpha$ is the degree of association.",
+   "formulas": [
+    "\\Delta T_b = i K_b m",
+    "i = 1 - \\frac{\\alpha}{2}\\quad (\\text{dimerisation, } n = 2)"
+   ],
+   "body": "Elevation of boiling point:\n$$\\Delta T_b = T_b - T_b^{0} = 100.52 - 100 = 0.52\\ \\text{K}$$\n\nFor dimerisation $2A \\rightleftharpoons A_2$ (degree of association $\\alpha$, $n = 2$) the van't Hoff factor is\n$$i = 1 - \\frac{\\alpha}{2}$$\n\nColligative relation (with the given concentration $m = 2$ used with $K_b$):\n$$\\Delta T_b = i K_b m = \\left(1 - \\frac{\\alpha}{2}\\right) \\times 0.52 \\times 2$$\n$$0.52 = \\left(1 - \\frac{\\alpha}{2}\\right) \\times 1.04$$\n$$1 - \\frac{\\alpha}{2} = \\frac{0.52}{1.04} = 0.5$$\n$$\\frac{\\alpha}{2} = 0.5 \\Rightarrow \\alpha = 1$$\n\nPercentage association:\n$$\\alpha \\times 100 = 1 \\times 100 = 100\\%$$\n\nFinal answer : 100.",
+   "commonMistakes": "Using the dissociation-type formula $i = 1 + \\alpha/2$ (or $i = 1 + (n-1)\\alpha$) instead of the association formula $i = 1 - \\alpha/2$, which would give a nonsensical negative value here.",
+   "alternativeMethod": null,
+   "verification": "With $\\alpha = 1$: $i = 1 - 0.5 = 0.5$ and $\\Delta T_b = 0.5 \\times 0.52 \\times 2 = 0.52$ K, giving $T_b = 100.52^{\\circ}\\text{C}$ — matches the printed answer 100%.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2021 (2021-03-18 Evening), Q.28"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ21-0318-E-C-29",
+  "subjectKey": "chemistry",
+  "chapterKey": "chemistry:equilibrium",
+  "type": "numerical",
+  "text": "10.0 ml of $\\text{Na}_2\\text{CO}_3$ solution is titrated against 0.2 M HCl solution. The following titre values were obtained in 5 readings : 4.8 ml, 4.9 ml, 5.0 ml, 5.0 ml and 5.0 ml. Based on these readings, and convention of titrimetric estimation, concentration of $\\text{Na}_2\\text{CO}_3$ solution is ________ mM. (Round off to the Nearest integer)",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 50.0,
+  "numericalTolerance": 0,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2021,
+  "sourceDate": "2021-03-18 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 29,
+  "sourceReference": "JEE Main 2021 official paper — 2021-03-18 Evening shift, Q.29 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "In titrimetric estimation the most precise (most consistently reproducible) titre value is used, and at the equivalence point milliequivalents of acid equal milliequivalents of base, with n-factor 2 for $\\text{Na}_2\\text{CO}_3$ (it takes 2 HCl to reach the endpoint).",
+   "formulas": [
+    "\\text{meq. of } \\text{Na}_2\\text{CO}_3 = \\text{meq. of HCl}",
+    "M \\times V \\times n = M' \\times V' \\times n'"
+   ],
+   "body": "Step 1 — Choose the titre value. The five readings are 4.8, 4.9, 5.0, 5.0 and 5.0 mL; by the convention of titrimetric estimation the most precise (most reproducible) value is taken:\n$$V_{\\text{HCl}} = 5\\ \\text{ml}$$\n\nStep 2 — Equivalence. The reaction is $\\text{Na}_2\\text{CO}_3 + 2\\text{HCl} \\rightarrow 2\\text{NaCl} + \\text{H}_2\\text{O} + \\text{CO}_2$, so the n-factor of $\\text{Na}_2\\text{CO}_3$ is 2 and that of HCl is 1.\nAt the equivalence point:\n$$\\text{meq. of } \\text{Na}_2\\text{CO}_3 = \\text{meq. of HCl}$$\nLet the molarity of the $\\text{Na}_2\\text{CO}_3$ solution be M:\n$$M \\times 10 \\times 2 = 0.2 \\times 5 \\times 1$$\n$$M = \\frac{1}{20} = 0.05\\ \\text{mol L}^{-1}$$\n\nStep 3 — Express in mM:\n$$M = 0.05 \\times 1000 = 50\\ \\text{mM}$$\n\nFinal answer : 50.",
+   "commonMistakes": "Averaging all five readings (mean ≈ 4.94 mL, giving ≈ 49 mM) instead of taking the most precise titre value 5.0 mL, or using n-factor 1 for $\\text{Na}_2\\text{CO}_3$ (which would give 100 mM).",
+   "alternativeMethod": null,
+   "verification": "meq. of $\\text{Na}_2\\text{CO}_3$ = 0.05 × 10 × 2 = 1 meq = meq. of HCl (0.2 × 5 × 1 = 1 meq) — balanced, so M = 50 mM, matching the printed answer.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2021 (2021-03-18 Evening), Q.29"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ21-0318-E-C-30",
+  "subjectKey": "chemistry",
+  "chapterKey": "chemistry:alcohols-phenols-ethers",
+  "type": "numerical",
+  "text": "Consider the above reaction where 6.1 g of benzoic acid is used to get 7.8 g of m-bromo benzoic acid. The percentage yield of the product is ______. (Round off to the Nearest integer)\n\n[Given : Atomic masses : C = 12.0 u, H = 1.0 u, O = 16.0 u, Br = 80.0 u]",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 78.0,
+  "numericalTolerance": 0,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2021,
+  "sourceDate": "2021-03-18 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 30,
+  "sourceReference": "JEE Main 2021 official paper — 2021-03-18 Evening shift, Q.30 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2021/PYQ21-0318-E-C-30-fq1.webp",
+    "altText": "Reaction scheme (reactant side): structure of benzoic acid (benzene ring bearing a –COOH group) reacting with Br2 in the presence of FeBr3 catalyst",
+    "kind": "question",
+    "isOriginalExamImage": true
+   },
+   {
+    "url": "/pyq/2021/PYQ21-0318-E-C-30-fq2.webp",
+    "altText": "Reaction scheme (product side): structure of 3-bromobenzoic acid (m-bromobenzoic acid, benzene ring bearing –COOH and –Br groups meta to each other), with HBr as the by-product",
+    "kind": "question",
+    "isOriginalExamImage": true
+   },
+   {
+    "url": "/pyq/2021/PYQ21-0318-E-C-30-fs1.webp",
+    "altText": "Structure of benzoic acid (reactant) drawn in the printed solution",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   },
+   {
+    "url": "/pyq/2021/PYQ21-0318-E-C-30-fs2.webp",
+    "altText": "Structure of m-bromobenzoic acid (product) drawn in the printed solution",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "Electrophilic aromatic bromination of benzoic acid (Br2/FeBr3) gives m-bromobenzoic acid in 1 : 1 molar ratio; percentage yield = (actual yield / theoretical yield) × 100.",
+   "formulas": [
+    "n = \\frac{\\text{mass}}{\\text{molar mass}}",
+    "\\% \\text{yield} = \\frac{\\text{actual weight}}{\\text{theoretical weight}} \\times 100"
+   ],
+   "body": "Molar masses from the given atomic masses:\n$$M(\\text{benzoic acid},\\ \\text{C}_6\\text{H}_5\\text{COOH} = \\text{C}_7\\text{H}_6\\text{O}_2) = 7(12) + 6(1) + 2(16) = 122\\ \\text{g mol}^{-1}$$\n$$M(\\text{m-bromobenzoic acid},\\ \\text{C}_7\\text{H}_5\\text{BrO}_2) = 122 - 1 + 80 = 201\\ \\text{g mol}^{-1}$$\n\nMoles of benzoic acid taken:\n$$n = \\frac{6.1}{122} = 0.05\\ \\text{mol}$$\nSince 1 mol of benzoic acid gives 1 mol of m-bromobenzoic acid, the theoretical moles of product = 0.05 mol.\n\nTheoretical weight of m-bromobenzoic acid:\n$$w_{\\text{theoretical}} = \\frac{6.1}{122} \\times 201 = 0.05 \\times 201 = 10.05\\ \\text{g}$$\n\nPercentage yield:\n$$\\% \\text{yield} = \\frac{\\text{actual weight}}{\\text{theoretical weight}} \\times 100 = \\frac{7.8}{10.05} \\times 100 = 77.61\\%$$\nRounded to the nearest integer : 78.\n\nFinal answer : 78.",
+   "commonMistakes": "Using a wrong molar mass for the product (forgetting that Br replaces one H, so 201 g mol⁻¹, not 122 + 80), or inverting the actual and theoretical weights in the yield fraction.",
+   "alternativeMethod": null,
+   "verification": "0.05 mol × 201 g mol⁻¹ = 10.05 g theoretical; 7.8 / 10.05 × 100 = 77.6% ≈ 78 — matches the printed answer.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2021 (2021-03-18 Evening), Q.30"
    ],
    "isAiGenerated": false
   }
