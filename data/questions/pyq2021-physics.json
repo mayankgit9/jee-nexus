@@ -1,15 +1,100 @@
 [
  {
-  "publicId": "PYQ21-0225-E-P-19",
+  "publicId": "PYQ21-0226-M-P-11",
   "subjectKey": "physics",
-  "chapterKey": "physics:current-electricity",
+  "chapterKey": "physics:properties-of-solids-and-liquids",
   "type": "mcq_single",
-  "text": "Match List I with List II.\n\n| List I | List II |\n|---|---|\n| (a) Rectifier | (i) Used either for stepping up or stepping down the a.c. voltage |\n| (b) Stabilizer | (ii) Used to convert a.c. voltage into d.c. voltage |\n| (c) Transformer | (iii) Used to remove any ripple in the rectified output voltage |\n| (d) Filter | (iv) Used for constant output voltage even when the input voltage or load current change |\n\nChoose the correct answer from the options given below :",
+  "text": "Given below are two statements : one is labelled as Assertion A and the other is labelled as Reason R.\n\nAssertion A : Body 'P' having mass $M$ moving with speed 'u' has head-on collision elastically with another body 'Q' having mass 'm' initially at rest. If $m \\ll M$, body 'Q' will have a maximum speed equal to '$2u$' after collision.\n\nReason R : During elastic collision, the momentum and kinetic energy are both conserved.\n\nIn the light of the above statements, choose the most appropriate answer from the options given below :",
   "options": [
-   "(a) – (ii), (b) – (iv), (c) – (i), (d) – (iii)",
-   "(a) – (iii), (b) – (iv), (c) – (i), (d) – (ii)",
-   "(a) – (ii), (b) – (i), (c) – (iv), (d) – (iii)",
-   "(a) – (ii), (b) – (i), (c) – (iii), (d) – (iv)"
+   "A is not correct but R is correct.",
+   "Both A and R are correct but R is NOT the correct explanation of A.",
+   "Both A and R are correct and R is the correct explanation of A.",
+   "A is correct but R is not correct."
+  ],
+  "correctOptions": [
+   2
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2021,
+  "sourceDate": "2021-02-26 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 11,
+  "sourceReference": "JEE Main 2021 official paper — 2021-02-26 Morning shift, Q.11 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "In a head-on elastic collision (e = 1) with the second body initially at rest, conserving momentum and kinetic energy gives the struck body's final speed $v_2 = \\frac{2m_1u}{m_1+m_2}$; for $m_2 \\ll m_1$ this approaches the maximum value $2u$.",
+   "formulas": [
+    "v_2 = \\frac{2m_1u}{m_1+m_2}",
+    "m_1u = m_1v_1 + m_2v_2",
+    "\\frac{1}{2}m_1u^{2} = \\frac{1}{2}m_1v_1^{2} + \\frac{1}{2}m_2v_2^{2}"
+   ],
+   "body": "Body P (mass $M$, speed $u$) undergoes a head-on elastic collision ($e = 1$) with body Q (mass $m$) initially at rest, where $m \\ll M$.\n\nStep 1 — Conservation of momentum:\n$$Mu = Mv_1 + mv_2$$\nStep 2 — Conservation of kinetic energy (elastic collision):\n$$\\frac{1}{2}Mu^{2} = \\frac{1}{2}Mv_1^{2} + \\frac{1}{2}mv_2^{2}$$\nStep 3 — Solving these two equations (equivalently, using restitution $e = \\frac{v_2 - v_1}{u} = 1$), the speed of the initially resting body Q after the collision is\n$$v_2 = \\frac{2Mu}{M+m} = \\frac{2u}{1 + \\frac{m}{M}}$$\nStep 4 — Since $m \\ll M$, $\\frac{m}{M} \\to 0$, so the maximum speed of Q is\n$$v_2 \\to 2u$$\nHence Assertion A is correct. The result $v_2 = \\frac{2Mu}{M+m}$ is obtained precisely by using conservation of momentum together with conservation of kinetic energy, so Reason R is correct and is the correct explanation of A.\n\nTherefore both A and R are correct and R is the correct explanation of A — option (3).",
+   "commonMistakes": "Using the perfectly inelastic result $v_2 = \\frac{Mu}{M+m}$, or arguing that A is false because $v_2$ is strictly less than $2u$ for finite $m$ — the limiting (maximum) value as $m/M \\to 0$ is exactly $2u$.",
+   "alternativeMethod": null,
+   "verification": "$v_2 = \\frac{2u}{1+m/M} \\to 2u$ for $m \\ll M$, derived from both conservation laws — option (3), the printed key.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2021 (2021-02-26 Morning), Q.11"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ21-0226-M-P-12",
+  "subjectKey": "physics",
+  "chapterKey": "physics:electrostatics",
+  "type": "mcq_single",
+  "text": "Four identical solid spheres each of mass 'm' and radius 'a' are placed with their centres on the four corners of a square of side 'b'. The moment of inertia of the system about one side of square where the axis of rotation is parallel to the plane of the square is :",
+  "options": [
+   "$\\frac{4}{5}ma^{2} + 2mb^{2}$",
+   "$\\frac{8}{5}ma^{2} + mb^{2}$",
+   "$\\frac{8}{5}ma^{2} + 2mb^{2}$",
+   "$\\frac{4}{5}ma^{2}$"
+  ],
+  "correctOptions": [
+   2
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2021,
+  "sourceDate": "2021-02-26 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 12,
+  "sourceReference": "JEE Main 2021 official paper — 2021-02-26 Morning shift, Q.12 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Moments of inertia are additive; a solid sphere about its diameter has $I = \\frac{2}{5}ma^{2}$, and a sphere whose centre is at perpendicular distance $d$ from the axis contributes $\\frac{2}{5}ma^{2} + md^{2}$ (parallel-axis theorem).",
+   "formulas": [
+    "I_{\\text{sphere}} = \\frac{2}{5}ma^{2}",
+    "I = I_{cm} + md^{2}"
+   ],
+   "body": "The axis of rotation is one side of the square, parallel to the plane of the square; it passes through the centres of the two spheres located on that side.\n\nStep 1 — Moment of inertia of a solid sphere about a diameter:\n$$I_{cm} = \\frac{2}{5}ma^{2}$$\nStep 2 — The two spheres whose centres lie on the axis (perpendicular distance 0) contribute only their own inertia:\n$$I_1 = 2\\times\\frac{2}{5}ma^{2} = \\frac{4}{5}ma^{2}$$\nStep 3 — The two spheres at the other two corners are each at perpendicular distance $b$ from the axis, so by the parallel-axis theorem each contributes $\\frac{2}{5}ma^{2} + mb^{2}$:\n$$I_2 = 2\\left[\\frac{2}{5}ma^{2} + mb^{2}\\right] = \\frac{4}{5}ma^{2} + 2mb^{2}$$\nStep 4 — Total moment of inertia of the system about the given side:\n$$I = I_1 + I_2 = \\frac{4}{5}ma^{2} + \\frac{4}{5}ma^{2} + 2mb^{2} = \\frac{8}{5}ma^{2} + 2mb^{2}$$\nThe moment of inertia of the system is $\\frac{8}{5}ma^{2} + 2mb^{2}$ — option (3).",
+   "commonMistakes": "Omitting the inertia of the two spheres whose centres lie on the axis (this gives option 2), or omitting the $mb^{2}$ parallel-axis terms of the two far spheres (this gives option 4).",
+   "alternativeMethod": null,
+   "verification": "$(4/5 + 4/5)ma^{2} + 2mb^{2} = \\frac{8}{5}ma^{2} + 2mb^{2}$ — option (3), the printed key.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2021 (2021-02-26 Morning), Q.12"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ21-0226-M-P-13",
+  "subjectKey": "physics",
+  "chapterKey": "physics:waves",
+  "type": "mcq_single",
+  "text": "In a Young's double slit experiment two slits are separated by $2\\ \\text{mm}$ and the screen is placed one meter away. When a light of wavelength $500\\ \\text{nm}$ is used, the fringe separation will be :",
+  "options": [
+   "$0.25\\ \\text{mm}$",
+   "$0.50\\ \\text{mm}$",
+   "$0.75\\ \\text{mm}$",
+   "$1\\ \\text{mm}$"
   ],
   "correctOptions": [
    0
@@ -19,36 +104,206 @@
   "difficulty": "medium",
   "sourceExam": "JEE Main",
   "sourceYear": 2021,
-  "sourceDate": "2021-02-25 14:30",
-  "sourceShift": "Evening",
-  "sourceQuestionNumber": 19,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-25 Evening shift, Q.19 (original PDF)",
+  "sourceDate": "2021-02-26 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 13,
+  "sourceReference": "JEE Main 2021 official paper — 2021-02-26 Morning shift, Q.13 (original PDF)",
   "tags": [],
   "images": [],
   "solution": {
-   "keyConcept": "Each device has a fixed role in a power supply chain: a rectifier converts a.c. into d.c., a stabilizer holds the output voltage constant, a transformer steps a.c. voltages up or down, and a filter removes the ripple from the rectified output.",
-   "formulas": [],
-   "body": "A rectifier is a circuit of p–n junction diodes used to convert a.c. voltage into d.c. voltage, so (a) matches (ii).\n\nA stabilizer is used to give a constant output voltage even when the input voltage or the load current changes, so (b) matches (iv).\n\nA transformer is used either for stepping up or stepping down the a.c. voltage, so (c) matches (i).\n\nA filter (e.g. a capacitor filter) is used to remove any ripple present in the rectified output voltage, so (d) matches (iii).\n\nHence the correct matching is (a)–(ii), (b)–(iv), (c)–(i), (d)–(iii), which corresponds to option (1).",
-   "commonMistakes": "Swapping the roles of the filter and the stabilizer: the filter removes ripple from the rectified output, while the stabilizer keeps the output voltage constant when the input voltage or load current changes.",
+   "keyConcept": "In Young's double slit experiment the fringe width is $\\beta = \\frac{\\lambda D}{d}$ — proportional to the wavelength and the slit-screen distance, inversely proportional to the slit separation.",
+   "formulas": [
+    "\\beta = \\frac{\\lambda D}{d}"
+   ],
+   "body": "Given: slit separation $d = 2\\ \\text{mm} = 2\\times10^{-3}\\ \\text{m}$; screen distance $D = 1\\ \\text{m}$; wavelength $\\lambda = 500\\ \\text{nm} = 500\\times10^{-9}\\ \\text{m}$.\n\nStep 1 — Fringe width formula:\n$$\\beta = \\frac{\\lambda D}{d}$$\nStep 2 — Substitute the values with consistent units:\n$$\\beta = \\frac{500\\times10^{-9}\\times1}{2\\times10^{-3}} = 2.5\\times10^{-4}\\ \\text{m}$$\nStep 3 — Convert to millimetres:\n$$\\beta = 2.5\\times10^{-4}\\ \\text{m} = 2.5\\times10^{-1}\\ \\text{mm} = 0.25\\ \\text{mm}$$\nThe fringe separation is $0.25\\ \\text{mm}$ — option (1).",
+   "commonMistakes": "Unit slips — writing $d = 2\\times10^{-2}\\ \\text{m}$ or $\\lambda = 500\\times10^{-12}\\ \\text{m}$, which give 0.025 mm or 250 mm instead of 0.25 mm.",
    "alternativeMethod": null,
-   "verification": "Rectifier→(ii), Stabilizer→(iv), Transformer→(i), Filter→(iii) is exactly printed option (1) (printed key: 1).",
+   "verification": "$\\beta = \\frac{500\\times10^{-9}\\times1}{2\\times10^{-3}} = 2.5\\times10^{-4}\\ \\text{m} = 0.25\\ \\text{mm}$ — option (1), the printed key.",
    "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-25 Evening), Q.19"
+    "Printed official solution — JEE Main 2021 (2021-02-26 Morning), Q.13"
    ],
    "isAiGenerated": false
   }
  },
  {
-  "publicId": "PYQ21-0225-E-P-20",
+  "publicId": "PYQ21-0226-M-P-14",
   "subjectKey": "physics",
-  "chapterKey": "physics:wave-optics",
+  "chapterKey": "physics:electrostatics",
   "type": "mcq_single",
-  "text": "Consider the diffraction pattern obtained from the sunlight incident on a pinhole of diameter $0.1\\ \\mu\\text{m}$. If the diameter of the pinhole is slightly increased, it will affect the diffraction pattern such that :",
+  "text": "Find the electric field at point P (as shown in figure) on the perpendicular bisector of a uniformly charged thin wire of length $L$ carrying a charge $Q$. The distance of the point P from the centre of the rod is $a = \\frac{\\sqrt{3}}{2}L$.",
   "options": [
-   "its size decreases, and intensity decreases",
-   "its size increases, and intensity increases",
-   "its size increases, but intensity decreases",
-   "its size decreases, but intensity increases"
+   "$\\frac{\\sqrt{3}Q}{4\\pi\\epsilon_{0}L^{2}}$",
+   "$\\frac{Q}{\\sqrt{3}\\pi\\epsilon_{0}L^{2}}$",
+   "$\\frac{Q}{2\\sqrt{3}\\pi\\epsilon_{0}L^{2}}$",
+   "$\\frac{Q}{4\\pi\\epsilon_{0}L^{2}}$"
+  ],
+  "correctOptions": [
+   2
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2021,
+  "sourceDate": "2021-02-26 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 14,
+  "sourceReference": "JEE Main 2021 official paper — 2021-02-26 Morning shift, Q.14 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "The electric field of a uniformly charged finite wire, at a point on its perpendicular bisector at distance $a$ from the centre, is $E = \\frac{\\lambda}{4\\pi\\epsilon_{0}a}(\\sin\\theta_1 + \\sin\\theta_2)$, where $\\theta_1, \\theta_2$ are the angles subtended by the two halves of the wire at the point.",
+   "formulas": [
+    "E = \\frac{\\lambda}{4\\pi\\epsilon_{0}a}\\left(\\sin\\theta_1 + \\sin\\theta_2\\right)",
+    "\\lambda = \\frac{Q}{L}"
+   ],
+   "body": "Let $\\lambda = \\frac{Q}{L}$ be the linear charge density, and let P lie on the perpendicular bisector at distance $a = \\frac{\\sqrt{3}}{2}L$ from the centre of the wire.\n\nStep 1 — Field of a finite charged wire at a point on its perpendicular bisector:\n$$E = \\frac{\\lambda}{4\\pi\\epsilon_{0}a}(\\sin\\theta_1 + \\sin\\theta_2)$$\nBy symmetry $\\theta_1 = \\theta_2 = \\theta$, so\n$$E = \\frac{1}{4\\pi\\epsilon_{0}}\\times\\frac{Q}{L}\\times\\frac{1}{\\frac{\\sqrt{3}}{2}L}\\times(2\\sin\\theta)$$\nStep 2 — Find $\\theta$ from the geometry ($\\theta$ is the angle between the bisector and the line from P to one end of the wire):\n$$\\tan\\theta = \\frac{L/2}{a} = \\frac{L/2}{\\frac{\\sqrt{3}}{2}L} = \\frac{1}{\\sqrt{3}} \\Rightarrow \\theta = 30^{\\circ}$$\n$$\\therefore \\sin\\theta = \\frac{1}{2}$$\nStep 3 — Substitute $\\sin\\theta = \\frac{1}{2}$ and $\\frac{1}{a} = \\frac{2}{\\sqrt{3}L}$:\n$$E = \\frac{1}{4\\pi\\epsilon_{0}}\\times\\frac{Q}{L}\\times\\frac{2}{\\sqrt{3}L}\\times2\\times\\frac{1}{2} = \\frac{2Q}{4\\sqrt{3}\\,\\pi\\epsilon_{0}L^{2}}$$\nStep 4 — Simplify:\n$$E = \\frac{Q}{2\\sqrt{3}\\,\\pi\\epsilon_{0}L^{2}}$$\nThe electric field at P is $\\frac{Q}{2\\sqrt{3}\\pi\\epsilon_{0}L^{2}}$ — option (3).",
+   "commonMistakes": "Forgetting the $\\sin\\theta$ factors (this gives $\\frac{Q}{\\sqrt{3}\\pi\\epsilon_{0}L^{2}}$, option 2) or treating the whole charge as a point charge; the essential step here is $\\sin\\theta = \\frac{1}{2}$ at $\\theta = 30^{\\circ}$.",
+   "alternativeMethod": null,
+   "verification": "$E = \\frac{2Q}{4\\sqrt{3}\\pi\\epsilon_{0}L^{2}} = \\frac{Q}{2\\sqrt{3}\\pi\\epsilon_{0}L^{2}} \\approx 0.289\\,\\frac{Q}{\\pi\\epsilon_{0}L^{2}}$ — option (3), the printed key.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2021 (2021-02-26 Morning), Q.14"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ21-0226-M-P-15",
+  "subjectKey": "physics",
+  "chapterKey": "physics:electrostatics",
+  "type": "mcq_single",
+  "text": "If two similar springs each of spring constant $K_1$ are joined in series, the new spring constant and time period would be changed by a factor :",
+  "options": [
+   "$\\frac{1}{2}, \\sqrt{2}$",
+   "$\\frac{1}{4}, \\sqrt{2}$",
+   "$2, \\frac{1}{\\sqrt{2}}$",
+   "$2, \\frac{1}{2}$"
+  ],
+  "correctOptions": [
+   0
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2021,
+  "sourceDate": "2021-02-26 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 15,
+  "sourceReference": "JEE Main 2021 official paper — 2021-02-26 Morning shift, Q.15 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Springs in series add compliances: $\\frac{1}{k_{eq}} = \\frac{1}{k_1}+\\frac{1}{k_2}$; since the time period of a mass on a spring is $T = 2\\pi\\sqrt{M/k}$, halving the spring constant increases the time period by $\\sqrt{2}$.",
+   "formulas": [
+    "\\frac{1}{k_{eq}} = \\frac{1}{k_1}+\\frac{1}{k_2}",
+    "T = 2\\pi\\sqrt{\\frac{M}{k}}"
+   ],
+   "body": "Two similar springs, each of spring constant $K_1$, are joined in series and a mass $M$ oscillates on the combination.\n\nStep 1 — Equivalent spring constant of a series combination:\n$$\\frac{1}{k'} = \\frac{1}{K_1}+\\frac{1}{K_1} = \\frac{2}{K_1}$$\n$$\\Rightarrow k' = \\frac{K_1}{2}$$\nSo the new spring constant is $k' = \\frac{K_1}{2}$ — it is changed by a factor $\\frac{1}{2}$.\n\nStep 2 — Time period of the mass-spring system before joining:\n$$T = 2\\pi\\sqrt{\\frac{M}{K_1}}$$\nStep 3 — Time period with the series combination:\n$$T' = 2\\pi\\sqrt{\\frac{M}{k'}} = 2\\pi\\sqrt{\\frac{M}{K_1/2}} = 2\\pi\\sqrt{\\frac{2M}{K_1}} = \\sqrt{2}\\times2\\pi\\sqrt{\\frac{M}{K_1}}$$\n$$\\Rightarrow T' = \\sqrt{2}\\,T$$\nSo the time period is changed by a factor $\\sqrt{2}$.\n\nHence the new spring constant and time period are changed by the factors $\\left(\\frac{1}{2},\\ \\sqrt{2}\\right)$ — option (1).",
+   "commonMistakes": "Adding the spring constants as if the springs were in parallel (factor 2 instead of $\\frac{1}{2}$), or assuming $T \\propto \\frac{1}{k}$ so that T changes by 2 instead of $\\sqrt{2}$.",
+   "alternativeMethod": null,
+   "verification": "$k' = \\frac{K_1}{2}$ (factor $\\frac{1}{2}$) and $T' = 2\\pi\\sqrt{\\frac{M}{K_1/2}} = \\sqrt{2}\\,T$ (factor $\\sqrt{2}$) — option (1), the printed key.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2021 (2021-02-26 Morning), Q.15"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ21-0226-M-P-16",
+  "subjectKey": "physics",
+  "chapterKey": "physics:current-electricity",
+  "type": "mcq_single",
+  "text": "The temperature $\\theta$ at the junction of two insulating sheets, having thermal resistances $R_1$ and $R_2$ as well as top and bottom temperatures $\\theta_1$ and $\\theta_2$ (as shown in figure) is given by :",
+  "options": [
+   "$\\frac{\\theta_2R_2 - \\theta_1R_1}{R_2 - R_1}$",
+   "$\\frac{\\theta_1R_2 - \\theta_2R_1}{R_2 - R_1}$",
+   "$\\frac{\\theta_1R_2 + \\theta_2R_1}{R_1 + R_2}$",
+   "$\\frac{\\theta_1R_1 + \\theta_2R_2}{R_1 + R_2}$"
+  ],
+  "correctOptions": [
+   2
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2021,
+  "sourceDate": "2021-02-26 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 16,
+  "sourceReference": "JEE Main 2021 official paper — 2021-02-26 Morning shift, Q.16 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "The two sheets are in thermal series, so in the steady state the heat current through both is the same: $\\frac{\\theta_1-\\theta}{R_1} = \\frac{\\theta-\\theta_2}{R_2}$ — the thermal analogue of series resistors, with $\\theta$ playing the role of the junction potential.",
+   "formulas": [
+    "\\frac{\\theta_1-\\theta}{R_1} = \\frac{\\theta-\\theta_2}{R_2}",
+    "\\theta = \\frac{\\theta_1R_2 + \\theta_2R_1}{R_1+R_2}"
+   ],
+   "body": "The two sheets are stacked, so the same heat current flows through both. Let $\\theta_1$ = top temperature, $\\theta$ = junction temperature and $\\theta_2$ = bottom temperature.\n\nStep 1 — Equate the heat currents through the two sheets:\n$$\\frac{\\theta_1 - \\theta}{R_1} = \\frac{\\theta - \\theta_2}{R_2}$$\nStep 2 — Cross-multiply:\n$$R_2(\\theta_1 - \\theta) = R_1(\\theta - \\theta_2)$$\n$$R_2\\theta_1 - R_2\\theta = R_1\\theta - R_1\\theta_2$$\nStep 3 — Collect the $\\theta$ terms on one side:\n$$R_2\\theta_1 + R_1\\theta_2 = R_1\\theta + R_2\\theta = \\theta(R_1 + R_2)$$\nStep 4 — Solve for the junction temperature:\n$$\\theta = \\frac{\\theta_1R_2 + \\theta_2R_1}{R_1 + R_2}$$\nThe temperature at the junction is $\\frac{\\theta_1R_2 + \\theta_2R_1}{R_1+R_2}$ — option (3).",
+   "commonMistakes": "Weighting the temperatures by the resistances the wrong way round ($\\frac{\\theta_1R_1+\\theta_2R_2}{R_1+R_2}$, option 4) or subtracting instead of adding the resistances (options 1 and 2).",
+   "alternativeMethod": null,
+   "verification": "Limits check: if $R_2 \\to 0$, $\\theta \\to \\theta_2$; if $R_1 = R_2$, $\\theta = \\frac{\\theta_1+\\theta_2}{2}$ — the correct weighted-average behaviour; matches option (3), the printed key.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2021 (2021-02-26 Morning), Q.16"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ21-0226-M-P-17",
+  "subjectKey": "physics",
+  "chapterKey": "physics:waves",
+  "type": "mcq_single",
+  "text": "Given below are two statements : one is labelled as Assertion A and the other is labelled as Reason R.\n\nAssertion A : An electron microscope can achieve better resolving power than an optical microscope.\n\nReason R : The de Broglie's wavelength of the electrons emitted from an electron gun is much less than wavelength of visible light.\n\nIn the light of the above statements, choose the correct answer from the options given below :",
+  "options": [
+   "A is true but R is false.",
+   "Both A and R are true and R is the correct explanation of A.",
+   "Both A and R are true but R is NOT the correct explanation of A.",
+   "A is false but R is true."
+  ],
+  "correctOptions": [
+   1
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2021,
+  "sourceDate": "2021-02-26 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 17,
+  "sourceReference": "JEE Main 2021 official paper — 2021-02-26 Morning shift, Q.17 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "The resolving power of a microscope varies inversely as the wavelength of the radiation used to illuminate the object: $\\text{R.P.} \\propto \\frac{1}{\\lambda}$; the de Broglie wavelength of energetic electrons is far smaller than visible-light wavelengths.",
+   "formulas": [
+    "\\text{R.P.} \\propto \\frac{1}{\\lambda}",
+    "\\lambda = \\frac{h}{mv}"
+   ],
+   "body": "Step 1 — Resolving power of any microscope is inversely proportional to the wavelength of the probing radiation:\n$$\\text{Resolving power} \\propto \\frac{1}{\\lambda}$$\nStep 2 — For an electron microscope, the object is illuminated by electron waves. The de Broglie wavelength of electrons emitted from an electron gun (accelerated through a large potential difference) is of the order of $10^{-12}$–$10^{-11}\\ \\text{m}$, which is much smaller than the wavelength of visible light ($\\approx 4\\times10^{-7}$ to $7\\times10^{-7}\\ \\text{m}$).\nStep 3 — Since $\\lambda_{\\text{electron}} \\ll \\lambda_{\\text{visible light}}$, an electron microscope achieves a much better (smaller) resolution limit, i.e. better resolving power than an optical microscope.\n\nThus A is true, R is true, and R is exactly the reason why A holds — R is the correct explanation of A. Correct answer: option (2).",
+   "commonMistakes": "Choosing option (3) by treating R as a merely related true statement — in fact the smaller electron wavelength is precisely the cause of the better resolving power, so R does explain A.",
+   "alternativeMethod": null,
+   "verification": "$\\lambda_{\\text{electron}} \\sim 10^{-12}\\ \\text{m} \\ll \\lambda_{\\text{visible}} \\sim 5\\times10^{-7}\\ \\text{m}$, so R.P. is about $10^{5}$ times better — A true, R true, R explains A — option (2), the printed key.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2021 (2021-02-26 Morning), Q.17"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ21-0226-M-P-18",
+  "subjectKey": "physics",
+  "chapterKey": "physics:waves",
+  "type": "mcq_single",
+  "text": "LED is constructed from Ga-As-P semiconducting material. The energy gap of this LED is $1.9\\ \\text{eV}$. Calculate the wavelength of light emitted and its colour.\n\n$[h = 6.63 \\times 10^{-34}\\ \\text{Js}$ and $c = 3 \\times 10^{8}\\ \\text{ms}^{-1}]$",
+  "options": [
+   "$1046\\ \\text{nm}$ and red colour",
+   "$654\\ \\text{nm}$ and orange colour",
+   "$1046\\ \\text{nm}$ and blue colour",
+   "$654\\ \\text{nm}$ and red colour"
   ],
   "correctOptions": [
    3
@@ -58,275 +313,109 @@
   "difficulty": "medium",
   "sourceExam": "JEE Main",
   "sourceYear": 2021,
-  "sourceDate": "2021-02-25 14:30",
-  "sourceShift": "Evening",
-  "sourceQuestionNumber": 20,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-25 Evening shift, Q.20 (original PDF)",
+  "sourceDate": "2021-02-26 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 18,
+  "sourceReference": "JEE Main 2021 official paper — 2021-02-26 Morning shift, Q.18 (original PDF)",
   "tags": [],
   "images": [],
   "solution": {
-   "keyConcept": "The angular spread of the diffraction pattern of an aperture of size $a$ is governed by $\\sin\\theta = \\lambda/a$; a larger aperture therefore produces a narrower pattern, and since more light passes through it the pattern is also more intense.",
-   "formulas": [
-    "\\sin\\theta = \\frac{\\lambda}{a}"
-   ],
-   "body": "For diffraction at a pinhole (aperture) of diameter $a$, the angular positions of the diffraction maxima and minima are determined by\n\n$$\\sin\\theta = \\frac{\\lambda}{a}$$\n\nwhere $\\lambda$ is the wavelength of the incident light.\n\nIf the diameter $a$ of the pinhole is slightly increased while $\\lambda$ (sunlight) remains unchanged, then $\\lambda/a$ decreases and so the diffraction angle $\\theta$ decreases:\n\n$$a \\uparrow \\quad \\Rightarrow \\quad \\frac{\\lambda}{a} \\downarrow \\quad \\Rightarrow \\quad \\theta \\downarrow$$\n\nA smaller angle $\\theta$ means the fringes of the pattern occupy a smaller region on the screen, i.e. the size (width) of the diffraction pattern decreases.\n\nAt the same time, a larger aperture transmits more of the incident sunlight, and this greater power is concentrated into the smaller pattern, so the intensity of the pattern increases.\n\nHence the size of the pattern decreases but its intensity increases, which is option (4).",
-   "commonMistakes": "Assuming that a bigger hole spreads the light out more (pattern size increases); in fact the angular spread $\\lambda/a$ shrinks as the aperture grows, and the extra light passing through the larger hole raises the intensity.",
-   "alternativeMethod": null,
-   "verification": "sinθ = λ/a falls as a increases → narrower pattern; a larger aperture passes more power → brighter pattern: size decreases, intensity increases = option (4) (printed key: 4).",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-25 Evening), Q.20"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0225-E-P-21",
-  "subjectKey": "physics",
-  "chapterKey": "physics:electrostatics",
-  "type": "numerical",
-  "text": "The peak electric field produced by the radiation coming from the 8 W bulb at a distance of 10 m is $\\dfrac{x}{10}\\sqrt{\\dfrac{\\mu_0 c}{\\pi}}\\ \\text{V/m}$. The efficiency of the bulb is 10% and it is a point source. The value of $x$ is ____________.",
-  "options": [],
-  "correctOptions": null,
-  "numericalAnswer": 2.0,
-  "numericalTolerance": 0,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-02-25 14:30",
-  "sourceShift": "Evening",
-  "sourceQuestionNumber": 21,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-25 Evening shift, Q.21 (original PDF)",
-  "tags": [],
-  "images": [],
-  "solution": {
-   "keyConcept": "A point source spreads its radiated power P uniformly over a sphere of area 4πr², so the intensity at distance r is I = P/(4πr²); for an electromagnetic wave the intensity in terms of the peak electric field is I = ½c∈₀E₀² = E₀²/(2µ₀c).",
-   "formulas": [
-    "I = \\frac{P}{4\\pi r^{2}}",
-    "I = \\frac{1}{2}c\\in_0 E_0^{2} = \\frac{E_0^{2}}{2\\mu_0 c}"
-   ],
-   "body": "The radiation coming from the bulb carries power $P = 8\\ \\text{W}$, and the bulb is a point source. So at a distance $r = 10\\ \\text{m}$ the intensity is spread over a sphere of area $4\\pi r^{2}$:\n\n$$I = \\frac{P}{4\\pi r^{2}} = \\frac{8}{4\\pi \\times (10)^{2}}\\ \\text{W/m}^{2}$$\n\nFor an electromagnetic wave the intensity in terms of the peak electric field $E_0$ is\n\n$$I = \\frac{1}{2}c\\in_0 E_0^{2} = \\frac{E_0^{2}}{2\\mu_0 c}$$\n\nEquating the two expressions:\n\n$$\\frac{E_0^{2}}{2\\mu_0 c} = \\frac{8}{4\\pi \\times 10^{2}}$$\n\n$$E_0^{2} = \\frac{2\\times 8\\times \\mu_0 c}{4\\pi \\times 10^{2}} = \\frac{16\\,\\mu_0 c}{400\\pi} = \\frac{\\mu_0 c}{25\\pi}$$\n\n$$E_0 = \\frac{1}{5}\\sqrt{\\frac{\\mu_0 c}{\\pi}} = \\frac{2}{10}\\sqrt{\\frac{\\mu_0 c}{\\pi}}\\ \\text{V/m}$$\n\nComparing with the given form $E_0 = \\dfrac{x}{10}\\sqrt{\\dfrac{\\mu_0 c}{\\pi}}\\ \\text{V/m}$:\n\n$$x = 2$$",
-   "commonMistakes": "Using the r.m.s. field instead of the peak field in I = ½c∈₀E₀², or forgetting the 4πr² spreading of a point source. Note that the printed key works with the radiation power of the bulb as 8 W; reducing it by the 10% efficiency (0.8 W) would give E₀ = √0.48 ≈ 0.69 V/m and x = 0.63, which does not match the printed answer.",
-   "alternativeMethod": null,
-   "verification": "E₀² = 2×8×µ₀c/(4π×10²) = µ₀c/(25π) ⟹ E₀ = (1/5)√(µ₀c/π) = (x/10)√(µ₀c/π), so x = 2 ✓ (printed key: 2).",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-25 Evening), Q.21"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0225-E-P-22",
-  "subjectKey": "physics",
-  "chapterKey": "physics:electrostatics",
-  "type": "numerical",
-  "text": "Two small spheres each of mass $10\\ \\text{mg}$ are suspended from a point by threads $0.5\\ \\text{m}$ long. They are equally charged and repel each other to a distance of $0.20\\ \\text{m}$. The charge on each of the sphere is $\\dfrac{a}{21}\\times 10^{-8}\\ \\text{C}$. The value of 'a' will be ______.",
-  "options": [],
-  "correctOptions": null,
-  "numericalAnswer": 20.0,
-  "numericalTolerance": 0,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-02-25 14:30",
-  "sourceShift": "Evening",
-  "sourceQuestionNumber": 22,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-25 Evening shift, Q.22 (original PDF)",
-  "tags": [],
-  "images": [
-   {
-    "url": "/pyq/2021/PYQ21-0225-E-P-22-fq1.webp",
-    "altText": "Two small spheres suspended from a common point by two threads of length 0.5 m; the like charged spheres repel each other and come to rest 0.20 m apart, each thread making a small ",
-    "kind": "question",
-    "isOriginalExamImage": true
-   }
-  ],
-  "solution": {
-   "keyConcept": "Each charged sphere hangs in equilibrium under three forces — tension T along the thread, weight mg vertically downward and the horizontal Coulomb repulsion F — so tanθ = F/mg, with θ fixed by the geometry of the two threads.",
-   "formulas": [
-    "T\\sin\\theta = F, \\quad T\\cos\\theta = mg \\Rightarrow \\tan\\theta = \\frac{F}{mg}",
-    "F = \\frac{kq^{2}}{d^{2}}, \\quad k = 9\\times 10^{9}\\ \\text{N m}^{2}\\text{/C}^{2}"
-   ],
-   "body": "Each sphere has mass $m = 10\\ \\text{mg} = 10^{-5}\\ \\text{kg}$ and hangs from a thread of length $l = 0.5\\ \\text{m}$. The two spheres repel each other to a separation $d = 0.20\\ \\text{m}$, so each sphere is at a horizontal distance $d/2 = 0.1\\ \\text{m}$ from the vertical through the point of suspension. Hence\n\n$$\\tan\\theta = \\frac{0.1}{\\sqrt{l^{2}-(0.1)^{2}}} = \\frac{0.1}{\\sqrt{0.25-0.01}} = \\frac{0.1}{\\sqrt{0.24}}$$\n\nForces on each sphere: tension $T$ along the thread, weight $mg$ downward, and the horizontal Coulomb force $F$. Equilibrium gives\n\n$$T\\sin\\theta = F, \\qquad T\\cos\\theta = mg$$\n\n$$\\Rightarrow \\tan\\theta = \\frac{F}{mg}$$\n\nSo the Coulomb force is\n\n$$F = mg\\tan\\theta = 10^{-5}\\times 10 \\times \\frac{0.1}{\\sqrt{0.24}} = 10^{-4}\\times 0.204 = 2.04\\times 10^{-5}\\ \\text{N}$$\n\nWith equal charges $q$ on the two spheres separated by $d = 0.2\\ \\text{m}$:\n\n$$F = \\frac{kq^{2}}{d^{2}} \\Rightarrow q = d\\sqrt{\\frac{F}{k}} = 0.2\\times\\sqrt{\\frac{2.04\\times 10^{-5}}{9\\times 10^{9}}}$$\n\n$$q = 0.2\\times\\sqrt{2.27\\times 10^{-15}} = 0.2\\times 4.76\\times 10^{-8} \\approx 0.95\\times 10^{-8}\\ \\text{C}$$\n\nComparing with the given form $q = \\dfrac{a}{21}\\times 10^{-8}\\ \\text{C}$:\n\n$$\\frac{a}{21} = 0.95 \\Rightarrow a = 21\\times 0.95 \\approx 20$$\n\nHence the value of $a$ is $20$.",
-   "commonMistakes": "Using the full separation 0.2 m as the horizontal offset of each sphere (the offset is 0.1 m) while putting 0.1 m into Coulomb's law — the separation in Coulomb's law is d = 0.2 m; also using sinθ instead of tanθ in the force balance.",
-   "alternativeMethod": null,
-   "verification": "tanθ = 0.1/√0.24 = 0.204 ⟹ F = 0.204×10⁻⁴ N; q = 0.2√(F/9×10⁹) ≈ 0.95×10⁻⁸ C ⟹ a = 21×0.95 ≈ 20 ✓ (printed key: 20).",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-25 Evening), Q.22"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0225-E-P-23",
-  "subjectKey": "physics",
-  "chapterKey": "physics:kinematics",
-  "type": "numerical",
-  "text": "The initial velocity $v_i$ required to project a body vertically upward from the surface of the earth to reach a height of $10R$, where $R$ is the radius of the earth, may be described in terms of escape velocity $v_e$ such that $v_i = \\sqrt{\\dfrac{x}{y}}\\ v_e$. The value of $x$ will be ________.",
-  "options": [],
-  "correctOptions": null,
-  "numericalAnswer": 10.0,
-  "numericalTolerance": 0,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-02-25 14:30",
-  "sourceShift": "Evening",
-  "sourceQuestionNumber": 23,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-25 Evening shift, Q.23 (original PDF)",
-  "tags": [],
-  "images": [],
-  "solution": {
-   "keyConcept": "The kinetic energy needed to lift a body from r = R to r = R + h equals the increase in gravitational potential energy, ΔU = GMm(1/R − 1/r); the escape velocity from the surface is vₑ = √(2GM/R).",
-   "formulas": [
-    "\\frac{1}{2}mv_i^{2} = \\frac{GMm}{R} - \\frac{GMm}{11R}",
-    "v_e = \\sqrt{\\frac{2GM}{R}}"
-   ],
-   "body": "To reach a height $10R$ above the surface, the body must travel from $r = R$ to $r = R + 10R = 11R$ from the earth's centre. By energy conservation,\n\n$$\\frac{1}{2}mv_i^{2} = \\left(-\\frac{GMm}{11R}\\right)-\\left(-\\frac{GMm}{R}\\right) = \\frac{GMm}{R}-\\frac{GMm}{11R}$$\n\n$$\\frac{1}{2}mv_i^{2} = \\frac{GMm}{R}\\left(1-\\frac{1}{11}\\right) = \\frac{GMm}{R}\\cdot\\frac{10}{11}$$\n\n$$v_i^{2} = \\frac{20GM}{11R} \\quad \\Rightarrow \\quad v_i = \\sqrt{\\frac{20GM}{11R}}$$\n\nThe escape velocity from the surface of the earth is\n\n$$v_e = \\sqrt{\\frac{2GM}{R}}$$\n\nTherefore\n\n$$\\frac{v_i}{v_e} = \\sqrt{\\frac{20GM}{11R}\\times\\frac{R}{2GM}} = \\sqrt{\\frac{10}{11}}$$\n\n$$v_i = \\sqrt{\\frac{10}{11}}\\ v_e = \\sqrt{\\frac{x}{y}}\\ v_e$$\n\nHence $x = 10$ (with $y = 11$).",
-   "commonMistakes": "Measuring the height from the earth's centre instead of from the surface: reaching a height of 10R above the surface means the final distance from the centre is 11R, not 10R.",
-   "alternativeMethod": null,
-   "verification": "vᵢ² = 2GM(1/R − 1/11R) = 20GM/11R and vₑ² = 2GM/R ⟹ (vᵢ/vₑ)² = 10/11 ⟹ x = 10 ✓ (printed key: 10).",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-25 Evening), Q.23"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0225-E-P-24",
-  "subjectKey": "physics",
-  "chapterKey": "physics:waves",
-  "type": "numerical",
-  "text": "The wavelength of an X-ray beam is $10\\ \\text{Å}$. The mass of a fictitious particle having the same energy as that of the X-ray photons is $\\dfrac{x}{3}h\\ \\text{kg}$. The value of $x$ is _________. ($h$ = Planck's constant)",
-  "options": [],
-  "correctOptions": null,
-  "numericalAnswer": 10.0,
-  "numericalTolerance": 0,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-02-25 14:30",
-  "sourceShift": "Evening",
-  "sourceQuestionNumber": 24,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-25 Evening shift, Q.24 (original PDF)",
-  "tags": [],
-  "images": [],
-  "solution": {
-   "keyConcept": "The energy of a photon of wavelength λ is E = hc/λ; equating this to the rest energy E = mc² of the fictitious particle gives its mass as m = h/(λc).",
+   "keyConcept": "In an LED the photon energy equals the band gap of the material: $E_g = \\frac{hc}{\\lambda}$; converting the gap from eV to joules gives the emitted wavelength and hence the colour.",
    "formulas": [
     "E = \\frac{hc}{\\lambda}",
-    "E = mc^{2}",
-    "m = \\frac{h}{\\lambda c}"
+    "1\\ \\text{eV} = 1.6\\times10^{-19}\\ \\text{J}"
    ],
-   "body": "The wavelength of the X-ray beam is\n\n$$\\lambda = 10\\ \\text{Å} = 10\\times 10^{-10}\\ \\text{m} = 10^{-9}\\ \\text{m}$$\n\nThe energy of each X-ray photon is\n\n$$E = \\frac{hc}{\\lambda}$$\n\nThe fictitious particle has the same energy, so with $E = mc^{2}$:\n\n$$mc^{2} = \\frac{hc}{\\lambda} \\quad \\Rightarrow \\quad m = \\frac{h}{\\lambda c}$$\n\nSubstituting $\\lambda = 10^{-9}\\ \\text{m}$ and $c = 3\\times 10^{8}\\ \\text{m/s}$:\n\n$$m = \\frac{h}{10^{-9}\\times 3\\times 10^{8}} = \\frac{h}{3\\times 10^{-1}} = \\frac{10}{3}h\\ \\text{kg}$$\n\nComparing with the given form $m = \\dfrac{x}{3}h\\ \\text{kg}$:\n\n$$x = 10$$",
-   "commonMistakes": "Converting the wavelength incorrectly — 10 Å = 10⁻⁹ m (since 1 Å = 10⁻¹⁰ m); using 10⁻¹⁰ m would give x = 1. Also remember to divide hc/λ by c², not by c, to obtain the mass.",
+   "body": "Energy gap of the Ga-As-P LED: $E = 1.9\\ \\text{eV}$.\n\nStep 1 — Convert the energy gap to joules:\n$$E = 1.9\\times1.6\\times10^{-19} = 3.04\\times10^{-19}\\ \\text{J}$$\nStep 2 — Photon energy relation:\n$$E = \\frac{hc}{\\lambda} \\Rightarrow \\lambda = \\frac{hc}{E}$$\nStep 3 — Substitute $h = 6.63\\times10^{-34}\\ \\text{Js}$, $c = 3\\times10^{8}\\ \\text{ms}^{-1}$:\n$$\\lambda = \\frac{6.63\\times10^{-34}\\times3\\times10^{8}}{1.9\\times1.6\\times10^{-19}} = \\frac{1.989\\times10^{-25}}{3.04\\times10^{-19}} = 6.54\\times10^{-7}\\ \\text{m}$$\nStep 4 — Convert to nanometres:\n$$\\lambda = 654\\ \\text{nm}$$\nA wavelength of 654 nm lies at the long-wavelength end of the visible spectrum — red light.\n\nHence the light emitted has wavelength $654\\ \\text{nm}$ and red colour — option (4).",
+   "commonMistakes": "Forgetting to convert eV to joules (this gives about 1046 nm, options 1 and 3) or misidentifying the colour: 654 nm is red, not orange.",
    "alternativeMethod": null,
-   "verification": "m = h/(λc) = h/(10⁻⁹ × 3×10⁸) = h/0.3 = (10/3)h kg ⟹ x = 10 ✓ (printed key: 10).",
+   "verification": "Using $hc = 1240\\ \\text{eV}\\cdot\\text{nm}$: $\\lambda = \\frac{1240}{1.9} \\approx 653\\ \\text{nm}$ — red — option (4), the printed key.",
    "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-25 Evening), Q.24"
+    "Printed official solution — JEE Main 2021 (2021-02-26 Morning), Q.18"
    ],
    "isAiGenerated": false
   }
  },
  {
-  "publicId": "PYQ21-0225-E-P-25",
+  "publicId": "PYQ21-0226-M-P-19",
   "subjectKey": "physics",
-  "chapterKey": "physics:thermodynamics",
-  "type": "numerical",
-  "text": "A reversible heat engine converts one-fourth of the heat input into work. When the temperature of the sink is reduced by 52 K, its efficiency is doubled. The temperature in Kelvin of the source will be _________.",
-  "options": [],
-  "correctOptions": null,
-  "numericalAnswer": 208.0,
-  "numericalTolerance": 0,
+  "chapterKey": "physics:laws-of-motion",
+  "type": "mcq_single",
+  "text": "A large number of water drops, each of radius $r$, combine to have a drop of radius $R$. If the surface tension is $T$ and mechanical equivalent of heat is $J$, the rise in heat energy per unit volume will be :",
+  "options": [
+   "$\\frac{2T}{J}\\left(\\frac{1}{r}-\\frac{1}{R}\\right)$",
+   "$\\frac{2T}{rJ}$",
+   "$\\frac{3T}{rJ}$",
+   "$\\frac{3T}{J}\\left(\\frac{1}{r}-\\frac{1}{R}\\right)$"
+  ],
+  "correctOptions": [
+   3
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
   "difficulty": "medium",
   "sourceExam": "JEE Main",
   "sourceYear": 2021,
-  "sourceDate": "2021-02-25 14:30",
-  "sourceShift": "Evening",
-  "sourceQuestionNumber": 25,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-25 Evening shift, Q.25 (original PDF)",
+  "sourceDate": "2021-02-26 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 19,
+  "sourceReference": "JEE Main 2021 official paper — 2021-02-26 Morning shift, Q.19 (original PDF)",
   "tags": [],
   "images": [],
   "solution": {
-   "keyConcept": "For a reversible (Carnot) heat engine the efficiency depends only on the absolute temperatures of the source and the sink: η = 1 − T₂/T₁, with T₁ the source temperature and T₂ the sink temperature.",
+   "keyConcept": "On coalescence, volume is conserved ($nr^{3} = R^{3}$) while total surface area decreases, so surface energy is released as heat; dividing the released energy ($\\div J$) by the volume of the big drop gives the heat per unit volume.",
    "formulas": [
-    "\\eta = \\frac{W}{Q} = 1 - \\frac{T_2}{T_1}"
+    "nr^{3} = R^{3}",
+    "\\Delta U = 4\\pi T\\left(nr^{2}-R^{2}\\right)",
+    "\\frac{\\Delta U/V}{J} = \\frac{3T}{J}\\left(\\frac{1}{r}-\\frac{1}{R}\\right)"
    ],
-   "body": "Since the engine converts one-fourth of the heat input into work, its initial efficiency is\n\n$$\\eta = \\frac{W}{Q} = \\frac{1}{4}$$\n\nFor a reversible engine,\n\n$$\\eta = 1 - \\frac{T_2}{T_1} = \\frac{1}{4}$$\n\nwhere $T_1$ is the source temperature and $T_2$ the sink temperature. Hence\n\n$$\\frac{T_2}{T_1} = \\frac{3}{4} \\quad \\Rightarrow \\quad T_2 = \\frac{3T_1}{4}$$\n\nWhen the sink temperature is reduced by 52 K, the efficiency is doubled, i.e. it becomes $\\frac{1}{2}$:\n\n$$1 - \\frac{T_2 - 52}{T_1} = \\frac{1}{2}$$\n\n$$\\frac{T_2 - 52}{T_1} = \\frac{1}{2} \\quad \\Rightarrow \\quad T_2 - 52 = \\frac{T_1}{2}$$\n\nSubstituting $T_2 = \\dfrac{3T_1}{4}$:\n\n$$\\frac{3T_1}{4} - 52 = \\frac{T_1}{2}$$\n\n$$\\frac{3T_1}{4} - \\frac{T_1}{2} = 52 \\quad \\Rightarrow \\quad \\frac{T_1}{4} = 52$$\n\n$$T_1 = 208\\ \\text{K}$$\n\nHence the temperature of the source is $208\\ \\text{K}$.",
-   "commonMistakes": "Doubling the efficiency to 1/2 but still using T₂ instead of (T₂ − 52) in the Carnot formula after the sink is cooled, or writing η = T₂/T₁ instead of η = 1 − T₂/T₁.",
+   "body": "Let $n$ small drops of radius $r$ coalesce into one big drop of radius $R$.\n\nStep 1 — Volume conservation:\n$$n\\times\\frac{4}{3}\\pi r^{3} = \\frac{4}{3}\\pi R^{3} \\Rightarrow nr^{3} = R^{3}$$\nStep 2 — Total change in surface energy (surface area decreases on coalescence):\n$$\\Delta U = \\left(n\\times4\\pi r^{2} - 4\\pi R^{2}\\right)T = 4\\pi T\\left(nr^{2}-R^{2}\\right)$$\nStep 3 — This energy is released as heat, so heat produced $= \\frac{\\Delta U}{J}$. Rise in heat energy per unit volume of the big drop:\n$$\\frac{\\Delta U}{J\\times\\frac{4}{3}\\pi R^{3}} = \\frac{4\\pi T\\left(nr^{2}-R^{2}\\right)}{\\frac{4}{3}\\pi R^{3}J} = \\frac{3T\\left(nr^{2}-R^{2}\\right)}{JR^{3}}$$\nStep 4 — Put $nr^{3} = R^{3}$, i.e. $nr^{2} = \\frac{R^{3}}{r}$:\n$$nr^{2}-R^{2} = \\frac{R^{3}}{r}-R^{2} = \\frac{R^{2}(R-r)}{r}$$\nStep 5 — Substitute:\n$$\\frac{3T}{JR^{3}}\\times\\frac{R^{2}(R-r)}{r} = \\frac{3T}{J}\\times\\frac{R-r}{rR} = \\frac{3T}{J}\\left(\\frac{1}{r}-\\frac{1}{R}\\right)$$\nThe rise in heat energy per unit volume is $\\frac{3T}{J}\\left(\\frac{1}{r}-\\frac{1}{R}\\right)$ — option (4).",
+   "commonMistakes": "Losing the factor 3 that comes from the drop volume (giving the $\\frac{2T}{J}$ forms) or forgetting to divide by $J$ (mechanical equivalent of heat); also dropping the $-\\frac{1}{R}$ term by approximating $R \\gg r$.",
    "alternativeMethod": null,
-   "verification": "T₂ = (3/4)×208 = 156 K; check: 1 − (156−52)/208 = 1 − 104/208 = 1/2 = 2×(1/4) ✓ (printed key: 208).",
+   "verification": "As $R \\to r$ (no coalescence) the expression $\\frac{3T}{J}\\left(\\frac{1}{r}-\\frac{1}{R}\\right) \\to 0$, as expected; dimensionally $\\frac{T/J}{\\text{length}}$ is heat per unit volume — option (4), the printed key.",
    "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-25 Evening), Q.25"
+    "Printed official solution — JEE Main 2021 (2021-02-26 Morning), Q.19"
    ],
    "isAiGenerated": false
   }
  },
  {
-  "publicId": "PYQ21-0225-E-P-26",
+  "publicId": "PYQ21-0226-M-P-20",
   "subjectKey": "physics",
-  "chapterKey": "physics:waves",
-  "type": "numerical",
-  "text": "The percentage increase in the speed of transverse waves produced in a stretched string if the tension is increased by 4%, will be __________%.",
-  "options": [],
-  "correctOptions": null,
-  "numericalAnswer": 2.0,
-  "numericalTolerance": 0,
+  "chapterKey": "physics:current-electricity",
+  "type": "mcq_single",
+  "text": "Five equal resistances are connected in a network as shown in figure. The net resistance between the points A and B is :",
+  "options": [
+   "$2R$",
+   "$\\frac{R}{2}$",
+   "$\\frac{3R}{2}$",
+   "$R$"
+  ],
+  "correctOptions": [
+   3
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
   "difficulty": "medium",
   "sourceExam": "JEE Main",
   "sourceYear": 2021,
-  "sourceDate": "2021-02-25 14:30",
-  "sourceShift": "Evening",
-  "sourceQuestionNumber": 26,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-25 Evening shift, Q.26 (original PDF)",
+  "sourceDate": "2021-02-26 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 20,
+  "sourceReference": "JEE Main 2021 official paper — 2021-02-26 Morning shift, Q.20 (original PDF)",
   "tags": [],
   "images": [],
   "solution": {
-   "keyConcept": "The speed of transverse waves on a stretched string is v = √(T/µ); since v ∝ √T (with µ fixed), a small fractional change in tension produces exactly half that fractional change in the wave speed.",
+   "keyConcept": "The five equal resistances form a Wheatstone bridge between A and B; since all four arms are equal the bridge is balanced, the middle resistance carries no current, and the network reduces to two $2R$ branches in parallel.",
    "formulas": [
-    "v = \\sqrt{\\frac{T}{\\mu}}",
-    "\\frac{\\Delta v}{v} = \\frac{1}{2}\\frac{\\Delta T}{T}"
+    "\\frac{P}{Q} = \\frac{S}{R} \\text{ (balanced Wheatstone bridge)}",
+    "R_{eq} = \\frac{(2R)(2R)}{2R+2R}"
    ],
-   "body": "The speed of transverse waves on a string of mass per unit length $\\mu$ kept under tension $T$ is\n\n$$v = \\sqrt{\\frac{T}{\\mu}}$$\n\nTaking the logarithmic differential with $\\mu$ constant:\n\n$$\\frac{\\Delta v}{v} = \\frac{1}{2}\\frac{\\Delta T}{T}$$\n\nThe tension is increased by 4%, i.e. $\\dfrac{\\Delta T}{T} = 4\\%$. Therefore\n\n$$\\frac{\\Delta v}{v} = \\frac{1}{2}\\times 4\\% = 2\\%$$\n\nEquivalently, the new speed is $v' = \\sqrt{1.04}\\,v = 1.0198\\,v \\approx 1.02\\,v$, i.e. an increase of $(1.02 - 1.00)\\times 100\\% = 2\\%$.\n\nHence the percentage increase in the speed of the transverse waves is $2\\%$.",
-   "commonMistakes": "Assuming the speed increases by the same 4% as the tension; because v ∝ √T, the percentage change in speed is only half the percentage change in tension.",
+   "body": "The five equal resistances are connected as a bridge between points A and B: two series arms of $R + R = 2R$ each between A and B, with the fifth resistance $R$ connecting the midpoints of the two arms.\n\nStep 1 — Identify the network: it is a Wheatstone bridge with all four bridge arms equal to $R$.\n\nStep 2 — Check the balance condition:\n$$\\frac{R}{R} = \\frac{R}{R}$$\nThe bridge is balanced, so the potential difference across the middle (fifth) resistance is zero and it carries no current. It can be removed (or treated as absent) without changing the equivalent resistance.\n\nStep 3 — The remaining network between A and B is two resistances of $2R$ each in parallel:\n$$R_{eq} = \\frac{(2R)\\times(2R)}{2R+2R} = \\frac{4R^{2}}{4R} = R$$\nThe net resistance between A and B is $R$ — option (4).",
+   "commonMistakes": "Missing the balanced-bridge symmetry and attempting blind series-parallel combinations (which give 2R or R/2), or wrongly including the middle resistance in the series-parallel reduction.",
    "alternativeMethod": null,
-   "verification": "√1.04 = 1.0198 ≈ 1.02 ⟹ increase = (1.02 − 1.00)×100 = 2% ✓ (printed key: 2).",
+   "verification": "All four arms equal $\\Rightarrow$ bridge balanced $\\Rightarrow$ middle R inactive $\\Rightarrow 2R \\parallel 2R = R$ — option (4), the printed key.",
    "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-25 Evening), Q.26"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0225-E-P-28",
-  "subjectKey": "physics",
-  "chapterKey": "physics:electrostatics",
-  "type": "numerical",
-  "text": "Two identical conducting spheres with negligible volume have $2.1\\ \\text{nC}$ and $-0.1\\ \\text{nC}$ charges, respectively. They are brought into contact and then separated by a distance of $0.5\\ \\text{m}$. The electrostatic force acting between the spheres is __________ $\\times 10^{-9}\\ \\text{N}$.\n\n[Given : $\\dfrac{1}{4\\pi\\in_0} = 9\\times 10^{9}$ SI unit]",
-  "options": [],
-  "correctOptions": null,
-  "numericalAnswer": 36.0,
-  "numericalTolerance": 0,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-02-25 14:30",
-  "sourceShift": "Evening",
-  "sourceQuestionNumber": 28,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-25 Evening shift, Q.28 (original PDF)",
-  "tags": [],
-  "images": [],
-  "solution": {
-   "keyConcept": "When two identical conducting spheres are brought into contact, the total charge redistributes equally between them, so each sphere carries the average of the two charges; the force after separation follows from Coulomb's law.",
-   "formulas": [
-    "q = \\frac{q_1+q_2}{2}",
-    "F = \\frac{1}{4\\pi\\in_0}\\frac{q^{2}}{d^{2}}"
-   ],
-   "body": "Total charge on the two identical conducting spheres:\n\n$$q_{\\text{total}} = 2.1\\ \\text{nC} + (-0.1\\ \\text{nC}) = 2.0\\ \\text{nC}$$\n\nOn contact, this charge divides equally between the identical spheres, so each sphere is left with\n\n$$q = \\frac{2.1-0.1}{2}\\ \\text{nC} = 1\\ \\text{nC} = 1\\times 10^{-9}\\ \\text{C}$$\n\nAfter separation to a distance $d = 0.5\\ \\text{m}$, Coulomb's law gives\n\n$$F = \\frac{1}{4\\pi\\in_0}\\frac{q^{2}}{d^{2}} = \\frac{9\\times 10^{9}\\times (10^{-9})^{2}}{(0.5)^{2}}$$\n\n$$F = \\frac{9\\times 10^{9}\\times 10^{-18}}{0.25} = \\frac{9\\times 10^{-9}}{0.25} = 36\\times 10^{-9}\\ \\text{N}$$\n\nHence the electrostatic force acting between the spheres is $36\\times 10^{-9}\\ \\text{N}$.",
-   "commonMistakes": "Adding the magnitudes of the charges (2.1 + 0.1) before halving — the charges must be added algebraically, since the sphere carrying −0.1 nC partially neutralizes the other one on contact.",
-   "alternativeMethod": null,
-   "verification": "q = (2.1 − 0.1)/2 = 1 nC each; F = 9×10⁹×(10⁻⁹)²/0.25 = 36×10⁻⁹ N ✓ (printed key: 36).",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-25 Evening), Q.28"
+    "Printed official solution — JEE Main 2021 (2021-02-26 Morning), Q.20"
    ],
    "isAiGenerated": false
   }
