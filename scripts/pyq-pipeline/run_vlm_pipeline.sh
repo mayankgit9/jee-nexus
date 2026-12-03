@@ -29,7 +29,14 @@ with open(f'/home/z/my-project/pyq_out/clean/transcribe/{y}/{s}/pids_answered.tx
         if r['subjectKey'] == s and r['answerKind'] not in (None, 'bonus'):
             f.write(r['publicId'] + chr(10))
 PYEOF
-  for attempt in $(seq 1 60); do
+  for attempt in $(seq 1 200); do
+    # probe the z-ai quota with a cheap TEXT call first — a dead quota burns
+    # the whole batch attempt in 429 cooldowns otherwise
+    if ! bun -e "import ZAI from 'z-ai-web-dev-sdk'; const z = await ZAI.create(); await z.chat.completions.create({ model: 'glm-4.5', messages: [{ role: 'user', content: 'ok' }], thinking: { type: 'disabled' } })" >/dev/null 2>&1; then
+      echo "[$y $s] z-ai quota dead (attempt $attempt) — backing off 10 min $(date)"
+      sleep 600
+      continue
+    fi
     local have=0
     while read -r pid; do
       [ -n "$pid" ] || continue
@@ -44,6 +51,12 @@ PYEOF
     echo "[$y $s] attempt $attempt: $have pending -> transcribe_batch $(date)"
     timeout 2500 bun transcribe_batch.mjs "$y" "$s" 2200 --pids "$pidsfile"
     echo "[$y $s] batch run exited $? at $(date)"
+    # single-question fallback for whatever the 3-per-call batch keeps failing
+    if [ "$attempt" -ge 2 ]; then
+      echo "[$y $s] single-question fallback run $(date)"
+      timeout 2000 bun transcribe_single.mjs "$y" "$s" 1700 --pids "$pidsfile" || true
+      echo "[$y $s] single fallback exited $? at $(date)"
+    fi
     sleep 25
   done
   echo "[$y $s] GAVE UP after 60 attempts"

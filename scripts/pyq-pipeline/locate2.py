@@ -309,7 +309,11 @@ def locate_2021(doc, pages, year):
                                         nxtm[4] if nxtm else 10**6, sepage)
                 s_text = '\n'.join(range_text(pages, r) for r in s_ranges)
                 ans_val = sm[2]
-                nta = NTA_OFFICIAL_RE.search(s_text)
+                # The NTA-official note belongs to THIS question's own solution
+                # (usually within the first lines). Two-column range scrambling
+                # can leak the NEXT question's note into the tail — only trust
+                # a note near the top of the solution block.
+                nta = NTA_OFFICIAL_RE.search('\n'.join(s_text.split(chr(10))[:6]))
                 if nta:
                     ans_val = nta.group(1)
             else:
@@ -317,12 +321,23 @@ def locate_2021(doc, pages, year):
                 ans_val = None
 
             q_text = '\n'.join(range_text(pages, r) for r in q_ranges)
-            has_opts = bool(re.search(r'\(\s*[1-4A-D]\s*\)', q_text))
+            # 2021 papers are uniform: Section-A = 20 MCQs, Section-B = 10
+            # numericals per subject (physics 1-30, chemistry 31-60, math
+            # 61-90, continuous). Leak-scrambled option fragments must not
+            # flip a Section-B numerical into an MCQ (or vice versa).
+            def _section_kind(subj, raw_qn):
+                if subj == 'physics':
+                    return 'mcq' if raw_qn <= 20 else 'numerical'
+                if subj == 'chemistry':
+                    return 'mcq' if 31 <= raw_qn <= 50 else 'numerical'
+                return 'mcq' if 61 <= raw_qn <= 80 else 'numerical'
+
+            sec_kind = _section_kind(subj, raw)
             kind, val = None, None
             if ans_val is not None:
                 try:
                     fv = float(ans_val)
-                    if has_opts and fv == int(fv) and 1 <= int(fv) <= 6:
+                    if sec_kind == 'mcq' and fv == int(fv) and 1 <= int(fv) <= 6:
                         kind, val = 'mcq', int(fv)
                     else:
                         kind, val = 'numerical', fv
