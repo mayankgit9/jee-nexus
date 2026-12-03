@@ -1,1 +1,166 @@
-[]
+[
+ {
+  "publicId": "PYQ20-0107-M-P-22",
+  "subjectKey": "physics",
+  "chapterKey": "physics:electrostatics",
+  "type": "numerical",
+  "text": "A loop ABCDEFA of straight edges has six corner points A(0, 0, 0), B(5, 0, 0), C(5, 5, 0), D(0, 5, 0), E(0, 5, 5) and F(0, 0, 5). The magnetic field in this region is $\\vec{B} = (3\\hat{i} + 4\\hat{k})\\ \\text{T}$. The quantity of flux through the loop ABCDEFA (in Wb) is ______.",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 175.0,
+  "numericalTolerance": 0,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2020,
+  "sourceDate": "2020-01-07 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 22,
+  "sourceReference": "JEE Main 2020 official paper — 2020-01-07 Morning shift, Q.22 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2020/PYQ20-0107-M-P-22-fs1.webp",
+    "altText": "Three-dimensional coordinate axes (x, y, z) showing the loop ABCDEF with square ABCD in the z = 0 plane and square ADEF in the x = 0 plane, with the magnetic field components 3 T a",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "Magnetic flux $\\phi = \\vec{B}\\cdot\\vec{A}$; the loop ABCDEF consists of two perpendicular square faces — ABCD in the $z = 0$ plane (normal along $\\hat{k}$) and ADEF in the $x = 0$ plane (normal along $\\hat{i}$), each of area $25\\ \\text{m}^2$.",
+   "formulas": [
+    "\\phi = \\vec{B}\\cdot\\vec{A}"
+   ],
+   "body": "The points A(0,0,0), B(5,0,0), C(5,5,0), D(0,5,0) form a $5\\times5$ square in the $z = 0$ plane, and D(0,5,0), E(0,5,5), F(0,0,5), A(0,0,0) form a $5\\times5$ square in the $x = 0$ plane.\n\nArea of each face:\n$$A = 5\\times5 = 25\\ \\text{m}^2$$\nFlux through the face in the $z = 0$ plane (normal along $\\hat{k}$; $B_z = 4\\ \\text{T}$):\n$$\\phi_1 = B_z A = 4\\times25 = 100\\ \\text{Wb}$$\nFlux through the face in the $x = 0$ plane (normal along $\\hat{i}$; $B_x = 3\\ \\text{T}$):\n$$\\phi_2 = B_x A = 3\\times25 = 75\\ \\text{Wb}$$\nTotal flux through the loop:\n$$\\phi = \\phi_1 + \\phi_2 = (3\\times25) + (4\\times25) = 75 + 100 = 175\\ \\text{Wb}$$",
+   "commonMistakes": "Counting only one of the two faces (getting 75 Wb or 100 Wb), or treating the whole loop as a single planar area of $25\\ \\text{m}^2$.",
+   "alternativeMethod": null,
+   "verification": "$75 + 100 = 175\\ \\text{Wb}$, matching the printed answer.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2020 (2020-01-07 Morning), Q.22"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ20-0107-E-P-23",
+  "subjectKey": "physics",
+  "chapterKey": "physics:waves",
+  "type": "numerical",
+  "text": "The sum of two forces $\\vec{P}$ and $\\vec{Q}$ is $\\vec{R}$ such that $|\\vec{R}| = |\\vec{P}|$. The angle (in degrees) that the resultant of $2\\vec{P}$ and $\\vec{Q}$ will make with $\\vec{Q}$ is, .............. .",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 90.0,
+  "numericalTolerance": 0,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2020,
+  "sourceDate": "2020-01-07 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 23,
+  "sourceReference": "JEE Main 2020 official paper — 2020-01-07 Evening shift, Q.23 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2020/PYQ20-0107-E-P-23-fs1.webp",
+    "altText": "Vector triangle showing forces P and Q added head-to-tail to give the resultant R, with |R| = |P| (θ = angle between P and Q).",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   },
+   {
+    "url": "/pyq/2020/PYQ20-0107-E-P-23-fs2.webp",
+    "altText": "Vector triangle showing 2P and Q with their resultant R′ making an angle α with Q.",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "Vector addition: $|\\vec{P}+\\vec{Q}|^2 = P^2+Q^2+2PQ\\cos\\theta$; the direction of a resultant is found from its components along and perpendicular to the reference vector.",
+   "formulas": [
+    "|\\vec{P}+\\vec{Q}|^{2} = P^{2}+Q^{2}+2PQ\\cos\\theta",
+    "\\tan\\alpha = \\frac{2P\\sin\\theta}{2P\\cos\\theta+Q}"
+   ],
+   "body": "Let $\\theta$ be the angle between $\\vec{P}$ and $\\vec{Q}$.\nGiven $\\vec{R} = \\vec{P}+\\vec{Q}$ with $|\\vec{R}| = |\\vec{P}|$:\n$$R^{2} = P^{2}+Q^{2}+2PQ\\cos\\theta = P^{2}$$\n$$\\Rightarrow Q^{2}+2PQ\\cos\\theta = 0 \\Rightarrow 2P\\cos\\theta + Q = 0\\ \\ldots(1)$$\nNow let $\\vec{R}'$ be the resultant of $2\\vec{P}$ and $\\vec{Q}$, making an angle $\\alpha$ with $\\vec{Q}$. Since $2\\vec{P}$ is along $\\vec{P}$, the angle between $2\\vec{P}$ and $\\vec{Q}$ is also $\\theta$. Resolving $2\\vec{P}$ along and perpendicular to $\\vec{Q}$:\n$$\\tan\\alpha = \\frac{\\text{component }\\perp\\vec{Q}}{\\text{component }\\parallel\\vec{Q}} = \\frac{2P\\sin\\theta}{2P\\cos\\theta+Q}\\ \\ldots(2)$$\nUsing (1), the denominator vanishes ($2P\\cos\\theta+Q = 0$):\n$$\\tan\\alpha \\to \\infty \\Rightarrow \\alpha = 90^{\\circ}$$\nSo the resultant of $2\\vec{P}$ and $\\vec{Q}$ makes $90^{\\circ}$ with $\\vec{Q}$.",
+   "commonMistakes": "Trying to find a numerical value of $\\theta$ or guessing the angle as $45^{\\circ}$; the key point is that the component of $2\\vec{P}$ along $\\vec{Q}$ exactly cancels $\\vec{Q}$, so the resultant is perpendicular to $\\vec{Q}$.",
+   "alternativeMethod": null,
+   "verification": "Since $2P\\cos\\theta + Q = 0$, the component of the resultant along $\\vec{Q}$ is zero — the resultant must be perpendicular to $\\vec{Q}$, i.e. $\\alpha = 90^{\\circ}$, matching the printed answer.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2020 (2020-01-07 Evening), Q.23"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ20-0108-M-P-24",
+  "subjectKey": "physics",
+  "chapterKey": "physics:waves",
+  "type": "numerical",
+  "text": "A particle is moving along the x-axis with its coordinate with time 't' given by $x(t) = 10 + 8t - 3t^2$. Another particle is moving along the y-axis with its coordinate as a function of time given by $y(t) = 5 - 8t^3$. At $t = 1\\ \\text{s}$, the speed of the second particle as measured in the frame of the first particle is given as $\\sqrt{n}$. Then $n$ (in m/s) is ________.",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 580.0,
+  "numericalTolerance": 0,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2020,
+  "sourceDate": "2020-01-08 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 24,
+  "sourceReference": "JEE Main 2020 official paper — 2020-01-08 Morning shift, Q.24 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Velocity is the time derivative of position, and relative velocity is $\\vec{v}_{21} = \\vec{v}_2 - \\vec{v}_1$. The first particle moves along x and the second along y, so the relative velocity has both components.",
+   "formulas": [
+    "\\vec{v} = \\frac{d\\vec{r}}{dt}",
+    "\\vec{v}_{21} = \\vec{v}_2 - \\vec{v}_1",
+    "v = \\sqrt{v_x^2 + v_y^2}"
+   ],
+   "body": "Differentiate the given coordinates to get the velocities:\n$$v_x = \\frac{dx}{dt} = 8 - 6t, \\qquad v_y = \\frac{dy}{dt} = -24t^2$$\nAt $t = 1\\ \\text{s}$:\n$$\\vec{v}_1 = (8-6)\\hat{i} = 2\\hat{i}\\ \\text{m/s}, \\qquad \\vec{v}_2 = -24\\hat{j}\\ \\text{m/s}$$\nVelocity of the second particle in the frame of the first:\n$$\\vec{v}_{21} = \\vec{v}_2 - \\vec{v}_1 = -24\\hat{j} - 2\\hat{i}\\ \\text{m/s}$$\nMagnitude of the relative velocity:\n$$|\\vec{v}_{21}| = \\sqrt{(-24)^2 + (-2)^2} = \\sqrt{576+4} = \\sqrt{580}\\ \\text{m/s}$$\nComparing with the given form $\\sqrt{n}$:\n$$n = 580$$",
+   "commonMistakes": "Adding the two speeds ($24 + 2 = 26$) instead of subtracting the velocity vectors, or reporting the speed $\\sqrt{580} \\approx 24.1\\ \\text{m/s}$ instead of the asked quantity $n = 580$.",
+   "alternativeMethod": null,
+   "verification": "$\\sqrt{24^2 + 2^2} = \\sqrt{580}$, so $n = 580$ — matches the printed answer.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2020 (2020-01-08 Morning), Q.24"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ20-0903-E-P-20",
+  "subjectKey": "physics",
+  "chapterKey": "physics:current-electricity",
+  "type": "mcq_single",
+  "text": "Which of the following will NOT be observed when a multimeter (operating in resistance measuring mode) probes connected across a component, are just reversed?\n(1) Multimeter shows an equal deflection in both cases i.e. before and after reversing the probes if the chosen component is resistor.\n(2) Multimeter shows NO deflection in both cases i.e. before and after reversing the probes if the chosen component is metal wire.\n(3) Multimeter shows a deflection, accompanied by a splash of light out of connected component in one direction and NO deflection on reversing the probes if the chosen component is LED.\n(4) Multimeter shows NO deflection in both cases i.e. before and after reversing the probes if the chosen component is capacitor.",
+  "options": [
+   "Multimeter shows an equal deflection in both cases i.e. before and after reversing the probes if the chosen component is resistor.",
+   "Multimeter shows NO deflection in both cases i.e. before and after reversing the probes if the chosen component is metal wire.",
+   "Multimeter shows a deflection, accompanied by a splash of light out of connected component in one direction and NO deflection on reversing the probes if the chosen component is LED.",
+   "Multimeter shows NO deflection in both cases i.e. before and after reversing the probes if the chosen component is capacitor."
+  ],
+  "correctOptions": [
+   3
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2020,
+  "sourceDate": "2020-09-03 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 20,
+  "sourceReference": "JEE Main 2020 official paper — 2020-09-03 Evening shift, Q.20 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "A multimeter in resistance mode drives a small current; components behave differently depending on probe polarity (resistor is symmetric, capacitor/LED are polarity-dependent).",
+   "formulas": [],
+   "body": "(1) Multimeter shows deflection when it connects with capacitor (charging current flows momentarily).\n(2) If we assume that LED has negligible resistance then multimeter shows no deflection for the forward bias but when it connects in reverse direction, breakdown occurs so splash of light comes out.\n(3) The resistance of metal wire may be taken zero, so no deflection in multimeter.\n(4) No matter how we connect the resistance across multimeter, it shows the same deflection.\nHence statement (4) — no deflection in both cases for a capacitor — will NOT be observed, since a capacitor does show a (charging) deflection. Final answer: option (4).",
+   "commonMistakes": "Forgetting that a capacitor briefly draws charging current in resistance mode, so a deflection IS observed.",
+   "alternativeMethod": null,
+   "verification": "Options (1), (2), (3) describe observable behaviors; only (4) contradicts the capacitor's charging deflection.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2020 (2020-09-03 Evening), Q.20"
+   ],
+   "isAiGenerated": false
+  }
+ }
+]

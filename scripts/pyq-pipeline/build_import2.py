@@ -378,7 +378,36 @@ def main():
         options = t.get('options') or []
         options = [re.sub(r'^\s*\(\s*[1-6A-D]\s*\)\s*', '', o).strip() for o in options] if options else []
         options = [re.sub(r'^\s*[1-6A-D]\s*[.)]\s+', '', o).strip() for o in options] if options else []
-        if len(options) < 2 or any((not isinstance(o, str)) or (not o.strip()) or len(o) > 160 for o in options):
+        if len(options) < 2 or any((not isinstance(o, str)) or (not o.strip()) or len(o) > 220 for o in options):
+            # fallback: locate2 sometimes misclassifies numerical questions as
+            # 'mcq' with a bare numeric answerVal; the VLM scan then has no
+            # options but a numerical answer -> recover as numerical (printed
+            # value wins, same rule as the numerical branch above)
+            if len(options) < 2 and t.get('numericalAnswer') not in (None, ''):
+                try:
+                    num_ans = float(r['answerVal'])
+                except (TypeError, ValueError):
+                    num_ans = None
+                if num_ans is not None:
+                    vlm_num = t.get('numericalAnswer')
+                    try:
+                        if abs(float(vlm_num) - num_ans) > 1e-6:
+                            log['num_answer_mismatch_pdf_wins'] += 1
+                            issues.append(f'{pid}: agent num {vlm_num}, PDF {num_ans} (PDF wins)')
+                    except (TypeError, ValueError):
+                        pass
+                    body = (sol.get('body') or '').strip()
+                    if len(body) >= 60:
+                        det = figures.get(pid, {'q': [], 's': []})
+                        images = figure_images(t.get('questionFigures') or [], det.get('q', []), year, log, 'q') \
+                            + figure_images(t.get('solutionFigures') or [], det.get('s', []), year, log, 's')
+                        words = set(norm_words(text[:400]))
+                        ch = _classify(subject, year, words, old, tax, log)
+                        tol = 0.01 if num_ans != int(num_ans) else 0
+                        final.append(_record(r, subject, ch, year, 'numerical', text, [], None,
+                                             num_ans, tol, images, sol, log))
+                        log['mcq_recovered_as_numerical'] += 1
+                        continue
             log['bad_options'] += 1
             issues.append(f'{pid}: invalid options {str(options)[:2]}')
             continue
