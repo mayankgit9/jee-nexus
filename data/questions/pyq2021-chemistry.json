@@ -1,325 +1,57 @@
 [
  {
-  "publicId": "PYQ21-0226-E-C-22",
-  "subjectKey": "chemistry",
-  "chapterKey": "chemistry:thermodynamics",
-  "type": "numerical",
-  "text": "The average S–F bond energy, in kJ mol$^{-1}$, of $\\text{SF}_6$ is ______.\n(Rounded off to the nearest integer)\n\n[Given : The values of standard enthalpy of formation of $\\text{SF}_6\\text{(g)}$, $\\text{S(g)}$ and $\\text{F(g)}$ are $-1100$, $275$ and $80$ kJ mol$^{-1}$ respectively.]",
-  "options": [],
-  "correctOptions": null,
-  "numericalAnswer": 309.0,
-  "numericalTolerance": 0,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-02-26 14:30",
-  "sourceShift": "Evening",
-  "sourceQuestionNumber": 22,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-26 Evening shift, Q.22 (original PDF)",
-  "tags": [],
-  "images": [],
-  "solution": {
-   "keyConcept": "The average bond energy of S–F is the enthalpy of atomisation of $\\text{SF}_6$ (breaking all 6 S–F bonds) divided by 6. The atomisation enthalpy follows from Hess's law using the standard enthalpies of formation.",
-   "formulas": [
-    "\\text{SF}_6\\text{(g)} \\rightarrow \\text{S(g)} + 6\\text{F(g)}",
-    "\\Delta_r H^{\\circ} = \\left[\\Delta_f H^{\\circ}(\\text{S, g}) + 6\\,\\Delta_f H^{\\circ}(\\text{F, g})\\right] - \\Delta_f H^{\\circ}(\\text{SF}_6, \\text{g})",
-    "\\varepsilon_{\\text{S–F}} = \\dfrac{\\Delta_r H^{\\circ}}{6}"
-   ],
-   "body": "Step 1 — Write the atomisation (complete bond-dissociation) reaction of $\\text{SF}_6$, in which all six S–F bonds are broken:\n$$\\text{SF}_6\\text{(g)} \\longrightarrow \\text{S(g)} + 6\\text{F(g)}$$\n\nStep 2 — Apply Hess's law to get $\\Delta_r H^{\\circ}$ of this reaction from the given standard enthalpies of formation ($\\Delta_f H^{\\circ}$ of $\\text{SF}_6\\text{(g)} = -1100$, of $\\text{S(g)} = 275$ and of $\\text{F(g)} = 80$ kJ mol$^{-1}$):\n$$\\Delta_r H^{\\circ} = \\left[\\Delta_f H^{\\circ}(\\text{S, g}) + 6\\,\\Delta_f H^{\\circ}(\\text{F, g})\\right] - \\Delta_f H^{\\circ}(\\text{SF}_6, \\text{g})$$\n\nStep 3 — Substitute the values with units:\n$$\\Delta_r H^{\\circ} = \\left[275 + 6 \\times 80\\right] - (-1100)\\ \\text{kJ mol}^{-1}$$\n$$= 275 + 480 + 1100 = 1855\\ \\text{kJ mol}^{-1}$$\n\nStep 4 — This total atomisation enthalpy equals the energy of the 6 S–F bonds in one mole of $\\text{SF}_6$; hence the average S–F bond energy is\n$$\\varepsilon_{\\text{S–F}} = \\frac{1855\\ \\text{kJ mol}^{-1}}{6} = 309.16\\ \\text{kJ mol}^{-1}$$\n\nRounded off to the nearest integer, the average S–F bond energy of $\\text{SF}_6$ is 309 kJ mol$^{-1}$.",
-   "commonMistakes": "Sign error with $\\Delta_f H^{\\circ}(\\text{SF}_6)$ — subtracting $+1100$ instead of $-1100$ gives $\\frac{755}{6}$; remember the given value is $-1100$ kJ mol$^{-1}$, so subtracting it adds 1100.",
-   "alternativeMethod": null,
-   "verification": "$275 + 6\\times 80 + 1100 = 1855$; $1855/6 = 309.16 \\approx 309$ — matches the printed key 54.[309].",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-26 Evening), Q.22"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0226-E-C-23",
-  "subjectKey": "chemistry",
-  "chapterKey": "chemistry:p-block-elements",
-  "type": "numerical",
-  "text": "A ball weighing 10 g is moving with a velocity of $90\\ \\text{ms}^{-1}$. If the uncertainty in its velocity is 5%, then the uncertainty in its position is ______ $\\times 10^{-33}$ m.\n(Rounded off to the nearest integer)\n\n[Given : $h = 6.63 \\times 10^{-34}\\ \\text{Js}$]",
-  "options": [],
-  "correctOptions": null,
-  "numericalAnswer": 1.0,
-  "numericalTolerance": 0,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-02-26 14:30",
-  "sourceShift": "Evening",
-  "sourceQuestionNumber": 23,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-26 Evening shift, Q.23 (original PDF)",
-  "tags": [],
-  "images": [],
-  "solution": {
-   "keyConcept": "Heisenberg's uncertainty principle: the product of uncertainties in position and momentum is bounded, $\\Delta x \\cdot \\Delta v = \\dfrac{h}{4\\pi m}$ for a particle of mass $m$.",
-   "formulas": [
-    "\\Delta x \\cdot \\Delta p \\geq \\dfrac{h}{4\\pi}",
-    "\\Delta x \\cdot \\Delta v = \\dfrac{h}{4\\pi m}",
-    "\\Delta v = \\dfrac{5}{100} \\times v"
-   ],
-   "body": "Step 1 — Convert the given data to SI units:\n$$m = 10\\ \\text{g} = 0.01\\ \\text{kg}, \\quad v = 90\\ \\text{m/s}$$\n\nStep 2 — Uncertainty in velocity (5% of 90 m/s):\n$$\\Delta v = \\frac{5}{100} \\times 90 = 4.5\\ \\text{m/s}$$\n\nStep 3 — Apply Heisenberg's uncertainty principle to the ball of mass $m$:\n$$\\Delta x \\cdot \\Delta v = \\frac{h}{4\\pi m}$$\n\nStep 4 — Solve for $\\Delta x$ and substitute $h = 6.63 \\times 10^{-34}$ J s, $m = 0.01$ kg, $\\Delta v = 4.5$ m/s:\n$$\\Delta x = \\frac{h}{4\\pi m\\,\\Delta v} = \\frac{6.63 \\times 10^{-34}}{4 \\times 3.14 \\times 0.01 \\times 4.5}$$\n$$= \\frac{6.63 \\times 10^{-34}}{0.5652} = 1.17 \\times 10^{-33}\\ \\text{m}$$\n\nExpressed as $x \\times 10^{-33}$ m, we get $x = 1.17 \\approx 1$ (rounded off to the nearest integer).",
-   "commonMistakes": "Forgetting to convert the mass from 10 g to $0.01$ kg (which makes $\\Delta x$ 1000 times too large), or using the full velocity 90 m/s instead of the uncertainty $\\Delta v = 4.5$ m/s.",
-   "alternativeMethod": null,
-   "verification": "$4 \\times 3.14 \\times 0.01 \\times 4.5 = 0.5652$; $6.63\\times 10^{-34} / 0.5652 = 1.17\\times 10^{-33}$ m $\\Rightarrow x \\approx 1$ — matches the printed key 55.[1].",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-26 Evening), Q.23"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0226-E-C-24",
-  "subjectKey": "chemistry",
-  "chapterKey": "chemistry:states-of-matter",
-  "type": "numerical",
-  "text": "The number of octahedral voids per lattice site in a lattice is _____.\n(Rounded off to the nearest integer)",
-  "options": [],
-  "correctOptions": null,
-  "numericalAnswer": 1.0,
-  "numericalTolerance": 0,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-02-26 14:30",
-  "sourceShift": "Evening",
-  "sourceQuestionNumber": 24,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-26 Evening shift, Q.24 (original PDF)",
-  "tags": [],
-  "images": [],
-  "solution": {
-   "keyConcept": "In a crystal lattice the number of octahedral voids equals the number of lattice points (constituent particles), because octahedral voids lie at the body centre and at the edge centres, giving one effective void per close-packed particle.",
-   "formulas": [
-    "\\text{octahedral voids} = N \\text{ (number of lattice points)}",
-    "\\dfrac{\\text{octahedral voids}}{\\text{lattice site}} = \\dfrac{N}{N} = 1"
-   ],
-   "body": "Step 1 — Let the number of effective lattice points (particles) in the lattice be $N$.\n\nStep 2 — Octahedral voids in a lattice are located at the body centre (1 per unit cell) and at the centre of each of the 12 edges (each shared by 4 unit cells, so contributing $\\frac{12}{4} = 3$ per unit cell):\n$$\\text{effective octahedral voids} = 1 + \\frac{12}{4} = 4$$\n\nStep 3 — For the same lattice (e.g. ccp/fcc) the effective number of lattice points is\n$$\\text{lattice points} = \\frac{8}{8}(\\text{corners}) + \\frac{6}{2}(\\text{faces}) = 1 + 3 = 4$$\n\nStep 4 — In general, the count of octahedral voids equals $N$, the number of lattice points. Hence, per lattice site,\n$$\\dfrac{\\text{octahedral voids}}{\\text{lattice site}} = \\dfrac{N}{N} = 1$$\n\nThe number of octahedral voids per lattice site is 1.",
-   "commonMistakes": "Confusing octahedral voids with tetrahedral voids — there are 2 tetrahedral voids per particle, but only 1 octahedral void per particle (lattice site).",
-   "alternativeMethod": null,
-   "verification": "fcc unit cell: 4 lattice points and 4 octahedral voids (1 body-centre + 12 edge-centres $\\times \\frac{1}{4}$) $\\Rightarrow$ ratio $= 1$ — matches the printed key 56.[1].",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-26 Evening), Q.24"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0226-E-C-25",
-  "subjectKey": "chemistry",
-  "chapterKey": "chemistry:periodic-table",
-  "type": "numerical",
-  "text": "In mildly alkaline medium, thiosulphate ion is oxidised by $\\text{MnO}_4^-$ to \"A\". The oxidation state of sulphur in \"A\" is ______.",
-  "options": [],
-  "correctOptions": null,
-  "numericalAnswer": 6.0,
-  "numericalTolerance": 0,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-02-26 14:30",
-  "sourceShift": "Evening",
-  "sourceQuestionNumber": 25,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-26 Evening shift, Q.25 (original PDF)",
-  "tags": [],
-  "images": [],
-  "solution": {
-   "keyConcept": "In mildly alkaline medium $\\text{MnO}_4^-$ (Mn +7) is reduced to $\\text{MnO}_2$ (Mn +4) and oxidises thiosulphate, $\\text{S}_2\\text{O}_3^{2-}$, up to sulphate, $\\text{SO}_4^{2-}$ (\"A\"). The oxidation state of S in sulphate is then found from the ion charge.",
-   "formulas": [
-    "\\text{MnO}_4^- + \\text{S}_2\\text{O}_3^{2-} \\xrightarrow{\\text{mild alkali}} \\text{MnO}_2 + \\text{SO}_4^{2-}",
-    "x + 4(-2) = -2 \\quad (\\text{oxidation state of S in } \\text{SO}_4^{2-})"
-   ],
-   "body": "Step 1 — Identify the redox change in mildly alkaline medium: permanganate ($\\text{MnO}_4^-$, Mn in +7 oxidation state) is reduced to $\\text{MnO}_2$ (Mn +4), and it oxidises the thiosulphate ion $\\text{S}_2\\text{O}_3^{2-}$ (average oxidation state of S = +2) to the sulphate ion, which is \"A\":\n$$\\text{MnO}_4^- + \\text{S}_2\\text{O}_3^{2-} \\longrightarrow \\text{MnO}_2 + \\text{SO}_4^{2-} \\; (A)$$\n\nStep 2 — Write the oxidation state $x$ of sulphur in the product \"A\" $= \\text{SO}_4^{2-}$, using O at $-2$ each and the total charge $-2$:\n$$x + 4 \\times (-2) = -2$$\n\nStep 3 — Solve for $x$:\n$$x - 8 = -2 \\implies x = +6$$\n\nThe oxidation state of sulphur in \"A\" ($\\text{SO}_4^{2-}$) is +6.",
-   "commonMistakes": "Taking the average oxidation state of S in thiosulphate (+2) or in the reactant side, or taking \"A\" as sulphite $\\text{SO}_3^{2-}$ (S = +4) — in mildly alkaline medium thiosulphate is oxidised all the way to sulphate, where S = +6.",
-   "alternativeMethod": null,
-   "verification": "In $\\text{SO}_4^{2-}$: $x + 4(-2) = -2 \\Rightarrow x = +6$ — matches the printed key 57.[6].",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-26 Evening), Q.25"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0316-M-C-01",
-  "subjectKey": "chemistry",
-  "chapterKey": "chemistry:states-of-matter",
-  "type": "mcq_single",
-  "text": "Given below are two statements : one is labelled as Assertion A and the other is labelled as Reason R.\n\nAssertion A : Size of $\\text{Bk}^{3+}$ ion is less than $\\text{Np}^{3+}$ ion.\n\nReason R : The above is a consequence of the lanthanoid contraction.\n\nIn the light of the above statements, choose the correct answer from the options given below :",
-  "options": [
-   "A is false but R is true",
-   "Both A and R are true but R is not the correct explanation of A",
-   "Both A and R are true and R is the correct explanation of A",
-   "A is true but R is false"
-  ],
-  "correctOptions": [
-   3
-  ],
-  "numericalAnswer": null,
-  "numericalTolerance": null,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-03-16 09:30",
-  "sourceShift": "Morning",
-  "sourceQuestionNumber": 1,
-  "sourceReference": "JEE Main 2021 official paper — 2021-03-16 Morning shift, Q.1 (original PDF)",
-  "tags": [],
-  "images": [],
-  "solution": {
-   "keyConcept": "Actinoid contraction: the steady decrease in the radii of $\\text{M}^{3+}$ (and $\\text{M}^{4+}$) ions across the actinoid series (5f elements) due to imperfect shielding by 5f electrons — analogous to, but distinct from, the lanthanoid contraction of the 4f series.",
-   "formulas": [
-    "\\text{Ionic radius decreases left} \\rightarrow \\text{right across the actinoid series (actinoid contraction)}"
-   ],
-   "body": "Step 1 — Locate the two ions in the periodic table: both $\\text{Np}$ ($Z = 93$) and $\\text{Bk}$ ($Z = 97$) are actinoids (5f-series elements), with $\\text{Bk}$ lying to the right of $\\text{Np}$.\n\nStep 2 — Across the actinoid series, the nuclear charge increases while the additional 5f electrons shield the nuclear charge poorly. Consequently the ionic radius decreases steadily from left to right (actinoid contraction):\n$$\\text{Np}^{3+} > \\text{Pu}^{3+} > \\cdots > \\text{Bk}^{3+}$$\n\nStep 3 — Evaluate Assertion A: since $\\text{Bk}^{3+}$ lies to the right of $\\text{Np}^{3+}$ in the actinoid series, $\\text{Bk}^{3+}$ is indeed smaller than $\\text{Np}^{3+}$. So A is TRUE.\n\nStep 4 — Evaluate Reason R: the shrinking of radii within this series is a consequence of the ACTINOID contraction (5f electrons), not the lanthanoid contraction (4f series). So R is FALSE.\n\nStep 5 — A is true but R is false $\\Rightarrow$ the correct option is (4).",
-   "commonMistakes": "Marking R as true by confusing the lanthanoid (4f) with the actinoid (5f) contraction — both Np and Bk are actinoids, so the size trend arises from actinoid contraction, making R false.",
-   "alternativeMethod": null,
-   "verification": "$\\text{Bk} (Z = 97)$ is to the right of $\\text{Np} (Z = 93)$ in the actinoid series, so $\\text{Bk}^{3+} < \\text{Np}^{3+}$ (A true); the cause is actinoid, not lanthanoid, contraction (R false) $\\Rightarrow$ option (4) — matches the printed key 31.[4].",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-03-16 Morning), Q.1"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0316-M-C-02",
-  "subjectKey": "chemistry",
-  "chapterKey": "chemistry:p-block-elements",
-  "type": "mcq_single",
-  "text": "Which among the following pairs of Vitamins is stored in our body relatively for longer duration ?",
-  "options": [
-   "Thiamine and Vitamin A",
-   "Vitamin A and Vitamin D",
-   "Thiamine and Ascorbic acid",
-   "Ascorbic acid and Vitamin D"
-  ],
-  "correctOptions": [
-   1
-  ],
-  "numericalAnswer": null,
-  "numericalTolerance": null,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-03-16 09:30",
-  "sourceShift": "Morning",
-  "sourceQuestionNumber": 2,
-  "sourceReference": "JEE Main 2021 official paper — 2021-03-16 Morning shift, Q.2 (original PDF)",
-  "tags": [],
-  "images": [],
-  "solution": {
-   "keyConcept": "Vitamins are classified by solubility: fat-soluble vitamins (A, D, E and K) are stored in the liver and adipose (fatty) tissues for long durations, whereas water-soluble vitamins (B-complex and C) must be supplied regularly in the diet as they are readily excreted.",
-   "formulas": [
-    "\\text{Fat-soluble (stored): A, D, E, K}",
-    "\\text{Water-soluble (not stored): B-complex (incl. thiamine } B_1),\\ C\\ (\\text{ascorbic acid})"
-   ],
-   "body": "Step 1 — Classify each vitamin named in the options:\n• Vitamin A and Vitamin D — fat-soluble vitamins.\n• Thiamine (Vitamin $B_1$) and Ascorbic acid (Vitamin C) — water-soluble vitamins.\n\nStep 2 — Fat-soluble vitamins are stored along with fat in the body (liver and adipose tissue), so they persist for longer durations and need not be consumed daily.\n\nStep 3 — Water-soluble vitamins (thiamine, ascorbic acid) dissolve in body fluids and are excreted, so they are stored only for short durations and must be supplied regularly in the diet.\n\nStep 4 — The pair in which BOTH vitamins are stored for a longer duration is therefore Vitamin A and Vitamin D, which is option (2).",
-   "commonMistakes": "Picking a pair that contains thiamine or ascorbic acid — these are water-soluble vitamins ($B_1$ and C), which are not stored in the body for long.",
-   "alternativeMethod": null,
-   "verification": "Only option (2) contains two fat-soluble vitamins (A and D) — matches the printed key 32.[2].",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-03-16 Morning), Q.2"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0316-M-C-03",
-  "subjectKey": "chemistry",
-  "chapterKey": "chemistry:states-of-matter",
-  "type": "mcq_single",
-  "text": "Given below are two statements :\n\nStatement I : Both $\\text{CaCl}_2 \\cdot 6\\text{H}_2\\text{O}$ and $\\text{MgCl}_2 \\cdot 8\\text{H}_2\\text{O}$ undergo dehydration on heating.\n\nStatement II : BeO is amphoteric whereas the oxides of other elements in the same group are acidic.\n\nIn the light of the above statements, choose the correct answer from the options given below :",
-  "options": [
-   "Statement I is false but statement II is true",
-   "Both statement I and statement II are false",
-   "Both statement I and statement II are true",
-   "Statement I is true but statement II is false"
-  ],
-  "correctOptions": [
-   1
-  ],
-  "numericalAnswer": null,
-  "numericalTolerance": null,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-03-16 09:30",
-  "sourceShift": "Morning",
-  "sourceQuestionNumber": 3,
-  "sourceReference": "JEE Main 2021 official paper — 2021-03-16 Morning shift, Q.3 (original PDF)",
-  "tags": [],
-  "images": [],
-  "solution": {
-   "keyConcept": "Group 2 chemistry: hydrated $\\text{CaCl}_2$ simply dehydrates on heating, while hydrated $\\text{MgCl}_2$ undergoes hydrolysis (giving MgO + HCl) because the $\\text{Mg}^{2+}$ ion has high polarising power; among group-2 oxides only BeO is amphoteric, the rest (MgO to BaO) are basic.",
-   "formulas": [
-    "\\text{CaCl}_2 \\cdot 6\\text{H}_2\\text{O} \\xrightarrow{\\Delta} \\text{CaCl}_2 + 6\\text{H}_2\\text{O}",
-    "\\text{MgCl}_2 \\cdot 8\\text{H}_2\\text{O} \\xrightarrow{\\Delta} \\text{MgO} + 2\\text{HCl} + 6\\text{H}_2\\text{O}"
-   ],
-   "body": "Step 1 — Test Statement I for calcium chloride hydrate: on heating, $\\text{CaCl}_2 \\cdot 6\\text{H}_2\\text{O}$ simply loses its water of crystallisation (dehydration):\n$$\\text{CaCl}_2 \\cdot 6\\text{H}_2\\text{O} \\xrightarrow{\\Delta} \\text{CaCl}_2 + 6\\text{H}_2\\text{O} \\ \\ (\\text{anhydrous})$$\n\nStep 2 — Test Statement I for magnesium chloride hydrate: $\\text{MgCl}_2 \\cdot 8\\text{H}_2\\text{O}$ does NOT merely dehydrate; on heating it suffers hydrolysis, giving MgO and HCl gas:\n$$\\text{MgCl}_2 \\cdot 8\\text{H}_2\\text{O} \\xrightarrow{\\Delta} \\text{MgO} + 2\\text{HCl} + 6\\text{H}_2\\text{O}$$\nSince one of the two hydrates hydrolyses instead of dehydrating, \"both undergo dehydration on heating\" is FALSE $\\Rightarrow$ Statement I is false.\n\nStep 3 — Test Statement II for the oxides of group 2: BeO is amphoteric, but the oxides of the remaining elements of the group are BASIC, not acidic:\n$$\\text{MgO},\\ \\text{CaO},\\ \\text{SrO},\\ \\text{BaO} \\ \\ \\Rightarrow \\ \\ \\text{all are basic oxides}$$\nSo the claim that the other oxides are \"acidic\" is FALSE $\\Rightarrow$ Statement II is false.\n\nStep 4 — Both statements are false, which corresponds to option (2).",
-   "commonMistakes": "Assuming all hydrated chlorides dehydrate on heating — $\\text{MgCl}_2 \\cdot 8\\text{H}_2\\text{O}$ actually hydrolyses to MgO + HCl; and assuming the oxides below Be in group 2 are acidic — MgO, CaO, SrO and BaO are all basic oxides.",
-   "alternativeMethod": null,
-   "verification": "CaCl$_2$·6H$_2$O dehydrates but MgCl$_2$·8H$_2$O hydrolyses (I false); BeO amphoteric while MgO–BaO are basic, not acidic (II false) $\\Rightarrow$ option (2) — matches the printed key 33.[2].",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-03-16 Morning), Q.3"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0316-M-C-05",
-  "subjectKey": "chemistry",
-  "chapterKey": "chemistry:polymers",
-  "type": "mcq_single",
-  "text": "Match List-I with List-II :\n\n| List-I (Industrial process) | List-II (Application) |\n|---|---|\n| (a) Haber's process | (i) $\\text{HNO}_3$ synthesis |\n| (b) Ostwald's process | (ii) Aluminium extraction |\n| (c) Contact process | (iii) $\\text{NH}_3$ synthesis |\n| (d) Hall-Heroult process | (iv) $\\text{H}_2\\text{SO}_4$ synthesis |\n\nChoose the correct answer from the options given below :",
-  "options": [
-   "(a)-(ii), (b)-(iii), (c)-(iv), (d)-(i)",
-   "(a)-(iii), (b)-(iv), (c)-(i), (d)-(ii)",
-   "(a)-(iii), (b)-(i), (c)-(iv), (d)-(ii)",
-   "(a)-(iv), (b)-(i), (c)-(ii), (d)-(iii)"
-  ],
-  "correctOptions": [
-   2
-  ],
-  "numericalAnswer": null,
-  "numericalTolerance": null,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-03-16 09:30",
-  "sourceShift": "Morning",
-  "sourceQuestionNumber": 5,
-  "sourceReference": "JEE Main 2021 official paper — 2021-03-16 Morning shift, Q.5 (original PDF)",
-  "tags": [],
-  "images": [],
-  "solution": {
-   "keyConcept": "Each classical industrial process is tied to one product: Haber's process — $\\text{NH}_3$; Ostwald's process — $\\text{HNO}_3$; Contact process — $\\text{H}_2\\text{SO}_4$; Hall–Héroult process — electrolytic extraction of aluminium from alumina.",
-   "formulas": [
-    "\\text{N}_2 + 3\\text{H}_2 \\xrightarrow[\\text{Fe, Mo}]{\\Delta} 2\\text{NH}_3 \\ (\\text{Haber})",
-    "4\\text{NH}_3 + 5\\text{O}_2 \\xrightarrow{\\text{Pt/Rh}} 4\\text{NO} + 6\\text{H}_2\\text{O} \\ (\\text{Ostwald})",
-    "2\\text{SO}_2 + \\text{O}_2 \\xrightarrow{\\text{V}_2\\text{O}_5} 2\\text{SO}_3 \\ (\\text{Contact})"
-   ],
-   "body": "Step 1 — (a) Haber's process is the industrial synthesis of ammonia from dinitrogen and dihydrogen over an iron catalyst:\n$$\\text{N}_2 + 3\\text{H}_2 \\rightleftharpoons 2\\text{NH}_3 \\quad \\Rightarrow \\quad (a) \\to (\\text{iii})\\ \\text{NH}_3 \\text{ synthesis}$$\n\nStep 2 — (b) Ostwald's process is the catalytic oxidation of $\\text{NH}_3$ (over Pt/Rh) to NO, which on absorption in water with more air gives nitric acid:\n$$4\\text{NH}_3 + 5\\text{O}_2 \\rightarrow 4\\text{NO} + 6\\text{H}_2\\text{O}; \\quad 2\\text{NO} + \\text{O}_2 \\rightarrow 2\\text{NO}_2; \\quad 3\\text{NO}_2 + \\text{H}_2\\text{O} \\rightarrow 2\\text{HNO}_3 + \\text{NO}$$\n$$\\Rightarrow \\quad (b) \\to (\\text{i})\\ \\text{HNO}_3 \\text{ synthesis}$$\n\nStep 3 — (c) Contact process is the manufacture of sulphuric acid: $\\text{SO}_2$ (from burning S or sulphide ores) is catalytically oxidised to $\\text{SO}_3$ over $\\text{V}_2\\text{O}_5$, then absorbed in $\\text{H}_2\\text{SO}_4$ to give oleum, which is diluted to $\\text{H}_2\\text{SO}_4$:\n$$\\Rightarrow \\quad (c) \\to (\\text{iv})\\ \\text{H}_2\\text{SO}_4 \\text{ synthesis}$$\n\nStep 4 — (d) Hall–Héroult process is the electrolytic reduction of alumina (impure $\\text{Al}_2\\text{O}_3$ dissolved in molten cryolite) by which aluminium metal is extracted:\n$$\\Rightarrow \\quad (d) \\to (\\text{ii})\\ \\text{Aluminium extraction}$$\n\nStep 5 — Collecting the matches: (a)-(iii), (b)-(i), (c)-(iv), (d)-(ii), which is option (3).",
-   "commonMistakes": "Swapping Ostwald's process with the Contact process (HNO$_3$ is from Ostwald, H$_2$SO$_4$ from Contact), or misremembering Hall–Héroult (electrolytic Al extraction) as the Haber process for NH$_3$.",
-   "alternativeMethod": null,
-   "verification": "(a)-NH$_3$, (b)-HNO$_3$, (c)-H$_2$SO$_4$, (d)-Al gives (a)-(iii), (b)-(i), (c)-(iv), (d)-(ii) = option (3) — matches the printed key 35.[3].",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-03-16 Morning), Q.5"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0316-M-C-08",
+  "publicId": "PYQ21-0316-E-C-17",
   "subjectKey": "chemistry",
   "chapterKey": "chemistry:basic-principles-of-organic-chemistry",
   "type": "mcq_single",
-  "text": "Given below are two statements :\n\nStatement I : The $E^{\\circ}$ value of $\\text{Ce}^{4+}/\\text{Ce}^{3+}$ is $+1.74\\ \\text{V}$.\n\nStatement II : Ce is more stable in $\\text{Ce}^{4+}$ state than $\\text{Ce}^{3+}$ state.\n\nIn the light of the above statements, choose the most appropriate answer from the options given below :",
+  "text": "The INCORRECT statements below regarding colloidal solutions is :",
   "options": [
-   "Both statement I and statement II are correct",
-   "Statement I is incorrect but statement II is correct",
-   "Both statement I and statement II are incorrect",
-   "Statement I is correct but statement II is incorrect"
+   "A colloidal solution shows colligative properties.",
+   "An ordinary filter paper can stop the flow of colloidal particles.",
+   "The flocculating power of $\\text{Al}^{3+}$ is more than that of $\\text{Na}^{+}$.",
+   "A colloidal solution shows Brownian motion of colloidal particles."
+  ],
+  "correctOptions": [
+   1
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2021,
+  "sourceDate": "2021-03-16 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 17,
+  "sourceReference": "JEE Main 2021 official paper — 2021-03-16 Evening shift, Q.17 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Colloidal solutions do exhibit colligative properties and Brownian motion, and their particles pass straight through ordinary filter paper (only ultrafiltration holds them back). By the Hardy–Schulze rule, the flocculating (coagulating) power of an electrolyte increases with the charge on its ion opposite in charge to the sol particles, so $\\text{Al}^{3+} > \\text{Na}^{+}$.",
+   "formulas": [
+    "\\text{Flocculating power} \\propto \\text{charge of the oppositely charged ion (Hardy--Schulze rule)}",
+    "\\text{Al}^{3+} > \\text{Na}^{+} \\quad (\\text{flocculating power})"
+   ],
+   "body": "Step 1 — Statement (1): a colloidal solution is a dispersion of particles of colloidal size ($1$–$1000$ nm) and it does show colligative properties — osmotic pressure, lowering of vapour pressure, elevation of boiling point and depression of freezing point — though of small magnitude because of the large molar mass of the colloidal particles. Statement (1) is CORRECT.\n\nStep 2 — Statement (2): colloidal particles are much smaller than the pores of an ordinary filter paper, so an ordinary filter paper CANNOT stop the flow of colloidal particles; they can be retained only by ultrafiltration (filter paper impregnated with collodion). Statement (2) is INCORRECT.\n\nStep 3 — Statement (3): by the Hardy–Schulze rule the flocculating power resides in the ion of the electrolyte carrying a charge opposite to that of the colloidal particle, and it increases with the magnitude of that charge: $\\text{Al}^{3+}\\ (+3) > \\text{Na}^{+}\\ (+1)$. Statement (3) is CORRECT.\n\nStep 4 — Statement (4): colloidal particles are in continuous zig-zag Brownian motion. Statement (4) is CORRECT.\n\nStep 5 — Only statement (2) is incorrect; therefore the answer is option (2).",
+   "commonMistakes": "The trap is statement (2): students often assume filter paper retains colloidal particles. In fact colloidal particles pass easily through ordinary filter paper — only an ultrafilter can stop them — so statement (2) is the incorrect one.",
+   "alternativeMethod": null,
+   "verification": "Statements (1), (3) and (4) are true properties of colloidal solutions; only statement (2) is false (colloids pass through ordinary filter paper) — hence option (2), matching the printed key 47.[2].",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2021 (2021-03-16 Evening), Q.17"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ21-0316-E-C-18",
+  "subjectKey": "chemistry",
+  "chapterKey": "chemistry:p-block-elements",
+  "type": "mcq_single",
+  "text": "Arrange the following metal complex/compounds in the increasing order of spin only magnetic moment. Presume all the three, high spin system.\n(Atomic numbers Ce = 58, Gd = 64 and Eu = 63.)\n(a) $(\\text{NH}_4)_2[\\text{Ce}(\\text{NO}_3)_6]$\n(b) $\\text{Gd}(\\text{NO}_3)_3$ and\n(c) $\\text{Eu}(\\text{NO}_3)_3$\nAnswer is :",
+  "options": [
+   "(b) < (a) < (c)",
+   "(c) < (a) < (b)",
+   "(a) < (b) < (c)",
+   "(a) < (c) < (b)"
   ],
   "correctOptions": [
    3
@@ -329,997 +61,317 @@
   "difficulty": "medium",
   "sourceExam": "JEE Main",
   "sourceYear": 2021,
-  "sourceDate": "2021-03-16 09:30",
-  "sourceShift": "Morning",
-  "sourceQuestionNumber": 8,
-  "sourceReference": "JEE Main 2021 official paper — 2021-03-16 Morning shift, Q.8 (original PDF)",
-  "tags": [],
-  "images": [],
-  "solution": {
-   "keyConcept": "For the lanthanoid (4f) elements the most stable oxidation state is +3; hence $\\text{Ce}^{3+}$ is more stable than $\\text{Ce}^{4+}$, and the large positive $E^{\\circ}(\\text{Ce}^{4+}/\\text{Ce}^{3+}) = +1.74\\ \\text{V}$ shows that $\\text{Ce}^{4+}$ is a strong oxidising agent that is readily reduced to $\\text{Ce}^{3+}$.",
-   "formulas": [
-    "E^{\\circ}_{\\text{Ce}^{4+}/\\text{Ce}^{3+}} = +1.74\\ \\text{V}"
-   ],
-   "body": "Step 1 — Verify Statement I: the standard electrode potential of the cerium couple has the accepted tabulated value\n$$E^{\\circ}_{\\text{Ce}^{4+}/\\text{Ce}^{3+}} = +1.74\\ \\text{V}$$\nso Statement I is CORRECT.\n\nStep 2 — Verify Statement II: the most stable oxidation state of the lanthanide-series elements is $+3$. Hence for cerium, $\\text{Ce}^{3+}$ is MORE stable than $\\text{Ce}^{4+}$, so the statement that Ce is more stable in the $\\text{Ce}^{4+}$ state is INCORRECT.\n\nStep 3 — The large positive $E^{\\circ}$ value confirms this picture: $\\text{Ce}^{4+}$ is a strong oxidising agent because it is easily reduced to the more stable $\\text{Ce}^{3+}$ state.\n\nStep 4 — Statement I is correct but statement II is incorrect $\\Rightarrow$ option (4).",
-   "commonMistakes": "Assuming that a large positive $E^{\\circ}$ means $\\text{Ce}^{4+}$ is the more stable state — in fact a strong positive potential means $\\text{Ce}^{4+}$ is easily reduced, consistent with $+3$ being the most stable oxidation state of the lanthanides.",
-   "alternativeMethod": null,
-   "verification": "$E^{\\circ}(\\text{Ce}^{4+}/\\text{Ce}^{3+}) = +1.74\\ \\text{V}$ (Statement I correct); lanthanides are most stable in the $+3$ state so $\\text{Ce}^{3+}$ is more stable than $\\text{Ce}^{4+}$ (Statement II incorrect) $\\Rightarrow$ option (4) — matches the printed key 38.[4].",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-03-16 Morning), Q.8"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0316-M-C-09",
-  "subjectKey": "chemistry",
-  "chapterKey": "chemistry:states-of-matter",
-  "type": "mcq_single",
-  "text": "The functions of antihistamine are :",
-  "options": [
-   "Antiallergic and Analgesic",
-   "Antacid and antiallergic",
-   "Analgesic and antacid",
-   "Antiallergic and antidepressant"
-  ],
-  "correctOptions": [
-   1
-  ],
-  "numericalAnswer": null,
-  "numericalTolerance": null,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-03-16 09:30",
-  "sourceShift": "Morning",
-  "sourceQuestionNumber": 9,
-  "sourceReference": "JEE Main 2021 official paper — 2021-03-16 Morning shift, Q.9 (original PDF)",
-  "tags": [],
-  "images": [],
-  "solution": {
-   "keyConcept": "Antihistamines interfere with the action of histamine: $\\text{H}_1$-receptor antihistamines (e.g. brompheniramine, terfenadine) give antiallergic action, while $\\text{H}_2$-receptor antihistamines (e.g. cimetidine, ranitidine) suppress gastric acid secretion and hence act as antacids.",
-   "formulas": [
-    "\\text{Histamine } \\to \\text{H}_1 \\text{ receptors (allergy)}; \\quad \\text{H}_2 \\text{ receptors (gastric acid secretion)}",
-    "\\text{Antihistamine function} = \\text{antiallergic} + \\text{antacid}"
-   ],
-   "body": "Step 1 — Histamine is a potent vasodilator released in the body during allergic responses (hay fever, conjunctivitis, etc.), and it also stimulates the secretion of gastric acid (pepsin and HCl) in the stomach.\n\nStep 2 — Antihistamine drugs act by competing with histamine for its receptor sites:\n$$\\text{H}_1\\ \\text{receptor blockade} \\Rightarrow \\text{relief of allergy symptoms (antiallergic action)}$$\n$$\\text{H}_2\\ \\text{receptor blockade (cimetidine, ranitidine)} \\Rightarrow \\text{prevention of gastric acid secretion (antacid action)}$$\n\nStep 3 — Antihistamines therefore function both as antiallergic agents and as antacids; they are neither analgesics (pain relievers) nor antidepressants.\n\nStep 4 — The functions of antihistamine are antacid and antiallergic $\\Rightarrow$ option (2).",
-   "commonMistakes": "Confusing antihistamines with analgesics (painkillers such as aspirin) or antidepressants — antihistamines act on histamine receptors and give antiallergic and antacid effects.",
-   "alternativeMethod": null,
-   "verification": "Blocking histamine action gives antiallergic relief, and $\\text{H}_2$-blockers reduce gastric acid (antacid) $\\Rightarrow$ antacid and antiallergic $\\Rightarrow$ option (2) — matches the printed key 39.[2].",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-03-16 Morning), Q.9"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0316-M-C-10",
-  "subjectKey": "chemistry",
-  "chapterKey": "chemistry:p-block-elements",
-  "type": "mcq_single",
-  "text": "Which of the following is Lindlar catalyst ?",
-  "options": [
-   "Zinc chloride and HCl",
-   "Cold dilute solution of $\\text{KMnO}_4$",
-   "Sodium and Liquid $\\text{NH}_3$",
-   "Partially deactivated palladised charcoal"
-  ],
-  "correctOptions": [
-   3
-  ],
-  "numericalAnswer": null,
-  "numericalTolerance": null,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-03-16 09:30",
-  "sourceShift": "Morning",
-  "sourceQuestionNumber": 10,
-  "sourceReference": "JEE Main 2021 official paper — 2021-03-16 Morning shift, Q.10 (original PDF)",
-  "tags": [],
-  "images": [],
-  "solution": {
-   "keyConcept": "Lindlar catalyst is a partially deactivated (poisoned) palladium catalyst — palladium supported on $\\text{CaCO}_3$/charcoal whose activity is lowered (e.g. by lead acetate and quinoline); it selectively hydrogenates an alkyne to a cis-alkene.",
-   "formulas": [
-    "\\text{R–C}\\equiv\\text{C–R'} + \\text{H}_2 \\xrightarrow{\\text{Lindlar catalyst}} \\text{cis-R–CH=CH–R'}"
-   ],
-   "body": "Step 1 — Recall the identity of the Lindlar catalyst: it is partially deactivated (poisoned) palladised charcoal — palladium deposited on $\\text{CaCO}_3$/charcoal whose catalytic activity is deliberately reduced so that hydrogenation stops at the alkene stage:\n$$\\text{R–C}\\equiv\\text{C–R'} + \\text{H}_2 \\xrightarrow{\\ \\text{Lindlar catalyst}\\ } \\text{cis-R–CH=CH–R'}$$\n\nStep 2 — Identify the other reagents: ZnCl$_2$ and HCl together form the Lucas reagent (test for alcohols); cold dilute $\\text{KMnO}_4$ is Baeyer's reagent (oxidises alkenes to vicinal diols); sodium in liquid $\\text{NH}_3$ is the reagent for Birch reduction of alkynes (giving trans-alkenes).\n\nStep 3 — Since (1), (2) and (3) are other standard reagents, the Lindlar catalyst is partially deactivated palladised charcoal $\\Rightarrow$ option (4).",
-   "commonMistakes": "Mixing up Lindlar catalyst with Na/liquid $\\text{NH}_3$ (Birch reduction, which gives a trans-alkene) or with Baeyer's reagent (cold dilute $\\text{KMnO}_4$) or the Lucas reagent (ZnCl$_2$ + HCl).",
-   "alternativeMethod": null,
-   "verification": "Lindlar catalyst = partially deactivated palladised (Pd/$\\text{CaCO}_3$) catalyst used with $\\text{H}_2$ to give cis-alkenes $\\Rightarrow$ option (4) — matches the printed key 40.[4].",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-03-16 Morning), Q.10"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0316-M-C-12",
-  "subjectKey": "chemistry",
-  "chapterKey": "chemistry:basic-principles-of-organic-chemistry",
-  "type": "mcq_single",
-  "text": "Given below are two statements :\n\nStatement I : $\\text{H}_2\\text{O}_2$ can act as both oxidising and reducing agent in basic medium.\n\nStatement II : In the hydrogen economy, the energy is transmitted in the form of dihydrogen.\n\nIn the light of the above statements, choose the correct answer from the options given below :",
-  "options": [
-   "Both statement I and statement II are false",
-   "Both statement I and statement II are true",
-   "Statement I is true but statement II is false",
-   "Statement I is false but statement II is true"
-  ],
-  "correctOptions": [
-   1
-  ],
-  "numericalAnswer": null,
-  "numericalTolerance": null,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-03-16 09:30",
-  "sourceShift": "Morning",
-  "sourceQuestionNumber": 12,
-  "sourceReference": "JEE Main 2021 official paper — 2021-03-16 Morning shift, Q.12 (original PDF)",
-  "tags": [],
-  "images": [],
-  "solution": {
-   "keyConcept": "In $\\text{H}_2\\text{O}_2$ oxygen is in the intermediate oxidation state $-1$, so it can act both as an oxidising agent (itself reduced to $\\text{OH}^-$) and as a reducing agent (itself oxidised to $\\text{O}_2$). In the hydrogen economy, energy is stored and transmitted in the form of liquid or gaseous dihydrogen.",
-   "formulas": [
-    "2\\text{Fe}^{2+} + \\text{H}_2\\text{O}_2 \\rightarrow 2\\text{Fe}^{3+} + 2\\text{OH}^- \\quad (\\text{H}_2\\text{O}_2 : \\text{oxidising agent})",
-    "2\\text{MnO}_4^- + 3\\text{H}_2\\text{O}_2 \\rightarrow 2\\text{MnO}_2 + 3\\text{O}_2 + 2\\text{H}_2\\text{O} + 2\\text{OH}^- \\quad (\\text{H}_2\\text{O}_2 : \\text{reducing agent})"
-   ],
-   "body": "Step 1 — Test Statement I in basic medium: $\\text{H}_2\\text{O}_2$ oxidises $\\text{Fe}^{2+}$ to $\\text{Fe}^{3+}$ (itself being reduced), so it acts as an oxidising agent:\n$$2\\text{Fe}^{2+} + \\text{H}_2\\text{O}_2 \\rightarrow 2\\text{Fe}^{3+} + 2\\text{OH}^-$$\n\nStep 2 — $\\text{H}_2\\text{O}_2$ also reduces $\\text{MnO}_4^-$ to $\\text{MnO}_2$ (itself being oxidised to $\\text{O}_2$), so it acts as a reducing agent:\n$$2\\text{MnO}_4^- + 3\\text{H}_2\\text{O}_2 \\rightarrow 2\\text{MnO}_2 + 3\\text{O}_2 + 2\\text{H}_2\\text{O} + 2\\text{OH}^-$$\nHence $\\text{H}_2\\text{O}_2$ can act as BOTH oxidising and reducing agent in basic medium $\\Rightarrow$ Statement I is TRUE.\n\nStep 3 — Test Statement II: the basic principle of the hydrogen economy is the transportation and storage of energy in the form of liquids or gaseous dihydrogen; its advantage is that energy is transmitted in the form of dihydrogen and not as electric power $\\Rightarrow$ Statement II is TRUE.\n\nStep 4 — Both statement I and statement II are true $\\Rightarrow$ option (2).",
-   "commonMistakes": "Thinking $\\text{H}_2\\text{O}_2$ is only an oxidising agent — in the presence of a strong oxidant such as $\\text{MnO}_4^-$ it behaves as a reducing agent; and misremembering the hydrogen economy as transmission of energy as electric power — the energy is transmitted in the form of dihydrogen.",
-   "alternativeMethod": null,
-   "verification": "$\\text{Fe}^{2+} \\rightarrow \\text{Fe}^{3+}$ shows $\\text{H}_2\\text{O}_2$ as oxidant and $\\text{MnO}_4^- \\rightarrow \\text{MnO}_2$ shows it as reductant; the hydrogen economy transmits energy as dihydrogen $\\Rightarrow$ both statements true $\\Rightarrow$ option (2) — matches the printed key 42.[2].",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-03-16 Morning), Q.12"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0316-M-C-13",
-  "subjectKey": "chemistry",
-  "chapterKey": "chemistry:p-block-elements",
-  "type": "mcq_single",
-  "text": "The type of pollution that gets increased during the day time and in the presence of $\\text{O}_3$ is :",
-  "options": [
-   "Reducing smog",
-   "Oxidising smog",
-   "Global warming",
-   "Acid rain"
-  ],
-  "correctOptions": [
-   1
-  ],
-  "numericalAnswer": null,
-  "numericalTolerance": null,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-03-16 09:30",
-  "sourceShift": "Morning",
-  "sourceQuestionNumber": 13,
-  "sourceReference": "JEE Main 2021 official paper — 2021-03-16 Morning shift, Q.13 (original PDF)",
-  "tags": [],
-  "images": [],
-  "solution": {
-   "keyConcept": "Photochemical (oxidising) smog results from the action of sunlight on unsaturated hydrocarbons and nitrogen oxides ($\\text{NO}_x$) emitted by automobiles and factories; it builds up during the day time and is characterised by the strong oxidant ozone ($\\text{O}_3$).",
-   "formulas": [
-    "\\text{Unsaturated hydrocarbons} + \\text{NO}_x \\xrightarrow{\\text{sunlight}} \\text{O}_3,\\ \\text{PAN (oxidising smog)}"
-   ],
-   "body": "Step 1 — Smog is of two types: classical (reducing) smog — a mixture of $\\text{SO}_2$, smoke and fog occurring in winter/at night — and photochemical (oxidising) smog.\n\nStep 2 — Photochemical (oxidising) smog results from the action of sunlight on unsaturated hydrocarbons and nitrogen oxides emitted by automobiles and factories:\n$$\\text{unsaturated hydrocarbons} + \\text{NO}_x \\xrightarrow{h\\nu} \\text{O}_3,\\ \\text{PAN and other oxidants}$$\n\nStep 3 — Ozone ($\\text{O}_3$) is a strong oxidising agent and it reacts with the unburnt hydrocarbons in the polluted air to produce chemicals (PAN, formaldehyde, acrolein, etc.). Because the reactions are driven by sunlight, oxidising smog increases during the DAY TIME.\n\nStep 4 — Hence the pollution that gets increased during the day time and in the presence of $\\text{O}_3$ is oxidising smog $\\Rightarrow$ option (2).",
-   "commonMistakes": "Choosing \"reducing smog\" — that is the winter/night-time smoke-plus-$\\text{SO}_2$ smog; the smog that peaks in day time in presence of $\\text{O}_3$ is the photochemical (oxidising) smog.",
-   "alternativeMethod": null,
-   "verification": "Day time + sunlight + $\\text{O}_3$ + unburnt hydrocarbons and $\\text{NO}_x$ = photochemical oxidising smog $\\Rightarrow$ option (2) — matches the printed key 43.[2].",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-03-16 Morning), Q.13"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0316-M-C-14",
-  "subjectKey": "chemistry",
-  "chapterKey": "chemistry:p-block-elements",
-  "type": "mcq_single",
-  "text": "Assertion A : Enol form of acetone $[\\text{CH}_3\\text{COCH}_3]$ exists in $< 0.1\\%$ quantity. However, the enol form of acetyl acetone $[\\text{CH}_3\\text{COCH}_2\\text{COCH}_3]$ exists in approximately $15\\%$ quantity.\n\nReason R : Enol form of acetyl acetone is stabilized by intramolecular hydrogen bonding, which is not possible in enol form of acetone.\n\nChoose the correct statement :",
-  "options": [
-   "A is false but R is true",
-   "Both A and R are true and R is the correct explanation of A",
-   "Both A and R are true but R is not the correct explanation of A",
-   "A is true but R is false"
-  ],
-  "correctOptions": [
-   1
-  ],
-  "numericalAnswer": null,
-  "numericalTolerance": null,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-03-16 09:30",
-  "sourceShift": "Morning",
-  "sourceQuestionNumber": 14,
-  "sourceReference": "JEE Main 2021 official paper — 2021-03-16 Morning shift, Q.14 (original PDF)",
-  "tags": [],
-  "images": [
-   {
-    "url": "/pyq/2021/PYQ21-0316-M-C-14-fs1.webp",
-    "altText": "Keto and enol forms of acetone, and the enol form of acetyl acetone with the intramolecular O–H···O hydrogen bond forming a six-membered ring",
-    "kind": "solution",
-    "isOriginalExamImage": true
-   }
-  ],
-  "solution": {
-   "keyConcept": "A simple ketone such as acetone has almost no enol content ($< 0.1\\%$), but a $\\beta$-diketone such as acetyl acetone has a much higher enol content because its enol form is stabilised by intramolecular O–H$\\cdots$O hydrogen bonding (a six-membered chelate ring), which is impossible in the enol of acetone.",
-   "formulas": [
-    "\\text{CH}_3\\text{COCH}_3 \\rightleftharpoons \\text{CH}_3\\text{C(OH)}=\\text{CH}_2 \\quad (\\text{enol} < 0.1\\%)",
-    "\\text{CH}_3\\text{COCH}_2\\text{COCH}_3 \\rightleftharpoons \\text{CH}_3\\text{C(OH)}=\\text{CHCOCH}_3 \\quad (\\text{enol stabilised by intramolecular H-bonding})"
-   ],
-   "body": "Step 1 — Keto–enol tautomerism of acetone: the keto form overwhelmingly predominates because the enol form has no stabilising interaction:\n$$\\text{CH}_3-\\underset{\\|}{\\overset{\\text{O}}{\\text{C}}}-\\text{CH}_3 \\ \\rightleftharpoons\\ \\text{CH}_3-\\underset{|}{\\overset{\\text{OH}}{\\text{C}}}=\\text{CH}_2$$\nThe enol content of acetone is very small, $< 0.1\\%$.\n\nStep 2 — For acetyl acetone ($\\text{CH}_3\\text{COCH}_2\\text{COCH}_3$), the enol form is\n$$\\text{CH}_3-\\underset{|}{\\overset{\\text{OH}}{\\text{C}}}=\\text{CH}-\\underset{\\|}{\\overset{\\text{O}}{\\text{C}}}-\\text{CH}_3$$\nThe O–H hydrogen of the enol forms an INTRAMOLECULAR hydrogen bond with the oxygen of the second carbonyl group, producing a stable six-membered chelate ring. This raises the enol content to approximately $15\\%$.\n\nStep 3 — Such intramolecular hydrogen bonding is NOT possible in the enol form of acetone, because acetone's enol has only one oxygen atom and no second oxygen to accept the hydrogen bond — hence its enol remains $< 0.1\\%$.\n\nStep 4 — A is true (both percentages are correct) and R is true, and the intramolecular H-bonding stated in R is exactly the reason for the higher enol content of acetyl acetone, i.e. R is the correct explanation of A $\\Rightarrow$ option (2).",
-   "commonMistakes": "Failing to see that the intramolecular O–H$\\cdots$O hydrogen bond (six-membered chelate) in the enol of acetyl acetone is precisely the stabilising factor responsible for its much higher enol content — R is the correct explanation of A.",
-   "alternativeMethod": null,
-   "verification": "Acetone enol $< 0.1\\%$ (no stabilisation), acetyl acetone enol $\\approx 15\\%$ stabilised by intramolecular H-bonding not possible in acetone $\\Rightarrow$ both A and R true and R correctly explains A $\\Rightarrow$ option (2) — matches the printed key 44.[2].",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-03-16 Morning), Q.14"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0316-M-C-18",
-  "subjectKey": "chemistry",
-  "chapterKey": "chemistry:states-of-matter",
-  "type": "mcq_single",
-  "text": "Given below are two statements : one is labelled as Assertion A and the other is labelled as Reason R :\n\nAssertion A : The H–O–H bond angle in water molecule is $104.5^{\\circ}$.\n\nReason R : The lone pair – lone pair repulsion of electrons is higher than the bond pair – bond pair repulsion.",
-  "options": [
-   "A is false but R is true",
-   "Both A and R are true, but R is not the correct explanation of A",
-   "A is true but R is false",
-   "Both A and R are true, and R is the correct explanation of A"
-  ],
-  "correctOptions": [
-   3
-  ],
-  "numericalAnswer": null,
-  "numericalTolerance": null,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-03-16 09:30",
-  "sourceShift": "Morning",
+  "sourceDate": "2021-03-16 14:30",
+  "sourceShift": "Evening",
   "sourceQuestionNumber": 18,
-  "sourceReference": "JEE Main 2021 official paper — 2021-03-16 Morning shift, Q.18 (original PDF)",
-  "tags": [],
-  "images": [
-   {
-    "url": "/pyq/2021/PYQ21-0316-M-C-18-fs1.webp",
-    "altText": "Water molecule showing the H–O–H bond angle θ = 104.5° between the two O–H bonds",
-    "kind": "solution",
-    "isOriginalExamImage": true
-   }
-  ],
-  "solution": {
-   "keyConcept": "In water, oxygen is $sp^3$-hybridised with two bond pairs and two lone pairs; because lone pair–lone pair (and lone pair–bond pair) repulsions are stronger than bond pair–bond pair repulsions, the H–O–H angle contracts from the tetrahedral $109^{\\circ}28'$ to $104.5^{\\circ}$.",
-   "formulas": [
-    "\\text{Repulsion order}: \\ \\text{lp–lp} > \\text{lp–bp} > \\text{bp–bp}",
-    "\\angle\\text{H–O–H in H}_2\\text{O} = 104.5^{\\circ}"
-   ],
-   "body": "Step 1 — Oxygen in water is $sp^3$-hybridised (two O–H bond pairs and two lone pairs), so the electron-pair geometry is tetrahedral and the ideal bond angle would be\n$$109^{\\circ}28'$$\n\nStep 2 — The repulsion between electron pairs follows the order\n$$\\text{lp–lp} > \\text{lp–bp} > \\text{bp–bp}$$\nbecause a lone pair is attracted by only one nucleus and spreads over more space around the central atom than a bond pair does.\n\nStep 3 — In $\\text{H}_2\\text{O}$ the two lone pairs on oxygen repel the bond pairs more strongly, squeezing the H–O–H angle from the tetrahedral value $109^{\\circ}28'$ down to\n$$\\theta = 104.5^{\\circ}$$\n\nStep 4 — A is true (the H–O–H angle in water is $104.5^{\\circ}$) and R is true (lone pair–lone pair repulsion is higher than bond pair–bond pair repulsion, lone pairs occupying more space). This greater lone-pair repulsion is exactly why the bond angle is reduced below the tetrahedral value, so R is the correct explanation of A $\\Rightarrow$ option (4).",
-   "commonMistakes": "Taking $104.5^{\\circ}$ as the ideal $sp^3$ angle (the ideal is $109^{\\circ}28'$) or thinking bond-pair repulsions dominate — it is the extra spatial spread of the lone pairs that compresses the H–O–H angle.",
-   "alternativeMethod": null,
-   "verification": "$sp^3$ oxygen with two lone pairs gives an angle smaller than $109^{\\circ}28'$; the observed H–O–H angle is $104.5^{\\circ}$, explained by lp–lp > bp–bp repulsion $\\Rightarrow$ option (4) — matches the printed key 48.[4].",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-03-16 Morning), Q.18"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0316-M-C-19",
-  "subjectKey": "chemistry",
-  "chapterKey": "chemistry:aldehydes-ketones",
-  "type": "mcq_single",
-  "text": "In chromatography technique, the purification of a compound is independent of :",
-  "options": [
-   "Mobility or flow of solvent system",
-   "Solubility of the compound",
-   "Length of the column or TLC Plate",
-   "Physical state of the pure compound"
-  ],
-  "correctOptions": [
-   3
-  ],
-  "numericalAnswer": null,
-  "numericalTolerance": null,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-03-16 09:30",
-  "sourceShift": "Morning",
-  "sourceQuestionNumber": 19,
-  "sourceReference": "JEE Main 2021 official paper — 2021-03-16 Morning shift, Q.19 (original PDF)",
+  "sourceReference": "JEE Main 2021 official paper — 2021-03-16 Evening shift, Q.18 (original PDF)",
   "tags": [],
   "images": [],
   "solution": {
-   "keyConcept": "Chromatography separates the components of a mixture by their differential adsorption/partition between a stationary phase and a moving solvent (mobile phase); the separation is governed by the solvent flow, the solubility of the compound and the length of the column/TLC plate, but not by the physical state of the pure compound obtained.",
+   "keyConcept": "The spin-only magnetic moment $\\mu = \\sqrt{n(n+2)}$ B.M. depends only on the number $n$ of unpaired electrons of the metal ion. First fix the oxidation state of the metal in each compound, then write the configuration of the ION (not the neutral atom) and count its unpaired $f$ electrons.",
    "formulas": [
-    "\\text{chromatographic separation} \\propto \\text{differential adsorption / partition between stationary and mobile phases}"
+    "\\mu_{\\text{spin-only}} = \\sqrt{n(n+2)}\\ \\text{B.M.}"
    ],
-   "body": "Step 1 — In chromatography, a mixture is distributed between a stationary phase (adsorbent, e.g. silica gel or alumina) and a mobile phase (moving solvent system). Different components are retained to different extents and hence get separated.\n\nStep 2 — The purification achieved therefore depends on:\n• the mobility or flow of the solvent system (the rate at which the mobile phase carries the components),\n• the solubility of the compound in the mobile phase (differential partitioning between the two phases),\n• the length of the column or TLC plate (a longer path gives better resolution of the bands/spots).\n\nStep 3 — The physical state (solid, liquid or gas) of the pure compound that is finally isolated plays no role in the separation/purification process itself.\n\nHence, in chromatography the purification of a compound is independent of the physical state of the pure compound $\\Rightarrow$ option (4).",
-   "commonMistakes": "Confusing the factors that control separation (solvent flow, solubility, column/plate length) with the properties of the isolated compound — whether the pure compound is finally obtained as a solid, liquid or gas does not affect the purification.",
+   "body": "Step 1 — Oxidation state of the metal ion in each compound:\n(a) in $(\\text{NH}_4)_2[\\text{Ce}(\\text{NO}_3)_6]$: $2(+1) + x + 6(-1) = 0 \\Rightarrow x = +4$, so the metal ion is $\\text{Ce}^{4+}$;\n(b) in $\\text{Gd}(\\text{NO}_3)_3$: $x + 3(-1) = 0 \\Rightarrow x = +3$, so $\\text{Gd}^{3+}$;\n(c) in $\\text{Eu}(\\text{NO}_3)_3$: $x + 3(-1) = 0 \\Rightarrow x = +3$, so $\\text{Eu}^{3+}$.\n\nStep 2 — Electronic configuration of each ION (for lanthanides the $4f$ orbitals are inner orbitals, so the unpaired-electron count is fixed by the $f^{n}$ configuration; the high-spin presumption does not change it):\n$$\\text{Ce}^{4+}:\\ Z = 58,\\ 54\\ \\text{electrons} \\Rightarrow [\\text{Xe}]4f^{0}5d^{0}6s^{0} \\Rightarrow n = 0\\ \\text{unpaired}$$\n$$\\text{Gd}^{3+}:\\ Z = 64,\\ 61\\ \\text{electrons} \\Rightarrow [\\text{Xe}]4f^{7}5d^{0}6s^{0} \\Rightarrow n = 7\\ \\text{unpaired}$$\n$$\\text{Eu}^{3+}:\\ Z = 63,\\ 60\\ \\text{electrons} \\Rightarrow [\\text{Xe}]4f^{6}5d^{0}6s^{0} \\Rightarrow n = 6\\ \\text{unpaired}$$\n\nStep 3 — Spin-only magnetic moment, $\\mu = \\sqrt{n(n+2)}$ B.M.:\n$$\\mu_{(a)} = \\sqrt{0(0+2)} = 0\\ \\text{B.M.}$$\n$$\\mu_{(b)} = \\sqrt{7(7+2)} = \\sqrt{63} \\approx 7.94\\ \\text{B.M.}$$\n$$\\mu_{(c)} = \\sqrt{6(6+2)} = \\sqrt{48} \\approx 6.93\\ \\text{B.M.}$$\n\nStep 4 — Increasing order of spin-only magnetic moment:\n$$(a)\\ (0) < (c)\\ (\\sqrt{48} \\approx 6.93\\ \\text{B.M.}) < (b)\\ (\\sqrt{63} \\approx 7.94\\ \\text{B.M.})$$\n\nStep 5 — Hence the order is $(a) < (c) < (b)$, which corresponds to option (4).",
+   "commonMistakes": "Using the configuration of the neutral atom instead of the ion — $\\text{Ce}^{4+}$ is $4f^{0}$ (not $4f^{2}$ as in the atom) and $\\text{Gd}^{3+}$ is $4f^{7}$; taking the wrong $f$-electron count flips the order of the moments.",
    "alternativeMethod": null,
-   "verification": "Solvent mobility, solubility and column/TLC-plate length all affect chromatographic separation, while the physical state of the pure compound does not $\\Rightarrow$ option (4) — matches the printed key 49.[4].",
+   "verification": "$0 < \\sqrt{48} \\approx 6.93 < \\sqrt{63} \\approx 7.94$ B.M., so the increasing order is $(a) < (c) < (b)$ — option (4), matching the printed key 48.[4].",
    "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-03-16 Morning), Q.19"
+    "Printed official solution — JEE Main 2021 (2021-03-16 Evening), Q.18"
    ],
    "isAiGenerated": false
   }
  },
  {
-  "publicId": "PYQ21-0316-M-C-20",
+  "publicId": "PYQ21-0316-E-C-21",
   "subjectKey": "chemistry",
-  "chapterKey": "chemistry:basic-principles-of-organic-chemistry",
-  "type": "mcq_single",
-  "text": "A group 15 element, which is a metal and forms a hydride with strongest reducing power among group 15 hydrides. The element is :",
-  "options": [
-   "Sb",
-   "P",
-   "As",
-   "Bi"
-  ],
-  "correctOptions": [
-   3
-  ],
-  "numericalAnswer": null,
-  "numericalTolerance": null,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-03-16 09:30",
-  "sourceShift": "Morning",
-  "sourceQuestionNumber": 20,
-  "sourceReference": "JEE Main 2021 official paper — 2021-03-16 Morning shift, Q.20 (original PDF)",
-  "tags": [],
-  "images": [
-   {
-    "url": "/pyq/2021/PYQ21-0316-M-C-20-fs1.webp",
-    "altText": "Group 15 elements arranged to show metallic character — N (non-metal), P and As (metalloids), Sb and Bi (metals) — together with their hydrides NH₃, PH₃, AsH₃, SbH₃ and BiH₃",
-    "kind": "solution",
-    "isOriginalExamImage": true
-   }
-  ],
-  "solution": {
-   "keyConcept": "Down group 15 the metallic character increases (N non-metal; P, As metalloids; Sb, Bi metals) while the stability of the hydrides decreases, so the reducing character of the hydrides increases in the order $\\text{NH}_3 < \\text{PH}_3 < \\text{AsH}_3 < \\text{SbH}_3 < \\text{BiH}_3$; in $\\text{BiH}_3$ hydrogen carries a partial negative charge, making it the strongest reducing agent.",
-   "formulas": [
-    "\\text{Reducing power: } \\text{BiH}_3 > \\text{SbH}_3 > \\text{AsH}_3 > \\text{PH}_3 > \\text{NH}_3",
-    "\\text{In } \\text{BiH}_3: \\ \\text{H}^{\\delta-} \\ (\\text{H is more electronegative than Bi})"
-   ],
-   "body": "Step 1 — Classify the group 15 elements: N is a non-metal, P and As are metalloids, while Sb and Bi are metals, i.e. metallic character increases down the group.\n\nStep 2 — The hydrides of group 15 elements are $\\text{NH}_3$, $\\text{PH}_3$, $\\text{AsH}_3$, $\\text{SbH}_3$ and $\\text{BiH}_3$. Down the group the E–H bond becomes progressively weaker and the hydrides become less stable, so their reducing power increases:\n$$\\text{NH}_3 < \\text{PH}_3 < \\text{AsH}_3 < \\text{SbH}_3 < \\text{BiH}_3$$\n\nStep 3 — In $\\text{NH}_3$, nitrogen is more electronegative than hydrogen, so the hydrogen atom gets a partial positive charge. But in $\\text{BiH}_3$, hydrogen is more electronegative than bismuth, so the hydrogen atom gets a partial negative charge ($\\text{H}^{\\delta-}$); since $\\text{H}^{-}$ is a strong reducing agent, $\\text{BiH}_3$ is a strong reducing agent than the other group 15 hydrides.\n\nStep 4 — The group 15 metal which forms the hydride with the strongest reducing power is therefore Bi $\\Rightarrow$ option (4).",
-   "commonMistakes": "Marking Sb just because Sb is also metallic — the reducing character keeps increasing down to $\\text{BiH}_3$, whose hydrogens bear a partial negative charge; also do not judge by the high stability of $\\text{NH}_3$ ($\\text{NH}_3$ is the weakest reducing agent, not the strongest).",
-   "alternativeMethod": null,
-   "verification": "Group 15 metals are Sb and Bi; among the hydrides the reducing power order is $\\text{BiH}_3 > \\text{SbH}_3 > \\text{AsH}_3 > \\text{PH}_3 > \\text{NH}_3$, so the metal forming the strongest reducing hydride is Bi $\\Rightarrow$ option (4) — matches the printed key 50.[4].",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-03-16 Morning), Q.20"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0316-M-C-21",
-  "subjectKey": "chemistry",
-  "chapterKey": "chemistry:basic-principles-of-organic-chemistry",
+  "chapterKey": "chemistry:states-of-matter",
   "type": "numerical",
-  "text": "For the reaction\n$$\\text{A(g)} \\rightleftharpoons \\text{B(g)}$$\nat 495 K, $\\Delta_r G^{\\circ} = -9.478\\ \\text{kJ mol}^{-1}$.\nIf we start the reaction in a closed container at 495 K with 22 millimoles of A, the amount of B in the equilibrium mixture is _______ millimoles. (Round off to the Nearest Integer).\n[$R = 8.314\\ \\text{J mol}^{-1}\\ \\text{K}^{-1}$; $\\ln 10 = 2.303$]",
+  "text": "Ga (atomic mass 70 u) crystallizes in a hexagonal close packed structure. The total number of voids in 0.581 g of Ga is _______ $\\times 10^{21}$. (Round off to the Nearest Integer).",
   "options": [],
   "correctOptions": null,
-  "numericalAnswer": 20.0,
+  "numericalAnswer": 15.0,
   "numericalTolerance": 0,
   "difficulty": "medium",
   "sourceExam": "JEE Main",
   "sourceYear": 2021,
-  "sourceDate": "2021-03-16 09:30",
-  "sourceShift": "Morning",
+  "sourceDate": "2021-03-16 14:30",
+  "sourceShift": "Evening",
   "sourceQuestionNumber": 21,
-  "sourceReference": "JEE Main 2021 official paper — 2021-03-16 Morning shift, Q.21 (original PDF)",
+  "sourceReference": "JEE Main 2021 official paper — 2021-03-16 Evening shift, Q.21 (original PDF)",
   "tags": [],
   "images": [],
   "solution": {
-   "keyConcept": "The standard free energy change and the equilibrium constant are related by $\\Delta G^{\\circ} = -RT \\ln K_{eq}$; once $K_{eq}$ is known, an ICE table set up in millimoles gives the equilibrium amount of B.",
+   "keyConcept": "In a close-packed structure (HCP or CCP) every atom is accompanied by one octahedral void and two tetrahedral voids, i.e. a total of 3N voids for N atoms. Find N from $n = m/M$ and Avogadro's number, then multiply by 3.",
    "formulas": [
-    "\\Delta G^{\\circ} = -RT \\ln K_{eq}",
-    "K_{eq} = \\frac{[B]}{[A]} = \\frac{x}{22 - x}"
+    "N_{\\text{tetrahedral}} = 2N,\\quad N_{\\text{octahedral}} = N \\Rightarrow N_{\\text{voids}} = 3N",
+    "N = \\frac{m}{M} \\times N_A"
    ],
-   "body": "Step 1 — Relate $\\Delta G^{\\circ}$ to $K_{eq}$:\n$$\\Delta G^{\\circ} = -RT \\ln K_{eq}$$\n\nStep 2 — Substitute $\\Delta G^{\\circ} = -9.478\\ \\text{kJ mol}^{-1} = -9.478 \\times 10^{3}\\ \\text{J mol}^{-1}$, $R = 8.314\\ \\text{J mol}^{-1}\\ \\text{K}^{-1}$, $T = 495$ K:\n$$-9.478 \\times 10^{3} = -495 \\times 8.314 \\times \\ln K_{eq}$$\n$$\\ln K_{eq} = \\frac{9478}{495 \\times 8.314} = \\frac{9478}{4115.4} = 2.303 = \\ln 10$$\nSo $K_{eq} = 10$.\n\nStep 3 — Set up the ICE table for $\\text{A(g)} \\rightleftharpoons \\text{B(g)}$ starting with 22 millimoles of A:\nat $t = 0$: A = 22, B = 0\nat $t = t$ (equilibrium): A = $22 - x$, B = $x$ (in millimoles)\n\nStep 4 — Apply the equilibrium constant:\n$$K_{eq} = \\frac{[B]}{[A]} = \\frac{x}{22 - x} = 10$$\n$$x = 10(22 - x) \\Rightarrow 11x = 220 \\Rightarrow x = 20$$\n\nStep 5 — Amount of B in the equilibrium mixture = 20 millimoles.",
-   "commonMistakes": "Forgetting to convert kJ to J before using $R = 8.314\\ \\text{J mol}^{-1}\\ \\text{K}^{-1}$ (which spoils $K_{eq}$), or inverting the equilibrium expression as $[A]/[B]$ instead of $[B]/[A]$ for $\\text{A} \\rightleftharpoons \\text{B}$.",
+   "body": "Step 1 — Voids in a close-packed structure: in HCP (as in CCP) there is one octahedral void and two tetrahedral voids per atom:\n$$N_{\\text{voids}} = N + 2N = 3N$$\n\nStep 2 — Number of Ga atoms in 0.581 g of Ga (molar mass $M = 70\\ \\text{g mol}^{-1}$):\n$$N = \\frac{m}{M} \\times N_A = \\frac{0.581}{70} \\times 6.023 \\times 10^{23} = 4.99 \\times 10^{21}\\ \\text{atoms}$$\n\nStep 3 — Total number of voids:\n$$N_{\\text{voids}} = 3 \\times 4.99 \\times 10^{21} = 14.99 \\times 10^{21}$$\n\nStep 4 — Rounded off to the nearest integer, the total number of voids is $15 \\times 10^{21}$, i.e. the answer is 15.",
+   "commonMistakes": "Counting only the octahedral voids ($N$) or only the tetrahedral voids ($2N$); the question asks for the TOTAL number of voids, which is three times the number of atoms in HCP.",
    "alternativeMethod": null,
-   "verification": "$\\ln K_{eq} = 9478/(495 \\times 8.314) = 2.303 \\Rightarrow K_{eq} = 10$; $x/(22 - x) = 10$ gives $x = 220/11 = 20$ millimoles of B — matches the printed key 51.[20].",
+   "verification": "$3 \\times \\frac{0.581}{70} \\times 6.023 \\times 10^{23} = 14.99 \\times 10^{21} \\approx 15 \\times 10^{21}$ — matches the printed key 51.[15].",
    "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-03-16 Morning), Q.21"
+    "Printed official solution — JEE Main 2021 (2021-03-16 Evening), Q.21"
    ],
    "isAiGenerated": false
   }
  },
  {
-  "publicId": "PYQ21-0316-M-C-22",
+  "publicId": "PYQ21-0316-E-C-23",
   "subjectKey": "chemistry",
-  "chapterKey": "chemistry:p-block-elements",
+  "chapterKey": "chemistry:states-of-matter",
   "type": "numerical",
-  "text": "Complete combustion of 750 g of an organic compound provides 420 g of $\\text{CO}_2$ and 210 g of $\\text{H}_2\\text{O}$. The percentage composition of carbon and hydrogen in the organic compound is 15.3 and ______ respectively. (Round off to the Nearest Integer).",
+  "text": "A and B decompose via first order kinetics with half-lives 54.0 min and 18.0 min respectively. Starting from an equimolar non reactive mixture of A and B, the time taken for the concentration of A to become 16 times that of B is ______ min. (Round off to the Nearest Integer).",
   "options": [],
   "correctOptions": null,
-  "numericalAnswer": 3.0,
+  "numericalAnswer": 105.0,
   "numericalTolerance": 0,
   "difficulty": "medium",
   "sourceExam": "JEE Main",
   "sourceYear": 2021,
-  "sourceDate": "2021-03-16 09:30",
-  "sourceShift": "Morning",
-  "sourceQuestionNumber": 22,
-  "sourceReference": "JEE Main 2021 official paper — 2021-03-16 Morning shift, Q.22 (original PDF)",
-  "tags": [],
-  "images": [],
-  "solution": {
-   "keyConcept": "From the masses of $\\text{CO}_2$ and $\\text{H}_2\\text{O}$ formed on complete combustion, the masses of C and H in the sample are obtained using the mass fractions $\\frac{12}{44}$ (carbon in $\\text{CO}_2$) and $\\frac{2}{18}$ (hydrogen in $\\text{H}_2\\text{O}$); dividing by the sample mass gives the percentage composition.",
-   "formulas": [
-    "\\text{mass of C} = m_{\\text{CO}_2} \\times \\frac{12}{44}",
-    "\\text{mass of H} = m_{\\text{H}_2\\text{O}} \\times \\frac{2}{18}"
-   ],
-   "body": "Step 1 — Mass of carbon: 44 g of $\\text{CO}_2$ contains 12 g of carbon.\n$$\\text{C from } 420\\ \\text{g CO}_2 = 420 \\times \\frac{12}{44} = \\frac{1260}{11} = 114.545\\ \\text{g}$$\n\nStep 2 — Percentage of carbon:\n$$\\%\\text{C} = \\frac{114.545}{750} \\times 100 = 15.27\\% \\approx 15.3\\%$$\nThis matches the value 15.3 given in the question, confirming the method.\n\nStep 3 — Mass of hydrogen: 18 g of $\\text{H}_2\\text{O}$ contains 2 g of hydrogen.\n$$\\text{H from } 210\\ \\text{g H}_2\\text{O} = 210 \\times \\frac{2}{18} = 23.33\\ \\text{g}$$\n\nStep 4 — Percentage of hydrogen:\n$$\\%\\text{H} = \\frac{23.33}{750} \\times 100 = 3.11\\%$$\n\nStep 5 — Rounded off to the nearest integer, the percentage of hydrogen = 3.",
-   "commonMistakes": "Mixing up the mass fractions (using $\\frac{2}{18}$ with $\\text{CO}_2$ or $\\frac{12}{44}$ with $\\text{H}_2\\text{O}$) and forgetting the final rounding to the nearest integer (3.11% $\\Rightarrow$ 3, not 3.11 or 4).",
-   "alternativeMethod": null,
-   "verification": "%C = 15.3 comes out exactly as given in the question, validating the calculation; %H = $\\frac{23.33}{750} \\times 100 = 3.11\\% \\Rightarrow 3$ — matches the printed key 52.[3].",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-03-16 Morning), Q.22"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0316-M-C-16",
-  "subjectKey": "chemistry",
-  "chapterKey": "chemistry:p-block-elements",
-  "type": "mcq_single",
-  "text": "The process that involves the removal of sulphur from the ores is :",
-  "options": [
-   "Smelting",
-   "Roasting",
-   "Leaching",
-   "Refining"
-  ],
-  "correctOptions": [
-   1
-  ],
-  "numericalAnswer": null,
-  "numericalTolerance": null,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-03-16 09:30",
-  "sourceShift": "Morning",
-  "sourceQuestionNumber": 16,
-  "sourceReference": "JEE Main 2021 official paper — 2021-03-16 Morning shift, Q.16 (original PDF)",
-  "tags": [],
-  "images": [],
-  "solution": {
-   "keyConcept": "Roasting is the process of heating a sulphide ore strongly in excess of air (below its melting point), converting it into the metal oxide and eliminating the sulphur as $\\text{SO}_2$ gas.",
-   "formulas": [
-    "2\\text{MS} + 3\\text{O}_2 \\xrightarrow{\\Delta} 2\\text{MO} + 2\\text{SO}_2\\uparrow"
-   ],
-   "body": "Step 1 — In roasting, the sulphide ore is heated in excess air (in a reverberatory furnace), below its melting point:\n$$2\\text{MS} + 3\\text{O}_2 \\xrightarrow{\\Delta} 2\\text{MO} + 2\\text{SO}_2\\uparrow$$\nThe metal sulphide is converted into the metal oxide and the sulphur is removed in the form of $\\text{SO}_2$ gas.\n\nStep 2 — Check the other options:\n• Smelting — reduction of the roasted/calcined ore with carbon or CO at high temperature to give the crude metal; it removes oxygen, not sulphur.\n• Leaching — dissolution of the ore in a suitable reagent (e.g. Baeyer's process for $\\text{Al}_2\\text{O}_3$); it does not remove sulphur as such.\n• Refining — purification of the crude metal (electrolytic refining, zone refining, etc.).\n\nStep 3 — Hence the process that involves the removal of sulphur from the ores is roasting $\\Rightarrow$ option (2).",
-   "commonMistakes": "Confusing roasting (sulphide ore $\\rightarrow$ oxide, S removed as $\\text{SO}_2$) with calcination (carbonate ore $\\rightarrow$ oxide, $\\text{CO}_2$ released) or with smelting (oxide $\\rightarrow$ metal by reduction).",
-   "alternativeMethod": null,
-   "verification": "Roasting: $2\\text{MS} + 3\\text{O}_2 \\xrightarrow{\\Delta} 2\\text{MO} + 2\\text{SO}_2\\uparrow$ — the sulphur leaves as $\\text{SO}_2$ gas while the metal oxide remains $\\Rightarrow$ option (2) — matches the printed key 46.[2].",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-03-16 Morning), Q.16"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0316-M-C-23",
-  "subjectKey": "chemistry",
-  "chapterKey": "chemistry:basic-principles-of-organic-chemistry",
-  "type": "numerical",
-  "text": "$$2\\,\\text{MnO}_4^- + b\\,\\text{C}_2\\text{O}_4^{2-} + c\\,\\text{H}^+ \\rightarrow x\\,\\text{Mn}^{2+} + y\\,\\text{CO}_2 + z\\,\\text{H}_2\\text{O}$$\nIf the above equation is balanced with integer coefficients, the value of $c$ is _______. (Round off to the Nearest Integer).",
-  "options": [],
-  "correctOptions": null,
-  "numericalAnswer": 16.0,
-  "numericalTolerance": 0,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-03-16 09:30",
-  "sourceShift": "Morning",
+  "sourceDate": "2021-03-16 14:30",
+  "sourceShift": "Evening",
   "sourceQuestionNumber": 23,
-  "sourceReference": "JEE Main 2021 official paper — 2021-03-16 Morning shift, Q.23 (original PDF)",
+  "sourceReference": "JEE Main 2021 official paper — 2021-03-16 Evening shift, Q.23 (original PDF)",
   "tags": [],
   "images": [],
   "solution": {
-   "keyConcept": "The permanganate–oxalate reaction in acidic medium is balanced by the ion-electron (half-reaction) method: $\\text{MnO}_4^-$ is reduced to $\\text{Mn}^{2+}$ and $\\text{C}_2\\text{O}_4^{2-}$ is oxidised to $\\text{CO}_2$; the electrons lost are made equal to the electrons gained before adding the half reactions.",
+   "keyConcept": "For a first-order decay the concentration after $n$ half-lives falls to $1/2^{n}$ of the initial value, with $n = t/t_{1/2}$. Setting $[A]_t = 16[B]_t$ links the numbers of half-lives elapsed for A and B, and hence gives the time.",
    "formulas": [
-    "\\text{MnO}_4^- + 8\\text{H}^+ + 5e^- \\rightarrow \\text{Mn}^{2+} + 4\\text{H}_2\\text{O}",
-    "\\text{C}_2\\text{O}_4^{2-} \\rightarrow 2\\text{CO}_2 + 2e^-"
+    "[A]_t = [A]_0 \\left(\\frac{1}{2}\\right)^{t/t_{1/2}}",
+    "n_2 - n_1 = 4 \\Rightarrow \\frac{t}{t_{1/2}(\\text{B})} - \\frac{t}{t_{1/2}(\\text{A})} = 4"
    ],
-   "body": "Step 1 — Reduction half reaction (Mn changes from +7 to +2). Balance oxygen with $\\text{H}_2\\text{O}$, hydrogen with $\\text{H}^+$, and finally charge with electrons:\n$$\\text{MnO}_4^- \\rightarrow \\text{Mn}^{2+} + 4\\text{H}_2\\text{O}$$\n$$8\\text{H}^+ + \\text{MnO}_4^- \\rightarrow \\text{Mn}^{2+} + 4\\text{H}_2\\text{O}$$\n$$5e^- + 8\\text{H}^+ + \\text{MnO}_4^- \\rightarrow \\text{Mn}^{2+} + 4\\text{H}_2\\text{O}$$\n\nStep 2 — Oxidation half reaction (oxalate carbon changes from +3 to +4). Balance carbon first, then charge:\n$$\\text{C}_2\\text{O}_4^{2-} \\rightarrow 2\\text{CO}_2$$\n$$\\text{C}_2\\text{O}_4^{2-} \\rightarrow 2\\text{CO}_2 + 2e^-$$\n\nStep 3 — Equalise the electrons: multiply the reduction half by 2 (10 electrons gained) and the oxidation half by 5 (10 electrons lost):\n$$2\\text{MnO}_4^- + 16\\text{H}^+ + 10e^- \\rightarrow 2\\text{Mn}^{2+} + 8\\text{H}_2\\text{O}$$\n$$5\\text{C}_2\\text{O}_4^{2-} \\rightarrow 10\\text{CO}_2 + 10e^-$$\n\nStep 4 — Add the two half reactions and cancel the electrons:\n$$2\\text{MnO}_4^- + 5\\text{C}_2\\text{O}_4^{2-} + 16\\text{H}^+ \\rightarrow 2\\text{Mn}^{2+} + 10\\text{CO}_2 + 8\\text{H}_2\\text{O}$$\n\nStep 5 — Comparing with $2\\,\\text{MnO}_4^- + b\\,\\text{C}_2\\text{O}_4^{2-} + c\\,\\text{H}^+ \\rightarrow x\\,\\text{Mn}^{2+} + y\\,\\text{CO}_2 + z\\,\\text{H}_2\\text{O}$, the coefficient of $\\text{H}^+$ is $c = 16$.",
-   "commonMistakes": "Stopping after the unbalanced half reactions without multiplying them so that the 10 electrons cancel — this gives wrong values of $b$ and $c$; always verify the final charge balance (left: $-2 - 10 + 16 = +4$; right: $2 \\times +2 = +4$).",
+   "body": "Step 1 — Given: $t_{1/2}(\\text{A}) = 54.0$ min, $t_{1/2}(\\text{B}) = 18.0$ min; both start at the same concentration $x$ M, and the condition to be reached is $[A]_t = 16 \\times [B]_t$.\n\nStep 2 — For first-order kinetics, after $n$ half-lives the concentration falls to $1/2^{n}$ of the initial value:\n$$[A]_t = \\frac{x}{2^{n_1}} \\quad (n_1 = t/54), \\qquad [B]_t = \\frac{x}{2^{n_2}} \\quad (n_2 = t/18)$$\n\nStep 3 — Impose the condition $[A]_t = 16[B]_t$:\n$$\\frac{x}{2^{n_1}} = 16 \\times \\frac{x}{2^{n_2}} \\Rightarrow 2^{n_2 - n_1} = 16 = 2^{4} \\Rightarrow n_2 - n_1 = 4$$\n\nStep 4 — Substitute $n_1 = t/54$ and $n_2 = t/18$:\n$$\\frac{t}{18} - \\frac{t}{54} = 4 \\Rightarrow t \\times \\frac{3-1}{54} = 4 \\Rightarrow \\frac{2t}{54} = 4 \\Rightarrow t = 108\\ \\text{min}$$\n\nStep 5 — The step-by-step computation (and the printed solution itself) gives $t = 108$ min. The printed answer key of the paper, however, records 105 min for this question, so the keyed answer is 105 min (the source key appears to carry an erratum: $2^{108/27} = 2^{4} = 16$ confirms 108 min).",
+   "commonMistakes": "Taking $n_1 - n_2 = 4$ instead of $n_2 - n_1 = 4$ (B, with the shorter half-life, must have run through 4 more half-lives than A), or mixing up which half-life belongs to which species when substituting into $t/18 - t/54 = 4$.",
    "alternativeMethod": null,
-   "verification": "In $2\\text{MnO}_4^- + 5\\text{C}_2\\text{O}_4^{2-} + 16\\text{H}^+ \\rightarrow 2\\text{Mn}^{2+} + 10\\text{CO}_2 + 8\\text{H}_2\\text{O}$: O atoms balance ($8 + 20 = 20 + 8$) and charge balances ($+4 = +4$), so $c = 16$ — matches the printed key 53.[16].",
+   "verification": "Direct check: $[A]_t/[B]_t = 2^{t(1/18 - 1/54)} = 2^{t/27}$; at $t = 108$ min this ratio is $2^{4} = 16$ ✓. (The printed key lists 105 min; the derivation and the printed solution both give 108 min.)",
    "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-03-16 Morning), Q.23"
+    "Printed official solution — JEE Main 2021 (2021-03-16 Evening), Q.23"
    ],
    "isAiGenerated": false
   }
  },
  {
-  "publicId": "PYQ21-0316-M-C-24",
+  "publicId": "PYQ21-0316-E-C-24",
   "subjectKey": "chemistry",
-  "chapterKey": "chemistry:states-of-matter",
+  "chapterKey": "chemistry:some-basic-concepts",
   "type": "numerical",
-  "text": "$\\text{AB}_2$ is 10% dissociated in water to $\\text{A}^{2+}$ and $\\text{B}^-$. The boiling point of a 10.0 molal aqueous solution of $\\text{AB}_2$ is _______ $^{\\circ}$C. (Round off to the Nearest Integer).\n[Given : Molal elevation constant of water $K_b = 0.5\\ \\text{K kg mol}^{-1}$, boiling point of pure water = 100$^{\\circ}$C]",
+  "text": "In Duma's method of estimation of nitrogen, 0.1840 g of an organic compound gave 30 mL of nitrogen collected at 287 K and 758 mm of Hg pressure. The percentage composition of nitrogen in the compound is ______.\n(Round off to the Nearest Integer).\n[Given : Aqueous tension at 287 K = 14 mm of Hg]",
   "options": [],
   "correctOptions": null,
-  "numericalAnswer": 106.0,
+  "numericalAnswer": 19.0,
   "numericalTolerance": 0,
   "difficulty": "medium",
   "sourceExam": "JEE Main",
   "sourceYear": 2021,
-  "sourceDate": "2021-03-16 09:30",
-  "sourceShift": "Morning",
+  "sourceDate": "2021-03-16 14:30",
+  "sourceShift": "Evening",
   "sourceQuestionNumber": 24,
-  "sourceReference": "JEE Main 2021 official paper — 2021-03-16 Morning shift, Q.24 (original PDF)",
+  "sourceReference": "JEE Main 2021 official paper — 2021-03-16 Evening shift, Q.24 (original PDF)",
   "tags": [],
   "images": [],
   "solution": {
-   "keyConcept": "For an electrolyte, the van 't Hoff factor is $i = 1 + (n - 1)\\alpha$ where $n$ is the number of ions produced per formula unit; the elevation of boiling point is $\\Delta T_b = i\\,K_b\\,m$.",
+   "keyConcept": "In Duma's method the nitrogen evolved from a weighed organic compound is collected over water. Correct the observed pressure for aqueous tension, reduce the volume to STP, convert it to mass of N$_2$, and refer it to the mass of the compound taken.",
    "formulas": [
-    "\\text{AB}_2 \\rightarrow \\text{A}^{2+} + 2\\text{B}^-",
-    "i = 1 + (n-1)\\alpha = 1 + 2\\alpha",
-    "\\Delta T_b = i \\times K_b \\times m"
+    "\\frac{P_1V_1}{T_1} = \\frac{P_2V_2}{T_2}",
+    "\\%N = \\frac{28 \\times V_{\\text{STP}}(\\text{mL})}{22400 \\times m(\\text{g})} \\times 100"
    ],
-   "body": "Step 1 — Dissociation of the electrolyte with degree of dissociation $\\alpha = 0.1$:\n$$\\text{AB}_2 \\rightarrow \\text{A}^{2+} + 2\\text{B}^-$$\nat $t = 0$: $a$, 0, 0\nat $t = t$: $a - a\\alpha$, $a\\alpha$, $2a\\alpha$\n\nStep 2 — Total number of solute particles after dissociation:\n$$n_T = a - a\\alpha + a\\alpha + 2a\\alpha = a(1 + 2\\alpha)$$\nso the van 't Hoff factor is\n$$i = \\frac{a(1 + 2\\alpha)}{a} = 1 + 2\\alpha = 1 + 2(0.1) = 1.2$$\n\nStep 3 — Elevation of boiling point for $m = 10.0$ molal and $K_b = 0.5\\ \\text{K kg mol}^{-1}$:\n$$\\Delta T_b = i \\times m \\times K_b = (1 + 2\\alpha) \\times m \\times K_b = 1.2 \\times 10 \\times 0.5 = 6\\ \\text{K}$$\n\nStep 4 — Boiling point of the solution:\n$$T_b = 100 + 6 = 106\\ ^{\\circ}\\text{C}$$",
-   "commonMistakes": "Using $i = 1 + \\alpha$ (treating $\\text{AB}_2$ as if it gave only 2 particles) — here each formula unit gives 3 ions ($\\text{A}^{2+} + 2\\text{B}^-$), so $i = 1 + 2\\alpha = 1.2$; also remember to ADD $\\Delta T_b$ to 100$^{\\circ}$C.",
+   "body": "Step 1 — The collected N$_2$ is measured over water, so it is wet: subtract the aqueous tension to get the dry (actual) pressure of nitrogen:\n$$P_{N_2} = 758 - 14 = 744\\ \\text{mm of Hg}$$\n\nStep 2 — Convert the volume of this dry gas (30 mL at 287 K, 744 mm Hg) to STP (273 K, 760 mm Hg):\n$$\\frac{P_1V_1}{T_1} = \\frac{P_2V_2}{T_2} \\Rightarrow V_{\\text{STP}} = 30 \\times \\frac{744}{760} \\times \\frac{273}{287} = 27.94\\ \\text{mL}$$\n\nStep 3 — Mass of nitrogen: 22400 mL (1 mol) of N$_2$ at STP weighs 28 g, so\n$$m_{N_2} = \\frac{28 \\times 27.94}{22400} = 0.0349\\ \\text{g}$$\n\nStep 4 — Percentage of nitrogen in the 0.1840 g sample:\n$$\\%N = \\frac{0.0349}{0.1840} \\times 100 = 18.97\\%$$\n\nStep 5 — Rounded off to the nearest integer, the percentage composition of nitrogen is 19% — the answer is 19.",
+   "commonMistakes": "Forgetting to subtract the aqueous tension (14 mm) from the observed pressure (758 mm) — the collected gas is wet, and using 758 mm directly overestimates the volume of N$_2$ at STP and hence the percentage of nitrogen.",
    "alternativeMethod": null,
-   "verification": "$i = 1 + 2(0.1) = 1.2$; $\\Delta T_b = 1.2 \\times 10.0 \\times 0.5 = 6$ K $\\Rightarrow T_b = 100 + 6 = 106$ $^{\\circ}$C — matches the printed key 54.[106].",
+   "verification": "$30 \\times (744/760) \\times (273/287) = 27.94$ mL $\\Rightarrow$ $28 \\times 27.94/22400 = 0.0349$ g $\\Rightarrow$ $0.0349 \\times 100/0.1840 = 18.97\\% \\approx 19$ — matches the printed key 54.[19].",
    "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-03-16 Morning), Q.24"
+    "Printed official solution — JEE Main 2021 (2021-03-16 Evening), Q.24"
    ],
    "isAiGenerated": false
   }
  },
  {
-  "publicId": "PYQ21-0316-M-C-25",
-  "subjectKey": "chemistry",
-  "chapterKey": "chemistry:coordination-compounds",
-  "type": "numerical",
-  "text": "The equivalents of ethylene diamine required to replace the neutral ligands from the coordination sphere of the trans-complex of $\\text{CoCl}_3 \\cdot 4\\text{NH}_3$ is _______. (Round off to the Nearest Integer).",
-  "options": [],
-  "correctOptions": null,
-  "numericalAnswer": 2.0,
-  "numericalTolerance": 0,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-03-16 09:30",
-  "sourceShift": "Morning",
-  "sourceQuestionNumber": 25,
-  "sourceReference": "JEE Main 2021 official paper — 2021-03-16 Morning shift, Q.25 (original PDF)",
-  "tags": [],
-  "images": [
-   {
-    "url": "/pyq/2021/PYQ21-0316-M-C-25-fs1.webp",
-    "altText": "Octahedral structure of trans-[Co(NH₃)₄Cl₂]Cl showing two Cl ligands trans (axial), four equatorial NH₃ ligands and the Cl⁻ counter-ion",
-    "kind": "solution",
-    "isOriginalExamImage": true
-   },
-   {
-    "url": "/pyq/2021/PYQ21-0316-M-C-25-fs2.webp",
-    "altText": "Structure of the product trans-[Co(en)₂Cl₂]Cl showing two bidentate ethylenediamine chelate rings replacing the four NH₃ ligands, with 4NH₃ released",
-    "kind": "solution",
-    "isOriginalExamImage": true
-   }
-  ],
-  "solution": {
-   "keyConcept": "In trans-$\\text{CoCl}_3 \\cdot 4\\text{NH}_3$ = trans-$[\\text{Co(NH}_3)_4\\text{Cl}_2]\\text{Cl}$, the coordination sphere contains four neutral $\\text{NH}_3$ ligands; ethylenediamine (en) is a bidentate ligand occupying two coordination sites, so each en replaces two monodentate $\\text{NH}_3$ ligands.",
-   "formulas": [
-    "\\text{en} = \\text{H}_2\\text{N–CH}_2\\text{–CH}_2\\text{–NH}_2 \\ (\\text{bidentate ligand})",
-    "\\text{trans-[Co(NH}_3)_4\\text{Cl}_2]\\text{Cl} + 2\\,\\text{en} \\rightarrow \\text{trans-[Co(en)}_2\\text{Cl}_2]\\text{Cl} + 4\\text{NH}_3"
-   ],
-   "body": "Step 1 — Write the complex: $\\text{CoCl}_3 \\cdot 4\\text{NH}_3$ is trans-$[\\text{Co(NH}_3)_4\\text{Cl}_2]\\text{Cl}$. Its coordination sphere $[\\text{Co(NH}_3)_4\\text{Cl}_2]^+$ contains two $\\text{Cl}^-$ ligands in trans positions and four neutral $\\text{NH}_3$ ligands; the fifth $\\text{Cl}^-$ is the counter-ion outside the sphere.\n\nStep 2 — The neutral ligands inside the coordination sphere are the four ammonia molecules. These are to be replaced by ethylenediamine (en, $\\text{H}_2\\text{N–CH}_2\\text{–CH}_2\\text{–NH}_2$), which is a bidentate ligand — one en binds the metal through both its nitrogen atoms, occupying two coordination sites (whereas $\\text{NH}_3$ is monodentate and occupies one site).\n\nStep 3 — Number of en molecules required:\n$$\\frac{4\\ \\text{NH}_3 \\text{ sites}}{2\\ \\text{sites per en}} = 2\\ \\text{en}$$\n\nStep 4 — Overall ligand-exchange reaction:\n$$\\text{trans-[Co(NH}_3)_4\\text{Cl}_2]\\text{Cl} + 2\\,\\text{en} \\rightarrow \\text{trans-[Co(en)}_2\\text{Cl}_2]\\text{Cl} + 4\\text{NH}_3$$\nSo the equivalents of ethylene diamine required = 2.",
-   "commonMistakes": "Counting 4 en (one per $\\text{NH}_3$) by ignoring that en is bidentate — one en replaces TWO monodentate $\\text{NH}_3$ ligands; also, do not try to replace the $\\text{Cl}^-$ ligands, since only the neutral ligands ($\\text{NH}_3$) are asked for.",
-   "alternativeMethod": null,
-   "verification": "The coordination number is preserved: $2\\ \\text{en} \\times 2$ donor N atoms = 4 coordination sites, exactly the 4 sites vacated by $\\text{NH}_3$ $\\Rightarrow$ 2 equivalents of en — matches the printed key 55.[2].",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-03-16 Morning), Q.25"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0316-M-C-26",
+  "publicId": "PYQ21-0316-E-C-25",
   "subjectKey": "chemistry",
   "chapterKey": "chemistry:states-of-matter",
   "type": "numerical",
-  "text": "A 6.50 molal solution of KOH (aq.) has a density of $1.89\\ \\text{g cm}^{-3}$. The molarity of the solution is ________ $\\text{mol dm}^{-3}$. (Round off to the Nearest Integer).\n[Atomic masses : K : 39.0 u; O : 16.0 u; H : 1.0 u]",
+  "text": "At 363 K, the vapour pressure of A is 21 kPa and that of B is 18 kPa. One mole of A and 2 moles of B are mixed. Assuming that this solution is ideal, the vapour pressure of the mixture is ________ kPa. (Round off to the Nearest Integer).",
   "options": [],
   "correctOptions": null,
-  "numericalAnswer": 9.0,
+  "numericalAnswer": 19.0,
   "numericalTolerance": 0,
   "difficulty": "medium",
   "sourceExam": "JEE Main",
   "sourceYear": 2021,
-  "sourceDate": "2021-03-16 09:30",
-  "sourceShift": "Morning",
-  "sourceQuestionNumber": 26,
-  "sourceReference": "JEE Main 2021 official paper — 2021-03-16 Morning shift, Q.26 (original PDF)",
+  "sourceDate": "2021-03-16 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 25,
+  "sourceReference": "JEE Main 2021 official paper — 2021-03-16 Evening shift, Q.25 (original PDF)",
   "tags": [],
   "images": [],
   "solution": {
-   "keyConcept": "A 6.5 molal KOH solution contains 6.5 mol KOH per 1000 g (1 kg) of water; using the molar mass of KOH (56 g mol$^{-1}$) and the given density, the volume of the solution is found, and molarity = moles of solute / volume of solution in litres.",
+   "keyConcept": "For an ideal solution at a given temperature, Raoult's law gives the total vapour pressure as the mole-fraction-weighted sum of the pure-component vapour pressures: $P_{\\text{total}} = P^0_A X_A + P^0_B X_B$.",
    "formulas": [
-    "\\text{Molar mass of KOH} = 39 + 16 + 1 = 56\\ \\text{g mol}^{-1}",
-    "\\text{Molarity} = \\frac{\\text{moles of solute}}{\\text{volume of solution (L)}}"
+    "P_{\\text{total}} = P^0_A X_A + P^0_B X_B",
+    "X_A = \\frac{n_A}{n_A + n_B}"
    ],
-   "body": "Step 1 — A 6.5 molal solution contains 6.5 moles of KOH per 1000 g of solvent (water).\nMolar mass of KOH $= 39 + 16 + 1 = 56\\ \\text{g mol}^{-1}$.\nMass of solute $= 6.5 \\times 56 = 364$ g.\n\nStep 2 — Mass of solution = mass of solvent + mass of solute:\n$$1000 + 364 = 1364\\ \\text{g}$$\n\nStep 3 — Volume of solution (density $= 1.89\\ \\text{g cm}^{-3} = 1.89\\ \\text{g ml}^{-1}$):\n$$V = \\frac{1364}{1.89} = 721.7\\ \\text{ml} = 0.7217\\ \\text{L}$$\n\nStep 4 — Molarity of the solution:\n$$\\text{Molarity} = \\frac{6.5\\ \\text{mol}}{0.7217\\ \\text{L}} = \\frac{6.5 \\times 1000 \\times 1.89}{1364} = 9.006 \\approx 9\\ \\text{mol dm}^{-3}$$\n\nSo the molarity of the solution is 9 mol dm$^{-3}$.",
-   "commonMistakes": "Treating 1364 g as the solvent mass instead of the SOLUTION mass, or forgetting to convert the volume from ml (721.7 ml) to litres (0.7217 L) before dividing the moles by it.",
+   "body": "Step 1 — Mole fractions in the mixture of 1 mol A and 2 mol B:\n$$X_A = \\frac{1}{1+2} = \\frac{1}{3}, \\qquad X_B = \\frac{2}{1+2} = \\frac{2}{3}$$\n\nStep 2 — For an ideal solution, Raoult's law gives the total vapour pressure:\n$$P_{\\text{total}} = P^0_A X_A + P^0_B X_B$$\n\nStep 3 — Substitute $P^0_A = 21$ kPa and $P^0_B = 18$ kPa (at 363 K):\n$$P_{\\text{total}} = 21 \\times \\frac{1}{3} + 18 \\times \\frac{2}{3} = 7 + 12 = 19\\ \\text{kPa}$$\n\nStep 4 — Rounded off to the nearest integer, the vapour pressure of the mixture is 19 kPa.",
+   "commonMistakes": "Inverting the mole fractions ($X_A = 2/3$, $X_B = 1/3$) or simply adding the pure vapour pressures ($21 + 18 = 39$ kPa) without weighting them by the mole fractions.",
    "alternativeMethod": null,
-   "verification": "$\\frac{6.5 \\times 1890}{1364} = \\frac{12285}{1364} = 9.00 \\approx 9$ — matches the printed key 56.[9].",
+   "verification": "$\\frac{21 + 2 \\times 18}{3} = \\frac{57}{3} = 19$ kPa — matches the printed key 56.[19].",
    "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-03-16 Morning), Q.26"
+    "Printed official solution — JEE Main 2021 (2021-03-16 Evening), Q.25"
    ],
    "isAiGenerated": false
   }
  },
  {
-  "publicId": "PYQ21-0316-M-C-27",
+  "publicId": "PYQ21-0316-E-C-26",
   "subjectKey": "chemistry",
   "chapterKey": "chemistry:atomic-structure",
   "type": "numerical",
-  "text": "When light of wavelength 248 nm falls on a metal of threshold energy 3.0 eV, the de-Broglie wavelength of emitted electrons is _______ Å.\n(Round off to the Nearest Integer).\n[Use : $\\sqrt{3} = 1.73$, $h = 6.63 \\times 10^{-34}$ Js;\n$m_e = 9.1 \\times 10^{-31}$ kg;\n$c = 3.0 \\times 10^{8}$ ms$^{-1}$;\n1 eV $= 1.6 \\times 10^{-19}$ J]",
+  "text": "Sulphurous acid ($\\text{H}_2\\text{SO}_3$) has $K_{a1} = 1.7 \\times 10^{-2}$ & $K_{a2} = 6.4 \\times 10^{-8}$. The pH of 0.588 M $\\text{H}_2\\text{SO}_3$ is _______. (Round off to the Nearest Integer).",
   "options": [],
   "correctOptions": null,
-  "numericalAnswer": 9.0,
+  "numericalAnswer": 1.0,
   "numericalTolerance": 0,
   "difficulty": "medium",
   "sourceExam": "JEE Main",
   "sourceYear": 2021,
-  "sourceDate": "2021-03-16 09:30",
-  "sourceShift": "Morning",
+  "sourceDate": "2021-03-16 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 26,
+  "sourceReference": "JEE Main 2021 official paper — 2021-03-16 Evening shift, Q.26 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "For a dibasic acid with $K_{a1} \\gg K_{a2}$, the pH is decided by the first dissociation alone. Since $K_{a1}$ ($1.7 \\times 10^{-2}$) is not very small compared with $c$ (0.588 M), the full quadratic $x^2/(c - x) = K_{a1}$ must be solved.",
+   "formulas": [
+    "K_{a1} = \\frac{[\\text{H}^+][\\text{HSO}_3^-]}{[\\text{H}_2\\text{SO}_3]} = \\frac{x^2}{c - x}",
+    "\\text{pH} = -\\log[\\text{H}^+]"
+   ],
+   "body": "Step 1 — Since $K_{a1} (1.7 \\times 10^{-2}) \\gg K_{a2} (6.4 \\times 10^{-8})$, the H$^+$ concentration comes essentially from the FIRST dissociation only; the second dissociation adds a negligible amount.\n\nStep 2 — ICE table for the first dissociation of H$_2$SO$_3$ with $c = 0.588$ M:\n$$\\text{H}_2\\text{SO}_3(\\text{aq}) \\rightleftharpoons \\text{H}^+(\\text{aq}) + \\text{HSO}_3^-(\\text{aq})$$\nat $t = 0$: $0.588$, $0$, $0$; at equilibrium: $0.588 - x$, $x$, $x$.\n\nStep 3 — Apply the first dissociation constant:\n$$K_{a1} = \\frac{x^2}{0.588 - x} = 1.7 \\times 10^{-2}$$\n\nStep 4 — Solve the quadratic exactly (the shortcut $x \\ll c$ is unsafe here because $K_{a1}$ is fairly large):\n$$x^2 = 1.7 \\times 10^{-2}(0.588 - x) \\Rightarrow 100x^2 + 1.7x - 1.7 \\times 0.588 = 0$$\n$$100x^2 + 1.7x - 1 = 0 \\quad (1.7 \\times 0.588 \\approx 1)$$\n$$x = [\\text{H}^+] = \\frac{-1.7 + \\sqrt{(1.7)^2 + 4 \\times 100 \\times 1}}{2 \\times 100} = \\frac{-1.7 + 20.07}{200} = 0.09186\\ \\text{M}$$\n\nStep 5 — pH of the solution:\n$$\\text{pH} = -\\log[\\text{H}^+] = -\\log(0.09186) = 1.036$$\n\nStep 6 — Rounded off to the nearest integer, the pH is 1.",
+   "commonMistakes": "Blindly applying the weak-acid shortcut $x = \\sqrt{K_a c}$ without checking $x/c$ (here $x \\approx 0.092$ M is about 16% of 0.588 M, so the $c - x$ term cannot be dropped), or wrongly adding [H$^+$] from the second dissociation, which is negligible since $K_{a2} \\ll K_{a1}$.",
+   "alternativeMethod": null,
+   "verification": "$100(0.09186)^2 + 1.7(0.09186) \\approx 0.844 + 0.156 = 1.00$ ✓; $\\text{pH} = -\\log(0.09186) = 1.04 \\to 1$ — matches the printed key 57.[1].",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2021 (2021-03-16 Evening), Q.26"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ21-0316-E-C-27",
+  "subjectKey": "chemistry",
+  "chapterKey": "chemistry:atomic-structure",
+  "type": "numerical",
+  "text": "When 35 mL of 0.15 M lead nitrate solution is mixed with 20 mL of 0.12 M chromic sulphate solution, ________ $\\times 10^{-5}$ moles of lead sulphate precipitate out. (Round off to the Nearest Integer).",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 525.0,
+  "numericalTolerance": 0,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2021,
+  "sourceDate": "2021-03-16 14:30",
+  "sourceShift": "Evening",
   "sourceQuestionNumber": 27,
-  "sourceReference": "JEE Main 2021 official paper — 2021-03-16 Morning shift, Q.27 (original PDF)",
+  "sourceReference": "JEE Main 2021 official paper — 2021-03-16 Evening shift, Q.27 (original PDF)",
   "tags": [],
   "images": [],
   "solution": {
-   "keyConcept": "Photoelectric emission: the photon energy $E = hc/\\lambda$ is used partly to overcome the threshold (work) energy $\\phi$ and the rest appears as kinetic energy, $E = \\phi + \\text{K.E.}$ The de Broglie wavelength of the emitted electron is $\\lambda = h/mv = h/\\sqrt{2m(\\text{K.E.})}$.",
+   "keyConcept": "Millimole bookkeeping of a precipitation reaction: $3\\text{Pb(NO}_3)_2 + \\text{Cr}_2(\\text{SO}_4)_3 \\rightarrow 3\\text{PbSO}_4\\downarrow + 2\\text{Cr(NO}_3)_3$. Compare the available Pb$^{2+}$ with the available SO$_4^{2-}$ (three per chromic sulphate), pick the limiting ion, and express the precipitate in the requested $\\times 10^{-5}$ unit.",
    "formulas": [
-    "E = \\frac{hc}{\\lambda}",
-    "E = \\phi + \\text{K.E.}",
-    "\\lambda = \\frac{h}{mv} = \\frac{h}{\\sqrt{2 \\times \\text{K.E.} \\times m}}"
+    "3\\text{Pb(NO}_3)_2 + \\text{Cr}_2(\\text{SO}_4)_3 \\rightarrow 3\\text{PbSO}_4\\downarrow + 2\\text{Cr(NO}_3)_3",
+    "\\text{millimoles} = V(\\text{mL}) \\times M"
    ],
-   "body": "Step 1 — Energy of the incident photon ($\\lambda = 248$ nm $= 248 \\times 10^{-9}$ m):\n$$E = \\frac{hc}{\\lambda} = \\frac{6.63 \\times 10^{-34} \\times 3.0 \\times 10^{8}}{248 \\times 10^{-9}} = 8.02 \\times 10^{-19}\\ \\text{J}$$\nConverting to eV:\n$$E = \\frac{8.02 \\times 10^{-19}}{1.6 \\times 10^{-19}} = \\frac{6.63 \\times 3 \\times 100}{248 \\times 1.6} \\approx 5\\ \\text{eV}$$\n\nStep 2 — Kinetic energy of the emitted electrons (threshold energy $\\phi = 3.0$ eV):\n$$E = \\phi + \\text{K.E.} \\Rightarrow \\text{K.E.} = 5 - 3 = 2\\ \\text{eV} = 2 \\times 1.6 \\times 10^{-19} = 3.2 \\times 10^{-19}\\ \\text{J}$$\n\nStep 3 — Speed of the emitted electrons ($m_e = 9.1 \\times 10^{-31}$ kg):\n$$\\frac{1}{2}m_ev^2 = \\text{K.E.} \\Rightarrow v = \\sqrt{\\frac{2 \\times \\text{K.E.}}{m_e}} = \\sqrt{\\frac{2 \\times 3.2 \\times 10^{-19}}{9.1 \\times 10^{-31}}} \\approx 8.4 \\times 10^{5}\\ \\text{m/s}$$\n\nStep 4 — de Broglie wavelength of the emitted electrons:\n$$\\lambda = \\frac{h}{m_ev} = \\frac{h}{\\sqrt{2 \\times \\text{K.E.} \\times m}} = \\frac{6.63 \\times 10^{-34}}{\\sqrt{2 \\times 3.2 \\times 10^{-19} \\times 9.1 \\times 10^{-31}}} = \\frac{6.63 \\times 10^{-34}}{7.6 \\times 10^{-25}} = 8.72 \\times 10^{-10}\\ \\text{m}$$\n$$\\lambda \\approx 9 \\times 10^{-10}\\ \\text{m} = 9\\ \\text{Å}$$\n\nHence the de Broglie wavelength of the emitted electrons is 9 Å.",
-   "commonMistakes": "Using the full photon energy (5 eV) as the kinetic energy without subtracting the threshold energy (3 eV), and forgetting to convert eV into joules before computing $v$ or $\\lambda$ — both give wrong powers of ten.",
+   "body": "Step 1 — Precipitation reaction: lead nitrate reacts with chromic sulphate to give the insoluble lead sulphate:\n$$3\\text{Pb(NO}_3)_2 + \\text{Cr}_2(\\text{SO}_4)_3 \\rightarrow 3\\text{PbSO}_4\\downarrow + 2\\text{Cr(NO}_3)_3$$\n\nStep 2 — Millimoles mixed:\n$$\\text{Pb(NO}_3)_2:\\ 35\\ \\text{mL} \\times 0.15\\ \\text{M} = 5.25\\ \\text{m.mol} \\Rightarrow 5.25\\ \\text{m.mol Pb}^{2+}$$\n$$\\text{Cr}_2(\\text{SO}_4)_3:\\ 20\\ \\text{mL} \\times 0.12\\ \\text{M} = 2.4\\ \\text{m.mol} \\Rightarrow 3 \\times 2.4 = 7.2\\ \\text{m.mol SO}_4^{2-}$$\n\nStep 3 — Limiting reagent: $5.25$ m.mol Pb$^{2+}$ < $7.2$ m.mol SO$_4^{2-}$, so Pb(NO$_3)_2$ (Pb$^{2+}$) is the limiting reagent.\n\nStep 4 — All the Pb$^{2+}$ precipitates as PbSO$_4$:\n$$n(\\text{PbSO}_4) = 5.25\\ \\text{m.mol} = 5.25 \\times 10^{-3}\\ \\text{mol} = 525 \\times 10^{-5}\\ \\text{mol}$$\n\nStep 5 — Therefore $525 \\times 10^{-5}$ moles of lead sulphate precipitate out; the answer is 525.",
+   "commonMistakes": "Forgetting that one Cr$_2$(SO$_4$)$_3$ unit supplies THREE sulphate ions (2.4 m.mol gives 7.2 m.mol SO$_4^{2-}$) and wrongly taking chromic sulphate as the limiting reagent; Pb$^{2+}$ is limiting, so the PbSO$_4$ formed equals the millimoles of lead nitrate.",
    "alternativeMethod": null,
-   "verification": "$\\text{K.E.} = 5 - 3 = 2$ eV $= 3.2 \\times 10^{-19}$ J; $\\lambda = 6.63 \\times 10^{-34}/7.6 \\times 10^{-25} \\approx 8.7 \\times 10^{-10}$ m $\\approx 9$ Å — matches the printed key 57.[9].",
+   "verification": "$5.25$ m.mol Pb$^{2+}$ < $3 \\times 2.4 = 7.2$ m.mol SO$_4^{2-}$ $\\Rightarrow$ Pb$^{2+}$ limiting $\\Rightarrow$ PbSO$_4$ = $5.25 \\times 10^{-3}$ mol = $525 \\times 10^{-5}$ mol — matches the printed key 58.[525].",
    "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-03-16 Morning), Q.27"
+    "Printed official solution — JEE Main 2021 (2021-03-16 Evening), Q.27"
    ],
    "isAiGenerated": false
   }
  },
  {
-  "publicId": "PYQ21-0316-M-C-28",
+  "publicId": "PYQ21-0316-E-C-28",
   "subjectKey": "chemistry",
-  "chapterKey": "chemistry:p-block-elements",
+  "chapterKey": "chemistry:states-of-matter",
   "type": "numerical",
-  "text": "Two salts $\\text{A}_2\\text{X}$ and $\\text{MX}$ have the same value of solubility product of $4.0 \\times 10^{-12}$. The ratio of their molar solubilities i.e. $\\dfrac{S(\\text{A}_2\\text{X})}{S(\\text{MX})}$ = _____.\n(Round off to the Nearest Integer).",
+  "text": "At 25°C, 50 g of iron reacts with HCl to form $\\text{FeCl}_2$. The evolved hydrogen gas expands against a constant pressure of 1 bar. The work done by the gas during this expansion is _____ J. (Round off to the Nearest Integer)\n\n[Given : $R = 8.314\\ \\text{J mol}^{-1}\\ \\text{K}^{-1}$. Assume, hydrogen is an ideal gas]\n[Atomic mass of Fe is 55.85 u]",
   "options": [],
   "correctOptions": null,
-  "numericalAnswer": 50.0,
+  "numericalAnswer": 2218.0,
   "numericalTolerance": 0,
   "difficulty": "medium",
   "sourceExam": "JEE Main",
   "sourceYear": 2021,
-  "sourceDate": "2021-03-16 09:30",
-  "sourceShift": "Morning",
+  "sourceDate": "2021-03-16 14:30",
+  "sourceShift": "Evening",
   "sourceQuestionNumber": 28,
-  "sourceReference": "JEE Main 2021 official paper — 2021-03-16 Morning shift, Q.28 (original PDF)",
+  "sourceReference": "JEE Main 2021 official paper — 2021-03-16 Evening shift, Q.28 (original PDF)",
   "tags": [],
   "images": [],
   "solution": {
-   "keyConcept": "For a sparingly soluble salt, $K_{sp}$ is written from the dissociation stoichiometry: for $\\text{A}_2\\text{X}$, $K_{sp} = (2S)^2(S) = 4S^3$; for $\\text{MX}$, $K_{sp} = S^2$. Equal $K_{sp}$ does not mean equal molar solubility when the stoichiometries differ.",
+   "keyConcept": "A gas evolved in a reaction and expanding against a constant external pressure does boundary work $w = -P_{\\text{ext}}\\Delta V = -\\Delta n_g RT$ (with $\\Delta n_g = 1$ per mole of gas evolved); the work done BY the gas is the magnitude of this quantity.",
    "formulas": [
-    "\\text{A}_2\\text{X} \\rightleftharpoons 2\\text{A}^+ + \\text{X}^{2-}, \\quad K_{sp} = 4S_1^3",
-    "\\text{MX} \\rightleftharpoons \\text{M}^+ + \\text{X}^-, \\quad K_{sp} = S_2^2"
+    "w = -P_{\\text{ext}}\\Delta V = -\\Delta n_g RT",
+    "\\text{Fe} + 2\\text{HCl} \\rightarrow \\text{FeCl}_2 + \\text{H}_2"
    ],
-   "body": "Step 1 — Dissociation of $\\text{A}_2\\text{X}$: let its molar solubility be $S_1$.\n$$\\text{A}_2\\text{X} \\rightleftharpoons 2\\text{A}^+ + \\text{X}^{2-}$$\n$[\\text{A}^+] = 2S_1$, $[\\text{X}^{2-}] = S_1$\n$$K_{sp} = (2S_1)^2 (S_1) = 4S_1^3 = 4.0 \\times 10^{-12}$$\n$$S_1^3 = 1.0 \\times 10^{-12} \\Rightarrow S_1 = 10^{-4}\\ \\text{mol L}^{-1}$$\n\nStep 2 — Dissociation of $\\text{MX}$: let its molar solubility be $S_2$.\n$$\\text{MX} \\rightleftharpoons \\text{M}^+ + \\text{X}^-$$\n$[\\text{M}^+] = S_2$, $[\\text{X}^-] = S_2$\n$$K_{sp} = S_2^2 = 4.0 \\times 10^{-12} \\Rightarrow S_2 = 2 \\times 10^{-6}\\ \\text{mol L}^{-1}$$\n\nStep 3 — Ratio of the molar solubilities:\n$$\\frac{S(\\text{A}_2\\text{X})}{S(\\text{MX})} = \\frac{10^{-4}}{2 \\times 10^{-6}} = \\frac{100}{2} = 50$$\n\nHence the ratio of their molar solubilities is 50.",
-   "commonMistakes": "Writing $K_{sp} = S^3$ (forgetting the factor 4 from the squared $2S$ term) for $\\text{A}_2\\text{X}$, or forgetting that $[\\text{A}^+] = 2S_1$ because two ions are released per formula unit.",
+   "body": "Step 1 — Write the balanced equation for the reaction of iron with HCl :\n$$\\text{Fe}(s) + 2\\text{HCl}(aq) \\rightarrow \\text{FeCl}_2(aq) + \\text{H}_2(g)$$\nEach mole of Fe liberates 1 mole of $\\text{H}_2$ gas.\n\nStep 2 — Moles of iron reacting (atomic mass 55.85 u) :\n$$n_{\\text{Fe}} = \\frac{50}{55.85} = 0.8953\\ \\text{mol} \\Rightarrow n_{\\text{H}_2} = 0.8953\\ \\text{mol}$$\n\nStep 3 — The hydrogen gas expands against a constant external pressure of 1 bar at $T = 25^\\circ\\text{C} = 298$ K, so the work done on the system is\n$$w = -P_{\\text{ext}} \\times \\Delta V = -\\Delta n_g RT$$\nwith $\\Delta n_g = 1$ per mole of gas evolved.\n\nStep 4 — Work for 1 mol of gas :\n$$w = -1 \\times 8.314 \\times 298 = -2477.57\\ \\text{J}$$\n\nStep 5 — Work for $\\frac{50}{55.85}$ mol of gas :\n$$w = -8.314 \\times 298 \\times \\frac{50}{55.85} = -2218.06\\ \\text{J} \\approx -2218\\ \\text{J}$$\n\nStep 6 — The work done BY the gas during the expansion is the magnitude of this work :\n$$|w| = 2218\\ \\text{J}$$\nFinal answer : 2218",
+   "commonMistakes": "Forgetting to scale by the moles of iron ($50/55.85 = 0.895$ mol) and reporting the 1-mol value 2478 J, or entering $-2218$ — the work done by the gas is the positive magnitude 2218 J.",
    "alternativeMethod": null,
-   "verification": "$4S_1^3 = 4 \\times 10^{-12} \\Rightarrow S_1 = 10^{-4}$; $S_2^2 = 4 \\times 10^{-12} \\Rightarrow S_2 = 2 \\times 10^{-6}$; ratio $= 10^{-4}/(2 \\times 10^{-6}) = 50$ — matches the printed key 58.[50].",
+   "verification": "$8.314 \\times 298 \\times \\frac{50}{55.85} = 2218.06\\ \\text{J} \\rightarrow$ nearest integer 2218 — matches the printed key 59.[2218].",
    "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-03-16 Morning), Q.28"
+    "Printed official solution — JEE Main 2021 (2021-03-16 Evening), Q.28"
    ],
    "isAiGenerated": false
   }
  },
  {
-  "publicId": "PYQ21-0316-M-C-29",
+  "publicId": "PYQ21-0316-E-C-29",
   "subjectKey": "chemistry",
-  "chapterKey": "chemistry:p-block-elements",
+  "chapterKey": "chemistry:atomic-structure",
   "type": "numerical",
-  "text": "A certain element crystallises in a bcc lattice of unit cell edge length 27 Å. If the same element under the same conditions crystallises in the fcc lattice, the edge length of the unit cell in Å will be _______.\n(Round off to the Nearest Integer).\n[Assume each lattice point has a single atom]\n[Assume $\\sqrt{3} = 1.73$, $\\sqrt{2} = 1.41$]",
+  "text": "$[\\text{Ti}(\\text{H}_2\\text{O})_6]^{3+}$ absorbs light of wavelength 498 nm during a d–d transition. The octahedral splitting energy for the above complex is _____ $\\times 10^{-19}$ J. (Round off to the Nearest Integer).\n\n[Given : $h = 6.626 \\times 10^{-34}$ Js; $c = 3 \\times 10^{8}$ ms$^{-1}$]",
   "options": [],
   "correctOptions": null,
-  "numericalAnswer": 33.0,
+  "numericalAnswer": 4.0,
   "numericalTolerance": 0,
   "difficulty": "medium",
   "sourceExam": "JEE Main",
   "sourceYear": 2021,
-  "sourceDate": "2021-03-16 09:30",
-  "sourceShift": "Morning",
+  "sourceDate": "2021-03-16 14:30",
+  "sourceShift": "Evening",
   "sourceQuestionNumber": 29,
-  "sourceReference": "JEE Main 2021 official paper — 2021-03-16 Morning shift, Q.29 (original PDF)",
+  "sourceReference": "JEE Main 2021 official paper — 2021-03-16 Evening shift, Q.29 (original PDF)",
   "tags": [],
   "images": [],
   "solution": {
-   "keyConcept": "In a bcc unit cell the atoms touch along the body diagonal, $\\sqrt{3}\\,a = 4r$; in an fcc unit cell they touch along the face diagonal, $\\sqrt{2}\\,a = 4r$ (i.e. $a = 2\\sqrt{2}\\,r$). The same element under the same conditions has the same atomic radius $r$ in both lattices — only the edge length changes.",
+   "keyConcept": "In an octahedral complex the energy of the light absorbed in a d–d transition equals the crystal-field splitting : $\\Delta_0 = E = hc/\\lambda$.",
    "formulas": [
-    "\\sqrt{3}\\,a = 4r \\quad (\\text{BCC})",
-    "\\sqrt{2}\\,a = 4r \\ \\text{or}\\ a = 2\\sqrt{2}\\,r \\quad (\\text{FCC})"
+    "\\Delta_0 = \\frac{hc}{\\lambda}"
    ],
-   "body": "Step 1 — Radius of the atom from the bcc cell (edge $a = 27$ Å). In bcc, atoms touch along the body diagonal:\n$$\\sqrt{3}\\,a = 4r$$\n$$r = \\frac{\\sqrt{3}\\,a}{4} = \\frac{27\\sqrt{3}}{4} = \\frac{27 \\times 1.73}{4} = \\frac{46.71}{4} = 11.68\\ \\text{Å}$$\n\nStep 2 — Same element, same conditions, so the same radius $r = 11.68$ Å goes into the fcc cell, where atoms touch along the face diagonal:\n$$\\sqrt{2}\\,a = 4r \\Rightarrow a = 2\\sqrt{2}\\,r$$\n\nStep 3 — Edge length of the fcc unit cell:\n$$a = 2\\sqrt{2} \\times \\frac{27\\sqrt{3}}{4} = \\frac{27\\sqrt{6}}{2} = 2 \\times 1.41 \\times 11.68 = 32.9\\ \\text{Å} \\approx 33\\ \\text{Å}$$\n\nHence the edge length of the unit cell in the fcc lattice is 33 Å.",
-   "commonMistakes": "Using the bcc relation $\\sqrt{3}a = 4r$ for the fcc lattice as well, or assuming the edge length stays the same on changing the lattice — the atomic radius is fixed by the element, but the edge length differs between bcc and fcc.",
+   "body": "Step 1 — For a d–d transition, the photon energy absorbed equals the octahedral splitting energy of the complex :\n$$\\Delta_0 = E = \\frac{hc}{\\lambda}$$\n\nStep 2 — Convert the absorbed wavelength to SI units :\n$$\\lambda = 498\\ \\text{nm} = 498 \\times 10^{-9}\\ \\text{m}$$\n\nStep 3 — Substitute $h = 6.626 \\times 10^{-34}$ Js and $c = 3 \\times 10^{8}$ ms$^{-1}$ :\n$$\\Delta_0 = \\frac{6.626 \\times 10^{-34} \\times 3 \\times 10^{8}}{498 \\times 10^{-9}} = \\frac{1.9878 \\times 10^{-25}}{498 \\times 10^{-9}}$$\n\nStep 4 — Simplify :\n$$\\Delta_0 = 0.0399 \\times 10^{-17}\\ \\text{J} = 3.99 \\times 10^{-19}\\ \\text{J}$$\n\nStep 5 — Express in the form (integer) $\\times 10^{-19}$ J and round off to the nearest integer :\n$$\\Delta_0 \\approx 4 \\times 10^{-19}\\ \\text{J}$$\nFinal answer : 4",
+   "commonMistakes": "Forgetting to convert 498 nm into $498 \\times 10^{-9}$ m (which wrecks the power of ten), or truncating 3.99 to 3 instead of rounding it to the nearest integer 4.",
    "alternativeMethod": null,
-   "verification": "$r = 27 \\times 1.73/4 = 11.68$ Å; $a_{\\text{fcc}} = 2\\sqrt{2}\\,r = 2 \\times 1.41 \\times 11.68 \\approx 32.9 \\approx 33$ Å — matches the printed key 59.[33].",
+   "verification": "$\\frac{6.626 \\times 10^{-34} \\times 3 \\times 10^{8}}{498 \\times 10^{-9}} = 3.99 \\times 10^{-19}\\ \\text{J} \\approx 4 \\times 10^{-19}\\ \\text{J}$ — matches the printed key 60.[4].",
    "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-03-16 Morning), Q.29"
+    "Printed official solution — JEE Main 2021 (2021-03-16 Evening), Q.29"
    ],
    "isAiGenerated": false
   }
  },
  {
-  "publicId": "PYQ21-0316-M-C-30",
-  "subjectKey": "chemistry",
-  "chapterKey": "chemistry:p-block-elements",
-  "type": "numerical",
-  "text": "The decomposition of formic acid on gold surface follows first order kinetics. If the rate constant at 300 K is $1.0 \\times 10^{-3}$ s$^{-1}$ and the activation energy $E_a = 11.488$ kJ mol$^{-1}$, the rate constant at 200 K is _______ $\\times 10^{-5}$ s$^{-1}$.\n(Round off to the Nearest Integer). (Given : $R = 8.314$ J mol$^{-1}$ K$^{-1}$)",
-  "options": [],
-  "correctOptions": null,
-  "numericalAnswer": 10.0,
-  "numericalTolerance": 0,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-03-16 09:30",
-  "sourceShift": "Morning",
-  "sourceQuestionNumber": 30,
-  "sourceReference": "JEE Main 2021 official paper — 2021-03-16 Morning shift, Q.30 (original PDF)",
-  "tags": [],
-  "images": [],
-  "solution": {
-   "keyConcept": "Temperature dependence of a rate constant (Arrhenius equation in two-temperature form): $\\ln\\dfrac{K_2}{K_1} = \\dfrac{E_a}{R}\\left(\\dfrac{1}{T_1} - \\dfrac{1}{T_2}\\right)$. Here $E_a/R$ turns out to be a multiple of 600, so the ratio of the two rate constants is a round power of ten.",
-   "formulas": [
-    "\\ln\\frac{K_2}{K_1} = \\frac{E_a}{R}\\left(\\frac{1}{T_1} - \\frac{1}{T_2}\\right)"
-   ],
-   "body": "Step 1 — Given data: $T_1 = 300$ K, $K_{300} = 1.0 \\times 10^{-3}$ s$^{-1}$; $T_2 = 200$ K; $E_a = 11.488$ kJ mol$^{-1} = 11488$ J mol$^{-1}$; $R = 8.314$ J mol$^{-1}$ K$^{-1}$.\n\nStep 2 — Apply the two-temperature Arrhenius equation:\n$$\\ln\\frac{K_{300}}{K_{200}} = \\frac{E_a}{R}\\left(\\frac{1}{200} - \\frac{1}{300}\\right)$$\n\nStep 3 — Evaluate the temperature term:\n$$\\frac{1}{200} - \\frac{1}{300} = \\frac{100}{200 \\times 300} = \\frac{1}{600}$$\n\nStep 4 — Substitute the values:\n$$\\ln\\frac{K_{300}}{K_{200}} = \\frac{11.488 \\times 1000 \\times 100}{8.314 \\times 200 \\times 300} = \\frac{11488}{8.314 \\times 600} = \\frac{1381.7}{600} = 2.303$$\n\nStep 5 — Take the antilog:\n$$\\frac{K_{300}}{K_{200}} = e^{2.303} = 10^{1} = 10$$\n\nStep 6 — Rate constant at 200 K:\n$$K_{200} = \\frac{K_{300}}{10} = \\frac{10^{-3}}{10} = 10^{-4}\\ \\text{s}^{-1} = 10 \\times 10^{-5}\\ \\text{s}^{-1}$$\n\nHence the value in the blank is 10 (rate constant $= 10 \\times 10^{-5}$ s$^{-1}$).",
-   "commonMistakes": "Inserting an extra 2.303 factor (dividing by $2.303R$ instead of $R$ while still using natural log, or vice versa), which destroys the neat $e^{2.303} = 10$ result; also inverting the temperature difference so that $K_{200}$ comes out larger than $K_{300}$.",
-   "alternativeMethod": null,
-   "verification": "$\\frac{E_a}{R}\\left(\\frac{1}{200} - \\frac{1}{300}\\right) = \\frac{11488}{8.314 \\times 600} = 2.303 = \\ln 10 \\Rightarrow K_{200} = 10^{-3}/10 = 10 \\times 10^{-5}$ s$^{-1}$ — matches the printed key 60.[10].",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-03-16 Morning), Q.30"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0316-E-C-01",
-  "subjectKey": "chemistry",
-  "chapterKey": "chemistry:states-of-matter",
-  "type": "mcq_single",
-  "text": "The green house gas/es is (are) :\n(A) Carbon dioxide\n(B) Oxygen\n(C) Water vapour\n(D) Methane\nChoose the most appropriate answer from the options given below :",
-  "options": [
-   "and (C) only",
-   "only",
-   ", (C) and (D) only",
-   "and (B) only"
-  ],
-  "correctOptions": [
-   2
-  ],
-  "numericalAnswer": null,
-  "numericalTolerance": null,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-03-16 14:30",
-  "sourceShift": "Evening",
-  "sourceQuestionNumber": 1,
-  "sourceReference": "JEE Main 2021 official paper — 2021-03-16 Evening shift, Q.1 (original PDF)",
-  "tags": [],
-  "images": [],
-  "solution": {
-   "keyConcept": "A greenhouse gas must absorb outgoing infrared radiation, which requires a vibration that changes the dipole moment of the molecule. $\\text{CO}_2$, $\\text{H}_2\\text{O}$ vapour and $\\text{CH}_4$ have IR-active modes (bending/stretching), while homonuclear diatomics like $\\text{O}_2$ (and $\\text{N}_2$) are IR-inactive.",
-   "formulas": [],
-   "body": "Step 1 — Check each listed gas for greenhouse (IR-absorbing) behaviour:\n• (A) Carbon dioxide: absorbs strongly in the IR (asymmetric stretch / bending modes around 15 μm) → greenhouse gas.\n• (B) Oxygen: a homonuclear diatomic with no dipole moment change on vibration → does not absorb IR → NOT a greenhouse gas.\n• (C) Water vapour: strong IR absorber (rotational–vibrational bands) → greenhouse gas (the largest natural contributor).\n• (D) Methane: has IR-active C–H bending/stretching modes and is ~20–30 times more potent than $\\text{CO}_2$ → greenhouse gas.\n\nStep 2 — Thus the greenhouse gases among the given species are (A) $\\text{CO}_2$, (C) $\\text{H}_2\\text{O}$ vapour and (D) $\\text{CH}_4$; oxygen (B) is not.\n\nHence the correct choice is \"(A), (C) and (D) only\" $\\Rightarrow$ option (3).",
-   "commonMistakes": "Marking $\\text{O}_2$ as a greenhouse gas just because it is abundant in the atmosphere — greenhouse behaviour needs IR-active vibrations, which homonuclear diatomic molecules like $\\text{O}_2$ lack.",
-   "alternativeMethod": null,
-   "verification": "$\\text{CO}_2$, water vapour and $\\text{CH}_4$ are the classic greenhouse gases; $\\text{O}_2$ is not $\\Rightarrow$ (A), (C) and (D) only — matches the printed key 31.[3].",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-03-16 Evening), Q.1"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0316-E-C-02",
-  "subjectKey": "chemistry",
-  "chapterKey": "chemistry:states-of-matter",
-  "type": "mcq_single",
-  "text": "In the above reaction, the reagent \"A\" is :",
-  "options": [
-   "$\\text{NaBH}_4$, $\\text{H}_3\\text{O}^+$",
-   "$\\text{LiAlH}_4$",
-   "Alkaline $\\text{KMnO}_4$, $\\text{H}^+$",
-   "HCl, Zn-Hg"
-  ],
-  "correctOptions": [
-   2
-  ],
-  "numericalAnswer": null,
-  "numericalTolerance": null,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-03-16 14:30",
-  "sourceShift": "Evening",
-  "sourceQuestionNumber": 2,
-  "sourceReference": "JEE Main 2021 official paper — 2021-03-16 Evening shift, Q.2 (original PDF)",
-  "tags": [],
-  "images": [
-   {
-    "url": "/pyq/2021/PYQ21-0316-E-C-02-fq1.webp",
-    "altText": "Reactant structure of the reaction scheme: a benzene ring bearing a methoxy ($\\text{OCH}_3$) group and a methyl ($\\text{CH}_3$) group",
-    "kind": "question",
-    "isOriginalExamImage": true
-   },
-   {
-    "url": "/pyq/2021/PYQ21-0316-E-C-02-fq2.webp",
-    "altText": "Product structure of the reaction scheme: the corresponding benzene ring bearing the methoxy ($\\text{OCH}_3$) group and a carboxylic acid ($\\text{COOH}$) group in place of the meth",
-    "kind": "question",
-    "isOriginalExamImage": true
-   },
-   {
-    "url": "/pyq/2021/PYQ21-0316-E-C-02-fs1.webp",
-    "altText": "Reactant structure redrawn in the printed solution: benzene ring bearing methoxy ($\\text{OCH}_3$) and methyl ($\\text{CH}_3$) groups",
-    "kind": "solution",
-    "isOriginalExamImage": true
-   },
-   {
-    "url": "/pyq/2021/PYQ21-0316-E-C-02-fs2.webp",
-    "altText": "Product structure redrawn in the printed solution: benzene ring bearing methoxy ($\\text{OCH}_3$) and carboxylic acid ($\\text{COOH}$) groups, with \"Alkaline KMnO$_4$, H$^+$\" written",
-    "kind": "solution",
-    "isOriginalExamImage": true
-   }
-  ],
-  "solution": {
-   "keyConcept": "Hot alkaline $\\text{KMnO}_4$ followed by $\\text{H}^+$ (acid work-up) is a strong side-chain oxidant: it converts any alkyl group on an aromatic ring that has at least one benzylic hydrogen into a carboxylic acid (–COOH), while leaving an aryl methyl ether (–$\\text{OCH}_3$) intact.",
-   "formulas": [
-    "\\text{Ar–CH}_3 \\xrightarrow[\\text{H}^+]{\\text{Alkaline KMnO}_4} \\text{Ar–COOH}"
-   ],
-   "body": "Step 1 — Read the given scheme: the reactant is a methoxy-substituted aromatic compound carrying a methyl ($\\text{CH}_3$) group on the ring, and the product is the same ring system in which this methyl group has become a carboxylic acid ($\\text{COOH}$) while the methoxy ($\\text{OCH}_3$) group is retained.\n\nStep 2 — Identify the change: the benzylic carbon goes from oxidation state –3 (in $\\text{CH}_3$) to +3 (in $\\text{COOH}$), i.e. a 6-electron oxidation of the side chain. This requires a strong oxidising agent.\n\nStep 3 — Alkaline $\\text{KMnO}_4$ (hot), followed by $\\text{H}^+$, is the standard reagent for oxidising an alkyl side chain with a benzylic H to the carboxylic acid:\n$$\\text{Ar–CH}_3 \\xrightarrow[\\text{H}^+]{\\text{Alkaline KMnO}_4} \\text{Ar–COOH}$$\nAryl methyl ethers are not cleaved under these conditions, so the $\\text{OCH}_3$ group survives.\n\nStep 4 — The remaining options are reducing agents and cannot oxidise: $\\text{NaBH}_4$/$\\text{H}_3\\text{O}^+$ reduces aldehydes/ketones to alcohols; $\\text{LiAlH}_4$ reduces carbonyls (including acids) to alcohols; HCl/Zn–Hg is Clemmensen reduction (C=O → CH$_2$). None of them can convert $\\text{CH}_3$ to $\\text{COOH}$.\n\nHence the reagent \"A\" is Alkaline $\\text{KMnO}_4$, $\\text{H}^+$ $\\Rightarrow$ option (3).",
-   "commonMistakes": "Picking a reducing agent ($\\text{LiAlH}_4$ or HCl/Zn–Hg) for what is actually an oxidation, or avoiding $\\text{KMnO}_4$ because of the mistaken belief that it would oxidise or cleave the methoxy group.",
-   "alternativeMethod": null,
-   "verification": "$\\text{CH}_3 \\rightarrow \\text{COOH}$ is a 6-electron oxidation deliverable only by the strong oxidant alkaline $\\text{KMnO}_4$/$\\text{H}^+$ — matches the printed key 32.[3].",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-03-16 Evening), Q.2"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0316-E-C-03",
-  "subjectKey": "chemistry",
-  "chapterKey": "chemistry:p-block-elements",
-  "type": "mcq_single",
-  "text": "Which of the following reduction reaction CANNOT be carried out with coke ?",
-  "options": [
-   "$\\text{Al}_2\\text{O}_3 \\rightarrow \\text{Al}$",
-   "$\\text{ZnO} \\rightarrow \\text{Zn}$",
-   "$\\text{Fe}_2\\text{O}_3 \\rightarrow \\text{Fe}$",
-   "$\\text{Cu}_2\\text{O} \\rightarrow \\text{Cu}$"
-  ],
-  "correctOptions": [
-   0
-  ],
-  "numericalAnswer": null,
-  "numericalTolerance": null,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-03-16 14:30",
-  "sourceShift": "Evening",
-  "sourceQuestionNumber": 3,
-  "sourceReference": "JEE Main 2021 official paper — 2021-03-16 Evening shift, Q.3 (original PDF)",
-  "tags": [],
-  "images": [],
-  "solution": {
-   "keyConcept": "Carbon (coke) can reduce the oxides of moderately reactive metals (Zn, Fe, Cu) because their oxide lines cross the C → CO line in the Ellingham diagram at attainable temperatures. $\\text{Al}_2\\text{O}_3$ is far too stable — aluminium is extracted by electrolytic reduction of fused alumina (Hall–Héroult process).",
-   "formulas": [
-    "\\text{M}_x\\text{O}_y + y\\text{C} \\rightarrow x\\text{M} + y\\text{CO}"
-   ],
-   "body": "Step 1 — The reducing power of coke is limited: carbon reduces a metal oxide only if the free-energy line of the oxide lies above the C → CO line in the Ellingham diagram at a practically attainable temperature.\n\nStep 2 — $\\text{Al}_2\\text{O}_3$ is a very stable oxide (Al is near the top of the reactivity/electrochemical series); its Ellingham line lies below the carbon line, so carbon cannot reduce it:\n$$\\text{Al}_2\\text{O}_3 \\not\\rightarrow \\text{Al with coke}$$\nAluminium is obtained by electrolytic reduction of fused $\\text{Al}_2\\text{O}_3$ (in molten cryolite, Hall–Héroult process).\n\nStep 3 — Zn, Fe and Cu are below Al in the reactivity series:\n• $\\text{ZnO} + \\text{C} \\rightarrow \\text{Zn} + \\text{CO}$ (zinc smelting in a vertical retort/smelter),\n• $\\text{Fe}_2\\text{O}_3 + 3\\text{C} \\rightarrow 2\\text{Fe} + 3\\text{CO}$ (blast furnace),\n• $\\text{Cu}_2\\text{O} + \\text{C} \\rightarrow 2\\text{Cu} + \\text{CO}$ (copper extraction) — all feasible with coke.\n\nHence the reduction that CANNOT be carried out with coke is $\\text{Al}_2\\text{O}_3 \\rightarrow \\text{Al}$ $\\Rightarrow$ option (1).",
-   "commonMistakes": "Assuming coke can reduce every metal oxide — the highly reactive Al forms an exceptionally stable oxide whose reduction by carbon is thermodynamically unfavourable, so electrolysis is compulsory.",
-   "alternativeMethod": null,
-   "verification": "Zn, Fe and Cu oxides are routinely reduced with coke in metallurgy, while Al is produced only by electrolysis of fused $\\text{Al}_2\\text{O}_3$ — matches the printed key 33.[1].",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-03-16 Evening), Q.3"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0316-E-C-05",
-  "subjectKey": "chemistry",
-  "chapterKey": "chemistry:thermodynamics",
-  "type": "mcq_single",
-  "text": "Identify the reagent(s) 'A' and condition(s) for the reaction :",
-  "options": [
-   "A = HCl; Anhydrous $\\text{AlCl}_3$",
-   "A = HCl, $\\text{ZnCl}_2$",
-   "A = $\\text{Cl}_2$; UV light",
-   "A = $\\text{Cl}_2$; dark, Anhydrous $\\text{AlCl}_3$"
-  ],
-  "correctOptions": [
-   2
-  ],
-  "numericalAnswer": null,
-  "numericalTolerance": null,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-03-16 14:30",
-  "sourceShift": "Evening",
-  "sourceQuestionNumber": 5,
-  "sourceReference": "JEE Main 2021 official paper — 2021-03-16 Evening shift, Q.5 (original PDF)",
-  "tags": [],
-  "images": [
-   {
-    "url": "/pyq/2021/PYQ21-0316-E-C-05-fq1.webp",
-    "altText": "Reaction scheme: the given compound (an alkene) is converted, via the reagent/conditions marked 'A' on the arrow, into the product in which a chlorine atom (Cl) is substituted at t",
-    "kind": "question",
-    "isOriginalExamImage": true
-   },
-   {
-    "url": "/pyq/2021/PYQ21-0316-E-C-05-fs1.webp",
-    "altText": "Completed reaction scheme in the printed solution: the given alkene is converted to the allylic chloride, with Cl$_2$ and UV light written on the reaction arrow",
-    "kind": "solution",
-    "isOriginalExamImage": true
-   }
-  ],
-  "solution": {
-   "keyConcept": "Substitution at an allylic position proceeds by a free-radical mechanism: $\\text{Cl}_2$ under UV light ($h\\nu$) generates Cl$\\cdot$ radicals which abstract an allylic H, and the resonance-stabilised allylic radical then picks up Cl to give the allylic chloride with the C=C double bond retained.",
-   "formulas": [
-    "\\text{Alkene (allylic H)} \\xrightarrow[\\text{UV light}]{\\text{Cl}_2} \\text{allylic chloride}"
-   ],
-   "body": "Step 1 — Read the given reaction: in the product, a chlorine atom occupies the allylic position of the given compound (the carbon adjacent to the C=C double bond), while the double bond is retained. So the reaction is an allylic substitution, not an addition.\n\nStep 2 — Allylic substitution requires allylic free radicals, which are generated only photochemically. Under UV light:\n$$\\text{Cl}_2 \\xrightarrow{h\\nu} 2\\text{Cl}^{\\cdot}$$\nThe Cl$\\cdot$ radical abstracts an allylic hydrogen to give the resonance-stabilised allylic radical, which then takes a chlorine atom from another $\\text{Cl}_2$ molecule, regenerating Cl$\\cdot$ (chain reaction).\n\nStep 3 — Check the other conditions: HCl/anhydrous $\\text{AlCl}_3$ would give electrophilic substitution (Friedel–Crafts type), HCl/$\\text{ZnCl}_2$ (Lucas reagent) reacts with alcohols, and $\\text{Cl}_2$ in the dark with anhydrous $\\text{AlCl}_3$ gives electrophilic addition/attack on the electron-rich site — none of these produces selective allylic substitution.\n\nHence the reagent and conditions are A = $\\text{Cl}_2$; UV light $\\Rightarrow$ option (3).",
-   "commonMistakes": "Choosing $\\text{Cl}_2$ in the dark with anhydrous $\\text{AlCl}_3$ (option 4) — the Lewis acid in the dark leads to electrophilic (polar) chlorination/addition, whereas substitution at the allylic position specifically needs the free-radical conditions of $\\text{Cl}_2$ + UV light.",
-   "alternativeMethod": null,
-   "verification": "Free-radical allylic chlorination is brought about by $\\text{Cl}_2$ under UV light — option (3) — matches the printed key 35.[3].",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-03-16 Evening), Q.5"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0316-E-C-06",
+  "publicId": "PYQ21-0317-M-C-01",
   "subjectKey": "chemistry",
   "chapterKey": "chemistry:biomolecules",
   "type": "mcq_single",
-  "text": "The secondary structure of protein is stabilised by:",
+  "text": "With respect to drug-enzyme interaction, identify the wrong statement :",
   "options": [
-   "Peptide bond",
-   "glycosidic bond",
-   "Hydrogen bonding",
-   "van der Waals forces"
+   "Non-Competitive inhibitor binds to the allosteric site",
+   "Allosteric inhibitor changes the enzyme's active site",
+   "Allosteric inhibitor competes with the enzyme's active site",
+   "Competitive inhibitor binds to the enzyme's active site"
   ],
   "correctOptions": [
    2
@@ -1329,36 +381,84 @@
   "difficulty": "medium",
   "sourceExam": "JEE Main",
   "sourceYear": 2021,
-  "sourceDate": "2021-03-16 14:30",
-  "sourceShift": "Evening",
-  "sourceQuestionNumber": 6,
-  "sourceReference": "JEE Main 2021 official paper — 2021-03-16 Evening shift, Q.6 (original PDF)",
+  "sourceDate": "2021-03-17 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 1,
+  "sourceReference": "JEE Main 2021 official paper — 2021-03-17 Morning shift, Q.1 (original PDF)",
   "tags": [],
-  "images": [],
+  "images": [
+   {
+    "url": "/pyq/2021/PYQ21-0317-M-C-01-fs1.webp",
+    "altText": "Diagram of non-competitive inhibition printed with the solution: an inhibitor occupies the allosteric site of the enzyme, changing the shape of the active site so that the substrat",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
   "solution": {
-   "keyConcept": "The secondary structure of proteins ($\\alpha$-helix and $\\beta$-pleated sheet) is the conformation of the polypeptide backbone, held together by hydrogen bonds between the C=O and N–H groups of different peptide linkages.",
+   "keyConcept": "Allosteric (non-competitive) inhibitors bind to a site other than the active site (the allosteric site) and thereby change the shape of the active site so the substrate cannot recognise it; competitive inhibitors bind directly at the active site and compete with the substrate.",
    "formulas": [],
-   "body": "Step 1 — Recall the levels of protein structure:\n• Primary structure: the sequence of amino acids, joined by covalent peptide bonds.\n• Secondary structure: $\\alpha$-helix and $\\beta$-pleated sheet — the local conformation of the polypeptide chain.\n\nStep 2 — In the $\\alpha$-helix, the polypeptide chain coils into a right-handed helix because of intramolecular hydrogen bonding between the C=O group of one amino-acid residue and the N–H group of the fourth residue along the chain.\n\nStep 3 — In the $\\beta$-pleated sheet, neighbouring strands (of one or more chains) are held together by interchain hydrogen bonding between C=O and N–H groups of the peptide linkages.\n\nStep 4 — Glycosidic bonds join monosaccharides (polysaccharides), and van der Waals forces mainly help stabilise the tertiary/quaternary structure along with hydrophobic interactions, H-bonds and disulphide bridges. Peptide bonds fix the primary (covalent) structure, not the secondary folding.\n\nHence the secondary structure of protein is stabilised by hydrogen bonding $\\Rightarrow$ option (3).",
-   "commonMistakes": "Confusing primary with secondary structure — the peptide bond is the covalent linkage of the primary structure, while the secondary structure ($\\alpha$-helix/$\\beta$-sheet) is stabilised by hydrogen bonds between peptide backbone groups.",
+   "body": "Step 1 — Some drugs (inhibitors) do not bind to the enzyme's active site; they bind to a different site of the enzyme, called the allosteric site.\n\nStep 2 — Binding of an inhibitor at the allosteric site changes the shape of the active site in such a way that the substrate cannot recognise it. Such an inhibitor is known as a non-competitive inhibitor.\n\nStep 3 — Check each statement against these definitions :\n(1) Non-competitive inhibitor binds to the allosteric site — TRUE.\n(2) Allosteric inhibitor changes the enzyme's active site (its shape) — TRUE.\n(3) Allosteric inhibitor competes with the enzyme's active site — FALSE : an allosteric inhibitor does not compete for the active site at all; it binds at the allosteric site and only changes the active site's shape.\n(4) Competitive inhibitor binds to the enzyme's active site — TRUE (it competes with the substrate for the active site).\n\nStep 4 — The wrong statement is therefore (3) $\\Rightarrow$ option (3).",
+   "commonMistakes": "Confusing allosteric with competitive inhibition — an allosteric inhibitor never occupies or competes for the active site; only a competitive inhibitor does that.",
    "alternativeMethod": null,
-   "verification": "Both $\\alpha$-helix and $\\beta$-pleated sheet are stabilised by H-bonding between peptide –C=O and –N–H groups $\\Rightarrow$ option (3) — matches the printed key 36.[3].",
+   "verification": "Statement (3) contradicts the definition of allosteric (non-competitive) inhibition, so it is the wrong statement → option (3) — matches the printed key 31.[3].",
    "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-03-16 Evening), Q.6"
+    "Printed official solution — JEE Main 2021 (2021-03-17 Morning), Q.1"
    ],
    "isAiGenerated": false
   }
  },
  {
-  "publicId": "PYQ21-0316-E-C-07",
+  "publicId": "PYQ21-0317-M-C-04",
   "subjectKey": "chemistry",
   "chapterKey": "chemistry:states-of-matter",
   "type": "mcq_single",
-  "text": "Fex$_2$ and Fey$_3$ are known when x and y are :",
+  "text": "A central atom in a molecule has two lone pairs of electrons and forms three single bonds. The shape of this molecule is :",
   "options": [
-   "x = F, Cl, Br, I and y = F, Cl, Br",
-   "x = F, Cl, Br and y = F, Cl, Br, I",
-   "x = Cl, Br, I and y = F, Cl, Br, I",
-   "x = F, Cl, Br, I and y = F, Cl, Br, I"
+   "see-saw",
+   "planar triangular",
+   "T-shaped",
+   "trigonal pyramidal"
+  ],
+  "correctOptions": [
+   2
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2021,
+  "sourceDate": "2021-03-17 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 4,
+  "sourceReference": "JEE Main 2021 official paper — 2021-03-17 Morning shift, Q.4 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "VSEPR counting : 3 bond pairs + 2 lone pairs on the central atom (AX$_3$E$_2$) gives 5 electron domains $\\Rightarrow$ sp$^3$d hybridisation (trigonal bipyramidal domains); the lone pairs occupy equatorial positions, leaving a T-shaped molecule.",
+   "formulas": [
+    "\\text{Steric number} = (\\text{bond pairs}) + (\\text{lone pairs}) = 3 + 2 = 5 \\Rightarrow sp^3d"
+   ],
+   "body": "Step 1 — Count the electron domains on the central atom : three single bonds (3 bond pairs) + two lone pairs = 5 electron pairs, i.e. steric number 5 $\\Rightarrow$ sp$^3$d hybridisation, type AX$_3$E$_2$.\n\nStep 2 — Five electron domains arrange themselves in a trigonal bipyramidal geometry to minimise repulsion.\n\nStep 3 — In a trigonal bipyramid, lone pairs prefer the equatorial positions (they experience only two 90° interactions there instead of three at an axial position).\n\nStep 4 — With both equatorial positions occupied by lone pairs, the three bonded atoms take the two axial and the remaining equatorial positions, giving the molecule a T-shape.\n\nStep 5 — Hence the shape of the molecule is T-shaped (as in ClF$_3$, BrF$_3$) $\\Rightarrow$ option (3).",
+   "commonMistakes": "Miscounting the lone pairs and choosing see-saw (AX$_4$E, only one lone pair) or trigonal pyramidal (AX$_3$E); also forgetting that in a trigonal bipyramid the lone pairs always sit in equatorial positions.",
+   "alternativeMethod": null,
+   "verification": "AX$_3$E$_2$ (3 bond pairs + 2 lone pairs) $\\Rightarrow$ sp$^3$d hybridised, T-shaped — matches the printed key 34.[3].",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2021 (2021-03-17 Morning), Q.4"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ21-0317-M-C-05",
+  "subjectKey": "chemistry",
+  "chapterKey": "chemistry:states-of-matter",
+  "type": "mcq_single",
+  "text": "Given below are two statements :\n\nStatement I : Potassium permanganate on heating at 573 K forms potassium manganate.\nStatement II : Both potassium permanganate and potassium manganate are tetrahedral and paramagnetic in nature.\n\nIn the light of the above statements, choose the most appropriate answer from the options given below:",
+  "options": [
+   "Statement I is true but statement II is false",
+   "Both statement I and statement II are true",
+   "Statement I is false but statement II is true",
+   "Both statement I and statement II are false"
   ],
   "correctOptions": [
    0
@@ -1368,80 +468,93 @@
   "difficulty": "medium",
   "sourceExam": "JEE Main",
   "sourceYear": 2021,
-  "sourceDate": "2021-03-16 14:30",
-  "sourceShift": "Evening",
-  "sourceQuestionNumber": 7,
-  "sourceReference": "JEE Main 2021 official paper — 2021-03-16 Evening shift, Q.7 (original PDF)",
+  "sourceDate": "2021-03-17 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 5,
+  "sourceReference": "JEE Main 2021 official paper — 2021-03-17 Morning shift, Q.5 (original PDF)",
   "tags": [],
   "images": [],
   "solution": {
-   "keyConcept": "All four iron(II) halides (FeF$_2$, FeCl$_2$, FeBr$_2$, FeI$_2$) are known, but among the iron(III) halides only FeF$_3$, FeCl$_3$ and FeBr$_3$ exist — the oxidising Fe$^{3+}$ ion converts the strongly reducing I$^-$ to I$_2$, so FeI$_3$ is unstable and is not known.",
+   "keyConcept": "On heating at 573 K, $2\\text{KMnO}_4 \\rightarrow \\text{K}_2\\text{MnO}_4 + \\text{MnO}_2 + \\text{O}_2$; both the $\\text{MnO}_4^-$ and $\\text{MnO}_4^{2-}$ ions are tetrahedral, but KMnO$_4$ (Mn(VII), 3d$^0$) is diamagnetic while K$_2$MnO$_4$ (Mn(VI), 3d$^1$) is paramagnetic.",
    "formulas": [
-    "2\\text{FeI}_3 \\rightarrow 2\\text{FeI}_2 + \\text{I}_2",
-    "2\\text{Fe}^{3+} + 2\\text{I}^- \\rightarrow 2\\text{Fe}^{2+} + \\text{I}_2"
+    "2\\text{KMnO}_4 \\xrightarrow{573\\ \\text{K}} \\text{K}_2\\text{MnO}_4 + \\text{MnO}_2 + \\text{O}_2",
+    "\\text{KMnO}_4 : \\text{Mn}^{+7} = 3d^0 ;\\ \\text{K}_2\\text{MnO}_4 : \\text{Mn}^{+6} = 3d^1"
    ],
-   "body": "Step 1 — Iron(II) halides: the $\\text{Fe}^{2+}$ ion is not strong enough to oxidise any halide ion, so all four iron(II) halides are known and stable:\n$$\\text{FeF}_2,\\ \\text{FeCl}_2,\\ \\text{FeBr}_2,\\ \\text{FeI}_2 \\quad \\Rightarrow \\quad x = \\text{F, Cl, Br, I}$$\n\nStep 2 — Iron(III) halides: $\\text{Fe}^{3+}$ is a good oxidising agent while $\\text{I}^-$ is a strong reducing agent. Since $E^{\\circ}_{\\text{Fe}^{3+}/\\text{Fe}^{2+}} = +0.77\\ \\text{V} > E^{\\circ}_{\\text{I}_2/\\text{I}^-} = +0.54\\ \\text{V}$, the electron transfer is spontaneous:\n$$2\\text{Fe}^{3+} + 2\\text{I}^- \\rightarrow 2\\text{Fe}^{2+} + \\text{I}_2$$\n\nStep 3 — Because of this redox reaction the iodide of Fe(III) is unstable and decomposes:\n$$2\\text{FeI}_3 \\rightarrow 2\\text{FeI}_2 + \\text{I}_2 \\quad (\\text{unstable} \\rightarrow \\text{stable})$$\nHence only $\\text{FeF}_3$, $\\text{FeCl}_3$ and $\\text{FeBr}_3$ are known, i.e. $y = \\text{F, Cl, Br}$; the remaining halides of $\\text{Fe}^{2+}$ & $\\text{Fe}^{3+}$ are stable.\n\nStep 4 — Combining the two sets: $x = \\text{F, Cl, Br, I}$ and $y = \\text{F, Cl, Br}$, which corresponds to option (1).",
-   "commonMistakes": "Assuming all eight Fe(II)/Fe(III) halides exist — the oxidising $\\text{Fe}^{3+}$ ion oxidises $\\text{I}^-$ to $\\text{I}_2$ (itself being reduced to $\\text{Fe}^{2+}$), so $\\text{FeI}_3$ cannot be isolated.",
+   "body": "Step 1 — Statement I : potassium permanganate decomposes on heating at 573 K :\n$$2\\text{KMnO}_4 \\xrightarrow{573\\ \\text{K}} \\text{K}_2\\text{MnO}_4 + \\text{MnO}_2 + \\text{O}_2$$\nOne of the products is potassium manganate ($\\text{K}_2\\text{MnO}_4$), so Statement I is TRUE.\n\nStep 2 — Statement II (geometry) : both the manganate(VII) ion $\\text{MnO}_4^-$ (in KMnO$_4$) and the manganate(VI) ion $\\text{MnO}_4^{2-}$ (in K$_2$MnO$_4$) are tetrahedral, so this part of the statement is correct.\n\nStep 3 — Statement II (magnetism) : count the d electrons of Mn :\nIn KMnO$_4$, Mn is in the +7 oxidation state : [Ar]3d$^0$ — no unpaired electron — diamagnetic.\nIn K$_2$MnO$_4$, Mn is in the +6 oxidation state : [Ar]3d$^1$ — one unpaired electron — paramagnetic.\n\nStep 4 — Since KMnO$_4$ is diamagnetic, the claim that BOTH compounds are paramagnetic is FALSE — Statement II is false.\n\nStep 5 — Statement I is true but Statement II is false $\\Rightarrow$ option (1).",
+   "commonMistakes": "Assuming both intensely coloured manganate salts are paramagnetic — KMnO$_4$ contains d$^0$ Mn(VII) and is diamagnetic; only K$_2$MnO$_4$ with d$^1$ Mn(VI) is paramagnetic.",
    "alternativeMethod": null,
-   "verification": "FeI$_3$ is unstable ($2\\text{FeI}_3 \\rightarrow 2\\text{FeI}_2 + \\text{I}_2$) while all FeX$_2$ and FeF$_3$/FeCl$_3$/FeBr$_3$ are stable $\\Rightarrow$ x = F, Cl, Br, I and y = F, Cl, Br — option (1), matching the printed key 37.[1].",
+   "verification": "The 573 K decomposition gives K$_2$MnO$_4$ (I true) and KMnO$_4$ is diamagnetic (II false) → option (1) — matches the printed key 35.[1].",
    "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-03-16 Evening), Q.7"
+    "Printed official solution — JEE Main 2021 (2021-03-17 Morning), Q.5"
    ],
    "isAiGenerated": false
   }
  },
  {
-  "publicId": "PYQ21-0316-E-C-08",
+  "publicId": "PYQ21-0317-M-C-07",
   "subjectKey": "chemistry",
   "chapterKey": "chemistry:p-block-elements",
   "type": "mcq_single",
-  "text": "Which of the following polymer is used in the manufacture of wood laminates ?",
+  "text": "The above reaction requires which of the following reaction conditions ?",
   "options": [
-   "cis-poly isoprene",
-   "Melamine formaldehyde resin",
-   "Urea formaldehyde resin",
-   "Phenol and formaldehyde resin"
+   "573 K, Cu, 300 atm",
+   "623 K, Cu, 300 atm",
+   "573 K, 300 atm",
+   "623 K, 300 atm"
   ],
   "correctOptions": [
-   2
+   3
   ],
   "numericalAnswer": null,
   "numericalTolerance": null,
   "difficulty": "medium",
   "sourceExam": "JEE Main",
   "sourceYear": 2021,
-  "sourceDate": "2021-03-16 14:30",
-  "sourceShift": "Evening",
-  "sourceQuestionNumber": 8,
-  "sourceReference": "JEE Main 2021 official paper — 2021-03-16 Evening shift, Q.8 (original PDF)",
+  "sourceDate": "2021-03-17 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 7,
+  "sourceReference": "JEE Main 2021 official paper — 2021-03-17 Morning shift, Q.7 (original PDF)",
   "tags": [],
-  "images": [],
+  "images": [
+   {
+    "url": "/pyq/2021/PYQ21-0317-M-C-07-fq1.webp",
+    "altText": "Reactant side of the given reaction scheme: chlorobenzene (a benzene ring bearing a chlorine substituent, Cl) reacting with NaOH",
+    "kind": "question",
+    "isOriginalExamImage": true
+   },
+   {
+    "url": "/pyq/2021/PYQ21-0317-M-C-07-fq2.webp",
+    "altText": "Product of the given reaction scheme: sodium phenoxide (a benzene ring bearing an $\\text{O}^{-}\\text{Na}^{+}$ group)",
+    "kind": "question",
+    "isOriginalExamImage": true
+   }
+  ],
   "solution": {
-   "keyConcept": "Urea–formaldehyde (UF) resin is the condensation copolymer of urea and formaldehyde; its hard, adhesive nature makes it the polymer used in the manufacture of wood laminates.",
+   "keyConcept": "Dow process : chlorobenzene is fused with NaOH at 623 K under 300 atm pressure to give sodium phenoxide (which on acidification gives phenol); no catalyst is required.",
    "formulas": [
-    "\\text{NH}_2\\text{–CO–NH}_2 + \\text{HCHO} \\rightarrow \\text{urea–formaldehyde resin}"
+    "\\text{C}_6\\text{H}_5\\text{Cl} + 2\\text{NaOH} \\xrightarrow[300\\ \\text{atm}]{623\\ \\text{K}} \\text{C}_6\\text{H}_5\\text{O}^{-}\\text{Na}^{+} + \\text{NaCl} + \\text{H}_2\\text{O}"
    ],
-   "body": "Step 1 — Recall the typical applications of the four listed polymers :\n• cis-polyisoprene is natural rubber (tyres, rubber goods).\n• Melamine–formaldehyde resin : unbreakable crockery / dinnerware.\n• Phenol–formaldehyde resin (bakelite) : electrical switches, plugs, combs, phonograph records.\n• Urea–formaldehyde resin : wood laminates, plywood bonding.\n\nStep 2 — Urea–formaldehyde is formed by condensation polymerisation of urea $\\text{NH}_2\\text{–CO–NH}_2$ with formaldehyde $\\text{HCHO}$ :\n$$\\text{NH}_2\\text{–CO–NH}_2 + \\text{HCHO} \\longrightarrow \\text{urea–formaldehyde resin}$$\n\nStep 3 — Hence the polymer used in the manufacture of wood laminates is the urea formaldehyde resin, which is option (3).",
-   "commonMistakes": "Confusing the three formaldehyde condensation resins — melamine–formaldehyde (crockery), phenol–formaldehyde/bakelite (electrical switches) and urea–formaldehyde (wood laminates/plywood adhesive) — all three are thermosetting but their applications differ.",
+   "body": "Step 1 — Read the given scheme : chlorobenzene reacts with NaOH to give sodium phenoxide, and the question asks for the temperature and pressure this conversion requires.\n\nStep 2 — In chlorobenzene the C–Cl bond has partial double-bond character and the carbon bearing Cl is sp$^2$-hybridised, so nucleophilic substitution cannot occur under ordinary SN1/SN2 conditions — very harsh conditions are needed.\n\nStep 3 — This conversion is the Dow process : chlorobenzene is fused with NaOH at 623 K under 300 atm pressure (high temperature and high pressure, no catalyst) :\n$$\\text{C}_6\\text{H}_5\\text{Cl} + 2\\text{NaOH} \\xrightarrow[300\\ \\text{atm}]{623\\ \\text{K}} \\text{C}_6\\text{H}_5\\text{O}^{-}\\text{Na}^{+} + \\text{NaCl} + \\text{H}_2\\text{O}$$\n\nStep 4 — The sodium phenoxide so formed gives phenol on acidification.\n\nStep 5 — Comparing with the options : 623 K and 300 atm, without any Cu catalyst, corresponds to option (4).",
+   "commonMistakes": "Picking an option that includes a Cu catalyst, or mixing up 623 K with 573 K — the Dow process requires 623 K and 300 atm, with no catalyst.",
    "alternativeMethod": null,
-   "verification": "Urea–HCHO resin is the standard wood-laminate/plywood adhesive $\\Rightarrow$ option (3) — matches the printed key 38.[3].",
+   "verification": "Printed key conditions are Temperature = 623 K and Pressure = 300 atm → '623 K, 300 atm' = option (4) — matches the printed key 37.[4].",
    "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-03-16 Evening), Q.8"
+    "Printed official solution — JEE Main 2021 (2021-03-17 Morning), Q.7"
    ],
    "isAiGenerated": false
   }
  },
  {
-  "publicId": "PYQ21-0316-E-C-09",
+  "publicId": "PYQ21-0317-M-C-08",
   "subjectKey": "chemistry",
   "chapterKey": "chemistry:atomic-structure",
   "type": "mcq_single",
-  "text": "Statement I : Sodium hydride can be used as an oxidising agent.\nStatement II : The lone pair of electrons on nitrogen in pyridine makes it basic.\n\nChoose the CORRECT answer from the options given below :",
+  "text": "The absolute value of the electron gain enthalpy of halogens satisfies :",
   "options": [
-   "Both statement I and statement II are false",
-   "Statement I is true but statement II is false",
-   "Statement I is false but statement II is true",
-   "Both statement I and statement II are true"
+   "I > Br > Cl > F",
+   "Cl > Br > F > I",
+   "Cl > F > Br > I",
+   "F > Cl > Br > I"
   ],
   "correctOptions": [
    2
@@ -1451,213 +564,21 @@
   "difficulty": "medium",
   "sourceExam": "JEE Main",
   "sourceYear": 2021,
-  "sourceDate": "2021-03-16 14:30",
-  "sourceShift": "Evening",
-  "sourceQuestionNumber": 9,
-  "sourceReference": "JEE Main 2021 official paper — 2021-03-16 Evening shift, Q.9 (original PDF)",
-  "tags": [],
-  "images": [
-   {
-    "url": "/pyq/2021/PYQ21-0316-E-C-09-fs1.webp",
-    "altText": "Structure of pyridine shown in the printed solution, marking the nitrogen atom with its free lone pair of electrons",
-    "kind": "solution",
-    "isOriginalExamImage": true
-   }
-  ],
-  "solution": {
-   "keyConcept": "The hydride ion H$^-$ is an electron donor, so NaH is a reducing (not oxidising) agent; in pyridine the nitrogen lone pair lies in an sp$^2$ orbital outside the aromatic $\\pi$ sextet, so it is free for donation and pyridine is basic.",
-   "formulas": [
-    "\\text{NaH} \\rightarrow \\text{Na}^+ + \\text{H}^- \\quad (\\text{H}^- \\text{ is a reductant})",
-    "\\text{C}_5\\text{H}_5\\text{N} + \\text{H}^+ \\rightarrow \\text{C}_5\\text{H}_5\\text{NH}^+"
-   ],
-   "body": "Step 1 — Test Statement I : NaH is an ionic hydride containing the hydride ion $\\text{H}^-$. The hydride ion is an electron donor — a strong reducing agent — and sodium hydride is used as a reducing reagent (e.g. in organic synthesis), never as an oxidising agent :\n$$\\text{NaH} \\rightarrow \\text{Na}^+ + \\text{H}^-$$\nSo Statement I is false.\n\nStep 2 — Test Statement II : In pyridine ($\\text{C}_5\\text{H}_5\\text{N}$) the nitrogen is $sp^2$ hybridised and its lone pair occupies an $sp^2$ orbital lying in the plane of the ring. This lone pair is NOT part of the aromatic $\\pi$ sextet, so it is freely available to accept a proton :\n$$\\text{C}_5\\text{H}_5\\text{N} + \\text{H}^+ \\rightarrow \\text{C}_5\\text{H}_5\\text{NH}^+$$\nDue to the free electron pair on the N atom, pyridine is basic in nature. So Statement II is true.\n\nStep 3 — Statement I is false but statement II is true, which corresponds to option (3).",
-   "commonMistakes": "Two traps : (i) hydride $\\text{H}^-$ donates electrons, so NaH is a reducing agent and can never act as an oxidising agent ; (ii) confusing pyridine with pyrrole — in pyrrole the N lone pair is part of the aromatic sextet (making it non-basic), whereas in pyridine the lone pair is free, so pyridine is basic.",
-   "alternativeMethod": null,
-   "verification": "I false (NaH is a reducing reagent), II true (pyridine's N lone pair is free) $\\Rightarrow$ option (3) — matches the printed key 39.[3].",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-03-16 Evening), Q.9"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0316-E-C-11",
-  "subjectKey": "chemistry",
-  "chapterKey": "chemistry:polymers",
-  "type": "mcq_single",
-  "text": "The correct statements about $\\text{H}_2\\text{O}_2$ are :\n(A) used in the treatment of effluents.\n(B) used as both oxidising and reducing agents.\n(C) the two hydroxyl groups lie in the same plane.\n(D) miscible with water.\nChoose the correct answer from the options given below :",
-  "options": [
-   ", (B), (C) and (D)",
-   ", (B) and (D) only",
-   ", (C) and (D) only",
-   ", (C) and (D) only"
-  ],
-  "correctOptions": [
-   1
-  ],
-  "numericalAnswer": null,
-  "numericalTolerance": null,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-03-16 14:30",
-  "sourceShift": "Evening",
-  "sourceQuestionNumber": 11,
-  "sourceReference": "JEE Main 2021 official paper — 2021-03-16 Evening shift, Q.11 (original PDF)",
-  "tags": [],
-  "images": [
-   {
-    "url": "/pyq/2021/PYQ21-0316-E-C-11-fs1.webp",
-    "altText": "Open-book (non-planar) structure of H2O2 shown in the printed solution, with the two O–H bonds lying in different planes",
-    "kind": "solution",
-    "isOriginalExamImage": true
-   }
-  ],
-  "solution": {
-   "keyConcept": "Hydrogen peroxide is a clean ('green') oxidant used in effluent treatment; it acts both as an oxidising agent (reduced to water) and as a reducing agent (oxidised to oxygen); its molecule has a non-planar open-book structure and it is completely miscible with water through hydrogen bonding.",
-   "formulas": [
-    "\\text{H}_2\\text{O}_2 + 2\\text{H}^+ + 2e^- \\rightarrow 2\\text{H}_2\\text{O} \\quad (\\text{oxidising action})",
-    "\\text{H}_2\\text{O}_2 \\rightarrow \\text{O}_2 + 2\\text{H}^+ + 2e^- \\quad (\\text{reducing action})"
-   ],
-   "body": "Step 1 — Check (A) : $\\text{H}_2\\text{O}_2$ is a clean oxidant (its reduction product is only water), so it is used in the treatment of industrial effluents/sewage. (A) is TRUE.\n\nStep 2 — Check (B) : $\\text{H}_2\\text{O}_2$ acts as an oxidising agent in acidic medium (it is itself reduced to water) and as a reducing agent towards strong oxidants such as $\\text{KMnO}_4$ (it is itself oxidised to oxygen) :\n$$\\text{H}_2\\text{O}_2 + 2\\text{H}^+ + 2e^- \\rightarrow 2\\text{H}_2\\text{O} \\quad (\\text{as O.A.})$$\n$$\\text{H}_2\\text{O}_2 \\rightarrow \\text{O}_2 + 2\\text{H}^+ + 2e^- \\quad (\\text{as R.A.})$$\nSo it is used as both an oxidising and a reducing agent. (B) is TRUE.\n\nStep 3 — Check (C) : $\\text{H}_2\\text{O}_2$ has an open-book (skew) structure — the two O–H bonds lie in different planes (gas-phase dihedral angle $\\approx 111.5^{\\circ}$), so the molecule is NOT planar. Hence the two hydroxyl groups do NOT lie in the same plane. (C) is FALSE.\n\nStep 4 — Check (D) : $\\text{H}_2\\text{O}_2$ is miscible with water in all proportions due to hydrogen bonding. (D) is TRUE.\n\nStep 5 — The correct statements are (A), (B) and (D) only, which corresponds to option (2).",
-   "commonMistakes": "Assuming $\\text{H}_2\\text{O}_2$ is planar (its two –OH groups actually lie in different planes — the open-book structure), and forgetting its dual redox behaviour : it oxidises (going to $\\text{H}_2\\text{O}$) as well as reduces (going to $\\text{O}_2$).",
-   "alternativeMethod": null,
-   "verification": "(A), (B), (D) are true while (C) is false (non-planar open-book structure) $\\Rightarrow$ option (2) — matches the printed key 41.[2].",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-03-16 Evening), Q.11"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0316-E-C-12",
-  "subjectKey": "chemistry",
-  "chapterKey": "chemistry:amines",
-  "type": "mcq_single",
-  "text": "Ammonolysis of alkyl halides followed by the treatment with NaOH solution can be used to prepare primary, secondary and tertiary amines. The purpose of NaOH in the reaction is :",
-  "options": [
-   "to remove basic impurities",
-   "to activate $\\text{NH}_3$ used in the reaction",
-   "to remove acidic impurities",
-   "to increase the reactivity of alkyl halide"
-  ],
-  "correctOptions": [
-   2
-  ],
-  "numericalAnswer": null,
-  "numericalTolerance": null,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-03-16 14:30",
-  "sourceShift": "Evening",
-  "sourceQuestionNumber": 12,
-  "sourceReference": "JEE Main 2021 official paper — 2021-03-16 Evening shift, Q.12 (original PDF)",
-  "tags": [],
-  "images": [
-   {
-    "url": "/pyq/2021/PYQ21-0316-E-C-12-fs1.webp",
-    "altText": "Printed reaction scheme showing ammonolysis of R–X with NH3 followed by NaOH treatment, giving the 1°, 2° and 3° amines step by step",
-    "kind": "solution",
-    "isOriginalExamImage": true
-   }
-  ],
-  "solution": {
-   "keyConcept": "Ammonolysis of R–X with ammonia gives alkylammonium halide salts, and further alkylation takes the amine from 1° to 2° to 3°; NaOH neutralises the acidic species (ammonium halide salt / HX) formed and liberates the free amine at every step.",
-   "formulas": [
-    "\\text{R–X} + \\text{NH}_3 \\rightarrow [\\text{R–NH}_3]^+\\text{X}^-",
-    "[\\text{R–NH}_3]^+\\text{X}^- + \\text{NaOH} \\rightarrow \\text{R–NH}_2 + \\text{NaX} + \\text{H}_2\\text{O}"
-   ],
-   "body": "Step 1 — Ammonolysis : the alkyl halide is attacked by ammonia and an alkylammonium halide salt is formed :\n$$\\text{R–X} + \\text{NH}_3 \\rightarrow [\\text{R–NH}_3]^+\\text{X}^- \\quad (\\text{alkyl halide})$$\n\nStep 2 — The alkylammonium salt is an acidic (ammonium) species; treatment with NaOH neutralises it and liberates the free primary amine :\n$$[\\text{R–NH}_3]^+\\text{X}^- + \\text{NaOH} \\rightarrow \\text{R–NH}_2 + \\text{NaX} + \\text{H}_2\\text{O} \\quad (1^{\\circ}\\ \\text{amine})$$\n\nStep 3 — The 1° amine formed is more nucleophilic than ammonia, so it reacts with more of the alkyl halide; NaOH again removes the acid and liberates the free 2° amine :\n$$\\text{R–NH}_2 + \\text{R–X} \\rightarrow [\\text{R–NH}_2\\text{–R}]^+\\text{X}^- \\xrightarrow{\\text{NaOH}} \\text{R–NH–R} + \\text{NaX} + \\text{H}_2\\text{O} \\quad (2^{\\circ}\\ \\text{amine})$$\n\nStep 4 — One more alkylation followed by NaOH gives the tertiary amine :\n$$\\text{R–NH–R} + \\text{R–X} \\rightarrow [\\text{R}_3\\text{NH}]^+\\text{X}^- \\xrightarrow{\\text{NaOH}} \\text{R}_3\\text{N} + \\text{NaX} + \\text{H}_2\\text{O} \\quad (3^{\\circ}\\ \\text{amine})$$\n\nStep 5 — In every step an acidic species (the alkylammonium halide salt / HX) is generated; NaOH neutralises and removes these acidic impurities, releasing the free amine. Hence the purpose of NaOH is to remove acidic impurities — option (3).",
-   "commonMistakes": "Thinking that NaOH 'activates' ammonia or the alkyl halide — NaOH plays no part in the substitution step itself; it only mops up the acid (ammonium salt / HX), converting it into NaX + water and liberating the free amine.",
-   "alternativeMethod": null,
-   "verification": "NaOH + ammonium salt $\\rightarrow$ free amine + NaX + $\\text{H}_2\\text{O}$ (acid removed) $\\Rightarrow$ 'to remove acidic impurities' = option (3) — matches the printed key 42.[3].",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-03-16 Evening), Q.12"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0316-E-C-14",
-  "subjectKey": "chemistry",
-  "chapterKey": "chemistry:p-block-elements",
-  "type": "mcq_single",
-  "text": "Which of the following is least basic ?",
-  "options": [
-   "$(\\text{CH}_3\\text{CO})\\text{NHC}_2\\text{H}_5$",
-   "$(\\text{C}_2\\text{H}_5)_3\\text{N}$",
-   "$(\\text{CH}_3\\text{CO})_2\\text{NH}$",
-   "$(\\text{C}_2\\text{H}_5)_2\\text{NH}$"
-  ],
-  "correctOptions": [
-   2
-  ],
-  "numericalAnswer": null,
-  "numericalTolerance": null,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-03-16 14:30",
-  "sourceShift": "Evening",
-  "sourceQuestionNumber": 14,
-  "sourceReference": "JEE Main 2021 official paper — 2021-03-16 Evening shift, Q.14 (original PDF)",
+  "sourceDate": "2021-03-17 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 8,
+  "sourceReference": "JEE Main 2021 official paper — 2021-03-17 Morning shift, Q.8 (original PDF)",
   "tags": [],
   "images": [],
   "solution": {
-   "keyConcept": "Basicity of a nitrogen base depends on the availability of the lone pair (L.P.) on nitrogen: a localised lone pair (alkylamines) is fully available, whereas a lone pair delocalised into a neighbouring C=O (amide resonance) is poorly available. In diacetamide the single lone pair is delocalised into TWO carbonyl groups, making it the least basic.",
-   "formulas": [
-    "\\text{CH}_3\\text{CONHC}_2\\text{H}_5 \\quad (\\text{L.P. delocalised into one } \\text{C}=\\text{O})",
-    "(\\text{CH}_3\\text{CO})_2\\text{NH} \\quad (\\text{L.P. delocalised into two } \\text{C}=\\text{O})"
-   ],
-   "body": "Step 1 — Basicity depends on how freely the lone pair on nitrogen can accept a proton. In aliphatic amines the lone pair is localised, so they are strongly basic; if the lone pair is delocalised by conjugation with a carbonyl group (amide resonance), it is much less available.\n\nStep 2 — Compound (2), $(\\text{C}_2\\text{H}_5)_3\\text{N}$ (triethylamine), and compound (4), $(\\text{C}_2\\text{H}_5)_2\\text{NH}$ (diethylamine), are aliphatic amines : the lone pair on nitrogen is localised $\\Rightarrow$ both are strongly basic.\n\nStep 3 — Compound (1), $(\\text{CH}_3\\text{CO})\\text{NHC}_2\\text{H}_5$ ($N$-ethylacetamide), is an amide : the nitrogen lone pair is delocalised into ONE carbonyl group by $p\\pi$–$p\\pi$ conjugation, so it is only weakly basic.\n\nStep 4 — Compound (3), $(\\text{CH}_3\\text{CO})_2\\text{NH}$ (diacetamide), has its single nitrogen lone pair delocalised into BOTH adjacent carbonyl groups simultaneously. The lone pair is the least available for protonation $\\Rightarrow$ it is the least basic.\n\nStep 5 — Basicity order : $(3) < (1) \\ll (4) \\approx (2)$. The least basic compound is $(\\text{CH}_3\\text{CO})_2\\text{NH}$ — option (3).",
-   "commonMistakes": "Picking the tertiary amine as 'least basic' on the grounds of steric hindrance — availability of the lone pair (not the degree of substitution) is the deciding factor here; an amide whose lone pair is delocalised into two carbonyl groups is far less basic than any alkylamine.",
+   "keyConcept": "Among halogens the absolute electron gain enthalpy order is Cl > F > Br > I ; fluorine is anomalous because its compact 2p subshell causes strong inter-electronic repulsion for the incoming electron.",
+   "formulas": [],
+   "body": "Step 1 — Electron gain enthalpy (energy released on adding an electron to the gaseous atom) generally becomes more negative — larger in absolute value — from the bottom to the top of the halogen group.\n\nStep 2 — Fluorine is the exception : its 2p subshell is very small and compact, so the incoming electron suffers strong electron–electron repulsion. Hence the absolute electron gain enthalpy of F is LESS than that of chlorine, whose larger 3p orbitals accommodate the extra electron more easily.\n\nStep 3 — Down the group after Cl, atomic size increases and the nucleus holds the added electron less strongly, so the absolute value decreases in the order Br > I.\n\nStep 4 — Combining these facts, the order of the absolute value of the electron gain enthalpy of the halogens is\n$$\\text{Cl} > \\text{F} > \\text{Br} > \\text{I}$$\nwhich corresponds to option (3).",
+   "commonMistakes": "Choosing F > Cl > Br > I on the grounds that fluorine is the most electronegative element — the small, compact size of F makes its electron gain enthalpy less negative than that of chlorine.",
    "alternativeMethod": null,
-   "verification": "In $(\\text{CH}_3\\text{CO})_2\\text{NH}$ the N lone pair is delocalised into both –C(=O)– groups $\\Rightarrow$ least basic $\\Rightarrow$ option (3) — matches the printed key 44.[3].",
+   "verification": "The order Cl > F > Br > I is option (3) — matches the printed key 38.[3].",
    "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-03-16 Evening), Q.14"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0316-E-C-16",
-  "subjectKey": "chemistry",
-  "chapterKey": "chemistry:p-block-elements",
-  "type": "mcq_single",
-  "text": "Match List-I with List-II :\n\n| List-I (Test/Reagents/Observation(s)) | List-II (Species detected) |\n|---|---|\n| (a) Lassaigne's Test | (i) Carbon |\n| (b) Cu(II) oxide | (ii) Sulphur |\n| (c) Silver nitrate | (iii) N, S, P, and halogen |\n| (d) The sodium fusion extract gives black precipitate with acetic acid and lead acetate | (iv) Halogen specifically |\n\nThe correct match is :",
-  "options": [
-   "(a)-(iii), (b)-(i), (c)-(ii), (d)-(iv)",
-   "(a)-(i), (b)-(iv), (c)-(iii), (d)-(ii)",
-   "(a)-(iii), (b)-(i), (c)-(iv), (d)-(ii)",
-   "(a)-(i), (b)-(ii), (c)-(iv), (d)-(iii)"
-  ],
-  "correctOptions": [
-   2
-  ],
-  "numericalAnswer": null,
-  "numericalTolerance": null,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-03-16 14:30",
-  "sourceShift": "Evening",
-  "sourceQuestionNumber": 16,
-  "sourceReference": "JEE Main 2021 official paper — 2021-03-16 Evening shift, Q.16 (original PDF)",
-  "tags": [],
-  "images": [],
-  "solution": {
-   "keyConcept": "Lassaigne's sodium fusion test is used to detect N, S, P and halogens in an organic compound; heating with Cu(II) oxide oxidises carbon to CO$_2$ (carbon detection); AgNO$_3$ specifically identifies halide ions (AgCl/AgBr/AgI); a black PbS precipitate with acetic acid + lead acetate confirms sulphur.",
-   "formulas": [
-    "\\text{Na}_2\\text{S} + (\\text{CH}_3\\text{COO})_2\\text{Pb} \\rightarrow \\text{PbS}\\downarrow (\\text{black}) + 2\\text{CH}_3\\text{COONa}",
-    "\\text{Ag}^+ + \\text{X}^- \\rightarrow \\text{AgX}\\downarrow \\quad (\\text{Cl: white, Br: pale yellow, I: yellow})"
-   ],
-   "body": "Step 1 — (a) Lassaigne's test : the compound is fused with sodium and the sodium fusion extract is tested for the extra elements — nitrogen, sulphur, phosphorus and halogens. So (a) matches (iii).\n\nStep 2 — (b) Cu(II) oxide : on heating an organic compound with CuO, its carbon is oxidised to CO$_2$ (which turns lime water milky), so CuO is used to detect carbon. So (b) matches (i).\n\nStep 3 — (c) Silver nitrate : adding AgNO$_3$ to the sodium fusion extract gives characteristic precipitates of AgCl (white), AgBr (pale yellow) or AgI (yellow), so AgNO$_3$ detects halogen specifically. So (c) matches (iv).\n\nStep 4 — (d) Black precipitate with acetic acid and lead acetate : the sodium fusion extract of a sulphur-containing compound contains Na$_2$S, which gives black PbS with lead acetate in acetic acid :\n$$\\text{Na}_2\\text{S} + (\\text{CH}_3\\text{COO})_2\\text{Pb} \\rightarrow \\text{PbS}\\downarrow (\\text{black}) + 2\\text{CH}_3\\text{COONa}$$\nSo this observation detects sulphur : (d) matches (ii).\n\nStep 5 — The correct match is (a)-(iii), (b)-(i), (c)-(iv), (d)-(ii), which corresponds to option (3).",
-   "commonMistakes": "Swapping (b) and (c) — CuO detects carbon (CO$_2$ evolution) while AgNO$_3$ is the halogen-specific test; also remember that the black PbS precipitate (with acetic acid + lead acetate) is the confirmatory test for sulphur in the sodium fusion extract.",
-   "alternativeMethod": null,
-   "verification": "(a)-(iii), (b)-(i), (c)-(iv), (d)-(ii) $\\Rightarrow$ option (3) — matches the printed key 46.[3].",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-03-16 Evening), Q.16"
+    "Printed official solution — JEE Main 2021 (2021-03-17 Morning), Q.8"
    ],
    "isAiGenerated": false
   }

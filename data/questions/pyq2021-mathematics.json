@@ -1,424 +1,359 @@
 [
  {
-  "publicId": "PYQ21-0224-M-M-01",
+  "publicId": "PYQ21-0224-M-M-21",
   "subjectKey": "mathematics",
   "chapterKey": "mathematics:mathematical-reasoning",
-  "type": "mcq_single",
-  "text": "The statement among the following that is a tautology is :",
-  "options": [
-   "$A \\vee (A \\wedge B)$",
-   "$A \\wedge (A \\vee B)$",
-   "$B \\to [A \\wedge (A \\to B)]$",
-   "$[A \\wedge (A \\to B)] \\to B$"
-  ],
-  "correctOptions": [
-   3
-  ],
-  "numericalAnswer": null,
-  "numericalTolerance": null,
+  "type": "numerical",
+  "text": "If the least and the largest real values of $\\alpha$, for which the equation $z + \\alpha|z - 1| + 2i = 0$ ($z \\in \\mathbb{C}$ and $i = \\sqrt{-1}$) has a solution, are $p$ and $q$ respectively; then $4(p^{2} + q^{2})$ is equal to ______.",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 10.0,
+  "numericalTolerance": 0,
   "difficulty": "medium",
   "sourceExam": "JEE Main",
   "sourceYear": 2021,
   "sourceDate": "2021-02-24 09:30",
   "sourceShift": "Morning",
-  "sourceQuestionNumber": 1,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Morning shift, Q.1 (original PDF)",
+  "sourceQuestionNumber": 21,
+  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Morning shift, Q.21 (original PDF)",
   "tags": [],
   "images": [],
   "solution": {
-   "keyConcept": "A tautology is a compound statement that is true for every truth assignment. The key equivalences are $P \\to Q \\equiv \\sim P \\vee Q$ and the distributive law $A \\wedge (B \\vee C) \\equiv (A \\wedge B) \\vee (A \\wedge C)$.",
+   "keyConcept": "A complex equation equals zero only when real and imaginary parts vanish separately; the condition on $\\alpha$ then reduces to the range of $\\alpha^{2} = x^{2}/(x^{2}-2x+5)$, obtained by maximizing this rational function.",
    "formulas": [
-    "P \\to Q \\equiv \\sim P \\vee Q",
-    "A \\wedge (\\sim A \\vee B) \\equiv (A \\wedge \\sim A) \\vee (A \\wedge B)",
-    "\\sim (A \\wedge B) \\equiv \\sim A \\vee \\sim B"
+    "|x + iy - 1| = \\sqrt{(x-1)^{2} + y^{2}}",
+    "\\alpha^{2} = \\frac{x^{2}}{x^{2} - 2x + 5}",
+    "0 \\leq \\frac{x^{2}}{x^{2}-2x+5} \\leq \\frac{5}{4}"
    ],
-   "body": "Test option (4): $S = [A \\wedge (A \\to B)] \\to B$.\nReplace the inner implication $A \\to B$ by $\\sim A \\vee B$:\n$$S = (A \\wedge (\\sim A \\vee B)) \\to B$$\nDistribute $A$ over the bracket:\n$$S = ((A \\wedge \\sim A) \\vee (A \\wedge B)) \\to B$$\nSince $A \\wedge \\sim A = F$, the bracket reduces to $A \\wedge B$:\n$$S = (A \\wedge B) \\to B$$\nConvert the remaining implication and apply De Morgan's law:\n$$S = \\sim (A \\wedge B) \\vee B = (\\sim A \\vee \\sim B) \\vee B$$\nThe last two terms give $\\sim B \\vee B = T$, hence\n$$S = \\sim A \\vee T = T$$\nSo $S$ is true for every truth assignment, i.e. $[A \\wedge (A \\to B)] \\to B$ is a tautology.\nBy contrast, option (1) $A \\vee (A \\wedge B)$ and option (2) $A \\wedge (A \\vee B)$ are each equivalent to $A$ and fail when $A = F$; option (3) $B \\to [A \\wedge (A \\to B)]$ fails for $A = F, B = T$.\nHence the correct option is (4).",
-   "commonMistakes": "Checking only one or two rows of the truth table and accepting a contingency as a tautology; options (1) and (2) both simplify to $A$ itself and are false whenever $A$ is false.",
+   "body": "Put $z = x + iy$ ($x, y \\in \\mathbb{R}$) in $z + \\alpha|z - 1| + 2i = 0$:\n$$x + iy + \\alpha|x + iy - 1| + 2i = 0$$\n$$\\Rightarrow x + \\alpha\\sqrt{(x-1)^{2} + y^{2}} + i(y + 2) = 0 + 0i$$\nEquating real and imaginary parts to zero:\n$$y + 2 = 0 \\Rightarrow y = -2$$\n$$x + \\alpha\\sqrt{(x-1)^{2} + y^{2}} = 0 \\Rightarrow \\alpha = \\frac{-x}{\\sqrt{(x-1)^{2} + 4}} = \\frac{-x}{\\sqrt{x^{2} - 2x + 5}}$$\n$$\\therefore \\alpha^{2} = \\frac{x^{2}}{x^{2} - 2x + 5}$$\nFor the range of $f(x) = \\dfrac{x^{2}}{x^{2}-2x+5}$:\n$$f'(x) = \\frac{2x(x^{2}-2x+5) - x^{2}(2x-2)}{(x^{2}-2x+5)^{2}} = \\frac{2x(5-x)}{(x^{2}-2x+5)^{2}}$$\nso the minimum is $f(0) = 0$ and the maximum is at $x = 5$:\n$$f(5) = \\frac{25}{25 - 10 + 5} = \\frac{25}{20} = \\frac{5}{4}$$\nHence\n$$0 \\leq \\alpha^{2} \\leq \\frac{5}{4} \\Rightarrow -\\frac{\\sqrt{5}}{2} \\leq \\alpha \\leq \\frac{\\sqrt{5}}{2}$$\nThe least value is $p = -\\dfrac{\\sqrt{5}}{2}$ and the largest value is $q = \\dfrac{\\sqrt{5}}{2}$, so\n$$4(p^{2} + q^{2}) = 4\\left(\\frac{5}{4} + \\frac{5}{4}\\right) = 4 \\times \\frac{10}{4} = 10$$\nThus $4(p^{2} + q^{2}) = 10$.",
+   "commonMistakes": "Writing $|z-1|$ as $|x-1|$ (forgetting the $y$-part of the modulus), or trying to read the range of $\\alpha$ from one sign of $x$ alone — after squaring, $\\alpha^{2}$ ranges over $[0, 5/4]$, giving $\\alpha \\in [-\\sqrt{5}/2, \\sqrt{5}/2]$.",
    "alternativeMethod": null,
-   "verification": "For $A = F, B = F$: $(F \\wedge (F \\to F)) \\to F = (F \\wedge T) \\to F = F \\to F = T$; all four rows of the truth table give $T$, confirming the printed key (4).",
+   "verification": "$4\\left(\\frac{5}{4}+\\frac{5}{4}\\right) = 10$; and $\\alpha = -\\frac{\\sqrt{5}}{2}$ is attained at $z = 5-2i$: $|z-1| = |4-2i| = 2\\sqrt{5}$, so $z + \\alpha|z-1| + 2i = 5-2i - 5 + 2i = 0$ — matches the printed answer 10.",
    "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-24 Morning), Q.1"
+    "Printed official solution — JEE Main 2021 (2021-02-24 Morning), Q.21"
    ],
    "isAiGenerated": false
   }
  },
  {
-  "publicId": "PYQ21-0224-M-M-02",
+  "publicId": "PYQ21-0224-M-M-22",
   "subjectKey": "mathematics",
-  "chapterKey": "mathematics:sequences-series",
-  "type": "mcq_single",
-  "text": "A man is walking on a straight line. The arithmetic mean of the reciprocals of the intercepts of this line on the coordinate axes is $\\frac{1}{4}$. Three stones A, B and C are placed at the points $(1, 1)$, $(2, 2)$ and $(4, 4)$ respectively. Then which of these stones is / are on the path of the man?",
-  "options": [
-   "A only",
-   "C only",
-   "All the three",
-   "B only"
-  ],
-  "correctOptions": [
-   3
-  ],
-  "numericalAnswer": null,
-  "numericalTolerance": null,
+  "chapterKey": "mathematics:sets-relations-functions",
+  "type": "numerical",
+  "text": "If $\\int_{-a}^{a}(|x| + |x - 2|)\\,dx = 22$, $(a > 2)$ and $[x]$ denotes the greatest integer $\\leq x$, then $\\int_{-a}^{a}(x - [x])\\,dx$ is equal to ______.",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 3.0,
+  "numericalTolerance": 0,
   "difficulty": "medium",
   "sourceExam": "JEE Main",
   "sourceYear": 2021,
   "sourceDate": "2021-02-24 09:30",
   "sourceShift": "Morning",
-  "sourceQuestionNumber": 2,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Morning shift, Q.2 (original PDF)",
+  "sourceQuestionNumber": 22,
+  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Morning shift, Q.22 (original PDF)",
   "tags": [],
   "images": [],
   "solution": {
-   "keyConcept": "For the line $y = mx + c$ the x-intercept is $-c/m$ and the y-intercept is $c$. A condition on the reciprocals of the intercepts fixes $c$ in terms of $m$; rewriting the line as $(y - 2) - m(x - 2) = 0$ exhibits a fixed point $(2, 2)$ through which every such line passes.",
+   "keyConcept": "Split $|x| + |x-2|$ at its break points $0$ and $2$ to determine $a$; then use odd symmetry for $\\int x\\,dx$ and unit-interval sums of the floor function for $\\int [x]\\,dx$.",
    "formulas": [
-    "y = mx + c",
-    "\\text{x-intercept} = -\\frac{c}{m}, \\quad \\text{y-intercept} = c",
-    "y - y_0 = m(x - x_0)"
+    "\\int_{-a}^{0}(2-2x)\\,dx + \\int_{0}^{2} 2\\,dx + \\int_{2}^{a}(2x-2)\\,dx = 22",
+    "2a^{2} + 4 = 22 \\Rightarrow a = 3",
+    "\\int_{-3}^{3}[x]\\,dx = \\sum_{k=-3}^{2} k = -3"
    ],
-   "body": "Let the man's path be the straight line\n$$y = mx + c.$$\nIts intercepts on the coordinate axes are\n$$a = -\\frac{c}{m} \\quad \\text{(x-intercept)}, \\qquad b = c \\quad \\text{(y-intercept)}.$$\nThe arithmetic mean of the reciprocals of the intercepts is $\\frac{1}{4}$:\n$$\\frac{\\frac{1}{a} + \\frac{1}{b}}{2} = \\frac{-\\frac{m}{c} + \\frac{1}{c}}{2} = \\frac{1 - m}{2c} = \\frac{1}{4}.$$\nCross-multiplying:\n$$2(1 - m) = c.$$\nSo every such line has equation\n$$y = mx + 2(1 - m).$$\nRearranging,\n$$y - 2 = m(x - 2) \\iff (y - 2) - m(x - 2) = 0,$$\nwhich is satisfied by $(x, y) = (2, 2)$ for every value of $m$. Hence the path always passes through the fixed point $(2, 2)$, the position of stone B.\nStone A $(1, 1)$ and stone C $(4, 4)$ lie on the path only for the particular slope $m = 1$, not for every admissible line.\nTherefore only stone B is surely on the path of the man — option (4).",
-   "commonMistakes": "Using the x-intercept as $\\frac{c}{m}$ (sign slip) or averaging the intercepts themselves instead of their reciprocals; both errors shift the fixed point away from $(2, 2)$.",
+   "body": "Since $a > 2$, split $[-a, a]$ at the break points $0$ and $2$ of $|x|$ and $|x-2|$.\nFor $x \\in [-a, 0]$: $|x| + |x-2| = -x + (2-x) = 2 - 2x$;\nfor $x \\in [0, 2]$: $|x| + |x-2| = x + (2-x) = 2$;\nfor $x \\in [2, a]$: $|x| + |x-2| = x + (x-2) = 2x - 2$.\nThen\n$$\\int_{-a}^{0}(2 - 2x)\\,dx + \\int_{0}^{2}(x + 2 - x)\\,dx + \\int_{2}^{a}(2x - 2)\\,dx = 22$$\n$$[2x - x^{2}]_{-a}^{0} + [2x]_{0}^{2} + [x^{2} - 2x]_{2}^{a} = 22$$\n$$(2a + a^{2}) + 4 + \\{a^{2} - 2a - (4 - 4)\\} = 22$$\n$$2a^{2} + 4 = 22 \\Rightarrow 2a^{2} = 18 \\Rightarrow a = 3$$\nNow, with $a = 3$:\n$$\\int_{-3}^{3}(x - [x])\\,dx = \\int_{-3}^{3}x\\,dx - \\int_{-3}^{3}[x]\\,dx$$\nHere $\\int_{-3}^{3}x\\,dx = 0$ (odd function), and on each unit interval $[k, k+1)$ the greatest integer equals $k$:\n$$\\int_{-3}^{3}[x]\\,dx = (-3) + (-2) + (-1) + 0 + 1 + 2 = -3$$\n$$\\therefore \\int_{-3}^{3}(x - [x])\\,dx = 0 - (-3) = -(-3 - 2 - 1 + 1 + 2) = 3$$\nSo the value of the integral is $3$.",
+   "commonMistakes": "Using the wrong sign of $|x-2|$ on $[0,2]$ (there it is $2-x$, not $x-2$), and dropping the $[x] = 0$ term on $[0,1)$ or mis-handling the sign when subtracting $\\int [x]\\,dx$ from $\\int x\\,dx$.",
    "alternativeMethod": null,
-   "verification": "Check two admissible lines: $m = 0 \\Rightarrow y = 2$ passes through $(2, 2)$; $m = 1 \\Rightarrow c = 0, y = x$ also passes through $(2, 2)$ — every admissible line contains B$(2, 2)$, matching the printed key (4).",
+   "verification": "With $a = 3$: $\\int_{-3}^{3}(|x|+|x-2|)\\,dx = 15 + 4 + 3 = 22$ $\\checkmark$; then $\\int_{-3}^{3}(x-[x])\\,dx = 0 - (-3) = 3$ — matches the printed answer 3.",
    "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-24 Morning), Q.2"
+    "Printed official solution — JEE Main 2021 (2021-02-24 Morning), Q.22"
    ],
    "isAiGenerated": false
   }
  },
  {
-  "publicId": "PYQ21-0224-M-M-03",
+  "publicId": "PYQ21-0224-M-M-23",
   "subjectKey": "mathematics",
-  "chapterKey": "mathematics:trigonometry",
-  "type": "mcq_single",
-  "text": "The equation of the plane passing through the point $(1, 2, -3)$ and perpendicular to the planes $3x + y - 2z = 5$ and $2x - 5y - z = 7$, is",
-  "options": [
-   "$3x - 10y - 2z + 11 = 0$",
-   "$6x - 5y - 2z - 2 = 0$",
-   "$11x + y + 17z + 38 = 0$",
-   "$6x - 5y + 2z + 10 = 0$"
-  ],
-  "correctOptions": [
-   2
-  ],
-  "numericalAnswer": null,
-  "numericalTolerance": null,
+  "chapterKey": "mathematics:sets-relations-functions",
+  "type": "numerical",
+  "text": "Let $A = \\{n \\in \\mathbb{N} : n \\text{ is a 3-digit number}\\}$, $B = \\{9k + 2 : k \\in \\mathbb{N}\\}$ and $C = \\{9k + l : k \\in \\mathbb{N}\\}$ for some $l$ $(0 < l < 9)$. If the sum of all the elements of the set $A \\cap (B \\cup C)$ is $274 \\times 400$, then $l$ is equal to ______.",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 5.0,
+  "numericalTolerance": 0,
   "difficulty": "medium",
   "sourceExam": "JEE Main",
   "sourceYear": 2021,
   "sourceDate": "2021-02-24 09:30",
   "sourceShift": "Morning",
-  "sourceQuestionNumber": 3,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Morning shift, Q.3 (original PDF)",
+  "sourceQuestionNumber": 23,
+  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Morning shift, Q.23 (original PDF)",
   "tags": [],
   "images": [],
   "solution": {
-   "keyConcept": "A plane perpendicular to two given planes has its normal vector along the cross product of the two given normals; the plane is then fixed by the point-normal form through the given point.",
+   "keyConcept": "The 3-digit members of the arithmetic progressions $B = \\{9k+2\\}$ and $C = \\{9k+l\\}$ correspond to $k = 11$ to $110$; apply $S(B \\cup C) = S(B) + S(C) - S(B \\cap C)$, noting $B \\cap C = \\phi$ unless $l = 2$ (same residue mod 9).",
    "formulas": [
-    "\\vec{n} = \\vec{n}_1 \\times \\vec{n}_2",
-    "a(x - x_1) + b(y - y_1) + c(z - z_1) = 0"
+    "S(B \\cup C) = S(B) + S(C) - S(B \\cap C)",
+    "S(B) = \\frac{100(101 + 992)}{2} = 54650",
+    "\\sum_{k=11}^{110}(9k + l) = 9 \\cdot \\frac{100(11 + 110)}{2} + 100l = 54450 + 100l"
    ],
-   "body": "The required plane is perpendicular to both $3x + y - 2z = 5$ and $2x - 5y - z = 7$, so its normal $\\vec{n}$ is parallel to $\\vec{n}_1 \\times \\vec{n}_2$, where $\\vec{n}_1 = (3, 1, -2)$ and $\\vec{n}_2 = (2, -5, -1)$:\n$$\\vec{n} = \\begin{vmatrix} \\hat{i} & \\hat{j} & \\hat{k} \\\\ 3 & 1 & -2 \\\\ 2 & -5 & -1 \\end{vmatrix} = -11\\hat{i} - \\hat{j} - 17\\hat{k}$$\nComponent-wise:\n$$\\hat{i}[(1)(-1) - (-2)(-5)] - \\hat{j}[(3)(-1) - (-2)(2)] + \\hat{k}[(3)(-5) - (1)(2)] = -11\\hat{i} - \\hat{j} - 17\\hat{k}$$\nSo the d.r.s. of the normal to the required plane may be taken as $\\langle 11, 1, 17 \\rangle$.\nThe plane passes through $(1, 2, -3)$, hence by the point-normal form:\n$$11(x - 1) + 1(y - 2) + 17(z + 3) = 0$$\nExpanding:\n$$11x - 11 + y - 2 + 17z + 51 = 0$$\n$$\\Rightarrow 11x + y + 17z + 38 = 0$$\nThis is option (3).",
-   "commonMistakes": "Sign errors while expanding the $3 \\times 3$ cross-product determinant (especially the $\\hat{j}$ term), or adding the two normals instead of taking their cross product.",
+   "body": "$A$ is the set of 3-digit numbers, so $A \\cap (B \\cup C)$ consists of the 3-digit members of $B$ and $C$.\nFor $B = \\{9k + 2\\}$: $100 \\leq 9k + 2 \\leq 999 \\Rightarrow 11 \\leq k \\leq 110$, giving $101, 110, \\ldots, 992$ — exactly $100$ numbers.\n$$S(B) = \\frac{100(101 + 992)}{2} = 100 \\times 546.5 = 54650$$\nCase-I: If $l = 2$, then $C = B$, so $B \\cap C = B$ and $S(B \\cup C) = S(B) = 54650 \\neq 274 \\times 400 = 109600$ — not possible.\nCase-II: If $l \\neq 2$, then $B \\cap C = \\phi$ (since $9k + 2 = 9m + l$ would force $l \\equiv 2 \\pmod 9$, impossible for $0 < l < 9$, $l \\neq 2$). Hence\n$$S(B \\cup C) = S(B) + S(C) = 274 \\times 400 = 109600$$\nThe 3-digit members of $C$ are $9k + l$, again for $k = 11$ to $110$ ($100$ numbers):\n$$S(C) = \\sum_{k=11}^{110}(9k + l) = 9\\left(\\frac{100(11 + 110)}{2}\\right) + 100l = 9 \\times 6050 + 100l = 54450 + 100l$$\nTherefore\n$$54650 + 54450 + 100l = 109600$$\n$$109100 + 100l = 109600 \\Rightarrow 100l = 500 \\Rightarrow l = 5$$\nwhich satisfies $0 < l < 9$. So $l = 5$.",
+   "commonMistakes": "Including the 1- and 2-digit members of $B$ and $C$ (i.e. starting $k$ from 1 instead of 11), and forgetting to check the case $l = 2$ where $C = B$ and inclusion-exclusion would double count.",
    "alternativeMethod": null,
-   "verification": "$(11, 1, 17) \\cdot (3, 1, -2) = 33 + 1 - 34 = 0$ and $(11, 1, 17) \\cdot (2, -5, -1) = 22 - 5 - 17 = 0$, so the plane is perpendicular to both given planes; at $(1, 2, -3)$: $11 + 2 - 51 + 38 = 0$ — matches the printed key (3).",
+   "verification": "With $l = 5$: $S(B) + S(C) = 54650 + (54450 + 500) = 109600 = 274 \\times 400$ $\\checkmark$ — matches the printed answer $l = 5$.",
    "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-24 Morning), Q.3"
+    "Printed official solution — JEE Main 2021 (2021-02-24 Morning), Q.23"
    ],
    "isAiGenerated": false
   }
  },
  {
-  "publicId": "PYQ21-0224-M-M-04",
-  "subjectKey": "mathematics",
-  "chapterKey": "mathematics:permutations-combinations",
-  "type": "mcq_single",
-  "text": "The population $P = P(t)$ at time 't' of a certain species follows the differential equation $\\frac{dP}{dt} = 0.5P - 450$. If $P(0) = 850$, then the time at which population becomes zero is :",
-  "options": [
-   "$\\log_e 18$",
-   "$\\log_e 9$",
-   "$\\frac{1}{2}\\log_e 18$",
-   "$2\\log_e 18$"
-  ],
-  "correctOptions": [
-   3
-  ],
-  "numericalAnswer": null,
-  "numericalTolerance": null,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-02-24 09:30",
-  "sourceShift": "Morning",
-  "sourceQuestionNumber": 4,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Morning shift, Q.4 (original PDF)",
-  "tags": [],
-  "images": [],
-  "solution": {
-   "keyConcept": "The ODE is separable (and linear of logistic type): write $\\frac{dP}{dt} = \\frac{1}{2}(P - 900)$, separate variables, integrate with the initial condition $P(0) = 850$, then solve for the time at which $P = 0$.",
-   "formulas": [
-    "\\frac{dP}{dt} = 0.5P - 450 = \\frac{1}{2}(P - 900)",
-    "\\int \\frac{dP}{P - 900} = \\int \\frac{dt}{2} \\Rightarrow \\ln|P - 900| = \\frac{t}{2} + C"
-   ],
-   "body": "Write the differential equation as\n$$\\frac{dP}{dt} = 0.5P - 450 = \\frac{1}{2}(P - 900).$$\nSeparate the variables and integrate both sides from $0$ to $t$:\n$$\\int_0^t \\frac{dP}{P - 900} = \\int_0^t \\frac{dt}{2}$$\n$$\\Rightarrow [\\ln|P - 900|]_0^t = \\frac{t}{2}$$\n$$\\Rightarrow \\ln|P(t) - 900| - \\ln|P(0) - 900| = \\frac{t}{2}.$$\nUsing the initial condition $P(0) = 850$:\n$$|P(0) - 900| = |850 - 900| = 50,$$\nso\n$$\\ln|P(t) - 900| - \\ln 50 = \\frac{t}{2}.$$\nNow set $P(t) = 0$ (population becomes zero), so $|P(t) - 900| = 900$:\n$$\\ln 900 - \\ln 50 = \\frac{t}{2}$$\n$$\\Rightarrow \\ln\\frac{900}{50} = \\frac{t}{2} \\Rightarrow \\ln 18 = \\frac{t}{2}$$\n$$\\Rightarrow t = 2\\ln 18 = 2\\log_e 18.$$\nHence the correct option is (4).",
-   "commonMistakes": "Dropping the factor $\\frac{1}{2}$ (which gives $t = \\log_e 18$, option (1)), or mis-evaluating $|P(0) - 900|$ and getting $\\log_e 9$ instead of $\\log_e 18$.",
-   "alternativeMethod": null,
-   "verification": "$\\ln\\frac{900}{50} = \\ln 18 \\approx 2.89$, so $t = 2(2.89) = 5.79 = 2\\log_e 18$; the population decays from 850 toward the equilibrium 900, reaching 0 at $t = 2\\log_e 18$ — matches the printed key (4).",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-24 Morning), Q.4"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0224-M-M-05",
+  "publicId": "PYQ21-0224-M-M-24",
   "subjectKey": "mathematics",
   "chapterKey": "mathematics:matrices-determinants",
-  "type": "mcq_single",
-  "text": "The system of linear equations\n$3x - 2y - kz = 10$\n$2x - 4y - 2z = 6$\n$x + 2y - z = 5m$\nis inconsistent if :",
-  "options": [
-   "$k = 3, \\ m = \\frac{4}{5}$",
-   "$k \\neq 3, \\ m \\in R$",
-   "$k \\neq 3, \\ m \\neq \\frac{4}{5}$",
-   "$k = 3, \\ m \\neq \\frac{4}{5}$"
-  ],
-  "correctOptions": [
-   3
-  ],
-  "numericalAnswer": null,
-  "numericalTolerance": null,
+  "type": "numerical",
+  "text": "Let $M$ be any $3 \\times 3$ matrix with entries from the set $\\{0, 1, 2\\}$. The maximum number of such matrices, for which the sum of diagonal elements of $M^{T}M$ is seven, is ______.",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 540.0,
+  "numericalTolerance": 0,
   "difficulty": "medium",
   "sourceExam": "JEE Main",
   "sourceYear": 2021,
   "sourceDate": "2021-02-24 09:30",
   "sourceShift": "Morning",
-  "sourceQuestionNumber": 5,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Morning shift, Q.5 (original PDF)",
+  "sourceQuestionNumber": 24,
+  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Morning shift, Q.24 (original PDF)",
   "tags": [],
   "images": [],
   "solution": {
-   "keyConcept": "By Cramer's rule, a 3-equation system $AX = B$ is inconsistent exactly when the coefficient determinant $\\Delta = 0$ while at least one of the numerator determinants $\\Delta_x, \\Delta_y, \\Delta_z$ is non-zero (if all vanish the system is consistent).",
+   "keyConcept": "The sum of the diagonal elements of $M^{T}M$ equals the sum of squares of all nine entries of $M$ (each column dotted with itself). With entries in $\\{0,1,2\\}$, squares lie in $\\{0,1,4\\}$, so count the ways nine squares can total $7$.",
    "formulas": [
-    "\\Delta = 0 \\ \\text{and}\\ (\\Delta_x \\neq 0 \\ \\text{or}\\ \\Delta_y \\neq 0 \\ \\text{or}\\ \\Delta_z \\neq 0) \\Rightarrow \\text{inconsistent}",
-    "x = \\frac{\\Delta_x}{\\Delta}, \\ y = \\frac{\\Delta_y}{\\Delta}, \\ z = \\frac{\\Delta_z}{\\Delta} \\ (\\text{Cramer's rule})"
+    "\\text{tr}(M^{T}M) = \\sum_{i,j} m_{ij}^{2}",
+    "7 = 1 + 1 + 1 + 1 + 1 + 1 + 1 \\Rightarrow {}^{9}C_{2} = 36",
+    "7 = 4 + 1 + 1 + 1 \\Rightarrow \\frac{9!}{1!\\,3!\\,5!} = 504"
    ],
-   "body": "For the system $AX = B$, first force the coefficient determinant to vanish:\n$$\\Delta = \\begin{vmatrix} 3 & -2 & -k \\\\ 2 & -4 & -2 \\\\ 1 & 2 & -1 \\end{vmatrix}.$$\nExpanding along the first row:\n$$\\Delta = 3[(-4)(-1) - (-2)(2)] - (-2)[(2)(-1) - (-2)(1)] + (-k)[(2)(2) - (-4)(1)]$$\n$$= 3(8) + 2(0) - k(8) = 24 - 2(0) - k(8).$$\nSetting $\\Delta = 0$:\n$$24 - 8k = 0 \\Rightarrow k = 3.$$\nNow evaluate the numerator determinants with $k = 3$:\n$$\\Delta_x = \\begin{vmatrix} 10 & -2 & -3 \\\\ 6 & -4 & -2 \\\\ 5m & 2 & -1 \\end{vmatrix} = 10(8) - 2(-10m + 6) - 3(12 + 20m) = 80 + 20m - 12 - 36 - 60m = 8(4 - 5m),$$\n$$\\Delta_y = \\begin{vmatrix} 3 & 10 & -3 \\\\ 2 & 6 & -2 \\\\ 1 & 5m & -1 \\end{vmatrix} = 3(-6 + 10m) + 10(0) - 3(10m - 6) = 0,$$\n$$\\Delta_z = \\begin{vmatrix} 3 & -2 & 10 \\\\ 2 & -4 & 6 \\\\ 1 & 2 & 5m \\end{vmatrix} = 3(-20m - 12) + 2(10m - 6) + 10(8) = 32 - 40m = 8(4 - 5m).$$\nThe system is inconsistent exactly when $\\Delta = 0$ while at least one numerator determinant is non-zero:\n- If $k = 3$ and $m \\neq \\frac{4}{5}$: $\\Delta = 0$ but $\\Delta_x = \\Delta_z = 8(4 - 5m) \\neq 0$ — no solution, the system is inconsistent.\n- If $k = 3$ and $m = \\frac{4}{5}$: all four determinants vanish and the system is consistent (infinitely many solutions).\n- If $k \\neq 3$: $\\Delta \\neq 0$ and Cramer's rule gives a unique solution, so the system is consistent.\nHence the system is inconsistent if and only if $k = 3,\\ m \\neq \\frac{4}{5}$ — option (4).",
-   "commonMistakes": "Reading the fraction as $\\frac{5}{4}$ instead of $\\frac{4}{5}$ (the printed key has numerator 4 over denominator 5), or assuming $\\Delta = 0$ alone implies inconsistency without checking that some numerator determinant is non-zero.",
+   "body": "Let $M = \\begin{bmatrix} a & b & c \\\\ d & e & f \\\\ g & h & i \\end{bmatrix}$ with each entry in $\\{0, 1, 2\\}$. Then\n$$M^{T}M = \\begin{bmatrix} a & d & g \\\\ b & e & h \\\\ c & f & i \\end{bmatrix}\\begin{bmatrix} a & b & c \\\\ d & e & f \\\\ g & h & i \\end{bmatrix}$$\nThe $(j,j)$ diagonal entry of $M^{T}M$ is the dot product of the $j$-th column of $M$ with itself, so the sum of the diagonal elements is\n$$a^{2} + b^{2} + c^{2} + d^{2} + e^{2} + f^{2} + g^{2} + h^{2} + i^{2} = 7$$\ni.e. the squares of all nine entries must add to $7$; each square is $0$, $1$ or $4$.\nCase-I: Seven 1's and two 0's ($7 \\times 1 = 7$). The two zero entries can be placed in ${}^{9}C_{2}$ ways:\n$${}^{9}C_{2} = \\frac{9 \\times 8}{2} = 36$$\nCase-II: One 2, three 1's and five 0's ($4 + 3 \\times 1 = 7$). The nine positions can be filled in\n$$\\frac{9!}{1!\\,3!\\,5!} = \\frac{362880}{6 \\times 120} = 504$$\nways.\n$$\\therefore \\text{total} = 36 + 504 = 540$$\nSo the maximum number of such matrices is $540$.",
+   "commonMistakes": "Assuming the diagonal condition involves only the diagonal entries of $M$ (it actually involves every entry squared), and missing the case of one 2 with three 1's ($4 + 1 + 1 + 1 = 7$), counting only the seven-1's case.",
    "alternativeMethod": null,
-   "verification": "With $k = 3, m = 1$: $\\Delta = 0$ but $\\Delta_x = 8(4 - 5) = -8 \\neq 0$ — inconsistent; with $k = 3, m = \\frac{4}{5}$: $\\Delta_x = \\Delta_y = \\Delta_z = 0$ — consistent — matches the printed key (4).",
+   "verification": "$36 + 504 = 540$; both cases genuinely give square-sum 7 (seven 1's, or one 2 plus three 1's) — matches the printed answer 540.",
    "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-24 Morning), Q.5"
+    "Printed official solution — JEE Main 2021 (2021-02-24 Morning), Q.24"
    ],
    "isAiGenerated": false
   }
  },
  {
-  "publicId": "PYQ21-0224-M-M-06",
+  "publicId": "PYQ21-0224-M-M-25",
   "subjectKey": "mathematics",
-  "chapterKey": "mathematics:sets-relations-functions",
-  "type": "mcq_single",
-  "text": "If $f : \\mathbb{R} \\to \\mathbb{R}$ is a function defined by $f(x) = [x - 1]\\cos\\left(\\frac{(2x - 1)\\pi}{2}\\right)$, where $[.]$ denotes the greatest integer function, then $f$ is :",
-  "options": [
-   "discontinuous at all integral values of $x$ except at $x = 1$",
-   "continuous only at $x = 1$",
-   "continuous for every real $x$",
-   "discontinuous only at $x = 1$"
-  ],
-  "correctOptions": [
-   2
-  ],
-  "numericalAnswer": null,
-  "numericalTolerance": null,
+  "chapterKey": "mathematics:circles",
+  "type": "numerical",
+  "text": "If one of the diameters of the circle $x^{2} + y^{2} - 2x - 6y + 6 = 0$ is a chord of another circle '$C$', whose center is at $(2, 1)$, then its radius is ______.",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 3.0,
+  "numericalTolerance": 0,
   "difficulty": "medium",
   "sourceExam": "JEE Main",
   "sourceYear": 2021,
   "sourceDate": "2021-02-24 09:30",
   "sourceShift": "Morning",
-  "sourceQuestionNumber": 6,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Morning shift, Q.6 (original PDF)",
+  "sourceQuestionNumber": 25,
+  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Morning shift, Q.25 (original PDF)",
   "tags": [],
   "images": [],
   "solution": {
-   "keyConcept": "Continuity can fail only where the greatest-integer factor $[x - 1]$ jumps, i.e. at integers; but at every integer the cosine factor $\\cos\\left(\\frac{(2x-1)\\pi}{2}\\right)$ vanishes, and a jump multiplied by zero is zero.",
+   "keyConcept": "Complete the square to get the given circle's center and radius; a diameter of it (midpoint $=$ its center, half-length $=$ its radius) is a chord of $C$, so use the right triangle $r^{2} = d^{2} + (\\text{half-chord})^{2}$.",
    "formulas": [
-    "f(x) = [x - 1]\\cos\\left(\\frac{(2x - 1)\\pi}{2}\\right)",
-    "\\cos\\left(n\\pi - \\frac{\\pi}{2}\\right) = 0 \\quad \\text{for every } n \\in \\mathbb{Z}"
+    "x^{2} + y^{2} - 2x - 6y + 6 = 0 \\Rightarrow (x-1)^{2} + (y-3)^{2} = 4",
+    "d = \\sqrt{(2-1)^{2} + (1-3)^{2}} = \\sqrt{5}",
+    "r^{2} = d^{2} + 2^{2} = 5 + 4 = 9"
    ],
-   "body": "Continuity can only fail where the greatest integer factor $[x - 1]$ jumps, i.e. at integers $x = n$, $n \\in \\mathbb{Z}$ (at non-integers both factors are continuous, being products of continuous functions).\nAt an integer $x = n$:\n$$\\cos\\left(\\frac{(2n - 1)\\pi}{2}\\right) = \\cos\\left(n\\pi - \\frac{\\pi}{2}\\right) = \\cos n\\pi \\cos\\frac{\\pi}{2} + \\sin n\\pi \\sin\\frac{\\pi}{2} = 0.$$\nSo the value at the integer is\n$$f(n) = [n - 1] \\cdot 0 = (n - 1) \\cdot 0 = 0.$$\nLeft-hand limit: as $x \\to n^-$, $[x - 1] \\to n - 2$ while the cosine factor $\\to 0$:\n$$\\text{LHL} = \\lim_{x \\to n^-} [x - 1]\\cos\\left(\\frac{(2x - 1)\\pi}{2}\\right) = (n - 2) \\cdot 0 = 0.$$\nRight-hand limit: as $x \\to n^+$, $[x - 1] \\to n - 1$ while the cosine factor $\\to 0$:\n$$\\text{RHL} = \\lim_{x \\to n^+} [x - 1]\\cos\\left(\\frac{(2x - 1)\\pi}{2}\\right) = (n - 1) \\cdot 0 = 0.$$\nHence at every integer\n$$\\text{LHL} = \\text{RHL} = f(n) = 0,$$\nso $f$ is continuous at the integers as well. At every non-integer, $[x - 1]$ is locally constant and the cosine factor is continuous, so $f$ is continuous there too.\nTherefore $f(x)$ is continuous for every real $x$ — option (3).",
-   "commonMistakes": "Assuming the greatest-integer factor always forces a discontinuity at every integer without checking that the cosine factor vanishes exactly at those points and kills the jump.",
+   "body": "Rewrite the given circle by completing the squares:\n$$x^{2} + y^{2} - 2x - 6y + 6 = 0 \\Rightarrow (x-1)^{2} + (y-3)^{2} = 1 + 9 - 6 = 4$$\nSo the given circle has center $(1, 3)$ and radius $2$.\nAny diameter of this circle has length $4$ and midpoint $(1, 3)$ (the center). Taking the diameter that is perpendicular to the line joining the two centers, as a chord of circle $C$ (center $(2, 1)$) it has midpoint $(1, 3)$ and half-length $2$.\nDistance between the centers:\n$$d = \\sqrt{(2-1)^{2} + (1-3)^{2}} = \\sqrt{1 + 4} = \\sqrt{5}$$\nFor circle $C$, the perpendicular from its center to the chord, the half-chord and the radius form a right triangle:\n$$r^{2} = d^{2} + \\left(\\frac{4}{2}\\right)^{2} = (\\sqrt{5})^{2} + (2)^{2} = 5 + 4 = 9$$\n$$\\therefore r = 3$$\nSo the radius of circle $C$ is $3$.",
+   "commonMistakes": "Using the full chord length $4$ instead of the half-chord $2$ in the right-triangle relation, or mis-reading the center of the given circle from the signs of the linear terms.",
    "alternativeMethod": null,
-   "verification": "At $x = 2$: LHL $= 0 \\cdot \\cos\\frac{3\\pi}{2} = 0$, RHL $= 1 \\cdot \\cos\\frac{3\\pi}{2} = 0$, $f(2) = [1]\\cos\\frac{3\\pi}{2} = 0$ — continuous at an integer, and non-integers are trivially continuous — matches the printed key (3).",
+   "verification": "$r^{2} = 5 + 4 = 9 \\Rightarrow r = 3$ — matches the printed answer 3.",
    "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-24 Morning), Q.6"
+    "Printed official solution — JEE Main 2021 (2021-02-24 Morning), Q.25"
    ],
    "isAiGenerated": false
   }
  },
  {
-  "publicId": "PYQ21-0224-M-M-07",
-  "subjectKey": "mathematics",
-  "chapterKey": "mathematics:sets-relations-functions",
-  "type": "mcq_single",
-  "text": "The distance of the point $(1, 1, 9)$ from the point of intersection of the line $\\frac{x - 3}{1} = \\frac{y - 4}{2} = \\frac{z - 5}{2}$ and the plane $x + y + z = 17$ is :",
-  "options": [
-   "$2\\sqrt{19}$",
-   "$19\\sqrt{2}$",
-   "$38$",
-   "$\\sqrt{38}$"
-  ],
-  "correctOptions": [
-   3
-  ],
-  "numericalAnswer": null,
-  "numericalTolerance": null,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-02-24 09:30",
-  "sourceShift": "Morning",
-  "sourceQuestionNumber": 7,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Morning shift, Q.7 (original PDF)",
-  "tags": [],
-  "images": [],
-  "solution": {
-   "keyConcept": "Parametrize the line, substitute into the plane equation to locate the intersection point, then apply the 3-D distance formula between two points.",
-   "formulas": [
-    "\\frac{x - x_1}{a} = \\frac{y - y_1}{b} = \\frac{z - z_1}{c} = t",
-    "d = \\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2 + (z_2 - z_1)^2}"
-   ],
-   "body": "Parametrize the line by\n$$\\frac{x - 3}{1} = \\frac{y - 4}{2} = \\frac{z - 5}{2} = t,$$\nso a general point on the line is\n$$(x, y, z) = (3 + t,\\ 2t + 4,\\ 2t + 5).$$\nImpose the plane condition $x + y + z = 17$:\n$$(3 + t) + (2t + 4) + (2t + 5) = 17$$\n$$\\Rightarrow 5t + 12 = 17 \\Rightarrow 5t = 5 \\Rightarrow t = 1.$$\nSo the point of intersection is\n$$(x, y, z) = (4, 6, 7).$$\nThe distance between $(1, 1, 9)$ and $(4, 6, 7)$ is\n$$d = \\sqrt{(4 - 1)^2 + (6 - 1)^2 + (7 - 9)^2} = \\sqrt{9 + 25 + 4} = \\sqrt{38}.$$\nHence the required distance is $\\sqrt{38}$ — option (4).",
-   "commonMistakes": "Stopping at $9 + 25 + 4 = 38$ and forgetting the square root (that is the trap in option (3)), or mis-substituting only one of the parametric coordinates into the plane.",
-   "alternativeMethod": null,
-   "verification": "$(4, 6, 7)$ satisfies $4 + 6 + 7 = 17$ and corresponds to $t = 1$ on the line; $\\sqrt{9 + 25 + 4} = \\sqrt{38} \\approx 6.16$ — matches the printed key (4).",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-24 Morning), Q.7"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0224-M-M-08",
+  "publicId": "PYQ21-0224-M-M-26",
   "subjectKey": "mathematics",
   "chapterKey": "mathematics:trigonometry",
-  "type": "mcq_single",
-  "text": "If the tangent to the curve $y = x^{3}$ at the point $P(t, t^{3})$ meets the curve again at $Q$, then the ordinate of the point which divides $PQ$ internally in the ratio $1 : 2$ is :",
-  "options": [
-   "$-2t^{3}$",
-   "$0$",
-   "$-t^{3}$",
-   "$2t^{3}$"
-  ],
-  "correctOptions": [
-   0
-  ],
-  "numericalAnswer": null,
-  "numericalTolerance": null,
+  "type": "numerical",
+  "text": "The minimum value of $\\alpha$ for which the equation $\\dfrac{4}{\\sin x} + \\dfrac{1}{1 - \\sin x} = \\alpha$ has at least one solution in $x \\in \\left(0, \\dfrac{\\pi}{2}\\right)$ is ______.",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 9.0,
+  "numericalTolerance": 0,
   "difficulty": "medium",
   "sourceExam": "JEE Main",
   "sourceYear": 2021,
   "sourceDate": "2021-02-24 09:30",
   "sourceShift": "Morning",
-  "sourceQuestionNumber": 8,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Morning shift, Q.8 (original PDF)",
+  "sourceQuestionNumber": 26,
+  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Morning shift, Q.26 (original PDF)",
   "tags": [],
   "images": [],
   "solution": {
-   "keyConcept": "Find the tangent at $P$ using $\\frac{dy}{dx}$, intersect it with the curve again to get $Q$, then apply the section formula for internal division in the ratio $1 : 2$.",
+   "keyConcept": "On $x \\in (0, \\pi/2)$, $t = \\sin x$ runs over $(0,1)$; minimize $f(t) = 4/t + 1/(1-t)$ by $f'(t) = 0$. Since $f \\to \\infty$ at both ends, its range is $[9, \\infty)$, so the smallest attainable $\\alpha$ is the minimum.",
    "formulas": [
-    "\\frac{dy}{dx} = 3x^2 \\Rightarrow \\text{slope at } P(t, t^3) = 3t^2",
-    "y - y_1 = m(x - x_1)",
-    "y_R = \\frac{n\\,y_P + m\\,y_Q}{m + n} \\quad (PR : RQ = m : n)"
+    "f'(t) = -\\frac{4}{t^{2}} + \\frac{1}{(1-t)^{2}} = 0 \\Rightarrow t = \\frac{2}{3}",
+    "f_{min} = \\frac{4}{2/3} + \\frac{1}{1 - 2/3} = 6 + 3 = 9"
    ],
-   "body": "The slope of the tangent to $y = x^3$ at $P(t, t^3)$ is\n$$\\frac{dy}{dx}\\bigg|_{x = t} = 3x^2\\bigg|_{x = t} = 3t^2.$$\nSo the equation of the tangent at $P$ is\n$$y - t^3 = 3t^2(x - t).$$\nFor the point where this tangent meets $y = x^3$ again, put $y = x^3$:\n$$x^3 - t^3 = 3t^2 x - 3t^3.$$\nFactor the left side and rearrange:\n$$(x - t)(x^2 + xt + t^2) = 3t^2(x - t).$$\nFor $x \\neq t$ (the second intersection $Q$ is different from $P$):\n$$x^2 + xt + t^2 = 3t^2$$\n$$\\Rightarrow x^2 + xt - 2t^2 = 0$$\n$$\\Rightarrow (x - t)(x + 2t) = 0.$$\nThe root $x = t$ is $P$ itself, so for $Q$: $x = -2t$ and\n$$Q = (-2t, (-2t)^3) = (-2t, -8t^3).$$\nThe point $R$ dividing $PQ$ internally in the ratio $1 : 2$ ($PR : RQ = 1 : 2$) has ordinate, by the section formula:\n$$y_R = \\frac{2 \\cdot y_P + 1 \\cdot y_Q}{2 + 1} = \\frac{2t^3 - 8t^3}{2 + 1} = \\frac{-6t^3}{3} = -2t^3.$$\nSo the required ordinate is $-2t^3$ — option (1).",
-   "commonMistakes": "Writing the ordinate of $Q$ as $+8t^3$ instead of $(-2t)^3 = -8t^3$, or interchanging the section-formula weights $1$ and $2$ (which gives $0$).",
+   "body": "Let\n$$f(x) = \\frac{4}{\\sin x} + \\frac{1}{1 - \\sin x}, \\qquad x \\in \\left(0, \\frac{\\pi}{2}\\right)$$\nand put $t = \\sin x \\in (0, 1)$, so that\n$$f(t) = \\frac{4}{t} + \\frac{1}{1 - t}$$\nDifferentiate with respect to $t$:\n$$f'(t) = -\\frac{4}{t^{2}} + \\frac{1}{(1-t)^{2}}$$\n$$f '(x) = 0 \\Rightarrow \\frac{1}{(1-t)^{2}} = \\frac{4}{t^{2}} \\Rightarrow t = 2(1-t) \\Rightarrow t = \\frac{2}{3}$$\ni.e. $\\sin x = \\frac{2}{3}$, which lies in $(0, 1)$ and hence corresponds to some $x \\in \\left(0, \\frac{\\pi}{2}\\right)$. At this point\n$$f\\left(\\frac{2}{3}\\right) = \\frac{4}{2/3} + \\frac{1}{1 - 2/3} = 6 + 3 = 9$$\nAs $t \\to 0^{+}$, $\\frac{4}{t} \\to \\infty$, and as $t \\to 1^{-}$, $\\frac{1}{1-t} \\to \\infty$, so $f(x)_{max} \\to \\infty$ and the range of $f$ on $\\left(0, \\frac{\\pi}{2}\\right)$ is $[9, \\infty)$.\nHence every $\\alpha \\geq 9$ is attained by at least one $x$, and the minimum value of $\\alpha$ for which the equation has at least one solution is\n$$\\alpha = 9$$",
+   "commonMistakes": "Applying AM-GM directly to $\\frac{4}{\\sin x} + \\frac{1}{1-\\sin x}$ as if the product of the terms were constant (it is not), or forgetting to confirm that the critical value $\\sin x = 2/3$ actually lies in the open interval $(0, 1)$.",
    "alternativeMethod": null,
-   "verification": "For $t = 1$: $P(1, 1)$, tangent $y = 3x - 2$ meets $y = x^3$ again at $Q(-2, -8)$; the ordinate of the internal $1:2$ point is $\\frac{2(1) + 1(-8)}{3} = -2 = -2t^3$ — matches the printed key (1).",
+   "verification": "$\\frac{4}{2/3} + \\frac{1}{1 - 2/3} = 6 + 3 = 9$ — matches the printed answer 9.",
    "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-24 Morning), Q.8"
+    "Printed official solution — JEE Main 2021 (2021-02-24 Morning), Q.26"
    ],
    "isAiGenerated": false
   }
  },
  {
-  "publicId": "PYQ21-0224-M-M-09",
+  "publicId": "PYQ21-0224-M-M-27",
   "subjectKey": "mathematics",
   "chapterKey": "mathematics:trigonometry",
-  "type": "mcq_single",
-  "text": "If $\\int \\frac{\\cos x - \\sin x}{\\sqrt{8 - \\sin 2x}} dx = a \\sin^{-1}\\left(\\frac{\\sin x + \\cos x}{b}\\right) + c$, where $c$ is a constant of integration, then the ordered pair $(a, b)$ is equal to :",
-  "options": [
-   "$(-1, 3)$",
-   "$(3, 1)$",
-   "$(1, 3)$",
-   "$(1, -3)$"
-  ],
-  "correctOptions": [
-   2
-  ],
-  "numericalAnswer": null,
-  "numericalTolerance": null,
+  "type": "numerical",
+  "text": "$\\lim_{n \\to \\infty} \\tan\\left\\{\\sum_{r=1}^{n} \\tan^{-1}\\left(\\dfrac{1}{r^{2} + r + 1}\\right)\\right\\}$ is equal to ______.",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 1.0,
+  "numericalTolerance": 0,
   "difficulty": "medium",
   "sourceExam": "JEE Main",
   "sourceYear": 2021,
   "sourceDate": "2021-02-24 09:30",
   "sourceShift": "Morning",
-  "sourceQuestionNumber": 9,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Morning shift, Q.9 (original PDF)",
+  "sourceQuestionNumber": 27,
+  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Morning shift, Q.27 (original PDF)",
   "tags": [],
   "images": [],
   "solution": {
-   "keyConcept": "Use $(\\sin x + \\cos x)^2 = 1 + \\sin 2x$ to rewrite the radicand as $9 - (\\sin x + \\cos x)^2$, then substitute $t = \\sin x + \\cos x$ so that $dt = (\\cos x - \\sin x)dx$ and the integral becomes the standard form $\\int \\frac{dt}{\\sqrt{a^2 - t^2}}$.",
+   "keyConcept": "Rewrite $\\frac{1}{r^{2}+r+1} = \\frac{(r+1)-r}{1+r(r+1)}$ so that the identity $\\tan^{-1}A - \\tan^{-1}B = \\tan^{-1}\\frac{A-B}{1+AB}$ applies; the series then telescopes.",
    "formulas": [
-    "(\\sin x + \\cos x)^2 = 1 + \\sin 2x",
-    "\\int \\frac{dt}{\\sqrt{a^2 - t^2}} = \\sin^{-1}\\left(\\frac{t}{a}\\right) + C"
+    "\\tan^{-1}A - \\tan^{-1}B = \\tan^{-1}\\frac{A-B}{1+AB}",
+    "\\tan^{-1}\\frac{1}{r^{2}+r+1} = \\tan^{-1}(r+1) - \\tan^{-1}(r)",
+    "\\sum_{r=1}^{n}\\left[\\tan^{-1}(r+1) - \\tan^{-1}r\\right] = \\tan^{-1}(n+1) - \\tan^{-1}(1)"
    ],
-   "body": "Rewrite the expression under the square root. Since $(\\sin x + \\cos x)^2 = 1 + \\sin 2x$,\n$$8 - \\sin 2x = 9 - (1 + \\sin 2x) = 9 - (\\sin x + \\cos x)^2.$$\nSo the integral becomes\n$$\\int \\frac{\\cos x - \\sin x}{\\sqrt{8 - \\sin 2x}}\\,dx = \\int \\frac{\\cos x - \\sin x}{\\sqrt{9 - (\\sin x + \\cos x)^2}}\\,dx.$$\nSubstitute\n$$t = \\sin x + \\cos x \\Rightarrow dt = (\\cos x - \\sin x)\\,dx.$$\nThe integral reduces to the standard form\n$$\\int \\frac{dt}{\\sqrt{9 - t^2}} = \\int \\frac{dt}{\\sqrt{3^2 - t^2}} = \\sin^{-1}\\left(\\frac{t}{3}\\right) + c.$$\nSubstituting back $t = \\sin x + \\cos x$:\n$$\\sin^{-1}\\left(\\frac{\\sin x + \\cos x}{3}\\right) + c.$$\nComparing with $a \\sin^{-1}\\left(\\frac{\\sin x + \\cos x}{b}\\right) + c$ gives\n$$a = 1, \\qquad b = 3,$$\nso $(a, b) = (1, 3)$ — option (3).",
-   "commonMistakes": "Missing the identity $(\\sin x + \\cos x)^2 = 1 + \\sin 2x$ (then the 9 never appears and $b$ comes out wrong), or taking $b = -3$ by writing $\\sqrt{9} = \\pm 3$.",
+   "body": "Since $(r+1) - r = 1$ and $1 + r(r+1) = r^{2} + r + 1$,\n$$\\frac{1}{r^{2}+r+1} = \\frac{(r+1)-r}{1+r(r+1)}$$\nUsing the identity $\\tan^{-1}A - \\tan^{-1}B = \\tan^{-1}\\dfrac{A - B}{1 + AB}$ (valid for $A > B > 0$) with $A = r+1$, $B = r$:\n$$\\tan^{-1}\\frac{(r+1)-r}{1+r(r+1)} = \\tan^{-1}(r+1) - \\tan^{-1}(r)$$\nHence the sum telescopes:\n$$\\sum_{r=1}^{n}\\tan^{-1}\\frac{1}{r^{2}+r+1} = \\sum_{r=1}^{n}\\left[\\tan^{-1}(r+1) - \\tan^{-1}(r)\\right] = \\tan^{-1}(n+1) - \\tan^{-1}(1)$$\nTherefore\n$$\\lim_{n \\to \\infty}\\tan\\left[\\tan^{-1}(n+1) - \\tan^{-1}(1)\\right] = \\tan\\left(\\frac{\\pi}{2} - \\frac{\\pi}{4}\\right) = \\tan\\left(\\frac{\\pi}{4}\\right) = 1$$\nSo the limit is $1$.",
+   "commonMistakes": "Missing the telescoping structure and attempting a numerical sum, or choosing the wrong $A$, $B$ in the $\\tan^{-1}$ difference formula (which yields negative terms instead of a telescoping chain).",
    "alternativeMethod": null,
-   "verification": "Differentiate $\\sin^{-1}\\left(\\frac{\\sin x + \\cos x}{3}\\right)$: $\\frac{\\cos x - \\sin x}{3\\sqrt{1 - \\left(\\frac{\\sin x + \\cos x}{3}\\right)^2}} = \\frac{\\cos x - \\sin x}{\\sqrt{9 - (\\sin x + \\cos x)^2}} = \\frac{\\cos x - \\sin x}{\\sqrt{8 - \\sin 2x}}$ — matches the printed key (3).",
+   "verification": "$\\tan\\left(\\frac{\\pi}{2} - \\frac{\\pi}{4}\\right) = \\tan\\frac{\\pi}{4} = 1$ — matches the printed answer 1.",
    "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-24 Morning), Q.9"
+    "Printed official solution — JEE Main 2021 (2021-02-24 Morning), Q.27"
    ],
    "isAiGenerated": false
   }
  },
  {
-  "publicId": "PYQ21-0224-M-M-10",
+  "publicId": "PYQ21-0224-M-M-28",
   "subjectKey": "mathematics",
-  "chapterKey": "mathematics:permutations-combinations",
-  "type": "mcq_single",
-  "text": "The value of $-{}^{15}C_{1} + 2 \\cdot {}^{15}C_{2} - 3 \\cdot {}^{15}C_{3} + \\ldots - 15 \\cdot {}^{15}C_{15} + {}^{14}C_{1} + {}^{14}C_{3} + {}^{14}C_{5} + \\ldots + {}^{14}C_{11}$ is :",
-  "options": [
-   "$2^{16} - 1$",
-   "$2^{13} - 14$",
-   "$2^{14}$",
-   "$11^{3} - 13$"
-  ],
-  "correctOptions": [
-   1
-  ],
-  "numericalAnswer": null,
-  "numericalTolerance": null,
+  "chapterKey": "mathematics:vectors",
+  "type": "numerical",
+  "text": "Let three vectors $\\vec{a}, \\vec{b}$ and $\\vec{c}$ be such that $\\vec{c}$ is coplanar with $\\vec{a}$ and $\\vec{b}$, $\\vec{a} \\cdot \\vec{c} = 7$ and $\\vec{b}$ is perpendicular to $\\vec{c}$, where $\\vec{a} = -\\hat{i} + \\hat{j} + \\hat{k}$ and $\\vec{b} = 2\\hat{i} + \\hat{k}$, then the value of $2|\\vec{a} + \\vec{b} + \\vec{c}|^{2}$ is ______.",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 75.0,
+  "numericalTolerance": 0,
   "difficulty": "medium",
   "sourceExam": "JEE Main",
   "sourceYear": 2021,
   "sourceDate": "2021-02-24 09:30",
   "sourceShift": "Morning",
-  "sourceQuestionNumber": 10,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Morning shift, Q.10 (original PDF)",
+  "sourceQuestionNumber": 28,
+  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Morning shift, Q.28 (original PDF)",
   "tags": [],
   "images": [],
   "solution": {
-   "keyConcept": "Split the sum into an alternating binomial part and an odd-index binomial part. Use $r\\,{}^{n}C_r = n\\,{}^{n-1}C_{r-1}$ and $(1 - 1)^{n} = \\sum (-1)^s {}^{n}C_s = 0$ for the first part, and the odd-index binomial sum $\\sum {}^{14}C_{\\text{odd}} = 2^{13}$ for the second.",
+   "keyConcept": "A vector coplanar with $\\vec{a}, \\vec{b}$ and perpendicular to $\\vec{b}$ must be a multiple of $(\\vec{b} \\times \\vec{a}) \\times \\vec{b} = (\\vec{b}\\cdot\\vec{b})\\vec{a} - (\\vec{a}\\cdot\\vec{b})\\vec{b}$; fix the scalar from $\\vec{a} \\cdot \\vec{c} = 7$.",
    "formulas": [
-    "r\\,{}^{n}C_r = n\\,{}^{n-1}C_{r-1}",
-    "\\sum_{s = 0}^{n} (-1)^s {}^{n}C_s = (1 - 1)^n = 0 \\quad (n \\geq 1)",
-    "{}^{14}C_1 + {}^{14}C_3 + \\ldots + {}^{14}C_{13} = 2^{13}"
+    "(\\vec{b} \\times \\vec{a}) \\times \\vec{b} = (\\vec{b}\\cdot\\vec{b})\\vec{a} - (\\vec{a}\\cdot\\vec{b})\\vec{b}",
+    "\\vec{c} \\cdot \\vec{a} = 14\\lambda = 7 \\Rightarrow \\lambda = \\frac{1}{2}",
+    "2|\\vec{a} + \\vec{b} + \\vec{c}|^{2} = 2\\left(\\frac{1}{4} + \\frac{49}{4} + 25\\right) = 75"
    ],
-   "body": "Split the expression into two parts:\n$$S_1 = -{}^{15}C_1 + 2 \\cdot {}^{15}C_2 - 3 \\cdot {}^{15}C_3 + \\ldots - 15 \\cdot {}^{15}C_{15} = \\sum_{r = 1}^{15} (-1)^r \\, r \\cdot {}^{15}C_r,$$\n$$S_2 = {}^{14}C_1 + {}^{14}C_3 + {}^{14}C_5 + \\ldots + {}^{14}C_{11}.$$\nFor $S_1$, use $r \\cdot {}^{15}C_r = 15 \\cdot {}^{14}C_{r-1}$:\n$$S_1 = 15 \\sum_{r = 1}^{15} (-1)^r \\, {}^{14}C_{r - 1} = 15(-{}^{14}C_0 + {}^{14}C_1 - {}^{14}C_2 + \\ldots - {}^{14}C_{14}).$$\nThe alternating sum of all binomial coefficients of even order 14 is\n$$\\sum_{s = 0}^{14} (-1)^s \\, {}^{14}C_s = (1 - 1)^{14} = 0,$$\nso the bracket equals $-0 = 0$ and hence\n$$S_1 = 0.$$\nFor $S_2$, complete the odd-index sum up to ${}^{14}C_{13}$: since the odd-indexed coefficients of $(1 + x)^{14}$ sum to $2^{13}$,\n$$S_2 = ({}^{14}C_1 + {}^{14}C_3 + \\ldots + {}^{14}C_{13}) - {}^{14}C_{13} = 2^{13} - 14.$$\nTherefore\n$$S_1 + S_2 = 0 + 2^{13} - 14 = 2^{13} - 14.$$\nThe value is $2^{13} - 14$ — option (2).",
-   "commonMistakes": "Forgetting to subtract ${}^{14}C_{13} = 14$ when the odd sum stops at ${}^{14}C_{11}$ (which gives $2^{13}$), or mishandling the alternating signs in $S_1$ so that it does not cancel to $0$.",
+   "body": "Since $\\vec{c}$ is coplanar with $\\vec{a}, \\vec{b}$ and $\\vec{b} \\perp \\vec{c}$, $\\vec{c}$ lies along $(\\vec{b} \\times \\vec{a}) \\times \\vec{b}$ — a combination of $\\vec{a}, \\vec{b}$ that is perpendicular to $\\vec{b}$:\n$$\\vec{c} = \\lambda\\left((\\vec{b} \\times \\vec{a}) \\times \\vec{b}\\right) = \\lambda\\left((\\vec{b}\\cdot\\vec{b})\\vec{a} - (\\vec{a}\\cdot\\vec{b})\\vec{b}\\right)$$\nWith $\\vec{a} = -\\hat{i} + \\hat{j} + \\hat{k}$ and $\\vec{b} = 2\\hat{i} + \\hat{k}$:\n$$\\vec{a} \\cdot \\vec{b} = (-1)(2) + (1)(0) + (1)(1) = -1, \\qquad \\vec{b} \\cdot \\vec{b} = 4 + 1 = 5$$\n$$\\vec{c} = \\lambda\\left(5(-\\hat{i} + \\hat{j} + \\hat{k}) - (-1)(2\\hat{i} + \\hat{k})\\right) = \\lambda(5(-\\hat{i}+\\hat{j}+\\hat{k}) + 2\\hat{i} + \\hat{k}) = \\lambda(-3\\hat{i} + 5\\hat{j} + 6\\hat{k})$$\nNow use $\\vec{a} \\cdot \\vec{c} = 7$:\n$$\\vec{c} \\cdot \\vec{a} = \\lambda\\left[(-3)(-1) + (5)(1) + (6)(1)\\right] = 3\\lambda + 5\\lambda + 6\\lambda = 14\\lambda = 7 \\Rightarrow \\lambda = \\frac{1}{2}$$\n$$\\therefore \\vec{c} = -\\frac{3}{2}\\hat{i} + \\frac{5}{2}\\hat{j} + 3\\hat{k}$$\n(Check: $\\vec{b} \\cdot \\vec{c} = 2\\left(-\\frac{3}{2}\\right) + 0 + 1(3) = 0$ $\\checkmark$)\nThen\n$$\\vec{a} + \\vec{b} + \\vec{c} = \\left(-1 + 2 - \\frac{3}{2}\\right)\\hat{i} + \\left(1 + \\frac{5}{2}\\right)\\hat{j} + (1 + 1 + 3)\\hat{k} = -\\frac{1}{2}\\hat{i} + \\frac{7}{2}\\hat{j} + 5\\hat{k}$$\n$$2|\\vec{a} + \\vec{b} + \\vec{c}|^{2} = 2\\left[\\left(-\\frac{1}{2}\\right)^{2} + \\left(\\frac{7}{2}\\right)^{2} + 5^{2}\\right] = 2\\left(\\frac{1}{4} + \\frac{49}{4} + 25\\right) = 2 \\times \\frac{150}{4} = 25 + 50 = 75$$\nSo the value of $2|\\vec{a} + \\vec{b} + \\vec{c}|^{2}$ is $75$.",
+   "commonMistakes": "Sign/order errors in the vector triple product $(\\vec{b} \\times \\vec{a}) \\times \\vec{b}$, or wrongly taking $\\vec{c}$ along $\\vec{a} \\times \\vec{b}$ — that would make $\\vec{c}$ perpendicular to the plane of $\\vec{a}, \\vec{b}$ instead of coplanar with them.",
    "alternativeMethod": null,
-   "verification": "$2^{13} - 14 = 8192 - 14 = 8178$; the alternating part vanishes because $(1 - 1)^{14} = 0$, and the odd binomial sum of order 14 is $2^{13}$ — matches the printed key (2).",
+   "verification": "With $\\lambda = \\frac{1}{2}$: $\\vec{b} \\cdot \\vec{c} = 0$ $\\checkmark$, and $2|\\vec{a}+\\vec{b}+\\vec{c}|^{2} = 2 \\times 37.5 = 75$ — matches the printed answer 75.",
    "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-24 Morning), Q.10"
+    "Printed official solution — JEE Main 2021 (2021-02-24 Morning), Q.28"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ21-0224-M-M-29",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:probability",
+  "type": "numerical",
+  "text": "Let $B_{i}\\ (i = 1, 2, 3)$ be three independent events in a sample space. The probability that only $B_{1}$ occurs is $\\alpha$, only $B_{2}$ occurs is $\\beta$ and only $B_{3}$ occurs is $\\gamma$. Let $p$ be the probability that none of the events $B_{i}$ occurs and these 4 probabilities satisfy the equations $(\\alpha - 2\\beta)p = \\alpha\\beta$ and $(\\beta - 3\\gamma)p = 2\\beta\\gamma$ (All the probabilities are assumed to lie in the interval $(0, 1)$). Then $\\dfrac{P(B_{1})}{P(B_{3})}$ is equal to ______.",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 6.0,
+  "numericalTolerance": 0,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2021,
+  "sourceDate": "2021-02-24 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 29,
+  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Morning shift, Q.29 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "For independent events, the probability that only $B_{i}$ occurs is $P(B_{i})\\prod_{j \\neq i}(1 - P(B_{j}))$. Dividing by the probability that none occurs converts the given relations into relations among $\\frac{p_i}{1-p_i}$.",
+   "formulas": [
+    "\\alpha = p_{1}(1-p_{2})(1-p_{3}),\\ \\beta = p_{2}(1-p_{1})(1-p_{3}),\\ \\gamma = p_{3}(1-p_{1})(1-p_{2}),\\ p = (1-p_{1})(1-p_{2})(1-p_{3})",
+    "(\\alpha - 2\\beta)p = \\alpha\\beta \\Rightarrow \\beta = \\frac{\\alpha p}{\\alpha + 2p}",
+    "(\\beta - 3\\gamma)p = 2\\beta\\gamma \\Rightarrow \\beta = \\frac{3\\gamma p}{p - 2\\gamma}"
+   ],
+   "body": "Let $P(B_{1}) = p_{1}$, $P(B_{2}) = p_{2}$, $P(B_{3}) = p_{3}$. By independence of the events:\n$$p_{1}(1 - p_{2})(1 - p_{3}) = \\alpha \\ldots (i)$$\n$$p_{2}(1 - p_{1})(1 - p_{3}) = \\beta \\ldots (ii)$$\n$$p_{3}(1 - p_{1})(1 - p_{2}) = \\gamma \\ldots (iii)$$\n$$(1 - p_{1})(1 - p_{2})(1 - p_{3}) = p \\ldots (iv)$$\nDividing (i), (ii), (iii) each by (iv):\n$$\\frac{\\alpha}{p} = \\frac{p_{1}}{1 - p_{1}}, \\quad \\frac{\\beta}{p} = \\frac{p_{2}}{1 - p_{2}}, \\quad \\frac{\\gamma}{p} = \\frac{p_{3}}{1 - p_{3}}$$\nFrom the first given equation $(\\alpha - 2\\beta)p = \\alpha\\beta$:\n$$\\alpha p - 2\\beta p = \\alpha\\beta \\Rightarrow \\alpha p = \\beta(\\alpha + 2p) \\Rightarrow \\beta = \\frac{\\alpha p}{\\alpha + 2p}$$\nFrom the second given equation $(\\beta - 3\\gamma)p = 2\\beta\\gamma$:\n$$\\beta p - 3\\gamma p = 2\\beta\\gamma \\Rightarrow \\beta p - 2\\beta\\gamma = 3\\gamma p \\Rightarrow \\beta(p - 2\\gamma) = 3\\gamma p \\Rightarrow \\beta = \\frac{3\\gamma p}{p - 2\\gamma}$$\nEquating the two expressions for $\\beta$:\n$$\\frac{\\alpha p}{\\alpha + 2p} = \\frac{3\\gamma p}{p - 2\\gamma} \\Rightarrow \\alpha p(p - 2\\gamma) = 3\\gamma p(\\alpha + 2\\gamma)$$\nDividing by $p$ and expanding:\n$$\\alpha p - 2\\alpha\\gamma = 3\\alpha\\gamma + 6p\\gamma \\Rightarrow \\alpha p - 6p\\gamma = 5\\alpha\\gamma$$\nNow divide by $p^{2}$ and substitute $\\dfrac{\\alpha}{p} = \\dfrac{p_{1}}{1 - p_{1}}$ and $\\dfrac{\\gamma}{p} = \\dfrac{p_{3}}{1 - p_{3}}$:\n$$\\frac{p_{1}}{1 - p_{1}} - \\frac{6p_{3}}{1 - p_{3}} = \\frac{5p_{1}p_{3}}{(1 - p_{1})(1 - p_{3})}$$\nMultiplying throughout by $(1 - p_{1})(1 - p_{3})$:\n$$p_{1}(1 - p_{3}) - 6p_{3}(1 - p_{1}) = 5p_{1}p_{3}$$\n$$\\Rightarrow p_{1} - p_{1}p_{3} - 6p_{3} + 6p_{1}p_{3} = 5p_{1}p_{3} \\Rightarrow p_{1} - 6p_{3} = 0$$\n$$\\therefore \\frac{P(B_{1})}{P(B_{3})} = \\frac{p_{1}}{p_{3}} = 6$$\nSo $\\dfrac{P(B_{1})}{P(B_{3})} = 6$.",
+   "commonMistakes": "Writing the probability that only $B_{1}$ occurs as just $p_{1}$ instead of $p_{1}(1-p_{2})(1-p_{3})$, and not dividing by $p$ to convert $\\alpha, \\gamma$ into the $\\frac{p_1}{1-p_1}$, $\\frac{p_3}{1-p_3}$ forms that allow cancellation.",
+   "alternativeMethod": null,
+   "verification": "$p_{1} - 6p_{3} = 0 \\Rightarrow \\frac{p_{1}}{p_{3}} = 6$ — matches the printed answer 6.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2021 (2021-02-24 Morning), Q.29"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ21-0224-M-M-30",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:matrices-determinants",
+  "type": "numerical",
+  "text": "Let $P = \\begin{bmatrix} 3 & -1 & -2 \\\\ 2 & 0 & \\alpha \\\\ 3 & -5 & 0 \\end{bmatrix}$, where $\\alpha \\in \\mathbb{R}$. Suppose $Q = [q_{ij}]$ is a matrix satisfying $PQ = kI_{3}$ for some non-zero $k \\in \\mathbb{R}$. If $q_{23} = -\\dfrac{8}{k^{2}}$ and $|Q| = \\dfrac{k^{2}}{2}$, then $\\alpha^{2} + k^{2}$ is equal to ______.",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 17.0,
+  "numericalTolerance": 0,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2021,
+  "sourceDate": "2021-02-24 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 30,
+  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Morning shift, Q.30 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "From $PQ = kI_{3}$: take determinants to get $|P||Q| = k^{3}$ and isolate $Q = kP^{-1} = \\frac{k\\,\\text{adj }P}{|P|}$; then the given $|Q|$ and $q_{23}$ determine $\\alpha$ and $k$.",
+   "formulas": [
+    "|P|\\cdot|Q| = k^{3},\\ \\ |Q| = \\frac{k^{2}}{2} \\Rightarrow |P| = 2k",
+    "Q = kP^{-1} = \\frac{k\\,(\\text{adj }P)}{|P|} = \\frac{\\text{adj }P}{2}",
+    "|P| = 12\\alpha + 20 = 2k \\Rightarrow k = 6\\alpha + 10"
+   ],
+   "body": "Taking determinants on both sides of $PQ = kI_{3}$ (both $P$ and $Q$ are $3 \\times 3$):\n$$|P|\\cdot|Q| = k^{3}$$\nGiven $|Q| = \\dfrac{k^{2}}{2}$ (and $k \\neq 0$):\n$$|P| \\cdot \\frac{k^{2}}{2} = k^{3} \\Rightarrow |P| = 2k \\neq 0$$\nso $P$ is an invertible matrix, and\n$$Q = kP^{-1} = \\frac{k\\,(\\text{adj } P)}{|P|} = \\frac{k\\,(\\text{adj } P)}{2k} = \\frac{\\text{adj } P}{2}$$\nFor $P = \\begin{bmatrix} 3 & -1 & -2 \\\\ 2 & 0 & \\alpha \\\\ 3 & -5 & 0 \\end{bmatrix}$, the cofactors $C_{13} = -10$, $C_{23} = 12$, $C_{33} = 2$ and $C_{32} = -\\det\\begin{bmatrix} 3 & -2 \\\\ 2 & \\alpha \\end{bmatrix} = -(3\\alpha + 4)$ give the second row of adj $P$ as $(3\\alpha,\\ 6,\\ -(3\\alpha+4))$. Hence\n$$q_{23} = -\\frac{(3\\alpha + 4)}{2}$$\nGiven $q_{23} = -\\dfrac{8}{k^{2}}$:\n$$-\\frac{(3\\alpha + 4)}{2} = -\\frac{8}{k^{2}} \\Rightarrow k^{2}(3\\alpha + 4) = 16$$\nAlso, expanding $|P|$ along the first row:\n$$|P| = 3(0 + 5\\alpha) - (-1)(-3\\alpha) + (-2)(-10) = 15\\alpha - 3\\alpha + 20 = 12\\alpha + 20$$\n$$12\\alpha + 20 = 2k \\Rightarrow k = 10 + 6\\alpha \\ldots (i)$$\nSubstituting $k = 6\\alpha + 10$ into $k^{2}(3\\alpha + 4) = 16$:\n$$(6\\alpha + 10)^{2}(3\\alpha + 4) = 16 \\Rightarrow 4(3\\alpha + 5)^{2}(3\\alpha + 4) = 16$$\n$$(3\\alpha + 5)^{2}(3\\alpha + 4) = 4$$\nPutting $u = 3\\alpha$: $(u + 5)^{2}(u + 4) = 4$, i.e.\n$$u^{3} + 14u^{2} + 65u + 96 = 0 \\Rightarrow (u + 3)(u^{2} + 11u + 32) = 0$$\nSince $u^{2} + 11u + 32$ has discriminant $121 - 128 < 0$, the only real root is $u = -3$:\n$$\\alpha = -1, \\qquad k = 6(-1) + 10 = 4$$\n$$\\therefore \\alpha^{2} + k^{2} = (-1)^{2} + 4^{2} = 1 + 16 = 17$$\nSo $\\alpha^{2} + k^{2} = 17$.",
+   "commonMistakes": "Writing $Q = \\text{adj }P/|P|$ (missing the factor $k$) or $Q = \\text{adj }P/k$, and sign slips while expanding $|P|$ or the cofactor $C_{32} = -(3\\alpha + 4)$ that produces $q_{23}$.",
+   "alternativeMethod": null,
+   "verification": "With $\\alpha = -1$, $k = 4$: $q_{23} = -\\frac{3(-1)+4}{2} = -\\frac{1}{2} = -\\frac{8}{4^{2}}$ $\\checkmark$, $|P| = 8 = 2k$ $\\checkmark$, $|Q| = \\frac{|\\text{adj }P|}{8} = \\frac{|P|^{2}}{8} = 8 = \\frac{k^{2}}{2}$ $\\checkmark$; $\\alpha^{2} + k^{2} = 17$ — matches the printed answer 17.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2021 (2021-02-24 Morning), Q.30"
    ],
    "isAiGenerated": false
   }
