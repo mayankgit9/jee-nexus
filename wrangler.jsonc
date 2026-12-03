@@ -28,6 +28,11 @@
   // no credentials exposed; sandbox z-ai endpoint is unreachable from Workers).
   "ai": { "binding": "AI" },
   "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "0c3c964027f94d12b2bfb56a9534dac8" }],
+  // Incremental cache for the OpenNext prerender (home shell). KV namespace
+  // "jee-nexus-next-cache" (created 2026-12-03). See open-next.config.ts note —
+  // without this binding the prerendered shell is re-rendered per request and
+  // blows the Workers free-plan CPU budget (1102s).
+  "kv_namespaces": [{ "binding": "NEXT_INC_CACHE_KV", "id": "e92aa940c1e14609b060eb27e0e3f114" }],
   "vars": {
     "ADMIN_EMAILS": "admin@jee-nexus.dev,mayankgit9@gmail.com,session16@jee-nexus.dev,agent18@jee-nexus.dev"
   },

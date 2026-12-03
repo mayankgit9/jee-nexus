@@ -6,6 +6,53 @@ Legend: ✅ done · 🔄 in progress · ⏳ not started · 🚫 blocked
 
 ---
 
+## 2026-12-03 — SESSION 21 · LIVE 1102 OUTAGE FIXED (KV incremental cache); +28 QUESTIONS LIVE; PIPELINE HARDENING
+
+### Production outage: intermittent "Worker exceeded resource limits" (1102)
+- Symptom: ~14% of requests site-wide returned 1102/503 (even static assets,
+  even unauthenticated 401s); browser showed the Cloudflare 1102 page; wrangler
+  tail caught "Worker exceeded CPU time limit" + a secondary TypeError.
+- Root cause: OpenNext had NO incremental cache (R2 not enabled on the
+  account) → the prerendered home shell (fully static "/" in the prerender
+  manifest, index.cache present at build) was re-rendered per request with
+  full React SSR (~100-240ms CPU each) → Workers free-plan 10ms CPU budget
+  blown on isolates → killed requests everywhere.
+- Fix: created KV namespace "jee-nexus-next-cache"
+  (e92aa940c1e14609b060eb27e0e3f114), wired the built-in
+  kvIncrementalCache override in open-next.config.ts + kv_namespaces binding
+  NEXT_INC_CACHE_KV in wrangler.jsonc; full OpenNext rebuild + wrangler deploy.
+- Verified: KV populated with incremental-cache/* entries after first hits;
+  56/56 load-test requests 200 (was ~86% before); 35/35 tailed requests Ok,
+  zero CPU-limit errors; browser e2e: home shell renders, PYQ Library shows
+  live counts (2019: 1407, 2020: 466, 2021: 435), year breakdown + chapter
+  question lists render with KaTeX; zero console errors. Post-fix CPU
+  (API routes, DB-bound): 10-70ms, within free-plan burst tolerance; the one
+  ~240ms outlier is a cold-start isolate loading the 5.6MB bundle.
+- Follow-up for the user (cannot be done via API): enable R2 in the CF
+  dashboard for a stronger cache, or upgrade to Workers Paid if traffic grows.
+
+### Corpus: +28 questions live (all uploads verified via /api/pyq)
+- Manual build+upload pass while VLM quota was dead: 2020 chemistry +17,
+  2020 mathematics +6 (transcribed-but-unuploaded backlog; the /api/pyq
+  summary endpoint lags — detail/live-pid counts are the source of truth).
+- build_import2.py hardening: new fallback recovers questions that locate2
+  misclassifies as 'mcq' with a bare numeric answerVal while the VLM scan
+  has no options but a numerical answer (mcq_recovered_as_numerical; printed
+  answer wins) → +4 physics, +1 chemistry. Option length cap 160 → 220
+  (one legit 181-char option was being dropped).
+- 3 broken-option transcriptions deleted (empty/garbage option sets) so the
+  supervisor re-transcribes them when the z-ai quota recovers.
+
+### Pipeline state
+- Supervisor alive (PID 27064): 2020 physics 326/397 transcribed; quota-dead
+  (429) since ~23:00 Dec 2, backing off 10 min per probe, auto-resumes.
+- Stale cron job "JEE 2019 PYQ heavy driver" deleted (2019 verified complete
+  at 1407; its chat no longer existed and every run failed verification).
+- Known data-quality flag for the gap review: 2020 physics "Waves" chapter
+  holds 101/323 questions — suspicious classifier fallback concentration.
+
+---
+
 ## 2026-12-02 — SESSION 20 · ENVIRONMENT REBUILT FROM GITHUB; 2019 CLOSED; ALL-YEAR LOCATOR; LIVE BUG FIXES; 2020-2026 VLM PIPELINE RUNNING
 
 ### Disaster recovery (the previous sandbox was deleted mid-flight)
