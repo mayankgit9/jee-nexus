@@ -1,987 +1,10 @@
 [
  {
-  "publicId": "PYQ21-0224-M-P-02",
-  "subjectKey": "physics",
-  "chapterKey": "physics:ray-optics",
-  "type": "mcq_single",
-  "text": "The focal length $f$ is related to the radius of curvature $r$ of the spherical convex mirror by:",
-  "options": [
-   "$f = +\\dfrac{r}{2}$",
-   "$f = -r$",
-   "$f = -\\dfrac{r}{2}$",
-   "$f = r$"
-  ],
-  "correctOptions": [
-   0
-  ],
-  "numericalAnswer": null,
-  "numericalTolerance": null,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-02-24 09:30",
-  "sourceShift": "Morning",
-  "sourceQuestionNumber": 2,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Morning shift, Q.2 (original PDF)",
-  "tags": [],
-  "images": [],
-  "solution": {
-   "keyConcept": "For any spherical mirror the magnitude of the focal length is half the radius of curvature, $|f| = r/2$. For a convex mirror the principal focus is virtual and lies behind the mirror, so its focal length is taken positive.",
-   "formulas": [
-    "|f| = \\frac{r}{2}",
-    "f_{\\text{convex}} = +\\frac{r}{2}"
-   ],
-   "body": "For a spherical mirror, the focal length is half the radius of curvature in magnitude:\n$$|f| = \\frac{r}{2}$$\nA convex mirror reflects a beam of light parallel to the principal axis as a diverging beam; the reflected rays appear to come from a point F behind the mirror. The principal focus of a convex mirror is therefore virtual and lies behind the mirror.\nSince for the convex mirror the focus is behind the mirror, its focal length is taken positive:\n$$f = +\\frac{r}{2}$$\nHence the focal length of a spherical convex mirror is $f = +\\dfrac{r}{2}$, which is printed option (1).",
-   "commonMistakes": "Students often mark $f = -r/2$ for a convex mirror out of habit with sign conventions; for the convex mirror the focus is behind the mirror, and the printed key takes the focal length positive, $f = +r/2$.",
-   "alternativeMethod": null,
-   "verification": "For a convex mirror the focus lies behind the mirror, giving $f = +r/2$ — option (1), matching the printed answer key.",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-24 Morning), Q.2"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0224-M-P-03",
-  "subjectKey": "physics",
-  "chapterKey": "physics:wave-optics",
-  "type": "mcq_single",
-  "text": "In a Young's double slit experiment, the width of one of the slits is three times that of the other. The amplitude of the light coming from a slit is proportional to the slit-width. Find the ratio of the maximum to the minimum intensity in the interference pattern.",
-  "options": [
-   "1 : 4",
-   "3 : 1",
-   "4 : 1",
-   "2 : 1"
-  ],
-  "correctOptions": [
-   2
-  ],
-  "numericalAnswer": null,
-  "numericalTolerance": null,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-02-24 09:30",
-  "sourceShift": "Morning",
-  "sourceQuestionNumber": 3,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Morning shift, Q.3 (original PDF)",
-  "tags": [],
-  "images": [],
-  "solution": {
-   "keyConcept": "In YDSE with unequal slits, intensity is proportional to the square of the amplitude, and the ratio of maximum to minimum intensity is $I_{max}/I_{min} = (A_{1}+A_{2})^{2}/(A_{1}-A_{2})^{2}$.",
-   "formulas": [
-    "A \\propto w",
-    "I \\propto A^{2}",
-    "\\frac{I_{max}}{I_{min}} = \\frac{(A_{1} + A_{2})^{2}}{(A_{1} - A_{2})^{2}}"
-   ],
-   "body": "Let the amplitudes of the light coming from the two slits be $A_{1}$ and $A_{2}$.\nSince the amplitude is proportional to the slit-width and one slit is three times as wide as the other:\n$$\\frac{A_{2}}{A_{1}} = \\frac{w_{2}}{w_{1}} = 3 \\Rightarrow A_{2} = 3A_{1}$$\nIntensity is proportional to the square of the amplitude:\n$$I \\propto A^{2} \\Rightarrow I_{2} = 9I_{1}$$\nAt the maxima of the interference pattern the two waves arrive in phase (resultant amplitude $A_{1} + A_{2}$), and at the minima they arrive out of phase (resultant amplitude $|A_{1} - A_{2}|$):\n$$\\frac{I_{max}}{I_{min}} = \\frac{I_{1} + I_{2}}{|I_{1} - I_{2}|} = \\frac{(A_{1} + A_{2})^{2}}{(A_{1} - A_{2})^{2}}$$\nSubstituting $A_{2} = 3A_{1}$:\n$$\\frac{I_{max}}{I_{min}} = \\frac{(A_{1} + 3A_{1})^{2}}{(A_{1} - 3A_{1})^{2}} = \\frac{(4A_{1})^{2}}{(2A_{1})^{2}} = \\frac{16A_{1}^{2}}{4A_{1}^{2}} = 4$$\n$$\\therefore \\ I_{max} : I_{min} = 4 : 1$$\nHence the ratio of the maximum to the minimum intensity in the interference pattern is $4 : 1$ — printed option (3).",
-   "commonMistakes": "The common trap is to take intensity proportional to amplitude (which gives 3 : 1 or 2 : 1) instead of to the square of the amplitude, or to use the amplitudes without squaring in the $I_{max}/I_{min}$ ratio.",
-   "alternativeMethod": null,
-   "verification": "With $A_{2} = 3A_{1}$: $(A_{1}+A_{2})^{2}/(A_{1}-A_{2})^{2} = (4A_{1})^{2}/(2A_{1})^{2} = 16/4 = 4$, i.e. $4 : 1$ — option (3), matching the printed key.",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-24 Morning), Q.3"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0224-M-P-04",
-  "subjectKey": "physics",
-  "chapterKey": "physics:kinematics",
-  "type": "mcq_single",
-  "text": "Two stars of masses $m$ and $2m$ at a distance $d$ rotate about their common centre of mass in free space. The period of revolution is :",
-  "options": [
-   "$\\dfrac{1}{2\\pi}\\sqrt{\\dfrac{d^{3}}{3Gm}}$",
-   "$2\\pi\\sqrt{\\dfrac{d^{3}}{3Gm}}$",
-   "$\\dfrac{1}{2\\pi}\\sqrt{\\dfrac{3Gm}{d^{3}}}$",
-   "$2\\pi\\sqrt{\\dfrac{3Gm}{d^{3}}}$"
-  ],
-  "correctOptions": [
-   1
-  ],
-  "numericalAnswer": null,
-  "numericalTolerance": null,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-02-24 09:30",
-  "sourceShift": "Morning",
-  "sourceQuestionNumber": 4,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Morning shift, Q.4 (original PDF)",
-  "tags": [],
-  "images": [],
-  "solution": {
-   "keyConcept": "For two gravitationally bound stars, both revolve about the common centre of mass (CM) with the same angular velocity $\\omega$, and gravity supplies the centripetal force. The CM divides the separation inversely as the masses, so the heavier star ($2m$) orbits at radius $d/3$.",
-   "formulas": [
-    "F = \\frac{Gm_1m_2}{d^2}",
-    "\\frac{Gm_1m_2}{d^2} = m_2\\omega^2 r_2",
-    "T = \\frac{2\\pi}{\\omega}"
-   ],
-   "body": "Step 1 — Locate the centre of mass. For masses $m$ and $2m$ separated by $d$:\n$$m r_1 = 2m r_2,\\quad r_1 + r_2 = d \\Rightarrow r_2 = \\frac{d}{3},\\ r_1 = \\frac{2d}{3}$$\nso the star of mass $2m$ moves in a circle of radius $d/3$ about the CM (and the star $m$ at $2d/3$).\n\nStep 2 — Gravity provides the centripetal force on the star of mass $2m$:\n$$\\frac{G(2m)m}{d^{2}} = (2m)\\omega^{2}\\left(\\frac{d}{3}\\right)$$\nCancelling $2m$:\n$$\\frac{Gm}{d^{2}} = \\frac{\\omega^{2} d}{3}$$\n\nStep 3 — Solve for the angular velocity:\n$$\\omega^{2} = \\frac{3Gm}{d^{3}} \\Rightarrow \\omega = \\sqrt{\\frac{3Gm}{d^{3}}}$$\n\nStep 4 — Period of revolution:\n$$T = \\frac{2\\pi}{\\omega} = 2\\pi\\sqrt{\\frac{d^{3}}{3Gm}}$$\nHence the period of revolution is $2\\pi\\sqrt{\\dfrac{d^{3}}{3Gm}}$ — option (2).",
-   "commonMistakes": "Using the full separation $d$ (or $2d/3$) as the orbital radius of the $2m$ star instead of $d/3$, or forgetting that both stars share the same $\\omega$. Quick check: two-body rotation gives $\\omega^{2} = G(m_1+m_2)/d^{3} = 3Gm/d^{3}$.",
-   "alternativeMethod": null,
-   "verification": "$\\omega^{2} = G(m+2m)/d^{3} = 3Gm/d^{3}$ ✓, so $T = 2\\pi\\sqrt{d^{3}/3Gm}$ — option (2), the printed key.",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-24 Morning), Q.4"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0224-M-P-05",
+  "publicId": "PYQ21-0225-M-P-22",
   "subjectKey": "physics",
   "chapterKey": "physics:electrostatics",
-  "type": "mcq_single",
-  "text": "A current through a wire depends on time as $i = \\alpha t + \\beta t^{2}$, where $\\alpha = 20\\ \\text{A/s}$ and $\\beta = 8\\ \\text{A s}^{-2}$. Find the charge crossed through a section of the wire in $15\\ \\text{s}$.",
-  "options": [
-   "$2250\\ \\text{C}$",
-   "$11250\\ \\text{C}$",
-   "$2100\\ \\text{C}$",
-   "$260\\ \\text{C}$"
-  ],
-  "correctOptions": [
-   1
-  ],
-  "numericalAnswer": null,
-  "numericalTolerance": null,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-02-24 09:30",
-  "sourceShift": "Morning",
-  "sourceQuestionNumber": 5,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Morning shift, Q.5 (original PDF)",
-  "tags": [],
-  "images": [],
-  "solution": {
-   "keyConcept": "Current is the rate of flow of charge, $i = dq/dt$; the charge crossing a section in a time interval is the time integral of the current over that interval.",
-   "formulas": [
-    "i = \\frac{dq}{dt}",
-    "q = \\int i\\,dt"
-   ],
-   "body": "The current through the wire varies with time as\n$$i = \\alpha t + \\beta t^{2} = 20t + 8t^{2}$$\nCurrent is the rate of flow of charge:\n$$i = \\frac{dq}{dt} \\Rightarrow dq = i\\,dt$$\nThe charge crossed through a section of the wire from $t = 0$ to $t = 15\\ \\text{s}$ is\n$$q = \\int_{0}^{15} (20t + 8t^{2})\\,dt$$\nIntegrating term by term:\n$$q = \\left[\\frac{20t^{2}}{2} + \\frac{8t^{3}}{3}\\right]_{0}^{15} = \\left[10t^{2} + \\frac{8t^{3}}{3}\\right]_{0}^{15}$$\nSubstituting the upper limit $t = 15\\ \\text{s}$:\n$$q = 10 \\times (15)^{2} + \\frac{8}{3} \\times (15)^{3}$$\n$$q = 10 \\times 225 + \\frac{8}{3} \\times 3375$$\n$$q = 2250 + 8 \\times 1125 = 2250 + 9000$$\n$$q = 11250\\ \\text{C}$$\nHence the charge crossed through a section of the wire in $15\\ \\text{s}$ is $11250\\ \\text{C}$ — printed option (2).",
-   "commonMistakes": "The frequent error is to multiply current by time (valid only for steady current) instead of integrating, or to slip on the $t^{3}/3$ factor of the second term (using $8t^{3}$ or $4t^{3}$), which yields the wrong options such as $2250\\ \\text{C}$.",
-   "alternativeMethod": null,
-   "verification": "$q = 10(15)^{2} + \\frac{8}{3}(15)^{3} = 2250 + 9000 = 11250\\ \\text{C}$ — option (2), matching the printed key.",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-24 Morning), Q.5"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0224-M-P-06",
-  "subjectKey": "physics",
-  "chapterKey": "physics:kinematics",
-  "type": "mcq_single",
-  "text": "Moment of inertia (M.I.) of four bodies, having same mass and radius, are reported as:\n$I_{1}$ = M.I. of thin circular ring about its diameter.\n$I_{2}$ = M.I. of circular disc about an axis perpendicular to the disc and going through the centre.\n$I_{3}$ = M.I. of solid cylinder about its axis and $I_{4}$ = M.I. of solid sphere about its diameter.\nThen :",
-  "options": [
-   "$I_{1} + I_{3} < I_{2} + I_{4}$",
-   "$I_{1} + I_{2} = I_{3} + \\dfrac{5I_{4}}{2}$",
-   "$I_{1} = I_{2} = I_{3} > I_{4}$",
-   "$I_{1} = I_{2} = I_{3} < I_{4}$"
-  ],
-  "correctOptions": [
-   2
-  ],
-  "numericalAnswer": null,
-  "numericalTolerance": null,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-02-24 09:30",
-  "sourceShift": "Morning",
-  "sourceQuestionNumber": 6,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Morning shift, Q.6 (original PDF)",
-  "tags": [],
-  "images": [],
-  "solution": {
-   "keyConcept": "Standard moments of inertia (mass $M$, radius $R$): a ring about a diameter, a disc about the central perpendicular axis and a solid cylinder about its own axis all equal $MR^{2}/2$, while a solid sphere about a diameter is $\\frac{2}{5}MR^{2}$.",
-   "formulas": [
-    "I_{\\text{ring about diameter}} = \\frac{MR^{2}}{2}",
-    "I_{\\text{disc about central perpendicular axis}} = \\frac{MR^{2}}{2}",
-    "I_{\\text{solid cylinder about its axis}} = \\frac{MR^{2}}{2}",
-    "I_{\\text{solid sphere about diameter}} = \\frac{2}{5}MR^{2}"
-   ],
-   "body": "All four bodies have the same mass $M$ and radius $R$.\nThin circular ring about its diameter (by the perpendicular-axis theorem, this is half of $MR^{2}$, the value about the central perpendicular axis):\n$$I_{1} = \\frac{MR^{2}}{2}$$\nCircular disc about an axis perpendicular to the disc and going through the centre:\n$$I_{2} = \\frac{MR^{2}}{2}$$\nSolid cylinder about its own axis:\n$$I_{3} = \\frac{MR^{2}}{2}$$\nSolid sphere about its diameter:\n$$I_{4} = \\frac{2}{5}MR^{2} = 0.4\\,MR^{2}$$\nComparing the four values:\n$$I_{1} = I_{2} = I_{3} = \\frac{MR^{2}}{2} = 0.5\\,MR^{2} > 0.4\\,MR^{2} = I_{4}$$\n$$\\Rightarrow I_{1} = I_{2} = I_{3} > I_{4}$$\nHence option (3) is correct.",
-   "commonMistakes": "The usual trap is to use $MR^{2}$ for the ring (that is the value about the central perpendicular axis, not about a diameter) or to mix up the solid sphere's $\\frac{2}{5}MR^{2}$ with $\\frac{2}{7}MR^{2}$ (hollow sphere), which destroys the comparison.",
-   "alternativeMethod": null,
-   "verification": "Numerically $I_{1} = I_{2} = I_{3} = 0.5\\,MR^{2}$ and $I_{4} = 0.4\\,MR^{2}$, so $I_{1} = I_{2} = I_{3} > I_{4}$ — option (3), matching the printed key.",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-24 Morning), Q.6"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0224-M-P-07",
-  "subjectKey": "physics",
-  "chapterKey": "physics:waves",
-  "type": "mcq_single",
-  "text": "Given below are two statements :\nStatement-I : Two photons having equal linear momenta have equal wavelengths.\nStatement-II : If the wavelength of photon is decreased, then the momentum and energy of a photon will also decrease.\nIn the light of the above statements, choose the correct answer from the options given below.",
-  "options": [
-   "Both Statement I and Statement II are true",
-   "Statement I is false but Statement II is true",
-   "Both Statement I and Statement II are false",
-   "Statement I is true but Statement II is false"
-  ],
-  "correctOptions": [
-   3
-  ],
-  "numericalAnswer": null,
-  "numericalTolerance": null,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-02-24 09:30",
-  "sourceShift": "Morning",
-  "sourceQuestionNumber": 7,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Morning shift, Q.7 (original PDF)",
-  "tags": [],
-  "images": [],
-  "solution": {
-   "keyConcept": "For a photon, momentum $p = h/\\lambda$ and energy $E = hc/\\lambda$; both are inversely proportional to the wavelength, so equal momenta means equal wavelengths, and a smaller wavelength means larger momentum and energy.",
-   "formulas": [
-    "p = \\frac{h}{\\lambda}",
-    "E = \\frac{hc}{\\lambda}"
-   ],
-   "body": "For a photon of wavelength $\\lambda$, the momentum and energy are\n$$p = \\frac{h}{\\lambda}, \\qquad E = \\frac{hc}{\\lambda}$$\nStatement-I: If two photons have equal linear momenta, $p_{1} = p_{2}$:\n$$\\frac{h}{\\lambda_{1}} = \\frac{h}{\\lambda_{2}} \\Rightarrow \\lambda_{1} = \\lambda_{2}$$\nSo two photons having equal linear momenta indeed have equal wavelengths — Statement-I is TRUE.\nStatement-II: If the wavelength of a photon is decreased, then since $p = h/\\lambda$ and $E = hc/\\lambda$ are both inversely proportional to $\\lambda$:\n$$\\lambda \\downarrow \\;\\Rightarrow\\; p = \\frac{h}{\\lambda} \\uparrow, \\qquad E = \\frac{hc}{\\lambda} \\uparrow$$\nthe momentum and energy of the photon INCREASE (they do not decrease) — Statement-II is FALSE.\nTherefore Statement-I is true but Statement-II is false, which is printed option (4).",
-   "commonMistakes": "The trap is assuming that a smaller wavelength means smaller momentum and energy; since $p = h/\\lambda$ and $E = hc/\\lambda$ vary inversely with $\\lambda$, decreasing the wavelength increases both, so Statement-II is false.",
-   "alternativeMethod": null,
-   "verification": "Equal $p$ forces equal $\\lambda$ (Statement I true); halving $\\lambda$ doubles both $p$ and $E$ (Statement II false) — option (4), matching the printed key.",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-24 Morning), Q.7"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0224-M-P-08",
-  "subjectKey": "physics",
-  "chapterKey": "physics:oscillations",
-  "type": "mcq_single",
-  "text": "In the given figure, a mass $M$ is attached to a horizontal spring which is fixed on one side to a rigid support. The spring constant of the spring is $k$. The mass oscillates on a frictionless surface with time period $T$ and amplitude $A$. When the mass is in equilibrium position, as shown in the figure, another mass $m$ is gently placed on it. The new amplitude of oscillation will be :",
-  "options": [
-   "$\\left(\\dfrac{M-m}{M}\\right)A$",
-   "$\\left(\\sqrt{\\dfrac{M}{M+m}}\\right)A$",
-   "$\\left(\\dfrac{M+m}{M}\\right)A$",
-   "$\\left(\\dfrac{M}{M-m}\\right)A$"
-  ],
-  "correctOptions": [
-   1
-  ],
-  "numericalAnswer": null,
-  "numericalTolerance": null,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-02-24 09:30",
-  "sourceShift": "Morning",
-  "sourceQuestionNumber": 8,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Morning shift, Q.8 (original PDF)",
-  "tags": [],
-  "images": [],
-  "solution": {
-   "keyConcept": "Placing mass $m$ on the oscillator at the equilibrium (mean) position is a perfectly inelastic encounter: horizontal momentum is conserved, $MV = (M+m)V'$, while the new angular frequency becomes $\\omega' = \\sqrt{k/(M+m)}$. The new amplitude follows from $A' = V'/\\omega'$.",
-   "formulas": [
-    "MV = (M+m)V'",
-    "\\omega = \\sqrt{\\frac{k}{M}}",
-    "\\omega' = \\sqrt{\\frac{k}{M+m}}",
-    "A' = \\frac{V'}{\\omega'}"
-   ],
-   "body": "Step 1 — Speed at the equilibrium position. The mass $M$ oscillates with amplitude $A$ and angular frequency\n$$\\omega = \\sqrt{\\frac{k}{M}}$$\nAt the mean (equilibrium) position its speed is maximum:\n$$V = A\\omega$$\n\nStep 2 — Momentum is conserved while $m$ is gently placed on $M$ (no external horizontal force acts during that instant):\n$$MV = (M+m)V' \\Rightarrow MA\\omega = (M+m)V'$$\n\nStep 3 — New angular frequency of the combined mass on the same spring:\n$$\\omega' = \\sqrt{\\frac{k}{M+m}}$$\n\nStep 4 — New amplitude. The combined mass starts from the mean position with speed $V'$:\n$$A' = \\frac{V'}{\\omega'} = \\frac{MA\\omega}{(M+m)\\omega'}$$\nSubstituting $\\omega = \\sqrt{k/M}$ and $\\omega' = \\sqrt{k/(M+m)}$:\n$$A' = \\frac{MA\\sqrt{k/M}}{(M+m)\\sqrt{k/(M+m)}} = \\frac{A\\sqrt{Mk}}{\\sqrt{(M+m)k}} = A\\sqrt{\\frac{M}{M+m}}$$\nHence the new amplitude of oscillation is $A' = A\\sqrt{\\dfrac{M}{M+m}}$ — option (2).",
-   "commonMistakes": "Assuming the amplitude remains $A$ (only the period changes), or computing the new speed $V' = \\frac{M}{M+m}A\\omega$ but then dividing by the OLD angular frequency, which gives the wrong answer $\\frac{M}{M+m}A$ (a trap set among the options).",
-   "alternativeMethod": null,
-   "verification": "$A' = A\\sqrt{M/(M+m)} < A$, as expected when mass is added at the mean position ✓ — option (2), the printed key.",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-24 Morning), Q.8"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0224-M-P-09",
-  "subjectKey": "physics",
-  "chapterKey": "physics:wave-optics",
-  "type": "mcq_single",
-  "text": "If $Y$, $K$ and $\\eta$ are the values of Young's modulus, bulk modulus and modulus of rigidity of any material respectively. Choose the correct relation for these parameters.",
-  "options": [
-   "$Y = \\dfrac{9K\\eta}{3K - \\eta}\\ \\text{N/m}^{2}$",
-   "$\\eta = \\dfrac{3YK}{9K + Y}\\ \\text{N/m}^{2}$",
-   "$Y = \\dfrac{9K\\eta}{2\\eta + 3K}\\ \\text{N/m}^{2}$",
-   "$K = \\dfrac{Y\\eta}{9\\eta - 3Y}\\ \\text{N/m}^{2}$"
-  ],
-  "correctOptions": [
-   3
-  ],
-  "numericalAnswer": null,
-  "numericalTolerance": null,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-02-24 09:30",
-  "sourceShift": "Morning",
-  "sourceQuestionNumber": 9,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Morning shift, Q.9 (original PDF)",
-  "tags": [],
-  "images": [],
-  "solution": {
-   "keyConcept": "The three elastic constants are linked through Poisson's ratio $\\sigma$ by $Y = 3K(1 - 2\\sigma)$ and $Y = 2\\eta(1 + \\sigma)$; eliminating $\\sigma$ gives the standard relation $Y = \\dfrac{9K\\eta}{3K + \\eta}$.",
-   "formulas": [
-    "Y = 3K(1 - 2\\sigma)",
-    "Y = 2\\eta(1 + \\sigma)",
-    "Y = \\frac{9K\\eta}{3K + \\eta}"
-   ],
-   "body": "The elastic constants of a material satisfy (with $\\sigma$ = Poisson's ratio):\n$$Y = 3K(1 - 2\\sigma) \\quad \\ldots\\text{(i)}$$\n$$Y = 2\\eta(1 + \\sigma) \\quad \\ldots\\text{(ii)}$$\nFrom Eq. (i):\n$$1 - 2\\sigma = \\frac{Y}{3K} \\Rightarrow \\sigma = \\frac{1}{2}\\left(1 - \\frac{Y}{3K}\\right)$$\nFrom Eq. (ii):\n$$1 + \\sigma = \\frac{Y}{2\\eta} \\Rightarrow \\sigma = \\frac{Y}{2\\eta} - 1$$\nEquating the two expressions for $\\sigma$:\n$$\\frac{1}{2}\\left(1 - \\frac{Y}{3K}\\right) = \\frac{Y}{2\\eta} - 1$$\nMultiplying both sides by 2:\n$$1 - \\frac{Y}{3K} = \\frac{Y}{\\eta} - 2$$\n$$\\Rightarrow 3 = \\frac{Y}{\\eta} + \\frac{Y}{3K}$$\nMultiplying throughout by $3K\\eta$:\n$$9K\\eta = 3KY + Y\\eta$$\nCollecting the $K$ terms on one side:\n$$K(9\\eta - 3Y) = Y\\eta$$\n$$\\Rightarrow K = \\frac{Y\\eta}{9\\eta - 3Y}$$\nHence the correct relation is $K = \\dfrac{Y\\eta}{9\\eta - 3Y}\\ \\text{N/m}^{2}$ — printed option (4).",
-   "commonMistakes": "Wrong choices come from sign slips while eliminating $\\sigma$: the master relation is $Y = \\dfrac{9K\\eta}{3K+\\eta}$, and correct rearrangement gives $K = \\dfrac{Y\\eta}{9\\eta-3Y}$; the distractors merely flip signs ($3K-\\eta$, $9K+Y$, $2\\eta+3K$).",
-   "alternativeMethod": null,
-   "verification": "From $Y = \\frac{9K\\eta}{3K+\\eta}$: $3KY + Y\\eta = 9K\\eta \\Rightarrow K(9\\eta-3Y) = Y\\eta \\Rightarrow K = \\frac{Y\\eta}{9\\eta-3Y}$ — option (4), matching the printed key.",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-24 Morning), Q.9"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0224-M-P-10",
-  "subjectKey": "physics",
-  "chapterKey": "physics:kinematics",
-  "type": "mcq_single",
-  "text": "In the given figure, the energy levels of hydrogen atom have been shown along with some transitions marked A, B, C, D and E. The transitions A, B and C respectively represent :",
-  "options": [
-   "The ionization potential of hydrogen, second member of Balmer series and third member of Paschen series.",
-   "The first member of the Lyman series, third member of Balmer series and second member of Paschen series.",
-   "The series limit of Lyman series, third member of Balmer series and second member of Paschen series.",
-   "The series limit of Lyman series, second member of Balmer series and second member of Paschen series."
-  ],
-  "correctOptions": [
-   2
-  ],
-  "numericalAnswer": null,
-  "numericalTolerance": null,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-02-24 09:30",
-  "sourceShift": "Morning",
-  "sourceQuestionNumber": 10,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Morning shift, Q.10 (original PDF)",
-  "tags": [],
-  "images": [
-   {
-    "url": "/pyq/2021/PYQ21-0224-M-P-10-fs1.webp",
-    "altText": "Energy level diagram of the hydrogen atom with the transitions A, B, C, D and E marked (shown with the solution)",
-    "kind": "solution",
-    "isOriginalExamImage": true
-   }
-  ],
-  "solution": {
-   "keyConcept": "Hydrogen spectral series: Lyman transitions end on $n = 1$, Balmer on $n = 2$, Paschen on $n = 3$; members are counted in order of the upper level ($3\\to2$, $4\\to2$, $5\\to2$ for Balmer) and the series limit corresponds to $n = \\infty$.",
-   "formulas": [
-    "E_{n} = -\\frac{13.6}{n^{2}}\\ \\text{eV}",
-    "\\frac{1}{\\lambda} = R\\left(\\frac{1}{n_{1}^{2}} - \\frac{1}{n_{2}^{2}}\\right)"
-   ],
-   "body": "The energy of the $n$th level of the hydrogen atom is\n$$E_{n} = -\\frac{13.6}{n^{2}}\\ \\text{eV}$$\nAll transitions that end on the ground level $n = 1$ form the Lyman series. Its series limit is the transition from the continuum level $n \\to \\infty$ (where $E = 0$) down to $n = 1$; in the given figure this is transition A. So A represents the series limit of the Lyman series.\nAll transitions ending on $n = 2$ form the Balmer series. Its members, in order, are $3 \\to 2$ (first member), $4 \\to 2$ (second member) and $5 \\to 2$ (third member). In the figure, transition B is the $5 \\to 2$ transition, i.e. the third member of the Balmer series.\nAll transitions ending on $n = 3$ form the Paschen series. Its members, in order, are $4 \\to 3$ (first member) and $5 \\to 3$ (second member). In the figure, transition C is the $5 \\to 3$ transition, i.e. the second member of the Paschen series.\nHence A, B and C respectively represent the series limit of the Lyman series, the third member of the Balmer series and the second member of the Paschen series — printed option (3).",
-   "commonMistakes": "The usual confusion is between the 'series limit' ($n = \\infty \\to n_{1}$) and the 'first member' ($n_{1}+1 \\to n_{1}$), and miscounting members — for the Balmer series the third member is $5 \\to 2$ (not $4 \\to 2$), since counting starts at $3 \\to 2$.",
-   "alternativeMethod": null,
-   "verification": "A: $\\infty \\to 1$ = Lyman series limit; B: $5 \\to 2$ = third Balmer member; C: $5 \\to 3$ = second Paschen member — exactly option (3), matching the printed key.",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-24 Morning), Q.10"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0224-M-P-11",
-  "subjectKey": "physics",
-  "chapterKey": "physics:gravitation",
-  "type": "mcq_single",
-  "text": "Four identical particles of equal masses $1\\ \\text{kg}$ made to move along the circumference of a circle of radius $1\\ \\text{m}$ under the action of their own mutual gravitational attraction. The speed of each particle will be :",
-  "options": [
-   "$\\sqrt{G\\left(1+2\\sqrt{2}\\right)}$",
-   "$\\sqrt{\\dfrac{G\\left(1+2\\sqrt{2}\\right)}{2}}$",
-   "$\\dfrac{G\\left(1+2\\sqrt{2}\\right)}{2}$",
-   "$\\dfrac{\\sqrt{G\\left(1+2\\sqrt{2}\\right)}}{2}$"
-  ],
-  "correctOptions": [
-   3
-  ],
-  "numericalAnswer": null,
-  "numericalTolerance": null,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-02-24 09:30",
-  "sourceShift": "Morning",
-  "sourceQuestionNumber": 11,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Morning shift, Q.11 (original PDF)",
-  "tags": [],
-  "images": [
-   {
-    "url": "/pyq/2021/PYQ21-0224-M-P-11-fs1.webp",
-    "altText": "Four particles at the corners of a square inscribed in a circle of radius R, showing the gravitational forces on one particle: F1 from the diagonally opposite particle (along the d",
-    "kind": "solution",
-    "isOriginalExamImage": true
-   }
-  ],
-  "solution": {
-   "keyConcept": "In a symmetric cluster of identical gravitating particles moving on a common circle, the vector sum of the gravitational forces on each particle acts along the radius and supplies the centripetal force $mv^{2}/R$.",
-   "formulas": [
-    "F=\\frac{Gm_{1}m_{2}}{r^{2}}",
-    "F_{\\text{net}}=\\frac{mv^{2}}{R}"
-   ],
-   "body": "For the four-particle system to be symmetric, the particles sit at the corners of a square inscribed in the circle of radius $R$; each particle has mass $m=1\\ \\text{kg}$.\n\nStep 1 — Distances between particles. Adjacent corners (side of the square): $d=\\sqrt{2}R$; opposite corner (diagonal): $2R$.\n\nStep 2 — Force from the opposite particle (distance $2R$):\n$$F_{1}=\\frac{Gmm}{(2R)^{2}}=\\frac{Gm^{2}}{4R^{2}}$$\nForce from each adjacent particle (distance $\\sqrt{2}R$):\n$$F_{2}=F_{3}=\\frac{Gmm}{(\\sqrt{2}R)^{2}}=\\frac{Gm^{2}}{2R^{2}}$$\n\nStep 3 — Resolve along the radius (towards the centre). $F_{1}$ acts along the diagonal, while each adjacent force makes $45^{\\circ}$ with the diagonal:\n$$F_{\\text{net}}=F_{1}+F_{2}\\cos 45^{\\circ}+F_{3}\\cos 45^{\\circ}=\\frac{Gm^{2}}{4R^{2}}+2\\cdot\\frac{Gm^{2}}{2R^{2}}\\cdot\\frac{1}{\\sqrt{2}}=\\frac{Gm^{2}}{R^{2}}\\left[\\frac{1}{4}+\\frac{1}{\\sqrt{2}}\\right]=\\frac{Gm^{2}\\left(1+2\\sqrt{2}\\right)}{4R^{2}}$$\n\nStep 4 — Equate to the centripetal force:\n$$\\frac{mv^{2}}{R}=\\frac{Gm^{2}\\left(1+2\\sqrt{2}\\right)}{4R^{2}}\\implies v=\\sqrt{\\frac{Gm\\left(1+2\\sqrt{2}\\right)}{4R}}$$\n\nStep 5 — Substitute $m=1\\ \\text{kg}$, $R=1\\ \\text{m}$:\n$$v=\\frac{1}{2}\\sqrt{G\\left(1+2\\sqrt{2}\\right)}$$\nHence the speed of each particle is $\\frac{\\sqrt{G\\left(1+2\\sqrt{2}\\right)}}{2}$ — option (4).",
-   "commonMistakes": "Using the side $\\sqrt{2}R$ instead of the diagonal $2R$ for the opposite particle, forgetting the $\\cos 45^{\\circ}$ resolution of the two adjacent-particle forces, or dropping the factor $1/2$ when taking the square root of $G(1+2\\sqrt{2})/4$.",
-   "alternativeMethod": null,
-   "verification": "With $m=1\\ \\text{kg}$ and $R=1\\ \\text{m}$, $v=\\frac{1}{2}\\sqrt{G(1+2\\sqrt{2})}\\approx 0.92\\sqrt{G}$, which is exactly option (4) — the printed key [4].",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-24 Morning), Q.11"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0224-M-P-13",
-  "subjectKey": "physics",
-  "chapterKey": "physics:electrostatics",
-  "type": "mcq_single",
-  "text": "Two equal capacitors are first connected in series and then in parallel. The ratio of the equivalent capacities in the two cases will be :",
-  "options": [
-   "4 : 1",
-   "2 : 1",
-   "1 : 4",
-   "1 : 2"
-  ],
-  "correctOptions": [
-   2
-  ],
-  "numericalAnswer": null,
-  "numericalTolerance": null,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-02-24 09:30",
-  "sourceShift": "Morning",
-  "sourceQuestionNumber": 13,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Morning shift, Q.13 (original PDF)",
-  "tags": [],
-  "images": [],
-  "solution": {
-   "keyConcept": "Capacitors in series combine reciprocally ($1/C_{s}=\\sum 1/C_{i}$) while capacitors in parallel add directly ($C_{p}=\\sum C_{i}$).",
-   "formulas": [
-    "\\frac{1}{C_{s}}=\\frac{1}{C}+\\frac{1}{C}",
-    "C_{p}=C+C"
-   ],
-   "body": "Let each of the two equal capacitors have capacitance $C$.\n\nStep 1 — Series combination: the reciprocals of the capacitances add.\n$$\\frac{1}{C_{s}}=\\frac{1}{C}+\\frac{1}{C}=\\frac{2}{C}\\implies C_{s}=\\frac{C}{2}$$\n\nStep 2 — Parallel combination: the capacitances add directly.\n$$C_{p}=C+C=2C$$\n\nStep 3 — Ratio of the equivalent capacities (series : parallel):\n$$\\frac{C_{s}}{C_{p}}=\\frac{C/2}{2C}=\\frac{1}{4}=1:4$$\nHence the ratio of the equivalent capacities in the two cases is $1:4$ — option (3).",
-   "commonMistakes": "Quoting the ratio as parallel : series (4 : 1) instead of series : parallel as asked, or writing the series equivalent as 2C instead of C/2.",
-   "alternativeMethod": null,
-   "verification": "$(C/2):(2C)=1:4$, which is option (3) — the printed key [3].",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-24 Morning), Q.13"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0224-M-P-15",
-  "subjectKey": "physics",
-  "chapterKey": "physics:thermodynamics",
-  "type": "mcq_single",
-  "text": "Match List-I with List-II :\n\n| List-I | List-II |\n|---|---|\n| (a) Isothermal | (i) Pressure constant |\n| (b) Isochoric | (ii) Temperature constant |\n| (c) Adiabatic | (iii) Volume constant |\n| (d) Isobaric | (iv) Heat content is constant |\n\nChoose the correct answer from the options given below :",
-  "options": [
-   "(a) → (i), (b) → (iii), (c) → (ii), (d) → (iv)",
-   "(a) → (ii), (b) → (iii), (c) → (iv), (d) → (i)",
-   "(a) → (ii), (b) → (iv), (c) → (iii), (d) → (i)",
-   "(a) → (iii), (b) → (ii), (c) → (i), (d) → (iv)"
-  ],
-  "correctOptions": [
-   1
-  ],
-  "numericalAnswer": null,
-  "numericalTolerance": null,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-02-24 09:30",
-  "sourceShift": "Morning",
-  "sourceQuestionNumber": 15,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Morning shift, Q.15 (original PDF)",
-  "tags": [],
-  "images": [],
-  "solution": {
-   "keyConcept": "Each thermodynamic process is named after the quantity held constant: isothermal (temperature), isochoric (volume), adiabatic (no heat exchange, ΔQ = 0), isobaric (pressure).",
-   "formulas": [
-    "\\Delta Q = 0\\ \\text{(adiabatic process)}"
-   ],
-   "body": "Match each process in List-I with the quantity that stays constant in List-II.\n\nStep 1 — (a) Isothermal: 'iso-thermal' means the temperature is constant → (ii).\n\nStep 2 — (b) Isochoric: 'iso-choric' means the volume is constant → (iii).\n\nStep 3 — (c) Adiabatic: no heat is exchanged with the surroundings, $\\Delta Q=0$, so the heat content is constant → (iv).\n\nStep 4 — (d) Isobaric: 'iso-baric' means the pressure is constant → (i).\n\nHence the correct matching is (a) → (ii), (b) → (iii), (c) → (iv), (d) → (i), which is option (2).",
-   "commonMistakes": "Swapping adiabatic (heat content constant) with isothermal (temperature constant), or confusing isochoric (volume constant) with isobaric (pressure constant).",
-   "alternativeMethod": null,
-   "verification": "All four items of List-II are used exactly once, and the pairing (ii), (iii), (iv), (i) corresponds to option (2) — the printed key [2].",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-24 Morning), Q.15"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0224-M-P-16",
-  "subjectKey": "physics",
-  "chapterKey": "physics:kinematics",
-  "type": "mcq_single",
-  "text": "Each side of a box made of metal sheet in cubic shape is $a$ at room temperature $T$, the coefficient of linear expansion of the metal sheet is $\\alpha$. The metal sheet is heated uniformly, by a small temperature $\\Delta T$, so that its new temperature is $T+\\Delta T$. Calculate the increase in the volume of the metal box.",
-  "options": [
-   "$3a^{3}\\alpha\\Delta T$",
-   "$4a^{3}\\alpha\\Delta T$",
-   "$4\\pi a^{3}\\alpha\\Delta T$",
-   "$\\dfrac{4}{3}\\pi a^{3}\\alpha\\Delta T$"
-  ],
-  "correctOptions": [
-   0
-  ],
-  "numericalAnswer": null,
-  "numericalTolerance": null,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-02-24 09:30",
-  "sourceShift": "Morning",
-  "sourceQuestionNumber": 16,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Morning shift, Q.16 (original PDF)",
-  "tags": [],
-  "images": [],
-  "solution": {
-   "keyConcept": "For isotropic expansion the coefficient of volume expansion is three times the coefficient of linear expansion, $\\gamma=3\\alpha$, and for a small temperature rise $\\Delta T$ the increase in volume is $\\Delta V=\\gamma V_{0}\\Delta T$.",
-   "formulas": [
-    "\\gamma = 3\\alpha",
-    "\\Delta V = \\gamma V_{0}\\Delta T"
-   ],
-   "body": "Step 1 — Initial volume of the cubical box of side $a$:\n$$V_{0}=a^{3}$$\n\nStep 2 — Coefficient of volume expansion (three times the linear coefficient for an isotropic metal):\n$$\\gamma=3\\alpha$$\n\nStep 3 — Increase in volume for a small temperature rise $\\Delta T$ (so that the new temperature is $T+\\Delta T$):\n$$\\Delta V=V_{0}\\gamma\\Delta T=a^{3}\\times 3\\alpha\\times\\Delta T=3a^{3}\\alpha\\Delta T$$\nHence the increase in the volume of the metal box is $3a^{3}\\alpha\\Delta T$ — option (1).",
-   "commonMistakes": "Using $\\gamma=2\\alpha$ (the area-expansion coefficient) or substituting sphere-type expressions ($4\\pi a^{3}$, $\\frac{4}{3}\\pi a^{3}$) instead of the cube volume $a^{3}$.",
-   "alternativeMethod": null,
-   "verification": "$\\Delta V = 3\\alpha \\times a^{3} \\times \\Delta T = 3a^{3}\\alpha\\Delta T$ — option (1), the printed key [1].",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-24 Morning), Q.16"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0224-M-P-17",
-  "subjectKey": "physics",
-  "chapterKey": "physics:current-electricity",
-  "type": "mcq_single",
-  "text": "A cell $E_{1}$ of emf $6\\ \\text{V}$ and internal resistance $2\\ \\Omega$ is connected with another cell $E_{2}$ of emf $4\\ \\text{V}$ and internal resistance $8\\ \\Omega$ (as shown in the figure). The potential difference across points X and Y is :",
-  "options": [
-   "$10.0\\ \\text{V}$",
-   "$3.6\\ \\text{V}$",
-   "$5.6\\ \\text{V}$",
-   "$2.0\\ \\text{V}$"
-  ],
-  "correctOptions": [
-   2
-  ],
-  "numericalAnswer": null,
-  "numericalTolerance": null,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-02-24 09:30",
-  "sourceShift": "Morning",
-  "sourceQuestionNumber": 17,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Morning shift, Q.17 (original PDF)",
-  "tags": [],
-  "images": [],
-  "solution": {
-   "keyConcept": "Two unequal cells connected in parallel between two nodes form a single loop; the circulating current is $I=(E_{1}-E_{2})/(r_{1}+r_{2})$ and the terminal voltage across the common nodes is $E_{2}+Ir_{2}=E_{1}-Ir_{1}$.",
-   "formulas": [
-    "I=\\frac{E_{1}-E_{2}}{r_{1}+r_{2}}",
-    "V_{XY}=E_{2}+Ir_{2}=E_{1}-Ir_{1}"
-   ],
-   "body": "The two cells are connected in parallel between the points X and Y, so a single current circulates around the loop (the 6 V cell discharges and charges the 4 V cell).\n\nStep 1 — Circulating current. The net emf driving current round the loop is $E_{1}-E_{2}$ and the total loop resistance is $r_{1}+r_{2}$:\n$$I=\\frac{E_{1}-E_{2}}{r_{1}+r_{2}}=\\frac{6-4}{2+8}=\\frac{2}{10}=\\frac{1}{5}=0.2\\ \\text{A}$$\n\nStep 2 — Potential difference across X and Y, using the branch of cell $E_{2}$ (it is being charged, so its terminal voltage is $E_{2}+Ir_{2}$):\n$$V_{X}+4+8\\times\\frac{1}{5}-V_{Y}=0\\implies V_{X}-V_{Y}=-(4+1.6)=-5.6\\ \\text{V}$$\n$$\\therefore\\ \\left|V_{X}-V_{Y}\\right|=5.6\\ \\text{V}$$\n\nStep 3 — Cross-check with the branch of cell $E_{1}$ (it is discharging, terminal voltage $E_{1}-Ir_{1}$):\n$$E_{1}-Ir_{1}=6-2\\times0.2=6-0.4=5.6\\ \\text{V}$$ ✓\n\nHence the potential difference across points X and Y is $5.6\\ \\text{V}$ — option (3).",
-   "commonMistakes": "Adding the two emfs (10 V) or ignoring the internal resistances; also using the discharging formula $V=E_{2}-Ir_{2}$ although the 4 V cell is being charged here.",
-   "alternativeMethod": null,
-   "verification": "$E_{1}-Ir_{1}=6-0.4=5.6\\ \\text{V}$ equals $E_{2}+Ir_{2}=4+1.6=5.6\\ \\text{V}$ — option (3), the printed key [3].",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-24 Morning), Q.17"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0224-M-P-18",
-  "subjectKey": "physics",
-  "chapterKey": "physics:electrostatics",
-  "type": "mcq_single",
-  "text": "A cube of side $a$ has point charges $+Q$ located at each of its vertices except at the origin where the charge is $-Q$. The electric field at the centre of cube is :",
-  "options": [
-   "$\\dfrac{-Q\\left(\\hat{x}+\\hat{y}+\\hat{z}\\right)}{3\\sqrt{3}\\,\\pi\\varepsilon_{0}a^{2}}$",
-   "$\\dfrac{-2Q\\left(\\hat{x}+\\hat{y}+\\hat{z}\\right)}{3\\sqrt{3}\\,\\pi\\varepsilon_{0}a^{2}}$",
-   "$\\dfrac{2Q\\left(\\hat{x}+\\hat{y}+\\hat{z}\\right)}{3\\sqrt{3}\\,\\pi\\varepsilon_{0}a^{2}}$",
-   "$\\dfrac{Q\\left(\\hat{x}+\\hat{y}+\\hat{z}\\right)}{3\\sqrt{3}\\,\\pi\\varepsilon_{0}a^{2}}$"
-  ],
-  "correctOptions": [
-   1
-  ],
-  "numericalAnswer": null,
-  "numericalTolerance": null,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-02-24 09:30",
-  "sourceShift": "Morning",
-  "sourceQuestionNumber": 18,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Morning shift, Q.18 (original PDF)",
-  "tags": [],
-  "images": [],
-  "solution": {
-   "keyConcept": "Equal charges at every vertex of a cube give zero net field at the centre by symmetry; writing the −Q at the origin as (+Q) + (−2Q) leaves only the −2Q contribution to compute.",
-   "formulas": [
-    "\\vec{E}=\\frac{1}{4\\pi\\varepsilon_{0}}\\frac{q}{r^{3}}\\vec{r}",
-    "r=\\frac{\\sqrt{3}\\,a}{2}"
-   ],
-   "body": "Step 1 — Superposition trick. Replace the charge −Q at the origin by the combination (+Q) + (−2Q). Now all eight vertices of the cube carry +Q.\n\nStep 2 — Field of the eight +Q charges. For equal charges at every corner of a cube, the fields at the centre cancel in diametrically opposite pairs:\n$$\\vec{E}_{8\\times(+Q)}=0$$\n\nStep 3 — Field of the leftover −2Q at the origin. The centre of the cube lies at\n$$\\vec{r}=\\frac{a}{2}\\left(\\hat{x}+\\hat{y}+\\hat{z}\\right),\\qquad r=\\frac{\\sqrt{3}\\,a}{2}$$\nso the field at the centre due to the −2Q charge at the origin is\n$$\\vec{E}=\\frac{1}{4\\pi\\varepsilon_{0}}\\frac{(-2Q)}{r^{3}}\\vec{r}=\\frac{1}{4\\pi\\varepsilon_{0}}\\cdot\\frac{(-2Q)\\cdot\\frac{a}{2}\\left(\\hat{x}+\\hat{y}+\\hat{z}\\right)}{\\left(\\frac{\\sqrt{3}a}{2}\\right)^{3}}$$\n$$=\\frac{1}{4\\pi\\varepsilon_{0}}\\cdot\\frac{-8Q}{3\\sqrt{3}\\,a^{2}}\\left(\\hat{x}+\\hat{y}+\\hat{z}\\right)=\\frac{-2Q}{3\\sqrt{3}\\,\\pi\\varepsilon_{0}a^{2}}\\left(\\hat{x}+\\hat{y}+\\hat{z}\\right)$$\n\nHence the electric field at the centre of the cube is $\\dfrac{-2Q\\left(\\hat{x}+\\hat{y}+\\hat{z}\\right)}{3\\sqrt{3}\\,\\pi\\varepsilon_{0}a^{2}}$ — option (2).",
-   "commonMistakes": "Taking the vertex-to-centre distance as $a/2$ or $\\sqrt{3}a$ instead of $\\sqrt{3}a/2$, and forgetting that the field of the −2Q charge points toward the origin (negative sign).",
-   "alternativeMethod": null,
-   "verification": "Magnitude check: $\\sqrt{3}\\times\\frac{2Q}{3\\sqrt{3}\\pi\\varepsilon_{0}a^{2}}=\\frac{2Q}{3\\pi\\varepsilon_{0}a^{2}}=\\frac{8kQ}{3a^{2}}=\\frac{2kQ}{r^{2}}$ with $r=\\sqrt{3}a/2$ ✓ — option (2), the printed key [2].",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-24 Morning), Q.18"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0224-M-P-19",
-  "subjectKey": "physics",
-  "chapterKey": "physics:gravitation",
-  "type": "mcq_single",
-  "text": "Consider two satellites $S_{1}$ and $S_{2}$ with periods of revolution $1\\ \\text{hr}$ and $8\\ \\text{hr}$ respectively revolving around a planet in circular orbits. The ratio of angular velocity of satellite $S_{1}$ to the angular velocity of satellite $S_{2}$ is :",
-  "options": [
-   "8 : 1",
-   "1 : 4",
-   "2 : 1",
-   "1 : 8"
-  ],
-  "correctOptions": [
-   0
-  ],
-  "numericalAnswer": null,
-  "numericalTolerance": null,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-02-24 09:30",
-  "sourceShift": "Morning",
-  "sourceQuestionNumber": 19,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Morning shift, Q.19 (original PDF)",
-  "tags": [],
-  "images": [],
-  "solution": {
-   "keyConcept": "For uniform circular motion the angular velocity is $\\omega = 2\\pi/T$, so it is inversely proportional to the period of revolution.",
-   "formulas": [
-    "\\omega=\\frac{2\\pi}{T}"
-   ],
-   "body": "Step 1 — Relate angular velocity to the period of revolution:\n$$\\omega=\\frac{2\\pi}{T}$$\n\nStep 2 — Form the ratio for the two satellites:\n$$\\frac{\\omega_{1}}{\\omega_{2}}=\\frac{2\\pi/T_{1}}{2\\pi/T_{2}}=\\frac{T_{2}}{T_{1}}$$\n\nStep 3 — Substitute $T_{1}=1\\ \\text{hr}$ and $T_{2}=8\\ \\text{hr}$:\n$$\\frac{\\omega_{1}}{\\omega_{2}}=\\frac{8}{1}=8$$\nHence the ratio of the angular velocity of $S_{1}$ to that of $S_{2}$ is $8:1$ — option (1).",
-   "commonMistakes": "Inverting the ratio to 1 : 8 by writing $T_{1}/T_{2}$ instead of $T_{2}/T_{1}$.",
-   "alternativeMethod": null,
-   "verification": "$\\omega_{1}=2\\pi\\ \\text{rad/hr}$ and $\\omega_{2}=2\\pi/8=\\pi/4\\ \\text{rad/hr}$, so $\\omega_{1}/\\omega_{2}=8$ — option (1), the printed key [1].",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-24 Morning), Q.19"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0224-M-P-20",
-  "subjectKey": "physics",
-  "chapterKey": "physics:units-and-measurements",
-  "type": "mcq_single",
-  "text": "The workdone by a gas molecule in an isolated system is given by, $W=\\alpha\\beta^{2}e^{-\\frac{x^{2}}{\\alpha kT}}$, where $x$ is the displacement, $k$ is the Boltzmann constant and $T$ is the temperature, $\\alpha$ and $\\beta$ are constants. Then the dimension of $\\beta$ will be :",
-  "options": [
-   "$[ML^{2}T^{-2}]$",
-   "$[MLT^{-2}]$",
-   "$[M^{2}LT^{2}]$",
-   "$[M^{0}LT^{0}]$"
-  ],
-  "correctOptions": [
-   1
-  ],
-  "numericalAnswer": null,
-  "numericalTolerance": null,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-02-24 09:30",
-  "sourceShift": "Morning",
-  "sourceQuestionNumber": 20,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Morning shift, Q.20 (original PDF)",
-  "tags": [],
-  "images": [],
-  "solution": {
-   "keyConcept": "The argument of an exponential must be dimensionless, and the prefactor $\\alpha\\beta^{2}$ must then carry the dimensions of work; $[kT]$ has the dimensions of energy, $ML^{2}T^{-2}$.",
-   "formulas": [
-    "\\left[\\frac{x^{2}}{\\alpha kT}\\right]=1",
-    "[W]=[\\alpha][\\beta]^{2}"
-   ],
-   "body": "Step 1 — The exponent must be dimensionless. In $W=\\alpha\\beta^{2}e^{-x^{2}/\\alpha kT}$:\n$$\\left[\\frac{x^{2}}{\\alpha kT}\\right]=1\\implies[\\alpha]=\\frac{[x^{2}]}{[kT]}=\\frac{L^{2}}{ML^{2}T^{-2}}=M^{-1}T^{2}$$\n(using $[kT]=$ energy $=ML^{2}T^{-2}$ and $[x]=L$).\n\nStep 2 — The prefactor carries the dimensions of W. Since the exponential is dimensionless:\n$$[W]=[\\alpha][\\beta]^{2}$$\n\nStep 3 — Solve for the dimensions of $\\beta$:\n$$[\\beta]^{2}=\\frac{[W]}{[\\alpha]}=\\frac{ML^{2}T^{-2}}{M^{-1}T^{2}}=M^{2}L^{2}T^{-4}$$\n$$[\\beta]=M^{1}L^{1}T^{-2}$$\nHence the dimension of $\\beta$ is $[MLT^{-2}]$ — option (2).",
-   "commonMistakes": "Treating $[kT]$ as plain temperature (K) instead of energy $ML^{2}T^{-2}$, or forgetting that $\\beta$ is squared so its dimensions come from a square root.",
-   "alternativeMethod": null,
-   "verification": "$[\\alpha][\\beta]^{2}=(M^{-1}T^{2})(MLT^{-2})^{2}=ML^{2}T^{-2}=[W]$ ✓ — option (2), the printed key [2].",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-24 Morning), Q.20"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0224-M-P-21",
-  "subjectKey": "physics",
-  "chapterKey": "physics:laws-of-motion",
   "type": "numerical",
-  "text": "The coefficient of static friction between a wooden block of mass $0.5\\ \\text{kg}$ and a vertical rough wall is $0.2$. The magnitude of horizontal force that should be applied on the block to keep it adhere to the wall will be ______ N. $[g = 10\\ \\text{m/s}^{2}]$",
-  "options": [],
-  "correctOptions": null,
-  "numericalAnswer": 25.0,
-  "numericalTolerance": 0,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-02-24 09:30",
-  "sourceShift": "Morning",
-  "sourceQuestionNumber": 21,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Morning shift, Q.21 (original PDF)",
-  "tags": [],
-  "images": [],
-  "solution": {
-   "keyConcept": "A block pressed against a vertical wall is held up by static friction, $f_r \\leq \\mu N$, where the normal reaction equals the applied horizontal force, $N = F$. At the limiting (minimum) force, $\\mu F = mg$.",
-   "formulas": [
-    "N = F",
-    "f_r \\leq \\mu N",
-    "\\mu F = mg \\Rightarrow F = \\frac{mg}{\\mu}"
-   ],
-   "body": "Step 1 — Forces on the block. The horizontal push $F$ presses the block against the wall. The wall exerts a normal reaction $N$ (horizontal, opposite to $F$) and static friction $f_r$ (vertically upward); the weight $mg$ acts downward.\n\nStep 2 — Equilibrium (the block stays at rest on the wall):\n$$f_r - mg = 0 \\quad \\ldots(1)$$\n$$F - N = 0 \\Rightarrow N = F \\quad \\ldots(2)$$\n\nStep 3 — Limit on static friction:\n$$f_r \\leq \\mu N = \\mu F \\quad \\ldots(3)$$\n(using $N = F$ from eq. (2)).\n\nStep 4 — Minimum force to keep the block adhered. In the limiting case, eq. (1) together with eq. (3) gives\n$$\\mu F = mg \\Rightarrow F = \\frac{mg}{\\mu}$$\nSubstituting $m = 0.5\\ \\text{kg}$, $g = 10\\ \\text{m/s}^{2}$, $\\mu = 0.2$:\n$$F = \\frac{0.5 \\times 10}{0.2} = \\frac{5}{0.2} = 25\\ \\text{N}$$\nThe required horizontal force is $25$ N, so the answer is 25.",
-   "commonMistakes": "Taking the normal reaction as $mg$ instead of the applied force $F$ (on a vertical wall $N = F$, not $mg$), which would wrongly give $F = \\mu mg$. Remember $\\mu F = mg$ holds in the limiting case; any $F \\geq 25$ N keeps the block adhered.",
-   "alternativeMethod": null,
-   "verification": "$\\mu F = 0.2 \\times 25 = 5\\ \\text{N} = mg = 0.5 \\times 10$ ✓ — matches the printed answer 25.",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-24 Morning), Q.21"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0224-M-P-22",
-  "subjectKey": "physics",
-  "chapterKey": "physics:waves",
-  "type": "numerical",
-  "text": "A resonance circuit having inductance and resistance $2 \\times 10^{-4}\\ \\text{H}$ and $6.28\\ \\Omega$ respectively oscillates at $10\\ \\text{MHz}$ frequency. The value of quality factor of this resonator is _______. $[\\pi = 3.14]$",
-  "options": [],
-  "correctOptions": null,
-  "numericalAnswer": 200.0,
-  "numericalTolerance": 0,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-02-24 09:30",
-  "sourceShift": "Morning",
-  "sourceQuestionNumber": 22,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Morning shift, Q.22 (original PDF)",
-  "tags": [],
-  "images": [],
-  "solution": {
-   "keyConcept": "The quality factor of a series LCR resonant circuit is $Q = \\omega_0 L/R$, where $\\omega_0 = 2\\pi f_0$ is the resonant angular frequency; $Q$ measures the sharpness of resonance.",
-   "formulas": [
-    "Q = \\frac{\\omega_0 L}{R}",
-    "\\omega_0 = 2\\pi f_0"
-   ],
-   "body": "Given: $L = 2\\times10^{-4}\\ \\text{H}$, $R = 6.28\\ \\Omega$, resonant frequency $f_0 = 10\\ \\text{MHz} = 10^{7}\\ \\text{Hz}$.\n\nStep 1 — Quality factor of a series resonant circuit:\n$$Q = \\frac{\\omega_0 L}{R}$$\n\nStep 2 — Resonant angular frequency (with $\\pi = 3.14$, so $2\\pi = 6.28$):\n$$\\omega_0 = 2\\pi f_0 = 6.28 \\times 10^{7}\\ \\text{rad/s}$$\n\nStep 3 — Substitute the values:\n$$Q = \\frac{\\omega_0 L}{R} = \\frac{2\\pi \\times 10^{7} \\times 2\\times10^{-4}}{6.28} = \\frac{6.28 \\times 10^{7} \\times 2 \\times 10^{-4}}{6.28} = 2\\times10^{3} = 2000$$\n\nStep 4 — Official key. Direct substitution gives $Q = 2000$; however, the official NTA answer key for this question is 200. Since the printed official key is authoritative, the answer to be entered is 200.",
-   "commonMistakes": "Using $f_0$ itself instead of $\\omega_0 = 2\\pi f_0$ in $Q = \\omega_0 L/R$. Note also this question's well-known key discrepancy: the direct computation gives 2000 while NTA's official key is 200.",
-   "alternativeMethod": null,
-   "verification": "Official NTA key = 200 (direct substitution $Q = \\omega_0 L/R$ gives 2000; the official key is taken as final).",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-24 Morning), Q.22"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0224-M-P-23",
-  "subjectKey": "physics",
-  "chapterKey": "physics:kinematics",
-  "type": "numerical",
-  "text": "A hydraulic press can lift $100\\ \\text{kg}$ when a mass 'm' is placed on the smaller piston. It can lift ________ kg when the diameter of the larger piston is increased by 4 times and that of the smaller piston is decreased by 4 times respectively.",
-  "options": [],
-  "correctOptions": null,
-  "numericalAnswer": 25600.0,
-  "numericalTolerance": 0,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-02-24 09:30",
-  "sourceShift": "Morning",
-  "sourceQuestionNumber": 23,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Morning shift, Q.23 (original PDF)",
-  "tags": [],
-  "images": [],
-  "solution": {
-   "keyConcept": "Pascal's law for a hydraulic press: the pressure is the same on both pistons, $\\frac{mg}{A_1} = \\frac{Mg}{A_2}$. Since area $A = \\pi d^2/4 \\propto d^2$, changing a piston's diameter by a factor of 4 changes its area by a factor of 16.",
-   "formulas": [
-    "\\frac{mg}{A_1} = \\frac{Mg}{A_2}",
-    "A = \\frac{\\pi d^2}{4}"
-   ],
-   "body": "Let the smaller piston have area $A_1$ and the larger piston area $A_2$.\n\nStep 1 — Initial situation (mass $m$ on the smaller piston lifts $100$ kg). By Pascal's law the pressures on the two pistons are equal:\n$$\\frac{mg}{A_1} = \\frac{100\\,g}{A_2} \\quad \\ldots(1)$$\n\nStep 2 — New piston sizes. The larger piston's diameter is increased 4 times and the smaller piston's diameter is decreased 4 times. Since $A = \\pi d^2/4$, the areas change as $d^2$:\n$$A_2' = 16A_2, \\qquad A_1' = \\frac{A_1}{16}$$\n\nStep 3 — New situation (the same mass $m$ on the smaller piston now lifts $M_0$):\n$$\\frac{mg}{A_1/16} = \\frac{M_0\\,g}{16A_2} \\quad \\ldots(2)$$\n\nStep 4 — Divide eq. (2) by eq. (1):\n$$\\frac{mg/(A_1/16)}{mg/A_1} = \\frac{M_0 g/(16A_2)}{100\\,g/A_2}$$\nThe left side is $16$; the right side is $M_0/1600$:\n$$16 = \\frac{M_0}{1600} \\Rightarrow \\frac{M_0}{100} = 16 \\times 16$$\n$$M_0 = 256 \\times 100 = 25600\\ \\text{kg}$$\nSo the press can now lift $25600$ kg; the answer is 25600.",
-   "commonMistakes": "Scaling by 4 (the diameter factor) instead of 16 (the area factor, since $A \\propto d^2$), or changing only one piston. Both pistons change — the larger by $\\times 16$ and the smaller by $\\div 16$ — giving an overall factor $16 \\times 16 = 256$ on the lifted load.",
-   "alternativeMethod": null,
-   "verification": "$M_0 = 100 \\times 16 \\times 16 = 25600$ kg ✓ — matches the printed answer 25600.",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-24 Morning), Q.23"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0224-M-P-24",
-  "subjectKey": "physics",
-  "chapterKey": "physics:laws-of-motion",
-  "type": "numerical",
-  "text": "An inclined plane is bent in such a way that the vertical cross-section is given by $y = \\dfrac{x^{2}}{4}$ where $y$ is in vertical and $x$ in horizontal direction. If the upper surface of this curved plane is rough with coefficient of friction $\\mu = 0.5$, the maximum height in cm at which a stationary block will not slip downward is ________ cm.",
-  "options": [],
-  "correctOptions": null,
-  "numericalAnswer": 25.0,
-  "numericalTolerance": 0,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-02-24 09:30",
-  "sourceShift": "Morning",
-  "sourceQuestionNumber": 24,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Morning shift, Q.24 (original PDF)",
-  "tags": [],
-  "images": [],
-  "solution": {
-   "keyConcept": "A block on an incline of angle $\\theta$ remains at rest only while $\\tan\\theta \\leq \\mu$. The steepest safe point of the curved track is therefore where its slope equals the angle of repose: $\\tan\\theta = dy/dx = \\mu$.",
-   "formulas": [
-    "\\tan\\theta \\leq \\mu \\ (\\text{angle of repose: } \\tan\\theta = \\mu)",
-    "y = \\frac{x^2}{4} \\Rightarrow \\frac{dy}{dx} = \\frac{x}{2}"
-   ],
-   "body": "Step 1 — No-slip condition. A stationary block on a rough incline does not slip as long as\n$$\\tan\\theta \\leq \\mu = 0.5$$\nAt the maximum safe height the inclination equals the angle of repose, so the slope of the track there is exactly $\\tan\\theta = 0.5$.\n\nStep 2 — Slope of the given cross-section. With $y = x^{2}/4$ ($x$ horizontal, $y$ vertical, both in metre):\n$$\\frac{dy}{dx} = \\frac{2x}{4} = \\frac{x}{2}$$\n\nStep 3 — Equate the slope to $\\mu$:\n$$\\frac{x}{2} = 0.5 \\Rightarrow x = 1\\ \\text{m}$$\n\nStep 4 — Height at this position:\n$$y = \\frac{x^{2}}{4} = \\frac{(1)^{2}}{4} = 0.25\\ \\text{m} = 25\\ \\text{cm}$$\nSo the maximum height at which the block will not slip downward is 25 cm; the answer is 25.",
-   "commonMistakes": "Applying the condition to $y$ itself instead of the slope $dy/dx$, or forgetting that $x$ and $y$ are in metre while the answer is asked in cm ($0.25$ m $= 25$ cm, not $0.25$ cm).",
-   "alternativeMethod": null,
-   "verification": "At $x = 1$ m the slope is $x/2 = 0.5 = \\mu$ ✓ and $y = x^{2}/4 = 25$ cm — matches the printed answer 25.",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-24 Morning), Q.24"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0224-M-P-25",
-  "subjectKey": "physics",
-  "chapterKey": "physics:waves",
-  "type": "numerical",
-  "text": "An electromagnetic wave of frequency $5\\ \\text{GHz}$, is travelling in a medium whose relative electric permittivity and relative magnetic permeability both are 2. Its velocity in this medium is ________ $\\times 10^{7}\\ \\text{m/s}$.",
-  "options": [],
-  "correctOptions": null,
-  "numericalAnswer": 15.0,
-  "numericalTolerance": 0,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-02-24 09:30",
-  "sourceShift": "Morning",
-  "sourceQuestionNumber": 25,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Morning shift, Q.25 (original PDF)",
-  "tags": [],
-  "images": [],
-  "solution": {
-   "keyConcept": "The speed of an electromagnetic wave in a medium is $v = 1/\\sqrt{\\mu\\epsilon} = c/\\sqrt{\\mu_r\\epsilon_r}$; it depends only on the relative permittivity and permeability of the medium, not on the wave's frequency.",
-   "formulas": [
-    "v = \\frac{1}{\\sqrt{\\mu\\epsilon}} = \\frac{c}{\\sqrt{\\mu_r\\epsilon_r}}",
-    "c = \\frac{1}{\\sqrt{\\mu_0\\epsilon_0}} = 3\\times10^{8}\\ \\text{m/s}"
-   ],
-   "body": "Given: $f = 5\\ \\text{GHz} = 5\\times10^{9}\\ \\text{Hz}$, relative permittivity $\\epsilon_r = 2$, relative permeability $\\mu_r = 2$.\n\nStep 1 — Speed of an EM wave in a material medium:\n$$v = \\frac{1}{\\sqrt{\\mu\\epsilon}} = \\frac{1}{\\sqrt{(\\mu_r\\mu_0)(\\epsilon_r\\epsilon_0)}} = \\frac{1}{\\sqrt{\\mu_0\\epsilon_0}}\\cdot\\frac{1}{\\sqrt{\\mu_r\\epsilon_r}} = \\frac{c}{\\sqrt{\\mu_r\\epsilon_r}}$$\n(The given frequency is not needed — the speed in a medium is fixed by $\\mu_r$ and $\\epsilon_r$ alone.)\n\nStep 2 — Substitute the values:\n$$v = \\frac{3\\times10^{8}}{\\sqrt{2 \\times 2}} = \\frac{3\\times10^{8}}{\\sqrt{4}} = \\frac{3\\times10^{8}}{2}$$\n\nStep 3 — Express in the required form:\n$$v = 1.5 \\times 10^{8} = 15 \\times 10^{7}\\ \\text{m/s}$$\nSo the velocity of the wave in this medium is $15 \\times 10^{7}$ m/s; the answer is 15.",
-   "commonMistakes": "Trying to bring the frequency (5 GHz) into the calculation — the wave speed in a medium depends only on $\\mu_r$ and $\\epsilon_r$. Also, the product $\\mu_r\\epsilon_r = 4$ sits under a single root: $\\sqrt{4} = 2$; do not add the constants instead of multiplying them.",
-   "alternativeMethod": null,
-   "verification": "$v = c/\\sqrt{\\mu_r\\epsilon_r} = 3\\times10^{8}/2 = 15\\times10^{7}$ m/s ✓ — matches the printed answer 15.",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-24 Morning), Q.25"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0224-M-P-26",
-  "subjectKey": "physics",
-  "chapterKey": "physics:current-electricity",
-  "type": "numerical",
-  "text": "In connection with the circuit drawn below, the value of current flowing through $2\\ \\text{k}\\Omega$ resistor is ________ $\\times 10^{-4}\\ \\text{A}$.",
-  "options": [],
-  "correctOptions": null,
-  "numericalAnswer": 25.0,
-  "numericalTolerance": 0,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-02-24 09:30",
-  "sourceShift": "Morning",
-  "sourceQuestionNumber": 26,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Morning shift, Q.26 (original PDF)",
-  "tags": [],
-  "images": [],
-  "solution": {
-   "keyConcept": "Ohm's law applied to the 2 kΩ resistor branch: from the given circuit the potential difference across the $2\\ \\text{k}\\Omega$ resistor is the full $5\\ \\text{V}$ of the source, so the current follows from $I = V/R$.",
-   "formulas": [
-    "I = \\frac{V}{R}"
-   ],
-   "body": "Step 1 — Voltage across the 2 kΩ resistor.\nFrom the given circuit (as used in the printed solution), the potential difference across the $2\\ \\text{k}\\Omega = 2 \\times 10^{3}\\ \\Omega$ resistor is $V = 5\\ \\text{V}$.\n\nStep 2 — Apply Ohm's law to this resistor:\n$$I = \\frac{V}{R} = \\frac{5}{2 \\times 10^{3}}\\ \\text{A}$$\n\nStep 3 — Simplify:\n$$I = 2.5 \\times 10^{-3}\\ \\text{A}$$\n\nStep 4 — Express in the form asked (________ $\\times 10^{-4}$ A):\n$$I = 25 \\times 10^{-4}\\ \\text{A}$$\nThe value in the blank is 25.",
-   "commonMistakes": "Misreading the circuit so that the 5 V divides between two branches (giving a smaller current through the 2 kΩ resistor), or slipping a power of ten while converting $2.5\\times10^{-3}$ A into units of $10^{-4}$ A.",
-   "alternativeMethod": null,
-   "verification": "$I = 5\\ \\text{V}/2000\\ \\Omega = 2.5\\ \\text{mA} = 25 \\times 10^{-4}$ A ✓ — matches the printed answer 25.",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-24 Morning), Q.26"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0224-M-P-27",
-  "subjectKey": "physics",
-  "chapterKey": "physics:oscillations",
-  "type": "numerical",
-  "text": "An audio signal $m = 20\\sin 2\\pi(1500t)$ amplitude modulates a carrier $c = 80\\sin 2\\pi(100{,}000t)$. The value of percent modulation is ________.",
-  "options": [],
-  "correctOptions": null,
-  "numericalAnswer": 25.0,
-  "numericalTolerance": 0,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-02-24 09:30",
-  "sourceShift": "Morning",
-  "sourceQuestionNumber": 27,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Morning shift, Q.27 (original PDF)",
-  "tags": [],
-  "images": [],
-  "solution": {
-   "keyConcept": "The percent (degree) of amplitude modulation is the ratio of the audio (modulating) signal amplitude to the carrier amplitude, expressed as a percentage: % modulation $= (A_m/A_c) \\times 100$.",
-   "formulas": [
-    "\\%\\ \\text{modulation} = \\frac{A_m}{A_c} \\times 100"
-   ],
-   "body": "Step 1 — Read off the amplitudes from the two waves.\nAudio (modulating) signal: $m = 20\\sin 2\\pi(1500t)$, so $A_m = 20$.\nCarrier wave: $c = 80\\sin 2\\pi(100{,}000t)$, so $A_c = 80$.\n\nStep 2 — Apply the definition of percent modulation:\n$$\\%\\ \\text{modulation} = \\frac{A_m}{A_c} \\times 100$$\n\nStep 3 — Substitute the values:\n$$\\%\\ \\text{modulation} = \\frac{20}{80} \\times 100 = 0.25 \\times 100$$\n\nStep 4 — Result:\n$$\\%\\ \\text{modulation} = 25\\%$$\nThe value of percent modulation is 25.",
-   "commonMistakes": "Inverting the ratio ($A_c/A_m = 4$, i.e. 400%) or forgetting the factor of 100 and reporting 0.25 instead of 25.",
-   "alternativeMethod": null,
-   "verification": "$\\frac{20}{80} \\times 100 = 0.25 \\times 100 = 25$ ✓ — matches the printed answer 25.",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-24 Morning), Q.27"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0224-M-P-28",
-  "subjectKey": "physics",
-  "chapterKey": "physics:kinematics",
-  "type": "numerical",
-  "text": "A ball with a speed of $9\\ \\text{m/s}$ collides with another identical ball at rest. After the collision, the direction of each ball makes an angle of $30^{\\circ}$ with the original direction. The ratio of velocities of the balls after collision is $x : y$, where $x$ is ________.",
+  "text": "The electric field in a region is given by $\\vec{E} = \\left(\\frac{3}{5}E_0\\hat{i} + \\frac{4}{5}E_0\\hat{j}\\right)\\ \\text{N/C}$. The ratio of flux of reported field through the rectangular surface of area $0.2\\ \\text{m}^2$ (parallel to y – z plane) to that of the surface of area $0.3\\ \\text{m}^2$ (parallel to x – z plane) is a : b, where a = _____. [Here $\\hat{i}$, $\\hat{j}$ and $\\hat{k}$ are unit vectors along x, y and z-axes respectively]",
   "options": [],
   "correctOptions": null,
   "numericalAnswer": 1.0,
@@ -989,106 +12,325 @@
   "difficulty": "medium",
   "sourceExam": "JEE Main",
   "sourceYear": 2021,
-  "sourceDate": "2021-02-24 09:30",
+  "sourceDate": "2021-02-25 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 22,
+  "sourceReference": "JEE Main 2021 official paper — 2021-02-25 Morning shift, Q.22 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Electric flux is $\\phi = \\vec{E}\\cdot\\vec{A}$, where the area vector is along the surface normal: for a y–z plane surface $\\vec{A} \\propto \\hat{i}$, and for an x–z plane surface $\\vec{A} \\propto \\hat{j}$. Only the field component along the normal contributes.",
+   "formulas": [
+    "\\phi = \\vec{E}\\cdot\\vec{A}",
+    "\\phi_a = \\frac{3}{5}E_0 A_1",
+    "\\phi_b = \\frac{4}{5}E_0 A_2"
+   ],
+   "body": "The field is $\\vec{E} = \\frac{3}{5}E_0\\hat{i} + \\frac{4}{5}E_0\\hat{j}\\ \\text{N/C}$.\nA rectangular surface parallel to the y–z plane has its area vector along $\\hat{i}$:\n$$\\vec{A}_1 = 0.2\\,\\hat{i}\\ \\text{m}^2$$\nA rectangular surface parallel to the x–z plane has its area vector along $\\hat{j}$:\n$$\\vec{A}_2 = 0.3\\,\\hat{j}\\ \\text{m}^2$$\nFlux through the first surface (only the $\\hat{i}$-component of $\\vec{E}$ contributes):\n$$\\phi_a = \\vec{E}\\cdot\\vec{A}_1 = \\frac{3}{5}E_0 \\times 0.2 = 0.12\\,E_0\\ \\text{N m}^2/\\text{C}$$\nFlux through the second surface (only the $\\hat{j}$-component contributes):\n$$\\phi_b = \\vec{E}\\cdot\\vec{A}_2 = \\frac{4}{5}E_0 \\times 0.3 = 0.24\\,E_0\\ \\text{N m}^2/\\text{C}$$\nRatio of the fluxes:\n$$\\frac{\\phi_a}{\\phi_b} = \\frac{3 \\times 0.2}{4 \\times 0.3} = \\frac{0.6}{1.2} = \\frac{1}{2}$$\nSo the ratio is $a : b = 1 : 2$, hence $a = 1$.",
+   "commonMistakes": "Taking both area vectors along the same axis, or using the full magnitude of $\\vec{E}$ instead of the component along each surface normal.",
+   "alternativeMethod": null,
+   "verification": "$0.12E_0/0.24E_0 = 1/2 \\Rightarrow a:b = 1:2 \\Rightarrow a = 1$, the printed answer.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2021 (2021-02-25 Morning), Q.22"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ21-0225-M-P-23",
+  "subjectKey": "physics",
+  "chapterKey": "physics:thermodynamics",
+  "type": "numerical",
+  "text": "In a certain thermodynamical process, the pressure of a gas depends on its volume as $kV^3$. The work done when the temperature changes from $100^{\\circ}\\text{C}$ to $300^{\\circ}\\text{C}$ will be ___ $nR$, where $n$ denotes number of moles of a gas.",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 50.0,
+  "numericalTolerance": 0,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2021,
+  "sourceDate": "2021-02-25 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 23,
+  "sourceReference": "JEE Main 2021 official paper — 2021-02-25 Morning shift, Q.23 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "For the polytropic process $P = kV^3$, combine with the ideal gas law $PV = nRT$ to get $kV^4 = nRT$; differentiating relates $P\\,dV$ to $nR\\,dT$, and the work is $W = \\int P\\,dV$. A temperature interval of $200^{\\circ}\\text{C}$ is the same as $200$ K.",
+   "formulas": [
+    "PV = nRT",
+    "P = kV^3 \\Rightarrow kV^4 = nRT",
+    "4kV^3\\,dV = nR\\,dT \\Rightarrow P\\,dV = \\frac{nR\\,dT}{4}",
+    "W = \\int P\\,dV"
+   ],
+   "body": "Given $P = kV^3$, with $T_i = 100^{\\circ}\\text{C}$ and $T_f = 300^{\\circ}\\text{C}$:\n$$\\Delta T = 300 - 100 = 200\\ \\text{K}$$\nSubstitute $P = kV^3$ into the ideal gas equation:\n$$PV = nRT \\Rightarrow kV^3 \\cdot V = nRT \\Rightarrow kV^4 = nRT$$\nDifferentiate both sides:\n$$4kV^3\\,dV = nR\\,dT$$\nSince $P = kV^3$:\n$$P\\,dV = \\frac{nR\\,dT}{4}$$\nWork done by the gas:\n$$W = \\int P\\,dV = \\int \\frac{nR\\,dT}{4} = \\frac{nR\\,\\Delta T}{4}$$\n$$W = \\frac{nR \\times 200}{4} = 50\\,nR$$\nSo the work done is $50\\ nR$; the number filling the blank is $50$.",
+   "commonMistakes": "Treating the work as $P\\Delta V$ with a constant pressure, or forgetting that a temperature difference in $^{\\circ}\\text{C}$ is numerically the same as in kelvin.",
+   "alternativeMethod": null,
+   "verification": "$W = \\frac{nR\\Delta T}{4} = \\frac{200}{4}nR = 50\\ nR$ — the printed answer.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2021 (2021-02-25 Morning), Q.23"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ21-0225-M-P-24",
+  "subjectKey": "physics",
+  "chapterKey": "physics:laws-of-motion",
+  "type": "numerical",
+  "text": "A small bob tied at one end of a thin string of length $1\\ \\text{m}$ is describing a vertical circle so that the maximum and minimum tension in the string are in the ratio 5 : 1. The velocity of the bob at the highest position is _____ m/s. (Take $g = 10\\ \\text{m/s}^2$)",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 5.0,
+  "numericalTolerance": 0,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2021,
+  "sourceDate": "2021-02-25 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 24,
+  "sourceReference": "JEE Main 2021 official paper — 2021-02-25 Morning shift, Q.24 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "In vertical circular motion the string tension is maximum at the lowest point ($T - mg = mv^2/\\ell$) and minimum at the highest point ($T + mg = mv^2/\\ell$); the two speeds are related by energy conservation over a height difference of $2\\ell$.",
+   "formulas": [
+    "T_{max} - mg = \\frac{mv_1^2}{\\ell}",
+    "T_{min} + mg = \\frac{mv_2^2}{\\ell}",
+    "\\frac{1}{2}mv_1^2 = \\frac{1}{2}mv_2^2 + 2mg\\ell"
+   ],
+   "body": "Let $v_1$ be the speed at the lowest position and $v_2$ the speed at the highest position of the vertical circle of radius $\\ell = 1\\ \\text{m}$ ($g = 10\\ \\text{m/s}^2$).\nEnergy conservation between the lowest and highest points (height difference $2\\ell$):\n$$\\frac{1}{2}mv_1^{2} = \\frac{1}{2}mv_2^{2} + mg(2\\ell) \\Rightarrow v_1^{2} = v_2^{2} + 4g\\ell \\ldots (1)$$\nAt the lowest point, tension is maximum (gravity acts away from the centre):\n$$T_{max} - mg = \\frac{mv_1^{2}}{\\ell} \\Rightarrow T_{max} = mg + \\frac{mv_1^{2}}{\\ell}$$\nAt the highest point, tension is minimum (gravity acts towards the centre):\n$$T_{min} + mg = \\frac{mv_2^{2}}{\\ell} \\Rightarrow T_{min} = \\frac{mv_2^{2}}{\\ell} - mg$$\nGiven $T_{max} : T_{min} = 5 : 1$:\n$$\\frac{mg + \\dfrac{mv_1^{2}}{\\ell}}{\\dfrac{mv_2^{2}}{\\ell} - mg} = \\frac{5}{1}$$\nSubstituting $v_1^{2} = v_2^{2} + 4g\\ell$ from (1):\n$$mg + \\frac{m(v_2^{2} + 4g\\ell)}{\\ell} = \\frac{5mv_2^{2}}{\\ell} - 5mg$$\n$$mg + \\frac{mv_2^{2}}{\\ell} + 4mg = \\frac{5mv_2^{2}}{\\ell} - 5mg$$\n$$10mg = \\frac{4mv_2^{2}}{\\ell} \\Rightarrow v_2^{2} = \\frac{10\\,g\\ell}{4} = \\frac{10 \\times 10 \\times 1}{4} = 25$$\n$$v_2 = 5\\ \\text{m/s}$$\nThe velocity of the bob at the highest position is $5$ m/s.",
+   "commonMistakes": "Using a height difference of $\\ell$ instead of $2\\ell$ between the top and bottom points, or putting the $mg$ term on the wrong side of the centripetal-force equations at the highest and lowest points.",
+   "alternativeMethod": null,
+   "verification": "Check: $v_1^2 = v_2^2 + 4g\\ell = 25 + 40 = 65$; $T_{max}/T_{min} = (10 + 65)/(25 - 10) = 75/15 = 5$, i.e. $5:1$ as given, and $v_2 = 5\\ \\text{m/s}$ — the printed answer.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2021 (2021-02-25 Morning), Q.24"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ21-0225-M-P-25",
+  "subjectKey": "physics",
+  "chapterKey": "physics:current-electricity",
+  "type": "numerical",
+  "text": "In the given circuit of potentiometer, the potential difference $E$ across AB (10 m length) is larger than $E_1$ and $E_2$ as well. For key $K_1$ (closed), the jockey is adjusted to touch the wire at point $J_1$ so that there is no deflection in the galvanometer. Now the first battery ($E_1$) is replaced by second battery ($E_2$) for working by making $K_1$ open and $K_2$ closed. The galvanometer gives then null deflection at $J_2$. The value of $\\frac{E_1}{E_2}$ is $\\frac{a}{b}$, where a = ______",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 1.0,
+  "numericalTolerance": 0,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2021,
+  "sourceDate": "2021-02-25 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 25,
+  "sourceReference": "JEE Main 2021 official paper — 2021-02-25 Morning shift, Q.25 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "In a potentiometer, at null deflection the emf of the test cell equals the potential drop across the balancing length of the wire. With the same driving potential E across the same 10 m wire, the potential gradient is identical in both measurements, so $E_1/E_2 = \\ell_1/\\ell_2$.",
+   "formulas": [
+    "E = x\\,\\ell \\quad (x = \\text{potential gradient})",
+    "\\frac{E_1}{E_2} = \\frac{\\ell_1}{\\ell_2}"
+   ],
+   "body": "The driving potential difference $E$ is maintained across the same wire AB of length 10 m in both measurements, so the potential gradient $x$ along the wire is the same.\nWith key $K_1$ closed, cell $E_1$ is balanced and the galvanometer shows no deflection with the jockey at $J_1$:\n$$\\ell_1 = AJ_1 = 380\\ \\text{cm} = 3.80\\ \\text{m}$$\nWith key $K_2$ closed (and $K_1$ open), cell $E_2$ is balanced at $J_2$:\n$$\\ell_2 = AJ_2 = 760\\ \\text{cm} = 7.60\\ \\text{m}$$\nAt balance, each emf equals the potential drop over its balancing length ($E_1 = x\\ell_1$ and $E_2 = x\\ell_2$), so\n$$\\frac{E_1}{E_2} = \\frac{x\\ell_1}{x\\ell_2} = \\frac{\\ell_1}{\\ell_2} = \\frac{380}{760} = \\frac{1}{2}$$\nThus $\\frac{E_1}{E_2} = \\frac{a}{b} = \\frac{1}{2}$, giving $a = 1$ and $b = 2$.",
+   "commonMistakes": "Measuring the balancing lengths from end B instead of end A, or assuming the potential gradient changes between the two settings — the driving cell E and the wire are unchanged, so the gradient cancels in the ratio.",
+   "alternativeMethod": null,
+   "verification": "$\\ell_1/\\ell_2 = 380/760 = 1/2 \\Rightarrow a:b = 1:2 \\Rightarrow a = 1$ — the printed answer.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2021 (2021-02-25 Morning), Q.25"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ21-0225-M-P-26",
+  "subjectKey": "physics",
+  "chapterKey": "physics:ray-optics",
+  "type": "numerical",
+  "text": "The same size images are formed by a convex lens when the object is placed at 20 cm or at 10 cm from the lens. The focal length of convex lens is ____ cm.",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 15.0,
+  "numericalTolerance": 0,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2021,
+  "sourceDate": "2021-02-25 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 26,
+  "sourceReference": "JEE Main 2021 official paper — 2021-02-25 Morning shift, Q.26 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "For a lens, $m = v/u = f/(u+f)$. Same-size images at two object distances means the magnifications are equal in magnitude but opposite in sign — the object inside the focal length gives a virtual, erect image (+m), while the object outside gives a real, inverted image (−m).",
+   "formulas": [
+    "\\frac{1}{v} - \\frac{1}{u} = \\frac{1}{f}",
+    "m = \\frac{v}{u} = \\frac{f}{u+f}"
+   ],
+   "body": "For a lens, the magnification can be written as\n$$m = \\frac{v}{u} = \\frac{f}{u+f}$$\nWhen the object is at 10 cm ($u = -10$ cm), the image is virtual and erect, so the magnification is positive:\n$$m_1 = \\frac{f}{-10+f} = +m \\ldots (1)$$\nWhen the object is at 20 cm ($u = -20$ cm), the image is real and inverted, so the magnification is negative:\n$$m_2 = \\frac{f}{-20+f} = -m \\ldots (2)$$\nSince the two images have the same size, $|m_1| = |m_2|$. Dividing (1) by (2):\n$$\\frac{m_1}{m_2} = \\frac{+m}{-m} = -1 = \\frac{f/(f-10)}{f/(f-20)} = \\frac{f-20}{f-10}$$\nCross-multiplying:\n$$-(f-10) = f-20 \\Rightarrow 10 - f = f - 20$$\n$$30 = 2f \\Rightarrow f = 15\\ \\text{cm}$$\nHence the focal length of the convex lens is $15$ cm.",
+   "commonMistakes": "Assuming both magnifications have the same sign, which leads to $f - 10 = f - 20$ (impossible); the closer object (10 cm) gives a virtual erect image while the farther one (20 cm) gives a real inverted image.",
+   "alternativeMethod": null,
+   "verification": "Check: at $u = -10$ cm, $m = 15/(15-10) = +3$ (virtual, erect); at $u = -20$ cm, $m = 15/(15-20) = -3$ (real, inverted) — same size images, and $f = 15$ cm is the printed answer.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2021 (2021-02-25 Morning), Q.26"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ21-0225-M-P-27",
+  "subjectKey": "physics",
+  "chapterKey": "physics:electrostatics",
+  "type": "numerical",
+  "text": "512 identical drops of mercury are charged to a potential of $2\\ \\text{V}$ each. The drops are joined to form a single drop. The potential of this drop is ____ V.",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 128.0,
+  "numericalTolerance": 0,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2021,
+  "sourceDate": "2021-02-25 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 27,
+  "sourceReference": "JEE Main 2021 official paper — 2021-02-25 Morning shift, Q.27 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "When n identical charged drops coalesce, the charges add (Q = nq) while total volume is conserved, so the radius grows as R = n^{1/3} r; the big drop's potential is n^{2/3} times that of each small drop.",
+   "formulas": [
+    "Q = nq",
+    "\\frac{4}{3}\\pi R^{3} = n\\left(\\frac{4}{3}\\pi r^{3}\\right)",
+    "V = \\frac{kQ}{R}"
+   ],
+   "body": "Each small drop (radius $r$, charge $q$) is at a potential of $2$ V:\n\n$$\\frac{kq}{r} = 2\\ \\text{V}$$\n\nWhen all $n = 512$ drops join into a single drop, the charges add up:\n\n$$Q = 512q$$\n\nTotal volume of mercury is conserved, so\n\n$$\\frac{4}{3}\\pi R^{3} = 512 \\times \\frac{4}{3}\\pi r^{3}$$\n\n$$R^{3} = 512\\,r^{3} = 8^{3}\\,r^{3}$$\n\n$$R = 8r$$\n\nThe potential of the single drop is therefore\n\n$$V = \\frac{kQ}{R} = \\frac{k(512q)}{8r} = 64\\left(\\frac{kq}{r}\\right) = 64 \\times 2$$\n\n$$V = 128\\ \\text{V}$$\n\nHence the potential of the combined drop is $128$ V, so the answer is $128$.",
+   "commonMistakes": "A common error is to write R = 512r by forgetting that volume (not radius) is conserved; another is to add the potentials of the drops instead of adding the charges.",
+   "alternativeMethod": null,
+   "verification": "512^{2/3} × 2 V = 64 × 2 V = 128 V, consistent with the printed answer 128.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2021 (2021-02-25 Morning), Q.27"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ21-0225-M-P-28",
+  "subjectKey": "physics",
+  "chapterKey": "physics:current-electricity",
+  "type": "numerical",
+  "text": "A coil of inductance $2\\ \\text{H}$ having negligible resistance is connected to a source of supply whose voltage is given by $V = 3t$ volt (where $t$ is in second). If the voltage is applied when $t = 0$, then the energy stored in the coil after $4$ s is _____ J.",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 144.0,
+  "numericalTolerance": 0,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2021,
+  "sourceDate": "2021-02-25 09:30",
   "sourceShift": "Morning",
   "sourceQuestionNumber": 28,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Morning shift, Q.28 (original PDF)",
+  "sourceReference": "JEE Main 2021 official paper — 2021-02-25 Morning shift, Q.28 (original PDF)",
   "tags": [],
   "images": [],
   "solution": {
-   "keyConcept": "Linear momentum is conserved component-wise in a collision. Initially the total momentum perpendicular to the original direction of motion is zero, so it must remain zero after the collision.",
+   "keyConcept": "For a pure inductor the terminal voltage is V = L dI/dt, so the current is the time integral of V/L; the stored magnetic energy is E = ½LI².",
    "formulas": [
-    "m\\vec{u}_1 + m\\vec{u}_2 = m\\vec{v}_1 + m\\vec{v}_2"
+    "V = L\\frac{dI}{dt}",
+    "I = \\int_{0}^{t}\\frac{V}{L}\\,dt",
+    "E = \\frac{1}{2}LI^{2}"
    ],
-   "body": "Step 1 — Set up the axes. Take the original direction of motion as the x-axis; the collision takes place in the x–y plane. Before the collision, ball 1 moves along x with speed $9\\ \\text{m/s}$ and ball 2 is at rest, so the initial y-momentum is zero.\n\nStep 2 — Describe the final state. After the collision ball 1 moves at $+30^{\\circ}$ and the identical ball 2 at $-30^{\\circ}$ to the original direction, with speeds $v_1$ and $v_2$ respectively.\n\nStep 3 — Conserve momentum along the y-axis:\n$$P_{iy} = P_{fy}$$\n$$0 + 0 = mv_1\\sin 30^{\\circ}\\ \\hat{j} + mv_2\\sin 30^{\\circ}(-\\hat{j})$$\n\nStep 4 — Solve:\n$$mv_2\\sin 30^{\\circ} = mv_1\\sin 30^{\\circ} \\Rightarrow v_1 = v_2$$\n\nStep 5 — Ratio of velocities:\n$$v_1 : v_2 = x : y = 1 : 1$$\nHence $x = 1$.",
-   "commonMistakes": "Assuming the collision to be elastic and using kinetic-energy conservation — for identical masses an elastic glancing collision makes the outgoing velocities perpendicular ($90^{\\circ}$ apart), contradicting the given $30^{\\circ} + 30^{\\circ}$; here only momentum conservation is needed, and it immediately gives equal speeds.",
+   "body": "The coil has negligible resistance, so the whole applied voltage appears across the inductance:\n\n$$V = L\\frac{dI}{dt}$$\n\nWith $L = 2$ H and $V = 3t$ volt:\n\n$$3t = 2\\frac{dI}{dt}$$\n\n$$dI = \\frac{3t}{2}\\,dt$$\n\nThe voltage is applied at $t = 0$, when the current is zero. Integrating up to $t = 4$ s:\n\n$$I = \\int_{0}^{4}\\frac{3t}{2}\\,dt = \\frac{3}{2}\\left[\\frac{t^{2}}{2}\\right]_{0}^{4} = \\frac{3}{2}\\times\\frac{16}{2} = \\frac{3}{2}\\times 8$$\n\n$$I = 12\\ \\text{A}$$\n\nThe magnetic energy stored in the coil after 4 s is\n\n$$E = \\frac{1}{2}LI^{2} = \\frac{1}{2}\\times 2\\times (12)^{2}$$\n\n$$E = 144\\ \\text{J}$$\n\nHence the energy stored in the coil after 4 s is $144$ J.",
+   "commonMistakes": "A frequent slip is to treat the power P = VI as constant and multiply it by 4 s; since V = 3t grows with time, the current must first be obtained by integration before computing ½LI².",
    "alternativeMethod": null,
-   "verification": "$y$-momentum: $v_1\\sin 30^{\\circ} - v_2\\sin 30^{\\circ} = 0 \\Rightarrow v_1 = v_2$, so $x : y = 1 : 1$ and $x = 1$ ✓ — matches the printed answer 1.",
+   "verification": "½ × 2 H × (12 A)² = 144 J, matching the printed answer 144.",
    "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-24 Morning), Q.28"
+    "Printed official solution — JEE Main 2021 (2021-02-25 Morning), Q.28"
    ],
    "isAiGenerated": false
   }
  },
  {
-  "publicId": "PYQ21-0224-M-P-29",
-  "subjectKey": "physics",
-  "chapterKey": "physics:electronic-devices",
-  "type": "numerical",
-  "text": "A common transistor radio set requires $12\\ \\text{V}$ (D.C.) for its operation. The D.C. source is constructed by using a transformer and a rectifier circuit, which are operated at $220\\ \\text{V}$ (A.C.) on standard domestic A.C. supply. The number of turns of secondary coil are 24, then the number of turns of primary are ________.",
-  "options": [],
-  "correctOptions": null,
-  "numericalAnswer": 440.0,
-  "numericalTolerance": 0,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-02-24 09:30",
-  "sourceShift": "Morning",
-  "sourceQuestionNumber": 29,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Morning shift, Q.29 (original PDF)",
-  "tags": [],
-  "images": [],
-  "solution": {
-   "keyConcept": "For a transformer, the turns ratio equals the voltage ratio: $N_P/N_S = V_P/V_S$ (the transformer steps the 220 V domestic A.C. down to the 12 V needed by the rectifier–radio set).",
-   "formulas": [
-    "\\frac{N_P}{N_S} = \\frac{V_P}{V_S}"
-   ],
-   "body": "Step 1 — List the given data.\nPrimary (input) A.C. voltage: $V_P = 220\\ \\text{V}$ (domestic supply).\nThe radio needs $12\\ \\text{V}$ D.C., so the transformer secondary must deliver $V_S = 12\\ \\text{V}$ to the rectifier circuit.\nSecondary turns: $N_S = 24$.\n\nStep 2 — Apply the transformer relation:\n$$\\frac{N_P}{N_S} = \\frac{V_P}{V_S}$$\n\nStep 3 — Solve for the primary turns:\n$$N_P = \\frac{V_P}{V_S} \\times N_S = \\frac{220}{12} \\times 24 = \\frac{220 \\times 24}{12}$$\n\nStep 4 — Simplify:\n$$N_P = \\frac{5280}{12} = 440$$\nThe number of turns of the primary coil is 440.",
-   "commonMistakes": "Inverting the turns-ratio relation ($N_P = N_S \\times V_S/V_P \\approx 1.3$): the primary is connected to the higher voltage ($220\\ \\text{V}$), so it must have MORE turns than the 24-turn secondary.",
-   "alternativeMethod": null,
-   "verification": "$440 \\times 12 = 5280 = 24 \\times 220$ ✓ — so $N_P = 440$ matches the printed answer.",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-24 Morning), Q.29"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0224-M-P-30",
-  "subjectKey": "physics",
-  "chapterKey": "physics:wave-optics",
-  "type": "numerical",
-  "text": "An unpolarized light beam is incident on the polarizer of a polarization experiment and the intensity of light beam emerging from the analyzer is measured as 100 Lumens. Now, if the analyzer is rotated around the horizontal axis (direction of light) by $30^{\\circ}$ in clockwise sense, the intensity of the light beam emerging from the analyzer would be ________ Lumens.",
-  "options": [],
-  "correctOptions": null,
-  "numericalAnswer": 75.0,
-  "numericalTolerance": 0,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-02-24 09:30",
-  "sourceShift": "Morning",
-  "sourceQuestionNumber": 30,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Morning shift, Q.30 (original PDF)",
-  "tags": [],
-  "images": [],
-  "solution": {
-   "keyConcept": "Malus's law: when plane-polarized light of intensity $I_0$ falls on an analyzer whose transmission axis makes an angle $\\theta$ with the polarization direction, the emerging intensity is $I = I_0\\cos^{2}\\theta$.",
-   "formulas": [
-    "I = I_0\\cos^{2}\\theta"
-   ],
-   "body": "Step 1 — Initial state. The unpolarized beam passes through the polarizer and then the analyzer; the intensity emerging from the analyzer is measured as $I_0 = 100$ Lumens.\n\nStep 2 — Rotate the analyzer. The analyzer is rotated about the horizontal axis (the direction of the light) by $30^{\\circ}$, so the angle between the transmission axes of polarizer and analyzer becomes $\\theta = 30^{\\circ}$.\n\nStep 3 — Apply Malus's law:\n$$I = I_0\\cos^{2}\\theta = 100\\cos^{2}30^{\\circ}$$\n\nStep 4 — Substitute $\\cos 30^{\\circ} = \\frac{\\sqrt{3}}{2}$:\n$$I = 100 \\times \\left(\\frac{\\sqrt{3}}{2}\\right)^{2} = 100 \\times \\frac{3}{4}$$\n\nStep 5 — Result:\n$$I = 75\\ \\text{Lumens}$$\nThe intensity of the light beam emerging from the analyzer is 75 Lumens.",
-   "commonMistakes": "Using $\\cos 30^{\\circ}$ instead of $\\cos^{2}30^{\\circ}$ (giving ≈ 86.6 Lumens), or taking the final angle between the axes as $60^{\\circ}$ (giving 25 Lumens) — the rotation is from the parallel position, so the axis angle is $30^{\\circ}$.",
-   "alternativeMethod": null,
-   "verification": "$100 \\times (\\sqrt{3}/2)^{2} = 100 \\times 0.75 = 75$ Lumens ✓ — matches the printed answer 75.",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-24 Morning), Q.30"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0224-E-P-01",
+  "publicId": "PYQ21-0225-M-P-29",
   "subjectKey": "physics",
   "chapterKey": "physics:kinematics",
+  "type": "numerical",
+  "text": "A monoatomic gas of mass $4.0\\ \\text{u}$ is kept in an insulated container. Container is moving with velocity $30\\ \\text{m/s}$. If container is suddenly stopped then change in temperature of the gas is $\\dfrac{x}{3R}$. Value of $x$ is ____. ($R$ = gas constant)",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 3600.0,
+  "numericalTolerance": 0,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2021,
+  "sourceDate": "2021-02-25 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 29,
+  "sourceReference": "JEE Main 2021 official paper — 2021-02-25 Morning shift, Q.29 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "When an insulated container moving with uniform velocity is suddenly stopped, the ordered bulk kinetic energy of the gas cannot leak out as heat, so it is completely converted into internal energy: ½Mv² = n C_V ΔT for one mole of a monoatomic gas.",
+   "formulas": [
+    "\\frac{1}{2}Mv^{2} = nC_{V}\\Delta T",
+    "C_{V} = \\frac{3}{2}R \\quad \\text{(monoatomic gas)}"
+   ],
+   "body": "The molecular mass of the gas is 4.0 u, hence its molar mass is\n\n$$M = 4\\ \\text{g/mol}$$\n\ni.e. the sample corresponds to 1 mole of the gas. The container is insulated, so when it is suddenly stopped the entire bulk kinetic energy of the gas is converted into internal energy (heat):\n\n$$\\frac{1}{2}Mv^{2} = nC_{V}\\Delta T$$\n\nFor one mole of a monoatomic gas, $n = 1$ and $C_{V} = \\frac{3}{2}R$. Substituting $M = 4$ and $v = 30$ m/s:\n\n$$\\frac{1}{2}\\times 4\\times (30)^{2} = 1\\times\\frac{3}{2}R\\,\\Delta T$$\n\n$$1800 = \\frac{3}{2}R\\,\\Delta T$$\n\n$$\\Delta T = \\frac{1200}{R} = \\frac{3600}{3R}$$\n\nComparing with the given form $\\Delta T = \\dfrac{x}{3R}$:\n\n$$x = 3600$$\n\nHence the value of $x$ is $3600$.",
+   "commonMistakes": "Watch the units of the molar mass: the printed key works with M = 4 g/mol used directly, so x = Mv² = 4 × 30² = 3600; inserting M = 4 × 10⁻³ kg/mol in the same formula would give a different number. Also, only a sudden stop converts the bulk kinetic energy into heat — a slow stop would do work on the surroundings.",
+   "alternativeMethod": null,
+   "verification": "½ × 4 × 900 = 1800 = (3/2)RΔT gives ΔT = 1200/R = 3600/(3R), so x = 3600 ✓, matching the printed key.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2021 (2021-02-25 Morning), Q.29"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ21-0225-M-P-30",
+  "subjectKey": "physics",
+  "chapterKey": "physics:kinetic-theory",
+  "type": "numerical",
+  "text": "The potential energy (U) of a diatomic molecule is a function dependent on $r$ (interatomic distance) as $U = \\dfrac{\\alpha}{r^{10}} - \\dfrac{\\beta}{r^{5}}$, where $\\alpha$ and $\\beta$ are positive constants. The equilibrium distance between two atoms will be $\\left(\\dfrac{2\\alpha}{\\beta}\\right)^{a/b}$, where $a$ = ____.",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 1.0,
+  "numericalTolerance": 0,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2021,
+  "sourceDate": "2021-02-25 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 30,
+  "sourceReference": "JEE Main 2021 official paper — 2021-02-25 Morning shift, Q.30 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "At the equilibrium separation of a diatomic molecule the net interatomic force vanishes, i.e. the potential energy is stationary: dU/dr = 0; solving this gives the equilibrium distance.",
+   "formulas": [
+    "F = -\\frac{dU}{dr}",
+    "\\frac{dU}{dr} = 0 \\quad \\text{(equilibrium)}"
+   ],
+   "body": "For equilibrium the interatomic force must be zero, so the potential energy is stationary with respect to $r$:\n\n$$\\frac{dU}{dr} = 0$$\n\nDifferentiating $U = \\dfrac{\\alpha}{r^{10}} - \\dfrac{\\beta}{r^{5}}$:\n\n$$\\frac{dU}{dr} = -\\frac{10\\alpha}{r^{11}} + \\frac{5\\beta}{r^{6}} = 0$$\n\n$$\\frac{5\\beta}{r^{6}} = \\frac{10\\alpha}{r^{11}}$$\n\nMultiplying both sides by $r^{11}$:\n\n$$5\\beta\\,r^{5} = 10\\alpha$$\n\n$$r^{5} = \\frac{2\\alpha}{\\beta}$$\n\nTaking the fifth root:\n\n$$r = \\left(\\frac{2\\alpha}{\\beta}\\right)^{1/5}$$\n\nComparing with the given form $r = \\left(\\dfrac{2\\alpha}{\\beta}\\right)^{a/b}$, the exponent is $\\dfrac{a}{b} = \\dfrac{1}{5}$, hence\n\n$$a = 1$$\n\nHence the value of $a$ is $1$.",
+   "commonMistakes": "A common error is to set U = 0 (instead of dU/dr = 0) for equilibrium; also, while differentiating α/r¹⁰, students often write the exponent/sign incorrectly (+10α/r¹¹), which prevents reaching r⁵ = 2α/β.",
+   "alternativeMethod": null,
+   "verification": "Substituting r⁵ = 2α/β back into dU/dr = 0 confirms equilibrium, and the exponent 1/5 gives a/b = 1/5, i.e. a = 1 ✓, matching the printed key.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2021 (2021-02-25 Morning), Q.30"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ21-0225-E-P-01",
+  "subjectKey": "physics",
+  "chapterKey": "physics:electronic-devices",
   "type": "mcq_single",
-  "text": "When a particle executes SHM, the nature of graphical representation of velocity as a function of displacement is :",
+  "text": "For extrinsic semiconductors, when doping level is increased:",
   "options": [
-   "circular",
-   "elliptical",
-   "parabolic",
-   "straight line"
+   "Fermi-level of p-type semiconductor will go upward and Fermi-level of n-type semiconductors will go downward.",
+   "Fermi-level of p-type semiconductors will go downward and Fermi-level of n-type semiconductor will go upward.",
+   "Fermi-level of both p-type and n-type semiconductors will go upward for $T > T_{F}$ K and downward for $T < T_{F}$ K, where $T_{F}$ is Fermi temperature.",
+   "Fermi-level of p and n-type semiconductors will not be affected."
   ],
   "correctOptions": [
    1
@@ -1098,40 +340,82 @@
   "difficulty": "medium",
   "sourceExam": "JEE Main",
   "sourceYear": 2021,
-  "sourceDate": "2021-02-24 14:30",
+  "sourceDate": "2021-02-25 14:30",
   "sourceShift": "Evening",
   "sourceQuestionNumber": 1,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Evening shift, Q.1 (original PDF)",
+  "sourceReference": "JEE Main 2021 official paper — 2021-02-25 Evening shift, Q.1 (original PDF)",
   "tags": [],
   "images": [],
   "solution": {
-   "keyConcept": "In SHM the position and velocity are $x = A\\sin(\\omega t + \\phi)$ and $v = \\omega A\\cos(\\omega t + \\phi)$; eliminating time gives $\\frac{x^{2}}{A^{2}} + \\frac{v^{2}}{\\omega^{2}A^{2}} = 1$, the equation of an ellipse in the $(x, v)$ plane.",
+   "keyConcept": "In an extrinsic semiconductor the Fermi level shifts with doping: in n-type it lies near the conduction band and rises further as donor density increases, while in p-type it lies near the valence band and falls further as acceptor density increases.",
    "formulas": [
-    "x = A\\sin(\\omega t + \\phi)",
-    "v = \\omega A\\cos(\\omega t + \\phi)",
-    "\\frac{x^{2}}{A^{2}} + \\frac{v^{2}}{\\omega^{2}A^{2}} = 1"
+    "n_{e}n_{h} = n_{i}^{2}",
+    "E_{F} \\to E_{C} \\ \\text{as donor concentration increases (n-type)}"
    ],
-   "body": "Step 1 — Write the SHM equations:\n$$x = A\\sin(\\omega t + \\phi)$$\n$$v = \\frac{dx}{dt} = \\omega A\\cos(\\omega t + \\phi)$$\n\nStep 2 — Eliminate the time $t$. Divide each equation by its amplitude:\n$$\\frac{x}{A} = \\sin(\\omega t + \\phi), \\qquad \\frac{v}{\\omega A} = \\cos(\\omega t + \\phi)$$\n\nStep 3 — Use the identity $\\sin^{2}(\\cdot) + \\cos^{2}(\\cdot) = 1$:\n$$\\frac{x^{2}}{A^{2}} + \\frac{v^{2}}{\\omega^{2}A^{2}} = 1$$\n\nStep 4 — Interpret: this is of the form $\\frac{(x-0)^{2}}{A^{2}} + \\frac{(v-0)^{2}}{(\\omega A)^{2}} = 1$ — an ellipse centred at the origin with semi-axis $A$ along the displacement axis and semi-axis $\\omega A$ along the velocity axis.\n\nHence the velocity-versus-displacement graph is elliptical — printed option (2).",
-   "commonMistakes": "Confusing the $v$–$x$ plot with the $x$–$t or $v$–$t graphs (which are sinusoidal), or calling it a circle — it is a circle only in the special case $\\omega A = A$ (i.e. $\\omega = 1$); in general the semi-axes differ.",
+   "body": "The position of the Fermi level $E_{F}$ in an extrinsic semiconductor is decided by the dopant concentration.\n\nFor an n-type semiconductor, increasing the doping level increases the density of donor states just below the conduction band. The occupation probability near $E_{C}$ therefore rises, and the Fermi level moves UP toward the conduction band.\n\nFor a p-type semiconductor, increasing the doping level increases the density of acceptor states just above the valence band. The Fermi level therefore moves DOWN toward the valence band.\n\nHence, when the doping level is increased:\n\n$$\\text{p-type: } E_{F} \\text{ goes downward, and n-type: } E_{F} \\text{ goes upward}$$\n\nThis is exactly what option (2) states.\n\nTherefore the correct option is (2): Fermi-level of p-type semiconductors will go downward and Fermi-level of n-type semiconductor will go upward.",
+   "commonMistakes": "Students often swap the two directions; remember: more donors (n-type) pushes $E_{F}$ up toward $E_{C}$, while more acceptors (p-type) pulls $E_{F}$ down toward $E_{V}$.",
    "alternativeMethod": null,
-   "verification": "At $x = 0$, $v = \\pm\\omega A$ (maximum speed); at $x = \\pm A$, $v = 0$ — the graph closes into an ellipse ✓, matching the printed option (2) elliptical.",
+   "verification": "Option (2) says p-type down / n-type up, which matches the standard behaviour of Fermi levels with increasing doping ✓ (printed key: 2).",
    "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-24 Evening), Q.1"
+    "Printed official solution — JEE Main 2021 (2021-02-25 Evening), Q.1"
    ],
    "isAiGenerated": false
   }
  },
  {
-  "publicId": "PYQ21-0224-E-P-04",
+  "publicId": "PYQ21-0225-E-P-04",
   "subjectKey": "physics",
-  "chapterKey": "physics:kinematics",
+  "chapterKey": "physics:waves",
   "type": "mcq_single",
-  "text": "A soft ferromagnetic material is placed in an external magnetic field. The magnetic domains:",
+  "text": "A stone is dropped from the top of a building. When it crosses a point 5 m below the top, another stone starts to fall from a point 25 m below the top. Both stones reach the bottom of the building simultaneously. The height of the building is:",
   "options": [
-   "increase in size but no change in orientation",
-   "have no relation with external magnetic field",
-   "decrease in size and changes orientation",
-   "may increase or decrease in size and change its orientation"
+   "35 m",
+   "45 m",
+   "50 m",
+   "25 m"
+  ],
+  "correctOptions": [
+   1
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2021,
+  "sourceDate": "2021-02-25 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 4,
+  "sourceReference": "JEE Main 2021 official paper — 2021-02-25 Evening shift, Q.4 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Both stones fall with the same acceleration g, so after the second stone is released their relative acceleration is zero and the first stone closes the gap at a constant relative speed; the total fall time of the first stone gives the building height via H = ½gt².",
+   "formulas": [
+    "u_{1} = \\sqrt{2g h}",
+    "t' = \\frac{S_{\\text{rel}}}{u_{\\text{rel}}}",
+    "H = \\frac{1}{2}g t^{2}"
+   ],
+   "body": "Take $g = 10\\ \\text{m/s}^{2}$.\n\nStone 1 is dropped from the top. Time to fall the first $5$ m:\n\n$$t_{1} = \\sqrt{\\frac{2h}{g}} = \\sqrt{\\frac{2 \\times 5}{10}} = 1\\ \\text{s}$$\n\nIts speed when it crosses the point 5 m below the top:\n\n$$u_{1} = \\sqrt{2g(5)} = \\sqrt{100} = 10\\ \\text{m/s}$$\n\nAt this instant the second stone is released from rest from a point 25 m below the top, so the separation between the stones is\n\n$$S_{\\text{rel}} = 25 - 5 = 20\\ \\text{m}$$\n\nAfter this moment both stones fall with the same acceleration $g$, so the relative acceleration is zero and stone 1 closes the gap at the constant relative speed $u_{\\text{rel}} = 10 - 0 = 10$ m/s. Since both stones reach the ground together, stone 1 closes the 20 m gap exactly at the bottom, in time\n\n$$t' = \\frac{S_{\\text{rel}}}{u_{\\text{rel}}} = \\frac{20}{10} = 2\\ \\text{s}$$\n\nTotal time of fall of stone 1:\n\n$$t = 1 + 2 = 3\\ \\text{s}$$\n\nHeight of the building:\n\n$$H = \\frac{1}{2}g t^{2} = \\frac{1}{2} \\times 10 \\times (3)^{2}$$\n\n$$H = 45\\ \\text{m}$$\n\nHence the height of the building is 45 m, which is option (2).",
+   "commonMistakes": "The usual traps are using the full 25 m separation instead of the actual 20 m gap at the moment the second stone is released, and forgetting that stone 1 has already gained 1 s of time and a speed of 10 m/s during its first 5 m of fall.",
+   "alternativeMethod": null,
+   "verification": "Stone 2: H − 25 = ½(10)(2²) = 20 m ⇒ H = 45 m; stone 1: H − 5 = 10(2) + ½(10)(2²) = 40 m ⇒ H = 45 m ✓ (matches printed key, option 2).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2021 (2021-02-25 Evening), Q.4"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ21-0225-E-P-05",
+  "subjectKey": "physics",
+  "chapterKey": "physics:waves",
+  "type": "mcq_single",
+  "text": "Given below are two statements :\n\nStatement I : In a diatomic molecule, the rotational energy at a given temperature obeys Maxwell's distribution.\n\nStatement II : In a diatomic molecule, the rotational energy at a given temperature equals the translational kinetic energy for each molecule.\n\nIn the light of the above statements, choose the correct answer from the options given below :",
+  "options": [
+   "Statement I is false but Statement II is true.",
+   "Both Statement I and Statement II are false.",
+   "Both Statement I and Statement II are true.",
+   "Statement I is true but Statement II is false."
   ],
   "correctOptions": [
    3
@@ -1141,36 +425,289 @@
   "difficulty": "medium",
   "sourceExam": "JEE Main",
   "sourceYear": 2021,
-  "sourceDate": "2021-02-24 14:30",
+  "sourceDate": "2021-02-25 14:30",
   "sourceShift": "Evening",
-  "sourceQuestionNumber": 4,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Evening shift, Q.4 (original PDF)",
+  "sourceQuestionNumber": 5,
+  "sourceReference": "JEE Main 2021 official paper — 2021-02-25 Evening shift, Q.5 (original PDF)",
   "tags": [],
   "images": [],
   "solution": {
-   "keyConcept": "Domain theory of ferromagnetism: in a soft ferromagnetic material the domains are easily reoriented by an external magnetic field — they experience a net torque (change of orientation), and domain-wall motion makes domains aligned with the field grow while others shrink.",
-   "formulas": [],
-   "body": "Step 1 — Soft ferromagnetic materials (e.g. soft iron) have thin, mobile domain walls, so they are easily magnetised by an external magnetic field.\n\nStep 2 — Effect of the external field on orientation: each domain behaves as a small magnetic dipole; the external field exerts a net torque on the domains, so they rotate and tend to align with the field — their orientation changes.\n\nStep 3 — Effect of the external field on size: simultaneously the domain walls move — domains already aligned with the external field grow in size, while domains opposed to the field shrink. So some domains increase in size while others decrease in size.\n\nStep 4 — Conclusion: the domains may increase or decrease in size and change their orientation — printed option (4).",
-   "commonMistakes": "Choosing 'increase in size but no change in orientation' (option 1) — soft ferromagnetic domains are easily rotated, so the orientation does change; also the size change is bidirectional (aligned domains grow, misaligned ones shrink), not one-way.",
+   "keyConcept": "By the equipartition theorem, every quadratic degree of freedom of a molecule carries an average energy of ½k_B T and obeys the Maxwell–Boltzmann distribution; a diatomic molecule has 3 translational but only 2 rotational degrees of freedom.",
+   "formulas": [
+    "E_{\\text{trans}} = \\frac{3}{2}k_{B}T",
+    "E_{\\text{rot}} = \\frac{2}{2}k_{B}T = k_{B}T"
+   ],
+   "body": "For a diatomic molecule (at moderate temperatures, vibrations frozen out):\n\n$$\\text{Translational degrees of freedom} = 3$$\n\n$$\\text{Rotational degrees of freedom} = 2$$\n\nStatement I : By the law of equipartition, each quadratic degree of freedom (including the two rotational modes) carries an average energy of $\\frac{1}{2}k_{B}T$, and the distribution of energy over these molecular degrees of freedom follows the Maxwell–Boltzmann (Maxwell's) distribution. Hence the rotational energy at a given temperature does obey Maxwell's distribution — Statement I is TRUE.\n\nStatement II : The average energies per molecule are\n\n$$E_{\\text{trans}} = \\frac{3}{2}k_{B}T \\qquad \\text{and} \\qquad E_{\\text{rot}} = \\frac{2}{2}k_{B}T = k_{B}T$$\n\nSince $\\frac{3}{2}k_{B}T \\neq k_{B}T$, the rotational energy does NOT equal the translational kinetic energy for each molecule — Statement II is FALSE.\n\nTherefore Statement I is true but Statement II is false, which is option (4).",
+   "commonMistakes": "Students often assume every per-molecule energy equals 3/2 k_B T; remember that a diatomic molecule has only 2 rotational degrees of freedom (about the two axes perpendicular to the bond), so E_rot = k_B T ≠ (3/2)k_B T.",
    "alternativeMethod": null,
-   "verification": "The printed solution states soft ferromagnets are easily magnetised and the domains experience a net torque, changing orientation — consistent with option (4): 'may increase or decrease in size and change its orientation' ✓.",
+   "verification": "E_trans = (3/2)k_B T while E_rot = k_B T, so Statement II is false and Statement I is true — only option (4) fits ✓ (printed key: 4).",
    "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-24 Evening), Q.4"
+    "Printed official solution — JEE Main 2021 (2021-02-25 Evening), Q.5"
    ],
    "isAiGenerated": false
   }
  },
  {
-  "publicId": "PYQ21-0224-E-P-16",
+  "publicId": "PYQ21-0225-E-P-06",
+  "subjectKey": "physics",
+  "chapterKey": "physics:oscillations",
+  "type": "mcq_single",
+  "text": "Two identical springs of spring constant '2k' are attached to a block of mass m and to fixed supports (see figure). When the mass is displaced from equilibrium position on either side, it executes simple harmonic motion. The time period of oscillations of this system is:",
+  "options": [
+   "$2\\pi\\sqrt{\\dfrac{m}{k}}$",
+   "$\\pi\\sqrt{\\dfrac{m}{2k}}$",
+   "$2\\pi\\sqrt{\\dfrac{m}{2k}}$",
+   "$\\pi\\sqrt{\\dfrac{m}{k}}$"
+  ],
+  "correctOptions": [
+   3
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2021,
+  "sourceDate": "2021-02-25 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 6,
+  "sourceReference": "JEE Main 2021 official paper — 2021-02-25 Evening shift, Q.6 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "When a block is connected between two springs, each attached to a fixed support, the springs act in parallel: on displacement both are stretched/compressed by the same amount, so the effective spring constant is the sum of the two constants.",
+   "formulas": [
+    "k_{\\text{eq}} = k_{1} + k_{2} \\quad \\text{(parallel combination)}",
+    "T = 2\\pi\\sqrt{\\frac{m}{k_{\\text{eq}}}}"
+   ],
+   "body": "Each spring has spring constant $2k$, and both springs are attached between the block and fixed supports, so they form a parallel combination:\n\n$$k_{\\text{eq}} = k_{1} + k_{2} = 2k + 2k$$\n\n$$k_{\\text{eq}} = 4k$$\n\nWhen the mass is displaced by $x$ on either side, one spring is extended by $x$ and the other is compressed by $x$; both then exert restoring forces on the block in the same direction (back toward equilibrium). Hence the block executes SHM with time period\n\n$$T = 2\\pi\\sqrt{\\frac{m}{k_{\\text{eq}}}} = 2\\pi\\sqrt{\\frac{m}{4k}}$$\n\n$$T = \\pi\\sqrt{\\frac{m}{k}}$$\n\nHence the time period of oscillation is $\\pi\\sqrt{\\dfrac{m}{k}}$, which is option (4).",
+   "commonMistakes": "Treating the two side-by-side springs as a series combination (which would give k_eq = k) is the standard error; springs attached on either side of a block to rigid walls always act in parallel for horizontal displacement.",
+   "alternativeMethod": null,
+   "verification": "k_eq = 2k + 2k = 4k, so T = 2π√(m/4k) = π√(m/k) = option (4) ✓ (printed key: 4).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2021 (2021-02-25 Evening), Q.6"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ21-0225-E-P-07",
+  "subjectKey": "physics",
+  "chapterKey": "physics:waves",
+  "type": "mcq_single",
+  "text": "If a message signal of frequency $f_m$ is amplitude modulated with a carrier signal of frequency $f_c$ and radiated through an antenna, the wavelength of the corresponding signal in air is:",
+  "options": [
+   "$\\frac{c}{f_c - f_m}$",
+   "$\\frac{c}{f_m}$",
+   "$\\frac{c}{f_c + f_m}$",
+   "$\\frac{c}{f_c}$"
+  ],
+  "correctOptions": [
+   3
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2021,
+  "sourceDate": "2021-02-25 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 7,
+  "sourceReference": "JEE Main 2021 official paper — 2021-02-25 Evening shift, Q.7 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "In amplitude modulation the low-frequency message signal is superimposed on a high-frequency carrier wave, and it is the carrier of frequency $f_c$ that is radiated through the antenna; the radiated wavelength is therefore set by the carrier frequency.",
+   "formulas": [
+    "\\lambda = \\frac{c}{f_c}"
+   ],
+   "body": "A low-frequency message signal of frequency $f_m$ cannot be radiated efficiently through an antenna directly. In amplitude modulation it is superimposed on a high-frequency carrier wave of frequency $f_c$, and the antenna radiates this carrier signal.\n\nThe corresponding radiated signal therefore has frequency $f_c$, and since electromagnetic waves travel in air with speed $c$, its wavelength is\n\n$$\\lambda = \\frac{c}{f_c}$$\n\nHence the wavelength of the corresponding signal in air is $\\dfrac{c}{f_c}$, which is option (4).",
+   "commonMistakes": "Picking $c/f_m$ (the message wavelength) or the sideband wavelengths $c/(f_c \\pm f_m)$; the wave actually radiated by the antenna is the carrier of frequency $f_c$.",
+   "alternativeMethod": null,
+   "verification": "λ = c/f_c, exactly the printed solution, matches option (4) (printed key: 4).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2021 (2021-02-25 Evening), Q.7"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ21-0225-E-P-08",
+  "subjectKey": "physics",
+  "chapterKey": "physics:electrostatics",
+  "type": "mcq_single",
+  "text": "A charge 'q' is placed at one corner of a cube as shown in figure. The flux of electrostatic field $\\vec{E}$ through the shaded area is:",
+  "options": [
+   "$\\frac{q}{4\\varepsilon_0}$",
+   "$\\frac{q}{24\\varepsilon_0}$",
+   "$\\frac{q}{48\\varepsilon_0}$",
+   "$\\frac{q}{8\\varepsilon_0}$"
+  ],
+  "correctOptions": [
+   1
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2021,
+  "sourceDate": "2021-02-25 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 8,
+  "sourceReference": "JEE Main 2021 official paper — 2021-02-25 Evening shift, Q.8 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "A charge q at one corner of a cube contributes 1/8 of its total flux to the cube (eight cubes can surround the corner); the three faces meeting at the charge get zero flux, and the remaining three faces share that 1/8 flux equally.",
+   "formulas": [
+    "\\phi_{\\text{cube}} = \\frac{1}{8}\\cdot\\frac{q}{\\varepsilon_0}",
+    "\\phi_{\\text{shaded face}} = \\frac{1}{3}\\phi_{\\text{cube}}"
+   ],
+   "body": "Imagine eight identical cubes placed all around the corner at which the charge $q$ sits. By symmetry, the total flux $\\dfrac{q}{\\varepsilon_0}$ leaving $q$ is shared equally by the 8 cubes, so the flux through the given cube is\n\n$$\\phi_{\\text{cube}} = \\frac{1}{8}\\cdot\\frac{q}{\\varepsilon_0} = \\frac{q}{8\\varepsilon_0}$$\n\nOf the six faces of the cube, the three faces that meet at the charged corner — ABEH, ADGH and ABCD — are pierced by no field lines (the field of $q$ at every point of these faces lies in the plane of the face), so\n\n$$\\phi(\\text{ABEH}) = \\phi(\\text{ADGH}) = \\phi(\\text{ABCD}) = 0$$\n\nThe entire flux $\\dfrac{q}{8\\varepsilon_0}$ therefore passes only through the remaining three faces EFGH, DCFG and EBCF, and by symmetry each face carries one-third of it:\n\n$$\\phi(\\text{EFGH}) = \\phi(\\text{DCFG}) = \\phi(\\text{EBCF}) = \\frac{1}{3}\\times\\frac{q}{8\\varepsilon_0} = \\frac{q}{24\\varepsilon_0}$$\n\nThe shaded area is one of these three faces, so the flux of $\\vec{E}$ through the shaded area is $\\dfrac{q}{24\\varepsilon_0}$, which is option (2).",
+   "commonMistakes": "Dividing the full flux $q/\\varepsilon_0$ (instead of $q/8\\varepsilon_0$) among the faces, or forgetting that the three faces touching the charged corner carry zero flux.",
+   "alternativeMethod": null,
+   "verification": "(1/3)·(q/8ε₀) = q/24ε₀ = option (2) (printed key: 2).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2021 (2021-02-25 Evening), Q.8"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ21-0225-E-P-09",
+  "subjectKey": "physics",
+  "chapterKey": "physics:waves",
+  "type": "mcq_single",
+  "text": "The wavelength of the photon emitted by a hydrogen atom when an electron makes a transition from n = 2 to n = 1 state is:",
+  "options": [
+   "$194.8\\ \\text{nm}$",
+   "$913.3\\ \\text{nm}$",
+   "$490.7\\ \\text{nm}$",
+   "$121.8\\ \\text{nm}$"
+  ],
+  "correctOptions": [
+   3
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2021,
+  "sourceDate": "2021-02-25 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 9,
+  "sourceReference": "JEE Main 2021 official paper — 2021-02-25 Evening shift, Q.9 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Rydberg formula for the hydrogen spectrum: the n = 2 → n = 1 transition gives the first line of the Lyman series (Lyman-α).",
+   "formulas": [
+    "\\frac{1}{\\lambda} = R\\left(\\frac{1}{n_1^{2}} - \\frac{1}{n_2^{2}}\\right)"
+   ],
+   "body": "For a hydrogen atom, the wavelength of the photon emitted when the electron jumps from level $n_2$ to level $n_1$ is given by the Rydberg formula\n\n$$\\frac{1}{\\lambda} = R\\left(\\frac{1}{n_1^{2}} - \\frac{1}{n_2^{2}}\\right)$$\n\nFor the transition $n = 2 \\to n = 1$, with $R = 1.095 \\times 10^{7}\\ \\text{m}^{-1}$:\n\n$$\\frac{1}{\\lambda} = R\\left(\\frac{1}{1^{2}} - \\frac{1}{2^{2}}\\right) = R\\left(1 - \\frac{1}{4}\\right) = \\frac{3R}{4}$$\n\n$$\\lambda = \\frac{4}{3R} = \\frac{4}{3 \\times 1.095 \\times 10^{7}}\\ \\text{m} = 1.218 \\times 10^{-7}\\ \\text{m}$$\n\n$$\\lambda \\approx 121.8\\ \\text{nm}$$\n\nThis is the Lyman-α line, and it matches option (4).",
+   "commonMistakes": "Interchanging $n_1$ and $n_2$ in the Rydberg formula, or confusing the Lyman series (n → 1) with the Balmer series (n → 2), which leads to the wrong distractor wavelengths.",
+   "alternativeMethod": null,
+   "verification": "4/(3R) with R = 1.095×10⁷ m⁻¹ ≈ 121.8 nm = option (4) (printed key: 4).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2021 (2021-02-25 Evening), Q.9"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ21-0225-E-P-10",
+  "subjectKey": "physics",
+  "chapterKey": "physics:current-electricity",
+  "type": "mcq_single",
+  "text": "An LCR circuit contains resistance of 110 $\\Omega$ and a supply of 220 V at 300 rad/s angular frequency. If only capacitance is removed from the circuit, current lags behind the voltage by 45°. If on the other hand, only inductor is removed the current leads by 45° with the applied voltage. The rms current flowing in the circuit will be:",
+  "options": [
+   "$1\\ \\text{A}$",
+   "$2.5\\ \\text{A}$",
+   "$1.5\\ \\text{A}$",
+   "$2\\ \\text{A}$"
+  ],
+  "correctOptions": [
+   3
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2021,
+  "sourceDate": "2021-02-25 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 10,
+  "sourceReference": "JEE Main 2021 official paper — 2021-02-25 Evening shift, Q.10 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "In a series LCR circuit the phase angle obeys tan φ = (X_L − X_C)/R; a 45° lag when C is removed and a 45° lead when L is removed together imply X_L = X_C = R, i.e. the full circuit is at resonance.",
+   "formulas": [
+    "\\tan\\phi = \\frac{X_L}{R} \\quad \\text{(only L and R present)}",
+    "\\tan\\phi = \\frac{X_C}{R} \\quad \\text{(only C and R present)}",
+    "Z = \\sqrt{R^{2} + (X_L - X_C)^{2}}, \\qquad I_{\\text{rms}} = \\frac{V_{\\text{rms}}}{Z}"
+   ],
+   "body": "When only the capacitance is removed, the circuit becomes a series RL circuit and the current lags the voltage by 45°:\n\n$$\\tan 45^\\circ = \\frac{\\omega L}{R} = 1 \\implies X_L = R = 110\\ \\Omega$$\n\nWhen only the inductor is removed, the circuit becomes a series RC circuit and the current leads the voltage by 45°:\n\n$$\\tan 45^\\circ = \\frac{1}{\\omega CR} = 1 \\implies X_C = R = 110\\ \\Omega$$\n\nHence $X_L = X_C$ — with all three elements present the circuit is in resonance, and the impedance is purely resistive:\n\n$$Z = \\sqrt{R^{2} + (X_L - X_C)^{2}} = R = 110\\ \\Omega$$\n\nThe rms current in the circuit is therefore\n\n$$I_{\\text{rms}} = \\frac{V_{\\text{rms}}}{Z} = \\frac{220}{110} = 2\\ \\text{A}$$\n\nSo the rms current flowing in the circuit is $2\\ \\text{A}$, which is option (4).",
+   "commonMistakes": "Trying to find L and C individually from ω = 300 rad/s (they are not needed), or writing the impedance with $X_L + X_C$; the two 45° conditions only tell us $X_L = X_C = R$, i.e. resonance.",
+   "alternativeMethod": null,
+   "verification": "At resonance Z = R = 110 Ω, so I = 220/110 = 2 A = option (4) (printed key: 4).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2021 (2021-02-25 Evening), Q.10"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ21-0225-E-P-12",
+  "subjectKey": "physics",
+  "chapterKey": "physics:waves",
+  "type": "mcq_single",
+  "text": "An electron of mass $m_e$ and a proton of mass $m_p = 1836\\,m_e$ are moving with the same speed. The ratio of their de Broglie wavelength $\\dfrac{\\lambda_{\\text{electron}}}{\\lambda_{\\text{proton}}}$ will be:",
+  "options": [
+   "1836",
+   "1",
+   "$\\frac{1}{918}$",
+   "$\\frac{1}{1836}$"
+  ],
+  "correctOptions": [
+   0
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2021,
+  "sourceDate": "2021-02-25 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 12,
+  "sourceReference": "JEE Main 2021 official paper — 2021-02-25 Evening shift, Q.12 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "de Broglie wavelength λ = h/mv; for particles moving with the same speed, λ is inversely proportional to the mass, so the lighter electron has the longer wavelength.",
+   "formulas": [
+    "\\lambda = \\frac{h}{mv}"
+   ],
+   "body": "The de Broglie wavelength of a particle of mass $m$ moving with speed $v$ is\n\n$$\\lambda = \\frac{h}{p} = \\frac{h}{mv}$$\n\nThe electron and the proton move with the same speed $v$, so\n\n$$\\lambda_{\\text{electron}} = \\frac{h}{m_e v}, \\qquad \\lambda_{\\text{proton}} = \\frac{h}{m_p v}$$\n\nTaking the ratio,\n\n$$\\frac{\\lambda_{\\text{electron}}}{\\lambda_{\\text{proton}}} = \\frac{h/(m_e v)}{h/(m_p v)} = \\frac{m_p}{m_e} = 1836$$\n\nHence the ratio of their de Broglie wavelengths is $1836$, which is option (1).",
+   "commonMistakes": "Inverting the mass ratio and marking 1/1836 (or 1/918); for equal speeds the lighter particle (electron) has the larger wavelength.",
+   "alternativeMethod": null,
+   "verification": "mp = 1836 me with equal v gives λe/λp = 1836 = option (1) (printed key: 1).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2021 (2021-02-25 Evening), Q.12"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ21-0225-E-P-13",
   "subjectKey": "physics",
   "chapterKey": "physics:kinematics",
   "type": "mcq_single",
-  "text": "A circular hole of radius $\\frac{a}{2}$ is cut out of a circular disc of radius 'a' as shown in figure. The centroid of the remaining circular portion with respect to point 'O' will be :",
+  "text": "$Y = A\\sin(\\omega t + \\phi_0)$ is the time-displacement equation of a SHM. At $t = 0$ the displacement of the particle is $Y = \\frac{A}{2}$ and it is moving along negative x-direction. Then the initial phase angle $\\phi_0$ will be:",
   "options": [
-   "$\\frac{a}{10}$",
-   "$\\frac{11a}{6}$",
-   "$\\frac{5a}{6}$",
-   "$\\frac{2a}{3}$"
+   "$\\frac{\\pi}{6}$",
+   "$\\frac{\\pi}{3}$",
+   "$\\frac{5\\pi}{6}$",
+   "$\\frac{2\\pi}{3}$"
   ],
   "correctOptions": [
    2
@@ -1180,47 +717,81 @@
   "difficulty": "medium",
   "sourceExam": "JEE Main",
   "sourceYear": 2021,
-  "sourceDate": "2021-02-24 14:30",
+  "sourceDate": "2021-02-25 14:30",
   "sourceShift": "Evening",
-  "sourceQuestionNumber": 16,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Evening shift, Q.16 (original PDF)",
+  "sourceQuestionNumber": 13,
+  "sourceReference": "JEE Main 2021 official paper — 2021-02-25 Evening shift, Q.13 (original PDF)",
   "tags": [],
-  "images": [
-   {
-    "url": "/pyq/2021/PYQ21-0224-E-P-16-fq1.webp",
-    "altText": "A circular disc of radius a with a circular hole of radius a/2 cut out from one side (the hole's centre lies a/2 from the disc centre, so the hole passes through the disc centre an",
-    "kind": "question",
-    "isOriginalExamImage": true
-   }
-  ],
+  "images": [],
   "solution": {
-   "keyConcept": "Centroid of a lamina with a hole — negative mass method: treat the removed disc as negative mass, so $X_{COM} = \\frac{M_1 x_1 - M_2 x_2}{M_1 - M_2}$, with all distances measured from the same reference point O.",
+   "keyConcept": "In SHM the displacement fixes sin φ₀ while the sign of the initial velocity (v = Aω cos φ₀) selects the correct quadrant for the phase.",
    "formulas": [
-    "X_{COM} = \\frac{M_1 x_1 - M_2 x_2}{M_1 - M_2}",
-    "M = \\sigma\\pi r^{2}",
-    "x_{disc} = a, \\quad x_{hole} = \\frac{3a}{2}"
+    "Y = A\\sin(\\omega t + \\phi_0)",
+    "v = \\frac{dY}{dt} = A\\omega\\cos(\\omega t + \\phi_0)"
    ],
-   "body": "Point O lies on the rim of the disc. Hence the centre of the full disc (radius $a$) is at a distance $a$ from O, and the centre of the cut-out hole (radius $a/2$, occupying the far half of the disc) is at a distance $3a/2$ from O.\n\nStep 1 — Masses (surface mass density $\\sigma$):\n$$M = \\sigma\\pi a^{2}, \\qquad m = \\sigma\\pi\\left(\\frac{a}{2}\\right)^{2} = \\frac{\\sigma\\pi a^{2}}{4}$$\n\nStep 2 — Negative-mass formula for the remaining portion (hole treated as negative mass at $x = 3a/2$):\n$$X_{COM} = \\frac{M\\times a - m\\times\\frac{3a}{2}}{M - m}$$\n\nStep 3 — Substitute and divide numerator and denominator by $\\sigma\\pi a^{2}$:\n$$X_{COM} = \\frac{\\sigma\\pi a^{2}\\times a - \\frac{\\sigma\\pi a^{2}}{4}\\times\\frac{3a}{2}}{\\sigma\\pi a^{2} - \\frac{\\sigma\\pi a^{2}}{4}} = \\frac{a - \\frac{3a}{8}}{1 - \\frac{1}{4}}$$\n\nStep 4 — Simplify:\n$$X_{COM} = \\frac{a - \\frac{3a}{8}}{1 - \\frac{1}{4}} = \\frac{\\frac{5a}{8}}{\\frac{3}{4}} = \\frac{5a}{8}\\times\\frac{4}{3} = \\frac{5a}{6}$$\n\nThe centroid of the remaining circular portion lies at $\\frac{5a}{6}$ from point O — printed option (3).",
-   "commonMistakes": "Adding the hole's moment instead of subtracting it — that gives $\\frac{11a}{6}$ (printed option (2)); also dividing by $M+m$ instead of $M-m$, or measuring the hole's centre from the disc centre instead of from O. Always take both distances from the same origin O (disc centre at $a$, hole centre at $\\frac{3a}{2}$).",
+   "body": "At $t = 0$ the displacement of the particle is $\\dfrac{A}{2}$:\n\n$$A\\sin\\phi_0 = \\frac{A}{2} \\implies \\sin\\phi_0 = \\frac{1}{2} \\implies \\phi_0 = \\frac{\\pi}{6} \\ \\text{or} \\ \\frac{5\\pi}{6}$$\n\nThe velocity is $v = \\dfrac{dY}{dt} = A\\omega\\cos(\\omega t + \\phi_0)$, so at $t = 0$\n\n$$v(0) = A\\omega\\cos\\phi_0$$\n\nThe particle is moving along the negative x-direction, so $v(0) < 0$ and hence $\\cos\\phi_0 < 0$. Between the two possible phases, $\\cos\\frac{\\pi}{6} > 0$ but $\\cos\\frac{5\\pi}{6} < 0$. Therefore\n\n$$\\phi_0 = \\frac{5\\pi}{6} = \\frac{\\pi}{2} + \\frac{\\pi}{3}$$\n\nHence the initial phase angle is $\\dfrac{5\\pi}{6}$, which is option (3).",
+   "commonMistakes": "Stopping at sin φ₀ = 1/2 and answering π/6 while ignoring the direction of motion; the negative initial velocity requires cos φ₀ < 0, i.e. the second quadrant.",
    "alternativeMethod": null,
-   "verification": "Check with $a = 6$: disc moment $= 36\\pi\\times 6 = 216\\pi$, hole moment $= 9\\pi\\times 9 = 81\\pi$, remaining mass $= 27\\pi$, so $X_{COM} = \\frac{216\\pi - 81\\pi}{27\\pi} = 5 = \\frac{5a}{6}$ ✓ — printed option (3).",
+   "verification": "sin(5π/6) = 1/2 gives Y = A/2 and cos(5π/6) < 0 gives negative velocity → option (3) (printed key: 3).",
    "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-24 Evening), Q.16"
+    "Printed official solution — JEE Main 2021 (2021-02-25 Evening), Q.13"
    ],
    "isAiGenerated": false
   }
  },
  {
-  "publicId": "PYQ21-0224-E-P-17",
+  "publicId": "PYQ21-0225-E-P-14",
   "subjectKey": "physics",
-  "chapterKey": "physics:electronic-devices",
+  "chapterKey": "physics:units-and-measurements",
   "type": "mcq_single",
-  "text": "Zener breakdown occurs in a p-n junction having p and n both :",
+  "text": "If e is the electronic charge, c is the speed of light in free space and h is Planck's constant, the quantity $\\frac{1}{4\\pi\\varepsilon_0}\\frac{|e|^{2}}{hc}$ has dimensions of:",
   "options": [
-   "lightly doped and have wide depletion layer.",
-   "heavily doped and have narrow depletion layer.",
-   "lightly doped and have narrow depletion layer.",
-   "heavily doped and have wide depletion layer."
+   "$[M^{0}L^{0}T^{0}]$",
+   "$[LC^{-1}]$",
+   "$[MLT^{-1}]$",
+   "$[MLT^{0}]$"
+  ],
+  "correctOptions": [
+   0
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2021,
+  "sourceDate": "2021-02-25 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 14,
+  "sourceReference": "JEE Main 2021 official paper — 2021-02-25 Evening shift, Q.14 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Dimensional analysis via Coulomb's law and photon energy: $e^{2}/(4\\pi\\varepsilon_{0})$ has the dimensions of energy × length, exactly the same as $hc$, so their ratio is dimensionless (it is essentially the fine structure constant).",
+   "formulas": [
+    "F = \\frac{e^{2}}{4\\pi\\varepsilon_{0}r^{2}}",
+    "E = \\frac{hc}{\\lambda}"
+   ],
+   "body": "From Coulomb's law, the force between two charges $e$ kept a distance $r$ apart is\n\n$$F = \\frac{e^{2}}{4\\pi\\varepsilon_{0}r^{2}}$$\n\nRearranging,\n\n$$\\frac{e^{2}}{4\\pi\\varepsilon_{0}} = Fr^{2}$$\n\nWith $[F] = [MLT^{-2}]$ and $[r^{2}] = [L^{2}]$:\n\n$$\\left[\\frac{e^{2}}{4\\pi\\varepsilon_{0}}\\right] = [MLT^{-2}]\\times[L^{2}] = [ML^{3}T^{-2}]$$\n\nNext, from the photon energy relation $E = \\dfrac{hc}{\\lambda}$:\n\n$$hc = E\\lambda \\implies [hc] = [ML^{2}T^{-2}]\\times[L] = [ML^{3}T^{-2}]$$\n\nTherefore the given quantity has dimensions\n\n$$\\left[\\frac{1}{4\\pi\\varepsilon_{0}}\\cdot\\frac{e^{2}}{hc}\\right] = \\frac{\\left[\\frac{e^{2}}{4\\pi\\varepsilon_{0}}\\right]}{[hc]} = \\frac{[ML^{3}T^{-2}]}{[ML^{3}T^{-2}]} = [M^{0}L^{0}T^{0}]$$\n\nThe quantity is dimensionless (it is proportional to the fine structure constant), which is option (1).",
+   "commonMistakes": "Forgetting that ε₀ itself carries the charge dimension — the charge dimensions of $e^{2}$ are cancelled by ε₀, so the ratio is dimensionless; treating $e$ as dimensionless leads to wrong choices such as $[LC^{-1}]$ or $[MLT^{-1}]$.",
+   "alternativeMethod": null,
+   "verification": "e²/(4πε₀) = Fr² and hc = Eλ both have dimensions [ML³T⁻²], so the ratio is [M⁰L⁰T⁰] = option (1) (printed key: 1).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2021 (2021-02-25 Evening), Q.14"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ21-0225-E-P-15",
+  "subjectKey": "physics",
+  "chapterKey": "physics:electrostatics",
+  "type": "mcq_single",
+  "text": "An electron with kinetic energy $K_1$ enters between parallel plates of a capacitor at an angle '$\\alpha$' with the plates. It leaves the plates at angle '$\\beta$' with kinetic energy $K_2$. Then the ratio of kinetic energies $K_1 : K_2$ will be:",
+  "options": [
+   "$\\frac{\\sin^{2}\\beta}{\\cos^{2}\\alpha}$",
+   "$\\frac{\\cos^{2}\\beta}{\\cos^{2}\\alpha}$",
+   "$\\frac{\\cos^{2}\\alpha}{\\cos^{2}\\beta}$",
+   "$\\frac{\\cos\\beta}{\\sin\\alpha}$"
   ],
   "correctOptions": [
    1
@@ -1230,39 +801,39 @@
   "difficulty": "medium",
   "sourceExam": "JEE Main",
   "sourceYear": 2021,
-  "sourceDate": "2021-02-24 14:30",
+  "sourceDate": "2021-02-25 14:30",
   "sourceShift": "Evening",
-  "sourceQuestionNumber": 17,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Evening shift, Q.17 (original PDF)",
+  "sourceQuestionNumber": 15,
+  "sourceReference": "JEE Main 2021 official paper — 2021-02-25 Evening shift, Q.15 (original PDF)",
   "tags": [],
   "images": [],
   "solution": {
-   "keyConcept": "Zener breakdown is a high-field (field-ionization/tunneling) breakdown: it requires a very narrow depletion layer so that an intense electric field develops across it at a low reverse voltage, and a narrow depletion layer is obtained by heavy doping of both p and n sides.",
+   "keyConcept": "The electric field between capacitor plates is perpendicular to the plates; it changes only the velocity component normal to the plates, while the component parallel to the plates is conserved.",
    "formulas": [
-    "E = \\frac{V}{W}",
-    "W \\propto \\frac{1}{\\sqrt{N_{D}}}"
+    "v_{1}\\cos\\alpha = v_{2}\\cos\\beta",
+    "K = \\frac{1}{2}mv^{2}"
    ],
-   "body": "Step 1 — Zener breakdown occurs when the electric field across the depletion region becomes so intense that it directly ruptures covalent bonds (pulls electrons out of them), producing a sharp rise in reverse current. The field for a given reverse voltage $V$ is\n$$E = \\frac{V}{W}$$\nso a large $E$ needs a small depletion width $W$.\n\nStep 2 — The depletion-layer width decreases as the doping increases:\n$$W \\propto \\frac{1}{\\sqrt{N_{D}}}$$\nHence a narrow depletion layer requires the p and n regions to be heavily doped.\n\nStep 3 — In a heavily doped junction the depletion layer is extremely narrow (of order $10^{-7}$–$10^{-6}$ m), so even a small reverse voltage (a few volts) produces a field intense enough to break the covalent bonds — this is the Zener (breakdown) region of the diode's characteristic.\n\nTherefore Zener breakdown occurs in a p-n junction having p and n both heavily doped with a narrow depletion layer — printed option (2).",
-   "commonMistakes": "Confusing Zener breakdown with avalanche breakdown: avalanche occurs in lightly doped junctions having wide depletion layers, where carriers accelerate through the wide layer and multiply by impact ionization. Zener is the heavily doped, narrow-layer, high-field case.",
+   "body": "Let the electron enter the plates with speed $v_{1}$ at angle $\\alpha$ to the plates and leave with speed $v_{2}$ at angle $\\beta$.\n\nThe electric field between the parallel plates acts along the normal to the plates. Hence the electric force (and the resulting change in velocity) is only along the normal direction; the velocity component parallel to the plates is unaffected:\n\n$$v_{1}\\cos\\alpha = v_{2}\\cos\\beta$$\n\nThe kinetic energy of the electron is $K = \\frac{1}{2}mv^{2}$, so\n\n$$\\frac{K_{1}}{K_{2}} = \\frac{\\frac{1}{2}mv_{1}^{2}}{\\frac{1}{2}mv_{2}^{2}} = \\frac{v_{1}^{2}}{v_{2}^{2}}$$\n\nFrom the parallel-component relation,\n\n$$\\frac{v_{1}}{v_{2}} = \\frac{\\cos\\beta}{\\cos\\alpha}$$\n\nTherefore\n\n$$\\frac{K_{1}}{K_{2}} = \\left(\\frac{v_{1}}{v_{2}}\\right)^{2} = \\frac{\\cos^{2}\\beta}{\\cos^{2}\\alpha}$$\n\nHence $K_{1} : K_{2} = \\cos^{2}\\beta : \\cos^{2}\\alpha$, which is option (2).",
+   "commonMistakes": "Assuming the kinetic energy stays constant (ratio 1) — the field does work on the electron; also using sines instead of cosines, forgetting that the angles are measured with the plates (not with the normal).",
    "alternativeMethod": null,
-   "verification": "Heavy doping $\\Rightarrow$ narrow depletion layer $\\Rightarrow$ intense electric field across the junction $\\Rightarrow$ covalent bonds rupture (Zener breakdown) — matches printed option (2), the key.",
+   "verification": "v₁ cos α = v₂ cos β ⇒ K₁/K₂ = (v₁/v₂)² = cos²β/cos²α = option (2) (printed key: 2).",
    "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-24 Evening), Q.17"
+    "Printed official solution — JEE Main 2021 (2021-02-25 Evening), Q.15"
    ],
    "isAiGenerated": false
   }
  },
  {
-  "publicId": "PYQ21-0224-E-P-18",
+  "publicId": "PYQ21-0225-E-P-16",
   "subjectKey": "physics",
   "chapterKey": "physics:waves",
   "type": "mcq_single",
-  "text": "Match List-I with List-II\n\n| List-I | List-II |\n|---|---|\n| (a) Source of microwave frequency | (i) Radioactive decay of nucleus |\n| (b) Source of infrared frequency | (ii) Magnetron |\n| (c) Source of Gamma Rays | (iii) Inner shell electrons |\n| (d) Source of X-rays | (iv) Vibration of atoms and molecules |\n|  | (v) LASER |\n|  | (vi) RC circuit |\n\nChoose the correct answer from the options given below :",
+  "text": "The point A moves with a uniform speed along the circumference of a circle of radius 0.36 m and covers 30° in 0.1 s. The perpendicular projection 'P' from 'A' on the diameter MN represents the simple harmonic motion of 'P'. The restoration force per unit mass when P touches M will be:",
   "options": [
-   "(a)-(vi), (b)-(iv), (c)-(i), (d)-(v)",
-   "(a)-(vi), (b)-(v), (c)-(i), (d)-(iv)",
-   "(a)-(ii), (b)-(iv), (c)-(vi), (d)-(iii)",
-   "(a)-(ii), (b)-(iv), (c)-(i), (d)-(iii)"
+   "$100\\ \\text{N}$",
+   "$0.49\\ \\text{N}$",
+   "$50\\ \\text{N}$",
+   "$9.87\\ \\text{N}$"
   ],
   "correctOptions": [
    3
@@ -1272,277 +843,25 @@
   "difficulty": "medium",
   "sourceExam": "JEE Main",
   "sourceYear": 2021,
-  "sourceDate": "2021-02-24 14:30",
+  "sourceDate": "2021-02-25 14:30",
   "sourceShift": "Evening",
-  "sourceQuestionNumber": 18,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Evening shift, Q.18 (original PDF)",
+  "sourceQuestionNumber": 16,
+  "sourceReference": "JEE Main 2021 official paper — 2021-02-25 Evening shift, Q.16 (original PDF)",
   "tags": [],
   "images": [],
   "solution": {
-   "keyConcept": "Each region of the electromagnetic spectrum has a characteristic production mechanism: microwaves — the magnetron oscillator; infrared — vibrations of atoms and molecules (thermal radiation); gamma rays — radioactive decay of nuclei; X-rays — inner-shell electron transitions (fast electrons striking a metal target).",
-   "formulas": [],
-   "body": "Match each item of List-I with the correct production mechanism in List-II:\n\n(a) Source of microwave frequency — microwaves (GHz range) are generated in a magnetron, a vacuum tube with resonant cavities used in radar and microwave ovens → matches (ii) Magnetron.\n\n(b) Source of infrared frequency — infrared radiation is emitted by the vibration (and rotation) of atoms and molecules; all warm bodies radiate it → matches (iv) Vibration of atoms and molecules.\n\n(c) Source of Gamma Rays — gamma rays are the highest-energy photons and are emitted in the radioactive decay of unstable nuclei → matches (i) Radioactive decay of nucleus.\n\n(d) Source of X-rays — X-rays are produced when fast electrons strike a metal target and knock out inner-shell electrons; the subsequent inner-shell electron transitions emit X-ray photons → matches (iii) Inner shell electrons.\n\nHence the correct matching is (a)-(ii), (b)-(iv), (c)-(i), (d)-(iii) — printed option (4).",
-   "commonMistakes": "Mixing up (c) and (d): gamma rays come from the nucleus (radioactive decay) while X-rays come from inner-shell electronic transitions — both are penetrating radiations but of entirely different origin. Also, magnetron (microwave source) is often wrongly linked with LASER (an optical source) or RC circuit (an oscillator circuit, not an EM source).",
-   "alternativeMethod": null,
-   "verification": "Each pair is a standard fact — magnetron → microwaves, molecular vibrations → infrared, nuclear decay → gamma rays, inner-shell transitions → X-rays — giving (a)-(ii), (b)-(iv), (c)-(i), (d)-(iii), which is printed option (4), matching the key.",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-24 Evening), Q.18"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0224-E-P-20",
-  "subjectKey": "physics",
-  "chapterKey": "physics:kinematics",
-  "type": "mcq_single",
-  "text": "A body weighs 49 N on a spring balance at the north pole. What will be its weight recorded on the same weighing machine, if it is shifted to the equator ? (Use $g = \\frac{GM}{R^{2}} = 9.8\\ \\text{m/s}^{2}$ and radius of earth, R = 6400 km.)",
-  "options": [
-   "49 N",
-   "48.83 N",
-   "49.83 N",
-   "49.17 N"
-  ],
-  "correctOptions": [
-   1
-  ],
-  "numericalAnswer": null,
-  "numericalTolerance": null,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-02-24 14:30",
-  "sourceShift": "Evening",
-  "sourceQuestionNumber": 20,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Evening shift, Q.20 (original PDF)",
-  "tags": [],
-  "images": [],
-  "solution": {
-   "keyConcept": "At the poles the body lies on the axis of rotation of the earth, so there is no centrifugal reduction and the balance reads $mg$ with $g = GM/R^{2}$. At the equator a part of gravity supplies the centripetal acceleration $R\\omega^{2}$, so the effective gravity is $g_e = g - R\\omega^{2}$ and the recorded weight is smaller.",
+   "keyConcept": "The projection of uniform circular motion on a diameter is SHM having the same angular frequency ω as the circular motion and amplitude equal to the radius; the restoring acceleration in SHM is ω²x.",
    "formulas": [
-    "g = \\frac{GM}{R^{2}}",
-    "g_e = g - R\\omega^{2}",
-    "\\omega = \\frac{2\\pi}{T}"
+    "T = \\frac{360^\\circ}{30^\\circ} \\times 0.1\\ \\text{s}",
+    "\\omega = \\frac{2\\pi}{T}",
+    "\\frac{F}{m} = \\omega^{2}x"
    ],
-   "body": "Step 1 — At the north pole (a point on the rotation axis) there is no centrifugal effect, so the spring balance reads the true weight:\n$$W_P = mg = 49\\ \\text{N} \\Rightarrow m = \\frac{49}{9.8} = 5\\ \\text{kg}$$\n\nStep 2 — Angular velocity of the earth ($T = 24$ h $= 86400$ s):\n$$\\omega = \\frac{2\\pi}{T} = \\frac{2\\pi}{86400} = 7.27\\times10^{-5}\\ \\text{rad/s}$$\n\nStep 3 — Effective gravity at the equator:\n$$R\\omega^{2} = 6.4\\times10^{6}\\times(7.27\\times10^{-5})^{2} = 0.0338\\ \\text{m/s}^{2}$$\n$$g_e = g - R\\omega^{2} = 9.8 - 0.0338 = 9.766\\ \\text{m/s}^{2}$$\n\nStep 4 — Weight recorded at the equator:\n$$W_E = mg_e = 5\\times9.766 = 48.83\\ \\text{N}$$\n\nIndeed $W_E < W_P = 49$ N, because $W_P > W_E$. Hence the recorded weight is 48.83 N — printed option (2).",
-   "commonMistakes": "Adding $R\\omega^{2}$ instead of subtracting it (that gives 49.17 N — option (4)), or forgetting that the pole reading already equals $mg$ with $g = GM/R^{2} = 9.8\\ \\text{m/s}^{2}$, from which the mass is 5 kg.",
+   "body": "Point A covers $30^\\circ$ on the circumference in $0.1\\ \\text{s}$, so the time for one complete revolution ($360^\\circ$), i.e. the period of the circular motion, is\n\n$$T = \\frac{360^\\circ}{30^\\circ} \\times 0.1\\ \\text{s} = 1.2\\ \\text{s}$$\n\nThe angular frequency of the circular motion is\n\n$$\\omega = \\frac{2\\pi}{T} = \\frac{2\\pi}{1.2} = \\frac{5\\pi}{3}\\ \\text{rad/s}$$\n\nThe perpendicular projection P of A on the diameter MN executes SHM with the same angular frequency $\\omega$ and amplitude equal to the radius of the circle:\n\n$$A = r = 0.36\\ \\text{m}$$\n\nIn SHM the restoring force is $F = m\\omega^{2}x$, where $x$ is the displacement from the mean position. When P touches M, it is at an extreme of the SHM, so $x = A = 0.36\\ \\text{m}$. The restoring force per unit mass is therefore\n\n$$\\frac{F}{m} = \\omega^{2}A = \\left(\\frac{5\\pi}{3}\\right)^{2} \\times 0.36 = \\frac{25\\pi^{2}}{9} \\times 0.36$$\n\n$$\\frac{F}{m} = 25\\pi^{2} \\times 0.04 = \\pi^{2} \\approx 9.87\\ \\text{N per unit mass}$$\n\nHence the restoration force per unit mass when P touches M is $9.87\\ \\text{N}$, which is option (4).",
+   "commonMistakes": "Taking the period as 0.1 s itself (instead of 1.2 s for a full 360°), or forgetting that the amplitude of the projected SHM equals the radius (0.36 m).",
    "alternativeMethod": null,
-   "verification": "$W_E = 49 - mR\\omega^{2} = 49 - 5\\times0.0338 = 49 - 0.169 \\approx 48.83$ N ✓ — printed option (2).",
+   "verification": "ω²A = (2π/1.2)² × 0.36 = π² ≈ 9.87 → option (4) (printed key: 4).",
    "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-24 Evening), Q.20"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0224-E-P-21",
-  "subjectKey": "physics",
-  "chapterKey": "physics:kinematics",
-  "type": "numerical",
-  "text": "A uniform metallic wire is elongated by 0.04 m when subjected to a linear force F. The elongation, if its length and diameter is doubled and subjected to the same force will be _____ cm.",
-  "options": [],
-  "correctOptions": null,
-  "numericalAnswer": 2.0,
-  "numericalTolerance": 0,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-02-24 14:30",
-  "sourceShift": "Evening",
-  "sourceQuestionNumber": 21,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Evening shift, Q.21 (original PDF)",
-  "tags": [],
-  "images": [],
-  "solution": {
-   "keyConcept": "From the definition of Young's modulus, $Y = \\frac{F/A}{\\Delta l/l}$, so for a fixed force on a given material $\\Delta l = \\frac{Fl}{YA} \\propto \\frac{l}{r^{2}}$: the elongation scales directly with the length and inversely with the square of the radius (i.e. of the diameter).",
-   "formulas": [
-    "Y = \\frac{Fl}{A\\,\\Delta l}",
-    "\\Delta l = \\frac{Fl}{Y\\pi r^{2}}",
-    "\\Delta l \\propto \\frac{l}{r^{2}}"
-   ],
-   "body": "Step 1 — Young's modulus relation for a wire of length $l$ and radius $r$ pulled by force $F$:\n$$F = \\frac{YA\\,\\Delta l}{l} \\Rightarrow \\Delta l = \\frac{Fl}{YA} = \\frac{Fl}{Y\\pi r^{2}}$$\n\nStep 2 — For the same force $F$ and the same material (same $Y$):\n$$\\Delta l \\propto \\frac{l}{r^{2}}$$\n\nStep 3 — New wire: length doubled ($l_2 = 2l_1$) and diameter doubled, so the radius is also doubled ($r_2 = 2r_1$):\n$$\\frac{\\Delta l_2}{\\Delta l_1} = \\frac{l_2}{l_1}\\left(\\frac{r_1}{r_2}\\right)^{2} = (2)\\left(\\frac{1}{2}\\right)^{2} = 2\\times\\frac{1}{4} = \\frac{1}{2}$$\n\nStep 4 — Hence the new elongation is\n$$\\Delta l_2 = \\frac{\\Delta l_1}{2} = \\frac{0.04}{2} = 0.02\\ \\text{m} = 2\\ \\text{cm}$$\n\nThe elongation of the new wire is 2 cm.",
-   "commonMistakes": "Forgetting that the cross-sectional area goes as the square of the diameter — doubling the diameter makes the area 4 times larger, not 2. Using $\\Delta l \\propto l/d$ gives 1 cm, and using $l/r$ gives 4 cm; the correct dependence is $l/r^{2}$.",
-   "alternativeMethod": null,
-   "verification": "$\\Delta l_2 = 0.04\\times\\frac{2}{2^{2}} = \\frac{0.04}{2} = 0.02$ m $= 2$ cm ✓, matching the printed answer 2.",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-24 Evening), Q.21"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0224-E-P-22",
-  "subjectKey": "physics",
-  "chapterKey": "physics:current-electricity",
-  "type": "numerical",
-  "text": "A cylindrical wire of radius 0.5 mm and conductivity $5 \\times 10^{7}$ S/m is subjected to an electric field of 10 mV/m. The expected value of current in the wire will be $x^{3}\\pi$ mA. The value of x is ____.",
-  "options": [],
-  "correctOptions": null,
-  "numericalAnswer": 5.0,
-  "numericalTolerance": 0,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-02-24 14:30",
-  "sourceShift": "Evening",
-  "sourceQuestionNumber": 22,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Evening shift, Q.22 (original PDF)",
-  "tags": [],
-  "images": [],
-  "solution": {
-   "keyConcept": "Microscopic form of Ohm's law, $J = \\sigma E$, together with $i = JA$: the current in the wire is $i = \\sigma E \\pi r^{2}$.",
-   "formulas": [
-    "J = \\sigma E",
-    "i = JA = \\sigma E\\,\\pi r^{2}"
-   ],
-   "body": "Step 1 — Given:\n$$\\sigma = 5\\times10^{7}\\ \\text{S/m}, \\qquad r = 0.5\\ \\text{mm} = 5\\times10^{-4}\\ \\text{m}, \\qquad E = 10\\ \\text{mV/m} = 10\\times10^{-3}\\ \\text{V/m}$$\n\nStep 2 — Current density from the microscopic Ohm's law:\n$$J = \\sigma E = 10\\times10^{-3}\\times5\\times10^{7} = 5\\times10^{5}\\ \\text{A/m}^{2}$$\n\nStep 3 — Cross-sectional area of the wire:\n$$A = \\pi r^{2} = \\pi(5\\times10^{-4})^{2} = 25\\pi\\times10^{-8}\\ \\text{m}^{2}$$\n\nStep 4 — Current:\n$$i = JA = 5\\times10^{5}\\times25\\pi\\times10^{-8} = 125\\pi\\times10^{-3}\\ \\text{A} = 125\\pi\\ \\text{mA}$$\n\nStep 5 — Comparing with the given form $i = x^{3}\\pi$ mA:\n$$x^{3} = 125 \\Rightarrow x = 5$$\nThe value of x is 5.",
-   "commonMistakes": "Not converting the units (0.5 mm must become $5\\times10^{-4}$ m and 10 mV/m must become $10^{-2}$ V/m), and reading the blank as $x\\pi$ mA — the current comes out as $125\\pi$ mA, which equals $5^{3}\\pi$ mA, so $x = 5$, not 125.",
-   "alternativeMethod": null,
-   "verification": "$i = \\sigma E\\pi r^{2} = 5\\times10^{7}\\times10^{-2}\\times\\pi\\times(5\\times10^{-4})^{2} = 5\\times10^{5}\\times25\\times10^{-8}\\pi = 125\\times10^{-3}\\pi$ A $= 125\\pi$ mA $= 5^{3}\\pi$ mA ✓ → $x = 5$, matching the printed answer.",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-24 Evening), Q.22"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0224-E-P-23",
-  "subjectKey": "physics",
-  "chapterKey": "physics:kinematics",
-  "type": "numerical",
-  "text": "A uniform thin bar of mass 6 kg and length 2.4 meter is bent to make an equilateral hexagon. The moment of inertia about an axis passing through the centre of mass and perpendicular to the plane of hexagon is ____ × $10^{-1}$ kg m$^{2}$.",
-  "options": [],
-  "correctOptions": null,
-  "numericalAnswer": 8.0,
-  "numericalTolerance": 0,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-02-24 14:30",
-  "sourceShift": "Evening",
-  "sourceQuestionNumber": 23,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Evening shift, Q.23 (original PDF)",
-  "tags": [],
-  "images": [],
-  "solution": {
-   "keyConcept": "A regular hexagon of side $l$ made from a uniform bar: each side is a rod of mass $m = M/6$ whose midpoint is at the apothem distance $r = l\\sin 60^{\\circ}$ from the centre. Use the parallel-axis theorem for one side and multiply by 6.",
-   "formulas": [
-    "I_{side} = \\frac{ml^{2}}{12} + mr^{2}",
-    "r = l\\sin 60^{\\circ} = \\frac{\\sqrt{3}\\,l}{2}",
-    "I = 6I_{side}"
-   ],
-   "body": "Step 1 — The bar of length 2.4 m forms the 6 equal sides of the hexagon:\n$$6l = 2.4 \\Rightarrow l = 0.4\\ \\text{m}$$\nMass of each side: $m = \\frac{6\\ \\text{kg}}{6} = 1$ kg.\n\nStep 2 — Perpendicular distance of each side from the centre of the hexagon (apothem):\n$$r = l\\sin 60^{\\circ} = \\frac{l\\sqrt{3}}{2}$$\n\nStep 3 — Moment of inertia of one side about the axis through the hexagon centre, perpendicular to its plane (rod about its own centre, $\\frac{ml^{2}}{12}$, plus the shift $mr^{2}$):\n$$I_{side} = \\frac{ml^{2}}{12} + mr^{2} = \\frac{ml^{2}}{12} + m\\left(\\frac{l\\sqrt{3}}{2}\\right)^{2} = \\frac{ml^{2}}{12} + \\frac{3ml^{2}}{4}$$\n\nStep 4 — Total moment of inertia of the six sides:\n$$I = 6\\left[\\frac{ml^{2}}{12} + \\frac{3ml^{2}}{4}\\right] = 6ml^{2}\\left[\\frac{1}{12} + \\frac{9}{12}\\right] = 6ml^{2}\\times\\frac{10}{12} = 5ml^{2}$$\n\nStep 5 — Substitute $m = 1$ kg and $l = 0.4$ m:\n$$I = 5\\times1\\times(0.4)^{2} = 5\\times0.16 = 0.8\\ \\text{kg m}^{2}$$\n$$I = 8\\times10^{-1}\\ \\text{kg m}^{2}$$",
-   "commonMistakes": "Using the circumradius ($l$) instead of the apothem ($\\frac{\\sqrt{3}}{2}l$) as the distance of each side from the centre, or forgetting the $\\frac{ml^{2}}{12}$ term of a rod about its own centre. Both errors change the coefficient away from $5ml^{2}$.",
-   "alternativeMethod": null,
-   "verification": "$I = 5ml^{2} = 5\\times1\\times0.16 = 0.8$ kg m$^{2}$ $= 8\\times10^{-1}$ kg m$^{2}$ ✓, matching the printed answer 8.",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-24 Evening), Q.23"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0224-E-P-24",
-  "subjectKey": "physics",
-  "chapterKey": "physics:kinematics",
-  "type": "numerical",
-  "text": "Two solids A and B of mass 1 kg and 2 kg respectively are moving with equal linear momentum. The ratio of their kinetic energies (K.E.)$_{A}$ : (K.E.)$_{B}$ will be $x$ : 1. The value of x is ____.",
-  "options": [],
-  "correctOptions": null,
-  "numericalAnswer": 2.0,
-  "numericalTolerance": 0,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-02-24 14:30",
-  "sourceShift": "Evening",
-  "sourceQuestionNumber": 24,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Evening shift, Q.24 (original PDF)",
-  "tags": [],
-  "images": [],
-  "solution": {
-   "keyConcept": "For bodies with equal linear momentum, $K = \\frac{p^{2}}{2m} \\propto \\frac{1}{m}$: the kinetic energy is inversely proportional to the mass, so the ratio of kinetic energies equals the inverse ratio of the masses.",
-   "formulas": [
-    "p = mv",
-    "K = \\frac{p^{2}}{2m}",
-    "\\frac{K_A}{K_B} = \\frac{m_B}{m_A}"
-   ],
-   "body": "Step 1 — Both solids move with equal linear momentum:\n$$p_A = p_B = p$$\n\nStep 2 — Kinetic energy expressed in terms of momentum:\n$$K = \\frac{p^{2}}{2m}$$\nSince $p$ is the same for both, $K \\propto \\frac{1}{m}$ — the lighter solid has the larger kinetic energy.\n\nStep 3 — Take the ratio for $m_A = 1$ kg and $m_B = 2$ kg:\n$$\\frac{K_A}{K_B} = \\frac{p^{2}/2m_A}{p^{2}/2m_B} = \\frac{m_B}{m_A} = \\frac{2}{1}$$\n\nStep 4 — Hence (K.E.)$_A$ : (K.E.)$_B$ = 2 : 1 $= x : 1$, giving\n$$x = 2$$",
-   "commonMistakes": "Assuming $K \\propto m$ (true only when speeds are equal, not momenta). At equal momentum the lighter body must move faster and carries more kinetic energy: $K_A = p^{2}/2$, $K_B = p^{2}/4$, so the ratio is 2 : 1, not 1 : 2.",
-   "alternativeMethod": null,
-   "verification": "$K_A = \\frac{p^{2}}{2\\times1} = \\frac{p^{2}}{2}$, $K_B = \\frac{p^{2}}{2\\times2} = \\frac{p^{2}}{4}$ $\\Rightarrow \\frac{K_A}{K_B} = 2$ ✓, so $x = 2$, matching the printed answer.",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-24 Evening), Q.24"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0224-E-P-25",
-  "subjectKey": "physics",
-  "chapterKey": "physics:kinetic-theory",
-  "type": "numerical",
-  "text": "The root mean square speed of molecules of a given mass of a gas at 27°C and 1 atmosphere pressure is $200\\ \\text{m/s}$. The root mean square speed of molecules of the gas at 127°C and $\\frac{x}{2}$ atmosphere pressure is $\\frac{x}{\\sqrt{3}}\\ \\text{m/s}$. The value of x will be _____.",
-  "options": [],
-  "correctOptions": null,
-  "numericalAnswer": 400.0,
-  "numericalTolerance": 0,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-02-24 14:30",
-  "sourceShift": "Evening",
-  "sourceQuestionNumber": 25,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Evening shift, Q.25 (original PDF)",
-  "tags": [],
-  "images": [],
-  "solution": {
-   "keyConcept": "$v_{rms} = \\sqrt{\\frac{3RT}{M}}$ depends only on the temperature (and molar mass) of a gas — not on its pressure. So for a given gas, $v_{rms} \\propto \\sqrt{T}$, and the change of pressure from 1 atm to $x/2$ atm is a red herring.",
-   "formulas": [
-    "v_{rms} = \\sqrt{\\frac{3RT}{M}}",
-    "\\frac{(v_{rms})_2}{(v_{rms})_1} = \\sqrt{\\frac{T_2}{T_1}}"
-   ],
-   "body": "Step 1 — For a given mass of gas (molar mass $M$):\n$$v_{rms} = \\sqrt{\\frac{3RT}{M}} \\Rightarrow v_{rms} \\propto \\sqrt{T}$$\nThe pressure does not enter this expression.\n\nStep 2 — Convert the temperatures:\n$$T_1 = 27^{\\circ}\\text{C} = 300\\ \\text{K}, \\qquad T_2 = 127^{\\circ}\\text{C} = 400\\ \\text{K}$$\n\nStep 3 — Ratio of the rms speeds:\n$$\\frac{(v_{rms})_2}{(v_{rms})_1} = \\sqrt{\\frac{T_2}{T_1}} = \\sqrt{\\frac{400}{300}} = \\sqrt{\\frac{4}{3}} = \\frac{2}{\\sqrt{3}}$$\n\nStep 4 — Hence at 127°C:\n$$(v_{rms})_2 = 200\\times\\frac{2}{\\sqrt{3}} = \\frac{400}{\\sqrt{3}}\\ \\text{m/s}$$\n\nStep 5 — Comparing with the given form $(v_{rms})_2 = \\frac{x}{\\sqrt{3}}$ m/s (at $x/2$ atmosphere):\n$$\\frac{x}{\\sqrt{3}} = \\frac{400}{\\sqrt{3}} \\Rightarrow x = 400$$\nThe value of x is 400.",
-   "commonMistakes": "Bringing in the pressure through $v_{rms} = \\sqrt{3P/\\rho}$ while silently assuming constant volume or constant density; $v_{rms}$ of a given gas is fixed by the temperature alone, and the $x/2$ atmosphere figure is consistent for any x — the equation is closed by the speed $\\frac{x}{\\sqrt{3}}$ m/s.",
-   "alternativeMethod": null,
-   "verification": "$\\sqrt{T_2/T_1} = \\sqrt{400/300} = 2/\\sqrt{3}$, so $(v_{rms})_2 = 400/\\sqrt{3}$ m/s $= x/\\sqrt{3}$ m/s $\\Rightarrow x = 400$ ✓, matching the printed answer.",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-24 Evening), Q.25"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0224-E-P-26",
-  "subjectKey": "physics",
-  "chapterKey": "physics:electrostatics",
-  "type": "numerical",
-  "text": "A point charge of +12 μC is at a distance 6 cm vertically above the centre of a square of side 12 cm as shown in figure. The magnitude of the electric flux through the square will be ______ × $10^{3}$ Nm$^{2}$/C.",
-  "options": [],
-  "correctOptions": null,
-  "numericalAnswer": 226.0,
-  "numericalTolerance": 0,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-02-24 14:30",
-  "sourceShift": "Evening",
-  "sourceQuestionNumber": 26,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Evening shift, Q.26 (original PDF)",
-  "tags": [],
-  "images": [],
-  "solution": {
-   "keyConcept": "The charge, 6 cm above the centre of a 12 cm square, lies exactly at the centre of an imaginary cube of side 12 cm with the given square as one face. By Gauss's law and symmetry the total flux $q/\\varepsilon_0$ divides equally among the 6 faces, so the flux through the square is $q/6\\varepsilon_0$.",
-   "formulas": [
-    "\\oint \\vec{E}\\cdot d\\vec{A} = \\frac{q}{\\varepsilon_0}",
-    "\\phi_{face} = \\frac{q}{6\\varepsilon_0}"
-   ],
-   "body": "Step 1 — Locate the charge: the square has side 12 cm and the charge is 6 cm (half of 12 cm) above its centre. So the charge sits at the centre of an imaginary cube of side 12 cm, of which the given square is one face.\n\nStep 2 — By Gauss's law, the total electric flux leaving the closed cube is\n$$\\phi_{total} = \\frac{q}{\\varepsilon_0}$$\n\nStep 3 — By symmetry the flux is shared equally by the 6 faces of the cube:\n$$\\phi_{square} = \\frac{q}{6\\varepsilon_0}$$\n\nStep 4 — Substitute $q = 12\\times10^{-6}$ C and $\\varepsilon_0 = 8.85\\times10^{-12}$ C$^{2}$/Nm$^{2}$:\n$$\\phi = \\frac{12\\times10^{-6}}{6\\times8.85\\times10^{-12}} = \\frac{12\\times10^{-6}}{5.31\\times10^{-11}} = 2.2598\\times10^{5}\\ \\text{Nm}^{2}\\text{/C}$$\n$$\\phi = 225.98\\times10^{3} \\approx 226\\times10^{3}\\ \\text{Nm}^{2}\\text{/C}$$\n\nThe magnitude of the electric flux through the square is $226\\times10^{3}$ Nm$^{2}$/C.",
-   "commonMistakes": "Using $q/\\varepsilon_0$ (the flux through the entire cube) instead of the flux through one face $q/6\\varepsilon_0$, or trying to integrate the field of the point charge over the square instead of spotting the cube-symmetry trick.",
-   "alternativeMethod": null,
-   "verification": "$\\frac{12\\times10^{-6}}{6\\times8.85\\times10^{-12}} = 2.2598\\times10^{5} \\approx 226\\times10^{3}$ Nm$^{2}$/C ✓, matching the printed answer 226.",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-24 Evening), Q.26"
+    "Printed official solution — JEE Main 2021 (2021-02-25 Evening), Q.16"
    ],
    "isAiGenerated": false
   }
