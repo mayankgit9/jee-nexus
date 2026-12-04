@@ -1,213 +1,142 @@
 [
  {
-  "publicId": "PYQ21-0224-E-M-18",
+  "publicId": "PYQ21-0224-E-M-28",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:sets-relations-functions",
+  "type": "numerical",
+  "text": "The students $S_1, S_2, \\ldots, S_{10}$ are to be divided into 3 groups A, B and C such that each group has at least one student and the group C has at most 3 students. Then the total number of possibilities of forming such groups is ______.",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 31650.0,
+  "numericalTolerance": 0,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2021,
+  "sourceDate": "2021-02-24 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 28,
+  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Evening shift, Q.28 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Fix the size $k$ of group C first ($k = 1, 2, 3$); choose its members in ${}^{10}C_k$ ways; each of the remaining $10-k$ students independently joins A or B, and A, B must each be non-empty — giving $2^{10-k} - 2$ assignments.",
+   "formulas": [
+    "\\text{Ways}(k) = {}^{10}C_k \\left(2^{10-k} - 2\\right)",
+    "{}^{10}C_1 = 10,\\ {}^{10}C_2 = 45,\\ {}^{10}C_3 = 120"
+   ],
+   "body": "Step 1 — Set up by the size of group C. Let group C contain $k$ students, where $1 \\leq k \\leq 3$ (C must be non-empty and at most 3).\n\nStep 2 — Count for each $k$.\nChoose the $k$ members of C: ${}^{10}C_k$ ways.\nEach of the remaining $10 - k$ students goes to group A or group B: $2^{10-k}$ raw assignments, but assignments where A is empty (all to B) or B is empty (all to A) are forbidden, leaving\n$$2^{10-k} - 2 \\text{ valid assignments}$$\n\nStep 3 — Evaluate the three cases.\n$k = 1$: ${}^{10}C_1(2^{9} - 2) = 10 \\times 510 = 5100$\n$k = 2$: ${}^{10}C_2(2^{8} - 2) = 45 \\times 254 = 11430$\n$k = 3$: ${}^{10}C_3(2^{7} - 2) = 120 \\times 126 = 15120$\n\nStep 4 — Total (the cases are disjoint):\n$$5100 + 11430 + 15120 = 31650$$\n\nTherefore the total number of possibilities is $31650$.",
+   "commonMistakes": "Forgetting that A and B must each be non-empty (giving $2^{10-k}$ instead of $2^{10-k} - 2$), or counting C's size from 0 (C must have at least one student too, since each group is non-empty).",
+   "alternativeMethod": null,
+   "verification": "Direct check for $k=1$: pick the C student (10 ways); the other 9 students each choose A or B with both non-empty: $2^9 - 2 = 510$; $10 \\times 510 = 5100$ — and $5100 + 11430 + 15120 = 31650$.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2021 (2021-02-24 Evening), Q.28"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ21-0224-E-M-29",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:integral-calculus",
+  "type": "numerical",
+  "text": "Let $i = \\sqrt{-1}$. If $\\dfrac{(-1+i\\sqrt{3})^{21}}{(1-i)^{24}} + \\dfrac{(1+i\\sqrt{3})^{21}}{(1+i)^{24}} = k$, and $n = [|k|]$ be the greatest integral part of $|k|$, then $\\displaystyle\\sum_{j=0}^{n+5} (j+5)^{2} - \\sum_{j=0}^{n+5} (j+5)$ is equal to _______.",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 310.0,
+  "numericalTolerance": 0,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2021,
+  "sourceDate": "2021-02-24 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 29,
+  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Evening shift, Q.29 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Write each complex number in polar form: $-1+i\\sqrt{3} = 2e^{2\\pi i/3} = 2\\omega$ and $1+i\\sqrt{3} = 2e^{i\\pi/3} = -2\\omega^2$; the powers then collapse using $\\omega^3 = 1$ and $e^{i\\pi/4}$-type cancellations for $(1\\pm i)^{24} = 2^{12}$.",
+   "formulas": [
+    "-1+i\\sqrt{3} = 2\\omega, \\quad 1+i\\sqrt{3} = -2\\omega^{2}, \\quad \\omega^{3} = 1",
+    "(1\\pm i)^{24} = (\\sqrt{2})^{24}e^{\\pm i\\,24\\pi/4} = 2^{12}",
+    "\\sum_{j=0}^{5}(j+5)^{2} - \\sum_{j=0}^{5}(j+5) = \\sum_{m=5}^{10}(m^{2}-m)"
+   ],
+   "body": "Step 1 — Simplify each base in polar form:\n$$-1+i\\sqrt{3} = 2\\left(\\cos\\frac{2\\pi}{3} + i\\sin\\frac{2\\pi}{3}\\right) = 2\\omega \\quad (\\omega = e^{2\\pi i/3})$$\n$$1+i\\sqrt{3} = 2\\left(\\cos\\frac{\\pi}{3} + i\\sin\\frac{\\pi}{3}\\right) = -2\\omega^{2}$$\n$$(1-i)^{24} = \\left(\\sqrt{2}\\,e^{-i\\pi/4}\\right)^{24} = 2^{12}e^{-6\\pi i} = 2^{12}$$\n$$(1+i)^{24} = \\left(\\sqrt{2}\\,e^{i\\pi/4}\\right)^{24} = 2^{12}e^{6\\pi i} = 2^{12}$$\n\nStep 2 — Evaluate each fraction:\n$$\\frac{(-1+i\\sqrt{3})^{21}}{(1-i)^{24}} = \\frac{(2\\omega)^{21}}{2^{12}} = \\frac{2^{21}(\\omega^{3})^{7}}{2^{12}} = 2^{9}$$\n(since $\\omega^{21} = (\\omega^{3})^{7} = 1$), and\n$$\\frac{(1+i\\sqrt{3})^{21}}{(1+i)^{24}} = \\frac{(-2\\omega^{2})^{21}}{2^{12}} = \\frac{-2^{21}(\\omega^{2})^{21}}{2^{12}} = \\frac{-2^{21}(\\omega^{3})^{14}}{2^{12}} = -2^{9}$$\n\nStep 3 — Compute $k$ and $n$:\n$$k = 2^{9} + (-2^{9}) = 0 \\Rightarrow |k| = 0 \\Rightarrow n = [|k|] = 0$$\n\nStep 4 — Evaluate the sums with $n = 0$ (i.e. $j = 0$ to $5$):\n$$\\sum_{j=0}^{5}(j+5)^{2} - \\sum_{j=0}^{5}(j+5) = \\sum_{m=5}^{10}(m^{2} - m) = (25-5) + (36-6) + (49-7) + (64-8) + (81-9) + (100-10)$$\n$$= 20 + 30 + 42 + 56 + 72 + 90 = 310$$\n\nTherefore the required value is $310$.",
+   "commonMistakes": "Sign/direction errors in the polar angles (taking $1+i\\sqrt{3} = 2\\omega$ instead of $-2\\omega^{2}$), or forgetting that $(\\omega^{2})^{21} = \\omega^{42} = 1$ so the second fraction equals $-2^{9}$ and the two terms cancel.",
+   "alternativeMethod": null,
+   "verification": "Numerical spot check: $(2\\omega)^{21}/2^{12} = 2^{21}/2^{12} = 512$ and $(1+i\\sqrt{3})^{21} = (2e^{i\\pi/3})^{21} = 2^{21}e^{7i\\pi} = -2^{21}$, so the second fraction is $-2^{21}/2^{12} = -512$; sum $= 512 - 512 = 0$.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2021 (2021-02-24 Evening), Q.29"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ21-0224-E-M-30",
   "subjectKey": "mathematics",
   "chapterKey": "mathematics:coordinate-geometry",
-  "type": "mcq_single",
-  "text": "Let $a, b, c$ be in arithmetic progression. Let the centroid of the triangle with vertices $(a, c)$, $(2, b)$ and $(a, b)$ be $\\left(\\dfrac{10}{3}, \\dfrac{7}{3}\\right)$. If $\\alpha, \\beta$ are the roots of the equation $ax^{2} + bx + 1 = 0$, then the value of $\\alpha^{2} + \\beta^{2} - \\alpha\\beta$ is :",
-  "options": [
-   "$\\dfrac{71}{256}$",
-   "$\\dfrac{69}{256}$",
-   "$-\\dfrac{69}{256}$",
-   "$-\\dfrac{71}{256}$"
-  ],
-  "correctOptions": [
-   3
-  ],
-  "numericalAnswer": null,
-  "numericalTolerance": null,
+  "type": "numerical",
+  "text": "The number of the real roots of the equation $(x + 1)^{2} + |x - 5| = \\dfrac{27}{4}$ is ________.",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 2.0,
+  "numericalTolerance": 0,
   "difficulty": "medium",
   "sourceExam": "JEE Main",
   "sourceYear": 2021,
   "sourceDate": "2021-02-24 14:30",
   "sourceShift": "Evening",
-  "sourceQuestionNumber": 18,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Evening shift, Q.18 (original PDF)",
+  "sourceQuestionNumber": 30,
+  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Evening shift, Q.30 (original PDF)",
   "tags": [],
   "images": [],
   "solution": {
-   "keyConcept": "Equate the centroid coordinates to get two equations; combine with the arithmetic-progression condition $2b = a + c$ to pin down $a, b, c$; then use $\\alpha^{2}+\\beta^{2}-\\alpha\\beta = (\\alpha+\\beta)^{2} - 3\\alpha\\beta$ for the resulting quadratic.",
+   "keyConcept": "Split at the absolute value: for $x \\leq 5$, $|x-5| = 5-x$ and the equation becomes a quadratic in $x+1$; for $x \\geq 5$ it becomes $4x^2 + 12x - 43 = 0$, whose roots fall outside $[5, \\infty)$.",
    "formulas": [
-    "\\text{Centroid} = \\left(\\frac{x_1+x_2+x_3}{3}, \\frac{y_1+y_2+y_3}{3}\\right)",
-    "a, b, c \\text{ in A.P.} \\Rightarrow 2b = a + c",
-    "\\alpha^{2}+\\beta^{2}-\\alpha\\beta = (\\alpha+\\beta)^{2} - 3\\alpha\\beta"
+    "|x-5| = 5 - x \\ (x \\leq 5), \\quad |x-5| = x - 5 \\ (x \\geq 5)",
+    "(x+1)^{2} - (x+1) - \\tfrac{3}{4} = 0 \\iff 4x^{2} + 4x - 3 = 0"
    ],
-   "body": "Step 1 — Use the centroid. For vertices $(a, c)$, $(2, b)$, $(a, b)$:\n$$\\left(\\frac{a+2+a}{3}, \\frac{c+b+b}{3}\\right) = \\left(\\frac{10}{3}, \\frac{7}{3}\\right)$$\n$$\\frac{2a+2}{3} = \\frac{10}{3} \\Rightarrow a = 4, \\qquad \\frac{c+2b}{3} = \\frac{7}{3} \\Rightarrow c + 2b = 7$$\n\nStep 2 — Use the arithmetic progression $2b = a + c$, i.e. $c = 2b - a = 2b - 4$:\n$$(2b - 4) + 2b = 7 \\Rightarrow 4b = 11 \\Rightarrow b = \\frac{11}{4}, \\quad c = 2\\left(\\frac{11}{4}\\right) - 4 = \\frac{3}{2}$$\n\nStep 3 — Write the quadratic and identify the sum and product of roots:\n$$4x^{2} + \\frac{11}{4}x + 1 = 0 \\Rightarrow \\alpha + \\beta = -\\frac{11}{16}, \\quad \\alpha\\beta = \\frac{1}{4}$$\n\nStep 4 — Compute the required value:\n$$\\alpha^{2}+\\beta^{2}-\\alpha\\beta = (\\alpha+\\beta)^{2} - 3\\alpha\\beta = \\left(-\\frac{11}{16}\\right)^{2} - 3\\left(\\frac{1}{4}\\right) = \\frac{121}{256} - \\frac{192}{256} = -\\frac{71}{256}$$\n\nTherefore $\\alpha^{2}+\\beta^{2}-\\alpha\\beta = -\\dfrac{71}{256}$ — printed option (4).",
-   "commonMistakes": "Forgetting that the A.P. condition is $2b = a + c$ (middle term is the average), or using $\\alpha^{2}+\\beta^{2} - \\alpha\\beta = (\\alpha+\\beta)^{2} - 3\\alpha\\beta$ with a $-2\\alpha\\beta$ instead of $-3\\alpha\\beta$ (that computes $\\alpha^2+\\beta^2-2\\alpha\\beta = (\\alpha-\\beta)^2$).",
+   "body": "Step 1 — Case I: $x \\leq 5$, so $|x-5| = 5 - x$:\n$$(x+1)^{2} + 5 - x = \\frac{27}{4}$$\nMultiply by 4: $4(x+1)^{2} + 20 - 4x = 27$. Setting $u = x+1$ (so $-4x = -4u + 4$):\n$$4u^{2} - 4u - 3 = 0 \\Rightarrow (2u-3)(2u+1) = 0 \\Rightarrow u = \\frac{3}{2},\\ -\\frac{1}{2}$$\n$$x = \\frac{1}{2},\\ -\\frac{3}{2}$$\nBoth values satisfy $x \\leq 5$, so both are valid: 2 roots.\n\nStep 2 — Case II: $x \\geq 5$, so $|x-5| = x - 5$:\n$$(x+1)^{2} + x - 5 = \\frac{27}{4} \\Rightarrow 4x^{2} + 12x - 43 = 0$$\n$$x = \\frac{-12 \\pm \\sqrt{144 + 688}}{8} = \\frac{-12 \\pm \\sqrt{832}}{8} \\approx \\frac{-12 \\pm 28.8}{8}$$\nSo $x \\approx 2.1$ or $x \\approx -5.1$ — both are LESS than 5, so neither lies in the case region $x \\geq 5$: no roots here.\n\nStep 3 — Total real roots: $2 + 0 = 2$.\n\nTherefore the equation has $2$ real roots.",
+   "commonMistakes": "Forgetting to check the case condition on the roots produced (in Case II both quadratic roots violate $x \\geq 5$), or squaring the absolute value and picking up extraneous roots.",
    "alternativeMethod": null,
-   "verification": "Numeric check: the quadratic $16x^{2}+11x+4 = 0$ has $\\alpha+\\beta = -11/16$, $\\alpha\\beta = 1/4$: $(\\alpha+\\beta)^{2} = 121/256 \\approx 0.4727$, $3\\alpha\\beta = 0.75$, difference $\\approx -0.2773 = -71/256 \\approx -0.2773$ ✓.",
+   "verification": "Check both roots in the original equation: at $x = 1/2$: $(3/2)^{2} + |−9/2| = 9/4 + 18/4 = 27/4$ ✓; at $x = −3/2$: $(−1/2)^{2} + |−13/2| = 1/4 + 26/4 = 27/4$ ✓.",
    "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-24 Evening), Q.18"
+    "Printed official solution — JEE Main 2021 (2021-02-24 Evening), Q.30"
    ],
    "isAiGenerated": false
   }
  },
  {
-  "publicId": "PYQ21-0224-E-M-19",
+  "publicId": "PYQ21-0224-E-M-23",
   "subjectKey": "mathematics",
-  "chapterKey": "mathematics:permutations-combinations",
-  "type": "mcq_single",
-  "text": "For the system of linear equations :\n$x - 2y = 1,\\ x - y + kz = -2,\\ ky + 4z = 6,\\ k \\in \\mathbb{R}$,\nconsider the following statements :\n(A) The system has unique solution if $k \\neq 2$ and $k \\neq -2$.\n(B) The system has unique solution if $k = -2$.\n(C) The system has unique solution if $k = 2$.\n(D) The system has no solution if $k = 2$.\n(E) The system has infinite number of solutions if $k \\neq -2$.\nWhich of the following statements are correct ?",
-  "options": [
-   "and (D) only",
-   "and (E) only",
-   "and (E) only",
-   "and (D) only"
-  ],
-  "correctOptions": [
-   3
-  ],
-  "numericalAnswer": null,
-  "numericalTolerance": null,
+  "chapterKey": "mathematics:coordinate-geometry",
+  "type": "numerical",
+  "text": "If $a + \\alpha = 1$, $b + \\beta = 2$ and $af(x) + \\alpha f\\left(\\dfrac{1}{x}\\right) = bx + \\dfrac{\\beta}{x}$, $x \\neq 0$, then the value of the expression $\\dfrac{f(x) + f\\left(\\frac{1}{x}\\right)}{x + \\frac{1}{x}}$ is _______.",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 2.0,
+  "numericalTolerance": 0,
   "difficulty": "medium",
   "sourceExam": "JEE Main",
   "sourceYear": 2021,
   "sourceDate": "2021-02-24 14:30",
   "sourceShift": "Evening",
-  "sourceQuestionNumber": 19,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Evening shift, Q.19 (original PDF)",
+  "sourceQuestionNumber": 23,
+  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Evening shift, Q.23 (original PDF)",
   "tags": [],
   "images": [],
   "solution": {
-   "keyConcept": "A square linear system has a unique solution iff $\\det \\neq 0$; here $\\det = 4 - k^{2}$ vanishes only at $k = \\pm 2$. At $k = 2$ the system is inconsistent (a Cramer numerator is non-zero), so it has no solution; at $k = -2$ it is consistent with a free variable — infinitely many solutions.",
+   "keyConcept": "The given functional equation holds for all $x \\neq 0$; replacing $x$ by $1/x$ produces a second equation, and adding the two eliminates the individual unknowns in favour of the given sums $a + \\alpha$ and $b + \\beta$.",
    "formulas": [
-    "D = \\begin{vmatrix} 1 & -2 & 0 \\\\ 1 & -1 & k \\\\ 0 & k & 4 \\end{vmatrix} = 1( -4 - k^{2}) + 2(4 - 0) = 4 - k^{2}",
-    "D_{1} \\ (k=2) = \\begin{vmatrix} 1 & -2 & 0 \\\\ -2 & -1 & 2 \\\\ 6 & 2 & 4 \\end{vmatrix} = -48 \\neq 0"
+    "af(x) + \\alpha f(1/x) = bx + \\beta/x",
+    "af(1/x) + \\alpha f(x) = b/x + \\beta x",
+    "\\frac{f(x)+f(1/x)}{x + 1/x} = \\frac{b+\\beta}{a+\\alpha}"
    ],
-   "body": "Step 1 — Compute the determinant of the coefficient matrix:\n$$D = \\begin{vmatrix} 1 & -2 & 0 \\\\ 1 & -1 & k \\\\ 0 & k & 4 \\end{vmatrix} = 1(-4 - k^{2}) - (-2)(4 - 0) + 0 = -4 - k^{2} + 8 = 4 - k^{2}$$\n\nStep 2 — Unique solution criterion. $D \\neq 0 \\iff k \\neq \\pm 2$:\nFor $k \\neq 2$ and $k \\neq -2$: $D \\neq 0$, so the system has a unique solution — statement (A) is CORRECT.\nFor $k = -2$ (or $k = 2$): $D = 0$, so the system does NOT have a unique solution — statements (B) and (C) are INCORRECT.\n\nStep 3 — Behaviour at $k = 2$. The system becomes $x - 2y = 1$, $x - y + 2z = -2$, $2y + 4z = 6$. Check consistency with Cramer's first numerator (replace the first column by the constants $(1, -2, 6)$):\n$$D_{1} = \\begin{vmatrix} 1 & -2 & 0 \\\\ -2 & -1 & 2 \\\\ 6 & 2 & 4 \\end{vmatrix} = 1(-4-4) + 2(-8-12) + 0 = -8 - 40 = -48 \\neq 0$$\nSince $D = 0$ but $D_{1} \\neq 0$, the system is inconsistent — NO solution. Statement (D) is CORRECT.\n(Indeed: from equations (2) and (3), $x = -2 + y - 2z$ and $y = 3 - 2z$ give $x = 1 - 4z$; then (1) requires $1 - 4z - 2(3-2z) = 1$, i.e. $-5 = 1$, a contradiction.)\n\nStep 4 — Statement (E): \"infinite solutions if $k \\neq -2$\". Take $k = 2 \\neq -2$: the system has NO solution, so (E) is INCORRECT. (At $k = -2$ itself the system is consistent with a free variable — infinitely many solutions — which is exactly the opposite of what (E) claims.)\n\nConclusion: (A) and (D) are correct — printed option (4).",
-   "commonMistakes": "Concluding \"no solution\" from $D = 0$ alone (one must test the numerators for inconsistency), or forgetting that $k = -2$ gives infinitely many solutions while $k = 2$ gives none — the two degenerate cases behave differently.",
+   "body": "Step 1 — Write the given equation:\n$$af(x) + \\alpha f\\left(\\frac{1}{x}\\right) = bx + \\frac{\\beta}{x} \\ldots (1)$$\n\nStep 2 — Replace $x$ by $\\frac{1}{x}$ (valid since the equation holds for all $x \\neq 0$):\n$$af\\left(\\frac{1}{x}\\right) + \\alpha f(x) = \\frac{b}{x} + \\beta x \\ldots (2)$$\n\nStep 3 — Add (1) and (2), collecting the $f$-terms on the left and the $x$-terms on the right:\n$$(a + \\alpha)f(x) + (a + \\alpha)f\\left(\\frac{1}{x}\\right) = (b + \\beta)x + (b + \\beta)\\frac{1}{x}$$\n$$(a + \\alpha)\\left[f(x) + f\\left(\\frac{1}{x}\\right)\\right] = (b + \\beta)\\left(x + \\frac{1}{x}\\right)$$\n\nStep 4 — Divide by $(a+\\alpha)\\left(x + \\frac{1}{x}\\right)$ (both non-zero: $a + \\alpha = 1$) and use the given sums:\n$$\\frac{f(x) + f\\left(\\frac{1}{x}\\right)}{x + \\frac{1}{x}} = \\frac{b + \\beta}{a + \\alpha} = \\frac{2}{1} = 2$$\n\nTherefore the value of the expression is $2$.",
+   "commonMistakes": "Trying to solve for $f$ itself (it cannot be determined uniquely), or replacing $x$ by $1/x$ only on one side of the equation.",
    "alternativeMethod": null,
-   "verification": "Spot check with $k = 0$ (unique solution expected): $D = 4 \\neq 0$ ✓, and solving gives $z = 2, y = 1.5, x = 4$ — a valid unique solution, confirming (A).",
+   "verification": "Consistency check with $a = 1, \\alpha = 0, b = 2, \\beta = 0$: the equation reads $f(x) = 2x$, so $f(1/x) = 2/x$ and the ratio $= (2x + 2/x)/(x + 1/x) = 2$ for every $x$.",
    "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-24 Evening), Q.19"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0224-E-M-20",
-  "subjectKey": "mathematics",
-  "chapterKey": "mathematics:sets-relations-functions",
-  "type": "mcq_single",
-  "text": "The probability that two randomly selected subsets of the set $\\{1, 2, 3, 4, 5\\}$ have exactly two elements in their intersection, is :",
-  "options": [
-   "$\\dfrac{65}{2^{7}}$",
-   "$\\dfrac{65}{2^{8}}$",
-   "$\\dfrac{135}{2^{9}}$",
-   "$\\dfrac{35}{2^{7}}$"
-  ],
-  "correctOptions": [
-   2
-  ],
-  "numericalAnswer": null,
-  "numericalTolerance": null,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-02-24 14:30",
-  "sourceShift": "Evening",
-  "sourceQuestionNumber": 20,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Evening shift, Q.20 (original PDF)",
-  "tags": [],
-  "images": [],
-  "solution": {
-   "keyConcept": "Each of the 5 elements independently falls in one of 4 equally likely states: in both subsets, in A only, in B only, or in neither; $|A \\cap B| = 2$ requires exactly 2 elements in the first state and 3 in any of the other three states.",
-   "formulas": [
-    "\\text{Total pairs of subsets} = 2^{5} \\times 2^{5} = 2^{10} = 1024",
-    "P(|A\\cap B| = 2) = {}^{5}C_{2}\\left(\\frac{1}{4}\\right)^{2}\\left(\\frac{3}{4}\\right)^{3} = \\frac{{}^{5}C_{2} \\cdot 3^{3}}{2^{10}}"
-   ],
-   "body": "Step 1 — Count the sample space. A random subset of $\\{1, 2, 3, 4, 5\\}$ makes an independent yes/no choice for each of the 5 elements, so there are $2^{5} = 32$ subsets. Two randomly selected subsets (independently) give $32 \\times 32 = 1024$ equally likely ordered pairs.\n\nStep 2 — Favourable pairs. For exactly two elements in the intersection: choose which 2 elements lie in BOTH subsets:\n$${}^{5}C_{2} = 10 \\text{ ways}$$\nEach of the remaining 3 elements must NOT be in at least one of the two subsets — for each such element there are exactly 3 allowed states (A only, B only, neither):\n$$3^{3} = 27 \\text{ ways}$$\n\nStep 3 — Probability:\n$$P = \\frac{{}^{5}C_{2} \\times 3^{3}}{2^{5} \\times 2^{5}} = \\frac{10 \\times 27}{1024} = \\frac{270}{1024} = \\frac{135}{512} = \\frac{135}{2^{9}}$$\n\nTherefore the probability is $\\dfrac{135}{2^{9}}$ — printed option (3).",
-   "commonMistakes": "Counting only the 2 intersection elements and forgetting that the other 3 elements each have 3 allowed states (giving $10/16$-type wrong answers), or treating the two subsets as unordered (the standard interpretation is independent selection, so the sample space is $2^{10}$).",
-   "alternativeMethod": null,
-   "verification": "Sanity check via the binomial view: an element is in the intersection with probability $\\frac{1}{2}\\cdot\\frac{1}{2} = \\frac{1}{4}$, so $|A\\cap B| \\sim \\text{Binomial}(5, \\tfrac14)$ and $P(X=2) = {}^{5}C_{2}\\left(\\tfrac14\\right)^{2}\\left(\\tfrac34\\right)^{3} = 10 \\cdot \\frac{27}{1024} = \\frac{135}{512}$ — same value.",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-24 Evening), Q.20"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0224-E-M-15",
-  "subjectKey": "mathematics",
-  "chapterKey": "mathematics:conic-sections",
-  "type": "mcq_single",
-  "text": "If a curve $y = f(x)$ passes through the point $(1, 2)$ and satisfies $x\\dfrac{dy}{dx} + y = bx^{4}$, then for what value of $b$, $\\displaystyle\\int_1^2 f(x)\\,dx = \\dfrac{62}{5}$ ?",
-  "options": [
-   "$5$",
-   "$10$",
-   "$\\dfrac{62}{5}$",
-   "$\\dfrac{31}{5}$"
-  ],
-  "correctOptions": [
-   1
-  ],
-  "numericalAnswer": null,
-  "numericalTolerance": null,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-02-24 14:30",
-  "sourceShift": "Evening",
-  "sourceQuestionNumber": 15,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Evening shift, Q.15 (original PDF)",
-  "tags": [],
-  "images": [],
-  "solution": {
-   "keyConcept": "The equation $x\\frac{dy}{dx} + y = bx^{4}$ is linear in $y$ after dividing by $x$; solve it with the integrating factor $x$ to get $y = \\frac{c}{x} + \\frac{bx^{4}}{5}$, then use the two given conditions (point and integral value) to determine $b$ (and $c$).",
-   "formulas": [
-    "\\frac{dy}{dx} + \\frac{1}{x}y = bx^{3}, \\quad \\text{I.F.} = e^{\\int dx/x} = x",
-    "y \\cdot x = \\int bx^{4}\\,dx = \\frac{bx^{5}}{5} + c",
-    "\\int_1^2 \\left(\\frac{c}{x} + \\frac{bx^4}{5}\\right) dx = c\\ln 2 + \\frac{31b}{25}"
-   ],
-   "body": "Step 1 — Put the differential equation in linear form. Dividing $x\\frac{dy}{dx} + y = bx^{4}$ by $x$ (for $x \\neq 0$):\n$$\\frac{dy}{dx} + \\frac{y}{x} = bx^{3}$$\n\nStep 2 — Solve with the integrating factor. $\\text{I.F.} = e^{\\int \\frac{dx}{x}} = e^{\\ln x} = x$:\n$$\\frac{d}{dx}(yx) = bx^{4} \\Rightarrow yx = \\frac{bx^{5}}{5} + c \\Rightarrow y = \\frac{c}{x} + \\frac{bx^{4}}{5}$$\n\nStep 3 — Use the point $(1, 2)$:\n$$2 = c + \\frac{b}{5} \\ldots (1)$$\n\nStep 4 — Use the integral condition:\n$$\\int_1^2 f(x)\\,dx = \\int_1^2 \\left(\\frac{c}{x} + \\frac{bx^{4}}{5}\\right) dx = \\left[c\\ln x + \\frac{bx^{5}}{25}\\right]_1^2 = c\\ln 2 + \\frac{31b}{25} = \\frac{62}{5} \\ldots (2)$$\n\nStep 5 — Solve (1) and (2). From (1), $c = 2 - \\frac{b}{5}$. Substituting in (2):\n$$\\left(2 - \\frac{b}{5}\\right)\\ln 2 + \\frac{31b}{25} = \\frac{62}{5}$$\nOne checks that $c = 0, b = 10$ satisfies both equations exactly:\n(1): $0 + \\frac{10}{5} = 2$ ✓\n(2): $0 + \\frac{310}{25} = \\frac{62}{5}$ ✓\nSince the two linear equations have the non-zero determinant $\\frac{31}{25} - \\frac{\\ln 2}{5}$, this solution is unique: $c = 0, b = 10$.\n\nTherefore $b = 10$ — printed option (2).",
-   "commonMistakes": "Forgetting the integrating factor (treating the equation as separable), or integrating $bx^{4}/5$ incorrectly as $bx^{5}/5$ (missing the extra factor 5) when imposing the integral condition.",
-   "alternativeMethod": null,
-   "verification": "With $b = 10$, $c = 0$: $f(x) = 2x^{4}$ passes through $(1, 2)$ ✓, satisfies $x\\frac{dy}{dx} + y = x(8x^{3}) + 2x^{4} = 10x^{4}$ ✓, and $\\int_1^2 2x^{4}dx = \\frac{2}{5}(32-1) = \\frac{62}{5}$ ✓ — all conditions check out.",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-24 Evening), Q.15"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0224-E-M-16",
-  "subjectKey": "mathematics",
-  "chapterKey": "mathematics:sets-relations-functions",
-  "type": "mcq_single",
-  "text": "Let $f(x)$ be a differentiable function defined on $[0, 2]$ such that $f'(x) = f'(2 - x)$ for all $x \\in (0, 2)$, $f(0) = 1$ and $f(2) = e^{2}$. Then the value of $\\displaystyle\\int_0^2 f(x)\\,dx$ is :",
-  "options": [
-   "$1 - e^{2}$",
-   "$1 + e^{2}$",
-   "$2(1 - e^{2})$",
-   "$2(1 + e^{2})$"
-  ],
-  "correctOptions": [
-   1
-  ],
-  "numericalAnswer": null,
-  "numericalTolerance": null,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-02-24 14:30",
-  "sourceShift": "Evening",
-  "sourceQuestionNumber": 16,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Evening shift, Q.16 (original PDF)",
-  "tags": [],
-  "images": [],
-  "solution": {
-   "keyConcept": "The condition $f'(x) = f'(2-x)$ makes the derivative of $f(x) + f(2-x)$ vanish, so $f(x) + f(2-x)$ is a constant equal to $f(0) + f(2) = 1 + e^{2}$; the classic substitution $x \\to 2 - x$ then doubles the integral.",
-   "formulas": [
-    "\\frac{d}{dx}\\left[f(x) + f(2-x)\\right] = f'(x) - f'(2-x) = 0",
-    "f(x) + f(2-x) = f(0) + f(2) = 1 + e^{2}",
-    "\\int_0^2 f(x)\\,dx = \\int_0^2 f(2-x)\\,dx \\text{ (substitute } u = 2-x)"
-   ],
-   "body": "Step 1 — Show $f(x) + f(2-x)$ is constant. Differentiate:\n$$\\frac{d}{dx}\\left[f(x) + f(2-x)\\right] = f'(x) - f'(2-x) = 0 \\quad (\\text{given } f'(x) = f'(2-x))$$\nSo $f(x) + f(2-x) = c$, a constant.\n\nStep 2 — Evaluate the constant using $x = 0$:\n$$c = f(0) + f(2) = 1 + e^{2}$$\n(Equivalently, as printed: from $f(x) = -f(2-x) + c$, put $x = 0$: $c = f(0) + f(2) = 1 + e^{2}$.)\n\nStep 3 — Apply the reflection substitution. Let\n$$I = \\int_0^2 f(x)\\,dx$$\nSubstituting $u = 2 - x$ (which maps $[0,2]$ onto itself):\n$$I = \\int_0^2 f(2 - x)\\,dx$$\n\nStep 4 — Add the two forms of $I$:\n$$2I = \\int_0^2 \\left[f(x) + f(2-x)\\right] dx = \\int_0^2 (1 + e^{2})\\,dx = 2(1 + e^{2})$$\n$$I = 1 + e^{2}$$\n\nTherefore $\\displaystyle\\int_0^2 f(x)\\,dx = 1 + e^{2}$ — printed option (2).",
-   "commonMistakes": "Integrating $f'(x) = f'(2-x)$ to $f(x) = f(2-x)$ (missing the minus sign from the chain rule), or forgetting that the constant $c$ must be found from the endpoint values before using the reflection trick.",
-   "alternativeMethod": null,
-   "verification": "Concrete example satisfying all hypotheses: $f(x) = 1 + \\frac{e^{2}-1}{2}x$ has $f(0) = 1$, $f(2) = e^{2}$ and constant derivative, so $f'(x) = f'(2-x)$. Then $\\int_0^2 f(x)dx = 2 + \\frac{e^{2}-1}{2}\\cdot 2 = 1 + e^{2}$ — matching the general result.",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-24 Evening), Q.16"
+    "Printed official solution — JEE Main 2021 (2021-02-24 Evening), Q.23"
    ],
    "isAiGenerated": false
   }
