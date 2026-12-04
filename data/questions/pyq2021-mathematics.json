@@ -1,166 +1,15 @@
 [
  {
-  "publicId": "PYQ21-0224-E-M-24",
+  "publicId": "PYQ21-0225-E-M-03",
   "subjectKey": "mathematics",
   "chapterKey": "mathematics:trigonometry",
-  "type": "numerical",
-  "text": "Let a point P be such that its distance from the point $(5, 0)$ is thrice the distance of P from the point $(-5, 0)$. If the locus of the point P is a circle of radius $r$, then $4r^{2}$ is equal to ________.",
-  "options": [],
-  "correctOptions": null,
-  "numericalAnswer": 56.0,
-  "numericalTolerance": 0,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-02-24 14:30",
-  "sourceShift": "Evening",
-  "sourceQuestionNumber": 24,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Evening shift, Q.24 (original PDF)",
-  "tags": [],
-  "images": [],
-  "solution": {
-   "keyConcept": "Translate the distance condition into an equation in the coordinates, square, and simplify to a circle $x^{2} + y^{2} + \\frac{25}{2}x + 25 = 0$; then $r^{2} = g^{2} - c$ from the centre-radius form.",
-   "formulas": [
-    "(x-5)^{2} + y^{2} = 9\\left[(x+5)^{2} + y^{2}\\right]",
-    "x^{2} + y^{2} + 2gx + 2fy + c = 0 \\Rightarrow r^{2} = g^{2} + f^{2} - c",
-    "r^{2} = \\left(\\frac{25}{4}\\right)^{2} - 25 = \\frac{225}{16}"
-   ],
-   "body": "Step 1 — Write the condition with $P = (x, y)$:\n$$\\sqrt{(x-5)^{2} + y^{2}} = 3\\sqrt{(x+5)^{2} + y^{2}}$$\nSquaring:\n$$(x-5)^{2} + y^{2} = 9\\left[(x+5)^{2} + y^{2}\\right]$$\n\nStep 2 — Expand and simplify:\n$$x^{2} - 10x + 25 + y^{2} = 9x^{2} + 90x + 225 + 9y^{2}$$\n$$8x^{2} + 8y^{2} + 100x + 200 = 0 \\Rightarrow x^{2} + y^{2} + \\frac{25}{2}x + 25 = 0$$\nThis is the locus — a circle.\n\nStep 3 — Find the radius. Comparing with $x^{2} + y^{2} + 2gx + 2fy + c = 0$: $2g = \\frac{25}{2} \\Rightarrow g = \\frac{25}{4}$, $f = 0$, $c = 25$:\n$$r^{2} = g^{2} + f^{2} - c = \\frac{625}{16} - 25 = \\frac{625 - 400}{16} = \\frac{225}{16}$$\n\nStep 4 — Compute $4r^{2}$:\n$$4r^{2} = 4 \\times \\frac{225}{16} = \\frac{225}{4} = 56.25 \\approx 56 \\text{ (rounded)}$$\n\nTherefore $4r^{2} = 56.25$, which rounds to $56$ (the printed answer).",
-   "commonMistakes": "Taking the ratio of distances as $1/3$ instead of $3$ (this yields the same circle here, but only because the roles of the two fixed points are symmetric in the algebra — always check), or computing $r = g^{2} - c$ instead of $r^{2} = g^{2} - c$.",
-   "alternativeMethod": null,
-   "verification": "Check with the top of the circle $(-25/4, 15/4)$: distance to $(5, 0)$ is $\\sqrt{(45/4)^{2} + (15/4)^{2}} = \\frac{\\sqrt{2250}}{4}$; distance to $(-5, 0)$ is $\\sqrt{(5/4)^{2} + (15/4)^{2}} = \\frac{\\sqrt{250}}{4}$ — ratio $= \\sqrt{2250/250} = 3$ ✓, confirming the locus.",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-24 Evening), Q.24"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0224-E-M-26",
-  "subjectKey": "mathematics",
-  "chapterKey": "mathematics:statistics",
-  "type": "numerical",
-  "text": "If the variance of 10 natural numbers $1, 1, 1, \\ldots, 1, k$ is less than 10, then the maximum possible value of $k$ is _______.",
-  "options": [],
-  "correctOptions": null,
-  "numericalAnswer": 11.0,
-  "numericalTolerance": 0,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-02-24 14:30",
-  "sourceShift": "Evening",
-  "sourceQuestionNumber": 26,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Evening shift, Q.26 (original PDF)",
-  "tags": [],
-  "images": [],
-  "solution": {
-   "keyConcept": "With nine 1's and one $k$, the mean is $\\frac{9+k}{10}$ and the variance is $\\frac{9+k^{2}}{10} - \\left(\\frac{9+k}{10}\\right)^{2}$; setting it below 10 gives a quadratic inequality in $k$ whose integer solution ends at 11.",
-   "formulas": [
-    "\\sigma^{2} = \\frac{\\sum x^{2}}{n} - \\left(\\frac{\\sum x}{n}\\right)^{2}",
-    "\\sum x = 9 + k, \\quad \\sum x^{2} = 9 + k^{2}, \\quad n = 10",
-    "(k-1)^{2} < \\frac{1000}{9} \\Rightarrow k < 1 + \\frac{10\\sqrt{10}}{3} \\approx 11.54"
-   ],
-   "body": "Step 1 — Compute the mean and the second moment. The ten numbers are $1, 1, \\ldots, 1$ (nine times) and $k$:\n$$\\bar{x} = \\frac{9 + k}{10}, \\qquad \\frac{\\sum x^{2}}{10} = \\frac{9 + k^{2}}{10}$$\n\nStep 2 — Write the variance and the given bound:\n$$\\sigma^{2} = \\frac{9 + k^{2}}{10} - \\left(\\frac{9 + k}{10}\\right)^{2} < 10$$\nMultiply by 100:\n$$10(9 + k^{2}) - (9 + k)^{2} < 1000$$\n$$90 + 10k^{2} - 81 - 18k - k^{2} < 1000$$\n\nStep 3 — Simplify to a quadratic inequality:\n$$9k^{2} - 18k - 991 < 0 \\Rightarrow k^{2} - 2k < \\frac{991}{9}$$\nComplete the square:\n$$(k - 1)^{2} < \\frac{991}{9} + 1 = \\frac{1000}{9}$$\n$$k - 1 < \\frac{10\\sqrt{10}}{3} \\approx 10.54 \\Rightarrow k < 11.54$$\n\nStep 4 — Since $k$ is a natural number:\n$$k \\leq 11$$\n\nTherefore the maximum possible value of $k$ is $11$.",
-   "commonMistakes": "Using $\\sum x^{2} = k^{2} + 9k$ or $9k^{2}$ (wrong second moment), or forgetting that the inequality is strict (variance LESS than 10) so $k$ must be at most 11, not $11.54$ rounded up.",
-   "alternativeMethod": null,
-   "verification": "At $k = 11$: $\\sigma^{2} = \\frac{9+121}{10} - \\left(\\frac{20}{10}\\right)^{2} = 13 - 4 = 9 < 10$ ✓. At $k = 12$: $\\sigma^{2} = \\frac{9+144}{10} - \\left(\\frac{21}{10}\\right)^{2} = 15.3 - 4.41 = 10.89 > 10$ ✗ — so 11 is indeed the maximum.",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-24 Evening), Q.26"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0224-E-M-27",
-  "subjectKey": "mathematics",
-  "chapterKey": "mathematics:coordinate-geometry",
-  "type": "numerical",
-  "text": "The sum of first four terms of a geometric progression (G.P.) is $\\dfrac{65}{12}$ and the sum of their respective reciprocals is $\\dfrac{65}{18}$. If the product of first three terms of the G.P. is 1, and the third term is $\\alpha$, then $2\\alpha$ is _______.",
-  "options": [],
-  "correctOptions": null,
-  "numericalAnswer": 3.0,
-  "numericalTolerance": 0,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-02-24 14:30",
-  "sourceShift": "Evening",
-  "sourceQuestionNumber": 27,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Evening shift, Q.27 (original PDF)",
-  "tags": [],
-  "images": [],
-  "solution": {
-   "keyConcept": "Let the G.P. be $a, ar, ar^{2}, ar^{3}$; dividing the sum of terms by the sum of reciprocals eliminates the common factor $\\frac{r^{4}-1}{r-1}$ and yields $a^{2}r^{3}$, while the product of the first three terms fixes $ar = 1$.",
-   "formulas": [
-    "a + ar + ar^{2} + ar^{3} = a\\frac{r^{4}-1}{r-1}",
-    "\\frac{1}{a} + \\frac{1}{ar} + \\frac{1}{ar^{2}} + \\frac{1}{ar^{3}} = \\frac{1}{ar^{3}}\\cdot\\frac{r^{4}-1}{r-1}",
-    "a \\cdot ar \\cdot ar^{2} = (ar)^{3} = 1 \\Rightarrow ar = 1"
-   ],
-   "body": "Step 1 — Set up both sums. Let the first four terms be $a, ar, ar^{2}, ar^{3}$:\n$$a + ar + ar^{2} + ar^{3} = a\\frac{r^{4}-1}{r-1} = \\frac{65}{12} \\ldots (1)$$\nTheir reciprocals (also a G.P. with first term $\\frac{1}{a}$ and ratio $\\frac{1}{r}$):\n$$\\frac{1}{a} + \\frac{1}{ar} + \\frac{1}{ar^{2}} + \\frac{1}{ar^{3}} = \\frac{1}{ar^{3}}\\cdot\\frac{r^{4}-1}{r-1} = \\frac{65}{18} \\ldots (2)$$\n\nStep 2 — Divide (1) by (2). The factor $\\frac{r^{4}-1}{r-1}$ cancels:\n$$\\frac{a\\frac{r^{4}-1}{r-1}}{\\frac{1}{ar^{3}}\\frac{r^{4}-1}{r-1}} = a^{2}r^{3} = \\frac{65/12}{65/18} = \\frac{18}{12} = \\frac{3}{2}$$\n\nStep 3 — Use the product condition:\n$$a \\cdot ar \\cdot ar^{2} = a^{3}r^{3} = (ar)^{3} = 1 \\Rightarrow ar = 1 \\Rightarrow a = \\frac{1}{r}$$\nSubstituting into $a^{2}r^{3} = \\frac{3}{2}$:\n$$\\frac{1}{r^{2}} \\cdot r^{3} = r = \\frac{3}{2} \\Rightarrow a = \\frac{2}{3}$$\n\nStep 4 — Find the third term and $2\\alpha$:\n$$\\alpha = ar^{2} = \\frac{2}{3} \\times \\left(\\frac{3}{2}\\right)^{2} = \\frac{2}{3} \\times \\frac{9}{4} = \\frac{3}{2}$$\n$$2\\alpha = 2 \\times \\frac{3}{2} = 3$$\n\nTherefore $2\\alpha = 3$.",
-   "commonMistakes": "Taking the product of the first three terms as $a^{3}r^{2}$ (missing a power of $r$), or forgetting that the reciprocals form a G.P. with ratio $1/r$ and first term $1/a$ — which is what makes the division trick work.",
-   "alternativeMethod": null,
-   "verification": "Check the full G.P.: $a = 2/3$, $r = 3/2$: terms $\\frac{2}{3}, 1, \\frac{3}{2}, \\frac{9}{4}$: sum $= \\frac{2}{3} + 1 + \\frac{3}{2} + \\frac{9}{4} = \\frac{8+12+18+27}{12} = \\frac{65}{12}$ ✓; reciprocals: $\\frac{3}{2}, 1, \\frac{2}{3}, \\frac{4}{9}$: sum $= \\frac{27+18+12+8}{18} = \\frac{65}{18}$ ✓; product of first three: $\\frac{2}{3} \\times 1 \\times \\frac{3}{2} = 1$ ✓.",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-24 Evening), Q.27"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0225-E-M-01",
-  "subjectKey": "mathematics",
-  "chapterKey": "mathematics:matrices-determinants",
   "type": "mcq_single",
-  "text": "Let $A$ be a $3 \\times 3$ matrix with $\\det(A) = 4$. Let $R_{i}$ denote the $i^{th}$ row of $A$. If a matrix $B$ is obtained by performing the operation $R_{2} \\rightarrow 2R_{2} + 5R_{3}$ on $2A$, then $\\det(B)$ is equal to :",
+  "text": "The shortest distance between the line $x - y = 1$ and the curve $x^{2} = 2y$ is :",
   "options": [
-   "$16$",
-   "$80$",
-   "$128$",
-   "$64$"
-  ],
-  "correctOptions": [
-   3
-  ],
-  "numericalAnswer": null,
-  "numericalTolerance": null,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-02-25 14:30",
-  "sourceShift": "Evening",
-  "sourceQuestionNumber": 1,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-25 Evening shift, Q.1 (original PDF)",
-  "tags": [],
-  "images": [],
-  "solution": {
-   "keyConcept": "Multiplying a $3 \\times 3$ matrix by the scalar 2 multiplies its determinant by $2^{3}$; the row operation $R_{2} \\to 2R_{2} + 5R_{3}$ (adding a multiple of another row leaves the determinant unchanged, but the scalar 2 on $R_2$ doubles it) multiplies the determinant by 2.",
-   "formulas": [
-    "\\det(kA) = k^{n}\\det(A) \\text{ for } n \\times n \\text{ matrices}",
-    "R_{i} \\to R_{i} + kR_{j} \\ (i \\neq j): \\det \\text{ unchanged}",
-    "R_{i} \\to kR_{i}: \\det \\text{ multiplied by } k"
-   ],
-   "body": "Step 1 — Determinant of $2A$. For a $3 \\times 3$ matrix, every row gets multiplied by 2, so:\n$$\\det(2A) = 2^{3}\\det(A) = 8 \\times 4 = 32$$\n\nStep 2 — Effect of the row operation $R_{2} \\rightarrow 2R_{2} + 5R_{3}$ on $2A$:\n- The $+5R_{3}$ part (adding a multiple of another row to $R_{2}$) leaves the determinant unchanged.\n- The factor 2 multiplying $R_{2}$ doubles the determinant.\nTherefore:\n$$\\det(B) = 2 \\times \\det(2A) = 2 \\times 32 = 64$$\n\nTherefore $\\det(B) = 64$ — printed option (4).",
-   "commonMistakes": "Multiplying by 2 only once (using $\\det(2A) = 2\\det(A) = 8$), or thinking the operation $R_{2} \\to 2R_{2} + 5R_{3}$ leaves the determinant entirely unchanged (only the $+5R_{3}$ part is harmless; the factor 2 on $R_{2}$ matters).",
-   "alternativeMethod": null,
-   "verification": "Trace the factor on each row: rows of $2A$ each carry a factor 2 from the scalar multiplication ($2^3 = 8$), the operation adds one more factor 2 on row 2 — total $2^{4} \\times \\det(A) = 16 \\times 4 = 64$ ✓.",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-25 Evening), Q.1"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0225-E-M-02",
-  "subjectKey": "mathematics",
-  "chapterKey": "mathematics:integral-calculus",
-  "type": "mcq_single",
-  "text": "The integral $\\displaystyle\\int \\dfrac{e^{3\\log_{e}2x} + 5e^{2\\log_{e}2x}}{e^{4\\log_{e}x} + 5e^{3\\log_{e}x} - 7e^{2\\log_{e}x}}\\,dx$, $x > 0$, is equal to : (where $c$ is a constant of integration)",
-  "options": [
-   "$\\log_{e}\\left|x^{2} + 5x - 7\\right| + c$",
-   "$4\\log_{e}\\left|x^{2} + 5x - 7\\right| + c$",
-   "$\\dfrac{1}{4}\\log_{e}\\left|x^{2} + 5x - 7\\right| + c$",
-   "$\\log_{e}x^{2} + 5x - 7 + c$"
+   "$\\dfrac{1}{2}$",
+   "$\\dfrac{1}{2\\sqrt{2}}$",
+   "$\\dfrac{1}{\\sqrt{2}}$",
+   "$0$"
   ],
   "correctOptions": [
    1
@@ -172,23 +21,194 @@
   "sourceYear": 2021,
   "sourceDate": "2021-02-25 14:30",
   "sourceShift": "Evening",
-  "sourceQuestionNumber": 2,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-25 Evening shift, Q.2 (original PDF)",
+  "sourceQuestionNumber": 3,
+  "sourceReference": "JEE Main 2021 official paper — 2021-02-25 Evening shift, Q.3 (original PDF)",
   "tags": [],
   "images": [],
   "solution": {
-   "keyConcept": "Use $e^{\\log_{e}u} = u$ so that $e^{k\\log_{e}u} = u^{k}$; the integrand collapses to $\\frac{4(2x+5)}{x^{2}+5x-7}$, and since $\\frac{d}{dx}(x^{2}+5x-7) = 2x+5$, the integral is a direct logarithm.",
+   "keyConcept": "The shortest distance from a curve to a non-intersecting line is along the common normal, i.e. at the curve point where the tangent is PARALLEL to the line; then it is the point-to-line distance.",
    "formulas": [
-    "e^{k\\log_{e}u} = u^{k}",
-    "\\frac{d}{dx}\\left(x^{2} + 5x - 7\\right) = 2x + 5",
-    "\\int \\frac{f'(x)}{f(x)}\\,dx = \\log_{e}|f(x)| + c"
+    "x^{2} = 2y \\Rightarrow y = \\frac{x^{2}}{2}, \\quad \\frac{dy}{dx} = x",
+    "d = \\frac{|x_{0} - y_{0} - 1|}{\\sqrt{1^{2} + (-1)^{2}}}"
    ],
-   "body": "Step 1 — Remove the exponentials using $e^{k\\log_{e}u} = u^{k}$ (valid for $u > 0$; here $x > 0$ so $2x > 0$):\nNumerator: $e^{3\\log_{e}2x} = (2x)^{3} = 8x^{3}$ and $5e^{2\\log_{e}2x} = 5(2x)^{2} = 20x^{2}$.\nDenominator: $e^{4\\log_{e}x} = x^{4}$, $5e^{3\\log_{e}x} = 5x^{3}$, $7e^{2\\log_{e}x} = 7x^{2}$.\n\nStep 2 — Form the integrand and cancel:\n$$\\int \\frac{8x^{3} + 20x^{2}}{x^{4} + 5x^{3} - 7x^{2}}\\,dx = \\int \\frac{4x^{2}(2x + 5)}{x^{2}\\left(x^{2} + 5x - 7\\right)}\\,dx = \\int \\frac{4(2x + 5)}{x^{2} + 5x - 7}\\,dx$$\n\nStep 3 — Recognise the logarithmic derivative:\n$$\\frac{d}{dx}\\left(x^{2} + 5x - 7\\right) = 2x + 5$$\nso\n$$\\int \\frac{4(2x+5)}{x^{2}+5x-7}\\,dx = 4\\int \\frac{d\\left(x^{2}+5x-7\\right)/dx}{x^{2}+5x-7}\\,dx = 4\\log_{e}\\left|x^{2} + 5x - 7\\right| + c$$\n\nTherefore the integral is $4\\log_{e}|x^{2} + 5x - 7| + c$ — printed option (2).",
-   "commonMistakes": "Treating $e^{3\\log_{e}2x}$ as $(e^{3\\log_{e}x}) \\cdot 2$ instead of $(2x)^{3}$, or dropping the factor 4 when cancelling $x^{2}$ and getting option (1) or (3).",
+   "body": "Step 1 — Check for intersection. Substitute $y = \\frac{x^{2}}{2}$ into $x - y = 1$: $x - \\frac{x^{2}}{2} = 1 \\Rightarrow x^{2} - 2x + 2 = 0$, discriminant $= 4 - 8 = -4 < 0$ — the line and the parabola do NOT meet, so a positive shortest distance exists.\n\nStep 2 — Find the point of the parabola where the tangent is parallel to the line (slope 1):\n$$\\frac{dy}{dx} = \\frac{d}{dx}\\left(\\frac{x^{2}}{2}\\right) = x$$\nSetting the slope equal to the line's slope: $x_{0} = 1$, and then $y_{0} = \\frac{1^{2}}{2} = \\frac{1}{2}$. So the required point is $P\\left(1, \\frac{1}{2}\\right)$.\n\nStep 3 — Compute the perpendicular distance from $P$ to the line $x - y - 1 = 0$:\n$$d = \\frac{|1 - \\frac{1}{2} - 1|}{\\sqrt{1^{2} + (-1)^{2}}} = \\frac{|-\\frac{1}{2}|}{\\sqrt{2}} = \\frac{1}{2\\sqrt{2}}$$\n\nTherefore the shortest distance is $\\dfrac{1}{2\\sqrt{2}}$ — printed option (2).",
+   "commonMistakes": "Minimising $\\frac{|x - x^{2}/2 - 1|}{\\sqrt{2}}$ by setting the numerator's derivative to zero without noticing the numerator never vanishes (its minimum is at $x = 1$, value $1/2$), or forgetting the $\\sqrt{2}$ in the denominator.",
    "alternativeMethod": null,
-   "verification": "Differentiate the answer: $\\frac{d}{dx}\\left[4\\log_{e}|x^{2}+5x-7|\\right] = \\frac{4(2x+5)}{x^{2}+5x-7}$, which equals the simplified integrand ✓ (and at $x = 1$: original $= \\frac{8+20}{1+5-7} = \\frac{28}{-1} = -28$; simplified $= \\frac{4 \\cdot 7}{-1} = -28$ ✓).",
+   "verification": "The tangent at $P(1, 1/2)$ is $y - \\frac{1}{2} = 1\\cdot(x - 1)$, i.e. $x - y = \\frac{1}{2}$; the distance between the parallel lines $x - y = 1$ and $x - y = \\frac{1}{2}$ is $\\frac{1/2}{\\sqrt{2}} = \\frac{1}{2\\sqrt{2}}$ — same answer.",
    "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-25 Evening), Q.2"
+    "Printed official solution — JEE Main 2021 (2021-02-25 Evening), Q.3"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ21-0225-E-M-04",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:trigonometry",
+  "type": "mcq_single",
+  "text": "If $\\alpha, \\beta \\in \\mathbb{R}$ are such that $1 - 2i$ (here $i^{2} = -1$) is a root of $z^{2} + \\alpha z + \\beta = 0$, then $(\\alpha - \\beta)$ is equal to :",
+  "options": [
+   "$-3$",
+   "$-7$",
+   "$7$",
+   "$3$"
+  ],
+  "correctOptions": [
+   1
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2021,
+  "sourceDate": "2021-02-25 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 4,
+  "sourceReference": "JEE Main 2021 official paper — 2021-02-25 Evening shift, Q.4 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "For a polynomial with REAL coefficients, complex roots occur in conjugate pairs; so $1 + 2i$ is the other root, and Vieta's formulas give $\\alpha$ (negative sum) and $\\beta$ (product).",
+   "formulas": [
+    "\\text{roots: } 1-2i,\\ 1+2i",
+    "\\alpha = -(\\text{sum of roots}), \\quad \\beta = \\text{product of roots}",
+    "(1-2i)(1+2i) = 1 + 4 = 5"
+   ],
+   "body": "Step 1 — Use the real-coefficient conjugate rule. Since $\\alpha, \\beta \\in \\mathbb{R}$, the non-real root $1 - 2i$ must be accompanied by its conjugate:\n$$\\text{other root} = 1 + 2i$$\n\nStep 2 — Apply Vieta's formulas to $z^{2} + \\alpha z + \\beta = 0$:\nSum of roots:\n$$-(\\alpha) = (1 - 2i) + (1 + 2i) = 2 \\Rightarrow \\alpha = -2$$\nProduct of roots:\n$$\\beta = (1 - 2i)(1 + 2i) = 1^{2} - (2i)^{2} = 1 + 4 = 5$$\n\nStep 3 — Compute the required value:\n$$\\alpha - \\beta = -2 - 5 = -7$$\n\nTherefore $(\\alpha - \\beta) = -7$ — printed option (2).",
+   "commonMistakes": "Forgetting the conjugate-pair rule and trying to substitute $z = 1-2i$ into the quadratic (which works but needs careful complex algebra), or taking $\\beta$ as the sum instead of the product.",
+   "alternativeMethod": null,
+   "verification": "The quadratic with roots $1 \\pm 2i$ is $z^{2} - 2z + 5 = 0$: indeed $z = 1-2i$ gives $(1-2i)^{2} - 2(1-2i) + 5 = (1 - 4 - 4i) - 2 + 4i + 5 = 0$ ✓, with $\\alpha = -2, \\beta = 5$.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2021 (2021-02-25 Evening), Q.4"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ21-0225-E-M-05",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:conic-sections",
+  "type": "mcq_single",
+  "text": "A hyperbola passes through the foci of the ellipse $\\dfrac{x^{2}}{25} + \\dfrac{y^{2}}{16} = 1$ and its transverse and conjugate axes coincide with major and minor axes of the ellipse, respectively. If the product of their eccentricities is one, then the equation of the hyperbola is :",
+  "options": [
+   "$\\dfrac{x^{2}}{9} - \\dfrac{y^{2}}{25} = 1$",
+   "$\\dfrac{x^{2}}{9} - \\dfrac{y^{2}}{16} = 1$",
+   "$\\dfrac{x^{2}}{9} - \\dfrac{y^{2}}{4} = 1$",
+   "$\\dfrac{x^{2}}{3} - \\dfrac{y^{2}}{4} = 1$"
+  ],
+  "correctOptions": [
+   1
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2021,
+  "sourceDate": "2021-02-25 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 5,
+  "sourceReference": "JEE Main 2021 official paper — 2021-02-25 Evening shift, Q.5 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "The ellipse $\\frac{x^{2}}{25} + \\frac{y^{2}}{16} = 1$ has eccentricity $\\frac{3}{5}$ and foci $(\\pm 3, 0)$; the hyperbola $\\frac{x^{2}}{a^{2}} - \\frac{y^{2}}{b^{2}} = 1$ passes through $(3, 0)$ (fixing $a^{2} = 9$) and its eccentricity must be $\\frac{5}{3}$ (product 1), which fixes $b^{2}$.",
+   "formulas": [
+    "e_{\\text{ellipse}} = \\sqrt{1 - \\frac{b^{2}}{a^{2}}} = \\sqrt{1 - \\frac{16}{25}} = \\frac{3}{5}, \\quad \\text{foci} = (\\pm 3, 0)",
+    "e_{\\text{hyperbola}} = \\frac{1}{e_{\\text{ellipse}}} = \\frac{5}{3}",
+    "e_{\\text{hyperbola}} = \\sqrt{1 + \\frac{b^{2}}{a^{2}}}"
+   ],
+   "body": "Step 1 — Analyse the ellipse. For $\\frac{x^{2}}{25} + \\frac{y^{2}}{16} = 1$: $a = 5$, $b = 4$:\n$$e_{1} = \\sqrt{1 - \\frac{16}{25}} = \\frac{3}{5}$$\nFoci: $(\\pm ae_{1}, 0) = (\\pm 3, 0)$.\n\nStep 2 — Eccentricity of the hyperbola. The product of the eccentricities is 1:\n$$e_{1}e_{2} = 1 \\Rightarrow e_{2} = \\frac{1}{e_{1}} = \\frac{5}{3}$$\n\nStep 3 — Use the focus point. The hyperbola (transverse axis along the major axis, i.e. the x-axis) has the form $\\frac{x^{2}}{a^{2}} - \\frac{y^{2}}{b^{2}} = 1$ and passes through the focus $(3, 0)$:\n$$\\frac{9}{a^{2}} = 1 \\Rightarrow a^{2} = 9$$\n\nStep 4 — Find $b^{2}$ from the eccentricity:\n$$e_{2}^{2} = 1 + \\frac{b^{2}}{a^{2}} \\Rightarrow \\frac{25}{9} = 1 + \\frac{b^{2}}{9} \\Rightarrow \\frac{b^{2}}{9} = \\frac{16}{9} \\Rightarrow b^{2} = 16$$\n\nTherefore the hyperbola is $\\dfrac{x^{2}}{9} - \\dfrac{y^{2}}{16} = 1$ — printed option (2).",
+   "commonMistakes": "Using the ellipse's eccentricity formula for the hyperbola ($e^{2} = 1 - b^{2}/a^{2}$ instead of $1 + b^{2}/a^{2}$), or passing the hyperbola through the wrong point (the vertices instead of the foci).",
+   "alternativeMethod": null,
+   "verification": "Check: for $\\frac{x^{2}}{9} - \\frac{y^{2}}{16} = 1$: $e_{2} = \\sqrt{1 + 16/9} = \\sqrt{25/9} = 5/3$ and $e_{1}e_{2} = \\frac{3}{5}\\cdot\\frac{5}{3} = 1$ ✓; it passes through $(3, 0)$: $\\frac{9}{9} - 0 = 1$ ✓.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2021 (2021-02-25 Evening), Q.5"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ21-0225-E-M-06",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:trigonometry",
+  "type": "mcq_single",
+  "text": "If $0 < x, y < \\pi$ and $\\cos x + \\cos y - \\cos(x + y) = \\dfrac{3}{2}$, then $\\sin x + \\cos y$ is equal to :",
+  "options": [
+   "$\\dfrac{1}{2}$",
+   "$\\dfrac{1+\\sqrt{3}}{2}$",
+   "$\\dfrac{1-\\sqrt{3}}{2}$",
+   "$\\dfrac{\\sqrt{3}}{2}$"
+  ],
+  "correctOptions": [
+   1
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2021,
+  "sourceDate": "2021-02-25 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 6,
+  "sourceReference": "JEE Main 2021 official paper — 2021-02-25 Evening shift, Q.6 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Rewrite the condition using $\\cos x + \\cos y = 2\\cos\\frac{x+y}{2}\\cos\\frac{x-y}{2}$ and $\\cos(x+y) = 2\\cos^{2}\\frac{x+y}{2} - 1$; the resulting equation is a sum of squares that forces both $x = y$ and $\\cos x = \\frac{1}{2}$.",
+   "formulas": [
+    "\\cos x + \\cos y = 2\\cos\\frac{x+y}{2}\\cos\\frac{x-y}{2}",
+    "\\cos(x+y) = 2\\cos^{2}\\frac{x+y}{2} - 1",
+    "x = y = \\frac{\\pi}{3} \\Rightarrow \\sin x = \\frac{\\sqrt{3}}{2}, \\ \\cos y = \\frac{1}{2}"
+   ],
+   "body": "Step 1 — Introduce half-angle variables $A = \\frac{x+y}{2}$, $B = \\frac{x-y}{2}$. Then $\\cos x + \\cos y = 2\\cos A\\cos B$ and $\\cos(x+y) = \\cos 2A = 2\\cos^{2}A - 1$:\n$$2\\cos A\\cos B - 2\\cos^{2}A + 1 = \\frac{3}{2}$$\n$$\\Rightarrow 4\\cos^{2}A - 4\\cos A\\cos B + 1 = 0$$\n\nStep 2 — Write as a sum of squares. Add and subtract $\\cos^{2}B$:\n$$(2\\cos A - \\cos B)^{2} + \\sin^{2}B = 0$$\n(equivalently $\\left(\\cos A - \\tfrac{1}{2}\\cos B\\right)^{2} + \\tfrac{1}{4}\\sin^{2}B = 0$, as printed).\n\nStep 3 — Both squares must vanish:\n$$\\sin B = 0 \\Rightarrow B = 0 \\Rightarrow x = y \\quad (\\text{since } 0 < x, y < \\pi)$$\n$$2\\cos A = \\cos B = 1 \\Rightarrow \\cos A = \\frac{1}{2} \\Rightarrow A = \\frac{\\pi}{3}$$\nHence $x = y = \\frac{\\pi}{3}$.\n\nStep 4 — Evaluate:\n$$\\sin x + \\cos y = \\sin\\frac{\\pi}{3} + \\cos\\frac{\\pi}{3} = \\frac{\\sqrt{3}}{2} + \\frac{1}{2} = \\frac{1+\\sqrt{3}}{2}$$\n\nTherefore $\\sin x + \\cos y = \\dfrac{1+\\sqrt{3}}{2}$ — printed option (2).",
+   "commonMistakes": "Assuming $x = y$ by symmetry WITHOUT proving it (the sum-of-squares step is what forces it), or taking $\\cos x = 1/2$ to give $x = \\pm\\pi/3$ and losing the constraint $0 < x < \\pi$.",
+   "alternativeMethod": null,
+   "verification": "Direct check at $x = y = \\pi/3$: $\\cos x + \\cos y - \\cos(x+y) = \\frac{1}{2} + \\frac{1}{2} - \\cos\\frac{2\\pi}{3} = 1 + \\frac{1}{2} = \\frac{3}{2}$ ✓.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2021 (2021-02-25 Evening), Q.6"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ21-0225-E-M-07",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:vectors",
+  "type": "mcq_single",
+  "text": "A plane passes through the points $A(1, 2, 3)$, $B(2, 3, 1)$ and $C(2, 4, 2)$. If $O$ is the origin and $P$ is $(2, -1, 1)$, then the projection of $\\vec{OP}$ on this plane is of length :",
+  "options": [
+   "$\\sqrt{\\dfrac{2}{7}}$",
+   "$\\sqrt{\\dfrac{2}{3}}$",
+   "$\\sqrt{\\dfrac{2}{11}}$",
+   "$\\sqrt{\\dfrac{2}{5}}$"
+  ],
+  "correctOptions": [
+   2
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2021,
+  "sourceDate": "2021-02-25 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 7,
+  "sourceReference": "JEE Main 2021 official paper — 2021-02-25 Evening shift, Q.7 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "The projection of a vector onto a plane equals the vector's length times the sine of the angle between the vector and the plane's normal; the normal comes from the cross product of two in-plane direction vectors.",
+   "formulas": [
+    "\\vec{AB} = (1, 1, -2), \\quad \\vec{AC} = (1, 2, -1)",
+    "\\vec{n} = \\vec{AB} \\times \\vec{AC} = (3, -1, 1)",
+    "\\text{projection length} = |\\vec{OP}|\\sin\\theta = \\sqrt{|\\vec{OP}|^{2} - \\frac{(\\vec{OP}\\cdot\\vec{n})^{2}}{|\\vec{n}|^{2}}}"
+   ],
+   "body": "Step 1 — Find the normal to the plane through $A(1,2,3)$, $B(2,3,1)$, $C(2,4,2)$:\n$$\\vec{AB} = (1, 1, -2), \\qquad \\vec{AC} = (1, 2, -1)$$\n$$\\vec{n} = \\vec{AB} \\times \\vec{AC} = \\begin{vmatrix} \\hat{i} & \\hat{j} & \\hat{k} \\\\ 1 & 1 & -2 \\\\ 1 & 2 & -1 \\end{vmatrix} = (1(-1) - (-2)(2))\\hat{i} - (1(-1) - (-2)(1))\\hat{j} + (1(2) - 1(1))\\hat{k} = 3\\hat{i} - \\hat{j} + \\hat{k}$$\n\nStep 2 — Angle between $\\vec{OP} = (2, -1, 1)$ and the plane. The angle $\\theta$ between $\\vec{OP}$ and the NORMAL is given by:\n$$\\cos\\theta = \\frac{\\vec{OP}\\cdot\\vec{n}}{|\\vec{OP}||\\vec{n}|} = \\frac{2(3) + (-1)(-1) + 1(1)}{\\sqrt{4+1+1}\\sqrt{9+1+1}} = \\frac{8}{\\sqrt{66}}$$\n\nStep 3 — Projection length on the plane (angle between $\\vec{OP}$ and the plane is $90^{\\circ} - \\theta$):\n$$\\sin\\theta = \\sqrt{1 - \\frac{64}{66}} = \\sqrt{\\frac{2}{66}}$$\n$$\\text{Length} = |\\vec{OP}|\\sin\\theta = \\sqrt{6}\\cdot\\sqrt{\\frac{2}{66}} = \\sqrt{\\frac{12}{66}} = \\sqrt{\\frac{2}{11}}$$\n\nTherefore the projection of $\\vec{OP}$ on the plane has length $\\sqrt{\\dfrac{2}{11}}$ — printed option (3).",
+   "commonMistakes": "Using $\\cos\\theta$ instead of $\\sin\\theta$ (projecting onto the normal instead of the plane), or taking the normal from the wrong pair of vectors (e.g. $\\vec{AB} \\times \\vec{BC}$ is fine, but $\\vec{AB}\\times(\\text{position vector})$ is not).",
+   "alternativeMethod": null,
+   "verification": "Direct orthogonal decomposition: $|\\vec{OP}|^{2} = 6$; normal component $= \\frac{(\\vec{OP}\\cdot\\vec{n})^{2}}{|\\vec{n}|^{2}} = \\frac{64}{11} = 5.818$; in-plane component $= \\sqrt{6 - 5.818} = \\sqrt{0.1818} = \\sqrt{2/11} \\approx 0.426$ ✓.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2021 (2021-02-25 Evening), Q.7"
    ],
    "isAiGenerated": false
   }
