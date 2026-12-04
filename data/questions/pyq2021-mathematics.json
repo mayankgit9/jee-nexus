@@ -1,142 +1,194 @@
 [
  {
-  "publicId": "PYQ21-0224-E-M-28",
+  "publicId": "PYQ21-0224-E-M-24",
   "subjectKey": "mathematics",
-  "chapterKey": "mathematics:sets-relations-functions",
+  "chapterKey": "mathematics:trigonometry",
   "type": "numerical",
-  "text": "The students $S_1, S_2, \\ldots, S_{10}$ are to be divided into 3 groups A, B and C such that each group has at least one student and the group C has at most 3 students. Then the total number of possibilities of forming such groups is ______.",
+  "text": "Let a point P be such that its distance from the point $(5, 0)$ is thrice the distance of P from the point $(-5, 0)$. If the locus of the point P is a circle of radius $r$, then $4r^{2}$ is equal to ________.",
   "options": [],
   "correctOptions": null,
-  "numericalAnswer": 31650.0,
+  "numericalAnswer": 56.0,
   "numericalTolerance": 0,
   "difficulty": "medium",
   "sourceExam": "JEE Main",
   "sourceYear": 2021,
   "sourceDate": "2021-02-24 14:30",
   "sourceShift": "Evening",
-  "sourceQuestionNumber": 28,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Evening shift, Q.28 (original PDF)",
+  "sourceQuestionNumber": 24,
+  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Evening shift, Q.24 (original PDF)",
   "tags": [],
   "images": [],
   "solution": {
-   "keyConcept": "Fix the size $k$ of group C first ($k = 1, 2, 3$); choose its members in ${}^{10}C_k$ ways; each of the remaining $10-k$ students independently joins A or B, and A, B must each be non-empty — giving $2^{10-k} - 2$ assignments.",
+   "keyConcept": "Translate the distance condition into an equation in the coordinates, square, and simplify to a circle $x^{2} + y^{2} + \\frac{25}{2}x + 25 = 0$; then $r^{2} = g^{2} - c$ from the centre-radius form.",
    "formulas": [
-    "\\text{Ways}(k) = {}^{10}C_k \\left(2^{10-k} - 2\\right)",
-    "{}^{10}C_1 = 10,\\ {}^{10}C_2 = 45,\\ {}^{10}C_3 = 120"
+    "(x-5)^{2} + y^{2} = 9\\left[(x+5)^{2} + y^{2}\\right]",
+    "x^{2} + y^{2} + 2gx + 2fy + c = 0 \\Rightarrow r^{2} = g^{2} + f^{2} - c",
+    "r^{2} = \\left(\\frac{25}{4}\\right)^{2} - 25 = \\frac{225}{16}"
    ],
-   "body": "Step 1 — Set up by the size of group C. Let group C contain $k$ students, where $1 \\leq k \\leq 3$ (C must be non-empty and at most 3).\n\nStep 2 — Count for each $k$.\nChoose the $k$ members of C: ${}^{10}C_k$ ways.\nEach of the remaining $10 - k$ students goes to group A or group B: $2^{10-k}$ raw assignments, but assignments where A is empty (all to B) or B is empty (all to A) are forbidden, leaving\n$$2^{10-k} - 2 \\text{ valid assignments}$$\n\nStep 3 — Evaluate the three cases.\n$k = 1$: ${}^{10}C_1(2^{9} - 2) = 10 \\times 510 = 5100$\n$k = 2$: ${}^{10}C_2(2^{8} - 2) = 45 \\times 254 = 11430$\n$k = 3$: ${}^{10}C_3(2^{7} - 2) = 120 \\times 126 = 15120$\n\nStep 4 — Total (the cases are disjoint):\n$$5100 + 11430 + 15120 = 31650$$\n\nTherefore the total number of possibilities is $31650$.",
-   "commonMistakes": "Forgetting that A and B must each be non-empty (giving $2^{10-k}$ instead of $2^{10-k} - 2$), or counting C's size from 0 (C must have at least one student too, since each group is non-empty).",
+   "body": "Step 1 — Write the condition with $P = (x, y)$:\n$$\\sqrt{(x-5)^{2} + y^{2}} = 3\\sqrt{(x+5)^{2} + y^{2}}$$\nSquaring:\n$$(x-5)^{2} + y^{2} = 9\\left[(x+5)^{2} + y^{2}\\right]$$\n\nStep 2 — Expand and simplify:\n$$x^{2} - 10x + 25 + y^{2} = 9x^{2} + 90x + 225 + 9y^{2}$$\n$$8x^{2} + 8y^{2} + 100x + 200 = 0 \\Rightarrow x^{2} + y^{2} + \\frac{25}{2}x + 25 = 0$$\nThis is the locus — a circle.\n\nStep 3 — Find the radius. Comparing with $x^{2} + y^{2} + 2gx + 2fy + c = 0$: $2g = \\frac{25}{2} \\Rightarrow g = \\frac{25}{4}$, $f = 0$, $c = 25$:\n$$r^{2} = g^{2} + f^{2} - c = \\frac{625}{16} - 25 = \\frac{625 - 400}{16} = \\frac{225}{16}$$\n\nStep 4 — Compute $4r^{2}$:\n$$4r^{2} = 4 \\times \\frac{225}{16} = \\frac{225}{4} = 56.25 \\approx 56 \\text{ (rounded)}$$\n\nTherefore $4r^{2} = 56.25$, which rounds to $56$ (the printed answer).",
+   "commonMistakes": "Taking the ratio of distances as $1/3$ instead of $3$ (this yields the same circle here, but only because the roles of the two fixed points are symmetric in the algebra — always check), or computing $r = g^{2} - c$ instead of $r^{2} = g^{2} - c$.",
    "alternativeMethod": null,
-   "verification": "Direct check for $k=1$: pick the C student (10 ways); the other 9 students each choose A or B with both non-empty: $2^9 - 2 = 510$; $10 \\times 510 = 5100$ — and $5100 + 11430 + 15120 = 31650$.",
+   "verification": "Check with the top of the circle $(-25/4, 15/4)$: distance to $(5, 0)$ is $\\sqrt{(45/4)^{2} + (15/4)^{2}} = \\frac{\\sqrt{2250}}{4}$; distance to $(-5, 0)$ is $\\sqrt{(5/4)^{2} + (15/4)^{2}} = \\frac{\\sqrt{250}}{4}$ — ratio $= \\sqrt{2250/250} = 3$ ✓, confirming the locus.",
    "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-24 Evening), Q.28"
+    "Printed official solution — JEE Main 2021 (2021-02-24 Evening), Q.24"
    ],
    "isAiGenerated": false
   }
  },
  {
-  "publicId": "PYQ21-0224-E-M-29",
+  "publicId": "PYQ21-0224-E-M-26",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:statistics",
+  "type": "numerical",
+  "text": "If the variance of 10 natural numbers $1, 1, 1, \\ldots, 1, k$ is less than 10, then the maximum possible value of $k$ is _______.",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 11.0,
+  "numericalTolerance": 0,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2021,
+  "sourceDate": "2021-02-24 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 26,
+  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Evening shift, Q.26 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "With nine 1's and one $k$, the mean is $\\frac{9+k}{10}$ and the variance is $\\frac{9+k^{2}}{10} - \\left(\\frac{9+k}{10}\\right)^{2}$; setting it below 10 gives a quadratic inequality in $k$ whose integer solution ends at 11.",
+   "formulas": [
+    "\\sigma^{2} = \\frac{\\sum x^{2}}{n} - \\left(\\frac{\\sum x}{n}\\right)^{2}",
+    "\\sum x = 9 + k, \\quad \\sum x^{2} = 9 + k^{2}, \\quad n = 10",
+    "(k-1)^{2} < \\frac{1000}{9} \\Rightarrow k < 1 + \\frac{10\\sqrt{10}}{3} \\approx 11.54"
+   ],
+   "body": "Step 1 — Compute the mean and the second moment. The ten numbers are $1, 1, \\ldots, 1$ (nine times) and $k$:\n$$\\bar{x} = \\frac{9 + k}{10}, \\qquad \\frac{\\sum x^{2}}{10} = \\frac{9 + k^{2}}{10}$$\n\nStep 2 — Write the variance and the given bound:\n$$\\sigma^{2} = \\frac{9 + k^{2}}{10} - \\left(\\frac{9 + k}{10}\\right)^{2} < 10$$\nMultiply by 100:\n$$10(9 + k^{2}) - (9 + k)^{2} < 1000$$\n$$90 + 10k^{2} - 81 - 18k - k^{2} < 1000$$\n\nStep 3 — Simplify to a quadratic inequality:\n$$9k^{2} - 18k - 991 < 0 \\Rightarrow k^{2} - 2k < \\frac{991}{9}$$\nComplete the square:\n$$(k - 1)^{2} < \\frac{991}{9} + 1 = \\frac{1000}{9}$$\n$$k - 1 < \\frac{10\\sqrt{10}}{3} \\approx 10.54 \\Rightarrow k < 11.54$$\n\nStep 4 — Since $k$ is a natural number:\n$$k \\leq 11$$\n\nTherefore the maximum possible value of $k$ is $11$.",
+   "commonMistakes": "Using $\\sum x^{2} = k^{2} + 9k$ or $9k^{2}$ (wrong second moment), or forgetting that the inequality is strict (variance LESS than 10) so $k$ must be at most 11, not $11.54$ rounded up.",
+   "alternativeMethod": null,
+   "verification": "At $k = 11$: $\\sigma^{2} = \\frac{9+121}{10} - \\left(\\frac{20}{10}\\right)^{2} = 13 - 4 = 9 < 10$ ✓. At $k = 12$: $\\sigma^{2} = \\frac{9+144}{10} - \\left(\\frac{21}{10}\\right)^{2} = 15.3 - 4.41 = 10.89 > 10$ ✗ — so 11 is indeed the maximum.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2021 (2021-02-24 Evening), Q.26"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ21-0224-E-M-27",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:coordinate-geometry",
+  "type": "numerical",
+  "text": "The sum of first four terms of a geometric progression (G.P.) is $\\dfrac{65}{12}$ and the sum of their respective reciprocals is $\\dfrac{65}{18}$. If the product of first three terms of the G.P. is 1, and the third term is $\\alpha$, then $2\\alpha$ is _______.",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 3.0,
+  "numericalTolerance": 0,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2021,
+  "sourceDate": "2021-02-24 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 27,
+  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Evening shift, Q.27 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Let the G.P. be $a, ar, ar^{2}, ar^{3}$; dividing the sum of terms by the sum of reciprocals eliminates the common factor $\\frac{r^{4}-1}{r-1}$ and yields $a^{2}r^{3}$, while the product of the first three terms fixes $ar = 1$.",
+   "formulas": [
+    "a + ar + ar^{2} + ar^{3} = a\\frac{r^{4}-1}{r-1}",
+    "\\frac{1}{a} + \\frac{1}{ar} + \\frac{1}{ar^{2}} + \\frac{1}{ar^{3}} = \\frac{1}{ar^{3}}\\cdot\\frac{r^{4}-1}{r-1}",
+    "a \\cdot ar \\cdot ar^{2} = (ar)^{3} = 1 \\Rightarrow ar = 1"
+   ],
+   "body": "Step 1 — Set up both sums. Let the first four terms be $a, ar, ar^{2}, ar^{3}$:\n$$a + ar + ar^{2} + ar^{3} = a\\frac{r^{4}-1}{r-1} = \\frac{65}{12} \\ldots (1)$$\nTheir reciprocals (also a G.P. with first term $\\frac{1}{a}$ and ratio $\\frac{1}{r}$):\n$$\\frac{1}{a} + \\frac{1}{ar} + \\frac{1}{ar^{2}} + \\frac{1}{ar^{3}} = \\frac{1}{ar^{3}}\\cdot\\frac{r^{4}-1}{r-1} = \\frac{65}{18} \\ldots (2)$$\n\nStep 2 — Divide (1) by (2). The factor $\\frac{r^{4}-1}{r-1}$ cancels:\n$$\\frac{a\\frac{r^{4}-1}{r-1}}{\\frac{1}{ar^{3}}\\frac{r^{4}-1}{r-1}} = a^{2}r^{3} = \\frac{65/12}{65/18} = \\frac{18}{12} = \\frac{3}{2}$$\n\nStep 3 — Use the product condition:\n$$a \\cdot ar \\cdot ar^{2} = a^{3}r^{3} = (ar)^{3} = 1 \\Rightarrow ar = 1 \\Rightarrow a = \\frac{1}{r}$$\nSubstituting into $a^{2}r^{3} = \\frac{3}{2}$:\n$$\\frac{1}{r^{2}} \\cdot r^{3} = r = \\frac{3}{2} \\Rightarrow a = \\frac{2}{3}$$\n\nStep 4 — Find the third term and $2\\alpha$:\n$$\\alpha = ar^{2} = \\frac{2}{3} \\times \\left(\\frac{3}{2}\\right)^{2} = \\frac{2}{3} \\times \\frac{9}{4} = \\frac{3}{2}$$\n$$2\\alpha = 2 \\times \\frac{3}{2} = 3$$\n\nTherefore $2\\alpha = 3$.",
+   "commonMistakes": "Taking the product of the first three terms as $a^{3}r^{2}$ (missing a power of $r$), or forgetting that the reciprocals form a G.P. with ratio $1/r$ and first term $1/a$ — which is what makes the division trick work.",
+   "alternativeMethod": null,
+   "verification": "Check the full G.P.: $a = 2/3$, $r = 3/2$: terms $\\frac{2}{3}, 1, \\frac{3}{2}, \\frac{9}{4}$: sum $= \\frac{2}{3} + 1 + \\frac{3}{2} + \\frac{9}{4} = \\frac{8+12+18+27}{12} = \\frac{65}{12}$ ✓; reciprocals: $\\frac{3}{2}, 1, \\frac{2}{3}, \\frac{4}{9}$: sum $= \\frac{27+18+12+8}{18} = \\frac{65}{18}$ ✓; product of first three: $\\frac{2}{3} \\times 1 \\times \\frac{3}{2} = 1$ ✓.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2021 (2021-02-24 Evening), Q.27"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ21-0225-E-M-01",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:matrices-determinants",
+  "type": "mcq_single",
+  "text": "Let $A$ be a $3 \\times 3$ matrix with $\\det(A) = 4$. Let $R_{i}$ denote the $i^{th}$ row of $A$. If a matrix $B$ is obtained by performing the operation $R_{2} \\rightarrow 2R_{2} + 5R_{3}$ on $2A$, then $\\det(B)$ is equal to :",
+  "options": [
+   "$16$",
+   "$80$",
+   "$128$",
+   "$64$"
+  ],
+  "correctOptions": [
+   3
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2021,
+  "sourceDate": "2021-02-25 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 1,
+  "sourceReference": "JEE Main 2021 official paper — 2021-02-25 Evening shift, Q.1 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Multiplying a $3 \\times 3$ matrix by the scalar 2 multiplies its determinant by $2^{3}$; the row operation $R_{2} \\to 2R_{2} + 5R_{3}$ (adding a multiple of another row leaves the determinant unchanged, but the scalar 2 on $R_2$ doubles it) multiplies the determinant by 2.",
+   "formulas": [
+    "\\det(kA) = k^{n}\\det(A) \\text{ for } n \\times n \\text{ matrices}",
+    "R_{i} \\to R_{i} + kR_{j} \\ (i \\neq j): \\det \\text{ unchanged}",
+    "R_{i} \\to kR_{i}: \\det \\text{ multiplied by } k"
+   ],
+   "body": "Step 1 — Determinant of $2A$. For a $3 \\times 3$ matrix, every row gets multiplied by 2, so:\n$$\\det(2A) = 2^{3}\\det(A) = 8 \\times 4 = 32$$\n\nStep 2 — Effect of the row operation $R_{2} \\rightarrow 2R_{2} + 5R_{3}$ on $2A$:\n- The $+5R_{3}$ part (adding a multiple of another row to $R_{2}$) leaves the determinant unchanged.\n- The factor 2 multiplying $R_{2}$ doubles the determinant.\nTherefore:\n$$\\det(B) = 2 \\times \\det(2A) = 2 \\times 32 = 64$$\n\nTherefore $\\det(B) = 64$ — printed option (4).",
+   "commonMistakes": "Multiplying by 2 only once (using $\\det(2A) = 2\\det(A) = 8$), or thinking the operation $R_{2} \\to 2R_{2} + 5R_{3}$ leaves the determinant entirely unchanged (only the $+5R_{3}$ part is harmless; the factor 2 on $R_{2}$ matters).",
+   "alternativeMethod": null,
+   "verification": "Trace the factor on each row: rows of $2A$ each carry a factor 2 from the scalar multiplication ($2^3 = 8$), the operation adds one more factor 2 on row 2 — total $2^{4} \\times \\det(A) = 16 \\times 4 = 64$ ✓.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2021 (2021-02-25 Evening), Q.1"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ21-0225-E-M-02",
   "subjectKey": "mathematics",
   "chapterKey": "mathematics:integral-calculus",
-  "type": "numerical",
-  "text": "Let $i = \\sqrt{-1}$. If $\\dfrac{(-1+i\\sqrt{3})^{21}}{(1-i)^{24}} + \\dfrac{(1+i\\sqrt{3})^{21}}{(1+i)^{24}} = k$, and $n = [|k|]$ be the greatest integral part of $|k|$, then $\\displaystyle\\sum_{j=0}^{n+5} (j+5)^{2} - \\sum_{j=0}^{n+5} (j+5)$ is equal to _______.",
-  "options": [],
-  "correctOptions": null,
-  "numericalAnswer": 310.0,
-  "numericalTolerance": 0,
+  "type": "mcq_single",
+  "text": "The integral $\\displaystyle\\int \\dfrac{e^{3\\log_{e}2x} + 5e^{2\\log_{e}2x}}{e^{4\\log_{e}x} + 5e^{3\\log_{e}x} - 7e^{2\\log_{e}x}}\\,dx$, $x > 0$, is equal to : (where $c$ is a constant of integration)",
+  "options": [
+   "$\\log_{e}\\left|x^{2} + 5x - 7\\right| + c$",
+   "$4\\log_{e}\\left|x^{2} + 5x - 7\\right| + c$",
+   "$\\dfrac{1}{4}\\log_{e}\\left|x^{2} + 5x - 7\\right| + c$",
+   "$\\log_{e}x^{2} + 5x - 7 + c$"
+  ],
+  "correctOptions": [
+   1
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
   "difficulty": "medium",
   "sourceExam": "JEE Main",
   "sourceYear": 2021,
-  "sourceDate": "2021-02-24 14:30",
+  "sourceDate": "2021-02-25 14:30",
   "sourceShift": "Evening",
-  "sourceQuestionNumber": 29,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Evening shift, Q.29 (original PDF)",
+  "sourceQuestionNumber": 2,
+  "sourceReference": "JEE Main 2021 official paper — 2021-02-25 Evening shift, Q.2 (original PDF)",
   "tags": [],
   "images": [],
   "solution": {
-   "keyConcept": "Write each complex number in polar form: $-1+i\\sqrt{3} = 2e^{2\\pi i/3} = 2\\omega$ and $1+i\\sqrt{3} = 2e^{i\\pi/3} = -2\\omega^2$; the powers then collapse using $\\omega^3 = 1$ and $e^{i\\pi/4}$-type cancellations for $(1\\pm i)^{24} = 2^{12}$.",
+   "keyConcept": "Use $e^{\\log_{e}u} = u$ so that $e^{k\\log_{e}u} = u^{k}$; the integrand collapses to $\\frac{4(2x+5)}{x^{2}+5x-7}$, and since $\\frac{d}{dx}(x^{2}+5x-7) = 2x+5$, the integral is a direct logarithm.",
    "formulas": [
-    "-1+i\\sqrt{3} = 2\\omega, \\quad 1+i\\sqrt{3} = -2\\omega^{2}, \\quad \\omega^{3} = 1",
-    "(1\\pm i)^{24} = (\\sqrt{2})^{24}e^{\\pm i\\,24\\pi/4} = 2^{12}",
-    "\\sum_{j=0}^{5}(j+5)^{2} - \\sum_{j=0}^{5}(j+5) = \\sum_{m=5}^{10}(m^{2}-m)"
+    "e^{k\\log_{e}u} = u^{k}",
+    "\\frac{d}{dx}\\left(x^{2} + 5x - 7\\right) = 2x + 5",
+    "\\int \\frac{f'(x)}{f(x)}\\,dx = \\log_{e}|f(x)| + c"
    ],
-   "body": "Step 1 — Simplify each base in polar form:\n$$-1+i\\sqrt{3} = 2\\left(\\cos\\frac{2\\pi}{3} + i\\sin\\frac{2\\pi}{3}\\right) = 2\\omega \\quad (\\omega = e^{2\\pi i/3})$$\n$$1+i\\sqrt{3} = 2\\left(\\cos\\frac{\\pi}{3} + i\\sin\\frac{\\pi}{3}\\right) = -2\\omega^{2}$$\n$$(1-i)^{24} = \\left(\\sqrt{2}\\,e^{-i\\pi/4}\\right)^{24} = 2^{12}e^{-6\\pi i} = 2^{12}$$\n$$(1+i)^{24} = \\left(\\sqrt{2}\\,e^{i\\pi/4}\\right)^{24} = 2^{12}e^{6\\pi i} = 2^{12}$$\n\nStep 2 — Evaluate each fraction:\n$$\\frac{(-1+i\\sqrt{3})^{21}}{(1-i)^{24}} = \\frac{(2\\omega)^{21}}{2^{12}} = \\frac{2^{21}(\\omega^{3})^{7}}{2^{12}} = 2^{9}$$\n(since $\\omega^{21} = (\\omega^{3})^{7} = 1$), and\n$$\\frac{(1+i\\sqrt{3})^{21}}{(1+i)^{24}} = \\frac{(-2\\omega^{2})^{21}}{2^{12}} = \\frac{-2^{21}(\\omega^{2})^{21}}{2^{12}} = \\frac{-2^{21}(\\omega^{3})^{14}}{2^{12}} = -2^{9}$$\n\nStep 3 — Compute $k$ and $n$:\n$$k = 2^{9} + (-2^{9}) = 0 \\Rightarrow |k| = 0 \\Rightarrow n = [|k|] = 0$$\n\nStep 4 — Evaluate the sums with $n = 0$ (i.e. $j = 0$ to $5$):\n$$\\sum_{j=0}^{5}(j+5)^{2} - \\sum_{j=0}^{5}(j+5) = \\sum_{m=5}^{10}(m^{2} - m) = (25-5) + (36-6) + (49-7) + (64-8) + (81-9) + (100-10)$$\n$$= 20 + 30 + 42 + 56 + 72 + 90 = 310$$\n\nTherefore the required value is $310$.",
-   "commonMistakes": "Sign/direction errors in the polar angles (taking $1+i\\sqrt{3} = 2\\omega$ instead of $-2\\omega^{2}$), or forgetting that $(\\omega^{2})^{21} = \\omega^{42} = 1$ so the second fraction equals $-2^{9}$ and the two terms cancel.",
+   "body": "Step 1 — Remove the exponentials using $e^{k\\log_{e}u} = u^{k}$ (valid for $u > 0$; here $x > 0$ so $2x > 0$):\nNumerator: $e^{3\\log_{e}2x} = (2x)^{3} = 8x^{3}$ and $5e^{2\\log_{e}2x} = 5(2x)^{2} = 20x^{2}$.\nDenominator: $e^{4\\log_{e}x} = x^{4}$, $5e^{3\\log_{e}x} = 5x^{3}$, $7e^{2\\log_{e}x} = 7x^{2}$.\n\nStep 2 — Form the integrand and cancel:\n$$\\int \\frac{8x^{3} + 20x^{2}}{x^{4} + 5x^{3} - 7x^{2}}\\,dx = \\int \\frac{4x^{2}(2x + 5)}{x^{2}\\left(x^{2} + 5x - 7\\right)}\\,dx = \\int \\frac{4(2x + 5)}{x^{2} + 5x - 7}\\,dx$$\n\nStep 3 — Recognise the logarithmic derivative:\n$$\\frac{d}{dx}\\left(x^{2} + 5x - 7\\right) = 2x + 5$$\nso\n$$\\int \\frac{4(2x+5)}{x^{2}+5x-7}\\,dx = 4\\int \\frac{d\\left(x^{2}+5x-7\\right)/dx}{x^{2}+5x-7}\\,dx = 4\\log_{e}\\left|x^{2} + 5x - 7\\right| + c$$\n\nTherefore the integral is $4\\log_{e}|x^{2} + 5x - 7| + c$ — printed option (2).",
+   "commonMistakes": "Treating $e^{3\\log_{e}2x}$ as $(e^{3\\log_{e}x}) \\cdot 2$ instead of $(2x)^{3}$, or dropping the factor 4 when cancelling $x^{2}$ and getting option (1) or (3).",
    "alternativeMethod": null,
-   "verification": "Numerical spot check: $(2\\omega)^{21}/2^{12} = 2^{21}/2^{12} = 512$ and $(1+i\\sqrt{3})^{21} = (2e^{i\\pi/3})^{21} = 2^{21}e^{7i\\pi} = -2^{21}$, so the second fraction is $-2^{21}/2^{12} = -512$; sum $= 512 - 512 = 0$.",
+   "verification": "Differentiate the answer: $\\frac{d}{dx}\\left[4\\log_{e}|x^{2}+5x-7|\\right] = \\frac{4(2x+5)}{x^{2}+5x-7}$, which equals the simplified integrand ✓ (and at $x = 1$: original $= \\frac{8+20}{1+5-7} = \\frac{28}{-1} = -28$; simplified $= \\frac{4 \\cdot 7}{-1} = -28$ ✓).",
    "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-24 Evening), Q.29"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0224-E-M-30",
-  "subjectKey": "mathematics",
-  "chapterKey": "mathematics:coordinate-geometry",
-  "type": "numerical",
-  "text": "The number of the real roots of the equation $(x + 1)^{2} + |x - 5| = \\dfrac{27}{4}$ is ________.",
-  "options": [],
-  "correctOptions": null,
-  "numericalAnswer": 2.0,
-  "numericalTolerance": 0,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-02-24 14:30",
-  "sourceShift": "Evening",
-  "sourceQuestionNumber": 30,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Evening shift, Q.30 (original PDF)",
-  "tags": [],
-  "images": [],
-  "solution": {
-   "keyConcept": "Split at the absolute value: for $x \\leq 5$, $|x-5| = 5-x$ and the equation becomes a quadratic in $x+1$; for $x \\geq 5$ it becomes $4x^2 + 12x - 43 = 0$, whose roots fall outside $[5, \\infty)$.",
-   "formulas": [
-    "|x-5| = 5 - x \\ (x \\leq 5), \\quad |x-5| = x - 5 \\ (x \\geq 5)",
-    "(x+1)^{2} - (x+1) - \\tfrac{3}{4} = 0 \\iff 4x^{2} + 4x - 3 = 0"
-   ],
-   "body": "Step 1 — Case I: $x \\leq 5$, so $|x-5| = 5 - x$:\n$$(x+1)^{2} + 5 - x = \\frac{27}{4}$$\nMultiply by 4: $4(x+1)^{2} + 20 - 4x = 27$. Setting $u = x+1$ (so $-4x = -4u + 4$):\n$$4u^{2} - 4u - 3 = 0 \\Rightarrow (2u-3)(2u+1) = 0 \\Rightarrow u = \\frac{3}{2},\\ -\\frac{1}{2}$$\n$$x = \\frac{1}{2},\\ -\\frac{3}{2}$$\nBoth values satisfy $x \\leq 5$, so both are valid: 2 roots.\n\nStep 2 — Case II: $x \\geq 5$, so $|x-5| = x - 5$:\n$$(x+1)^{2} + x - 5 = \\frac{27}{4} \\Rightarrow 4x^{2} + 12x - 43 = 0$$\n$$x = \\frac{-12 \\pm \\sqrt{144 + 688}}{8} = \\frac{-12 \\pm \\sqrt{832}}{8} \\approx \\frac{-12 \\pm 28.8}{8}$$\nSo $x \\approx 2.1$ or $x \\approx -5.1$ — both are LESS than 5, so neither lies in the case region $x \\geq 5$: no roots here.\n\nStep 3 — Total real roots: $2 + 0 = 2$.\n\nTherefore the equation has $2$ real roots.",
-   "commonMistakes": "Forgetting to check the case condition on the roots produced (in Case II both quadratic roots violate $x \\geq 5$), or squaring the absolute value and picking up extraneous roots.",
-   "alternativeMethod": null,
-   "verification": "Check both roots in the original equation: at $x = 1/2$: $(3/2)^{2} + |−9/2| = 9/4 + 18/4 = 27/4$ ✓; at $x = −3/2$: $(−1/2)^{2} + |−13/2| = 1/4 + 26/4 = 27/4$ ✓.",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-24 Evening), Q.30"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ21-0224-E-M-23",
-  "subjectKey": "mathematics",
-  "chapterKey": "mathematics:coordinate-geometry",
-  "type": "numerical",
-  "text": "If $a + \\alpha = 1$, $b + \\beta = 2$ and $af(x) + \\alpha f\\left(\\dfrac{1}{x}\\right) = bx + \\dfrac{\\beta}{x}$, $x \\neq 0$, then the value of the expression $\\dfrac{f(x) + f\\left(\\frac{1}{x}\\right)}{x + \\frac{1}{x}}$ is _______.",
-  "options": [],
-  "correctOptions": null,
-  "numericalAnswer": 2.0,
-  "numericalTolerance": 0,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2021,
-  "sourceDate": "2021-02-24 14:30",
-  "sourceShift": "Evening",
-  "sourceQuestionNumber": 23,
-  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Evening shift, Q.23 (original PDF)",
-  "tags": [],
-  "images": [],
-  "solution": {
-   "keyConcept": "The given functional equation holds for all $x \\neq 0$; replacing $x$ by $1/x$ produces a second equation, and adding the two eliminates the individual unknowns in favour of the given sums $a + \\alpha$ and $b + \\beta$.",
-   "formulas": [
-    "af(x) + \\alpha f(1/x) = bx + \\beta/x",
-    "af(1/x) + \\alpha f(x) = b/x + \\beta x",
-    "\\frac{f(x)+f(1/x)}{x + 1/x} = \\frac{b+\\beta}{a+\\alpha}"
-   ],
-   "body": "Step 1 — Write the given equation:\n$$af(x) + \\alpha f\\left(\\frac{1}{x}\\right) = bx + \\frac{\\beta}{x} \\ldots (1)$$\n\nStep 2 — Replace $x$ by $\\frac{1}{x}$ (valid since the equation holds for all $x \\neq 0$):\n$$af\\left(\\frac{1}{x}\\right) + \\alpha f(x) = \\frac{b}{x} + \\beta x \\ldots (2)$$\n\nStep 3 — Add (1) and (2), collecting the $f$-terms on the left and the $x$-terms on the right:\n$$(a + \\alpha)f(x) + (a + \\alpha)f\\left(\\frac{1}{x}\\right) = (b + \\beta)x + (b + \\beta)\\frac{1}{x}$$\n$$(a + \\alpha)\\left[f(x) + f\\left(\\frac{1}{x}\\right)\\right] = (b + \\beta)\\left(x + \\frac{1}{x}\\right)$$\n\nStep 4 — Divide by $(a+\\alpha)\\left(x + \\frac{1}{x}\\right)$ (both non-zero: $a + \\alpha = 1$) and use the given sums:\n$$\\frac{f(x) + f\\left(\\frac{1}{x}\\right)}{x + \\frac{1}{x}} = \\frac{b + \\beta}{a + \\alpha} = \\frac{2}{1} = 2$$\n\nTherefore the value of the expression is $2$.",
-   "commonMistakes": "Trying to solve for $f$ itself (it cannot be determined uniquely), or replacing $x$ by $1/x$ only on one side of the equation.",
-   "alternativeMethod": null,
-   "verification": "Consistency check with $a = 1, \\alpha = 0, b = 2, \\beta = 0$: the equation reads $f(x) = 2x$, so $f(1/x) = 2/x$ and the ratio $= (2x + 2/x)/(x + 1/x) = 2$ for every $x$.",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2021 (2021-02-24 Evening), Q.23"
+    "Printed official solution — JEE Main 2021 (2021-02-25 Evening), Q.2"
    ],
    "isAiGenerated": false
   }
