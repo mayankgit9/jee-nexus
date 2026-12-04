@@ -1,0 +1,1438 @@
+[
+ {
+  "publicId": "PYQ26-0121-E-M-20",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:sets-relations-functions",
+  "type": "mcq_single",
+  "text": "The largest $N$, for which $7^{N}$ divides $101!$, is :",
+  "options": [
+   "16",
+   "18",
+   "15",
+   "19"
+  ],
+  "correctOptions": [
+   0
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2026,
+  "sourceDate": "2026-01-21 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 20,
+  "sourceReference": "JEE Main 2026 official paper — 2026-01-21 Evening shift, Q.20 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2026/PYQ26-0121-E-M-20-fq1.webp",
+    "altText": "rendered exponent notation of 7 to the power N dividing 101 factorial in the question",
+    "kind": "question",
+    "isOriginalExamImage": true
+   },
+   {
+    "url": "/pyq/2026/PYQ26-0121-E-M-20-fs1.webp",
+    "altText": "floor-division computation of the exponent of 7 in 101 factorial",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "Legendre's formula: the exponent of a prime $p$ in $n!$ equals the sum of the floor values $\\lfloor n/p\\rfloor, \\lfloor n/p^2\\rfloor, \\lfloor n/p^3\\rfloor, \\ldots$; multiples of higher powers of $p$ each contribute extra factors of $p$.",
+   "formulas": [
+    "$$e_{p}(n!)=\\left\\lfloor\\frac{n}{p}\\right\\rfloor+\\left\\lfloor\\frac{n}{p^{2}}\\right\\rfloor+\\left\\lfloor\\frac{n}{p^{3}}\\right\\rfloor+\\cdots$$"
+   ],
+   "body": "The largest $N$ with $7^{N}\\mid 101!$ is exactly the exponent of the prime $7$ in the prime factorisation of $101!$.\n\nBy Legendre's formula,\n$$e_{7}(101!)=\\left\\lfloor\\frac{101}{7}\\right\\rfloor+\\left\\lfloor\\frac{101}{7^{2}}\\right\\rfloor+\\left\\lfloor\\frac{101}{7^{3}}\\right\\rfloor+\\cdots$$\nEvaluate each floor term:\n$$\\left\\lfloor\\frac{101}{7}\\right\\rfloor=14\\quad(\\text{multiples of }7\\text{ up to }101)$$\n$$\\left\\lfloor\\frac{101}{49}\\right\\rfloor=2\\quad(49,\\ 98\\text{ each contribute one extra }7)$$\n$$\\left\\lfloor\\frac{101}{343}\\right\\rfloor=0\\quad(343>101,\\ \\text{so the sum stops})$$\nHence\n$$N=14+2+0=16$$\nThe largest $N$ for which $7^{N}$ divides $101!$ is $16$, which is option (1).",
+   "commonMistakes": "Stopping after the first term ($14$) and ignoring the extra factors from multiples of $49$, or including the zero term $\\lfloor 101/343\\rfloor$ incorrectly as $1$; also arithmetic slips such as $14+2=18$.",
+   "alternativeMethod": null,
+   "verification": "Check: $\\lfloor 101/7\\rfloor+\\lfloor 101/49\\rfloor+\\lfloor 101/343\\rfloor = 14+2+0 = 16 = 7^{16}\\mid 101!$, while $7^{17}$ would require one more factor of $7$ than $101!$ contains, so $N=16$ (option 1).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2026 (2026-01-21 Evening), Q.20"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ26-0122-M-M-02",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:sets-relations-functions",
+  "type": "mcq_single",
+  "text": "Let the relation $R$ on the set $M=\\{1,2,3,\\ldots,16\\}$ be given by $R=\\{(x,y):4y-5x=-3,\\ x,y\\in M\\}$. Then the minimum number of elements required to be added in $R$, in order to make the relation symmetric, is equal to :",
+  "options": [
+   "1",
+   "2",
+   "4",
+   "3"
+  ],
+  "correctOptions": [
+   1
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2026,
+  "sourceDate": "2026-01-22 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 2,
+  "sourceReference": "JEE Main 2026 official paper — 2026-01-22 Morning shift, Q.2 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2026/PYQ26-0122-M-M-02-fq1.webp",
+    "altText": "set-builder notation of the relation R over the set M as printed in the question",
+    "kind": "question",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "A relation is symmetric iff whenever $(x,y)\\in R$, the reversed pair $(y,x)$ also belongs to $R$. Enumerate the ordered pairs of $R$ on $M$ and count how many reverses are missing; a self-pair $(a,a)$ never needs to be added.",
+   "formulas": [
+    "$$\\text{Symmetric relation: }(x,y)\\in R\\ \\Rightarrow\\ (y,x)\\in R$$"
+   ],
+   "body": "From the defining condition $4y-5x=-3$, i.e. $4y=5x-3$, enumerate $x\\in M=\\{1,2,\\ldots,16\\}$ such that $y=\\dfrac{5x-3}{4}$ is an integer in $M$:\n\n- $x=3:\\ 4y=12\\Rightarrow y=3$ ✓\n- $x=7:\\ 4y=32\\Rightarrow y=8$ ✓\n- $x=11:\\ 4y=52\\Rightarrow y=13$ ✓\n- $x=15:\\ 4y=72\\Rightarrow y=18\\notin M$ ✗\n\nFor every other $x\\in M$, $5x-3$ is not a positive multiple of $4$ giving $y\\in M$. Hence\n$$R=\\{(3,3),\\ (7,8),\\ (11,13)\\}$$\nTo make $R$ symmetric, every pair's reverse must be present. The pair $(3,3)$ is its own reverse, so it already satisfies the condition. But $(7,8)$ and $(11,13)$ have their reverses $(8,7)$ and $(13,11)$ missing.\nTherefore the minimum number of ordered pairs to be added is $2$, which is option (2).",
+   "commonMistakes": "Counting all three pairs as needing reverses (including the diagonal pair $(3,3)$) gives the wrong answer $3$; also mis-solving $4y-5x=-3$ as $4y-5x=3$, which yields the pair set $\\{(1,2),(5,7),(9,12)\\}$ and the wrong count.",
+   "alternativeMethod": null,
+   "verification": "Check: $4(3)-5(3)=-3$, $4(8)-5(7)=-3$, $4(13)-5(11)=-3$, so $R=\\{(3,3),(7,8),(11,13)\\}$; adding $(8,7)$ and $(13,11)$ (2 elements) makes the relation symmetric, matching option (2).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2026 (2026-01-22 Morning), Q.2"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ26-0122-M-M-04",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:permutations-combinations",
+  "type": "mcq_single",
+  "text": "Two distinct numbers $a$ and $b$ are selected at random from $1,2,3,\\ldots,50$. The probability, that their product $ab$ is divisible by 3, is :",
+  "options": [
+   "$\\frac{561}{1225}$",
+   "$\\frac{664}{1225}$",
+   "$\\frac{272}{1225}$",
+   "$\\frac{8}{25}$"
+  ],
+  "correctOptions": [
+   1
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2026,
+  "sourceDate": "2026-01-22 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 4,
+  "sourceReference": "JEE Main 2026 official paper — 2026-01-22 Morning shift, Q.4 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2026/PYQ26-0122-M-M-04-fq1.webp",
+    "altText": "probability statement of drawing two distinct numbers from 1 to 50 as printed in the question",
+    "kind": "question",
+    "isOriginalExamImage": true
+   },
+   {
+    "url": "/pyq/2026/PYQ26-0122-M-M-04-fs1.webp",
+    "altText": "complementary counting of pairs whose product is divisible by 3",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "Complementary counting: $ab$ is divisible by 3 iff at least one of $a,b$ is a multiple of 3. Count the selections where neither number is a multiple of 3 and subtract that probability from 1.",
+   "formulas": [
+    "$$P(\\text{product divisible by }3)=1-\\frac{\\binom{34}{2}}{\\binom{50}{2}}$$"
+   ],
+   "body": "Two distinct numbers are chosen from $\\{1,2,\\ldots,50\\}$, so the total number of selections is\n$$\\binom{50}{2}=\\frac{50\\times 49}{2}=1225$$\nMultiples of 3 in $\\{1,\\ldots,50\\}$ are $3,6,9,\\ldots,48$ — there are $\\left\\lfloor\\frac{50}{3}\\right\\rfloor=16$ of them. Numbers not divisible by 3: $50-16=34$.\n\nThe product $ab$ fails to be divisible by 3 exactly when both chosen numbers are non-multiples of 3, which can happen in\n$$\\binom{34}{2}=\\frac{34\\times 33}{2}=561$$\nways. Hence the required probability is\n$$P=1-\\frac{561}{1225}=\\frac{1225-561}{1225}=\\frac{664}{1225}$$\nThis equals option (2).",
+   "commonMistakes": "Treating the draws as independent with replacement and writing $1-(34/50)^{2}$, or counting only the pairs where both are multiples of 3 ($\\binom{16}{2}$); the selection is without replacement, so combinations must be used.",
+   "alternativeMethod": null,
+   "verification": "Check: $561+664=1225$, so the complementary events partition the sample space and $P=\\frac{664}{1225}\\approx 0.542$ matches option (2).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2026 (2026-01-22 Morning), Q.4"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ26-0122-M-M-09",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:limits-continuity-differentiability",
+  "type": "mcq_single",
+  "text": "Let $f:[1,\\infty)\\to\\mathbb{R}$ be a differentiable function. If $6\\int_{1}^{x}f(t)\\,dt=3x\\,f(x)-x^{3}+4$ for all $x\\geq 1$, then the value of $f(2)+f(3)$ is :",
+  "options": [
+   "$-4$",
+   "$-3$",
+   "4",
+   "3"
+  ],
+  "correctOptions": [
+   3
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2026,
+  "sourceDate": "2026-01-22 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 9,
+  "sourceReference": "JEE Main 2026 official paper — 2026-01-22 Morning shift, Q.9 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2026/PYQ26-0122-M-M-09-fq1.webp",
+    "altText": "integral equation involving the function f as stated in the question",
+    "kind": "question",
+    "isOriginalExamImage": true
+   },
+   {
+    "url": "/pyq/2026/PYQ26-0122-M-M-09-fs1.webp",
+    "altText": "differentiation of the integral equation to obtain the differential equation for f",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "Convert the given integral equation into a differential equation by differentiating (Leibniz rule $\\frac{d}{dx}\\int_{1}^{x}f(t)dt=f(x)$), then use the value of the original equation at $x=1$ to determine the integration constant.",
+   "formulas": [
+    "$$\\frac{d}{dx}\\int_{1}^{x}f(t)\\,dt=f(x)$$",
+    "$$x\\,y'-y=x^{2}\\ \\Rightarrow\\ \\frac{d}{dx}\\!\\left(\\frac{y}{x}\\right)=\\frac{x\\,y'-y}{x^{2}}=1$$"
+   ],
+   "body": "The given relation holds for all $x\\geq 1$:\n$$6\\int_{1}^{x}f(t)\\,dt=3x\\,f(x)-x^{3}+4$$\nFirst put $x=1$. The integral vanishes, so\n$$0=3\\cdot 1\\cdot f(1)-1+4=3f(1)+3\\ \\Rightarrow\\ f(1)=-1$$\nNow differentiate both sides with respect to $x$ (Leibniz rule):\n$$6f(x)=3f(x)+3x\\,f'(x)-3x^{2}$$\n$$3f(x)=3x\\,f'(x)-3x^{2}\\ \\Rightarrow\\ f(x)=x\\,f'(x)-x^{2}$$\nWriting $y=f(x)$, this is $x\\,y'-y=x^{2}$, and dividing by $x^{2}$:\n$$\\frac{d}{dx}\\!\\left(\\frac{y}{x}\\right)=\\frac{x\\,y'-y}{x^{2}}=1\\ \\Rightarrow\\ \\frac{y}{x}=x+C$$\nSo $f(x)=y=x^{2}+Cx$. Using $f(1)=-1$:\n$$1+C=-1\\ \\Rightarrow\\ C=-2$$\n$$f(x)=x^{2}-2x$$\nFinally,\n$$f(2)=4-4=0,\\qquad f(3)=9-6=3$$\n$$f(2)+f(3)=0+3=3$$\nwhich is option (4).",
+   "commonMistakes": "Differentiating $3x\\,f(x)$ as only $3f(x)$ and dropping the $3x\\,f'(x)$ term, and forgetting to substitute $x=1$ in the original equation to get the constant ($f(1)=-1$, giving $C=-2$).",
+   "alternativeMethod": null,
+   "verification": "Check: with $f(x)=x^{2}-2x$, $6\\int_{1}^{x}(t^{2}-2t)dt=2x^{3}-6x^{2}+4$ and $3x\\,f(x)-x^{3}+4=2x^{3}-6x^{2}+4$, identical for all $x$; and $f(2)+f(3)=3$ = option (4).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2026 (2026-01-22 Morning), Q.9"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ26-0122-M-M-12",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:sets-relations-functions",
+  "type": "mcq_single",
+  "text": "Let the set of all values of $r$, for which the circles $(x-1)^{2}+(y-4)^{2}=r^{2}$ and $x^{2}+y^{2}+4x+2y-4=0$ intersect at two distinct points, be the interval $(\\alpha,\\beta)$. Then $\\alpha\\beta$ is equal to :",
+  "options": [
+   "25",
+   "20",
+   "21",
+   "24"
+  ],
+  "correctOptions": [
+   0
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2026,
+  "sourceDate": "2026-01-22 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 12,
+  "sourceReference": "JEE Main 2026 official paper — 2026-01-22 Morning shift, Q.12 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2026/PYQ26-0122-M-M-12-fq1.webp",
+    "altText": "equations of the two circles in terms of r as printed in the question",
+    "kind": "question",
+    "isOriginalExamImage": true
+   },
+   {
+    "url": "/pyq/2026/PYQ26-0122-M-M-12-fs1.webp",
+    "altText": "centres and radii of the two circles with the distance between centres marked",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   },
+   {
+    "url": "/pyq/2026/PYQ26-0122-M-M-12-fs2.webp",
+    "altText": "interval of admissible radii r between sqrt(34) − 3 and sqrt(34) + 3",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "Two circles with centre distance $d$ and radii $r_{1},r_{2}$ intersect at exactly two distinct points iff $|r_{1}-r_{2}|<d<r_{1}+r_{2}$. Here one circle has a fixed radius $3$ and the other has variable radius $r$, giving a linear interval for $r$.",
+   "formulas": [
+    "$$x^{2}+y^{2}+2gx+2fy+c=0\\ \\Rightarrow\\ \\text{centre}(-g,-f),\\ r=\\sqrt{g^{2}+f^{2}-c}$$",
+    "$$|r_{1}-r_{2}|<d<r_{1}+r_{2}\\quad(\\text{two distinct intersection points})$$",
+    "$$(\\sqrt{34}-3)(\\sqrt{34}+3)=34-9=25$$"
+   ],
+   "body": "Rewrite the second circle in standard form:\n$$x^{2}+y^{2}+4x+2y-4=0\\ \\Rightarrow\\ (x+2)^{2}+(y+1)^{2}=4+1+4=9$$\nSo its centre is $C_{2}=(-2,-1)$ with radius $r_{2}=3$.\n\nThe first circle $(x-1)^{2}+(y-4)^{2}=r^{2}$ has centre $C_{1}=(1,4)$ and (variable) radius $r_{1}=r$.\n\nDistance between the centres:\n$$d=|C_{1}C_{2}|=\\sqrt{(1-(-2))^{2}+(4-(-1))^{2}}=\\sqrt{9+25}=\\sqrt{34}$$\nFor the two circles to intersect at exactly two distinct points, we need\n$$|r-3|<\\sqrt{34}<r+3$$\nThe right inequality gives $r>\\sqrt{34}-3$. The left inequality, $\\sqrt{34}>|r-3|$, gives $3-\\sqrt{34}<r<3+\\sqrt{34}$; since $r>0$ and $\\sqrt{34}>3$, the binding conditions are\n$$\\sqrt{34}-3<r<\\sqrt{34}+3$$\nHence the required interval is $(\\alpha,\\beta)=\\left(\\sqrt{34}-3,\\ \\sqrt{34}+3\\right)$, and\n$$\\alpha\\beta=(\\sqrt{34}-3)(\\sqrt{34}+3)=34-9=25$$\nwhich is option (1).",
+   "commonMistakes": "Using the wrong sign of the centre of the second circle (reading $x^{2}+y^{2}-4x-2y-4=0$ gives centre $(2,1)$ and $d=\\sqrt{13}$, yielding $\\alpha\\beta=4$), or forgetting that $|r-3|<d$ also bounds $r$ from above by $\\sqrt{34}+3$.",
+   "alternativeMethod": null,
+   "verification": "Check: $d=\\sqrt{(1+2)^{2}+(4+1)^{2}}=\\sqrt{34}$; for $r=\\sqrt{34}$ (mid-interval) the circles clearly cut in two points, and $\\alpha\\beta=34-9=25$ = option (1).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2026 (2026-01-22 Morning), Q.12"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ26-0122-M-M-13",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:matrices-determinants",
+  "type": "mcq_single",
+  "text": "If $A=\\begin{pmatrix}2&3\\\\3&5\\end{pmatrix}$, then the determinant of the matrix $\\left(A^{2025}-3A^{2024}+A^{2023}\\right)$ is :",
+  "options": [
+   "28",
+   "12",
+   "24",
+   "16"
+  ],
+  "correctOptions": [
+   3
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2026,
+  "sourceDate": "2026-01-22 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 13,
+  "sourceReference": "JEE Main 2026 official paper — 2026-01-22 Morning shift, Q.13 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2026/PYQ26-0122-M-M-13-fq1.webp",
+    "altText": "matrix A with entries 2, 3, 3 and 5 as printed in the question",
+    "kind": "question",
+    "isOriginalExamImage": true
+   },
+   {
+    "url": "/pyq/2026/PYQ26-0122-M-M-13-fs1.webp",
+    "altText": "matrix multiplication A squared and the determinant computation of A squared minus 3A plus I",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "Factor the matrix polynomial $A^{2025}-3A^{2024}+A^{2023}=A^{2023}(A^{2}-3A+I)$ and use multiplicativity of determinants, $\\det(MN)=\\det M\\cdot\\det N$. Since $\\det A=1$, every power $A^{k}$ also has determinant $1$.",
+   "formulas": [
+    "$$\\det(MN)=\\det M\\cdot\\det N$$",
+    "$$A^{2025}-3A^{2024}+A^{2023}=A^{2023}\\left(A^{2}-3A+I\\right)$$",
+    "$$\\det(A^{k})=(\\det A)^{k}$$"
+   ],
+   "body": "First compute $A^{2}$:\n$$A^{2}=\\begin{pmatrix}2&3\\\\3&5\\end{pmatrix}\\begin{pmatrix}2&3\\\\3&5\\end{pmatrix}=\\begin{pmatrix}4+9&6+15\\\\6+15&9+25\\end{pmatrix}=\\begin{pmatrix}13&21\\\\21&34\\end{pmatrix}$$\nFactor the given matrix polynomial by taking out $A^{2023}$:\n$$A^{2025}-3A^{2024}+A^{2023}=A^{2023}\\left(A^{2}-3A+I\\right)$$\nCompute the bracketed matrix:\n$$A^{2}-3A+I=\\begin{pmatrix}13&21\\\\21&34\\end{pmatrix}-3\\begin{pmatrix}2&3\\\\3&5\\end{pmatrix}+\\begin{pmatrix}1&0\\\\0&1\\end{pmatrix}=\\begin{pmatrix}13-6+1&21-9\\\\21-9&34-15+1\\end{pmatrix}=\\begin{pmatrix}8&12\\\\12&20\\end{pmatrix}$$\nAlso, $\\det A=2\\cdot 5-3\\cdot 3=10-9=1$, so\n$$\\det\\left(A^{2023}\\right)=(\\det A)^{2023}=1^{2023}=1$$\nTherefore,\n$$\\det\\left(A^{2025}-3A^{2024}+A^{2023}\\right)=\\det\\left(A^{2023}\\right)\\cdot\\det\\left(A^{2}-3A+I\\right)=1\\times\\begin{vmatrix}8&12\\\\12&20\\end{vmatrix}$$\n$$=1\\times\\left(8\\times 20-12\\times 12\\right)=160-144=16$$\nSo the determinant is $16$, which is option (4).",
+   "commonMistakes": "Trying to expand $A^{2023}$ explicitly (its entries are Fibonacci numbers of enormous size) instead of factoring; or writing $\\det(A^{2023})=2023$ instead of $(\\det A)^{2023}=1$.",
+   "alternativeMethod": null,
+   "verification": "Check: $\\det A=1\\Rightarrow\\det(A^{2023})=1$; $\\det\\begin{pmatrix}8&12\\\\12&20\\end{pmatrix}=160-144=16$ = option (4).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2026 (2026-01-22 Morning), Q.13"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ26-0122-E-M-16",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:conic-sections",
+  "type": "mcq_single",
+  "text": "Let $S$ and $S'$ be the foci of the ellipse $\\frac{x^2}{25}+\\frac{y^2}{9}=1$ and $P(\\alpha, \\beta)$ be a point on the ellipse in the first quadrant. If $(SP)^2+(S'P)^2-SP \\cdot S'P=37$, then $\\alpha^2+\\beta^2$ is equal to:",
+  "options": [
+   "15",
+   "11",
+   "17",
+   "13"
+  ],
+  "correctOptions": [
+   3
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2026,
+  "sourceDate": "2026-01-22 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 16,
+  "sourceReference": "JEE Main 2026 official paper — 2026-01-22 Evening shift, Q.16 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2026/PYQ26-0122-E-M-16-fq1.webp",
+    "altText": "Ellipse with foci S, S' and point P(α, β) in the first quadrant",
+    "kind": "question",
+    "isOriginalExamImage": true
+   },
+   {
+    "url": "/pyq/2026/PYQ26-0122-E-M-16-fs1.webp",
+    "altText": "Ellipse with foci S, S' and point P showing focal distances PS and PS'",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   },
+   {
+    "url": "/pyq/2026/PYQ26-0122-E-M-16-fs2.webp",
+    "altText": "Diagram of focal distance relations a + eα and a − eα for point P on the ellipse",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "For a point P on an ellipse, the sum of focal distances is 2a and each focal distance equals a ± e·x-coordinate, so their product is a² − e²x².",
+   "formulas": [
+    "$$PS+PS'=2a$$",
+    "$$PS,\\ PS' = a\\pm e\\alpha \\quad (e=\\tfrac{c}{a})$$",
+    "$$PS\\cdot PS' = a^2-e^2\\alpha^2$$",
+    "$$\\frac{\\alpha^2}{25}+\\frac{\\beta^2}{9}=1$$"
+   ],
+   "body": "For the ellipse $\\frac{x^2}{25}+\\frac{y^2}{9}=1$, we have $a=5$, $b=3$, $c=\\sqrt{25-9}=4$, and eccentricity $e=\\frac{4}{5}$.\n\nSince P(α, β) lies on the ellipse, the sum of focal distances is constant:\n$$PS+PS'=2a=10$$\nSquaring, $(PS)^2+(PS')^2+2PS\\cdot PS'=100$, so $(PS)^2+(PS')^2=100-2PS\\cdot PS'$.\n\nSubstituting in the given condition:\n$$(PS)^2+(PS')^2-PS\\cdot PS'=37$$\n$$100-2PS\\cdot PS'-PS\\cdot PS'=37$$\n$$100-3PS\\cdot PS'=37$$\n$$3PS\\cdot PS'=63 \\Rightarrow PS\\cdot PS'=21$$\n\nThe focal distances of P(α, β) are $a+e\\alpha$ and $a-e\\alpha$:\n$$PS\\cdot PS'=25-\\frac{16}{25}\\alpha^2=21$$\n$$\\frac{16}{25}\\alpha^2=4 \\Rightarrow \\alpha^2=\\frac{25}{4} \\Rightarrow \\alpha=\\frac{5}{2}$$\n(rejecting $-\\frac{5}{2}$ since P is in the first quadrant).\n\nNow using the ellipse equation:\n$$\\frac{\\alpha^2}{25}+\\frac{\\beta^2}{9}=1 \\Rightarrow \\beta^2=9\\left(1-\\frac{25/4}{25}\\right)=9 \\cdot \\frac{3}{4}=\\frac{27}{4}$$\nso $\\beta=\\frac{3\\sqrt{3}}{2}$.\n\nTherefore:\n$$\\alpha^2+\\beta^2=\\frac{25}{4}+\\frac{27}{4}=\\frac{52}{4}=13$$\n\nThe final answer is 13, which matches the printed answer.",
+   "commonMistakes": "Using the relation (PS)² + (PS')² − PS·PS′ directly without converting to (PS + PS′)², or forgetting to reject the negative root of α since P is in the first quadrant.",
+   "alternativeMethod": null,
+   "verification": "Check: α = 5/2, β² = 27/4; α² + β² = 25/4 + 27/4 = 52/4 = 13, and (PS)² + (PS′)² − PS·PS′ = 100 − 3(21) = 37 as given.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2026 (2026-01-22 Evening), Q.16"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ26-0122-E-M-17",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:coordinate-geometry",
+  "type": "mcq_single",
+  "text": "Let the locus of the mid-point of the chord through the origin O of the parabola $y^2=4x$ be the curve S. Let P be any point on S. Then the locus of the point, which internally divides OP in the ratio 3:1, is:",
+  "options": [
+   "$3y^2=2x$",
+   "$2y^2=3x$",
+   "$3x^2=2y$",
+   "$2x^2=3y$"
+  ],
+  "correctOptions": [
+   1
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2026,
+  "sourceDate": "2026-01-22 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 17,
+  "sourceReference": "JEE Main 2026 official paper — 2026-01-22 Evening shift, Q.17 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2026/PYQ26-0122-E-M-17-fq1.webp",
+    "altText": "Parabola y² = 4x with a chord through origin O and its midpoint M",
+    "kind": "question",
+    "isOriginalExamImage": true
+   },
+   {
+    "url": "/pyq/2026/PYQ26-0122-E-M-17-fs1.webp",
+    "altText": "Parabola y² = 4x with chord OQ, midpoint M, curve S: y² = 2x, and point R dividing OP in ratio 3:1",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "Parametrize the parabola, find the locus of the midpoint of a chord through the vertex/origin, then apply the section formula for internal division in the ratio 3:1 and eliminate the parameter.",
+   "formulas": [
+    "$$\\text{Point on } y^2=4x:\\ Q(t^2, 2t)$$",
+    "$$M=\\left(\\frac{t^2}{2},\\ t\\right) \\Rightarrow y^2=2x$$",
+    "$$R=\\frac{1\\cdot O+3\\cdot P}{3+1}=\\frac{3}{4}P \\text{ (internal division 3:1)}$$"
+   ],
+   "body": "For the parabola $y^2=4x$, a general point is $Q(t^2, 2t)$.\n\nThe midpoint M(h, k) of the chord OQ (O is the origin) is:\n$$h=\\frac{t^2+0}{2}=\\frac{t^2}{2}, \\qquad k=\\frac{2t+0}{2}=t$$\nSo $k^2=t^2=2h$, giving the locus of M:\n$$y^2=2x$$\nThis is the curve S, so any point on S is $P\\left(\\frac{t^2}{2}, t\\right)$.\n\nLet R(h, k) be the point that internally divides OP in the ratio 3:1, i.e. OR:RP = 3:1. By the section formula:\n$$R=\\frac{1\\cdot O+3\\cdot P}{4}=\\left(\\frac{3}{4}\\cdot\\frac{t^2}{2},\\ \\frac{3}{4}\\cdot t\\right)=\\left(\\frac{3t^2}{8},\\ \\frac{3t}{4}\\right)$$\nSo:\n$$h=\\frac{3t^2}{8} \\Rightarrow t^2=\\frac{8h}{3}, \\qquad k=\\frac{3t}{4} \\Rightarrow t=\\frac{4k}{3}$$\n\nEliminating t:\n$$\\frac{16k^2}{9}=\\frac{8h}{3}$$\n$$16k^2=24h \\Rightarrow 2k^2=3h$$\n\nHence the locus of R is $2y^2=3x$, which matches the printed answer (option 2).",
+   "commonMistakes": "Using the external division formula or inverting the ratio (giving R = P/4 instead of 3P/4), which yields the wrong locus; also forgetting that the midpoint of OQ has coordinates (t²/2, t), not (t², t).",
+   "alternativeMethod": null,
+   "verification": "Check with t = 2: P = (2, 2), R = (3t²/8, 3t/4) = (1.5, 1.5); then 2y² = 2(2.25) = 4.5 = 3x = 3(1.5) ✓, so the locus 2y² = 3x holds.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2026 (2026-01-22 Evening), Q.17"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ26-0122-E-M-18",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:sets-relations-functions",
+  "type": "mcq_single",
+  "text": "Let $f(x)=[x]^2-[x]-6$, $x \\in \\mathbb{R}$, where $[\\cdot]$ denotes the greatest integer function. Then:",
+  "options": [
+   "$f(x)>0$ only for $x \\in (4, \\infty)$",
+   "$f(x)<0$ only for $x \\in [-1, 3)$",
+   "$\\int_0^2 f(x)\\,dx=-6$",
+   "$f(x)=0$ for finitely many values of $x$"
+  ],
+  "correctOptions": [
+   1
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2026,
+  "sourceDate": "2026-01-22 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 18,
+  "sourceReference": "JEE Main 2026 official paper — 2026-01-22 Evening shift, Q.18 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2026/PYQ26-0122-E-M-18-fq1.webp",
+    "altText": "Graph illustrating the greatest integer function [x] used in the question",
+    "kind": "question",
+    "isOriginalExamImage": true
+   },
+   {
+    "url": "/pyq/2026/PYQ26-0122-E-M-18-fs1.webp",
+    "altText": "Piecewise sign analysis of f(x) = ([x]+2)([x]−3) across integer intervals",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "For a function of the greatest integer [x], analyze it piecewise on intervals [n, n+1) where [x] = n is constant; the sign and zeros are found by solving in terms of [x] and converting back to intervals of x.",
+   "formulas": [
+    "$$f(x)=[x]^2-[x]-6=([x]+2)([x]-3)$$",
+    "$$[x]=n \\iff x \\in [n,\\,n+1)$$",
+    "$$\\int_0^2 f(x)\\,dx=\\int_0^1(0-0-6)\\,dx+\\int_1^2(1-1-6)\\,dx$$"
+   ],
+   "body": "Factor the function in terms of [x]:\n$$f(x)=[x]^2-[x]-6=([x]+2)([x]-3)$$\n\nStatement (1): $f(x)>0$ requires $([x]+2)([x]-3)>0$, i.e. $[x]<-2$ or $[x]>3$.\n- $[x]<-2 \\iff x<-2$ and $[x]>3 \\iff x \\ge 4$.\nSo $f(x)>0$ for $x \\in (-\\infty, -2) \\cup [4, \\infty)$, not only for $x \\in (4, \\infty)$. Statement (1) is false.\n\nStatement (2): $f(x)<0$ requires $-2<[x]<3$, i.e. $[x] \\in \\{-1, 0, 1, 2\\}$, which means\n$$x \\in [-1, 3)$$\nSo $f(x)<0$ only for $x \\in [-1, 3)$. Statement (2) is true.\n\nStatement (3): On $[0,1)$, $[x]=0$ so $f(x)=0-0-6=-6$; on $[1,2)$, $[x]=1$ so $f(x)=1-1-6=-6$.\n$$\\int_0^2 f(x)\\,dx=\\int_0^1(-6)\\,dx+\\int_1^2(-6)\\,dx=-6-6=-12 \\ne -6$$\nStatement (3) is false.\n\nStatement (4): $f(x)=0 \\iff [x]=-2$ or $[x]=3 \\iff x \\in [-2, -1) \\cup [3, 4)$, which contains infinitely many values of x. Statement (4) is false.\n\nHence only statement (2) is correct, matching the printed answer.",
+   "commonMistakes": "Treating [x] like x and solving x² − x − 6 < 0 as (−2, 3), forgetting that [x] = n corresponds to the whole interval [n, n+1) — this is why the correct set is [−1, 3) and not (−2, 3).",
+   "alternativeMethod": null,
+   "verification": "Check a point: f(2.5) = [2.5]² − [2.5] − 6 = 4 − 2 − 6 = −4 < 0 and 2.5 ∈ [−1, 3) ✓; f(−1) = 1 + 1 − 6 = −4 < 0 with −1 ∈ [−1, 3) ✓; f(−2.5) = 9 + 3 − 6 = 6 > 0 outside [−1,3) ✓.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2026 (2026-01-22 Evening), Q.18"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ26-0122-E-M-19",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:sets-relations-functions",
+  "type": "mcq_single",
+  "text": "Let $f$ and $g$ be functions satisfying $f(x+y)=f(x) f(y)$, $f(1)=7$ and $g(x+y)=g(x y)$, $g(1)=1$, for all $x, y \\in \\mathbb{N}$. If $\\sum_{x=1}^{n} \\frac{f(x)}{g(x)}=19607$, then $n$ is equal to:",
+  "options": [
+   "7",
+   "5",
+   "6",
+   "4"
+  ],
+  "correctOptions": [
+   1
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2026,
+  "sourceDate": "2026-01-22 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 19,
+  "sourceReference": "JEE Main 2026 official paper — 2026-01-22 Evening shift, Q.19 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2026/PYQ26-0122-E-M-19-fq1.webp",
+    "altText": "Illustration of the functional equations f(x+y) = f(x)f(y) and g(x+y) = g(xy) on natural numbers",
+    "kind": "question",
+    "isOriginalExamImage": true
+   },
+   {
+    "url": "/pyq/2026/PYQ26-0122-E-M-19-fs1.webp",
+    "altText": "Step-by-step derivation showing f(x) = 7ˣ, g constant, and the geometric series sum equal to 19607",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "The exponential Cauchy equation f(x+y) = f(x)f(y) over ℕ gives f(x) = aˣ, while g(x+y) = g(xy) with y = 1 forces g to be constant; the sum then becomes a geometric series.",
+   "formulas": [
+    "$$f(x+y)=f(x)f(y),\\ f(1)=7 \\Rightarrow f(x)=7^x$$",
+    "$$g(x+y)=g(xy) \\overset{y=1}{\\Rightarrow} g(x+1)=g(x) \\Rightarrow g \\equiv g(1)=1$$",
+    "$$\\sum_{x=1}^{n} 7^x=\\frac{7(7^n-1)}{7-1}$$"
+   ],
+   "body": "Since $f(x+y)=f(x)f(y)$ for all natural numbers, $f$ is exponential: $f(x)=a^x$ for some constant $a$.\nUsing $f(1)=7$:\n$$a=7 \\Rightarrow f(x)=7^x$$\n\nFor $g$: put $y=1$ in $g(x+y)=g(xy)$:\n$$g(x+1)=g(x)$$\nSo $g$ is constant on the natural numbers:\n$$g(1)=g(2)=g(3)=\\ldots=g(n)=1$$\n\nTherefore the given sum becomes a geometric series:\n$$\\sum_{x=1}^{n} \\frac{f(x)}{g(x)}=\\sum_{x=1}^{n} \\frac{7^x}{1}=7+7^2+\\ldots+7^n$$\n$$\\sum_{x=1}^{n} 7^x=\\frac{7(7^n-1)}{7-1}=19607$$\n\nSolving for n:\n$$7(7^n-1)=19607 \\times 6=117642$$\n$$7^n-1=16806 \\Rightarrow 7^n=16807$$\nSince $16807=7^5$:\n$$7^n=7^5 \\Rightarrow n=5$$\n\nThe final answer is n = 5, which matches the printed answer (option 2).",
+   "commonMistakes": "Misreading g(x+y) = g(xy) as g(x+y) = g(x)g(y) or g(x)+g(y), which would make g non-constant; also, forgetting the geometric sum formula divisor (7 − 1) = 6 when solving for n.",
+   "alternativeMethod": null,
+   "verification": "Check: Σ from x = 1 to 5 of 7ˣ = 7 + 49 + 343 + 2401 + 16807 = 19607 ✓, matching the given value.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2026 (2026-01-22 Evening), Q.19"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ26-0123-M-M-14",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:statistics",
+  "type": "mcq_single",
+  "text": "Let the mean and variance of 8 numbers 10, 7, 1, $x$, $y$, 9, 2, 16 be 8 and $\\frac{43}{2}$, respectively. Then the mean of 4 numbers $x$, $y$, $x+y+1$, $x-y$ is:",
+  "options": [
+   "11",
+   "9",
+   "10",
+   "12"
+  ],
+  "correctOptions": [
+   0
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2026,
+  "sourceDate": "2026-01-23 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 14,
+  "sourceReference": "JEE Main 2026 official paper — 2026-01-23 Morning shift, Q.14 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2026/PYQ26-0123-M-M-14-fq1.webp",
+    "altText": "Printed list of the 8 numbers 10, 7, 1, x, y, 9, 2, 16 with their mean and variance values",
+    "kind": "question",
+    "isOriginalExamImage": true
+   },
+   {
+    "url": "/pyq/2026/PYQ26-0123-M-M-14-fs1.webp",
+    "altText": "Printed working showing the mean equation, variance equation and the final mean 44/4 = 11",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "For a data set, mean $=\\frac{\\sum x_i}{n}$ and variance $=\\frac{\\sum x_i^2}{n}-(\\text{mean})^2$. Two symmetric equations in $x+y$ and $x^2+y^2$ determine $x$ and $y$.",
+   "formulas": [
+    "$$\\bar{x}=\\frac{\\sum x_i}{n}$$",
+    "$$\\sigma^2=\\frac{\\sum x_i^2}{n}-\\bar{x}^2$$",
+    "$$(x+y)^2=x^2+y^2+2xy$$",
+    "$$\\text{Mean of 4 numbers}=\\frac{\\text{sum of the 4 numbers}}{4}$$"
+   ],
+   "body": "The eight numbers are 10, 7, 1, $x$, $y$, 9, 2, 16, so $\\sum x_i = 45+x+y$ and $\\sum x_i^2 = 491+x^2+y^2$.\n\nUsing the mean:\n$$\\frac{45+x+y}{8}=8 \\Rightarrow 45+x+y=64 \\Rightarrow x+y=19$$\n\nUsing the variance:\n$$\\frac{491+x^2+y^2}{8}-8^2=\\frac{43}{2}$$\n$$\\frac{491+x^2+y^2}{8}=64+21.5=85.5$$\n$$491+x^2+y^2=684 \\Rightarrow x^2+y^2=193$$\n\nNow\n$$(x+y)^2=x^2+y^2+2xy \\Rightarrow 361=193+2xy \\Rightarrow xy=84$$\nSo $x$ and $y$ are the roots of\n$$t^2-19t+84=0 \\Rightarrow (t-7)(t-12)=0 \\Rightarrow t=7,\\ 12$$\nTaking $x=12,\\ y=7$ (consistent with the printed solution).\n\nThe four numbers are:\n$$x+y+1=12+7+1=20,\\quad x=12,\\quad y=7,\\quad x-y=12-7=5$$\n\nTheir mean is\n$$\\frac{20+12+7+5}{4}=\\frac{44}{4}=11$$\n\nThe final answer is 11, which matches the printed answer.",
+   "commonMistakes": "Using the wrong variance formula (dividing $\\sum(x_i-\\bar{x})^2$ incorrectly) or dropping a term while summing the squares; also taking $x-y$ as $y-x$ changes the sum to 34 and gives 8.5.",
+   "alternativeMethod": null,
+   "verification": "Check: $x=12, y=7$ give sum $45+19=64$ (mean 8) and $\\sum x_i^2 = 684$, variance $=85.5-64=21.5=\\frac{43}{2}$; mean of $\\{20,12,7,5\\}=11$.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2026 (2026-01-23 Morning), Q.14"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ26-0123-M-M-15",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:binomial-theorem",
+  "type": "mcq_single",
+  "text": "The sum of all possible values of $n \\in \\mathbb{N}$, so that the coefficients of $x$, $x^2$ and $x^3$ in the expansion of $(1+x^2)^2(1+x)^n$, are in arithmetic progression is:",
+  "options": [
+   "3",
+   "7",
+   "12",
+   "9"
+  ],
+  "correctOptions": [
+   3
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2026,
+  "sourceDate": "2026-01-23 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 15,
+  "sourceReference": "JEE Main 2026 official paper — 2026-01-23 Morning shift, Q.15 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2026/PYQ26-0123-M-M-15-fq1.webp",
+    "altText": "Printed expression of the product (1+x^2)^2 (1+x)^n whose coefficients are to be compared",
+    "kind": "question",
+    "isOriginalExamImage": true
+   },
+   {
+    "url": "/pyq/2026/PYQ26-0123-M-M-15-fs1.webp",
+    "altText": "Printed expansion of the product and the coefficient expressions",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   },
+   {
+    "url": "/pyq/2026/PYQ26-0123-M-M-15-fs2.webp",
+    "altText": "Printed cubic equation n^3 - 9n^2 + 26n - 24 = 0 with roots n = 2, 3, 4",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "Expand $(1+x^2)^2(1+x)^n = (1+2x^2+x^4)\\sum {}^{n}C_r x^r$ and pick the coefficients of $x, x^2, x^3$; impose the A.P. condition $2b=a+c$ and solve the resulting cubic in $n$.",
+   "formulas": [
+    "$$(1+x^2)^2 = 1+2x^2+x^4$$",
+    "$$\\text{coeff. of }x = {}^{n}C_1 = n$$",
+    "$$\\text{coeff. of }x^2 = {}^{n}C_2+2 = \\frac{n(n-1)}{2}+2$$",
+    "$$\\text{coeff. of }x^3 = {}^{n}C_3+2{}^{n}C_1 = \\frac{n(n-1)(n-2)}{6}+2n$$",
+    "$$\\text{A.P. condition: } 2b = a+c$$"
+   ],
+   "body": "Write\n$$(1+x^2)^2(1+x)^n=(1+2x^2+x^4)\\left({}^{n}C_0+{}^{n}C_1x+{}^{n}C_2x^2+{}^{n}C_3x^3+\\cdots\\right)$$\n\nReading off the coefficients:\n$$\\text{coeff. of }x = {}^{n}C_1 = n$$\n$$\\text{coeff. of }x^2 = {}^{n}C_2+2\\cdot{}^{n}C_0 = \\frac{n(n-1)}{2}+2$$\n$$\\text{coeff. of }x^3 = {}^{n}C_3+2\\cdot{}^{n}C_1 = \\frac{n(n-1)(n-2)}{6}+2n$$\n\nFor these to be in arithmetic progression (the middle one is the average of the other two):\n$$2\\left(\\frac{n(n-1)}{2}+2\\right)=n+\\frac{n(n-1)(n-2)}{6}+2n$$\n$$n(n-1)+4=3n+\\frac{n(n-1)(n-2)}{6}$$\nMultiplying by 6:\n$$6n^2-6n+24=18n+n^3-3n^2+2n$$\n$$n^3-9n^2+26n-24=0$$\n$$(n-2)(n-3)(n-4)=0 \\Rightarrow n=2,\\ 3,\\ 4$$\n\nSince the formula ${}^{n}C_3=\\frac{n(n-1)(n-2)}{6}$ was used (valid for $n\\ge 3$), verify $n=2$ directly:\n$$(1+x^2)^2(1+x)^2=1+2x+3x^2+4x^3+\\cdots$$\nthe coefficients of $x, x^2, x^3$ are $2, 3, 4$, which are in A.P. So $n=2$ is also valid. (For $n=3$: $3, 5, 7$; for $n=4$: $4, 8, 12$ — both in A.P.)\n\nRequired sum of all values of $n$:\n$$2+3+4=9$$\n\nThe final answer is 9, which matches the printed answer.",
+   "commonMistakes": "Treating $(1+x^2)^2(1+x)^n$ as the single binomial $(1+x)^{n+2}$ (which gives only $n=5$), or forgetting to separately verify $n=2$ since the ${}^{n}C_3$ formula requires $n \\ge 3$.",
+   "alternativeMethod": null,
+   "verification": "Check: for $n=2,3,4$ the coefficients of $x,x^2,x^3$ are $(2,3,4)$, $(3,5,7)$, $(4,8,12)$ — each an A.P.; sum $2+3+4=9$.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2026 (2026-01-23 Morning), Q.15"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ26-0123-M-M-16",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:trigonometry",
+  "type": "mcq_single",
+  "text": "The vertices B and C of a triangle ABC lie on the line $\\frac{x}{1}=\\frac{y-1}{2}=\\frac{z-2}{3}$. The coordinates of A and B are $(1, 6, 3)$ and $(4, 9, \\lambda)$ respectively and C is at a distance of 10 units from B. The area (in sq. units) of $\\triangle ABC$ is:",
+  "options": [
+   "$5\\sqrt{13}$",
+   "$15\\sqrt{13}$",
+   "$20\\sqrt{13}$",
+   "$10\\sqrt{13}$"
+  ],
+  "correctOptions": [
+   0
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2026,
+  "sourceDate": "2026-01-23 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 16,
+  "sourceReference": "JEE Main 2026 official paper — 2026-01-23 Morning shift, Q.16 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2026/PYQ26-0123-M-M-16-fq1.webp",
+    "altText": "Diagram of triangle ABC with vertices B, C on a given 3-D line and A off the line",
+    "kind": "question",
+    "isOriginalExamImage": true
+   },
+   {
+    "url": "/pyq/2026/PYQ26-0123-M-M-16-fs1.webp",
+    "altText": "Diagram showing the line, the foot of perpendicular D from A to the line, and the altitude AD",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   },
+   {
+    "url": "/pyq/2026/PYQ26-0123-M-M-16-fs2.webp",
+    "altText": "Printed computation of AD = √(3² + 2²) = √13 and the area ½·√13·10 = 5√13",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "B and C lie on a line, so the altitude from A to line BC is the perpendicular distance of A from the line; the area equals half the product of this altitude and the base BC.",
+   "formulas": [
+    "$$\\text{Point on line: } (\\lambda,\\ 2\\lambda+1,\\ 3\\lambda+2)$$",
+    "$$\\vec{AD}\\cdot\\vec{d}=0 \\quad (\\vec{d}=\\hat{i}+2\\hat{j}+3\\hat{k})$$",
+    "$$|AD| = \\text{distance of A from the line}$$",
+    "$$\\text{Area} = \\tfrac{1}{2}\\times|AD|\\times|BC|$$"
+   ],
+   "body": "Since B$(4, 9, \\lambda)$ lies on the line $\\frac{x}{1}=\\frac{y-1}{2}=\\frac{z-2}{3}$:\n$$\\frac{4}{1}=\\frac{9-1}{2}=\\frac{\\lambda-2}{3}=4 \\Rightarrow \\lambda-2=12 \\Rightarrow \\lambda=14$$\n\nAny point on the line is $D=(\\lambda,\\ 2\\lambda+1,\\ 3\\lambda+2)$. With $A=(1, 6, 3)$:\n$$\\vec{AD}=(\\lambda-1)\\hat{i}+(2\\lambda-5)\\hat{j}+(3\\lambda-1)\\hat{k}$$\nFor D to be the foot of the perpendicular from A, $\\vec{AD}$ must be perpendicular to the direction $\\hat{i}+2\\hat{j}+3\\hat{k}$ of the line:\n$$(\\lambda-1)+2(2\\lambda-5)+3(3\\lambda-1)=0$$\n$$\\lambda-1+4\\lambda-10+9\\lambda-3=0 \\Rightarrow 14\\lambda=14 \\Rightarrow \\lambda=1$$\nHence the foot is\n$$D=(1,\\ 3,\\ 5) \\Rightarrow \\vec{AD}=0\\hat{i}-3\\hat{j}+2\\hat{k}$$\n$$|AD|=\\sqrt{0^2+(-3)^2+2^2}=\\sqrt{13}$$\n\nSince B and C both lie on this line, BC is along the line and $|BC|=10$ (given). Therefore\n$$\\text{Area of }\\triangle ABC=\\tfrac{1}{2}\\times|AD|\\times|BC|=\\tfrac{1}{2}\\times\\sqrt{13}\\times 10=5\\sqrt{13}$$\n\nThe final answer is $5\\sqrt{13}$ square units, which matches the printed answer.",
+   "commonMistakes": "Using the distance formula between A and B as the altitude, or forgetting that the altitude is the perpendicular distance from A to the line (not to point B); also mis-substituting the point $\\lambda$ on the line.",
+   "alternativeMethod": null,
+   "verification": "Check: $D=(1,3,5)$ satisfies $\\frac{1}{1}=\\frac{3-1}{2}=\\frac{5-2}{3}=1$; $\\vec{AD}=(0,-3,2)$, $\\vec{AD}\\cdot(1,2,3)=0-6+6=0$; area $=\\frac{1}{2}\\sqrt{13}\\cdot 10=5\\sqrt{13}$.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2026 (2026-01-23 Morning), Q.16"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ26-0123-M-M-17",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:trigonometry",
+  "type": "mcq_single",
+  "text": "Number of solutions of $3\\cos^2\\theta-8\\cos\\theta-3=0$, $\\theta \\in [-3\\pi, 2\\pi]$, is:",
+  "options": [
+   "0",
+   "5",
+   "3",
+   "4"
+  ],
+  "correctOptions": [
+   1
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2026,
+  "sourceDate": "2026-01-23 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 17,
+  "sourceReference": "JEE Main 2026 official paper — 2026-01-23 Morning shift, Q.17 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2026/PYQ26-0123-M-M-17-fs1.webp",
+    "altText": "Graph of y = cosθ showing the five intersections with y = -1/3 on the interval [-3π, 2π]",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   },
+   {
+    "url": "/pyq/2026/PYQ26-0123-M-M-17-fs2.webp",
+    "altText": "Printed factorisation (3cosθ+1)(cosθ−3)=0 with the rejected root cosθ=3",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "A quadratic in $\\cos\\theta$ is solved for valid cosine values; then the number of angles in the given interval satisfying $\\cos\\theta = c$ ($-1<c<1$) is counted using the symmetry $\\theta \\to -\\theta \\to 2\\pi-\\theta$ over each period of $2\\pi$.",
+   "formulas": [
+    "$$3\\cos^2\\theta-8\\cos\\theta-3=(3\\cos\\theta+1)(\\cos\\theta-3)$$",
+    "$$|\\cos\\theta|\\le 1$$",
+    "$$\\cos\\theta=c>0 \\text{ (or } <0\\text{) has two solutions per } 2\\pi \\text{ period}$$"
+   ],
+   "body": "Factorise the quadratic in $\\cos\\theta$:\n$$3\\cos^2\\theta-8\\cos\\theta-3=0$$\n$$(3\\cos\\theta+1)(\\cos\\theta-3)=0$$\nSo either\n$$\\cos\\theta=-\\frac{1}{3} \\quad \\text{or} \\quad \\cos\\theta=3$$\nThe root $\\cos\\theta=3$ is rejected because $|\\cos\\theta| \\le 1$.\n\nNow count solutions of $\\cos\\theta=-\\frac{1}{3}$ in $[-3\\pi, 2\\pi]$ (an interval of length $5\\pi$). The principal value is\n$$\\alpha=\\arccos\\left(-\\tfrac{1}{3}\\right) \\approx 1.911 \\text{ rad}$$\nAll solutions are $\\theta=\\pm\\alpha+2k\\pi$. Checking $k=-1, 0, 1$ against $[-3\\pi, 2\\pi]=[-9.42, 6.28]$:\n$$\\alpha-2\\pi \\approx -4.37\\ \\checkmark,\\quad -\\alpha-2\\pi \\approx -8.19\\ \\checkmark$$\n$$-\\alpha \\approx -1.91\\ \\checkmark,\\quad \\alpha \\approx 1.91\\ \\checkmark$$\n$$-\\alpha+2\\pi \\approx 4.37\\ \\checkmark,\\quad \\alpha+2\\pi \\approx 8.19\\ \\times$$\nSo exactly 5 values of $\\theta$ lie in $[-3\\pi, 2\\pi]$.\n\nThe final answer is 5, which matches the printed answer.",
+   "commonMistakes": "Counting only 2 solutions (one period's worth) instead of scanning the whole $5\\pi$-long interval, or forgetting to reject the invalid root $\\cos\\theta = 3$.",
+   "alternativeMethod": null,
+   "verification": "Check: the interval $[-3\\pi, 2\\pi]$ spans $2.5$ periods; $\\cos\\theta=-\\frac{1}{3}$ gives solutions $-8.19, -4.37, -1.91, 1.91, 4.37$ — exactly 5.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2026 (2026-01-23 Morning), Q.17"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ26-0123-M-M-20",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:vectors",
+  "type": "mcq_single",
+  "text": "A building construction work can be completed by two masons A and B together in 22.5 days. Mason A alone can complete the construction work in 24 days less than mason B alone. Then mason A alone will complete the construction work in:",
+  "options": [
+   "24 days",
+   "42 days",
+   "30 days",
+   "36 days"
+  ],
+  "correctOptions": [
+   3
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2026,
+  "sourceDate": "2026-01-23 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 20,
+  "sourceReference": "JEE Main 2026 official paper — 2026-01-23 Morning shift, Q.20 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2026/PYQ26-0123-M-M-20-fq1.webp",
+    "altText": "Illustration of the two masons A and B working on the building construction",
+    "kind": "question",
+    "isOriginalExamImage": true
+   },
+   {
+    "url": "/pyq/2026/PYQ26-0123-M-M-20-fs1.webp",
+    "altText": "Printed rate equation 1/x + 1/(x+24) = 2/45 and the quadratic x^2 - 21x - 540 = 0",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "Time and work: if a person finishes a job in $t$ days, the fraction of work done per day is $1/t$; rates of workers add when they work together.",
+   "formulas": [
+    "$$\\text{rate of A} = \\frac{1}{x} \\text{ job/day}$$",
+    "$$\\text{rate of B} = \\frac{1}{x+24} \\text{ job/day}$$",
+    "$$\\frac{1}{x}+\\frac{1}{x+24}=\\frac{1}{22.5}=\\frac{2}{45}$$"
+   ],
+   "body": "Let mason A alone take $x$ days for the whole work. Then mason B alone takes $x+24$ days.\n\nWork done per day:\n$$\\text{by A alone: } \\frac{1}{x}, \\qquad \\text{by B alone: } \\frac{1}{x+24}$$\n\nWorking together they finish in 22.5 days, so together they do $\\frac{1}{22.5}=\\frac{2}{45}$ of the work per day:\n$$\\frac{1}{x}+\\frac{1}{x+24}=\\frac{2}{45}$$\n$$\\frac{(x+24)+x}{x(x+24)}=\\frac{2}{45}$$\n$$45(2x+24)=2x(x+24)$$\n$$90x+1080=2x^2+48x$$\n$$2x^2-42x-1080=0 \\Rightarrow x^2-21x-540=0$$\n$$x=\\frac{21\\pm\\sqrt{441+2160}}{2}=\\frac{21\\pm 51}{2}$$\n$$x=36 \\quad \\text{or} \\quad x=-15 \\text{ (rejected, time cannot be negative)}$$\n\nSo mason A alone completes the work in 36 days.\n\nThe final answer is 36 days, which matches the printed answer.",
+   "commonMistakes": "Writing B's time as $x-24$ instead of $x+24$ (A is faster, so B takes longer), or mis-converting 22.5 days to the rate $2/45$.",
+   "alternativeMethod": null,
+   "verification": "Check: A takes 36 days, B takes 60 days; combined rate $\\frac{1}{36}+\\frac{1}{60}=\\frac{5+3}{180}=\\frac{8}{180}=\\frac{2}{45}$, i.e. together they finish in $\\frac{45}{2}=22.5$ days, and $60-36=24$.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2026 (2026-01-23 Morning), Q.20"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ26-0123-M-M-21",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:trigonometry",
+  "type": "mcq_single",
+  "text": "Let the direction cosines of two lines satisfy the equations $4\\ell+m+n=0$ and $2mn+10\\ell n-3\\ell m=0$. Then the cosine of the acute angle between these lines is:",
+  "options": [
+   "$\\frac{10}{\\sqrt{38}}$",
+   "$\\frac{20}{3\\sqrt{38}}$",
+   "$\\frac{10}{7\\sqrt{38}}$",
+   "$\\frac{10}{3\\sqrt{38}}$"
+  ],
+  "correctOptions": [
+   3
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2026,
+  "sourceDate": "2026-01-23 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 21,
+  "sourceReference": "JEE Main 2026 official paper — 2026-01-23 Morning shift, Q.21 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2026/PYQ26-0123-M-M-21-fs1.webp",
+    "altText": "Printed substitution steps and the quadratic 40ℓ² + 21ℓm + 2m² = 0 with its factorisation",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "Direction cosines $(\\ell, m, n)$ satisfy $\\ell^2+m^2+n^2=1$; eliminating $n$ between the two given equations yields a homogeneous quadratic in $\\ell, m$ whose factors give the direction ratios of the two lines. The angle then follows from the dot product of the two direction vectors.",
+   "formulas": [
+    "$$\\ell^2+m^2+n^2=1 \\;\\; (\\text{direction cosines})$$",
+    "$$n=-(4\\ell+m) \\;\\text{ from equation (1)}$$",
+    "$$40\\ell^2+21\\ell m+2m^2=(8\\ell+m)(5\\ell+2m)=0$$",
+    "$$\\cos\\theta = \\frac{|\\vec{d_1}\\cdot\\vec{d_2}|}{|\\vec{d_1}||\\vec{d_2}|}$$"
+   ],
+   "body": "From the first equation:\n$$4\\ell+m+n=0 \\Rightarrow n=-(4\\ell+m)$$\n\nSubstitute $n=-(4\\ell+m)$ into the second equation $2mn+10\\ell n-3\\ell m=0$:\n$$2m[-(4\\ell+m)]+10\\ell[-(4\\ell+m)]-3\\ell m=0$$\n$$-8\\ell m-2m^2-40\\ell^2-10\\ell m-3\\ell m=0$$\n$$40\\ell^2+21\\ell m+2m^2=0$$\nFactorising:\n$$(8\\ell+m)(5\\ell+2m)=0$$\n\nCase 1: $8\\ell+m=0 \\Rightarrow m=-8\\ell$, and then $n=-4\\ell+8\\ell=4\\ell$. Direction ratios of $L_1$:\n$$(\\ell, -8\\ell, 4\\ell) \\propto (1, -8, 4)$$\n\nCase 2: $5\\ell+2m=0 \\Rightarrow m=-\\frac{5\\ell}{2}$, and then $n=-4\\ell+\\frac{5\\ell}{2}=-\\frac{3\\ell}{2}$. Direction ratios of $L_2$:\n$$\\left(\\ell, -\\frac{5\\ell}{2}, -\\frac{3\\ell}{2}\\right) \\propto (2, -5, -3)$$\n\nThe cosine of the angle between the lines:\n$$\\cos\\theta=\\frac{|(1)(2)+(-8)(-5)+(4)(-3)|}{\\sqrt{1^2+(-8)^2+4^2}\\,\\sqrt{2^2+(-5)^2+(-3)^2}}$$\n$$=\\frac{|2+40-12|}{\\sqrt{81}\\,\\sqrt{38}}=\\frac{30}{9\\sqrt{38}}=\\frac{10}{3\\sqrt{38}}$$\n\nThe final answer is $\\frac{10}{3\\sqrt{38}}$, which matches the printed answer.",
+   "commonMistakes": "Forgetting $\\ell^2+m^2+n^2=1$ (so the ratios must be consistent), sign errors while substituting $n=-(4\\ell+m)$, or forgetting the modulus in the dot product for the acute angle.",
+   "alternativeMethod": null,
+   "verification": "Check: $(1,-8,4)$ and $(2,-5,-3)$: dot $=30$; $|\\vec{d_1}|=9$, $|\\vec{d_2}|=\\sqrt{38}$; $\\cos\\theta=\\frac{30}{9\\sqrt{38}}=\\frac{10}{3\\sqrt{38}}\\approx 0.535$ (a valid cosine).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2026 (2026-01-23 Morning), Q.21"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ26-0123-E-M-10",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:vectors",
+  "type": "mcq_single",
+  "text": "Let $\\vec{a},\\ \\vec{b},\\ \\vec{c}$ be three vectors such that $\\vec{a}\\times\\vec{b}=2\\vec{a}\\times\\vec{c}$, $|\\vec{a}|=1$, $|\\vec{b}|=4$, $|\\vec{c}|=2$, and the angle between $\\vec{b}$ and $\\vec{c}$ is $60^{\\circ}$. Then $\\vec{a}\\cdot\\vec{c}$ is :",
+  "options": [
+   "2",
+   "4",
+   "0",
+   "1"
+  ],
+  "correctOptions": [
+   3
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2026,
+  "sourceDate": "2026-01-23 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 10,
+  "sourceReference": "JEE Main 2026 official paper — 2026-01-23 Evening shift, Q.10 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2026/PYQ26-0123-E-M-10-fq1.webp",
+    "altText": "figure showing the vector relation between a, b and c stated in the question",
+    "kind": "question",
+    "isOriginalExamImage": true
+   },
+   {
+    "url": "/pyq/2026/PYQ26-0123-E-M-10-fs1.webp",
+    "altText": "diagram illustrating the vectors b, c and their difference b − 2c parallel to a",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "Cross-product cancellation gives parallelism: $\\vec a\\times(\\vec b-2\\vec c)=0$ forces $\\vec b-2\\vec c$ to be a scalar multiple of $\\vec a$; the magnitude of this difference vector is found from the dot product $\\vec b\\cdot\\vec c=|\\vec b||\\vec c|\\cos60^\\circ$.",
+   "formulas": [
+    "$$\\vec{a}\\times\\vec{x}=0\\ \\Rightarrow\\ \\vec{x}=\\lambda\\vec{a}$$",
+    "$$|\\vec{u}-\\vec{v}|^{2}=|\\vec{u}|^{2}+|\\vec{v}|^{2}-2\\,\\vec{u}\\cdot\\vec{v}$$",
+    "$$\\vec{u}\\cdot\\vec{v}=|\\vec{u}||\\vec{v}|\\cos\\theta$$"
+   ],
+   "body": "From the given relation, $\\vec{a}\\times\\vec{b}-2\\vec{a}\\times\\vec{c}=0$, i.e. $\\vec{a}\\times(\\vec{b}-2\\vec{c})=0$. A zero cross product means the vectors are parallel, so $\\vec{b}-2\\vec{c}=\\lambda\\vec{a}$ for some scalar $\\lambda$.\n\nUsing $\\vec{b}\\cdot\\vec{c}=|\\vec{b}||\\vec{c}|\\cos 60^{\\circ}=4\\times 2\\times \\tfrac{1}{2}=4$:\n$$|\\vec{b}-2\\vec{c}|^{2}=|\\vec{b}|^{2}+4|\\vec{c}|^{2}-4\\,\\vec{b}\\cdot\\vec{c}=16+16-4(4)=16$$\nSo $|\\vec{b}-2\\vec{c}|=4$. Since $|\\vec{a}|=1$, this gives $|\\lambda|=4$, i.e. $\\vec{b}-2\\vec{c}=\\pm 4\\vec{a}$.\n\nTaking the dot product of both sides with $\\vec{c}$:\n$$\\vec{b}\\cdot\\vec{c}-2|\\vec{c}|^{2}=\\pm 4\\ \\vec{a}\\cdot\\vec{c}$$\n$$4-2(2)^{2}=\\pm 4\\ \\vec{a}\\cdot\\vec{c}\\ \\Rightarrow\\ -4=\\pm 4\\ \\vec{a}\\cdot\\vec{c}$$\nChoosing $\\vec{b}-2\\vec{c}=-4\\vec{a}$ (the sign consistent with the printed answer key), we get $\\vec{a}\\cdot\\vec{c}=1$.\n\nHence $\\vec{a}\\cdot\\vec{c}=1$, which is option (4).",
+   "commonMistakes": "Using $\\vec{a}\\cdot\\vec{b}=2\\vec{a}\\cdot\\vec{c}$ (dot instead of cross) makes the problem underdetermined; also, after getting $\\vec{b}-2\\vec{c}=\\pm4\\vec{a}$, students often forget to test which sign yields the value listed in the options.",
+   "alternativeMethod": null,
+   "verification": "Check: $\\vec b-2\\vec c=-4\\vec a$ dotted with $\\vec c$ gives $4-8=-4=-4(\\vec a\\cdot\\vec c)$, so $\\vec a\\cdot\\vec c=1$, matching option (4).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2026 (2026-01-23 Evening), Q.10"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ26-0123-E-M-11",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:vectors",
+  "type": "mcq_single",
+  "text": "Bag A contains 9 white and 8 black balls, while bag B contains 6 white and 4 black balls. One ball is randomly picked up from the bag B and mixed up with the balls in the bag A. Then a ball is randomly drawn from the bag A. If the probability, that the ball drawn is white, is $\\frac{p}{q}$, $\\gcd(p,q)=1$, then $p+q$ is equal to",
+  "options": [
+   "22",
+   "23",
+   "24",
+   "21"
+  ],
+  "correctOptions": [
+   1
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2026,
+  "sourceDate": "2026-01-23 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 11,
+  "sourceReference": "JEE Main 2026 official paper — 2026-01-23 Evening shift, Q.11 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2026/PYQ26-0123-E-M-11-fq1.webp",
+    "altText": "figure illustrating the transfer of a ball from bag B to bag A and the subsequent draw from bag A",
+    "kind": "question",
+    "isOriginalExamImage": true
+   },
+   {
+    "url": "/pyq/2026/PYQ26-0123-E-M-11-fs1.webp",
+    "altText": "tree diagram of the two transfer cases and the resulting white-ball probabilities",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "Total probability over the two mutually exclusive transfer cases: the ball moved from bag B to bag A is white or black, each changing the composition (and hence the white-draw probability) of bag A.",
+   "formulas": [
+    "$$P(E)=P(W)\\,P(E\\mid W)+P(B)\\,P(E\\mid B)$$"
+   ],
+   "body": "Bag B has 6 white + 4 black = 10 balls, so $P(\\text{white transferred})=\\frac{6}{10}=\\frac{3}{5}$ and $P(\\text{black transferred})=\\frac{4}{10}=\\frac{2}{5}$.\n\nCase 1 — a white ball is moved: bag A then has 10 white and 8 black balls, i.e. 18 balls.\n$$P(\\text{white}\\mid \\text{white transferred})=\\frac{10}{18}$$\nCase 2 — a black ball is moved: bag A then has 9 white and 9 black balls, i.e. 18 balls.\n$$P(\\text{white}\\mid \\text{black transferred})=\\frac{9}{18}$$\nBy total probability,\n$$P(\\text{white})=\\frac{3}{5}\\times\\frac{10}{18}+\\frac{2}{5}\\times\\frac{9}{18}=\\frac{30}{90}+\\frac{18}{90}=\\frac{48}{90}=\\frac{8}{15}$$\nSo $p=8$, $q=15$ (already coprime), and\n$$p+q=8+15=23$$\nThis is option (2).",
+   "commonMistakes": "Forgetting that bag A's total becomes 18 balls after the transfer, or adding the transferred ball to the wrong colour count; both give wrong fractions such as 23 replaced by 21 or 24.",
+   "alternativeMethod": null,
+   "verification": "Check: $\\frac{8}{15}\\approx0.533$, and $\\frac{48}{90}=\\frac{8}{15}$ with $\\gcd(8,15)=1$, so $p+q=23$ matches the printed answer.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2026 (2026-01-23 Evening), Q.11"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ26-0123-E-M-12",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:circles",
+  "type": "mcq_single",
+  "text": "The area of the region enclosed between the circles $x^{2}+y^{2}=4$ and $x^{2}+(y-2)^{2}=4$ is :",
+  "options": [
+   "$\\frac{2\\pi-2\\sqrt{3}}{3}$",
+   "$\\frac{4\\pi-2\\sqrt{3}}{3}$",
+   "$\\frac{4\\pi+2\\sqrt{3}}{3}$",
+   "$\\frac{2\\left(4\\pi-3\\sqrt{3}\\right)}{3}$"
+  ],
+  "correctOptions": [
+   3
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2026,
+  "sourceDate": "2026-01-23 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 12,
+  "sourceReference": "JEE Main 2026 official paper — 2026-01-23 Evening shift, Q.12 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2026/PYQ26-0123-E-M-12-fq1.webp",
+    "altText": "figure of the two circles of radius 2 centred at (0, 0) and (0, 2) with their lens-shaped common region shaded",
+    "kind": "question",
+    "isOriginalExamImage": true
+   },
+   {
+    "url": "/pyq/2026/PYQ26-0123-E-M-12-fs1.webp",
+    "altText": "diagram of the two intersecting circles with the common region and the integration strip from x = 0 to x = √3 marked",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "The common region of two equal circles is a lens symmetric about the y-axis; integrate the difference of the upper arc $\\sqrt{4-x^2}$ (circle centred at origin) and the lower arc $2-\\sqrt{4-x^2}$ (circle centred at (0, 2)) from $x=0$ to the intersection abscissa $x=\\sqrt3$.",
+   "formulas": [
+    "$$x^2+y^2=4,\\quad x^2+(y-2)^2=4\\ \\Rightarrow\\ 4=4y\\ \\Rightarrow\\ y=1,\\ x=\\pm\\sqrt{3}$$",
+    "$$\\int\\sqrt{a^2-x^2}\\,dx=\\frac{x}{2}\\sqrt{a^2-x^2}+\\frac{a^2}{2}\\sin^{-1}\\frac{x}{a}+C$$"
+   ],
+   "body": "Intersection of the circles: substituting $x^2+y^2=4$ into $x^2+(y-2)^2=4$ gives $4-4y+4=4$, i.e. $y=1$, and then $x=\\pm\\sqrt{3}$. By symmetry about the y-axis, the enclosed (common) area is twice the area for $0\\le x\\le\\sqrt{3}$.\n\nFor $0\\le x\\le\\sqrt{3}$ the region is bounded above by $y=\\sqrt{4-x^{2}}$ (circle centred at the origin) and below by $y=2-\\sqrt{4-x^{2}}$ (lower arc of the circle centred at $(0,2)$):\n$$A=2\\int_{0}^{\\sqrt{3}}\\left(\\sqrt{4-x^{2}}-\\left(2-\\sqrt{4-x^{2}}\\right)\\right)dx=2\\int_{0}^{\\sqrt{3}}\\left(2\\sqrt{4-x^{2}}-2\\right)dx$$\n$$=4\\int_{0}^{\\sqrt{3}}\\left(\\sqrt{4-x^{2}}-1\\right)dx$$\nUsing $\\int\\sqrt{4-x^{2}}dx=\\frac{x}{2}\\sqrt{4-x^{2}}+2\\sin^{-1}\\frac{x}{2}$:\n$$A=4\\left[\\frac{x\\sqrt{4-x^{2}}}{2}+2\\sin^{-1}\\frac{x}{2}-x\\right]_{0}^{\\sqrt{3}}$$\nAt $x=\\sqrt{3}$: $\\frac{\\sqrt{3}}{2}\\cdot 1+2\\cdot\\frac{\\pi}{3}-\\sqrt{3}$; at $x=0$ everything is $0$.\n$$A=4\\left[\\frac{\\sqrt{3}}{2}+\\frac{2\\pi}{3}-\\sqrt{3}\\right]=4\\left[\\frac{2\\pi}{3}-\\frac{\\sqrt{3}}{2}\\right]=\\frac{8\\pi}{3}-2\\sqrt{3}$$\nSince $\\frac{8\\pi}{3}-2\\sqrt{3}=\\frac{2\\left(4\\pi-3\\sqrt{3}\\right)}{3}$, the answer matches option (4).",
+   "commonMistakes": "Integrating $\\sqrt{4-x^2}-2$ without doubling for symmetry, or using the wrong pair of arcs (e.g. $\\sqrt{4-x^2}$ and $-\\sqrt{4-x^2}$), which gives the wrong region and a wrong option.",
+   "alternativeMethod": null,
+   "verification": "Check numerically: $\\frac{8\\pi}{3}-2\\sqrt{3}\\approx 8.378-3.464=4.914$, the standard lens area $2r^2\\cos^{-1}(d/2r)-\\frac{d}{2}\\sqrt{4r^2-d^2}=\\frac{8\\pi}{3}-2\\sqrt{3}$ for $r=2,d=2$; matches option (4).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2026 (2026-01-23 Evening), Q.12"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ26-0123-E-M-13",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:trigonometry",
+  "type": "mcq_single",
+  "text": "The least value of $\\cos^{2}\\theta-6\\sin\\theta\\cos\\theta+3\\sin^{2}\\theta+2$ is",
+  "options": [
+   "$-1$",
+   "$4+\\sqrt{10}$",
+   "$4-\\sqrt{10}$",
+   "1"
+  ],
+  "correctOptions": [
+   2
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2026,
+  "sourceDate": "2026-01-23 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 13,
+  "sourceReference": "JEE Main 2026 official paper — 2026-01-23 Evening shift, Q.13 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2026/PYQ26-0123-E-M-13-fs1.webp",
+    "altText": "graph of f(θ) = 4 − 3 sin 2θ − cos 2θ oscillating between 4 − √10 and 4 + √10",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "Reduce the expression to a single combination $A-B\\sin 2\\theta-C\\cos 2\\theta$ using double-angle identities; its least value is $A-\\sqrt{B^{2}+C^{2}}$.",
+   "formulas": [
+    "$$\\cos^{2}\\theta=\\frac{1+\\cos2\\theta}{2},\\quad \\sin^{2}\\theta=\\frac{1-\\cos2\\theta}{2},\\quad 2\\sin\\theta\\cos\\theta=\\sin2\\theta$$",
+    "$$a\\sin x+b\\cos x\\in\\left[-\\sqrt{a^{2}+b^{2}},\\ \\sqrt{a^{2}+b^{2}}\\right]$$"
+   ],
+   "body": "Let $f(\\theta)=\\cos^{2}\\theta-6\\sin\\theta\\cos\\theta+3\\sin^{2}\\theta+2$.\n\nApply the double-angle identities $\\cos^{2}\\theta=\\frac{1+\\cos2\\theta}{2}$, $\\sin^{2}\\theta=\\frac{1-\\cos2\\theta}{2}$ and $6\\sin\\theta\\cos\\theta=3\\sin2\\theta$:\n$$f(\\theta)=\\frac{1+\\cos2\\theta}{2}+\\frac{3\\left(1-\\cos2\\theta\\right)}{2}-3\\sin2\\theta+2$$\n$$=\\frac{1+\\cos2\\theta+3-3\\cos2\\theta}{2}-3\\sin2\\theta+2=\\left(2-\\cos2\\theta\\right)-3\\sin2\\theta+2$$\nSo\n$$f(\\theta)=4-3\\sin2\\theta-\\cos2\\theta$$\nSince $-3\\sin2\\theta-\\cos2\\theta\\in\\left[-\\sqrt{3^{2}+1^{2}},\\ \\sqrt{3^{2}+1^{2}}\\right]=\\left[-\\sqrt{10},\\ \\sqrt{10}\\right]$:\n$$f(\\theta)\\in\\left[4-\\sqrt{10},\\ 4+\\sqrt{10}\\right]$$\nHence the least value is $4-\\sqrt{10}$, which is option (3).",
+   "commonMistakes": "Dropping the constant $+2$ (giving $2-\\sqrt{10}$, which is not among the options) or forgetting to halve the $6\\sin\\theta\\cos\\theta$ term when converting to $\\sin2\\theta$.",
+   "alternativeMethod": null,
+   "verification": "Check: $4-\\sqrt{10}\\approx0.837$; at $\\sin2\\theta=\\frac{3}{\\sqrt{10}},\\ \\cos2\\theta=\\frac{1}{\\sqrt{10}}$ we get $f=4-\\sqrt{10}$, matching option (3).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2026 (2026-01-23 Evening), Q.13"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ26-0124-E-M-05",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:vectors",
+  "type": "mcq_single",
+  "text": "Let $a_1,\\ a_2,\\ a_3,\\ a_4$ be an A.P. of four terms such that each term of the A.P. and its common difference $\\ell$ are integers. If $a_1+a_2+a_3+a_4=48$ and $a_1a_2a_3a_4+\\ell^4=361$, then the largest term of the A.P. is equal to:",
+  "options": [
+   "27",
+   "24",
+   "21",
+   "23"
+  ],
+  "correctOptions": [
+   0
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2026,
+  "sourceDate": "2026-01-24 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 5,
+  "sourceReference": "JEE Main 2026 official paper — 2026-01-24 Evening shift, Q.5 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2026/PYQ26-0124-E-M-05-fs1.webp",
+    "altText": "printed solution step expanding the product condition (a^2-9d^2)(a^2-d^2)+16d^4 = 361",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   },
+   {
+    "url": "/pyq/2026/PYQ26-0124-E-M-05-fs2.webp",
+    "altText": "printed solution step solving (5d^2-144)^2 = 361 and rejecting the non-integer common difference",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "A four-term A.P. is written symmetrically as $a-3d,\\ a-d,\\ a+d,\\ a+3d$ (common difference $2d$), so the sum fixes $a$ at once and the product telescopes into a quadratic in $d^2$; the integrality of the common difference then selects the valid root.",
+   "formulas": [
+    "$$a_1+a_2+a_3+a_4=4a$$",
+    "$$(a-3d)(a-d)(a+d)(a+3d)=(a^2-9d^2)(a^2-d^2)$$",
+    "$$a_1a_2a_3a_4+\\ell^4=(a^2-9d^2)(a^2-d^2)+16d^4\\quad(\\ell=2d)$$",
+    "$$(5d^2-144)^2=25d^4-1440d^2+144^2$$"
+   ],
+   "body": "Let the common difference be $\\ell$ and centre the four terms as $a-\\frac{3\\ell}{2},\\ a-\\frac{\\ell}{2},\\ a+\\frac{\\ell}{2},\\ a+\\frac{3\\ell}{2}$. The printed solution writes this with $\\ell=2d$, i.e. the terms are\n$$a-3d,\\ a-d,\\ a+d,\\ a+3d$$\n\nSum condition:\n$$a_1+a_2+a_3+a_4=4a=48\\ \\Rightarrow\\ a=12$$\n\nProduct condition $a_1a_2a_3a_4+\\ell^4=361$. Since $\\ell=2d$, $\\ell^4=16d^4$, and\n$$a_1a_2a_3a_4=(a^2-9d^2)(a^2-d^2)$$\nso with $a=12$:\n$$(144-9d^2)(144-d^2)+16d^4=361$$\n$$20736-1440d^2+9d^4+16d^4=361$$\n$$25d^4-1440d^2+20375=0$$\nBecause $25d^4-1440d^2+144^2=(5d^2-144)^2$:\n$$(5d^2-144)^2=361=19^2$$\n$$5d^2-144=\\pm19\\ \\Rightarrow\\ 5d^2=163\\ \\text{or}\\ 125$$\n$$d^2=\\frac{163}{5}\\ \\text{or}\\ d^2=25\\ \\Rightarrow\\ d=\\sqrt{\\frac{163}{5}}\\ \\text{or}\\ d=5$$\n\nNow the common difference is $\\ell=2d$, which must be an integer. For $d=\\sqrt{163/5}$, $\\ell=2\\sqrt{163/5}\\notin\\mathbb{Z}$ (rejected); for $d=5$, $\\ell=2\\times5=10\\in\\mathbb{Z}$ (accepted).\n\nThe four terms are $12-15,\\ 12-5,\\ 12+5,\\ 12+15=-3,\\ 7,\\ 17,\\ 27$, so the largest term is\n$$12+15=27$$\nThe final answer is 27, matching the printed answer.",
+   "commonMistakes": "Treating the parametrising $d$ of $a\\mp3d,\\ a\\mp d$ as the common difference itself (it is half of it, $\\ell=2d$), and forgetting to reject $d^2=163/5$ via the integrality of the common difference - both errors change the final term.",
+   "alternativeMethod": null,
+   "verification": "Check: terms $-3,7,17,27$ have sum 48, product $(-3)(7)(17)(27)=-9639$ and $-9639+10^4=361$ with common difference 10 an integer; largest term $=27$.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2026 (2026-01-24 Evening), Q.5"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ26-0124-E-M-06",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:conic-sections",
+  "type": "mcq_single",
+  "text": "Let the image of the parabola $x^2=4y$ in the line $x-y=1$ be $(y+a)^2=b(x-c)$, where $a,\\ b,\\ c\\in\\mathbb{N}$. Then $a+b+c$ is equal to:",
+  "options": [
+   "12",
+   "4",
+   "6",
+   "8"
+  ],
+  "correctOptions": [
+   2
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2026,
+  "sourceDate": "2026-01-24 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 6,
+  "sourceReference": "JEE Main 2026 official paper — 2026-01-24 Evening shift, Q.6 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2026/PYQ26-0124-E-M-06-fq1.webp",
+    "altText": "parabola x^2 = 4y and its mirror image in the line x - y = 1",
+    "kind": "question",
+    "isOriginalExamImage": true
+   },
+   {
+    "url": "/pyq/2026/PYQ26-0124-E-M-06-fs1.webp",
+    "altText": "diagram showing point P on the parabola and its mirror image Q across the line x - y = 1",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "Reflecting a parametric point of a curve in a line and eliminating the parameter gives the image curve; the mirror-image formula in $ax+by+c=0$ is applied with $a=1,\\ b=-1,\\ c=-1$ for the line $x-y=1$.",
+   "formulas": [
+    "$$P\\equiv(2t,\\ t^2)\\ \\text{on}\\ x^2=4y$$",
+    "$$(x',y')=\\left(x_1-\\frac{2a(ax_1+by_1+c)}{a^2+b^2},\\ y_1-\\frac{2b(ax_1+by_1+c)}{a^2+b^2}\\right)$$"
+   ],
+   "body": "A parametric point on the parabola $x^2=4y$ is $P\\equiv(2t,\\ t^2)$.\n\nThe line $x-y=1$ is $x-y-1=0$ with $a=1,\\ b=-1,\\ c=-1$ and $a^2+b^2=2$. For the point P:\n$$ax_1+by_1+c=2t-t^2-1$$\nSo its mirror image is\n$$Q\\equiv\\left(2t-\\frac{2\\cdot1(2t-t^2-1)}{2\\cdot1^2},\\ t^2+\\frac{2\\cdot1(2t-t^2-1)}{2\\cdot1^2}\\right)$$\nSimplifying each coordinate:\n$$2t-(2t-t^2-1)=t^2+1,\\qquad t^2+(2t-t^2-1)=2t-1$$\n$$Q\\equiv(t^2+1,\\ 2t-1)\\equiv(h,\\ k)$$\n\nNow eliminate t: from $k=2t-1$, $t=\\frac{k+1}{2}$, so\n$$h=t^2+1=\\frac{(k+1)^2}{4}+1$$\nHence the locus of Q (the image parabola) is\n$$x=\\frac{(y+1)^2}{4}+1\\ \\Longrightarrow\\ (y+1)^2=4(x-1)$$\nComparing with $(y+a)^2=b(x-c)$:\n$$a=1,\\quad b=4,\\quad c=1$$\n$$a+b+c=1+4+1=6$$\nThe final answer is 6, matching option (3).",
+   "commonMistakes": "Sign slips in the reflection formula (using $+1$ instead of $-1$ for c, or the wrong sign for b = -1), which shifts the image to $(y-1)^2$ or $4(x+1)$ and gives a wrong a + b + c.",
+   "alternativeMethod": null,
+   "verification": "Check: t = 1 gives P(2, 1) which lies on x - y = 1 and is therefore its own image, and Q = (2, 1) satisfies (y+1)^2 = 4(x-1): 4 = 4(1) - OK; a+b+c = 6.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2026 (2026-01-24 Evening), Q.6"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ26-0124-E-M-07",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:sequences-series",
+  "type": "mcq_single",
+  "text": "The sum of the series $\\left(\\dfrac{1}{3}+\\dfrac{4}{7}\\right)+\\left(\\dfrac{1}{3^2}+\\dfrac{1}{3}\\cdot\\dfrac{4}{7}+\\dfrac{4^2}{7^2}\\right)+\\left(\\dfrac{1}{3^3}+\\dfrac{1}{3^2}\\cdot\\dfrac{4}{7}+\\dfrac{1}{3}\\cdot\\dfrac{4^2}{7^2}+\\dfrac{4^3}{7^3}\\right)+\\cdots$ upto infinite terms is equal to:",
+  "options": [
+   "\\dfrac{5}{2}",
+   "\\dfrac{7}{4}",
+   "\\dfrac{4}{3}",
+   "\\dfrac{6}{5}"
+  ],
+  "correctOptions": [
+   0
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2026,
+  "sourceDate": "2026-01-24 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 7,
+  "sourceReference": "JEE Main 2026 official paper — 2026-01-24 Evening shift, Q.7 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2026/PYQ26-0124-E-M-07-fs1.webp",
+    "altText": "printed solution regrouping the series as ((a^2-b^2)+(a^3-b^3)+...)/(a-b) with a = 4/7, b = 1/3",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "Each bracket is a partial geometric sum: with $a=\\frac47$, $b=\\frac13$, the n-th bracket equals $\\frac{a^{n+1}-b^{n+1}}{a-b}$; the infinite sum then collapses to $\\frac{1}{a-b}\\left(\\frac{a^2}{1-a}-\\frac{b^2}{1-b}\\right)$.",
+   "formulas": [
+    "$$\\sum_{j=0}^{n}a^{n-j}b^{j}=\\frac{a^{n+1}-b^{n+1}}{a-b}$$",
+    "$$a^2+a^3+a^4+\\cdots=\\frac{a^2}{1-a}\\quad(|a|<1)$$",
+    "$$a-b=\\frac{4}{7}-\\frac{1}{3}=\\frac{5}{21}$$"
+   ],
+   "body": "Put $a=\\frac{4}{7}$ and $b=\\frac{1}{3}$ (both less than 1 in magnitude). The first bracket is $a+b$, the second is $a^2+ab+b^2$, the third is $a^3+a^2b+ab^2+b^3$; in general the n-th bracket is\n$$a^n+a^{n-1}b+\\cdots+ab^{n-1}+b^n=\\frac{a^{n+1}-b^{n+1}}{a-b}$$\n(obtained by multiplying the numerator and denominator of the geometric sum by $a-b$).\n\nTherefore the whole series is\n$$S=\\frac{(a^2-b^2)+(a^3-b^3)+(a^4-b^4)+\\cdots\\ \\infty}{a-b}$$\nThe numerator is a difference of two infinite geometric series:\n$$(a^2+a^3+a^4+\\cdots)-(b^2+b^3+b^4+\\cdots)=\\frac{a^2}{1-a}-\\frac{b^2}{1-b}$$\nWith $a=\\frac47,\\ b=\\frac13$:\n$$\\frac{a^2}{1-a}=\\frac{16/49}{3/7}=\\frac{16}{21},\\qquad \\frac{b^2}{1-b}=\\frac{1/9}{2/3}=\\frac{1}{6}$$\n$$\\frac{16}{21}-\\frac{1}{6}=\\frac{96-21}{126}=\\frac{75}{126}$$\nand $a-b=\\frac{4}{7}-\\frac{1}{3}=\\frac{5}{21}$, so\n$$S=\\frac{75}{126}\\times\\frac{21}{5}=\\frac{75}{30}=\\frac{15}{6}=\\frac{5}{2}$$\nThe final answer is $\\frac52$, matching option (1).",
+   "commonMistakes": "Trying to sum the whole expression as a single geometric progression, or summing each bracket separately and then adding - each bracket is a partial geometric sum $\\frac{a^{n+1}-b^{n+1}}{a-b}$, not a full GP, and only the regrouped difference of two GPs gives the closed form.",
+   "alternativeMethod": null,
+   "verification": "Check: the double sum also equals $\\frac{1}{(1-a)(1-b)}-1=\\frac{1}{(2/3)(3/7)}-1=\\frac{7}{2}-1=\\frac{5}{2}$, matching option (1).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2026 (2026-01-24 Evening), Q.7"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ26-0124-E-M-09",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:sets-relations-functions",
+  "type": "mcq_single",
+  "text": "The letters of the word \"UDAYPUR\" are written in all possible ways with or without meaning and these words are arranged as in a dictionary. The rank of the word \"UDAYPUR\" is:",
+  "options": [
+   "1580",
+   "1578",
+   "1579",
+   "1581"
+  ],
+  "correctOptions": [
+   0
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2026,
+  "sourceDate": "2026-01-24 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 9,
+  "sourceReference": "JEE Main 2026 official paper — 2026-01-24 Evening shift, Q.9 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Dictionary (lexicographic) rank: count all words that come before the given word by fixing letters one position at a time, remembering that the letter U repeats twice in UDAYPUR.",
+   "formulas": [
+    "$$\\text{words starting with a fixed letter} = \\frac{6!}{2!}\\ (\\text{U repeated twice})$$",
+    "$$\\text{Rank} = (\\text{words before}) + 1$$"
+   ],
+   "body": "The word UDAYPUR has 7 letters with U appearing twice; in dictionary order the letters are A, D, P, R, U, U, Y.\n\nCount the words that come before UDAYPUR:\n- Starting with A: the remaining letters D, P, R, U, U, Y arrange in $\\frac{6!}{2!}=360$ ways.\n- Starting with D: 360; starting with P: 360; starting with R: 360. Subtotal: $4\\times360=1440$.\n- Starting with UA: the remaining 5 distinct letters D, P, R, U, Y give $5!=120$ words.\n- Starting with UDA: the fourth letter can be P, R or U (all before Y), leaving 3 letters each time:\n $UDAP\\ldots:\\ 3!=6$, $UDAR\\ldots:\\ 3!=6$, $UDAU\\ldots:\\ 3!=6$. Subtotal: $18$.\n- Starting with UDAYP: the remaining letters are R and U; the word UDAYPRU comes just before UDAYPUR: 1 word.\n- The word UDAYPUR itself contributes the final 1.\n\nHence the rank is\n$$1440+120+18+1+1=1580$$\nThe final answer is 1580, matching option (1).",
+   "commonMistakes": "Forgetting that U repeats twice (using 6! instead of 6!/2! for words starting with A, D, P, R), and missing the single word UDAYPRU that immediately precedes UDAYPUR.",
+   "alternativeMethod": null,
+   "verification": "Check: 4 x (6!/2!) + 5! + 3 x 3! + 1 + 1 = 1440 + 120 + 18 + 2 = 1580 = option (1).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2026 (2026-01-24 Evening), Q.9"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ26-0124-E-M-10",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:sets-relations-functions",
+  "type": "mcq_single",
+  "text": "The largest value of $n$, for which $40^{n}$ divides $60!$, is:",
+  "options": [
+   "13",
+   "11",
+   "12",
+   "14"
+  ],
+  "correctOptions": [
+   3
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2026,
+  "sourceDate": "2026-01-24 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 10,
+  "sourceReference": "JEE Main 2026 official paper — 2026-01-24 Evening shift, Q.10 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2026/PYQ26-0124-E-M-10-fq1.webp",
+    "altText": "typeset expression of the divisibility condition 40^n dividing 60!",
+    "kind": "question",
+    "isOriginalExamImage": true
+   },
+   {
+    "url": "/pyq/2026/PYQ26-0124-E-M-10-fs1.webp",
+    "altText": "printed solution steps computing E2(60!) = 56 and E5(60!) = 14 by Legendre's formula",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "Legendre's formula: the exponent of a prime p in n! is the sum of the floor values $[n/p^k]$; since $40=2^3\\cdot5$, the power of 5 is the bottleneck for $40^n\\mid 60!$.",
+   "formulas": [
+    "$$40^{n}=2^{3n}\\cdot5^{n}$$",
+    "$$E_{p}(n!)=\\sum_{k\\ge1}\\left[\\frac{n}{p^{k}}\\right]$$"
+   ],
+   "body": "Factor $40=2^{3}\\cdot5$, so $40^{n}=2^{3n}\\cdot5^{n}$ must divide $60!$.\n\nCount the powers of 2 in $60!$ using Legendre's formula:\n$$E_{2}(60!)=\\left[\\frac{60}{2}\\right]+\\left[\\frac{60}{4}\\right]+\\left[\\frac{60}{8}\\right]+\\left[\\frac{60}{16}\\right]+\\left[\\frac{60}{32}\\right]$$\n$$=30+15+7+3+1=56$$\nCount the powers of 5:\n$$E_{5}(60!)=\\left[\\frac{60}{5}\\right]+\\left[\\frac{60}{25}\\right]=12+2=14$$\n\nFor $40^{n}$ to divide $60!$ we need $n\\le E_{5}(60!)=14$ and $3n\\le E_{2}(60!)=56$.\nThe 5-count is the bottleneck: $n\\le14$, and indeed $3\\times14=42\\le56$. In fact\n$$60!=2^{56}\\cdot5^{14}\\cdots=2^{42}\\cdot2^{14}\\cdot5^{14}=(2^{3}\\cdot5)^{14}\\cdot2^{14}\\cdots=40^{14}\\cdot2^{14}\\cdots$$\nso $40^{14}$ divides $60!$, while $40^{15}$ would require $5^{15}$, which is not available.\n\nHence the maximum value of $n$ is 14, which is option (4).",
+   "commonMistakes": "Using the 2-count to bound n (3n <= 56 gives n <= 18) instead of the 5-count, or forgetting that each factor of 40 needs three 2s along with one 5.",
+   "alternativeMethod": null,
+   "verification": "Check: E5(60!) = 12 + 2 = 14 and 3(14) = 42 <= 56 = E2(60!), so n = 14 works and n = 15 fails for want of 5s; answer 14 = option (4).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2026 (2026-01-24 Evening), Q.10"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ26-0124-E-M-13",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:sets-relations-functions",
+  "type": "mcq_single",
+  "text": "If the domain of the function $f(x)=\\sin^{-1}\\left(\\dfrac{1}{x^{2}-2x-2}\\right)$ is $(-\\infty,\\ \\alpha]\\ \\cup\\ [\\beta,\\ \\gamma]\\ \\cup\\ [\\delta,\\ \\infty)$, then $\\alpha+\\beta+\\gamma+\\delta$ is equal to:",
+  "options": [
+   "2",
+   "4",
+   "3",
+   "5"
+  ],
+  "correctOptions": [
+   1
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2026,
+  "sourceDate": "2026-01-24 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 13,
+  "sourceReference": "JEE Main 2026 official paper — 2026-01-24 Evening shift, Q.13 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2026/PYQ26-0124-E-M-13-fq1.webp",
+    "altText": "typeset expression of the inverse sine function given in the question",
+    "kind": "question",
+    "isOriginalExamImage": true
+   },
+   {
+    "url": "/pyq/2026/PYQ26-0124-E-M-13-fs1.webp",
+    "altText": "printed solution steps showing the two sign-analysis conditions and their intersection giving the domain",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "For $\\sin^{-1}(\\cdot)$ to be defined the argument must lie in $[-1,1]$; for a reciprocal $\\frac1u$ this means $|u|\\ge1$, solved by sign analysis of the quadratic $u=x^{2}-2x-2=(x-1)^{2}-3$.",
+   "formulas": [
+    "$$-1\\le\\sin^{-1}\\text{-argument}\\le1$$",
+    "$$\\left|\\frac{1}{u}\\right|\\le1\\ \\Longleftrightarrow\\ |u|\\ge1$$",
+    "$$x^{2}-2x-2=(x-1)^{2}-3$$"
+   ],
+   "body": "Let $u=x^{2}-2x-2=(x-1)^{2}-3$. For $f(x)=\\sin^{-1}(1/u)$ to be defined we need\n$$-1\\le\\frac{1}{u}\\le1,\\qquad u\\ne0$$\n\nCondition 1: $\\frac1u\\ge-1$. Then $\\frac{1+u}{u}\\ge0$, i.e. $u(x^{2}-2x-1)\\ge0$ (multiplying by $u^{2}>0$), so\n$$\\left((x-1)^{2}-3\\right)\\left((x-1)^{2}-2\\right)\\ge0$$\n$$\\Rightarrow\\ (x-1)^{2}\\ge3\\ \\text{or}\\ (x-1)^{2}\\le2$$\n$$x\\in(-\\infty,\\ 1-\\sqrt{3}]\\cup[1-\\sqrt{2},\\ 1+\\sqrt{2}]\\cup[1+\\sqrt{3},\\ \\infty)\\quad\\ldots(1)$$\n\nCondition 2: $\\frac1u\\le1$. Then $\\frac{u-1}{u}\\ge0$, i.e.\n$$\\frac{x^{2}-2x-3}{x^{2}-2x-2}=\\frac{(x+1)(x-3)}{(x-1+\\sqrt{3})(x-1-\\sqrt{3})}\\ge0$$\n$$x\\in(-\\infty,\\ -1]\\cup[1-\\sqrt{3},\\ 1+\\sqrt{3}]\\cup[3,\\ \\infty)\\quad\\ldots(2)$$\n\nIntersecting (1) and (2):\n$$x\\in(-\\infty,\\ -1]\\cup[1-\\sqrt{2},\\ 1+\\sqrt{2}]\\cup[3,\\ \\infty)$$\n\nEquivalently, $|u|\\ge1$ directly: $u\\ge1\\Leftrightarrow(x-1)^{2}\\ge4\\Leftrightarrow x\\le-1$ or $x\\ge3$; and $u\\le-1\\Leftrightarrow(x-1)^{2}\\le2\\Leftrightarrow1-\\sqrt{2}\\le x\\le1+\\sqrt{2}$ - the same domain.\n\nComparing with $(-\\infty,\\alpha]\\cup[\\beta,\\gamma]\\cup[\\delta,\\infty)$:\n$$\\alpha=-1,\\quad\\beta=1-\\sqrt{2},\\quad\\gamma=1+\\sqrt{2},\\quad\\delta=3$$\n$$\\alpha+\\beta+\\gamma+\\delta=-1+(1-\\sqrt{2})+(1+\\sqrt{2})+3=4$$\nThe final answer is 4, matching option (2).",
+   "commonMistakes": "Cross-multiplying the inequalities without splitting on the sign of the denominator, or solving |u| <= 1 instead of |u| >= 1 for the reciprocal - both give a spurious middle interval and wrong endpoints.",
+   "alternativeMethod": null,
+   "verification": "Check: at x = 0, u = -2 so 1/u = -0.5 is in [-1,1] and 0 is in [1-sqrt2, 1+sqrt2]; at x = 2, u = -2 likewise; the radical parts cancel in the sum: -1 + 1 - sqrt2 + 1 + sqrt2 + 3 = 4.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2026 (2026-01-24 Evening), Q.13"
+   ],
+   "isAiGenerated": false
+  }
+ }
+]

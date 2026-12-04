@@ -258,8 +258,13 @@ def _record(r, subject, ch, year, qtype, text, options, correct, num_ans, tol,
 
 
 def live_pids(year, subject):
-    """pids already live for this year+subject (idempotent imports)."""
+    """pids already live for this year+subject (idempotent imports).
+    Uses the local cache file when present (refreshed by the orchestrator
+    after each upload) — avoids ~200 paginated API calls per run."""
     import urllib.request
+    cache = f'{BASE}/live_{year}_{subject}.txt'
+    if os.path.exists(cache):
+        return set(open(cache).read().split())
     out, page = set(), 1
     while True:
         for a in range(5):
@@ -463,7 +468,19 @@ def main():
         print(f'issues logged: {len(issues)} -> {BASE}/issues_{year}_{subject}.txt')
 
     backup_dir = os.path.join(REPO, 'data/questions')
-    with open(os.path.join(backup_dir, f'pyq{year}-{subject}.json'), 'w') as f:
+    backup_path = os.path.join(backup_dir, f'pyq{year}-{subject}.json')
+    # MERGE with the existing backup (keep previously imported entries —
+    # live pids are filtered out of `final` but must stay in the repo backup)
+    if os.path.exists(backup_path):
+        try:
+            prev = json.load(open(backup_path))
+            seen = {q['publicId'] for q in final}
+            for q in prev:
+                if q.get('publicId') not in seen:
+                    final = [q] + final
+        except Exception:
+            pass
+    with open(backup_path, 'w') as f:
         json.dump(final, f, ensure_ascii=False, indent=1)
 
     bdir = f'{BASE}/import/{year}/{subject}'

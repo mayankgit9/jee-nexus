@@ -1,0 +1,1882 @@
+[
+ {
+  "publicId": "PYQ25-0122-M-C-01",
+  "subjectKey": "chemistry",
+  "chapterKey": "chemistry:p-block-elements",
+  "type": "mcq_single",
+  "text": "A solution of aluminium chloride is electrolysed for 30 minutes using a current of $2\\ \\text{A}$. The amount of the aluminium deposited at the cathode is ______.\n[Given : molar mass of aluminium and chlorine are $27\\ \\text{g mol}^{-1}$ and $35.5\\ \\text{g mol}^{-1}$ respectively, Faraday constant $= 96500\\ \\text{C mol}^{-1}$].",
+  "options": [
+   "$1.660\\ \\text{g}$",
+   "$1.007\\ \\text{g}$",
+   "$0.336\\ \\text{g}$",
+   "$0.441\\ \\text{g}$"
+  ],
+  "correctOptions": [
+   2
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2025,
+  "sourceDate": "2025-01-22 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 1,
+  "sourceReference": "JEE Main 2025 official paper — 2025-01-22 Morning shift, Q.1 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2025/PYQ25-0122-M-C-01-fq1.webp",
+    "altText": "figure shown with the question on electrolysis of an aluminium chloride solution",
+    "kind": "question",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "Faraday's first law of electrolysis: the mass deposited at an electrode is proportional to the charge passed, $w = EQ/96500$, where $E$ is the equivalent weight of the metal.",
+   "formulas": [
+    "$$Q = I \\times t$$",
+    "$$w = \\frac{E \\times Q}{96500}, \\quad E = \\frac{\\text{molar mass}}{n}$$"
+   ],
+   "body": "At the cathode aluminium is deposited by reduction: $\\text{Al}^{3+} + 3e^- \\rightarrow \\text{Al}$, so $n = 3$ and the equivalent weight of aluminium is\n$$E = \\frac{27}{3} = 9\\ \\text{g equiv}^{-1}$$\nCharge passed in 30 minutes:\n$$Q = I \\times t = 2 \\times 30 \\times 60 = 3600\\ \\text{C}$$\nMass of aluminium deposited:\n$$w = \\frac{E \\times Q}{96500} = \\frac{9 \\times 3600}{96500} = \\frac{32400}{96500} = 0.336\\ \\text{g}$$\nHence the amount of aluminium deposited at the cathode is $0.336\\ \\text{g}$, i.e. option (3).",
+   "commonMistakes": "Using the molar mass $27\\ \\text{g mol}^{-1}$ directly instead of the equivalent weight $27/3 = 9\\ \\text{g equiv}^{-1}$, or forgetting to convert 30 minutes into 1800 seconds.",
+   "alternativeMethod": null,
+   "verification": "$9 \\times 3600 / 96500 = 0.3358 \\approx 0.336\\ \\text{g}$, which matches the printed answer 0.336 g.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2025 (2025-01-22 Morning), Q.1"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ25-0122-M-C-02",
+  "subjectKey": "chemistry",
+  "chapterKey": "chemistry:redox-reactions",
+  "type": "mcq_single",
+  "text": "Which of the following statement is not true for radioactive decay ?",
+  "options": [
+   "Amount of radioactive substance remained after three half lives is $\\frac{1}{8}$th of original amount.",
+   "Decay constant does not depend upon temperature.",
+   "Decay constant increases with increase in temperature.",
+   "Half life is $\\ln 2$ times of $\\frac{1}{\\text{rate constant}}$."
+  ],
+  "correctOptions": [
+   2
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2025,
+  "sourceDate": "2025-01-22 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 2,
+  "sourceReference": "JEE Main 2025 official paper — 2025-01-22 Morning shift, Q.2 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2025/PYQ25-0122-M-C-02-fq1.webp",
+    "altText": "figure shown with the question on radioactive decay",
+    "kind": "question",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "Radioactive decay is a nuclear process: its decay constant is a characteristic property of the nuclide and is independent of temperature, pressure and the physical or chemical state of the sample.",
+   "formulas": [
+    "$$N = N_0\\left(\\frac{1}{2}\\right)^{t/t_{1/2}}$$",
+    "$$t_{1/2} = \\frac{\\ln 2}{\\lambda}$$"
+   ],
+   "body": "Check each statement:\n(1) After three half lives the amount left is $N_0\\left(\\frac{1}{2}\\right)^3 = \\frac{N_0}{8}$ of the original amount — true.\n(2) The decay constant $\\lambda$ does not depend upon temperature — true, since nuclear decay is unaffected by thermal conditions.\n(3) Decay constant increases with increase in temperature — this contradicts statement (2) and is false; nuclear decay rates show no temperature dependence.\n(4) $t_{1/2} = \\frac{\\ln 2}{\\lambda} = \\ln 2 \\times \\frac{1}{\\lambda}$, i.e. half life is $\\ln 2$ times the reciprocal of the rate (decay) constant — true.\nHence the statement that is NOT true is statement (3), i.e. option (3).",
+   "commonMistakes": "Applying the Arrhenius temperature dependence of chemical rate constants to the nuclear decay constant, which is temperature independent.",
+   "alternativeMethod": null,
+   "verification": "Statement (3) directly contradicts the temperature independence of $\\lambda$, so option (3) is the answer, matching the printed key.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2025 (2025-01-22 Morning), Q.2"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ25-0122-M-C-03",
+  "subjectKey": "chemistry",
+  "chapterKey": "chemistry:coordination-compounds",
+  "type": "mcq_single",
+  "text": "How many different stereoisomers are possible for the given molecule ?\n$\\text{CH}_3 - \\text{CH}(\\text{OH}) - \\text{CH} = \\text{CH} - \\text{CH}_3$",
+  "options": [
+   "3",
+   "1",
+   "2",
+   "4"
+  ],
+  "correctOptions": [
+   3
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2025,
+  "sourceDate": "2025-01-22 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 3,
+  "sourceReference": "JEE Main 2025 official paper — 2025-01-22 Morning shift, Q.3 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2025/PYQ25-0122-M-C-03-fq1.webp",
+    "altText": "structure of the molecule CH3–CH(OH)–CH=CH–CH3 given in the question",
+    "kind": "question",
+    "isOriginalExamImage": true
+   },
+   {
+    "url": "/pyq/2025/PYQ25-0122-M-C-03-fs1.webp",
+    "altText": "the four stereoisomers (R/S combined with cis/trans) of the molecule shown in the solution",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "When the stereogenic elements are independent, the total number of stereoisomers equals the product of the possibilities from each chiral centre and each geometrical (cis/trans) element.",
+   "formulas": [
+    "$$\\text{Total stereoisomers} = 2^{n_{\\text{chiral centres}}} \\times 2^{n_{\\text{geometric elements}}}$$"
+   ],
+   "body": "The given molecule is $\\text{CH}_3-\\text{CH}(\\text{OH})-\\text{CH}=\\text{CH}-\\text{CH}_3$ (pent-3-en-2-ol).\n• C-2, the $\\text{CH}(\\text{OH})$ carbon, is a chiral centre: its four attached groups ($\\text{CH}_3$, OH, H and the alkenyl chain) are all different, giving two configurations, $R$ and $S$.\n• The C-3 = C-4 double bond carries two different groups on each carbon (H and $\\text{CH}$(OH)$\\text{CH}_3$ on C-3; H and $\\text{CH}_3$ on C-4), so it exhibits geometrical isomerism: cis and trans, i.e. 2 isomers.\nThe two stereogenic elements act independently, so the total count is\n$$2 \\times 2 = 4\\ \\text{stereoisomers}$$\nThese are (R, cis), (R, trans), (S, cis) and (S, trans). Hence option (4) is correct.",
+   "commonMistakes": "Counting only the chiral centre (2) or only the cis/trans double bond (2) and missing that both elements together give 2 × 2 = 4 stereoisomers.",
+   "alternativeMethod": null,
+   "verification": "$2 \\times 2 = 4$ stereoisomers, matching the printed answer 4.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2025 (2025-01-22 Morning), Q.3"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ25-0122-M-C-04",
+  "subjectKey": "chemistry",
+  "chapterKey": "chemistry:periodic-table",
+  "type": "mcq_single",
+  "text": "Which of the following electronegativity order is incorrect?",
+  "options": [
+   "$\\text{Al} < \\text{Mg} < \\text{B} < \\text{N}$",
+   "$\\text{Al} < \\text{Si} < \\text{C} < \\text{N}$",
+   "$\\text{Mg} < \\text{Be} < \\text{B} < \\text{N}$",
+   "$\\text{S} < \\text{Cl} < \\text{O} < \\text{F}$"
+  ],
+  "correctOptions": [
+   0
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2025,
+  "sourceDate": "2025-01-22 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 4,
+  "sourceReference": "JEE Main 2025 official paper — 2025-01-22 Morning shift, Q.4 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Pauling electronegativity increases across a period and (generally) decreases down a group; the actual values must be compared — Mg (1.2) is less electronegative than Al (1.5).",
+   "formulas": [
+    "$$\\text{E.N. increases } \\rightarrow \\text{ across a period; E.N. decreases } \\downarrow \\text{ down a group}$$"
+   ],
+   "body": "Using Pauling-scale electronegativities: Al = 1.5, Mg = 1.2, B = 2.0, N = 3.0, Si = 1.8, C = 2.5, Be = 1.5, S = 2.5, Cl = 3.0, O = 3.5, F = 4.0.\n(1) Al (1.5) < Mg (1.2) is wrong, since 1.5 > 1.2; the correct order is $\\text{Mg} < \\text{Al} < \\text{B} < \\text{N}$. So order (1) is the incorrect one.\n(2) Al (1.5) < Si (1.8) < C (2.5) < N (3.0) — a correct increasing order across/into period 2.\n(3) Mg (1.2) < Be (1.5) < B (2.0) < N (3.0) — correct (Be > Mg within group 2).\n(4) S (2.5) < Cl (3.0) < O (3.5) < F (4.0) — correct (O > Cl in the halogen/oxygen corner).\nHence the incorrect electronegativity order is option (1).",
+   "commonMistakes": "Assuming electronegativity simply decreases left to right in the period-3 sequence Na–Mg–Al without checking values; Mg (1.2) is actually less electronegative than Al (1.5), so Al < Mg is the wrong link.",
+   "alternativeMethod": null,
+   "verification": "Al (1.5) > Mg (1.2) on the Pauling scale, so order (1) is incorrect — matches the printed answer 1.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2025 (2025-01-22 Morning), Q.4"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ25-0122-M-C-05",
+  "subjectKey": "chemistry",
+  "chapterKey": "chemistry:d-and-f-block-elements",
+  "type": "mcq_single",
+  "text": "Lanthanoid ions with $4f^7$ configuration are :\n(A) $\\text{Eu}^{2+}$\n(B) $\\text{Gd}^{3+}$\n(C) $\\text{Eu}^{3+}$\n(D) $\\text{Tb}^{3+}$\n(E) $\\text{Sm}^{2+}$\nChoose the correct answer from the options given below :",
+  "options": [
+   "and (B) only",
+   "and (D) only",
+   "and (E) only",
+   "and (C) only"
+  ],
+  "correctOptions": [
+   0
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2025,
+  "sourceDate": "2025-01-22 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 5,
+  "sourceReference": "JEE Main 2025 official paper — 2025-01-22 Morning shift, Q.5 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2025/PYQ25-0122-M-C-05-fq1.webp",
+    "altText": "figure shown with the question on lanthanoid ions",
+    "kind": "question",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "Write the ground-state configuration of each lanthanoid atom and then remove 6s (and 5d) electrons to form the ion; the exactly half-filled $4f^7$ subshell appears in Eu$^{2+}$ and Gd$^{3+}$.",
+   "formulas": [
+    "$$\\text{Eu} (Z=63): [\\text{Xe}]\\ 4f^7 6s^2$$",
+    "$$\\text{Gd} (Z=64): [\\text{Xe}]\\ 4f^7 5d^1 6s^2$$"
+   ],
+   "body": "Eu ($Z = 63$): $[\\text{Xe}]\\ 4f^7 6s^2$. Removing the two 6s electrons gives $\\text{Eu}^{2+} = [\\text{Xe}]\\ 4f^7 6s^0$ — exactly half-filled ✓.\nGd ($Z = 64$): $[\\text{Xe}]\\ 4f^7 5d^1 6s^2$. Removing the $5d^1$ and $6s^2$ electrons gives $\\text{Gd}^{3+} = [\\text{Xe}]\\ 4f^7 5d^0 6s^0$ — exactly half-filled ✓.\nEu$^{3+} = [\\text{Xe}]\\ 4f^6 6s^0$ ✗ (not $4f^7$).\nTb ($Z = 65$): $[\\text{Xe}]\\ 4f^9 6s^2$, so $\\text{Tb}^{3+} = [\\text{Xe}]\\ 4f^8 6s^0$ ✗.\nSm ($Z = 62$): $[\\text{Xe}]\\ 4f^6 6s^2$, so $\\text{Sm}^{2+} = [\\text{Xe}]\\ 4f^6 6s^0$ ✗.\nOnly Eu$^{2+}$ and Gd$^{3+}$ possess the $4f^7$ configuration, i.e. (A) and (B) only — option (1).",
+   "commonMistakes": "Stripping 4f electrons before the 6s/5d electrons, or forgetting that Gd loses its 5d electron first — this is exactly what leaves the stable half-filled $4f^7$ in Gd$^{3+}$.",
+   "alternativeMethod": null,
+   "verification": "Eu$^{2+}$: $[\\text{Xe}]4f^7$ and Gd$^{3+}$: $[\\text{Xe}]4f^7$ — both exactly half-filled, matching the printed answer (A) and (B) only.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2025 (2025-01-22 Morning), Q.5"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ25-0122-M-C-06",
+  "subjectKey": "chemistry",
+  "chapterKey": "chemistry:periodic-table",
+  "type": "mcq_single",
+  "text": "Match List-I with List-II\nList-I :\n(A) $\\text{Al}^{3+} < \\text{Mg}^{2+} < \\text{Na}^+ < \\text{F}^-$\n(B) $\\text{B} < \\text{C} < \\text{O} < \\text{N}$\n(C) $\\text{B} < \\text{Al} < \\text{Mg} < \\text{K}$\n(D) $\\text{Si} < \\text{P} < \\text{S} < \\text{Cl}$\nList-II :\n(I) Ionisation Enthalpy\n(II) Metallic character\n(III) Electronegativity\n(IV) Ionic radii\nChoose the correct answer from the options given below :",
+  "options": [
+   "A-IV, B-I, C-III, D-II",
+   "A-II, B-III, C-IV, D-I",
+   "A-IV, B-I, C-II, D-III",
+   "A-III, B-IV, C-II, D-I"
+  ],
+  "correctOptions": [
+   2
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2025,
+  "sourceDate": "2025-01-22 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 6,
+  "sourceReference": "JEE Main 2025 official paper — 2025-01-22 Morning shift, Q.6 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2025/PYQ25-0122-M-C-06-fq1.webp",
+    "altText": "match-the-list table of List-I and List-II shown in the question",
+    "kind": "question",
+    "isOriginalExamImage": true
+   },
+   {
+    "url": "/pyq/2025/PYQ25-0122-M-C-06-fs1.webp",
+    "altText": "matched List-I and List-II pairs shown in the solution",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "Periodic trends: in an isoelectronic series, ionic radius falls as nuclear charge rises; ionisation enthalpy rises across a period (with the half-filled $2p^3$ anomaly N > O); metallic character grows down a group and to the left; electronegativity rises across a period.",
+   "formulas": [
+    "$$r \\propto \\frac{1}{Z_{\\text{eff}}} \\quad (\\text{isoelectronic ions, same } e^-\\text{ count})$$"
+   ],
+   "body": "(A) $\\text{Al}^{3+}, \\text{Mg}^{2+}, \\text{Na}^+, \\text{F}^-$ are isoelectronic (10 electrons each); radius decreases as nuclear charge increases, giving $\\text{Al}^{3+} < \\text{Mg}^{2+} < \\text{Na}^+ < \\text{F}^-$ → ionic radii, i.e. IV.\n(B) $\\text{B} < \\text{C} < \\text{O} < \\text{N}$ is the ionisation enthalpy order of period 2 — N exceeds O because N has the stable exactly half-filled $2p^3$ configuration → I.\n(C) $\\text{B} < \\text{Al} < \\text{Mg} < \\text{K}$: metallic character increases down a group (B < Al) and towards the left of the periodic table → II.\n(D) $\\text{Si} < \\text{P} < \\text{S} < \\text{Cl}$: electronegativity increases across period 3 → III.\nHence A-IV, B-I, C-II, D-III, which is option (3).",
+   "commonMistakes": "Matching (B) with electronegativity, where the order would be O > N; only for ionisation enthalpy does the half-filled $2p^3$ stability make N > O.",
+   "alternativeMethod": null,
+   "verification": "A-IV, B-I, C-II, D-III corresponds exactly to printed option (3).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2025 (2025-01-22 Morning), Q.6"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ25-0122-M-C-07",
+  "subjectKey": "chemistry",
+  "chapterKey": "chemistry:biomolecules",
+  "type": "mcq_single",
+  "text": "Which of the following acids is a vitamin ?",
+  "options": [
+   "Adipic acid",
+   "Aspartic acid",
+   "Ascorbic acid",
+   "Saccharic acid"
+  ],
+  "correctOptions": [
+   2
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2025,
+  "sourceDate": "2025-01-22 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 7,
+  "sourceReference": "JEE Main 2025 official paper — 2025-01-22 Morning shift, Q.7 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Ascorbic acid is the chemical name of vitamin C, a water-soluble vitamin; the other listed acids are industrial or metabolic acids, not vitamins.",
+   "formulas": [
+    "$$\\text{Vitamin C} = \\text{ascorbic acid } (\\text{C}_6\\text{H}_8\\text{O}_6)$$"
+   ],
+   "body": "Ascorbic acid ($\\text{C}_6\\text{H}_8\\text{O}_6$) is vitamin C, essential for collagen synthesis and well known as an antioxidant; its deficiency causes scurvy.\nThe other options are not vitamins: adipic acid is a dicarboxylic acid used to manufacture nylon-6,6; aspartic acid is a common amino acid; saccharic acid (glucaric acid) is obtained by oxidation of glucose.\nHence the acid which is a vitamin is ascorbic acid — option (3).",
+   "commonMistakes": "Confusing the similar-sounding names — aspartic acid (amino acid) or saccharic acid (glucose oxidation product) — with ascorbic acid (vitamin C).",
+   "alternativeMethod": null,
+   "verification": "Vitamin C is ascorbic acid, i.e. option (3), matching the printed answer.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2025 (2025-01-22 Morning), Q.7"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ25-0122-M-C-08",
+  "subjectKey": "chemistry",
+  "chapterKey": "chemistry:states-of-matter",
+  "type": "mcq_single",
+  "text": "A liquid when kept inside a thermally insulated closed vessel at $25^\\circ\\text{C}$ was mechanically stirred from outside. What will be the correct option for the following thermodynamic parameters ?",
+  "options": [
+   "$\\Delta U > 0,\\ q = 0,\\ w > 0$",
+   "$\\Delta U = 0,\\ q = 0,\\ w = 0$",
+   "$\\Delta U < 0,\\ q = 0,\\ w > 0$",
+   "$\\Delta U = 0,\\ q < 0,\\ w > 0$"
+  ],
+  "correctOptions": [
+   0
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2025,
+  "sourceDate": "2025-01-22 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 8,
+  "sourceReference": "JEE Main 2025 official paper — 2025-01-22 Morning shift, Q.8 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "First law of thermodynamics with the chemistry sign convention: $\\Delta U = q + w$, where $w > 0$ means work is done ON the system; a thermally insulated (adiabatic) vessel permits no heat exchange, so $q = 0$.",
+   "formulas": [
+    "$$\\Delta U = q + w$$"
+   ],
+   "body": "The vessel is thermally insulated, so no heat can flow into or out of the liquid:\n$$q = 0$$\nThe liquid is mechanically stirred from outside, i.e. shaft work is done on the system; in the chemistry sign convention:\n$$w > 0$$\nApplying the first law of thermodynamics:\n$$\\Delta U = q + w = 0 + w = w > 0$$\nTherefore $\\Delta U > 0$, $q = 0$ and $w > 0$, which is option (1).",
+   "commonMistakes": "Taking the stirring work as negative (physics sign convention) or assuming $\\Delta U = 0$ because the vessel is at 25°C — the stirring work done on an adiabatically enclosed liquid raises its internal energy.",
+   "alternativeMethod": null,
+   "verification": "$\\Delta U = q + w = 0 + (\\text{positive}) > 0$, so option (1) matches the printed answer.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2025 (2025-01-22 Morning), Q.8"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ25-0122-M-C-09",
+  "subjectKey": "chemistry",
+  "chapterKey": "chemistry:redox-reactions",
+  "type": "mcq_single",
+  "text": "Radius of the first excited state of Helium ion is given as :\n($a_0 \\rightarrow$ radius of first stationary state of hydrogen atom.)",
+  "options": [
+   "$r = \\frac{a_0}{2}$",
+   "$r = \\frac{a_0}{4}$",
+   "$r = 4a_0$",
+   "$r = 2a_0$"
+  ],
+  "correctOptions": [
+   3
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2025,
+  "sourceDate": "2025-01-22 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 9,
+  "sourceReference": "JEE Main 2025 official paper — 2025-01-22 Morning shift, Q.9 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2025/PYQ25-0122-M-C-09-fq1.webp",
+    "altText": "figure shown with the question on the Bohr-model radius of the helium ion",
+    "kind": "question",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "Bohr model for hydrogen-like species: the radius of the $n$th orbit is $r_n = a_0\\,\\frac{n^2}{Z}$, where $a_0 = 0.529\\ \\text{Å}$ is the ground-state radius of hydrogen and $Z$ is the nuclear charge.",
+   "formulas": [
+    "$$r_n = a_0\\,\\frac{n^2}{Z}$$"
+   ],
+   "body": "For the helium ion $\\text{He}^+$, the atomic number is $Z = 2$.\nThe first excited state corresponds to $n = 2$ (the ground state being $n = 1$).\nTherefore the radius is\n$$r = a_0\\,\\frac{n^2}{Z} = a_0 \\times \\frac{2^2}{2} = \\frac{4a_0}{2} = 2a_0$$\nSo the radius of the first excited state of the helium ion is $r = 2a_0$ — option (4).",
+   "commonMistakes": "Taking $n = 1$ for the first excited state (it is the ground state) or forgetting to divide by $Z = 2$ for $\\text{He}^+$, which would wrongly give $4a_0$.",
+   "alternativeMethod": null,
+   "verification": "$a_0 \\times 2^2 / 2 = 2a_0$ ✓ matches the printed answer $r = 2a_0$.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2025 (2025-01-22 Morning), Q.9"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ25-0122-M-C-10",
+  "subjectKey": "chemistry",
+  "chapterKey": "chemistry:redox-reactions",
+  "type": "mcq_single",
+  "text": "Given below are two statements :\nStatement I : $\\text{CH}_3 - \\text{O} - \\text{CH}_2 - \\text{Cl}$ will undergo $S_N1$ reaction though it is a primary halide.\nStatement II : $(\\text{CH}_3)_3\\text{C} - \\text{CH}_2 - \\text{Cl}$ will not undergo $S_N2$ reaction very easily though it is a primary halide.\nIn the light of the above statements, choose the most appropriate answer from the options given below :",
+  "options": [
+   "Statement I is incorrect but Statement II is correct.",
+   "Both Statement I and Statement II are incorrect",
+   "Statement I is correct but Statement II is incorrect",
+   "Both Statement I and Statement II are correct."
+  ],
+  "correctOptions": [
+   3
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2025,
+  "sourceDate": "2025-01-22 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 10,
+  "sourceReference": "JEE Main 2025 official paper — 2025-01-22 Morning shift, Q.10 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2025/PYQ25-0122-M-C-10-fq1.webp",
+    "altText": "structures of the haloalkanes given in Statement I and Statement II shown in the question",
+    "kind": "question",
+    "isOriginalExamImage": true
+   },
+   {
+    "url": "/pyq/2025/PYQ25-0122-M-C-10-fs1.webp",
+    "altText": "structures showing the stabilised CH₃–O–CH₂⁺ cation and the sterically crowded neopentyl chloride in the solution",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "An electronegative atom (O, N, S) directly attached to the carbon bearing the leaving group stabilises the incipient carbocation by lone-pair donation, allowing $S_N1$ even for a primary halide; heavy branching at the β-carbon (neopentyl systems) sterically blocks $S_N2$ backside attack.",
+   "formulas": [
+    "$$\\text{CH}_3-\\text{O}-\\text{CH}_2-\\text{Cl} \\xrightarrow{S_N1} \\text{CH}_3-\\text{O}-\\text{CH}_2^+ \\leftrightarrow \\text{CH}_3-\\overset{+}{\\text{O}}=\\text{CH}_2$$"
+   ],
+   "body": "Statement I: In $\\text{CH}_3-\\text{O}-\\text{CH}_2-\\text{Cl}$ the ionised intermediate is not an ordinary primary carbocation — the adjacent oxygen lone pair delocalises the positive charge to give the highly stabilised oxocarbenium ion $\\text{CH}_3-\\overset{+}{\\text{O}}=\\text{CH}_2$. Because of this stabilisation the C–Cl bond can ionise, so the compound does undergo $S_N1$ even though it is a primary halide. Statement I is correct.\nStatement II: In neopentyl chloride $(\\text{CH}_3)_3\\text{C}-\\text{CH}_2-\\text{Cl}$ the reacting carbon is primary, but the three methyl groups on the adjacent β-carbon crowd the backside trajectory required for $S_N2$ attack, making the transition state very sterically congested; hence $S_N2$ is extremely slow. Statement II is correct.\nBoth statements are correct — option (4).",
+   "commonMistakes": "Assuming every primary halide must react only by $S_N2$ and never by $S_N1$ — the α-heteroatom effect (statement I) and β-branching in neopentyl systems (statement II) are the classic exceptions.",
+   "alternativeMethod": null,
+   "verification": "Both statements are individually true, so option (4) matches the printed key.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2025 (2025-01-22 Morning), Q.10"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ25-0122-M-C-11",
+  "subjectKey": "chemistry",
+  "chapterKey": "chemistry:states-of-matter",
+  "type": "mcq_single",
+  "text": "Given below are two statements :\nStatement I : One mole of propyne reacts with excess of sodium to liberate half a mole of $\\text{H}_2$ gas.\nStatement II : Four g of propyne reacts with $\\text{NaNH}_2$ to liberate $\\text{NH}_3$ gas which occupies 224 mL at STP.\nIn the light of the above statements, choose the most appropriate answer from the options given below :",
+  "options": [
+   "Statement I is correct but Statement II is incorrect.",
+   "Both Statement I and Statement II are incorrect",
+   "Statement I is incorrect but Statement II is correct",
+   "Both Statement I and Statement II are correct."
+  ],
+  "correctOptions": [
+   0
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2025,
+  "sourceDate": "2025-01-22 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 11,
+  "sourceReference": "JEE Main 2025 official paper — 2025-01-22 Morning shift, Q.11 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2025/PYQ25-0122-M-C-11-fq1.webp",
+    "altText": "figure shown with the question on reactions of propyne with sodium and sodamide",
+    "kind": "question",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "Only the single terminal (acetylenic) hydrogen of propyne is acidic; one mole of propyne therefore releases one mole of H$^+$, giving $\\frac{1}{2}$ mole of $\\text{H}_2$ with sodium and one mole of $\\text{NH}_3$ with sodamide.",
+   "formulas": [
+    "$$2\\,\\text{CH}_3\\text{C}\\equiv\\text{CH} + 2\\text{Na} \\rightarrow 2\\,\\text{CH}_3\\text{C}\\equiv\\text{CNa} + \\text{H}_2$$",
+    "$$\\text{CH}_3\\text{C}\\equiv\\text{CH} + \\text{NaNH}_2 \\rightarrow \\text{CH}_3\\text{C}\\equiv\\text{CNa} + \\text{NH}_3$$"
+   ],
+   "body": "Statement I: Propyne $\\text{CH}_3\\text{C}\\equiv\\text{CH}$ has only one acidic (acetylenic) hydrogen. Two propyne molecules furnish two such hydrogens to form one $\\text{H}_2$ molecule, so with excess sodium:\n$$2\\,\\text{CH}_3\\text{C}\\equiv\\text{CH} + 2\\text{Na} \\rightarrow 2\\,\\text{CH}_3\\text{C}\\equiv\\text{CNa} + \\text{H}_2$$\nThus 1 mole of propyne liberates $\\frac{1}{2}$ mole of $\\text{H}_2$ gas — Statement I is correct.\nStatement II: Molar mass of propyne $\\text{C}_3\\text{H}_4 = 40\\ \\text{g mol}^{-1}$, so 4 g corresponds to $\\frac{4}{40} = 0.1$ mole. Each mole of propyne reacts with $\\text{NaNH}_2$ to liberate 1 mole of $\\text{NH}_3$, so 0.1 mole of $\\text{NH}_3$ is produced, which occupies at STP:\n$$V = 0.1 \\times 22400 = 2240\\ \\text{mL}$$\nnot 224 mL (224 mL at STP would mean only $\\frac{224}{22400} = 0.01$ mole). Hence Statement II is incorrect.\nTherefore Statement I is correct but Statement II is incorrect — option (1).",
+   "commonMistakes": "Treating all hydrogens of propyne as acidic, or overlooking that 4 g (0.1 mol) propyne actually gives 0.1 mol $\\text{NH}_3$ = 2240 mL at STP, ten times the stated 224 mL.",
+   "alternativeMethod": null,
+   "verification": "$0.1\\ \\text{mol} \\times 22400\\ \\text{mL mol}^{-1} = 2240\\ \\text{mL} \\neq 224\\ \\text{mL}$, so Statement II is wrong and option (1) is correct.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2025 (2025-01-22 Morning), Q.11"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ25-0122-M-C-12",
+  "subjectKey": "chemistry",
+  "chapterKey": "chemistry:p-block-elements",
+  "type": "mcq_single",
+  "text": "A vessel at 1000 K contains $\\text{CO}_2$ with a pressure of 0.5 atm. Some of $\\text{CO}_2$ is converted into CO on addition of graphite. If total pressure at equilibrium is 0.8 atm, then $K_P$ is :",
+  "options": [
+   "$0.18\\ \\text{atm}$",
+   "$1.8\\ \\text{atm}$",
+   "$0.3\\ \\text{atm}$",
+   "$3\\ \\text{atm}$"
+  ],
+  "correctOptions": [
+   1
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2025,
+  "sourceDate": "2025-01-22 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 12,
+  "sourceReference": "JEE Main 2025 official paper — 2025-01-22 Morning shift, Q.12 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2025/PYQ25-0122-M-C-12-fq1.webp",
+    "altText": "figure shown with the question on the CO₂–graphite equilibrium",
+    "kind": "question",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "For the heterogeneous equilibrium $\\text{CO}_2(\\text{g}) + \\text{C}(\\text{s}) \\rightleftharpoons 2\\text{CO}(\\text{g})$, the solid graphite is omitted from the equilibrium expression; only gaseous partial pressures appear, so $K_P$ carries the unit atm.",
+   "formulas": [
+    "$$K_P = \\frac{P_{\\text{CO}}^2}{P_{\\text{CO}_2}}$$"
+   ],
+   "body": "The equilibrium established on adding graphite is\n$$\\text{CO}_2(\\text{g}) + \\text{C}(\\text{s}) \\rightleftharpoons 2\\text{CO}(\\text{g})$$\nLet $x$ atm of $\\text{CO}_2$ be consumed. Since the temperature and volume are fixed, partial pressures are proportional to moles:\nInitial: $P_{\\text{CO}_2} = 0.5\\ \\text{atm}$, $P_{\\text{CO}} = 0$.\nAt equilibrium: $P_{\\text{CO}_2} = 0.5 - x$, $P_{\\text{CO}} = 2x$.\nTotal equilibrium pressure:\n$$P_{\\text{total}} = (0.5 - x) + 2x = 0.5 + x = 0.8\\ \\text{atm} \\Rightarrow x = 0.3\\ \\text{atm}$$\nHence $P_{\\text{CO}} = 2x = 0.6\\ \\text{atm}$ and $P_{\\text{CO}_2} = 0.5 - x = 0.2\\ \\text{atm}$. Therefore\n$$K_P = \\frac{P_{\\text{CO}}^2}{P_{\\text{CO}_2}} = \\frac{(0.6)^2}{0.2} = \\frac{0.36}{0.2} = 1.8\\ \\text{atm}$$\nSo $K_P = 1.8\\ \\text{atm}$ — option (2).",
+   "commonMistakes": "Including the activity of solid graphite in $K_P$, or writing $P_{\\text{total}} = 0.5 + 2x$ (forgetting that one CO₂ is consumed while two CO are formed).",
+   "alternativeMethod": null,
+   "verification": "$(0.6)^2/0.2 = 1.8$ ✓ matches the printed answer $1.8\\ \\text{atm}$.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2025 (2025-01-22 Morning), Q.12"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ25-0122-M-C-13",
+  "subjectKey": "chemistry",
+  "chapterKey": "chemistry:basic-principles-of-organic-chemistry",
+  "type": "mcq_single",
+  "text": "The IUPAC name of the following compound is :\n$\\text{CH}_3 - \\text{CH}(\\text{COOH}) - \\text{CH}_2 - \\text{CH}_2 - \\text{CH}(\\text{COOCH}_3) - \\text{CH}_3$",
+  "options": [
+   "2-Carboxy-5-methoxycarbonylhexane.",
+   "Methyl-6-carboxy-2,5-dimethylhexanoate.",
+   "Methyl-5-carboxy-2-methylhexanoate.",
+   "6-Methoxycarbonyl-2,5-dimethylhexanoic acid."
+  ],
+  "correctOptions": [
+   3
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2025,
+  "sourceDate": "2025-01-22 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 13,
+  "sourceReference": "JEE Main 2025 official paper — 2025-01-22 Morning shift, Q.13 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2025/PYQ25-0122-M-C-13-fq1.webp",
+    "altText": "structure of the compound whose IUPAC name is asked, shown in the question",
+    "kind": "question",
+    "isOriginalExamImage": true
+   },
+   {
+    "url": "/pyq/2025/PYQ25-0122-M-C-13-fs1.webp",
+    "altText": "numbered structure of the compound (COOH = C1, O=C–OCH3 = C6) shown in the solution",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "When a molecule contains both a –COOH and a –C(=O)OR group, the carboxylic acid is the senior (principal) characteristic group: it fixes the suffix (…oic acid) and C-1, while the ester is expressed as a methoxycarbonyl prefix.",
+   "formulas": [
+    "$$\\text{seniority: } -\\text{COOH} > -\\text{COOR}$$"
+   ],
+   "body": "The given compound is $\\text{CH}_3-\\text{CH}(\\text{COOH})-\\text{CH}_2-\\text{CH}_2-\\text{CH}(\\text{COOCH}_3)-\\text{CH}_3$.\nThe –COOH group has the highest priority, so its carbon becomes C-1 and the parent is named as a carboxylic acid. Numbering runs along the chain as printed in the solution: C-1 = COOH, C-2 = CH (bearing a $\\text{CH}_3$), C-3 and C-4 = $\\text{CH}_2$, C-5 = CH (bearing a $\\text{CH}_3$), and the ester end $\\text{O=C–OCH}_3$ is C-6.\nThe two methyl groups at C-2 and C-5 give the 2,5-dimethyl prefix, and the $-\\text{C}(\\text{=O})\\text{OCH}_3$ group at the C-6 position is named as the methoxycarbonyl prefix.\nAssembling the name: 6-methoxycarbonyl-2,5-dimethylhexanoic acid, which is option (4).",
+   "commonMistakes": "Choosing the ester as the principal group (giving a hexanoate name) or numbering from the ester end, which produces wrong locants such as those in options (2) and (3).",
+   "alternativeMethod": null,
+   "verification": "The –COOH carbon as C-1 with methyls at 2, 5 and methoxycarbonyl at 6 reproduces the printed name 6-methoxycarbonyl-2,5-dimethylhexanoic acid — option (4).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2025 (2025-01-22 Morning), Q.13"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ25-0122-M-C-14",
+  "subjectKey": "chemistry",
+  "chapterKey": "chemistry:redox-reactions",
+  "type": "mcq_single",
+  "text": "Which of the following electrolyte can be used to obtain $\\text{H}_2\\text{S}_2\\text{O}_8$ by the process of electrolysis?",
+  "options": [
+   "Dilute solution of sodium sulphate",
+   "Dilute solution of sulphuric acid",
+   "Concentrated solution of sulphuric acid",
+   "Acidified dilute solution of sodium sulphate."
+  ],
+  "correctOptions": [
+   2
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2025,
+  "sourceDate": "2025-01-22 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 14,
+  "sourceReference": "JEE Main 2025 official paper — 2025-01-22 Morning shift, Q.14 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2025/PYQ25-0122-M-C-14-fq1.webp",
+    "altText": "figure shown with the question on electrolytic preparation of H₂S₂O₈",
+    "kind": "question",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "Peroxodisulphuric acid ($\\text{H}_2\\text{S}_2\\text{O}_8$, Marshall's acid) is obtained by anodic oxidation of $\\text{HSO}_4^-$ ions; this coupling requires a high $\\text{HSO}_4^-$ concentration, i.e. a concentrated (50%) sulphuric acid electrolyte.",
+   "formulas": [
+    "$$2\\text{HSO}_4^- \\rightarrow \\text{H}_2\\text{S}_2\\text{O}_8 + 2e^- \\quad (\\text{anode})$$"
+   ],
+   "body": "During electrolysis, persulphuric acid forms by oxidation at the anode:\n$$2\\text{HSO}_4^- \\rightarrow \\text{H}_2\\text{S}_2\\text{O}_8 + 2e^-$$\nThis dimerisation of $\\text{HSO}_4^-$ needs a large concentration of $\\text{HSO}_4^-$ ions at the anode, which is provided by a concentrated solution of sulphuric acid (the classical 50% $\\text{H}_2\\text{SO}_4$ electrolysis of Marshall's method).\nWith a dilute solution of sulphuric acid, dilute sodium sulphate or acidified dilute sodium sulphate, the anode reaction is instead the oxidation of water, $2\\text{H}_2\\text{O} \\rightarrow \\text{O}_2 + 4\\text{H}^+ + 4e^-$, and $\\text{H}_2\\text{S}_2\\text{O}_8$ is not obtained.\nHence the required electrolyte is a concentrated solution of sulphuric acid — option (3).",
+   "commonMistakes": "Choosing dilute sulphuric acid or sodium sulphate solutions — in dilute solution, oxygen (not $\\text{HSO}_4^-$ oxidation) is evolved at the anode.",
+   "alternativeMethod": null,
+   "verification": "Anodic oxidation $2\\text{HSO}_4^- \\rightarrow \\text{H}_2\\text{S}_2\\text{O}_8 + 2e^-$ demands high $[\\text{HSO}_4^-]$, i.e. concentrated $\\text{H}_2\\text{SO}_4$ — option (3) ✓.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2025 (2025-01-22 Morning), Q.14"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ25-0122-M-C-16",
+  "subjectKey": "chemistry",
+  "chapterKey": "chemistry:coordination-compounds",
+  "type": "mcq_single",
+  "text": "In which of the following complexes the CFSE, $\\Delta_0$ will be equal to zero?",
+  "options": [
+   "$[\\text{Fe}(\\text{NH}_3)_6]\\text{Br}_2$",
+   "$[\\text{Fe}(\\text{en})_3]\\text{Cl}_3$",
+   "$\\text{K}_4[\\text{Fe}(\\text{CN})_6]$",
+   "$\\text{K}_3[\\text{Fe}(\\text{SCN})_6]$"
+  ],
+  "correctOptions": [
+   3
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2025,
+  "sourceDate": "2025-01-22 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 16,
+  "sourceReference": "JEE Main 2025 official paper — 2025-01-22 Morning shift, Q.16 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2025/PYQ25-0122-M-C-16-fq1.webp",
+    "altText": "figure shown with the question on CFSE of octahedral complexes",
+    "kind": "question",
+    "isOriginalExamImage": true
+   },
+   {
+    "url": "/pyq/2025/PYQ25-0122-M-C-16-fs1.webp",
+    "altText": "t₂g³ e_g² d-orbital occupation diagram of Fe³⁺ shown in the solution",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "Octahedral crystal field stabilisation energy is $\\text{CFSE} = (-0.4\\,n_{t_{2g}} + 0.6\\,n_{e_g})\\Delta_0$; a high-spin $d^5$ ion ($t_{2g}^3e_g^2$, weak field ligand) has CFSE exactly zero.",
+   "formulas": [
+    "$$\\text{CFSE} = (-0.4\\,n_{t_{2g}} + 0.6\\,n_{e_g})\\,\\Delta_0$$"
+   ],
+   "body": "Identify the metal ion and its $d$ count in each complex:\n(1) $[\\text{Fe}(\\text{NH}_3)_6]\\text{Br}_2$: $\\text{Fe}^{2+} = [\\text{Ar}]3d^6$; with $\\text{NH}_3$ (not strong enough for Fe$^{2+}$ low spin in this context) the ion is high spin $t_{2g}^4e_g^2$: $\\text{CFSE} = (-0.4 \\times 4 + 0.6 \\times 2)\\Delta_0 = -0.4\\Delta_0 \\neq 0$.\n(2) $[\\text{Fe}(\\text{en})_3]\\text{Cl}_3$: $\\text{Fe}^{3+} = [\\text{Ar}]3d^5$; en is a strong field ligand, giving low spin $t_{2g}^5$: $\\text{CFSE} = -2.0\\Delta_0 \\neq 0$.\n(3) $\\text{K}_4[\\text{Fe}(\\text{CN})_6]$: $\\text{Fe}^{2+} = d^6$; $\\text{CN}^-$ is a strong field ligand giving $t_{2g}^6$: $\\text{CFSE} = -2.4\\Delta_0 \\neq 0$.\n(4) $\\text{K}_3[\\text{Fe}(\\text{SCN})_6]$: $\\text{Fe}^{3+} = [\\text{Ar}]3d^5$ and $\\text{SCN}^-$ is a weak field ligand (W.F.L.), so the ion stays high spin: $t_{2g}^3e_g^2$.\n$$\\text{CFSE} = (-0.4 \\times 3 + 0.6 \\times 2)\\Delta_0 = (-1.2 + 1.2)\\Delta_0 = 0$$\nHence CFSE is zero for $\\text{K}_3[\\text{Fe}(\\text{SCN})_6]$ — option (4).",
+   "commonMistakes": "Forgetting that SCN$^-$ is a weak-field ligand (so Fe$^{3+}$ remains high spin $d^5$), or assuming every $d^5$ configuration gives zero CFSE regardless of its spin state.",
+   "alternativeMethod": null,
+   "verification": "$(-0.4 \\times 3) + (0.6 \\times 2) = -1.2 + 1.2 = 0$ ✓, so option (4) matches the printed answer.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2025 (2025-01-22 Morning), Q.16"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ25-0122-M-C-17",
+  "subjectKey": "chemistry",
+  "chapterKey": "chemistry:states-of-matter",
+  "type": "mcq_single",
+  "text": "Arrange the following solutions in order of their increasing boiling points.\n(i) $10^{-4}$ M NaCl\n(ii) $10^{-4}$ M Urea\n(iii) $10^{-3}$ M NaCl\n(iv) $10^{-2}$ M NaCl",
+  "options": [
+   "(ii) < (i) < (iii) < (iv)",
+   "(ii) < (i) $\\cong$ (iii) < (iv)",
+   "(i) < (ii) < (iii) < (iv)",
+   "(iv) < (iii) < (i) < (ii)"
+  ],
+  "correctOptions": [
+   0
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2025,
+  "sourceDate": "2025-01-22 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 17,
+  "sourceReference": "JEE Main 2025 official paper — 2025-01-22 Morning shift, Q.17 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2025/PYQ25-0122-M-C-17-fq1.webp",
+    "altText": "figure shown with the question on boiling point order of solutions",
+    "kind": "question",
+    "isOriginalExamImage": true
+   },
+   {
+    "url": "/pyq/2025/PYQ25-0122-M-C-17-fs1.webp",
+    "altText": "table of i·C values for the four solutions shown in the solution",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   },
+   {
+    "url": "/pyq/2025/PYQ25-0122-M-C-17-fs2.webp",
+    "altText": "final boiling point order of the four solutions shown in the solution",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "Elevation of boiling point is a colligative property, $\\Delta T_b = i\\,K_b\\,m$; the order is decided by the effective particle concentration $i \\times C$ (NaCl: $i = 2$; urea, a non-electrolyte: $i = 1$).",
+   "formulas": [
+    "$$\\Delta T_b = i\\,K_b\\,m$$"
+   ],
+   "body": "Compute the effective particle concentration $i \\cdot C$ for each solution:\n(i) $10^{-4}$ M NaCl: $i = 2$, so $i \\cdot C = 2 \\times 10^{-4}$\n(ii) $10^{-4}$ M urea: $i = 1$, so $i \\cdot C = 1 \\times 10^{-4}$\n(iii) $10^{-3}$ M NaCl: $i = 2$, so $i \\cdot C = 2 \\times 10^{-3}$\n(iv) $10^{-2}$ M NaCl: $i = 2$, so $i \\cdot C = 2 \\times 10^{-2}$\nSince $\\Delta T_b \\propto i \\cdot C$ and $1 \\times 10^{-4} < 2 \\times 10^{-4} < 2 \\times 10^{-3} < 2 \\times 10^{-2}$, the boiling points increase in the order\n$$(\\text{ii}) < (\\text{i}) < (\\text{iii}) < (\\text{iv})$$\nwhich is option (1).",
+   "commonMistakes": "Comparing only the molarities and ignoring the van't Hoff factor — $10^{-4}$ M urea furnishes half as many particles as $10^{-4}$ M NaCl, so the urea solution boils lowest.",
+   "alternativeMethod": null,
+   "verification": "Ordering the $i \\cdot C$ values $10^{-4} < 2\\times10^{-4} < 2\\times10^{-3} < 2\\times10^{-2}$ reproduces (ii) < (i) < (iii) < (iv) ✓.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2025 (2025-01-22 Morning), Q.17"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ25-0122-M-C-19",
+  "subjectKey": "chemistry",
+  "chapterKey": "chemistry:redox-reactions",
+  "type": "mcq_single",
+  "text": "From the magnetic behaviour of $[\\text{NiCl}_4]^{2-}$ (paramagnetic) and $[\\text{Ni}(\\text{CO})_4]$ (diamagnetic), choose the correct geometry and oxidation state.",
+  "options": [
+   "$[\\text{NiCl}_4]^{2-}$ : Ni(II), square planar; $[\\text{Ni}(\\text{CO})_4]$ : Ni(0), square planar",
+   "$[\\text{NiCl}_4]^{2-}$ : Ni(II), tetrahedral; $[\\text{Ni}(\\text{CO})_4]$ : Ni(0), tetrahedral",
+   "$[\\text{NiCl}_4]^{2-}$ : Ni(II), tetrahedral; $[\\text{Ni}(\\text{CO})_4]$ : Ni(II), square planar",
+   "$[\\text{NiCl}_4]^{2-}$ : Ni(0), tetrahedral; $[\\text{Ni}(\\text{CO})_4]$ : Ni(0), square planar"
+  ],
+  "correctOptions": [
+   1
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2025,
+  "sourceDate": "2025-01-22 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 19,
+  "sourceReference": "JEE Main 2025 official paper — 2025-01-22 Morning shift, Q.19 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2025/PYQ25-0122-M-C-19-fq1.webp",
+    "altText": "figure shown with the question on the two nickel complexes",
+    "kind": "question",
+    "isOriginalExamImage": true
+   },
+   {
+    "url": "/pyq/2025/PYQ25-0122-M-C-19-fs1.webp",
+    "altText": "electronic configurations of Ni²⁺ and Ni(0) in the two complexes shown in the solution",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "Magnetic behaviour exposes the electronic arrangement: weak-field Cl$^-$ leaves Ni(II) $3d^8$ with 2 unpaired electrons (sp$^3$, paramagnetic), while strong-field CO rearranges Ni(0) to $3d^{10}$ (sp$^3$, diamagnetic).",
+   "formulas": [
+    "$$\\mu = \\sqrt{n(n+2)}\\ \\text{BM}$$"
+   ],
+   "body": "For $[\\text{NiCl}_4]^{2-}$: charge balance, $x + 4(-1) = -2$, gives Ni = +2, so $\\text{Ni}^{2+} = [\\text{Ar}]3d^8 4s^0$.\n$\\text{Cl}^-$ is a weak field ligand, so no pairing of the 3d electrons occurs; the complex uses outer $sp^3$ hybrid orbitals and is tetrahedral with 2 unpaired electrons — hence paramagnetic, consistent with the observed behaviour.\nFor $[\\text{Ni}(\\text{CO})_4]$: CO is a neutral ligand, so nickel is in oxidation state 0: Ni(0) $= [\\text{Ar}]3d^8 4s^2$.\nThe strong field CO ligand causes rearrangement of the 4s electrons into 3d, giving $[\\text{Ar}]3d^{10}4s^0$ with all electrons paired; the bonding again uses $sp^3$ hybridisation — tetrahedral and diamagnetic, again matching the observed behaviour.\nTherefore $[\\text{NiCl}_4]^{2-}$ is Ni(II), tetrahedral and $[\\text{Ni}(\\text{CO})_4]$ is Ni(0), tetrahedral — option (2).",
+   "commonMistakes": "Assigning Ni(0) to $[\\text{NiCl}_4]^{2-}$ or square planar geometry to these complexes — a square planar $d^8$ complex would be diamagnetic, contradicting the given paramagnetism of $[\\text{NiCl}_4]^{2-}$.",
+   "alternativeMethod": null,
+   "verification": "2 unpaired electrons in tetrahedral $[\\text{NiCl}_4]^{2-}$ (paramagnetic) and zero in tetrahedral $[\\text{Ni}(\\text{CO})_4]$ (diamagnetic) ✓ — option (2).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2025 (2025-01-22 Morning), Q.19"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ25-0122-M-C-20",
+  "subjectKey": "chemistry",
+  "chapterKey": "chemistry:coordination-compounds",
+  "type": "mcq_single",
+  "text": "The incorrect statements regarding geometrical isomerism are :\n(A) Propene shows geometrical isomerism.\n(B) Trans isomer has identical atoms/groups on the opposite sides of the double bond.\n(C) Cis-but-2-ene has higher dipole moment than trans-but-2-ene.\n(D) 2-methylbut-2-ene shows two geometrical isomers.\n(E) Trans-isomer has lower melting point than cis isomer.\nChoose the CORRECT answer from the options given below :",
+  "options": [
+   ", (D) and (E) only",
+   ", (D) and (E) only",
+   "and (C) only",
+   "and (E) only"
+  ],
+  "correctOptions": [
+   0
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2025,
+  "sourceDate": "2025-01-22 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 20,
+  "sourceReference": "JEE Main 2025 official paper — 2025-01-22 Morning shift, Q.20 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2025/PYQ25-0122-M-C-20-fs1.webp",
+    "altText": "structures of cis/trans but-2-ene and 2-methylbut-2-ene shown in the solution",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "Geometrical (cis–trans) isomerism requires each doubly bonded carbon to carry two different groups; cis isomers have higher dipole moments while trans isomers pack better and have higher melting points.",
+   "formulas": [
+    "$$\\text{G.I. requires: each C of C=C bonded to two different groups}$$"
+   ],
+   "body": "Test each statement:\n(A) Propene $\\text{CH}_3-\\text{CH}=\\text{CH}_2$: the terminal doubly bonded carbon carries two identical H atoms, so geometrical isomerism is not possible — statement (A) is incorrect.\n(B) By definition, the trans isomer has identical atoms/groups on opposite sides of the double bond — true.\n(C) In cis-but-2-ene the bond dipoles reinforce each other, giving a higher net dipole moment than trans-but-2-ene (nearly zero) — true.\n(D) 2-Methylbut-2-ene, $\\text{H}_3\\text{C}-\\text{C}(\\text{CH}_3)=\\text{CH}-\\text{CH}_3$: one doubly bonded carbon carries two identical $\\text{CH}_3$ groups, so it shows no geometrical isomerism — statement (D) is incorrect.\n(E) The trans isomer packs more symmetrically in the crystal lattice and therefore has a higher melting point than the cis isomer; stating that it is lower is incorrect — statement (E) is incorrect.\nThe incorrect statements are (A), (D) and (E) — option (1).",
+   "commonMistakes": "Forgetting that a double-bond carbon bearing two identical substituents (as in propene or 2-methylbut-2-ene) rules out geometrical isomerism, and reversing the cis/trans melting-point trend (trans > cis, not lower).",
+   "alternativeMethod": null,
+   "verification": "(A), (D) and (E) are the false statements, matching printed option (1).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2025 (2025-01-22 Morning), Q.20"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ25-0122-M-C-21",
+  "subjectKey": "chemistry",
+  "chapterKey": "chemistry:states-of-matter",
+  "type": "numerical",
+  "text": "Some $\\text{CO}_2$ gas was kept in a sealed container at a pressure of 1 atm and at 273 K. This entire amount of $\\text{CO}_2$ gas was later passed through an aqueous solution of $\\text{Ca(OH)}_2$. The excess unreacted $\\text{Ca(OH)}_2$ was later neutralized with 0.1 M of 40 mL HCl. If the volume of the sealed container of $\\text{CO}_2$ was x, then x is ______ $\\text{cm}^3$ (nearest integer).\n[Given : The entire amount of $\\text{CO}_2(\\text{g})$ reacted with exactly half the initial amount of $\\text{Ca(OH)}_2$ present in the aqueous solution.]",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 45.0,
+  "numericalTolerance": 0,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2025,
+  "sourceDate": "2025-01-22 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 21,
+  "sourceReference": "JEE Main 2025 official paper — 2025-01-22 Morning shift, Q.21 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2025/PYQ25-0122-M-C-21-fq1.webp",
+    "altText": "figure shown with the question on the volume of CO₂ gas absorbed by Ca(OH)₂ solution",
+    "kind": "question",
+    "isOriginalExamImage": true
+   },
+   {
+    "url": "/pyq/2025/PYQ25-0122-M-C-21-fs1.webp",
+    "altText": "figure shown with the printed solution of the CO₂ volume problem",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "CO₂ precipitates CaCO₃ from Ca(OH)₂ in a 1 : 1 ratio; the leftover Ca(OH)₂ is determined by back-titration with HCl (n-factor 2), and 1 mole of any gas at STP occupies 22400 cm³.",
+   "formulas": [
+    "$$\\text{CO}_2 + \\text{Ca(OH)}_2 \\rightarrow \\text{CaCO}_3 + \\text{H}_2\\text{O}$$",
+    "$$\\text{Ca(OH)}_2 + 2\\text{HCl} \\rightarrow \\text{CaCl}_2 + 2\\text{H}_2\\text{O}$$",
+    "$$V_{\\text{STP}} = n \\times 22400\\ \\text{cm}^3\\text{mol}^{-1}$$"
+   ],
+   "body": "Let the moles of $\\text{CO}_2$ in the container be $n$.\nCO₂ reacts with exactly half of the initial $\\text{Ca(OH)}_2$ in a 1 : 1 ratio, so:\ninitial moles of $\\text{Ca(OH)}_2 = 2n$, moles consumed $= n$, excess $\\text{Ca(OH)}_2 = n$.\nThe excess is neutralised by 0.1 M, 40 mL HCl. Equating gram equivalents (Ca(OH)₂ has n-factor 2):\n$$n \\times 2 = 0.1 \\times \\frac{40}{1000} = 4 \\times 10^{-3}$$\n$$n = 2 \\times 10^{-3}\\ \\text{mol}$$\nThe sealed container was held at 1 atm and 273 K (STP), so the volume of CO₂ is\n$$x = n \\times 22400 = 2 \\times 10^{-3} \\times 22400 = 44.8\\ \\text{cm}^3$$\nRounded to the nearest integer, $x = 45\\ \\text{cm}^3$.",
+   "commonMistakes": "Using n-factor 1 for Ca(OH)₂ in the HCl back-titration, or forgetting that the gas volume must be evaluated at STP conditions (22400 cm³ mol⁻¹) since the container is at 273 K and 1 atm.",
+   "alternativeMethod": null,
+   "verification": "$2 \\times 10^{-3} \\times 22400 = 44.8 \\approx 45$ ✓ matches the printed answer 45.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2025 (2025-01-22 Morning), Q.21"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ25-0122-M-C-22",
+  "subjectKey": "chemistry",
+  "chapterKey": "chemistry:p-block-elements",
+  "type": "numerical",
+  "text": "In Carius method for estimation of halogens, 180 mg of an organic compound produced 143.5 mg of AgCl. The percentage composition of chlorine in the compound is _______ %.\n[Given : molar mass in $\\text{g mol}^{-1}$ of Ag : 108, Cl = 35.5]",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 20.0,
+  "numericalTolerance": 0,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2025,
+  "sourceDate": "2025-01-22 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 22,
+  "sourceReference": "JEE Main 2025 official paper — 2025-01-22 Morning shift, Q.22 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "In the Carius method the halogen of the organic compound is quantitatively converted to silver halide; moles of Cl equal moles of AgCl, from which the mass percentage of chlorine follows.",
+   "formulas": [
+    "$$n_{\\text{Cl}} = n_{\\text{AgCl}} = \\frac{m_{\\text{AgCl}}}{M_{\\text{AgCl}}}$$",
+    "$$\\%\\,\\text{Cl} = \\frac{\\text{mass of Cl}}{\\text{mass of organic compound}} \\times 100$$"
+   ],
+   "body": "Molar mass of AgCl $= 108 + 35.5 = 143.5\\ \\text{g mol}^{-1}$.\nMoles of AgCl produced:\n$$n_{\\text{AgCl}} = \\frac{143.5 \\times 10^{-3}\\ \\text{g}}{143.5\\ \\text{g mol}^{-1}} = 10^{-3}\\ \\text{mol}$$\nEach AgCl unit contains one Cl atom, so $n_{\\text{Cl}} = 10^{-3}$ mol and the mass of chlorine in the compound is\n$$m_{\\text{Cl}} = 10^{-3} \\times 35.5 = 35.5 \\times 10^{-3}\\ \\text{g}$$\nPercentage of chlorine in the 180 mg sample:\n$$\\%\\,\\text{Cl} = \\frac{35.5 \\times 10^{-3}}{180 \\times 10^{-3}} \\times 100 = 19.72\\%$$\nRounded to the nearest integer, the percentage composition of chlorine is 20%.",
+   "commonMistakes": "Dividing by the molar mass of Ag (108) instead of AgCl (143.5), or dividing the chlorine mass by the mass of AgCl instead of the mass of the organic compound.",
+   "alternativeMethod": null,
+   "verification": "$(0.0355 / 0.180) \\times 100 = 19.72 \\approx 20$ ✓ matches the printed answer 20.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2025 (2025-01-22 Morning), Q.22"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ25-0122-E-C-21",
+  "subjectKey": "chemistry",
+  "chapterKey": "chemistry:atomic-structure",
+  "type": "numerical",
+  "text": "An acyclic compound with molecular formula $\\text{C}_6\\text{H}_6$, which gives only one monobromo derivative and takes up four moles of hydrogen per mole for complete hydrogenation has _______ $\\pi$ electrons.",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 8.0,
+  "numericalTolerance": 0,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2025,
+  "sourceDate": "2025-01-22 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 21,
+  "sourceReference": "JEE Main 2025 official paper — 2025-01-22 Evening shift, Q.21 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2025/PYQ25-0122-E-C-21-fq1.webp",
+    "altText": "structure of the acyclic C6H6 compound referred to in the question",
+    "kind": "question",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "An acyclic C6H6 compound has 4 degrees of unsaturation; taking up 4 mol of H2 per mole together with full molecular symmetry (only one monobromo derivative) identifies hexa-2,4-diyne with two C≡C triple bonds, i.e. 4 π bonds and hence 8 π electrons.",
+   "formulas": [
+    "$$\\text{DOU} = \\dfrac{2C + 2 - H}{2} = \\dfrac{2(6) + 2 - 6}{2} = 4$$",
+    "$$\\text{CH}_3-\\text{C}\\equiv\\text{C}-\\text{C}\\equiv\\text{C}-\\text{CH}_3$$"
+   ],
+   "body": "For the acyclic compound $\\text{C}_6\\text{H}_6$ the degree of unsaturation is $(2\\times 6 + 2 - 6)/2 = 4$; since the compound is acyclic, all four unsaturations are $\\pi$ bonds. Complete hydrogenation consumes 4 moles of $\\text{H}_2$ per mole, consistent with 4 $\\pi$ bonds. The condition of only one monobromo derivative requires all six H atoms to be equivalent, i.e. a completely symmetric molecule. This is realised by two symmetrically placed triple bonds: $\\text{CH}_3-\\text{C}\\equiv\\text{C}-\\text{C}\\equiv\\text{C}-\\text{CH}_3$ (hexa-2,4-diyne), whose two equivalent $\\text{CH}_3$ groups carry 6 equivalent hydrogens. Each triple bond contains 2 $\\pi$ bonds, so the molecule has $2\\times 2 = 4$ $\\pi$ bonds, i.e. $4\\times 2 = 8$ $\\pi$ electrons. Hence the compound has 8 $\\pi$ electrons.",
+   "commonMistakes": "Reporting the number of π bonds (4) instead of the number of π electrons (8), or proposing four C=C double bonds, which cannot satisfy the single-monobromo-derivative symmetry condition for C6H6.",
+   "alternativeMethod": null,
+   "verification": "2 triple bonds × 2 π bonds each × 2 electrons per π bond = 8 π electrons, matching the printed answer 8.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2025 (2025-01-22 Evening), Q.21"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ25-0122-E-C-22",
+  "subjectKey": "chemistry",
+  "chapterKey": "chemistry:atomic-structure",
+  "type": "numerical",
+  "text": "Niobium (Nb) and ruthenium (Ru) have \"x\" and \"y\" number of electrons in their respective 4d orbitals. The value of x + y is _______.",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 11.0,
+  "numericalTolerance": 0,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2025,
+  "sourceDate": "2025-01-22 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 22,
+  "sourceReference": "JEE Main 2025 official paper — 2025-01-22 Evening shift, Q.22 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2025/PYQ25-0122-E-C-22-fs1.webp",
+    "altText": "electronic configurations of Nb (Z = 41) and Ru (Z = 44) written in the printed solution",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "Anomalous ground-state configurations of the 4d series: both Nb (Z = 41) and Ru (Z = 44) adopt 4d^n 5s^1 arrangements rather than the simple aufbau predictions.",
+   "formulas": [
+    "$$\\text{Nb}(Z=41): [\\text{Kr}]\\ 4d^4\\ 5s^1 \\Rightarrow x = 4$$",
+    "$$\\text{Ru}(Z=44): [\\text{Kr}]\\ 4d^7\\ 5s^1 \\Rightarrow y = 7$$"
+   ],
+   "body": "Niobium has atomic number Z = 41. Beyond the krypton core (36 electrons) five electrons remain, and the observed ground-state configuration of Nb is $[\\text{Kr}]\\ 4d^4\\ 5s^1$ (one 5s electron is shifted into 4d), so the number of electrons in the 4d orbitals is x = 4. Ruthenium has Z = 44, i.e. eight electrons beyond $[\\text{Kr}]$; its observed ground-state configuration is $[\\text{Kr}]\\ 4d^7\\ 5s^1$ (again anomalous), so the number of electrons in the 4d orbitals is y = 7. Therefore $x + y = 4 + 7 = 11$.",
+   "commonMistakes": "Using the straight aufbau predictions 4d^3 5s^2 and 4d^6 5s^2, which give x + y = 9 instead of 11.",
+   "alternativeMethod": null,
+   "verification": "x + y = 4 + 7 = 11, matching the printed answer 11.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2025 (2025-01-22 Evening), Q.22"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ25-0122-E-C-23",
+  "subjectKey": "chemistry",
+  "chapterKey": "chemistry:coordination-compounds",
+  "type": "numerical",
+  "text": "The complex of $\\text{Ni}^{2+}$ ion and dimethyl glyoxime contains ______ number of Hydrogen (H) atoms.",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 14.0,
+  "numericalTolerance": 0,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2025,
+  "sourceDate": "2025-01-22 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 23,
+  "sourceReference": "JEE Main 2025 official paper — 2025-01-22 Evening shift, Q.23 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2025/PYQ25-0122-E-C-23-fq1.webp",
+    "altText": "structure of the nickel–dimethylglyoxime complex [Ni(dmg)2]",
+    "kind": "question",
+    "isOriginalExamImage": true
+   },
+   {
+    "url": "/pyq/2025/PYQ25-0122-E-C-23-fs1.webp",
+    "altText": "structure of [Ni(dmg)2] with the hydrogen atoms counted in the printed solution",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "Ni²⁺ forms the square-planar bis(dimethylglyoximato) complex [Ni(dmg)₂]; each mono-deprotonated dmg⁻ ligand retains 7 H atoms, so two ligands carry 14 H atoms in total.",
+   "formulas": [
+    "$$\\text{Ni}^{2+} + 2\\ \\text{H}_2\\text{dmg} \\rightarrow [\\text{Ni(dmg)}_2] + 2\\ \\text{H}^+$$",
+    "$$[\\text{Ni(dmg)}_2] = \\text{NiC}_8\\text{H}_{14}\\text{N}_4\\text{O}_4$$"
+   ],
+   "body": "Dimethylglyoxime ($\\text{H}_2\\text{dmg}$, $\\text{C}_4\\text{H}_8\\text{N}_2\\text{O}_2$) contains 6 H atoms in the two $\\text{CH}_3$ groups and 2 H atoms in the two N–OH groups. On complexation, $\\text{Ni}^{2+}$ combines with two mono-deprotonated ligands, releasing one N–OH proton from each: $\\text{Ni}^{2+} + 2\\ \\text{H}_2\\text{dmg} \\rightarrow [\\text{Ni(dmg)}_2] + 2\\text{H}^+$. Each $\\text{dmg}^-$ ligand therefore retains $6\\ (\\text{CH}_3) + 1\\ (\\text{N–OH}) = 7$ hydrogen atoms. With two such ligands, $[\\text{Ni(dmg)}_2] = \\text{NiC}_8\\text{H}_{14}\\text{N}_4\\text{O}_4$ contains $2 \\times 7 = 14$ hydrogen atoms. Hence the complex contains 14 hydrogen atoms.",
+   "commonMistakes": "Counting 8 H per ligand (forgetting that one N–OH proton of each ligand is lost during complexation), which gives 16 instead of 14.",
+   "alternativeMethod": null,
+   "verification": "[Ni(dmg)₂] = NiC₈H₁₄N₄O₄ contains 14 hydrogen atoms, matching the printed answer 14.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2025 (2025-01-22 Evening), Q.23"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ25-0122-E-C-24",
+  "subjectKey": "chemistry",
+  "chapterKey": "chemistry:thermodynamics",
+  "type": "numerical",
+  "text": "Consider the following cases of standard enthalpy of reaction ($\\Delta H^\\circ$ in $\\text{kJ mol}^{-1}$):\n(1) $\\text{C}_2\\text{H}_6(g) + \\dfrac{7}{2}\\text{O}_2(g) \\rightarrow 2\\text{CO}_2(g) + 3\\text{H}_2\\text{O}(l)$, $\\Delta H^\\circ_1 = -1550$\n(2) $\\text{C(graphite)} + \\text{O}_2(g) \\rightarrow \\text{CO}_2(g)$, $\\Delta H^\\circ_2 = -393.5$\n(3) $\\text{H}_2(g) + \\dfrac{1}{2}\\text{O}_2(g) \\rightarrow \\text{H}_2\\text{O}(l)$, $\\Delta H^\\circ_3 = -286$\nThe magnitude of $\\Delta_f H^\\circ$ of $\\text{C}_2\\text{H}_6(g)$ is ______ $\\text{kJ mol}^{-1}$ (Nearest integer).",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 95.0,
+  "numericalTolerance": 0,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2025,
+  "sourceDate": "2025-01-22 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 24,
+  "sourceReference": "JEE Main 2025 official paper — 2025-01-22 Evening shift, Q.24 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2025/PYQ25-0122-E-C-24-fq1.webp",
+    "altText": "the three given thermochemical equations with their standard enthalpies of reaction",
+    "kind": "question",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "Hess's law: the formation reaction of ethane is built by adding twice reaction (2), three times reaction (3) and the reverse of reaction (1), so ΔHf = 2ΔH°₂ + 3ΔH°₃ − ΔH°₁.",
+   "formulas": [
+    "$$2\\text{C(graphite)} + 3\\text{H}_2(g) \\rightarrow \\text{C}_2\\text{H}_6(g)$$",
+    "$$\\Delta H_f = 2\\Delta H^\\circ_2 + 3\\Delta H^\\circ_3 - \\Delta H^\\circ_1$$"
+   ],
+   "body": "The target formation reaction is $2\\text{C(graphite)} + 3\\text{H}_2(g) \\rightarrow \\text{C}_2\\text{H}_6(g)$. Take 2 × equation (2): $2\\text{C} + 2\\text{O}_2 \\rightarrow 2\\text{CO}_2$ with $\\Delta H = 2(-393.5) = -787\\ \\text{kJ}$. Take 3 × equation (3): $3\\text{H}_2 + \\tfrac{3}{2}\\text{O}_2 \\rightarrow 3\\text{H}_2\\text{O}(l)$ with $\\Delta H = 3(-286) = -858\\ \\text{kJ}$. Adding these and subtracting equation (1), i.e. adding its reverse $2\\text{CO}_2 + 3\\text{H}_2\\text{O} \\rightarrow \\text{C}_2\\text{H}_6 + \\tfrac{7}{2}\\text{O}_2$ with $\\Delta H = +1550\\ \\text{kJ}$, cancels $\\text{CO}_2$, $\\text{H}_2\\text{O}$ and $\\text{O}_2$ and leaves exactly the formation reaction. Hence $\\Delta H_f = 2\\Delta H^\\circ_2 + 3\\Delta H^\\circ_3 - \\Delta H^\\circ_1 = 2(-393.5) + 3(-286) - (-1550) = -787 - 858 + 1550 = -95\\ \\text{kJ mol}^{-1}$. The magnitude of $\\Delta_f H^\\circ$ of $\\text{C}_2\\text{H}_6(g)$ is $|-95| = 95\\ \\text{kJ mol}^{-1}$, which to the nearest integer is 95.",
+   "commonMistakes": "Adding the combustion enthalpy ΔH°₁ instead of subtracting it (giving a large negative value around −3195), or reporting −95 instead of the asked magnitude 95.",
+   "alternativeMethod": null,
+   "verification": "2(−393.5) + 3(−286) + 1550 = −95 → magnitude 95 kJ mol⁻¹, matching the printed answer 95.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2025 (2025-01-22 Evening), Q.24"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ25-0122-E-C-25",
+  "subjectKey": "chemistry",
+  "chapterKey": "chemistry:thermodynamics",
+  "type": "numerical",
+  "text": "20 mL of 2 M NaOH solution is added to 400 mL of 0.5 M NaOH solution. The final concentration of the solution is ______ $\\times 10^{-2}$ M. (Nearest integer).",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 57.0,
+  "numericalTolerance": 0,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2025,
+  "sourceDate": "2025-01-22 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 25,
+  "sourceReference": "JEE Main 2025 official paper — 2025-01-22 Evening shift, Q.25 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "When two solutions of the same solute are mixed, moles and volumes add, so the final molarity is the volume-weighted average of the two molarities.",
+   "formulas": [
+    "$$M_f = \\dfrac{M_1V_1 + M_2V_2}{V_1 + V_2}$$"
+   ],
+   "body": "Moles of NaOH taken from the first solution: $n_1 = M_1V_1 = 2\\ \\text{mol L}^{-1} \\times 0.020\\ \\text{L} = 0.040\\ \\text{mol}$. Moles from the second solution: $n_2 = M_2V_2 = 0.5\\ \\text{mol L}^{-1} \\times 0.400\\ \\text{L} = 0.200\\ \\text{mol}$. Total moles $= 0.040 + 0.200 = 0.240\\ \\text{mol}$, and total volume $= 20 + 400 = 420\\ \\text{mL} = 0.420\\ \\text{L}$. Therefore $M_f = \\dfrac{0.240}{0.420} = 0.571\\ \\text{M} = 57.1 \\times 10^{-2}\\ \\text{M}$, which rounds to 57 (nearest integer). Hence the final concentration of the solution is $57 \\times 10^{-2}\\ \\text{M}$.",
+   "commonMistakes": "Taking a simple (unweighted) average of the two molarities, or forgetting that both the moles and the volumes must be added before dividing.",
+   "alternativeMethod": null,
+   "verification": "(2×20 + 0.5×400)/420 = 240/420 = 0.571 M = 57.1×10⁻² M ≈ 57, matching the printed answer 57.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2025 (2025-01-22 Evening), Q.25"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ25-0123-M-C-01",
+  "subjectKey": "chemistry",
+  "chapterKey": "chemistry:thermodynamics",
+  "type": "mcq_single",
+  "text": "The element that does not belong to the same period of the remaining elements (modern periodic table) is:",
+  "options": [
+   "Palladium",
+   "Iridium",
+   "Osmium",
+   "Platinum"
+  ],
+  "correctOptions": [
+   0
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2025,
+  "sourceDate": "2025-01-23 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 1,
+  "sourceReference": "JEE Main 2025 official paper — 2025-01-23 Morning shift, Q.1 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Locating the platinum-group metals by atomic number in the modern periodic table: Pd is a 4d (5th period) element, while Os, Ir and Pt are 5d (6th period) elements.",
+   "formulas": [
+    "$$\\text{Pd}(Z=46) \\Rightarrow 5\\text{th period};\\quad \\text{Os}(76),\\ \\text{Ir}(77),\\ \\text{Pt}(78) \\Rightarrow 6\\text{th period}$$"
+   ],
+   "body": "Palladium has atomic number 46; it belongs to the 4d transition series, which lies in the 5th period of the modern periodic table. Osmium (Z = 76), iridium (Z = 77) and platinum (Z = 78) belong to the 5d transition series and are all placed in the 6th period. Hence iridium, osmium and platinum share the same (6th) period, while palladium lies in the 5th period and is the element that does not belong to the same period as the remaining three. The answer is palladium — option (1).",
+   "commonMistakes": "Assuming that all platinum-group metals lie in the same period; palladium (5th period) is the odd one out, not platinum or osmium.",
+   "alternativeMethod": null,
+   "verification": "Pd (Z = 46) is in the 5th period while Os, Ir, Pt (Z = 76–78) are in the 6th → answer (1) Palladium, matching the printed answer.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2025 (2025-01-23 Morning), Q.1"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ25-0123-M-C-02",
+  "subjectKey": "chemistry",
+  "chapterKey": "chemistry:redox-reactions",
+  "type": "mcq_single",
+  "text": "Heat treatment of muscular pain involves radiation of wavelength of about 900 nm. Which spectral line of H atom is suitable for this? (Given: Rydberg constant $R_H = 10^5\\ \\text{cm}^{-1}$, $h = 6.6 \\times 10^{-34}\\ \\text{J s}$, $c = 3 \\times 10^{8}\\ \\text{m/s}$)",
+  "options": [
+   "Paschen series, ∞ → 3",
+   "Lyman series, ∞ → 1",
+   "Balmer series, ∞ → 2",
+   "Paschen series, 5 → 3"
+  ],
+  "correctOptions": [
+   0
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2025,
+  "sourceDate": "2025-01-23 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 2,
+  "sourceReference": "JEE Main 2025 official paper — 2025-01-23 Morning shift, Q.2 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "The Rydberg formula for the hydrogen atom fixes which series a 900 nm (infrared) line belongs to; the matching series is the Paschen series ending at n₁ = 3.",
+   "formulas": [
+    "$$\\dfrac{1}{\\lambda} = R_H Z^2 \\left(\\dfrac{1}{n_1^2} - \\dfrac{1}{n_2^2}\\right)$$"
+   ],
+   "body": "Convert the wavelength to consistent units: $\\lambda = 900\\ \\text{nm} = 9 \\times 10^{-5}\\ \\text{cm}$. For the hydrogen atom $Z = 1$, so the Rydberg formula gives $\\dfrac{1}{n_1^2} - \\dfrac{1}{n_2^2} = \\dfrac{1}{\\lambda R_H} = \\dfrac{1}{(9 \\times 10^{-5}\\ \\text{cm})(10^5\\ \\text{cm}^{-1})} = \\dfrac{1}{9}$. Taking the series limit $n_2 = \\infty$ (so that $1/n_2^2 = 0$) gives $1/n_1^2 = 1/9$, hence $n_1 = 3$. A transition ending at $n_1 = 3$ belongs to the Paschen series, which lies in the infrared region — exactly the region (~900 nm) used for heat treatment of muscular pain. Therefore the suitable spectral line is the Paschen series, $\\infty \\rightarrow 3$ — option (1).",
+   "commonMistakes": "Forgetting to convert 900 nm into cm before using R_H in cm⁻¹, or naming the series from the upper level (n₂) instead of the lower level n₁ = 3.",
+   "alternativeMethod": null,
+   "verification": "1/(9×10⁻⁵ × 10⁵) = 1/9 → n₁ = 3, n₂ = ∞ → Paschen series, ∞→3, matching the printed answer (1).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2025 (2025-01-23 Morning), Q.2"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ25-0123-M-C-03",
+  "subjectKey": "chemistry",
+  "chapterKey": "chemistry:redox-reactions",
+  "type": "mcq_single",
+  "text": "The incorrect statements among the following is",
+  "options": [
+   "PH3 shows lower proton affinity than NH3.",
+   "PF5 exists but NF5 does not.",
+   "NO2 can dimerise easily.",
+   "SO2 can act as an oxidizing agent, but not as a reducing agent."
+  ],
+  "correctOptions": [
+   3
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2025,
+  "sourceDate": "2025-01-23 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 3,
+  "sourceReference": "JEE Main 2025 official paper — 2025-01-23 Morning shift, Q.3 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2025/PYQ25-0123-M-C-03-fq1.webp",
+    "altText": "structures of the molecules (PH3, PF5, NO2, SO2) referred to in the statements",
+    "kind": "question",
+    "isOriginalExamImage": true
+   },
+   {
+    "url": "/pyq/2025/PYQ25-0123-M-C-03-fs1.webp",
+    "altText": "structures of the species discussed (SO2 acting as both oxidant and reductant) shown in the solution",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "Sulphur in SO2 is in the intermediate +4 oxidation state (between −2 and +6), so SO2 can be both oxidised and reduced, i.e. it acts as both a reducing and an oxidising agent.",
+   "formulas": [
+    "$$\\text{S in SO}_2: +4\\ \\text{(intermediate state)}$$"
+   ],
+   "body": "Check each statement. (1) The lone pair on P in PH3 is large and diffuse, so PH3 is a far weaker base than NH3 — it shows lower proton affinity: TRUE. (2) P has vacant 3d orbitals and can form five bonds, so PF5 exists, while N cannot expand its octet and NF5 does not exist: TRUE. (3) NO2 is an odd-electron molecule and readily dimerises to N2O4: TRUE. (4) In SO2 sulphur is in the +4 state, which is intermediate between −2 and +6, so SO2 can both gain and lose electrons: it oxidises H2S to S ($\\text{SO}_2 + 2\\text{H}_2\\text{S} \\rightarrow 3\\text{S} + 2\\text{H}_2\\text{O}$) and reduces halogens/permanganate (e.g. it decolourises acidified KMnO4). Hence SO2 acts as BOTH an oxidising and a reducing agent, and statement (4) is incorrect. The incorrect statement is option (4).",
+   "commonMistakes": "Remembering SO2 only as a reducing agent (with KMnO4/halogens) and marking statement (4) as correct; SO2 also oxidises H2S, CO and iron salts.",
+   "alternativeMethod": null,
+   "verification": "SO2 oxidises H2S to sulphur and reduces KMnO4 — both behaviours exist → statement (4) is incorrect → answer (4), matching the printed answer.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2025 (2025-01-23 Morning), Q.3"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ25-0123-M-C-04",
+  "subjectKey": "chemistry",
+  "chapterKey": "chemistry:coordination-compounds",
+  "type": "mcq_single",
+  "text": "$\\text{CrCl}_3 \\cdot x\\text{NH}_3$ can exist as a complex. 0.1 molal aqueous solution of this complex shows a depression in freezing point of 0.558°C. Assuming 100% ionisation of this complex and coordination number of Cr is 6, the complex will be (Given $K_f = 1.86\\ \\text{K kg mol}^{-1}$)",
+  "options": [
+   "$[\\text{Cr}(\\text{NH}_3)_6]\\text{Cl}_3$",
+   "$[\\text{Cr}(\\text{NH}_3)_4\\text{Cl}_2]\\text{Cl}$",
+   "$[\\text{Cr}(\\text{NH}_3)_5\\text{Cl}]\\text{Cl}_2$",
+   "$[\\text{Cr}(\\text{NH}_3)_3\\text{Cl}_3]$"
+  ],
+  "correctOptions": [
+   2
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2025,
+  "sourceDate": "2025-01-23 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 4,
+  "sourceReference": "JEE Main 2025 official paper — 2025-01-23 Morning shift, Q.4 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2025/PYQ25-0123-M-C-04-fs1.webp",
+    "altText": "diagram of the FeO4^2− → Fe^3+ → Fe^2+ → Fe electrode potential ladder printed adjacent to the solution",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "The depression of freezing point gives the van't Hoff factor i, which equals the number of particles (ions) furnished by one formula unit of the complex on 100% ionisation.",
+   "formulas": [
+    "$$\\Delta T_f = i \\times k_f \\times m$$"
+   ],
+   "body": "Apply the colligative relation: $\\Delta T_f = i k_f m$ ⇒ $0.558 = i \\times 1.86 \\times 0.1$ ⇒ $i = 3$. So one formula unit of $\\text{CrCl}_3 \\cdot x\\text{NH}_3$ must give 3 particles in solution. With coordination number 6 for $\\text{Cr}^{3+}$, the candidate complexes ionise as follows: $[\\text{Cr}(\\text{NH}_3)_6]\\text{Cl}_3 \\rightarrow [\\text{Cr}(\\text{NH}_3)_6]^{3+} + 3\\text{Cl}^-$ (4 ions, i = 4); $[\\text{Cr}(\\text{NH}_3)_5\\text{Cl}]\\text{Cl}_2 \\rightarrow [\\text{Cr}(\\text{NH}_3)_5\\text{Cl}]^{2+} + 2\\text{Cl}^-$ (3 ions, i = 3); $[\\text{Cr}(\\text{NH}_3)_4\\text{Cl}_2]\\text{Cl} \\rightarrow [\\text{Cr}(\\text{NH}_3)_4\\text{Cl}_2]^+ + \\text{Cl}^-$ (2 ions, i = 2); $[\\text{Cr}(\\text{NH}_3)_3\\text{Cl}_3]$ is a non-electrolyte (i = 1). Only $[\\text{Cr}(\\text{NH}_3)_5\\text{Cl}]\\text{Cl}_2$ gives i = 3. Hence the complex is $[\\text{Cr}(\\text{NH}_3)_5\\text{Cl}]\\text{Cl}_2$ — option (3).",
+   "commonMistakes": "Counting only the two free Cl⁻ ions (and choosing an i = 2 complex) or forgetting that the complex ion itself counts as one particle; the complex cation plus two chloride ions give i = 3.",
+   "alternativeMethod": null,
+   "verification": "[Cr(NH₃)₅Cl]Cl₂ ⇌ [Cr(NH₃)₅Cl]²⁺ + 2Cl⁻ → 3 particles, and 3 × 1.86 × 0.1 = 0.558°C, matching the printed answer (3).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2025 (2025-01-23 Morning), Q.4"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ25-0123-M-C-05",
+  "subjectKey": "chemistry",
+  "chapterKey": "chemistry:redox-reactions",
+  "type": "mcq_single",
+  "text": "In the above diagram, the standard electrode potentials are given in volts (over the arrow). The value of $E^\\circ_{\\text{FeO}_4^{2-}/\\text{Fe}^{2+}}$ is:\n$$\\text{FeO}_4^{2-} \\xrightarrow{\\ 2.0\\ \\text{V}\\ } \\text{Fe}^{3+} \\xrightarrow{\\ 0.8\\ \\text{V}\\ } \\text{Fe}^{2+} \\xrightarrow{\\ -0.05\\ \\text{V}\\ } \\text{Fe}$$",
+  "options": [
+   "1.7 V",
+   "1.2 V",
+   "2.1 V",
+   "1.4 V"
+  ],
+  "correctOptions": [
+   0
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2025,
+  "sourceDate": "2025-01-23 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 5,
+  "sourceReference": "JEE Main 2025 official paper — 2025-01-23 Morning shift, Q.5 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2025/PYQ25-0123-M-C-05-fs1.webp",
+    "altText": "electrode potential ladder of FeO4^2− → Fe^3+ → Fe^2+ → Fe redrawn in the printed solution",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "When two half-cells are combined, ΔG° values add (ΔG° = −nFE°), so the combined standard potential is the electron-weighted average of the two step potentials.",
+   "formulas": [
+    "$$\\Delta G^\\circ = -nFE^\\circ$$",
+    "$$n_4E^\\circ_4 = n_1E^\\circ_1 + n_2E^\\circ_2$$"
+   ],
+   "body": "In $\\text{FeO}_4^{2-}$ iron is in the +6 state ($x + 4(-2) = -2$), so the step $\\text{FeO}_4^{2-} \\rightarrow \\text{Fe}^{3+}$ involves $n_1 = 3$ electrons with $E^\\circ_1 = 2.0\\ \\text{V}$, and the step $\\text{Fe}^{3+} \\rightarrow \\text{Fe}^{2+}$ involves $n_2 = 1$ electron with $E^\\circ_2 = 0.8\\ \\text{V}$. The required couple $\\text{FeO}_4^{2-} \\rightarrow \\text{Fe}^{2+}$ is the sum of these two steps and involves $n_4 = 6 - 2 = 4$ electrons. Since free energies (not potentials) add for coupled half-reactions: $-n_4FE^\\circ_4 = -n_1FE^\\circ_1 - n_2FE^\\circ_2$ ⇒ $4E^\\circ_4 = 3(2.0) + 1(0.8) = 6.0 + 0.8 = 6.8$ ⇒ $E^\\circ_4 = 6.8/4 = 1.7\\ \\text{V}$. Hence the value of $E^\\circ_{\\text{FeO}_4^{2-}/\\text{Fe}^{2+}}$ is 1.7 V — option (1).",
+   "commonMistakes": "Averaging the two potentials directly, (2.0 + 0.8)/2 = 1.4 V (option 4), without weighting by the number of electrons transferred in each step.",
+   "alternativeMethod": null,
+   "verification": "4E° = 3 × 2.0 + 1 × 0.8 → E° = 6.8/4 = 1.7 V, matching the printed answer 1.7 V (option 1).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2025 (2025-01-23 Morning), Q.5"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ25-0123-M-C-06",
+  "subjectKey": "chemistry",
+  "chapterKey": "chemistry:hydrocarbons",
+  "type": "mcq_single",
+  "text": "Match the LIST-I with LIST-II\n\nLIST-I (Name reaction)\nA. Swarts reaction\nB. Sandmeyer's reaction\nC. Wurtz Fittig reaction\nD. Finkelstein reaction\n\nLIST-II (Product obtainable)\nI. Ethyl benzene\nII. Ethyl iodide\nIII. Cyanobenzene\nIV. Ethyl fluoride\n\nChoose the correct answer from the options given below:",
+  "options": [
+   "A-II, B-III, C-I, D-IV",
+   "A-IV, B-I, C-III, D-II",
+   "A-IV, B-III, C-I, D-II",
+   "A-II, B-I, C-III, D-IV"
+  ],
+  "correctOptions": [
+   2
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2025,
+  "sourceDate": "2025-01-23 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 6,
+  "sourceReference": "JEE Main 2025 official paper — 2025-01-23 Morning shift, Q.6 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2025/PYQ25-0123-M-C-06-fq1.webp",
+    "altText": "match-the-column table of name reactions (List-I) and obtainable products (List-II)",
+    "kind": "question",
+    "isOriginalExamImage": true
+   },
+   {
+    "url": "/pyq/2025/PYQ25-0123-M-C-06-fs1.webp",
+    "altText": "reaction schemes of the Swarts, Sandmeyer, Wurtz–Fittig and Finkelstein reactions shown in the solution",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "Each named reaction has a characteristic product: Swarts (halogen → F), Sandmeyer (diazonium → CN), Wurtz–Fittig (alkyl–aryl coupling), Finkelstein (Cl → I).",
+   "formulas": [
+    "$$\\text{Et–I} + \\text{KF} \\xrightarrow{\\text{DMF}} \\text{Et–F}$$",
+    "$$\\text{PhN}_2^+\\text{Cl}^- \\xrightarrow{\\text{CuCN/KCN}} \\text{PhCN} + \\text{N}_2$$",
+    "$$\\text{Ph–Cl} + \\text{EtCl} \\xrightarrow[\\text{ether}]{\\text{Na}} \\text{Ph–Et}$$",
+    "$$\\text{Et–Cl} + \\text{NaI} \\xrightarrow{\\text{acetone}} \\text{Et–I} + \\text{NaCl}$$"
+   ],
+   "body": "A. The Swarts reaction replaces a halogen of an alkyl halide by fluorine using a heavy-metal fluoride: $\\text{Et–I} + \\text{KF}$ (DMF) $\\rightarrow \\text{Et–F}$, so the product is ethyl fluoride (IV). B. The Sandmeyer reaction converts a benzenediazonium salt to the cyano compound with CuCN/KCN: $\\text{PhN}_2^+\\text{Cl}^- \\rightarrow \\text{PhCN} + \\text{N}_2$, so the product is cyanobenzene (III). C. The Wurtz–Fittig reaction couples an aryl halide with an alkyl halide using sodium in ether: $\\text{Ph–Cl} + \\text{EtCl} \\rightarrow \\text{Ph–Et}$ (along with Ph–Ph and Et–Et), so the product is ethyl benzene (I). D. The Finkelstein reaction exchanges chlorine by iodine using NaI in acetone: $\\text{Et–Cl} + \\text{NaI} \\rightarrow \\text{Et–I} + \\text{NaCl}$, so the product is ethyl iodide (II). Hence A-IV, B-III, C-I, D-II, which is option (3).",
+   "commonMistakes": "Interchanging the products of the Swarts and Finkelstein reactions (ethyl fluoride vs ethyl iodide) or assigning cyanobenzene to the Wurtz–Fittig reaction.",
+   "alternativeMethod": null,
+   "verification": "A→IV, B→III, C→I, D→II gives option (3), matching the printed answer.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2025 (2025-01-23 Morning), Q.6"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ25-0123-M-C-07",
+  "subjectKey": "chemistry",
+  "chapterKey": "chemistry:aldehydes-ketones",
+  "type": "mcq_single",
+  "text": "Given below are two statements:\nStatement I: Fructose does not contain an aldehydic group but still reduces Tollen's reagent.\nStatement II: In the presence of base, fructose undergoes rearrangement to give glucose.\nIn the light of the above statements, choose the correct answer from the options given below",
+  "options": [
+   "Statement I is false but Statement II is true",
+   "Both Statement I and Statement II are true",
+   "Both Statement I and Statement II are false",
+   "Statement I is true but Statement II is false"
+  ],
+  "correctOptions": [
+   1
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2025,
+  "sourceDate": "2025-01-23 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 7,
+  "sourceReference": "JEE Main 2025 official paper — 2025-01-23 Morning shift, Q.7 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2025/PYQ25-0123-M-C-07-fq1.webp",
+    "altText": "structure of fructose referred to in the statements",
+    "kind": "question",
+    "isOriginalExamImage": true
+   },
+   {
+    "url": "/pyq/2025/PYQ25-0123-M-C-07-fs1.webp",
+    "altText": "figure of the fructose structure printed near the solution",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "Ketoses are reducing sugars: under alkaline conditions fructose tautomerises through enediols (Lobry de Bruyn–van Ekenstein rearrangement) to aldoses such as glucose, which then reduce Tollens' reagent.",
+   "formulas": [
+    "$$\\text{fructose} \\xrightarrow[\\text{base}]{\\text{enediol rearrangement}} \\text{glucose} + \\text{mannose}$$"
+   ],
+   "body": "Statement I: fructose is a ketohexose — it contains a ketone group at C-2 and no –CHO group — yet it reduces Tollens' reagent. This is TRUE: Tollens' reagent is alkaline (ammoniacal $\\text{AgNO}_3$), and in base fructose undergoes the enediol rearrangement to the aldoses glucose and mannose, whose free aldehydic forms then reduce $[\\text{Ag}(\\text{NH}_3)_2]^+$ to a silver mirror. Statement II: in the presence of base, fructose indeed rearranges (via the 1,2-enediol) to give glucose (together with mannose). This is TRUE. Since both Statement I and Statement II are true, the correct option is (2).",
+   "commonMistakes": "Assuming that only aldehydes reduce Tollens' reagent and therefore marking Statement I false; all reducing sugars, including ketoses, reduce it via base-catalysed enediol rearrangement.",
+   "alternativeMethod": null,
+   "verification": "Both statements are true (fructose reduces Tollens' reagent through base-catalysed rearrangement to glucose) → option (2), matching the printed answer.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2025 (2025-01-23 Morning), Q.7"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ25-0123-M-C-08",
+  "subjectKey": "chemistry",
+  "chapterKey": "chemistry:thermodynamics",
+  "type": "mcq_single",
+  "text": "2.8 × $10^{-3}$ mol of $\\text{CO}_2$ is left after removing $10^{21}$ molecules from its 'x' mg sample. The mass of $\\text{CO}_2$ taken initially is ______. (Given: $N_A = 6.02 \\times 10^{23}\\ \\text{mol}^{-1}$)",
+  "options": [
+   "196.2 mg",
+   "98.3 mg",
+   "150.4 mg",
+   "48.2 mg"
+  ],
+  "correctOptions": [
+   0
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2025,
+  "sourceDate": "2025-01-23 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 8,
+  "sourceReference": "JEE Main 2025 official paper — 2025-01-23 Morning shift, Q.8 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2025/PYQ25-0123-M-C-08-fq1.webp",
+    "altText": "schematic of the CO2 sample with molecules removed from it",
+    "kind": "question",
+    "isOriginalExamImage": true
+   },
+   {
+    "url": "/pyq/2025/PYQ25-0123-M-C-08-fs1.webp",
+    "altText": "mole-balance calculation steps for the CO2 sample shown in the printed solution",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "Mole balance: initial moles = moles left + moles removed; molecules are converted to moles using Avogadro's number.",
+   "formulas": [
+    "$$n_{\\text{initial}} = n_{\\text{left}} + \\dfrac{N_{\\text{removed}}}{N_A}$$",
+    "$$n = \\dfrac{m}{M}$$"
+   ],
+   "body": "Moles of $\\text{CO}_2$ left = $2.8 \\times 10^{-3}$ mol. Moles removed = $\\dfrac{10^{21}}{6.02 \\times 10^{23}\\ \\text{mol}^{-1}} = 1.66 \\times 10^{-3}$ mol. Hence initial moles = $2.8 \\times 10^{-3} + 1.66 \\times 10^{-3} = 4.46 \\times 10^{-3}$ mol. With $M(\\text{CO}_2) = 44\\ \\text{g mol}^{-1}$, the initial mass = $4.46 \\times 10^{-3} \\times 44 = 0.196$ g $= 196.2$ mg (equivalently, writing the sample as $x$ mg: $\\dfrac{x \\times 10^{-3}}{44} = 4.46 \\times 10^{-3}$ ⇒ $x = 196.2$). Hence the mass of $\\text{CO}_2$ taken initially is 196.2 mg — option (1).",
+   "commonMistakes": "Subtracting the left moles from the removed moles, treating 10²¹ as moles instead of molecules, or forgetting the mg → g conversion (10⁻³ factor).",
+   "alternativeMethod": null,
+   "verification": "(2.8×10⁻³ + 10²¹/6.02×10²³) × 44 × 10³ mg = (4.46×10⁻³) × 44 g ≈ 0.1962 g = 196.2 mg, matching the printed answer (1).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2025 (2025-01-23 Morning), Q.8"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ25-0123-M-C-10",
+  "subjectKey": "chemistry",
+  "chapterKey": "chemistry:coordination-compounds",
+  "type": "mcq_single",
+  "text": "The d-electronic configuration of an octahedral Co(II) complex having magnetic moment of 3.95 BM is:",
+  "options": [
+   "$t_{2g}^4\\,e_g^3$",
+   "$t_{2g}^6\\,e_g^1$",
+   "$t_{2g}^5\\,e_g^2$",
+   "$e_g^2\\,t_{2g}^5$"
+  ],
+  "correctOptions": [
+   2
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2025,
+  "sourceDate": "2025-01-23 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 10,
+  "sourceReference": "JEE Main 2025 official paper — 2025-01-23 Morning shift, Q.10 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2025/PYQ25-0123-M-C-10-fq1.webp",
+    "altText": "electronic configurations of the d-orbitals given as options",
+    "kind": "question",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "Co(II) is a d⁷ ion; the spin-only magnetic moment μ = √(n(n+2)) BM fixes the number of unpaired electrons and hence the octahedral d-orbital configuration.",
+   "formulas": [
+    "$$\\mu = \\sqrt{n(n+2)}\\ \\text{BM}$$",
+    "$$\\text{Co}^{2+}: d^7 \\Rightarrow \\text{octahedral}: t_{2g}^5e_g^2\\ (\\text{high spin, } n = 3)$$"
+   ],
+   "body": "From the magnetic moment, $\\mu^2 = n(n+2)$ ⇒ $3.95^2 \\approx 15.6 = n(n+2)$, which gives $n = 3$ unpaired electrons (n = 3 gives $\\sqrt{15} = 3.87$ BM, closest to 3.95; n = 2 gives 2.83 BM and n = 4 gives 4.90 BM). $\\text{Co}^{2+}$ is a $d^7$ ion. For an octahedral $d^7$ complex the low-spin arrangement $t_{2g}^6e_g^1$ has only 1 unpaired electron, whereas the high-spin arrangement $t_{2g}^5e_g^2$ (one pair in $t_{2g}$, so 1 unpaired in $t_{2g}$ plus 2 unpaired in $e_g$) has exactly 3 unpaired electrons, matching $n = 3$ and hence $\\mu \\approx 3.9$ BM. Therefore the d-electronic configuration is $t_{2g}^5e_g^2$ — option (3).",
+   "commonMistakes": "Choosing t₂g⁶e_g¹ (low spin) simply from the total of seven d-electrons without checking the number of unpaired electrons demanded by the magnetic moment, or picking the reversed notation e_g²t₂g⁵.",
+   "alternativeMethod": null,
+   "verification": "t₂g⁵e_g² has 3 unpaired electrons → μ = √(3×5) = 3.87 ≈ 3.95 BM ✓, matching the printed answer (3).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2025 (2025-01-23 Morning), Q.10"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ25-0123-M-C-11",
+  "subjectKey": "chemistry",
+  "chapterKey": "chemistry:coordination-compounds",
+  "type": "mcq_single",
+  "text": "The complex that shows Facial – Meridional isomerism is",
+  "options": [
+   "$[\\text{Co}(\\text{NH}_3)_3\\text{Cl}_3]$",
+   "$[\\text{Co}(\\text{NH}_3)_4\\text{Cl}_2]^+$",
+   "$[\\text{Co}(\\text{en})_3]^{3+}$",
+   "$[\\text{Co}(\\text{en})_2\\text{Cl}_2]^+$"
+  ],
+  "correctOptions": [
+   0
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2025,
+  "sourceDate": "2025-01-23 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 11,
+  "sourceReference": "JEE Main 2025 official paper — 2025-01-23 Morning shift, Q.11 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2025/PYQ25-0123-M-C-11-fq1.webp",
+    "altText": "structures of the four cobalt complexes given as options",
+    "kind": "question",
+    "isOriginalExamImage": true
+   },
+   {
+    "url": "/pyq/2025/PYQ25-0123-M-C-11-fs1.webp",
+    "altText": "classification of the complexes as Ma3b3, Ma4b2, M(AA)3 and M(AA)2b2 types in the printed solution",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "fac–mer isomerism occurs in octahedral complexes of the type Ma₃b₃ (three identical monodentate ligands of each of two kinds): the three 'a' ligands can occupy one face (facial) or lie in one meridian plane (meridional).",
+   "formulas": [
+    "$$\\text{fac/mer isomerism} \\Leftrightarrow \\text{Ma}_3\\text{b}_3\\ \\text{(octahedral)}$$"
+   ],
+   "body": "Write each complex in the Maₓbᵧ / M(AA)ₓbᵧ notation with a = NH₃, b = Cl⁻ and AA = en. (1) $[\\text{Co}(\\text{NH}_3)_3\\text{Cl}_3]$ is of the Ma₃b₃ type. (2) $[\\text{Co}(\\text{NH}_3)_4\\text{Cl}_2]^+$ is Ma₄b₂ (shows only cis–trans isomerism). (3) $[\\text{Co}(\\text{en})_3]^{3+}$ is M(AA)₃, a chelate complex with optical isomerism only. (4) $[\\text{Co}(\\text{en})_2\\text{Cl}_2]^+$ is M(AA)₂b₂ (again cis–trans, plus optical for the cis form). Only an Ma₃b₃ octahedral complex can place its three identical ligands either on one face of the octahedron (facial) or in one plane passing through the metal (meridional). Hence $[\\text{Co}(\\text{NH}_3)_3\\text{Cl}_3]$ shows facial–meridional isomerism — option (1).",
+   "commonMistakes": "Confusing fac–mer (Ma₃b₃) with cis–trans (Ma₄b₂ or M(AA)₂b₂); [Co(en)₂Cl₂]⁺ and [Co(NH₃)₄Cl₂]⁺ show cis–trans isomerism, not fac–mer.",
+   "alternativeMethod": null,
+   "verification": "[Co(NH₃)₃Cl₃] is an Ma₃b₃ complex and exists as distinct fac and mer isomers → option (1), matching the printed answer.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2025 (2025-01-23 Morning), Q.11"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ25-0123-M-C-13",
+  "subjectKey": "chemistry",
+  "chapterKey": "chemistry:redox-reactions",
+  "type": "mcq_single",
+  "text": "The correct stability order of the following species/molecules is:",
+  "options": [
+   "q > r > p",
+   "r > q > p",
+   "q > p > r",
+   "p > q > r"
+  ],
+  "correctOptions": [
+   0
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2025,
+  "sourceDate": "2025-01-23 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 13,
+  "sourceReference": "JEE Main 2025 official paper — 2025-01-23 Morning shift, Q.13 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2025/PYQ25-0123-M-C-13-fq1.webp",
+    "altText": "structures of the species/molecules labelled p, q and r whose stability is to be compared",
+    "kind": "question",
+    "isOriginalExamImage": true
+   },
+   {
+    "url": "/pyq/2025/PYQ25-0123-M-C-13-fs1.webp",
+    "altText": "aromaticity classification of species p, q and r shown in the printed solution",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "Aromatic species (cyclic, planar, fully conjugated with 4n+2 π electrons) are extra stable, antiaromatic species (4n π electrons) are destabilised, and non-aromatic species lie in between.",
+   "formulas": [
+    "$$\\text{stability: aromatic} > \\text{non-aromatic} > \\text{antiaromatic}$$"
+   ],
+   "body": "From the given structures, species q is cyclic, planar and fully conjugated with $(4n+2)$ $\\pi$ electrons, so q is aromatic (Hückel rule) and is stabilised by delocalisation. Species r does not meet the criteria for continuous cyclic delocalisation (it is non-planar or lacks complete conjugation), so r is non-aromatic and has no special stabilisation or destabilisation. Species p is cyclic, planar and conjugated but contains $4n$ $\\pi$ electrons, so p is antiaromatic and is destabilised. Since the stability order is aromatic > non-aromatic > antiaromatic, the correct order of stability is $q > r > p$ — option (1).",
+   "commonMistakes": "Placing the antiaromatic species above the non-aromatic one (q > p > r) by checking only for cyclic conjugation without applying the 4n+2 electron count.",
+   "alternativeMethod": null,
+   "verification": "q (aromatic) > r (non-aromatic) > p (antiaromatic) gives q > r > p = option (1), matching the printed answer.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2025 (2025-01-23 Morning), Q.13"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ25-0123-M-C-14",
+  "subjectKey": "chemistry",
+  "chapterKey": "chemistry:p-block-elements",
+  "type": "mcq_single",
+  "text": "Propane molecule on chlorination under photochemical condition gives two di-chloro products, \"x\" and \"y\". Amongst \"x\" and \"y\", \"x\" is an optically active molecule. How many tri-chloro products (consider only structural isomers) will be obtained from \"x\" when it is further treated with chlorine under the photochemical condition?",
+  "options": [
+   "4",
+   "2",
+   "5",
+   "3"
+  ],
+  "correctOptions": [
+   3
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2025,
+  "sourceDate": "2025-01-23 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 14,
+  "sourceReference": "JEE Main 2025 official paper — 2025-01-23 Morning shift, Q.14 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2025/PYQ25-0123-M-C-14-fq1.webp",
+    "altText": "structures of the dichloro products x and y of propane",
+    "kind": "question",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "Among the dichloro products of propane, only 1,2-dichloropropane is chiral (optically active); further free-radical chlorination of it can substitute a hydrogen at C-1, C-2 or C-3, giving three distinct trichloro structural isomers.",
+   "formulas": [
+    "$$\\text{CH}_3-\\text{CHCl}-\\text{CH}_2\\text{Cl} \\xrightarrow{\\text{Cl}_2/h\\nu} \\text{1,1,2-} /\\ \\text{1,2,2-} /\\ \\text{1,2,3-trichloropropane}$$"
+   ],
+   "body": "The optically active dichloro product of propane is x = 1,2-dichloropropane, $\\text{CH}_3-\\text{CHCl}-\\text{CH}_2\\text{Cl}$, because C-2 carries four different groups (H, Cl, CH₃ and CH₂Cl) and is a chiral centre. On further photochemical chlorination, any one of the remaining hydrogen atoms can be replaced by Cl: substitution at C-1 gives 1,1,2-trichloropropane; substitution at C-2 gives 1,2,2-trichloropropane; substitution at C-3 gives 1,2,3-trichloropropane. These three are the only distinct trichloro structural isomers obtainable from x. Hence the number of trichloro products (considering only structural isomers) is 3 — option (4).",
+   "commonMistakes": "Counting stereoisomeric forms as well (giving 4 or 5), or forgetting that C-2 still carries one replaceable H, which produces 1,2,2-trichloropropane.",
+   "alternativeMethod": null,
+   "verification": "Substitution at C-1, C-2 and C-3 of CH₃–CHCl–CH₂Cl gives 1,1,2-, 1,2,2- and 1,2,3-trichloropropane = 3 structural isomers, matching the printed answer 3 (option 4).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2025 (2025-01-23 Morning), Q.14"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ25-0123-M-C-15",
+  "subjectKey": "chemistry",
+  "chapterKey": "chemistry:alcohols-phenols-ethers",
+  "type": "mcq_single",
+  "text": "What amount of bromine will be required to convert 2 g of phenol into 2, 4, 6-tribromophenol? (Given molar mass in $\\text{g mol}^{-1}$ of C, H, O, Br are 12, 1, 16, 80 respectively)",
+  "options": [
+   "10.22 g",
+   "6.0 g",
+   "4.0 g",
+   "20.44 g"
+  ],
+  "correctOptions": [
+   0
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2025,
+  "sourceDate": "2025-01-23 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 15,
+  "sourceReference": "JEE Main 2025 official paper — 2025-01-23 Morning shift, Q.15 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Stoichiometry of electrophilic aromatic bromination: one mole of phenol consumes three moles of Br₂ to give 2,4,6-tribromophenol.",
+   "formulas": [
+    "$$\\text{C}_6\\text{H}_5\\text{OH} + 3\\text{Br}_2 \\rightarrow \\text{C}_6\\text{H}_2\\text{Br}_3\\text{OH} + 3\\text{HBr}$$"
+   ],
+   "body": "Molar mass of phenol $\\text{C}_6\\text{H}_5\\text{OH} = 6(12) + 6(1) + 16 = 94\\ \\text{g mol}^{-1}$. Moles of phenol $= \\dfrac{2}{94} = 0.021$ mol. Bromination to 2,4,6-tribromophenol requires 3 mol of $\\text{Br}_2$ per mol of phenol (one Br for each of the two ortho positions and one for the para position), so moles of bromine $= 0.021 \\times 3 = 0.064$ mol. Molar mass of $\\text{Br}_2 = 2 \\times 80 = 160\\ \\text{g mol}^{-1}$, hence mass of bromine $= 0.064 \\times 160 = 10.22$ g. Therefore the required amount of bromine is 10.22 g — option (1).",
+   "commonMistakes": "Using only 1 or 2 moles of Br₂ per mole of phenol (giving ≈ 3.4 g or 6.8 g), or using the atomic mass 80 instead of the molecular mass 160 of Br₂.",
+   "alternativeMethod": null,
+   "verification": "(2/94) × 3 × 160 = 10.2 g ≈ 10.22 g, matching the printed answer (1).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2025 (2025-01-23 Morning), Q.15"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ25-0123-M-C-16",
+  "subjectKey": "chemistry",
+  "chapterKey": "chemistry:redox-reactions",
+  "type": "mcq_single",
+  "text": "The correct set of ions (aqueous solution) with same colour from the following is:",
+  "options": [
+   "$\\text{V}^{2+},\\ \\text{Cr}^{3+},\\ \\text{Mn}^{3+}$",
+   "$\\text{Zn}^{2+},\\ \\text{V}^{3+},\\ \\text{Fe}^{3+}$",
+   "$\\text{Ti}^{4+},\\ \\text{V}^{4+},\\ \\text{Mn}^{2+}$",
+   "$\\text{Sc}^{3+},\\ \\text{Ti}^{3+},\\ \\text{Cr}^{2+}$"
+  ],
+  "correctOptions": [
+   0
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2025,
+  "sourceDate": "2025-01-23 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 16,
+  "sourceReference": "JEE Main 2025 official paper — 2025-01-23 Morning shift, Q.16 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2025/PYQ25-0123-M-C-16-fq1.webp",
+    "altText": "colours of the transition metal ions in aqueous solution",
+    "kind": "question",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "Colours of hydrated transition-metal ions depend on their d-electron configuration; d⁰ and d¹⁰ ions (Sc³⁺, Ti⁴⁺, Zn²⁺) are colourless, while the rest show characteristic colours.",
+   "formulas": [
+    "$$\\text{V}^{2+}(d^3),\\ \\text{Cr}^{3+}(d^3),\\ \\text{Mn}^{3+}(d^4)\\ \\text{— all violet in aqueous solution}$$"
+   ],
+   "body": "Examine each set. Set (1): $\\text{V}^{2+}$ is violet, $\\text{Cr}^{3+}$ is violet, and $\\text{Mn}^{3+}$ is violet — all three ions have the same colour. Set (2): $\\text{Zn}^{2+}$ (d¹⁰) is colourless, $\\text{V}^{3+}$ is green and $\\text{Fe}^{3+}$ is yellow — different colours. Set (3): $\\text{Ti}^{4+}$ (d⁰) is colourless, $\\text{V}^{4+}$ is blue and $\\text{Mn}^{2+}$ is pink — different colours. Set (4): $\\text{Sc}^{3+}$ (d⁰) is colourless, $\\text{Ti}^{3+}$ is purple and $\\text{Cr}^{2+}$ is blue — different colours. Hence only set (1) contains ions having the same colour in aqueous solution.",
+   "commonMistakes": "Recalling Cr³⁺ as green (it is violet in aqueous solution; the green colour belongs to some complexes) or forgetting that d⁰/d¹⁰ ions such as Sc³⁺, Ti⁴⁺ and Zn²⁺ are colourless.",
+   "alternativeMethod": null,
+   "verification": "V²⁺, Cr³⁺ and Mn³⁺ are all violet in aqueous solution → set (1), matching the printed answer.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2025 (2025-01-23 Morning), Q.16"
+   ],
+   "isAiGenerated": false
+  }
+ }
+]
