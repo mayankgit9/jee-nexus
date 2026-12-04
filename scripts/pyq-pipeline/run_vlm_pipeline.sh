@@ -6,6 +6,17 @@
 set -uo pipefail
 cd "$(dirname "$0")"
 
+# fresh clones lack node_modules — the SDK probe below would misread the
+# "Cannot find package" error as a dead quota and back off forever; link the
+# app's install when absent
+REPO_ROOT="$(cd ../.. && pwd)"
+if [ ! -d "$REPO_ROOT/node_modules/z-ai-web-dev-sdk" ]; then
+  if [ -d /home/z/my-project/node_modules/z-ai-web-dev-sdk ]; then
+    echo "node_modules missing in clone — linking app install"
+    ln -sfn /home/z/my-project/node_modules "$REPO_ROOT/node_modules"
+  fi
+fi
+
 BASE=/home/z/my-project/pyq_out/clean
 UPLOADS=/home/z/my-project/upload
 LOG=/tmp/pipeline_supervisor.log
