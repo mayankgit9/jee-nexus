@@ -1,1 +1,643 @@
-[]
+[
+ {
+  "publicId": "PYQ21-0224-M-M-11",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:sets-relations-functions",
+  "type": "mcq_single",
+  "text": "If $f:\\mathbb{R}\\to\\mathbb{R}$ is a function defined by $f(x) = [x-1]\\cos\\left(\\frac{\\pi(2x-1)}{2}\\right)$, where $[\\,.\\,]$ denotes the greatest integer function, then $f$ is :",
+  "options": [
+   "discontinuous at all integral values of $x$ except at $x = 1$",
+   "continuous only at $x = 1$",
+   "continuous for every real $x$",
+   "discontinuous only at $x = 1$"
+  ],
+  "correctOptions": [
+   2
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2021,
+  "sourceDate": "2021-02-24 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 11,
+  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Morning shift, Q.11 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "The greatest-integer function $[x-1]$ jumps only at integers, but at every integer $n$ the cosine factor $\\cos\\left(\\frac{\\pi(2n-1)}{2}\\right) = \\cos\\left(n\\pi - \\frac{\\pi}{2}\\right) = 0$ vanishes, so the one-sided limits of the product still agree with $f(n)$.",
+   "formulas": [
+    "\\cos\\left(n\\pi - \\frac{\\pi}{2}\\right) = 0 \\text{ for every integer } n",
+    "\\text{LHL} = \\lim_{x \\to n^-} f(x), \\quad \\text{RHL} = \\lim_{x \\to n^+} f(x)"
+   ],
+   "body": "Step 1 — Continuity at non-integral points. Between two consecutive integers, $[x-1]$ is constant and $\\cos\\left(\\frac{\\pi(2x-1)}{2}\\right)$ is continuous, so $f$ is continuous at every non-integral $x$.\n\nStep 2 — Behaviour at an integer $x = n$. Write the argument of cosine at $x = n$:\n$$\\frac{\\pi(2n-1)}{2} = n\\pi - \\frac{\\pi}{2}$$\n$$\\cos\\left(n\\pi - \\frac{\\pi}{2}\\right) = \\cos n\\pi\\cos\\frac{\\pi}{2} + \\sin n\\pi\\sin\\frac{\\pi}{2} = 0 + 0 = 0$$\nSo the cosine factor vanishes exactly at every integer.\n\nStep 3 — Compare the one-sided limits and the value at $x = n$.\nLHL: for $x \\to n^-$, $[x-1] = n-2$ and $\\cos\\left(\\frac{\\pi(2x-1)}{2}\\right) \\to 0$, so\n$$\\lim_{x \\to n^-} f(x) = (n-2)\\cdot 0 = 0$$\nRHL: for $x \\to n^+$, $[x-1] = n-1$ and the cosine still tends to $0$, so\n$$\\lim_{x \\to n^+} f(x) = (n-1)\\cdot 0 = 0$$\nValue: $f(n) = [n-1]\\cos\\left(\\frac{\\pi(2n-1)}{2}\\right) = (n-1)\\cdot 0 = 0$.\n\nStep 4 — Conclusion: LHL = RHL $= f(n) = 0$ at every integer, and $f$ is continuous elsewhere, so $f$ is continuous for every real $x$ — printed option (3).",
+   "commonMistakes": "Assuming the jump of $[x-1]$ at each integer automatically makes $f$ discontinuous there — the cosine factor is an odd multiple of $\\frac{\\pi}{2}$ at every integer, which kills the jump and makes all three values equal to $0$.",
+   "alternativeMethod": null,
+   "verification": "At $n = 2$: LHL $= 0\\cdot\\cos\\frac{3\\pi}{2} = 0$, RHL $= 1\\cdot\\cos\\frac{3\\pi}{2} = 0$, $f(2) = 1\\cdot 0 = 0$ — all agree, confirming continuity at a typical integer.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2021 (2021-02-24 Morning), Q.11"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ21-0224-M-M-12",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:sets-relations-functions",
+  "type": "mcq_single",
+  "text": "Let $f:\\mathbb{R}\\to\\mathbb{R}$ be defined as $f(x) = 2x - 1$ and $g:\\mathbb{R}-\\{1\\}\\to\\mathbb{R}$ be defined as $g(x) = \\frac{x-\\frac{1}{2}}{x-1}$. Then the composition function $f(g(x))$ is :",
+  "options": [
+   "onto but not one-one",
+   "both one-one and onto",
+   "one-one but not onto",
+   "neither one-one nor onto"
+  ],
+  "correctOptions": [
+   2
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2021,
+  "sourceDate": "2021-02-24 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 12,
+  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Morning shift, Q.12 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Compose the two rules and simplify; a function of the form $1 + \\frac{1}{x-1}$ is strictly monotonic on its domain (hence one-one) but can never attain the value $1$ (hence not onto $\\mathbb{R}$).",
+   "formulas": [
+    "f(g(x)) = 2g(x) - 1",
+    "g(x) = \\frac{x-\\frac{1}{2}}{x-1}",
+    "f(g(x)) = 1 + \\frac{1}{x-1}"
+   ],
+   "body": "Step 1 — Compose. With $f(x) = 2x-1$ and $g(x) = \\dfrac{x-\\frac{1}{2}}{x-1}$ (domain $\\mathbb{R}-\\{1\\}$),\n$$f(g(x)) = 2g(x) - 1 = 2\\left(\\frac{x-\\frac{1}{2}}{x-1}\\right) - 1$$\n\nStep 2 — Simplify over the common denominator $x-1$:\n$$f(g(x)) = \\frac{2\\left(x-\\frac{1}{2}\\right) - (x-1)}{x-1} = \\frac{(2x-1)-(x-1)}{x-1} = \\frac{x}{x-1}$$\nDividing: $\\dfrac{x}{x-1} = \\dfrac{(x-1)+1}{x-1} = 1 + \\dfrac{1}{x-1}$.\n\nStep 3 — One-one: suppose $f(g(x_1)) = f(g(x_2))$. Then\n$$1 + \\frac{1}{x_1-1} = 1 + \\frac{1}{x_2-1} \\Rightarrow \\frac{1}{x_1-1} = \\frac{1}{x_2-1} \\Rightarrow x_1 = x_2$$\nso the composition is one-one. (Equivalently, $\\frac{d}{dx}\\left(1+\\frac{1}{x-1}\\right) = -\\frac{1}{(x-1)^2} < 0$, strictly decreasing.)\n\nStep 4 — Onto: $f(g(x)) = 1 + \\frac{1}{x-1}$ can never equal $1$, since that would need $\\frac{1}{x-1} = 0$, impossible. Hence\n$$\\text{Range of } f(g(x)) = \\mathbb{R} - \\{1\\} \\neq \\mathbb{R}$$\nso it is not onto (the codomain is $\\mathbb{R}$).\n\nTherefore $f(g(x))$ is one-one but not onto — printed option (3).",
+   "commonMistakes": "Forgetting that the codomain of the composition is $\\mathbb{R}$ while its range is only $\\mathbb{R}-\\{1\\}$, or assuming that the one-one property of $f$ automatically transfers without checking the range of the inner function $g$.",
+   "alternativeMethod": null,
+   "verification": "Solve $1+\\frac{1}{x-1} = 1 \\Rightarrow \\frac{1}{x-1} = 0$: no solution, confirming $1$ is missed; and $x\\mapsto\\frac{1}{x-1}$ is injective, confirming one-one.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2021 (2021-02-24 Morning), Q.12"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ21-0224-M-M-13",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:probability",
+  "type": "mcq_single",
+  "text": "An ordinary dice is rolled for a certain number of times. If the probability of getting an odd number 2 times is equal to the probability of getting an even number 3 times, then the probability of getting an odd number for odd number of times is :",
+  "options": [
+   "$\\frac{1}{32}$",
+   "$\\frac{5}{16}$",
+   "$\\frac{3}{16}$",
+   "$\\frac{1}{2}$"
+  ],
+  "correctOptions": [
+   3
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2021,
+  "sourceDate": "2021-02-24 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 13,
+  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Morning shift, Q.13 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Each roll is odd with probability $\\frac{1}{2}$, so in $n$ rolls $P(\\text{exactly } k \\text{ odds}) = {}^nC_k\\left(\\frac{1}{2}\\right)^n$. The equality ${}^nC_2 = {}^nC_3$ forces $n = 2 + 3 = 5$.",
+   "formulas": [
+    "P(\\text{exactly } k \\text{ odd numbers in } n \\text{ rolls}) = {}^nC_k\\left(\\frac{1}{2}\\right)^n",
+    "{}^nC_r = {}^nC_s \\Rightarrow n = r + s",
+    "\\sum_{k \\text{ odd}} {}^nC_k = 2^{n-1}"
+   ],
+   "body": "Step 1 — Set up the single-trial probability. For a fair die, $P(\\text{odd}) = P(\\text{even}) = \\frac{1}{2}$ (odd faces 1, 3, 5; even faces 2, 4, 6).\n\nStep 2 — Translate the given equality. In $n$ independent rolls, using the binomial distribution with $p = \\frac{1}{2}$:\n$$P(\\text{exactly 2 odd numbers}) = {}^nC_2\\left(\\frac{1}{2}\\right)^{2}\\left(\\frac{1}{2}\\right)^{n-2} = {}^nC_2\\left(\\frac{1}{2}\\right)^{n}$$\n$$P(\\text{exactly 3 even numbers}) = {}^nC_3\\left(\\frac{1}{2}\\right)^{3}\\left(\\frac{1}{2}\\right)^{n-3} = {}^nC_3\\left(\\frac{1}{2}\\right)^{n}$$\nThe two are equal:\n$${}^nC_2\\left(\\frac{1}{2}\\right)^{n} = {}^nC_3\\left(\\frac{1}{2}\\right)^{n} \\Rightarrow {}^nC_2 = {}^nC_3$$\n\nStep 3 — Solve for $n$. Since ${}^nC_r = {}^nC_{n-r}$, the equality ${}^nC_2 = {}^nC_3$ gives $2 = n - 3$, i.e.\n$$n = 5$$\n(Check: ${}^5C_2 = {}^5C_3 = 10$.)\n\nStep 4 — Required probability: odd number of odds among the 5 rolls (i.e. 1, 3 or 5 odd numbers):\n$$P = \\left[{}^5C_1 + {}^5C_3 + {}^5C_5\\right]\\left(\\frac{1}{2}\\right)^{5} = \\frac{5 + 10 + 1}{32} = \\frac{16}{32} = \\frac{1}{2}$$\nTherefore the probability is $\\frac{1}{2}$ — printed option (4).",
+   "commonMistakes": "Misreading \"even number 3 times\" as \"odd number 3 times\" (which would give ${}^nC_2 = {}^nC_{n-3}$ and a wrong $n$), or forgetting the case of exactly 5 odds in the final odd-count sum.",
+   "alternativeMethod": null,
+   "verification": "Sanity check: by symmetry $P(\\text{odd count is odd}) = \\frac{2^{n-1}}{2^n} = \\frac{1}{2}$ for any $n \\geq 1$ when $p = \\frac{1}{2}$, and the computed $\\frac{16}{32} = \\frac{1}{2}$ matches.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2021 (2021-02-24 Morning), Q.13"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ21-0224-M-M-14",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:permutations-combinations",
+  "type": "mcq_single",
+  "text": "A scientific committee is to be formed from 6 Indians and 8 foreigners, which includes at least 2 Indians and double the number of foreigners as Indians. Then the number of ways, the committee can be formed, is :",
+  "options": [
+   "1625",
+   "575",
+   "560",
+   "1050"
+  ],
+  "correctOptions": [
+   0
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2021,
+  "sourceDate": "2021-02-24 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 14,
+  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Morning shift, Q.14 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "If the committee has $i$ Indians it must have $2i$ foreigners (double), with the constraint $i \\geq 2$; the possible cases are $i = 2, 3, 4$ (limited by having only 8 foreigners: $2i \\leq 8$) and each case contributes ${}^6C_i \\times {}^8C_{2i}$ selections.",
+   "formulas": [
+    "\\text{Ways}(i) = {}^6C_i \\times {}^8C_{2i}",
+    "{}^6C_2 = 15,\\ {}^8C_4 = 70,\\ {}^6C_3 = 20,\\ {}^8C_6 = 28,\\ {}^6C_4 = 15,\\ {}^8C_8 = 1"
+   ],
+   "body": "Step 1 — Translate the constraints. Let the committee contain $i$ Indians. The number of foreigners must be exactly double: $2i$ foreigners. Also $i \\geq 2$ (at least 2 Indians), and the committee must fit within the available people: $2i \\leq 8$ foreigners gives $i \\leq 4$.\nSo the possible cases are $i = 2, 3, 4$.\n\nStep 2 — Count each case (choose $i$ Indians from 6 and $2i$ foreigners from 8).\nCase $i = 2$: 2 Indians and 4 foreigners:\n$${}^6C_2 \\times {}^8C_4 = 15 \\times 70 = 1050$$\nCase $i = 3$: 3 Indians and 6 foreigners:\n$${}^6C_3 \\times {}^8C_6 = 20 \\times 28 = 560$$\nCase $i = 4$: 4 Indians and 8 foreigners:\n$${}^6C_4 \\times {}^8C_8 = 15 \\times 1 = 15$$\n\nStep 3 — Add the disjoint cases:\n$$\\text{Total} = 1050 + 560 + 15 = 1625$$\nTherefore the committee can be formed in $1625$ ways — printed option (1).",
+   "commonMistakes": "Stopping at $i \\leq 3$ (forgetting the 4-Indians/8-foreigners case, which still satisfies \"double\"), or reading \"double the number of foreigners\" backwards and taking half as many foreigners as Indians.",
+   "alternativeMethod": null,
+   "verification": "$1050 + 560 + 15 = 1625$, and each case respects \"foreigners = 2 × Indians\" and \"Indians $\\geq 2$\"; the case $i = 5$ is impossible since it would need 10 foreigners but only 8 exist.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2021 (2021-02-24 Morning), Q.14"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ21-0224-M-M-15",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:circles",
+  "type": "mcq_single",
+  "text": "The area (in sq. units) of the part of the circle $x^2 + y^2 = 36$, which is outside the parabola $y^2 = 9x$, is :",
+  "options": [
+   "$24\\pi + 3\\sqrt{3}$",
+   "$12\\pi - 3\\sqrt{3}$",
+   "$24\\pi - 3\\sqrt{3}$",
+   "$12\\pi + 3\\sqrt{3}$"
+  ],
+  "correctOptions": [
+   2
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2021,
+  "sourceDate": "2021-02-24 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 15,
+  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Morning shift, Q.15 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "The part of the disc $x^2+y^2\\leq 36$ inside the parabola $y^2 = 9x$ consists of the region between the parabola's arms ($0 \\leq x \\leq 3$) together with the whole right cap of the disc ($x \\geq 3$); the required outside area is the disc area minus these two pieces.",
+   "formulas": [
+    "x^2 + 9x - 36 = 0 \\Rightarrow x = 3 \\text{ (intersection)}",
+    "\\int \\sqrt{a^2-x^2}\\,dx = \\frac{x}{2}\\sqrt{a^2-x^2} + \\frac{a^2}{2}\\sin^{-1}\\frac{x}{a}",
+    "\\text{Area} = 36\\pi - 2\\int_0^3 3\\sqrt{x}\\,dx - 2\\int_3^6 \\sqrt{36-x^2}\\,dx"
+   ],
+   "body": "Step 1 — Find where the curves meet. Substitute $y^2 = 9x$ into $x^2 + y^2 = 36$:\n$$x^2 + 9x - 36 = 0 \\Rightarrow (x+12)(x-3) = 0 \\Rightarrow x = 3$$\n(rejecting $x = -12$). At $x = 3$: $y^2 = 27$, so $y = \\pm 3\\sqrt{3}$ — the curves meet at $(3, \\pm 3\\sqrt{3})$.\n\nStep 2 — Describe the region inside the parabola. For $0 \\leq x \\leq 3$ the disc lies above/below the parabola arms $y = \\pm 3\\sqrt{x}$ (at $x=1$: $\\sqrt{35} > 3$), and for $x \\geq 3$ the entire remaining cap of the disc satisfies $y^2 \\leq 36 - x^2 \\leq 27 < 9x$, i.e. the whole cap is inside the parabola. Hence\n$$\\text{Area inside parabola} = 2\\int_0^3 3\\sqrt{x}\\,dx + 2\\int_3^6 \\sqrt{36-x^2}\\,dx$$\n\nStep 3 — Required (outside) area:\n$$\\text{Area} = \\pi(6)^2 - 2\\int_0^3 3\\sqrt{x}\\,dx - 2\\int_3^6 \\sqrt{36-x^2}\\,dx$$\nFirst integral:\n$$2\\int_0^3 3\\sqrt{x}\\,dx = 6\\cdot\\frac{2}{3}\\left[x^{3/2}\\right]_0^3 = 4 \\cdot 3\\sqrt{3} = 12\\sqrt{3}$$\nSecond integral (using $\\int\\sqrt{a^2-x^2}dx = \\frac{x}{2}\\sqrt{a^2-x^2} + 18\\sin^{-1}\\frac{x}{6}$ with $a = 6$):\n$$2\\int_3^6 \\sqrt{36-x^2}\\,dx = 2\\left[\\frac{x}{2}\\sqrt{36-x^2} + 18\\sin^{-1}\\frac{x}{6}\\right]_3^6$$\nAt $x = 6$: $0 + 18\\cdot\\frac{\\pi}{2} = 9\\pi$. At $x = 3$: $\\frac{3}{2}\\cdot 3\\sqrt{3} + 18\\cdot\\frac{\\pi}{6} = \\frac{9\\sqrt{3}}{2} + 3\\pi$.\nDifference: $9\\pi - 3\\pi - \\frac{9\\sqrt{3}}{2} = 6\\pi - \\frac{9\\sqrt{3}}{2}$, so the piece equals $12\\pi - 9\\sqrt{3}$.\n\nStep 4 — Combine:\n$$\\text{Area} = 36\\pi - 12\\sqrt{3} - \\left(12\\pi - 9\\sqrt{3}\\right) = 24\\pi - 3\\sqrt{3}$$\nTherefore the required area is $24\\pi - 3\\sqrt{3}$ sq. units — printed option (3).",
+   "commonMistakes": "Removing only the region between the parabola's arms and forgetting that the whole cap of the disc to the right of $x = 3$ also lies inside the parabola, which yields the wrong value $36\\pi - 12\\sqrt{3}$ (not among the options).",
+   "alternativeMethod": null,
+   "verification": "Numerically: $36\\pi - 12\\sqrt{3} - (12\\pi - 9\\sqrt{3}) = 113.10 - 20.78 - 21.92 = 70.4$ and $24\\pi - 3\\sqrt{3} = 75.40 - 5.20 = 70.2$ — matching to rounding, confirming the algebra.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2021 (2021-02-24 Morning), Q.15"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ21-0224-M-M-16",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:permutations-combinations",
+  "type": "mcq_single",
+  "text": "Let $p$ and $q$ be two positive numbers such that $p + q = 2$ and $p^4 + q^4 = 272$. Then $p$ and $q$ are roots of the equation :",
+  "options": [
+   "$x^2 - 2x + 2 = 0$",
+   "$x^2 - 2x + 8 = 0$",
+   "$x^2 - 2x + 136 = 0$",
+   "$x^2 - 2x + 16 = 0$"
+  ],
+  "correctOptions": [
+   3
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2021,
+  "sourceDate": "2021-02-24 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 16,
+  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Morning shift, Q.16 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Express $p^4 + q^4$ in terms of $s = p+q$ and $r = pq$ using $(p^2+q^2)^2 - 2p^2q^2$; the given data then yields a quadratic in $pq$, and the required equation is $x^2 - sx + r = 0$.",
+   "formulas": [
+    "p^4 + q^4 = (p^2 + q^2)^2 - 2p^2q^2",
+    "p^2 + q^2 = (p+q)^2 - 2pq",
+    "x^2 - (p+q)x + pq = 0"
+   ],
+   "body": "Step 1 — Introduce $r = pq$. Since $p + q = 2$,\n$$p^2 + q^2 = (p+q)^2 - 2pq = 4 - 2r$$\n\nStep 2 — Rewrite $p^4 + q^4 = 272$:\n$$p^4 + q^4 = (p^2 + q^2)^2 - 2p^2q^2 = (4-2r)^2 - 2r^2$$\nExpanding: $16 - 16r + 4r^2 - 2r^2 = 272$, so\n$$16 - 16pq + 2p^2q^2 = 272$$\n\nStep 3 — Solve the resulting quadratic in $pq$:\n$$(pq)^2 - 8pq - 128 = 0$$\n$$pq = \\frac{8 \\pm \\sqrt{64 + 512}}{2} = \\frac{8 \\pm 24}{2} = 16 \\text{ or } -8$$\nTaking the positive value, $pq = 16$.\n\nStep 4 — Form the equation with roots $p$ and $q$:\n$$x^2 - (p+q)x + pq = 0 \\Rightarrow x^2 - 2x + 16 = 0$$\nTherefore $p$ and $q$ are roots of $x^2 - 2x + 16 = 0$ — printed option (4).",
+   "commonMistakes": "Using $p^4 + q^4 = (p^2 - q^2)^2 + 2p^2q^2$ incorrectly, or forgetting that only the positive root $pq = 16$ (and not $-8$) is admissible when forming the required equation.",
+   "alternativeMethod": null,
+   "verification": "With $p+q = 2$ and $pq = 16$, the roots of $x^2 - 2x + 16 = 0$ indeed have sum 2 and product 16, consistent with the printed key (4).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2021 (2021-02-24 Morning), Q.16"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ21-0224-M-M-17",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:permutations-combinations",
+  "type": "mcq_single",
+  "text": "Two vertical poles are 150 m apart and the height of one is three times that of the other. If from the middle point of the line joining their feet, an observer finds the angles of elevation of their tops to be complementary, then the height of the shorter pole (in meters) is :",
+  "options": [
+   "$20\\sqrt{3}$",
+   "$25\\sqrt{3}$",
+   "$30$",
+   "$25$"
+  ],
+  "correctOptions": [
+   1
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2021,
+  "sourceDate": "2021-02-24 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 17,
+  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Morning shift, Q.17 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "From the midpoint each pole is 75 m away; if the angles of elevation $\\theta_1, \\theta_2$ are complementary then $\\tan\\theta_1 \\tan\\theta_2 = 1$, which turns the geometry into a single equation for $h$.",
+   "formulas": [
+    "\\tan\\theta_1 = \\frac{h}{75}, \\quad \\tan\\theta_2 = \\frac{3h}{75}",
+    "\\theta_1 + \\theta_2 = 90^\\circ \\Rightarrow \\tan\\theta_1\\tan\\theta_2 = 1",
+    "h = \\frac{75}{\\sqrt{3}} = 25\\sqrt{3}"
+   ],
+   "body": "Step 1 — Set up the geometry. The poles are 150 m apart, so from the midpoint of the line joining their feet, each pole is $\\frac{150}{2} = 75$ m away (horizontally).\nLet the shorter pole have height $h$; the taller one is $3h$.\n\nStep 2 — Write the tangents of the angles of elevation $\\theta_1$ (top of shorter pole) and $\\theta_2$ (top of taller pole):\n$$\\tan\\theta_1 = \\frac{h}{75}, \\qquad \\tan\\theta_2 = \\frac{3h}{75}$$\n\nStep 3 — Use the complementary condition. The angles of elevation are complementary:\n$$\\theta_1 + \\theta_2 = 90^\\circ \\Rightarrow \\tan\\theta_1\\tan\\theta_2 = \\tan\\theta_1\\cot\\theta_1 = 1$$\nTherefore\n$$\\frac{h}{75} \\cdot \\frac{3h}{75} = 1$$\n\nStep 4 — Solve for $h$:\n$$\\frac{3h^2}{75^2} = 1 \\Rightarrow h^2 = \\frac{75^2}{3} = \\frac{5625}{3} = 1875$$\n$$h = \\sqrt{1875} = 25\\sqrt{3} \\text{ m}$$\n\nTherefore the height of the shorter pole is $25\\sqrt{3}$ m — printed option (2).",
+   "commonMistakes": "Using 150 m (the full separation) instead of 75 m for the horizontal distance from the midpoint, or forgetting that complementary angles give the product of tangents equal to 1 (not the sum).",
+   "alternativeMethod": null,
+   "verification": "$25\\sqrt{3} \\approx 43.3$ m; check: $\\tan\\theta_1 = 43.3/75 \\approx 0.577 = \\tan 30^\\circ$, $\\tan\\theta_2 = 129.9/75 \\approx 1.732 = \\tan 60^\\circ$, and $30^\\circ + 60^\\circ = 90^\\circ$ — complementary as required.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2021 (2021-02-24 Morning), Q.17"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ21-0224-M-M-18",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:trigonometry",
+  "type": "mcq_single",
+  "text": "$\\lim_{x \\to 0} \\dfrac{\\displaystyle\\int_0^{x^2} \\sin\\sqrt{t}\\ dt}{x^3}$ is equal to :",
+  "options": [
+   "$\\frac{2}{3}$",
+   "$\\frac{3}{2}$",
+   "$0$",
+   "$\\frac{1}{15}$"
+  ],
+  "correctOptions": [
+   0
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2021,
+  "sourceDate": "2021-02-24 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 18,
+  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Morning shift, Q.18 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "The integral $\\int_0^{x^2}\\sin\\sqrt{t}\\,dt$ vanishes at $x = 0$, giving a $\\frac{0}{0}$ form; substitute $t = u^2$ (or apply L'Hôpital with the chain rule $\\frac{d}{dx}\\int_0^{x^2}\\sin\\sqrt{t}\\,dt = \\sin x \\cdot 2x$) and finish with $\\lim_{x\\to 0}\\frac{\\sin x}{x} = 1$.",
+   "formulas": [
+    "\\int_0^{x^2} \\sin\\sqrt{t}\\,dt = 2\\int_0^{x} u\\sin u\\,du = -2x\\cos x + 2\\sin x",
+    "\\frac{d}{dx}\\int_0^{x^2}\\sin\\sqrt{t}\\,dt = \\sin x \\cdot 2x",
+    "\\lim_{x \\to 0}\\frac{\\sin x}{x} = 1"
+   ],
+   "body": "Step 1 — Identify the form. At $x = 0$ the upper limit equals the lower limit, so the integral is $0$ and the denominator is $0$: a $\\frac{0}{0}$ indeterminate form.\n\nStep 2 — Remove the square root. Substitute $t = u^2$, $dt = 2u\\,du$; as $t$ runs from $0$ to $x^2$, $u$ runs from $0$ to $x$ (taking $x > 0$; the limit is symmetric in magnitude):\n$$\\int_0^{x^2}\\sin\\sqrt{t}\\,dt = \\int_0^{x}\\sin u \\cdot 2u\\,du$$\nIntegrating by parts:\n$$2\\int_0^x u\\sin u\\,du = 2\\left[-u\\cos u + \\sin u\\right]_0^x = -2x\\cos x + 2\\sin x$$\n\nStep 3 — Form the limit and use the standard expansions ($\\sin x = x - \\frac{x^3}{6} + \\cdots$, $\\cos x = 1 - \\frac{x^2}{2} + \\cdots$):\n$$\\lim_{x \\to 0}\\frac{-2x\\cos x + 2\\sin x}{x^3} = \\lim_{x \\to 0}\\frac{-2x\\left(1 - \\frac{x^2}{2}\\right) + 2\\left(x - \\frac{x^3}{6}\\right)}{x^3}$$\n$$= \\lim_{x \\to 0}\\frac{(-2x + x^3) + \\left(2x - \\frac{x^3}{3}\\right)}{x^3} = \\lim_{x \\to 0}\\frac{\\frac{2}{3}x^3}{x^3} = \\frac{2}{3}$$\n\n(Equivalently, by L'Hôpital: $\\lim_{x\\to 0}\\frac{\\sin x\\cdot 2x}{3x^2} = \\frac{2}{3}\\lim_{x\\to 0}\\frac{\\sin x}{x} = \\frac{2}{3}$.)\n\nTherefore the limit is $\\frac{2}{3}$ — printed option (1).",
+   "commonMistakes": "Forgetting the chain rule factor $2x$ when differentiating the integral with an $x^2$ upper limit (which gives the wrong limit 0), or treating $\\sin\\sqrt{t}$ as $\\sin t$.",
+   "alternativeMethod": null,
+   "verification": "Numerically at $x = 0.1$: $\\int_0^{0.01}\\sin\\sqrt{t}\\,dt \\approx 6.67\\times10^{-4}\\cdot\\tfrac{1}{1} \\approx 0.000667$ and $x^3 = 0.001$, ratio $\\approx 0.667 = \\frac{2}{3}$.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2021 (2021-02-24 Morning), Q.18"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ21-0224-M-M-19",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:trigonometry",
+  "type": "mcq_single",
+  "text": "If $e^{(\\cos^{2}x + \\cos^{4}x + \\cos^{6}x + \\ldots \\infty)\\log_{e}2}$ satisfies the equation $t^2 - 9t + 8 = 0$, then the value of $\\dfrac{2\\sin x}{\\sin x + \\sqrt{3}\\cos x}$, $\\left(0 < x < \\frac{\\pi}{2}\\right)$ is :",
+  "options": [
+   "$2\\sqrt{3}$",
+   "$\\frac{3}{2}$",
+   "$\\sqrt{3}$",
+   "$\\frac{1}{2}$"
+  ],
+  "correctOptions": [
+   3
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2021,
+  "sourceDate": "2021-02-24 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 19,
+  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Morning shift, Q.19 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Sum the geometric series $\\cos^{2}x + \\cos^{4}x + \\ldots = \\frac{\\cos^{2}x}{1-\\cos^{2}x} = \\cot^{2}x$; the expression becomes $2^{\\cot^{2}x}$, and the quadratic $t^2-9t+8=0$ restricts its value to 8, forcing $\\cot^{2}x = 3$.",
+   "formulas": [
+    "\\cos^{2}x + \\cos^{4}x + \\cos^{6}x + \\ldots = \\frac{\\cos^{2}x}{1 - \\cos^{2}x} = \\cot^{2}x \\quad (|\\cos^{2}x| < 1)",
+    "e^{\\cot^{2}x\\log_{e}2} = 2^{\\cot^{2}x}",
+    "t^2 - 9t + 8 = (t-1)(t-8) = 0"
+   ],
+   "body": "Step 1 — Sum the series. For $0 < x < \\frac{\\pi}{2}$ we have $0 \\leq \\cos^{2}x < 1$, so the geometric series converges:\n$$\\cos^{2}x + \\cos^{4}x + \\cos^{6}x + \\ldots \\infty = \\frac{\\cos^{2}x}{1 - \\cos^{2}x} = \\frac{\\cos^{2}x}{\\sin^{2}x} = \\cot^{2}x$$\n\nStep 2 — Simplify the given expression:\n$$e^{\\left(\\cot^{2}x\\right)\\log_{e}2} = 2^{\\cot^{2}x}$$\nThis equals $t$, and $t$ satisfies\n$$t^2 - 9t + 8 = 0 \\Rightarrow (t-1)(t-8) = 0 \\Rightarrow t = 1 \\text{ or } 8$$\n\nStep 3 — Convert back to $x$:\n$$2^{\\cot^{2}x} = 1 \\Rightarrow \\cot^{2}x = 0 \\Rightarrow x = \\frac{\\pi}{2} \\quad (\\text{rejected, since } 0 < x < \\tfrac{\\pi}{2})$$\n$$2^{\\cot^{2}x} = 8 = 2^3 \\Rightarrow \\cot^{2}x = 3 \\Rightarrow \\cot x = \\sqrt{3} \\Rightarrow x = \\frac{\\pi}{6}$$\n\nStep 4 — Evaluate the required ratio (dividing numerator and denominator by $\\sin x$):\n$$\\frac{2\\sin x}{\\sin x + \\sqrt{3}\\cos x} = \\frac{2}{1 + \\sqrt{3}\\cot x} = \\frac{2}{1 + \\sqrt{3}\\cdot\\sqrt{3}} = \\frac{2}{4} = \\frac{1}{2}$$\n\nTherefore the value is $\\frac{1}{2}$ — printed option (4).",
+   "commonMistakes": "Taking $t = 1$ (which forces $x = \\frac{\\pi}{2}$, outside the open interval) instead of $t = 8$, or summing the series as $\\frac{1}{1-\\cos^{2}x}$ by starting from the wrong first term.",
+   "alternativeMethod": null,
+   "verification": "At $x = \\frac{\\pi}{6}$: $2^{\\cot^{2}(\\pi/6)} = 2^{3} = 8$ and $8^2 - 9(8) + 8 = 0$; and $\\frac{2\\cdot\\frac{1}{2}}{\\frac{1}{2} + \\sqrt{3}\\cdot\\frac{\\sqrt{3}}{2}} = \\frac{1}{2}$ — both check out.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2021 (2021-02-24 Morning), Q.19"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ21-0224-M-M-20",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:conic-sections",
+  "type": "mcq_single",
+  "text": "The locus of the mid-point of the line segment joining the focus of the parabola $y^2 = 4ax$ to a moving point of the parabola, is another parabola whose directrix is :",
+  "options": [
+   "$x = -\\dfrac{a}{2}$",
+   "$x = \\dfrac{a}{2}$",
+   "$x = 0$",
+   "$x = a$"
+  ],
+  "correctOptions": [
+   2
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2021,
+  "sourceDate": "2021-02-24 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 20,
+  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Morning shift, Q.20 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Parametrize the moving point as $(at^2, 2at)$, take the midpoint with the focus $(a, 0)$, eliminate the parameter $t$, and compare the resulting parabola $y^2 = 2a\\left(x - \\frac{a}{2}\\right)$ with the standard $y^2 = 4A(X - \\xi)$ form to read off the directrix.",
+   "formulas": [
+    "\\text{Focus of } y^2 = 4ax: (a, 0)",
+    "\\text{Point on } y^2 = 4ax: (at^2, 2at)",
+    "y^2 = 4A(x - \\xi) \\text{ has directrix } x = \\xi - A"
+   ],
+   "body": "Step 1 — Write down the two endpoints. The focus of $y^2 = 4ax$ is $S(a, 0)$, and a general point on the parabola is $P(at^2, 2at)$.\n\nStep 2 — Midpoint $(h, k)$ of $SP$:\n$$h = \\frac{at^2 + a}{2} = \\frac{a(t^2 + 1)}{2}, \\qquad k = \\frac{2at + 0}{2} = at$$\n\nStep 3 — Eliminate the parameter $t$. From $k = at$ we get $t = \\frac{k}{a}$, so\n$$h = \\frac{a}{2}\\left(\\frac{k^2}{a^2} + 1\\right) \\Rightarrow 2h = \\frac{k^2}{a} + a \\Rightarrow \\frac{k^2}{a} = 2h - a$$\n$$\\Rightarrow k^2 = a(2h - a)$$\nHence the locus of $(h, k)$ is\n$$y^2 = a(2x - a) = 2ax - a^2 \\Rightarrow y^2 = 2a\\left(x - \\frac{a}{2}\\right)$$\n\nStep 4 — Identify the new parabola and its directrix. Comparing with $y^2 = 4A(x - \\xi)$:\n$$4A = 2a \\Rightarrow A = \\frac{a}{2}, \\qquad \\xi = \\frac{a}{2} \\text{ (vertex)}$$\nThe parabola opens to the right, so its directrix is the vertical line\n$$x = \\xi - A = \\frac{a}{2} - \\frac{a}{2} = 0$$\n\nTherefore the directrix is $x = 0$ — printed option (3).",
+   "commonMistakes": "Forgetting to shift the vertex before reading the directrix (which wrongly gives $x = -\\frac{a}{2}$, the directrix of the original parabola), or comparing $y^2 = 2a\\left(x-\\frac{a}{2}\\right)$ with $y^2 = 4ax$ and taking $A = 2a$.",
+   "alternativeMethod": null,
+   "verification": "Vertex $(\\frac{a}{2}, 0)$, focus at $(\\frac{a}{2} + \\frac{a}{2}, 0) = (a, 0)$ — the original focus — and directrix $x = 0$; both focus and directrix are equidistant ($\\frac{a}{2}$) from the vertex, as required for a parabola.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2021 (2021-02-24 Morning), Q.20"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ21-0224-E-M-01",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:mathematical-reasoning",
+  "type": "mcq_single",
+  "text": "For the statements $p$ and $q$, consider the following compound statements :\n(a) $(\\sim q \\wedge (p \\rightarrow q)) \\rightarrow \\sim p$\n(b) $((p \\vee q) \\wedge \\sim p) \\rightarrow q$\nThen which of the following statements is correct?",
+  "options": [
+   "(a) and (b) both are not tautologies.",
+   "(a) and (b) both are tautologies.",
+   "(a) is a tautology but not (b).",
+   "(b) is a tautology but not (a)."
+  ],
+  "correctOptions": [
+   1
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2021,
+  "sourceDate": "2021-02-24 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 1,
+  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Evening shift, Q.1 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Check every row of the truth table: (a) simplifies because $\\sim q \\wedge (p \\rightarrow q) = \\sim q \\wedge (\\sim p \\vee q) = \\sim p \\wedge \\sim q$, which implies $\\sim p$; (b) simplifies because $(p \\vee q) \\wedge \\sim p = q \\wedge \\sim p$, which implies $q$.",
+   "formulas": [
+    "p \\rightarrow q \\equiv \\sim p \\vee q",
+    "\\sim q \\wedge (\\sim p \\vee q) = \\sim p \\wedge \\sim q",
+    "(p \\vee q) \\wedge \\sim p = q \\wedge \\sim p"
+   ],
+   "body": "Step 1 — Analyse statement (a): $(\\sim q \\wedge (p \\rightarrow q)) \\rightarrow \\sim p$.\nUsing $p \\rightarrow q \\equiv \\sim p \\vee q$:\n$$\\sim q \\wedge (\\sim p \\vee q) = (\\sim q \\wedge \\sim p) \\vee (\\sim q \\wedge q) = \\sim p \\wedge \\sim q$$\nSo statement (a) is $(\\sim p \\wedge \\sim q) \\rightarrow \\sim p$. Whenever the antecedent $\\sim p \\wedge \\sim q$ is true, $\\sim p$ is certainly true, so the implication is always true — a tautology.\nTruth table verification:\np | q | $\\sim$q | p$\\to$q | $\\sim$p | $\\sim$q$\\wedge$(p$\\to$q) | (a)\nT | T | F | T | F | F | T\nT | F | T | F | F | F | T\nF | T | F | T | T | F | T\nF | F | T | T | T | T | T\nEvery row gives T.\n\nStep 2 — Analyse statement (b): $((p \\vee q) \\wedge \\sim p) \\rightarrow q$.\n$$(p \\vee q) \\wedge \\sim p = (p \\wedge \\sim p) \\vee (q \\wedge \\sim p) = q \\wedge \\sim p$$\nSo statement (b) is $(q \\wedge \\sim p) \\rightarrow q$. Whenever the antecedent $q \\wedge \\sim p$ is true, $q$ is true, so the implication is always true — a tautology.\nTruth table verification:\np | q | p$\\vee$q | $\\sim$p | (p$\\vee$q)$\\wedge$$\\sim$p | (b)\nT | T | T | F | F | T\nT | F | T | F | F | T\nF | T | T | T | T | T\nF | F | F | T | F | T\nEvery row gives T.\n\nStep 3 — Conclusion: both (a) and (b) are tautologies — printed option (2).",
+   "commonMistakes": "Evaluating only some rows of the truth table (e.g. forgetting the $p = F, q = F$ row where the antecedent of (a) is finally true), or misreading the precedence of $\\wedge$ over $\\rightarrow$.",
+   "alternativeMethod": null,
+   "verification": "Algebraically: (a) $\\equiv \\sim(\\sim p \\wedge \\sim q) \\vee \\sim p = (p \\vee q) \\vee \\sim p = $ T; (b) $\\equiv \\sim(q \\wedge \\sim p) \\vee q = \\sim q \\vee p \\vee q = $ T — both tautologies, confirming the truth tables.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2021 (2021-02-24 Evening), Q.1"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ21-0224-E-M-02",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:permutations-combinations",
+  "type": "mcq_single",
+  "text": "Let $a, b \\in \\mathbb{R}$. If the mirror image of the point $P(a, 6, 9)$ with respect to the line $\\dfrac{x - 3}{7} = \\dfrac{y - 2}{5} = \\dfrac{z - 1}{-9}$ is $(20, b, -a - 9)$, then $|a + b|$ is equal to :",
+  "options": [
+   "$88$",
+   "$86$",
+   "$84$",
+   "$90$"
+  ],
+  "correctOptions": [
+   0
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2021,
+  "sourceDate": "2021-02-24 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 2,
+  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Evening shift, Q.2 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "For a point and its mirror image about a line, the midpoint of the segment joining them lies ON the line and the segment is PERPENDICULAR to the line; substituting the midpoint into the line's symmetric equations gives the unknowns.",
+   "formulas": [
+    "M = \\text{mid-point of } PQ = \\left(\\frac{a+20}{2}, \\frac{b+6}{2}, \\frac{9-a-9}{2}\\right)",
+    "M \\text{ on line: } \\frac{M_x - 3}{7} = \\frac{M_y - 2}{5} = \\frac{M_z - 1}{-9}",
+    "(Q - P)\\cdot(7, 5, -9) = 0"
+   ],
+   "body": "Step 1 — Write the two points. $P = (a, 6, 9)$ and its mirror image $Q = (20, b, -a - 9)$. The line has direction vector $\\vec{d} = (7, 5, -9)$ and passes through $(3, 2, 1)$.\n\nStep 2 — Midpoint of $PQ$:\n$$M = \\left(\\frac{a + 20}{2}, \\; \\frac{b + 6}{2}, \\; \\frac{9 + (-a - 9)}{2}\\right) = \\left(\\frac{a+20}{2}, \\frac{b+6}{2}, \\frac{-a}{2}\\right)$$\n\nStep 3 — Impose that $M$ lies on the line:\n$$\\frac{\\frac{a+20}{2} - 3}{7} = \\frac{\\frac{b+6}{2} - 2}{5} = \\frac{\\frac{-a}{2} - 1}{-9}$$\nSimplify each ratio:\n$$\\frac{a + 14}{14} = \\frac{b + 2}{10} = \\frac{a + 2}{18}$$\nFrom the first equality: $10(a + 14) = 14(b + 2) \\Rightarrow 5a - 7b = -56$.\nFrom the second: $18(b + 2) = 10(a + 2) \\Rightarrow -5a + 9b = -8$.\nAdding: $2b = -64 \\Rightarrow b = -32$, and then $5a = -56 + 7(-32) = -280 \\Rightarrow a = -56$.\n\nStep 4 — Check perpendicularity ($PQ \\perp$ line):\n$$\\vec{PQ} = (20 - a,\\; b - 6,\\; -a - 18) = (76, -26, 38) \\text{ (with } a = -56, b = -32)$$\n$$\\vec{PQ}\\cdot\\vec{d} = 76(7) + (-26)(5) + 38(-9) = 532 - 130 - 342 = 0 \\;\\checkmark$$\n\nStep 5 — Compute the answer:\n$$|a + b| = |-56 - 32| = 88$$\nTherefore $|a + b| = 88$ — printed option (1).",
+   "commonMistakes": "Using only the midpoint-on-line condition without checking it yields consistent values, or mis-signing the z-coordinate of $Q$ (it is $-a - 9$, so the midpoint's z is $-a/2$, not $(9 - a)/2$ or $(a - 9)/2$).",
+   "alternativeMethod": null,
+   "verification": "With $a = -56$: $P(-56, 6, 9)$, $Q(20, -32, 47)$; midpoint $(-18, -13, 28)$: $\\frac{-18-3}{7} = -3$, $\\frac{-13-2}{5} = -3$, $\\frac{28-1}{-9} = -3$ — all three ratios equal, confirming the midpoint lies on the line.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2021 (2021-02-24 Evening), Q.2"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ21-0224-E-M-03",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:sets-relations-functions",
+  "type": "mcq_single",
+  "text": "The vector equation of the plane passing through the intersection of the planes $\\vec{r}.(\\hat{i} + \\hat{j} + \\hat{k}) = 1$ and $\\vec{r}.(\\hat{i} - 2\\hat{j}) = -2$, and the point $(1, 0, 2)$, is :",
+  "options": [
+   "$\\vec{r}.(\\hat{i} + 7\\hat{j} + 3\\hat{k}) = \\dfrac{7}{3}$",
+   "$\\vec{r}.(3\\hat{i} + 7\\hat{j} + 3\\hat{k}) = 7$",
+   "$\\vec{r}.(\\hat{i} + 7\\hat{j} + 3\\hat{k}) = 7$",
+   "$\\vec{r}.(\\hat{i} - 7\\hat{j} + 3\\hat{k}) = \\dfrac{7}{3}$"
+  ],
+  "correctOptions": [
+   2
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2021,
+  "sourceDate": "2021-02-24 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 3,
+  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Evening shift, Q.3 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Any plane through the line of intersection of two planes is a member of the pencil $P_1 + \\lambda P_2 = 0$; fix $\\lambda$ by forcing the required point $(1, 0, 2)$ to satisfy it.",
+   "formulas": [
+    "P_1 + \\lambda P_2 = 0 \\quad \\text{(pencil/family of planes)}",
+    "\\vec{r}.(\\hat{i}+\\hat{j}+\\hat{k}) = 1 \\Rightarrow P_1; \\quad \\vec{r}.(\\hat{i}-2\\hat{j}) = -2 \\Rightarrow P_2"
+   ],
+   "body": "Step 1 — Form the family of planes through the line of intersection:\n$$\\left[\\vec{r}.(\\hat{i}+\\hat{j}+\\hat{k}) - 1\\right] + \\lambda\\left[\\vec{r}.(\\hat{i}-2\\hat{j}) + 2\\right] = 0$$\nStep 2 — Expand and collect the normal vector:\n$$\\vec{r}.\\left[(1+\\lambda)\\hat{i} + (1-2\\lambda)\\hat{j} + \\hat{k}\\right] = 1 - 2\\lambda$$\n\nStep 3 — Force the point $(1, 0, 2)$ (position vector $\\vec{r} = \\hat{i} + 2\\hat{k}$) to lie on the plane:\n$$(1)(1+\\lambda) + 0(1-2\\lambda) + 2(1) = 1 - 2\\lambda$$\n$$1 + \\lambda + 2 = 1 - 2\\lambda \\Rightarrow 3\\lambda = -2 \\Rightarrow \\lambda = -\\frac{2}{3}$$\n\nStep 4 — Substitute $\\lambda = -\\frac{2}{3}$:\nNormal: $(1 - \\frac{2}{3},\\; 1 + \\frac{4}{3},\\; 1) = (\\frac{1}{3}, \\frac{7}{3}, 1)$; RHS: $1 - 2(-\\frac{2}{3}) = \\frac{7}{3}$.\n$$\\vec{r}.\\left[\\tfrac{1}{3}\\hat{i} + \\tfrac{7}{3}\\hat{j} + \\hat{k}\\right] = \\tfrac{7}{3}$$\nMultiplying throughout by 3:\n$$\\vec{r}.[\\hat{i} + 7\\hat{j} + 3\\hat{k}] = 7$$\n\nTherefore the required plane is $\\vec{r}.(\\hat{i} + 7\\hat{j} + 3\\hat{k}) = 7$ — printed option (3).",
+   "commonMistakes": "Sign errors when moving the constants into the pencil form (the second plane gives $\\vec{r}.(\\hat{i}-2\\hat{j}) + 2 = 0$, since it equals $-2$), or forgetting to multiply back by 3 to match the integer-normal form of the options.",
+   "alternativeMethod": null,
+   "verification": "Check with a common point of the two given planes, e.g. $(-2, 0, 3)$: it satisfies $x+y+z = 1$ and $x-2y = -2$, and gives $-2 + 7(0) + 3(3) = 7$ in the final plane; the required point $(1, 0, 2)$ also gives $1 + 0 + 6 = 7$.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2021 (2021-02-24 Evening), Q.3"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ21-0224-E-M-04",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:conic-sections",
+  "type": "mcq_single",
+  "text": "If $P$ is a point on the parabola $y = x^2 + 4$ which is closest to the straight line $y = 4x - 1$, then the co-ordinates of $P$ are :",
+  "options": [
+   "$(3, 13)$",
+   "$(1, 5)$",
+   "$(-2, 8)$",
+   "$(2, 8)$"
+  ],
+  "correctOptions": [
+   3
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2021,
+  "sourceDate": "2021-02-24 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 4,
+  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Evening shift, Q.4 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "A general point of the parabola is $(h, h^2+4)$; its perpendicular distance to the line $4x - y - 1 = 0$ is proportional to $h^2 - 4h + 5$, and the minimum-distance point is found by differentiating this expression (equivalently, where the tangent to the parabola is parallel to the given line).",
+   "formulas": [
+    "d(h) = \\frac{|4h - (h^2+4) - 1|}{\\sqrt{4^2 + (-1)^2}} = \\frac{|{-h^2 + 4h - 5}|}{\\sqrt{17}}",
+    "\\frac{d}{dh}\\left(h^2 - 4h + 5\\right) = 2h - 4 = 0 \\Rightarrow h = 2"
+   ],
+   "body": "Step 1 — Parametrize the parabola. A general point on $y = x^2 + 4$ is $P(h, k)$ with $k = h^2 + 4$.\n\nStep 2 — Write the distance from $(h, k)$ to the line. The line is $y = 4x - 1$, i.e. $4x - y - 1 = 0$:\n$$d(h) = \\frac{|4h - k - 1|}{\\sqrt{4^2 + 1^2}} = \\frac{|4h - (h^2 + 4) - 1|}{\\sqrt{17}} = \\frac{|{-}(h^2 - 4h + 5)|}{\\sqrt{17}} = \\frac{h^2 - 4h + 5}{\\sqrt{17}}$$\n(since $h^2 - 4h + 5 = (h-2)^2 + 1 > 0$, the absolute value drops out).\n\nStep 3 — Minimize:\n$$\\frac{d(d)}{dh} = \\frac{2h - 4}{\\sqrt{17}} = 0 \\Rightarrow h = 2$$\n$$\\frac{d^2(d)}{dh^2} = \\frac{2}{\\sqrt{17}} > 0 \\quad (\\text{minimum})$$\n\nStep 4 — Find $k$: $k = h^2 + 4 = 4 + 4 = 8$.\n\nTherefore $P = (2, 8)$ — printed option (4).\n\n(Equivalent view: the parabola never meets the line since $x^2 + 4 = 4x - 1$ gives $(x-2)^2 + 5 = 0$, which has no real roots — so the closest point is where the tangent has slope $4$, i.e. $y' = 2x = 4 \\Rightarrow x = 2$.)",
+   "commonMistakes": "Solving $x^2 + 4 = 4x - 1$ (no real intersection — the discriminant is negative) and concluding wrongly, or forgetting that at the closest point the tangent to the parabola must be PARALLEL to the line, not perpendicular.",
+   "alternativeMethod": null,
+   "verification": "Distance at $h = 2$: $\\frac{(2)^2 - 4(2) + 5}{\\sqrt{17}} = \\frac{1}{\\sqrt{17}} \\approx 0.243$; neighbours $h = 1$ and $h = 3$ give $\\frac{2}{\\sqrt{17}} \\approx 0.485$ — both larger, confirming the minimum at $(2, 8)$.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2021 (2021-02-24 Evening), Q.4"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ21-0224-E-M-05",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:trigonometry",
+  "type": "mcq_single",
+  "text": "The angle of elevation of a jet plane from a point A on the ground is 60°. After a flight of 20 seconds at the speed of 432 km/hour, the angle of elevation changes to 30°. If the plane is flying at a constant height, then its height is :",
+  "options": [
+   "$1800\\sqrt{3}$ m",
+   "$3600\\sqrt{3}$ m",
+   "$2400\\sqrt{3}$ m",
+   "$1200\\sqrt{3}$ m"
+  ],
+  "correctOptions": [
+   3
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2021,
+  "sourceDate": "2021-02-24 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 5,
+  "sourceReference": "JEE Main 2021 official paper — 2021-02-24 Evening shift, Q.5 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "The plane flies horizontally at constant height $h$; if the initial horizontal ground-distance is $y$ and it covers $x$ in 20 seconds, then $\\tan 60^{\\circ} = h/y$ and $\\tan 30^{\\circ} = h/(x+y)$; eliminating $y$ gives $h$ in terms of the known $x$.",
+   "formulas": [
+    "\\tan 60^{\\circ} = \\frac{h}{y} \\Rightarrow h = \\sqrt{3}y",
+    "\\tan 30^{\\circ} = \\frac{h}{x + y} \\Rightarrow \\sqrt{3}h = x + y",
+    "x = 432\\ \\text{km/h} \\times \\frac{20}{3600}\\ \\text{h} = 2.4\\ \\text{km}"
+   ],
+   "body": "Step 1 — Convert the speed and distance covered.\n$$432\\ \\text{km/hour} = \\frac{432 \\times 20}{60 \\times 60}\\ \\text{km in 20 s} = \\frac{432 \\times 20}{3600} = \\frac{12}{5} = 2.4\\ \\text{km}$$\nLet $x = 2.4$ km be the ground distance covered in the 20 seconds, $y$ the initial ground distance from A, and $h$ the (constant) height.\n\nStep 2 — Apply trigonometry at the two instants (the plane recedes, so the elevation drops from 60° to 30°):\nInitial: $\\tan 60^{\\circ} = \\dfrac{h}{y} \\Rightarrow h = \\sqrt{3}y \\ldots (1)$\nFinal: $\\tan 30^{\\circ} = \\dfrac{h}{x + y} \\Rightarrow \\sqrt{3}h = x + y \\ldots (2)$\n\nStep 3 — Eliminate $y$. From (1), $y = \\dfrac{h}{\\sqrt{3}}$. Substituting in (2):\n$$\\sqrt{3}h = x + \\frac{h}{\\sqrt{3}}$$\nMultiplying by $\\sqrt{3}$: $3h = \\sqrt{3}x + h$, so\n$$2h = \\sqrt{3}x = \\sqrt{3} \\times \\frac{12}{5} \\Rightarrow h = \\frac{6\\sqrt{3}}{5}\\ \\text{km}$$\n\nStep 4 — Convert to metres:\n$$h = \\frac{6\\sqrt{3}}{5} \\times 1000 = 1200\\sqrt{3}\\ \\text{m}$$\n\nTherefore the height of the plane is $1200\\sqrt{3}$ m — printed option (4).",
+   "commonMistakes": "Forgetting to convert 432 km/h into metres per second (120 m/s), or writing $\\tan 30^{\\circ} = h/(y - x)$ as if the plane were approaching — the angle of elevation decreases (60° to 30°), so the plane is moving away and the ground distance grows to $x + y$.",
+   "alternativeMethod": null,
+   "verification": "With $h = 1200\\sqrt{3} \\approx 2078.5$ m: $y = h/\\sqrt{3} = 1200$ m, $x + y = 3600$ m; check $\\tan 30^{\\circ} = 2078.5/3600 \\approx 0.577 = 1/\\sqrt{3}$ and $\\tan 60^{\\circ} = 2078.5/1200 \\approx 1.732 = \\sqrt{3}$ — both consistent.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2021 (2021-02-24 Evening), Q.5"
+   ],
+   "isAiGenerated": false
+  }
+ }
+]
