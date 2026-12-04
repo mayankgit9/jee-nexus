@@ -1,1 +1,1261 @@
-[]
+[
+ {
+  "publicId": "PYQ24-0127-M-M-25",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:coordinate-geometry",
+  "type": "numerical",
+  "text": "A fair die is tossed repeatedly until a six is obtained. Let $X$ denote the number of tosses required and let $a = P(X = 3)$, $b = P(X \\geq 3)$ and $c = P(X \\geq 6 \\mid X > 3)$. Then $\\dfrac{b+c}{a}$ is equal to _____.",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 12.0,
+  "numericalTolerance": 0,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2024,
+  "sourceDate": "2024-01-27 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 25,
+  "sourceReference": "JEE Main 2024 official paper — 2024-01-27 Morning shift, Q.25 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2024/PYQ24-0127-M-M-25-fs1.webp",
+    "altText": "diagram from the printed solution illustrating the geometric-probability terms of the die-tossing experiment",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "The number of tosses until the first six follows a geometric distribution with p = 1/6; tail probabilities are computed as geometric series, and conditioning uses the definition of conditional probability.",
+   "formulas": [
+    "$$P(X = k) = \\left(\\frac{5}{6}\\right)^{k-1}\\frac{1}{6}$$",
+    "$$S_\\infty = \\frac{a}{1-r}$$",
+    "$$P(A \\mid B) = \\frac{P(A \\cap B)}{P(B)}$$"
+   ],
+   "body": "For a fair die, P(six) = $\\frac{1}{6}$ and P(not six) = $\\frac{5}{6}$, so X is geometric.\n\n**Step 1: compute a.**\n$$a = P(X = 3) = \\frac{5}{6} \\times \\frac{5}{6} \\times \\frac{1}{6} = \\frac{25}{216}$$\n\n**Step 2: compute b.**\n$$b = P(X \\geq 3) = \\sum_{k=3}^{\\infty} \\left(\\frac{5}{6}\\right)^{k-1}\\frac{1}{6} = \\frac{25}{216} + \\frac{125}{1296} + \\cdots$$\nThis is a G.P. with first term $\\frac{25}{216}$ and common ratio $\\frac{5}{6}$:\n$$b = \\frac{\\frac{25}{216}}{1 - \\frac{5}{6}} = \\frac{25}{216} \\times 6 = \\frac{25}{36}$$\n\n**Step 3: compute c.**\n$$P(X > 3) = \\left(\\frac{5}{6}\\right)^3 = \\frac{125}{216}$$\n$$P(X \\geq 6) = \\left(\\frac{5}{6}\\right)^5 = \\frac{3125}{7776}$$\nSince $\\{X \\geq 6\\} \\subset \\{X > 3\\}$:\n$$c = P(X \\geq 6 \\mid X > 3) = \\frac{\\left(\\frac{5}{6}\\right)^5}{\\left(\\frac{5}{6}\\right)^3} = \\left(\\frac{5}{6}\\right)^2 = \\frac{25}{36}$$\n\n**Step 4: final ratio.**\n$$\\frac{b + c}{a} = \\frac{\\frac{25}{36} + \\frac{25}{36}}{\\frac{25}{216}} = 2 \\times \\frac{25}{36} \\times \\frac{216}{25} = 2 \\times 6 = 12$$",
+   "commonMistakes": "Using P(X > 3) = (5/6)^3 incorrectly (e.g. taking (5/6)^2), or forgetting that P(X ≥ 6 | X > 3) = P(X ≥ 6)/P(X > 3) only because the event {X ≥ 6} is contained in {X > 3}.",
+   "alternativeMethod": null,
+   "verification": "Check: (25/36 + 25/36) / (25/216) = 2 × 216/36 = 12, which matches the printed answer 12.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2024 (2024-01-27 Morning), Q.25"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ24-0127-M-M-26",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:integral-calculus",
+  "type": "numerical",
+  "text": "The least positive integral value of $\\alpha$, for which the angle between the vectors $\\alpha\\hat{i} - 2\\hat{j} + 2\\hat{k}$ and $\\alpha\\hat{i} + 2\\alpha\\hat{j} - 2\\hat{k}$ is acute, is _____.",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 5.0,
+  "numericalTolerance": 0,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2024,
+  "sourceDate": "2024-01-27 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 26,
+  "sourceReference": "JEE Main 2024 official paper — 2024-01-27 Morning shift, Q.26 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2024/PYQ24-0127-M-M-26-fq1.webp",
+    "altText": "the two vectors with their $\\hat{i}, \\hat{j}, \\hat{k}$ components as printed in the question",
+    "kind": "question",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "The angle between two vectors is acute exactly when their dot product is strictly positive (with neither vector zero).",
+   "formulas": [
+    "$$\\vec{a}\\cdot\\vec{b} > 0 \\iff \\theta \\text{ is acute}$$",
+    "$$ax^2 + bx + c > 0 \\iff x \\text{ outside the interval of roots}$$"
+   ],
+   "body": "For the angle between $\\vec{u} = \\alpha\\hat{i} - 2\\hat{j} + 2\\hat{k}$ and $\\vec{v} = \\alpha\\hat{i} + 2\\alpha\\hat{j} - 2\\hat{k}$ to be acute, their dot product must be positive:\n$$\\vec{u}\\cdot\\vec{v} = (\\alpha)(\\alpha) + (-2)(2\\alpha) + (2)(-2) = \\alpha^2 - 4\\alpha - 4 > 0$$\nComplete the square:\n$$(\\alpha - 2)^2 > 8 \\Rightarrow (\\alpha - 2 - 2\\sqrt{2})(\\alpha - 2 + 2\\sqrt{2}) > 0$$\nHence\n$$\\alpha \\in (-\\infty,\\ 2 - 2\\sqrt{2}) \\cup (2 + 2\\sqrt{2},\\ \\infty)$$\nSince $2 - 2\\sqrt{2} \\approx -0.83$ and $2 + 2\\sqrt{2} \\approx 4.83$, the least positive integer satisfying $\\alpha > 2 + 2\\sqrt{2}$ is $\\alpha = 5$.",
+   "commonMistakes": "Forgetting that the dot product must be strictly positive (acute, not right angle), or solving $\\alpha^2 - 4\\alpha - 4 > 0$ incorrectly by taking $\\alpha > 2 + \\sqrt{8}$ as $\\alpha \\geq 4$.",
+   "alternativeMethod": null,
+   "verification": "Check: for $\\alpha = 5$, dot product $= 25 - 20 - 4 = 1 > 0$ (acute); for $\\alpha = 4$, it is $16 - 16 - 4 = -4 < 0$ (obtuse). Hence the least positive integral value is 5.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2024 (2024-01-27 Morning), Q.26"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ24-0127-M-M-27",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:sequences-series",
+  "type": "numerical",
+  "text": "If $\\alpha$ satisfies the equation $x^2 + x + 1 = 0$ and $(1 + \\alpha)^7 = A + B\\alpha + C\\alpha^2$, $A, B, C \\geq 0$, then $5(3A - 2B - C)$ is equal to _______.",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 5.0,
+  "numericalTolerance": 0,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2024,
+  "sourceDate": "2024-01-27 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 27,
+  "sourceReference": "JEE Main 2024 official paper — 2024-01-27 Morning shift, Q.27 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2024/PYQ24-0127-M-M-27-fs1.webp",
+    "altText": "figure from the printed solution showing the cube-roots-of-unity relations used in the computation",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "The non-real roots of x^2 + x + 1 = 0 are the primitive cube roots of unity, $\\omega$ and $\\omega^2$, which satisfy $1 + \\omega = -\\omega^2$ and $\\omega^3 = 1$.",
+   "formulas": [
+    "$$1 + \\omega + \\omega^2 = 0, \\quad \\omega^3 = 1$$",
+    "$$\\omega^{3k + r} = \\omega^{r}$$"
+   ],
+   "body": "Since $\\alpha$ satisfies $x^2 + x + 1 = 0$, take $\\alpha = \\omega$ (a primitive cube root of unity), so $\\omega^3 = 1$ and $1 + \\omega = -\\omega^2$.\n\n**Step 1: simplify $(1 + \\alpha)^7$.**\n$$(1 + \\omega)^7 = (-\\omega^2)^7 = -\\omega^{14} = -\\omega^{3\\times4 + 2} = -\\omega^2 = 1 + \\omega$$\nusing $1 + \\omega = -\\omega^2$ once more at the end.\n\n**Step 2: match coefficients.**\n$$(1 + \\alpha)^7 = 1 + \\omega = A + B\\omega + C\\omega^2$$\nComparing, $A = 1$, $B = 1$, $C = 0$ (all non-negative, as required).\n\n**Step 3: evaluate.**\n$$5(3A - 2B - C) = 5(3 - 2 - 0) = 5(1) = 5$$",
+   "commonMistakes": "Reducing $\\omega^{14}$ modulo 3 incorrectly (it is $\\omega^2$, not $\\omega$), or forgetting that $-\\omega^2 = 1 + \\omega$ when matching coefficients A, B, C.",
+   "alternativeMethod": null,
+   "verification": "Check: A = 1, B = 1, C = 0 gives 5(3 − 2 − 0) = 5, matching the printed answer 5.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2024 (2024-01-27 Morning), Q.27"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ24-0127-M-M-28",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:limits-continuity-differentiability",
+  "type": "numerical",
+  "text": "Let for a differentiable function $f : (0, \\infty) \\to \\mathbb{R}$, $f(x) - f(y) \\geq \\log_e\\left(\\dfrac{x}{y}\\right) + x - y$, $\\forall\\ x, y \\in (0, \\infty)$. Then $\\displaystyle\\sum_{n=1}^{20} f'\\left(\\dfrac{1}{n^2}\\right)$ is equal to ______.",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 2890.0,
+  "numericalTolerance": 0,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2024,
+  "sourceDate": "2024-01-27 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 28,
+  "sourceReference": "JEE Main 2024 official paper — 2024-01-27 Morning shift, Q.28 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2024/PYQ24-0127-M-M-28-fq1.webp",
+    "altText": "the summation $\\sum_{n=1}^{20} f'(1/n^2)$ as printed in the question",
+    "kind": "question",
+    "isOriginalExamImage": true
+   },
+   {
+    "url": "/pyq/2024/PYQ24-0127-M-M-28-fs1.webp",
+    "altText": "figure from the printed solution illustrating the squeeze (two-sided limit) derivation of f′(x)",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "A two-sided functional inequality pins down the derivative: taking x → x+h, y → x and letting h → 0⁺ squeezes the difference quotient to a single limit, fixing f'(x) = 1 + 1/x.",
+   "formulas": [
+    "$$f'(x) = \\lim_{h \\to 0^+} \\frac{f(x+h) - f(x)}{h}$$",
+    "$$\\lim_{h \\to 0} \\frac{\\ln(1 + h/x)}{h} = \\frac{1}{x}$$",
+    "$$\\sum_{n=1}^{N} n^2 = \\frac{N(N+1)(2N+1)}{6}$$"
+   ],
+   "body": "Given $f(x) - f(y) \\geq \\ln\\left(\\frac{x}{y}\\right) + x - y$ for all $x, y \\in (0, \\infty)$.\n\n**Step 1: lower bound on f′.** Put $x \\to x + h$, $y \\to x$ with $h > 0$:\n$$f(x + h) - f(x) \\geq \\ln\\left(\\frac{x+h}{x}\\right) + h$$\nDividing by $h > 0$ and letting $h \\to 0^+$:\n$$f'(x) \\geq \\lim_{h \\to 0^+} \\left[\\frac{\\ln\\left(1 + \\frac{h}{x}\\right)}{h} + 1\\right] = \\frac{1}{x} + 1 \\quad \\dots (i)$$\n\n**Step 2: upper bound on f′.** Swapping the roles (the same inequality read as $f(y) - f(x) \\leq \\ln\\left(\\frac{y}{x}\\right) + y - x$), put $y \\to x + h$ with $h > 0$:\n$$f(x + h) - f(x) \\leq \\ln\\left(\\frac{x+h}{x}\\right) + h$$\nDividing by $h$ and letting $h \\to 0^+$:\n$$f'(x) \\leq \\frac{1}{x} + 1 \\quad \\dots (ii)$$\n\n**Step 3: conclude f′.** From (i) and (ii):\n$$f'(x) = 1 + \\frac{1}{x}$$\n\n**Step 4: evaluate the sum.**\n$$f'\\left(\\frac{1}{n^2}\\right) = 1 + \\frac{1}{1/n^2} = 1 + n^2$$\n$$\\sum_{n=1}^{20} f'\\left(\\frac{1}{n^2}\\right) = \\sum_{n=1}^{20} (1 + n^2) = 20 + \\frac{20 \\times 21 \\times 41}{6} = 20 + 2870 = 2890$$",
+   "commonMistakes": "Dropping the '+ x − y' term so that only the log remains (giving f′(x) = 1/x), or mis-evaluating the sum of squares; note that the argument of f′ is 1/n², so the reciprocal turns it into n².",
+   "alternativeMethod": null,
+   "verification": "Check: 20·21·41/6 = 2870 and 2870 + 20 = 2890, matching the printed answer 2890.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2024 (2024-01-27 Morning), Q.28"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ24-0127-M-M-29",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:coordinate-geometry",
+  "type": "numerical",
+  "text": "If $8 = 3 + \\dfrac{3+p}{4} + \\dfrac{3+2p}{4^2} + \\dfrac{3+3p}{4^3} + \\cdots \\infty$, then the value of $p$ is _____.",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 9.0,
+  "numericalTolerance": 0,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2024,
+  "sourceDate": "2024-01-27 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 29,
+  "sourceReference": "JEE Main 2024 official paper — 2024-01-27 Morning shift, Q.29 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2024/PYQ24-0127-M-M-29-fs1.webp",
+    "altText": "figure from the printed solution illustrating the terms of the arithmetic–geometric series",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "The series is an infinite arithmetic–geometric progression (A.G.P.): an A.P. with first term 3 and common difference p multiplied term-wise by a G.P. with ratio 1/4.",
+   "formulas": [
+    "$$S_\\infty \\text{ of A.G.P.} = \\frac{a}{1-r} + \\frac{dr}{(1-r)^2}$$"
+   ],
+   "body": "The series is\n$$S = 3 + \\frac{3+p}{4} + \\frac{3+2p}{4^2} + \\frac{3+3p}{4^3} + \\cdots \\infty = 8$$\nHere the A.P. part has first term $a = 3$ and common difference $d = p$; the G.P. part has common ratio $r = \\frac{1}{4}$.\n\n**Step 1: split the series.**\n$$S = 3\\sum_{k=0}^{\\infty} \\left(\\frac{1}{4}\\right)^k + p\\sum_{k=1}^{\\infty} \\frac{k}{4^k}$$\n\n**Step 2: evaluate each part.**\n$$3\\sum_{k=0}^{\\infty} \\left(\\frac{1}{4}\\right)^k = 3 \\times \\frac{1}{1 - \\frac{1}{4}} = 3 \\times \\frac{4}{3} = 4$$\n$$p\\sum_{k=1}^{\\infty} \\frac{k}{4^k} = p \\times \\frac{\\frac{1}{4}}{\\left(1 - \\frac{1}{4}\\right)^2} = p \\times \\frac{\\frac{1}{4}}{\\frac{9}{16}} = \\frac{4p}{9}$$\n(Equivalently, using the A.G.P. formula $S_\\infty = \\frac{a}{1-r} + \\frac{dr}{(1-r)^2}$ directly.)\n\n**Step 3: solve for p.**\n$$8 = 4 + \\frac{4p}{9} \\Rightarrow \\frac{4p}{9} = 4 \\Rightarrow p = 9$$",
+   "commonMistakes": "Using the A.G.P. sum formula with d = p but first term a = 3 + p (forgetting the leading 3), or using r = 1/2 instead of 1/4; both give a wrong value of p.",
+   "alternativeMethod": null,
+   "verification": "Check: with p = 9, S = 3 + 12/4 + 21/16 + 30/64 + ... = 3 + 3 + 1.3125 + 0.46875 + ... ≈ 8, matching the printed answer p = 9.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2024 (2024-01-27 Morning), Q.29"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ24-0127-M-M-30",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:matrices-determinants",
+  "type": "numerical",
+  "text": "Let $A = \\begin{bmatrix} 2 & 0 & 1 \\\\ 1 & 1 & 0 \\\\ 1 & 0 & 1 \\end{bmatrix}$, $B = [B_1, B_2, B_3]$, where $B_1, B_2, B_3$ are column matrices and $AB_1 = \\begin{bmatrix} 1 \\\\ 0 \\\\ 0 \\end{bmatrix}$, $AB_2 = \\begin{bmatrix} 2 \\\\ 3 \\\\ 0 \\end{bmatrix}$, $AB_3 = \\begin{bmatrix} 3 \\\\ 2 \\\\ 1 \\end{bmatrix}$. If $\\alpha = |B|$ and $\\beta$ is the sum of all the diagonal elements of $B$, then $\\alpha^3 + \\beta^3$ is equal to ______.",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 28.0,
+  "numericalTolerance": 0,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2024,
+  "sourceDate": "2024-01-27 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 30,
+  "sourceReference": "JEE Main 2024 official paper — 2024-01-27 Morning shift, Q.30 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2024/PYQ24-0127-M-M-30-fq1.webp",
+    "altText": "matrix $A$ and the column vectors $AB_1, AB_2, AB_3$ as printed in the question",
+    "kind": "question",
+    "isOriginalExamImage": true
+   },
+   {
+    "url": "/pyq/2024/PYQ24-0127-M-M-30-fs1.webp",
+    "altText": "matrix computations (A⁻¹ and the columns B₁, B₂, B₃) from the printed solution",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "If AB_i = v_i, then B_i = A^{-1}v_i; assembling the columns gives B, from which |B| and the trace are read off.",
+   "formulas": [
+    "$$A^{-1} = \\frac{\\text{adj}(A)}{|A|}$$",
+    "$$\\det A = 2(1\\cdot1 - 0\\cdot0) - 0(1\\cdot1 - 0\\cdot1) + 1(1\\cdot0 - 1\\cdot1) = 1$$"
+   ],
+   "body": "**Step 1: invert A.**\n$$|A| = \\begin{vmatrix} 2 & 0 & 1 \\\\ 1 & 1 & 0 \\\\ 1 & 0 & 1 \\end{vmatrix} = 2(1) - 0 + 1(-1) = 1$$\nThe cofactor matrix is $\\begin{bmatrix} 1 & -1 & -1 \\\\ 0 & 1 & 0 \\\\ -1 & 1 & 2 \\end{bmatrix}$, so\n$$A^{-1} = \\frac{\\text{adj}(A)}{|A|} = \\begin{bmatrix} 1 & 0 & -1 \\\\ -1 & 1 & 1 \\\\ -1 & 0 & 2 \\end{bmatrix}$$\n\n**Step 2: recover the columns of B.** Since $AB_i = v_i \\Rightarrow B_i = A^{-1}v_i$:\n$$B_1 = A^{-1}\\begin{bmatrix} 1 \\\\ 0 \\\\ 0 \\end{bmatrix} = \\begin{bmatrix} 1 \\\\ -1 \\\\ -1 \\end{bmatrix}, \\quad B_2 = A^{-1}\\begin{bmatrix} 2 \\\\ 3 \\\\ 0 \\end{bmatrix} = \\begin{bmatrix} 2 \\\\ 1 \\\\ -2 \\end{bmatrix}, \\quad B_3 = A^{-1}\\begin{bmatrix} 3 \\\\ 2 \\\\ 1 \\end{bmatrix} = \\begin{bmatrix} 2 \\\\ 0 \\\\ -1 \\end{bmatrix}$$\nHence\n$$B = \\begin{bmatrix} 1 & 2 & 2 \\\\ -1 & 1 & 0 \\\\ -1 & -2 & -1 \\end{bmatrix}$$\n\n**Step 3: compute α and β.**\n$$\\alpha = |B| = 1(1 \\cdot (-1) - 0) - 2((-1)(-1) - 0) + 2((-1)(-2) - 1 \\cdot (-1)) = -1 - 2 + 6 = 3$$\n$$\\beta = \\text{trace}(B) = 1 + 1 + (-1) = 1$$\n\n**Step 4: final value.**\n$$\\alpha^3 + \\beta^3 = 3^3 + 1^3 = 27 + 1 = 28$$",
+   "commonMistakes": "Forgetting to transpose the cofactor matrix when forming adj(A), or taking β as the sum of all elements of B instead of only the diagonal elements.",
+   "alternativeMethod": null,
+   "verification": "Check: multiplying back, A·B₁ = (2·1+0+1·(−1), 1+1·(−1), 1+1·(−1)) = (1, 0, 0) as given; and α³ + β³ = 27 + 1 = 28 matches the printed answer.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2024 (2024-01-27 Morning), Q.30"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ24-0127-E-M-01",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:conic-sections",
+  "type": "mcq_single",
+  "text": "Let $e_1$ be the eccentricity of the hyperbola $\\dfrac{x^2}{16} - \\dfrac{y^2}{9} = 1$ and $e_2$ be the eccentricity of the ellipse $\\dfrac{x^2}{a^2} + \\dfrac{y^2}{b^2} = 1$, $a > b$, which passes through the foci of the hyperbola. If $e_1 e_2 = 1$, then the length of the chord of the ellipse parallel to the x-axis and passing through $(0, 2)$ is:",
+  "options": [
+   "$\\dfrac{10\\sqrt{5}}{3}$",
+   "$\\dfrac{8\\sqrt{5}}{3}$",
+   "$\\dfrac{3\\sqrt{5}}{3}$",
+   "$\\dfrac{4\\sqrt{5}}{3}$"
+  ],
+  "correctOptions": [
+   0
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2024,
+  "sourceDate": "2024-01-27 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 1,
+  "sourceReference": "JEE Main 2024 official paper — 2024-01-27 Evening shift, Q.1 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2024/PYQ24-0127-E-M-01-fs1.webp",
+    "altText": "graph of the hyperbola x²/16 − y²/9 = 1 with its foci (±5, 0) marked",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   },
+   {
+    "url": "/pyq/2024/PYQ24-0127-E-M-01-fs2.webp",
+    "altText": "graph of the ellipse x²/25 + y²/9 = 1 with the chord through (0, 2) parallel to the x-axis",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "Eccentricities of a hyperbola (e = √(1 + b²/a²)) and an ellipse (e = √(1 − b²/a²)); the ellipse passes through the hyperbola's foci, and e₁e₂ = 1 fixes its axes.",
+   "formulas": [
+    "$$e_{\\text{hyperbola}} = \\sqrt{1 + \\frac{b^2}{a^2}}$$",
+    "$$e_{\\text{ellipse}} = \\sqrt{1 - \\frac{b^2}{a^2}}$$"
+   ],
+   "body": "**Step 1: eccentricity of the hyperbola.** For $\\frac{x^2}{16} - \\frac{y^2}{9} = 1$:\n$$e_1 = \\sqrt{\\frac{16 + 9}{16}} = \\frac{5}{4}$$\nso its foci are $(\\pm 5, 0)$.\n\n**Step 2: eccentricity of the ellipse.** Given $e_1 e_2 = 1$:\n$$e_2 = \\frac{1}{e_1} = \\frac{4}{5}$$\n\n**Step 3: find the ellipse.** It passes through $(\\pm 5, 0)$:\n$$\\frac{25}{a^2} = 1 \\Rightarrow a^2 = 25$$\n$$e_2 = \\frac{\\sqrt{a^2 - b^2}}{a} \\Rightarrow \\frac{4}{5} = \\frac{\\sqrt{25 - b^2}}{5} \\Rightarrow b^2 = 9,\\ b = 3$$\nThe ellipse is $\\frac{x^2}{25} + \\frac{y^2}{9} = 1$.\n\n**Step 4: chord through (0, 2) parallel to the x-axis.** Put $y = 2$:\n$$\\frac{x^2}{25} + \\frac{4}{9} = 1 \\Rightarrow x^2 = 25 \\cdot \\frac{5}{9} = \\frac{125}{9} \\Rightarrow x = \\pm\\frac{5\\sqrt{5}}{3}$$\n$$\\text{Length of chord} = 2 \\times \\frac{5\\sqrt{5}}{3} = \\frac{10\\sqrt{5}}{3}$$",
+   "commonMistakes": "Taking the ellipse's a² from the foci incorrectly (a = 5 is needed, not a = 4), or forgetting that the chord length is twice the half-chord x = 5√5/3.",
+   "alternativeMethod": null,
+   "verification": "Check: e₁e₂ = (5/4)(4/5) = 1 and the chord 2·(5√5/3) = 10√5/3 ≈ 7.45, matching printed option (1).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2024 (2024-01-27 Evening), Q.1"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ24-0127-E-M-03",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:sets-relations-functions",
+  "type": "mcq_single",
+  "text": "Let $R$ be the interior region between the lines $3x - y + 1 = 0$ and $x + 2y - 5 = 0$ containing the origin. The set of all values of $a$, for which the points $(a^2, a + 1)$ lie in $R$, is:",
+  "options": [
+   "$(-3, 0) \\cup \\left(\\dfrac{2}{3}, 1\\right)$",
+   "$(-3, -1) \\cup \\left(\\dfrac{1}{3}, 1\\right)$",
+   "$(-3, -1) \\cup \\left(\\dfrac{2}{3}, 1\\right)$",
+   "$(-3, 0) \\cup \\left(\\dfrac{1}{3}, 1\\right)$"
+  ],
+  "correctOptions": [
+   3
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2024,
+  "sourceDate": "2024-01-27 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 3,
+  "sourceReference": "JEE Main 2024 official paper — 2024-01-27 Evening shift, Q.3 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2024/PYQ24-0127-E-M-03-fq1.webp",
+    "altText": "sketch of the region R between the two lines containing the origin",
+    "kind": "question",
+    "isOriginalExamImage": true
+   },
+   {
+    "url": "/pyq/2024/PYQ24-0127-E-M-03-fs1.webp",
+    "altText": "figure from the printed solution showing the two lines, the region R containing the origin, and the resulting intervals for a",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "A point lies in the same half-plane as the origin when substituting it into the line's equation gives the same sign as substituting the origin.",
+   "formulas": [
+    "$$L(x, y) = ax + by + c, \\quad L(\\text{point}) \\cdot L(0,0) > 0 \\Rightarrow \\text{same side}$$"
+   ],
+   "body": "**Step 1: sign of the origin for each line.**\n- Line 1: $3(0) - 0 + 1 = 1 > 0$, so points of R with the origin give $3x - y + 1 > 0$.\n- Line 2: $0 + 2(0) - 5 = -5 < 0$, so points of R with the origin give $x + 2y - 5 < 0$.\n\n**Step 2: impose the conditions on $(a^2, a + 1)$.**\n$$3a^2 - (a + 1) + 1 > 0 \\Rightarrow 3a^2 - a > 0 \\Rightarrow a(3a - 1) > 0$$\n$$\\Rightarrow a \\in (-\\infty, 0) \\cup \\left(\\tfrac{1}{3}, \\infty\\right)$$\nand\n$$a^2 + 2(a + 1) - 5 < 0 \\Rightarrow a^2 + 2a - 3 < 0 \\Rightarrow (a + 3)(a - 1) < 0$$\n$$\\Rightarrow a \\in (-3, 1)$$\n\n**Step 3: intersect.**\n$$a \\in \\left[(-\\infty, 0) \\cup \\left(\\tfrac{1}{3}, \\infty\\right)\\right] \\cap (-3, 1) = (-3, 0) \\cup \\left(\\tfrac{1}{3}, 1\\right)$$\nSo option (4) is correct.",
+   "commonMistakes": "Flipping the inequality sign for the second line (the origin gives −5 < 0, so the point must give < 0, not > 0), or solving a(3a − 1) > 0 as a > 1/3 only and losing a < 0.",
+   "alternativeMethod": null,
+   "verification": "Check: a = −1 gives (1, 0): 3 − 0 + 1 = 4 > 0 and 1 + 0 − 5 = −4 < 0 (inside R ✓); a = 0.2 gives a(3a−1) < 0 (outside R ✓), matching option (4).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2024 (2024-01-27 Evening), Q.3"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ24-0127-E-M-05",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:sequences-series",
+  "type": "mcq_single",
+  "text": "If $\\alpha, \\beta$ are the roots of the equation $x^2 - x - 1 = 0$ and $S_n = 2023\\alpha^n + 2024\\beta^n$, then:",
+  "options": [
+   "$S_{11} = S_{10} + S_{12}$",
+   "$2S_{11} = S_{12} + S_{10}$",
+   "$2S_{12} = S_{11} + S_{10}$",
+   "$S_{12} = S_{11} + S_{10}$"
+  ],
+  "correctOptions": [
+   3
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2024,
+  "sourceDate": "2024-01-27 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 5,
+  "sourceReference": "JEE Main 2024 official paper — 2024-01-27 Evening shift, Q.5 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2024/PYQ24-0127-E-M-05-fq1.webp",
+    "altText": "the formula $S_n = 2023\\alpha^n + 2024\\beta^n$ as printed in the question",
+    "kind": "question",
+    "isOriginalExamImage": true
+   },
+   {
+    "url": "/pyq/2024/PYQ24-0127-E-M-05-fs1.webp",
+    "altText": "figure from the printed solution showing the recurrence relation derivation for Sₙ",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "Any power sum of roots of a quadratic satisfies the same linear recurrence as the roots themselves (Newton's method / Frobenius-type identity for power sums).",
+   "formulas": [
+    "$$r^n = r^{n-1} + r^{n-2} \\ \\text{for each root } r \\text{ of } x^2 - x - 1 = 0$$",
+    "$$S_n = S_{n-1} + S_{n-2}$$"
+   ],
+   "body": "**Step 1: recurrence for each root.** Since $\\alpha$ and $\\beta$ satisfy $x^2 = x + 1$, each root obeys\n$$r^n = r^{n-1} + r^{n-2} \\quad (n \\geq 2)$$\n\n**Step 2: recurrence for the power sum.**\n$$S_n = 2023\\alpha^n + 2024\\beta^n = 2023(\\alpha^{n-1} + \\alpha^{n-2}) + 2024(\\beta^{n-1} + \\beta^{n-2})$$\n$$S_n = (2023\\alpha^{n-1} + 2024\\beta^{n-1}) + (2023\\alpha^{n-2} + 2024\\beta^{n-2}) = S_{n-1} + S_{n-2}$$\n\n**Step 3: apply at n = 12.**\n$$S_{12} = S_{11} + S_{10}$$\nHence option (4) is correct.",
+   "commonMistakes": "Assuming the coefficients 2023 and 2024 change the recurrence (they multiply both terms and cancel out), or trying to compute S₁₀, S₁₁, S₁₂ explicitly with α = (1+√5)/2 instead of using the recurrence.",
+   "alternativeMethod": null,
+   "verification": "Check: since α, β each satisfy rⁿ = rⁿ⁻¹ + rⁿ⁻², multiplying by 2023/2024 and adding keeps the identity, so S₁₂ = S₁₁ + S₁₀, matching printed option (4).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2024 (2024-01-27 Evening), Q.5"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ24-0127-E-M-06",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:sets-relations-functions",
+  "type": "mcq_single",
+  "text": "Consider the function $f : (0, 2) \\to \\mathbb{R}$ defined by $f(x) = \\dfrac{x + 3}{2x}$ and the function $g(x)$ defined by $g(x) = \\begin{cases} \\min\\{f(t)\\}, & 0 < t \\leq x \\text{ and } 0 < x \\leq 1 \\\\ \\dfrac{x + 3}{2}, & 1 < x < 2 \\end{cases}$. Then:",
+  "options": [
+   "g is not continuous for all $x \\in (0, 2)$",
+   "g is continuous and differentiable for all $x \\in (0, 2)$",
+   "g is continuous but not differentiable at $x = 1$",
+   "g is neither continuous nor differentiable at $x = 1$"
+  ],
+  "correctOptions": [
+   2
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2024,
+  "sourceDate": "2024-01-27 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 6,
+  "sourceReference": "JEE Main 2024 official paper — 2024-01-27 Evening shift, Q.6 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2024/PYQ24-0127-E-M-06-fq1.webp",
+    "altText": "the piecewise definition of g(x) built from f(x) = (x + 3)/(2x) as printed in the question",
+    "kind": "question",
+    "isOriginalExamImage": true
+   },
+   {
+    "url": "/pyq/2024/PYQ24-0127-E-M-06-fs1.webp",
+    "altText": "graph of f(x) = (x + 3)/(2x) on (0, 2) showing that f is decreasing",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   },
+   {
+    "url": "/pyq/2024/PYQ24-0127-E-M-06-fs2.webp",
+    "altText": "graph of g(x) showing the corner (kink) at x = 1 where the one-sided slopes differ",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "On (0,1] the minimum of a decreasing function over (0, x] is attained at t = x, so g = f there; continuity/differentiability at the glue point x = 1 is checked by comparing one-sided limits and derivatives.",
+   "formulas": [
+    "$$\\min_{0 < t \\leq x} f(t) = f(x) \\ \\text{if } f \\text{ is decreasing}$$",
+    "$$g'(1^-) = g'(1^+) \\iff \\text{differentiable at } 1$$"
+   ],
+   "body": "**Step 1: monotonicity of f.**\n$$f(x) = \\frac{x+3}{2x} = \\frac{1}{2} + \\frac{3}{2x}, \\qquad f'(x) = -\\frac{3}{2x^2} < 0 \\text{ for } x \\in (0,2)$$\nso f is strictly decreasing on (0, 2).\n\n**Step 2: simplify g.** For $0 < x \\leq 1$, the minimum of f(t) over $0 < t \\leq x$ is attained at $t = x$:\n$$g(x) = f(x) = \\frac{x+3}{2x} \\text{ for } 0 < x \\leq 1; \\qquad g(x) = \\frac{x+3}{2} \\text{ for } 1 < x < 2$$\n\n**Step 3: continuity at x = 1 (and elsewhere).**\n$$g(1) = f(1) = \\frac{1+3}{2 \\cdot 1} = 2, \\qquad g(1^+) = \\lim_{x \\to 1^+} \\frac{x+3}{2} = \\frac{4}{2} = 2$$\nBoth pieces are continuous on their own intervals, so g is continuous on all of (0, 2).\n\n**Step 4: differentiability at x = 1.**\n$$g'(1^-) = f'(1) = -\\frac{3}{2(1)^2} = -\\frac{3}{2}, \\qquad g'(1^+) = \\frac{d}{dx}\\left(\\frac{x+3}{2}\\right)\\bigg|_{x=1} = \\frac{1}{2}$$\nSince $-\\frac{3}{2} \\neq \\frac{1}{2}$, g is not differentiable at $x = 1$.\n\nHence g is continuous but not differentiable at $x = 1$ — option (3).",
+   "commonMistakes": "Taking min{f(t)} = f(0⁺) or the value at some interior t instead of f(x) for a decreasing function, or checking only continuity at x = 1 and forgetting to compare the one-sided derivatives.",
+   "alternativeMethod": null,
+   "verification": "Check: g(1) = f(1) = 2 and g(1⁺) = (1+3)/2 = 2 (continuous ✓); g′(1⁻) = −3/2 but g′(1⁺) = 1/2 (not differentiable ✓) — exactly option (3), the printed answer.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2024 (2024-01-27 Evening), Q.6"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ24-0127-E-M-23",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:circles",
+  "type": "numerical",
+  "text": "Let the complex number $\\alpha$ and $\\dfrac{1}{\\bar{\\alpha}}$ lie on the circles $|z-z_0|^2=4$ and $|z-z_0|^2=16$ respectively, where $z_0=1+i$. Then, the value of $100|\\alpha|^2$ is ______.",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 20.0,
+  "numericalTolerance": 0,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2024,
+  "sourceDate": "2024-01-27 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 23,
+  "sourceReference": "JEE Main 2024 official paper — 2024-01-27 Evening shift, Q.23 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2024/PYQ24-0127-E-M-23-fq1.webp",
+    "altText": "diagram of the two concentric circles |z - z0| = 2 and |z - z0| = 4 centred at z0 = 1 + i in the complex plane, with the points alpha and 1/conjugate(alpha) marked on them",
+    "kind": "question",
+    "isOriginalExamImage": true
+   },
+   {
+    "url": "/pyq/2024/PYQ24-0127-E-M-23-fs1.webp",
+    "altText": "expansion of |z - z0| squared for the circle |z - z0| = 2 on which alpha lies",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   },
+   {
+    "url": "/pyq/2024/PYQ24-0127-E-M-23-fs2.webp",
+    "altText": "substitution of 1/conjugate(alpha) into the concentric circle |z - z0| = 4",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "A circle $|z-z_0|=r$ expands as $|z-z_0|^2=(z-z_0)(\\bar z-\\bar z_0)=|z|^2-z\\bar z_0-\\bar z z_0+|z_0|^2$. Substituting $z=\\alpha$ on the first circle and $z=\\frac{1}{\\bar\\alpha}$ on the concentric second circle gives two equations sharing the combination $\\alpha\\bar z_0+\\bar\\alpha z_0$, which is eliminated to find $|\\alpha|^2$.",
+   "formulas": [
+    "$$|z-z_0|^2=(z-z_0)(\\bar z-\\bar z_0)=|z|^2-z\\bar z_0-\\bar z z_0+|z_0|^2$$",
+    "$$|z_0|^2=|1+i|^2=1^2+1^2=2$$"
+   ],
+   "body": "Both circles are centred at $z_0=1+i$, so $|z_0|^2=(1)^2+(1)^2=2$; their radii are $2$ and $4$ respectively.\nFor the first circle, $\\alpha$ lies on $|z-z_0|^2=4$:\n$$|\\alpha-z_0|^2=(\\alpha-z_0)(\\bar\\alpha-\\bar z_0)=4$$\n$$|\\alpha|^2-\\alpha\\bar z_0-\\bar\\alpha z_0+|z_0|^2=4$$\n$$|\\alpha|^2-\\alpha\\bar z_0-\\bar\\alpha z_0+2=4$$\n$$|\\alpha|^2-\\alpha\\bar z_0-\\bar\\alpha z_0-2=0\\ \\cdots(1)$$\nFor the second circle, $\\dfrac{1}{\\bar\\alpha}$ lies on $|z-z_0|^2=16$, which expands the same way to $|z|^2-z\\bar z_0-\\bar z z_0-14=0$. Substituting $z=\\dfrac{1}{\\bar\\alpha}$ and multiplying throughout by $\\alpha\\bar\\alpha=|\\alpha|^2$:\n$$1-\\alpha\\bar z_0-\\bar\\alpha z_0-14|\\alpha|^2=0\\ \\cdots(2)$$\nFrom (1), $\\alpha\\bar z_0+\\bar\\alpha z_0=|\\alpha|^2-2$. Substituting this in (2):\n$$1-(|\\alpha|^2-2)-14|\\alpha|^2=0$$\n$$3=15|\\alpha|^2\\Rightarrow |\\alpha|^2=\\dfrac{1}{5}$$\n$$100|\\alpha|^2=100\\times\\dfrac{1}{5}=20$$\n(Geometrically the circles are concentric with radii 2 and 4, so no single complex number can lie on both — as the printed note remarks — but $\\alpha$ on the first circle and $1/\\bar\\alpha$ on the second is consistent.)",
+   "commonMistakes": "Using $1/\\alpha$ instead of $1/\\bar\\alpha$ (this produces $\\alpha z_0+\\bar\\alpha\\bar z_0$, which does not cancel against equation (1)), or dropping the $|z_0|^2=2$ term while expanding $|z-z_0|^2$.",
+   "alternativeMethod": null,
+   "verification": "With $|\\alpha|^2=1/5$: equation (1) gives $\\alpha\\bar z_0+\\bar\\alpha z_0=1/5-2=-9/5$ and equation (2) gives $1+9/5-14/5=0$; and $100|\\alpha|^2=20$ matches the printed answer.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2024 (2024-01-27 Evening), Q.23"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ24-0127-E-M-24",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:sequences-series",
+  "type": "numerical",
+  "text": "If the sum of squares of all real values of $\\alpha$, for which the lines $2x-y+3=0$, $6x+3y+1=0$ and $\\alpha x+2y-2=0$ do not form a triangle is $p$, then the greatest integer less than or equal to $p$ is _____.",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 32.0,
+  "numericalTolerance": 0,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2024,
+  "sourceDate": "2024-01-27 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 24,
+  "sourceReference": "JEE Main 2024 official paper — 2024-01-27 Evening shift, Q.24 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2024/PYQ24-0127-E-M-24-fq1.webp",
+    "altText": "diagram of three straight lines in the plane illustrating when they fail to enclose a triangle",
+    "kind": "question",
+    "isOriginalExamImage": true
+   },
+   {
+    "url": "/pyq/2024/PYQ24-0127-E-M-24-fs1.webp",
+    "altText": "case diagrams showing the three lines parallel in pairs and all three concurrent at one point",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "Three lines fail to bound a triangle exactly when at least two of them are parallel ($a_1b_2=a_2b_1$) or when all three are concurrent (determinant of the coefficient matrix vanishes). Collect every such real $\\alpha$, sum the squares and take the greatest integer function.",
+   "formulas": [
+    "$$\\text{parallel lines: }\\dfrac{a_1}{a_2}=\\dfrac{b_1}{b_2}$$",
+    "$$\\text{concurrent lines: }\\begin{vmatrix}a_1&b_1&c_1\\\\a_2&b_2&c_2\\\\a_3&b_3&c_3\\end{vmatrix}=0$$"
+   ],
+   "body": "Let the lines be $2x-y+3=0$ ....(1), $6x+3y+1=0$ ....(2) and $\\alpha x+2y-2=0$ ....(3). A triangle is not formed iff two lines are parallel or the three lines are concurrent.\nCase I (parallel lines):\nLines (1) and (3) parallel: comparing coefficients, $\\dfrac{2}{\\alpha}=\\dfrac{-1}{2}\\Rightarrow \\alpha=-4$.\nLines (2) and (3) parallel: $\\dfrac{6}{\\alpha}=\\dfrac{3}{2}\\Rightarrow \\alpha=4$.\n(Lines (1) and (2) have slopes $2$ and $-2$, so they are never parallel for any $\\alpha$.)\nCase II (concurrent lines):\n$$\\begin{vmatrix}2&-1&3\\\\6&3&1\\\\\\alpha&2&-2\\end{vmatrix}=0$$\nExpanding along the first row:\n$$2\\left[(3)(-2)-(1)(2)\\right]-(-1)\\left[(6)(-2)-(1)(\\alpha)\\right]+3\\left[(6)(2)-(3)(\\alpha)\\right]=0$$\n$$2(-8)+(-12-\\alpha)+3(12-3\\alpha)=0$$\n$$-16-12-\\alpha+36-9\\alpha=0$$\n$$8-10\\alpha=0\\Rightarrow \\alpha=\\dfrac{4}{5}$$\nSo the real values are $\\alpha_1=-4$, $\\alpha_2=4$, $\\alpha_3=\\dfrac{4}{5}$, and\n$$p=\\alpha_1^2+\\alpha_2^2+\\alpha_3^2=16+16+\\dfrac{16}{25}=32.64$$\n$$\\lfloor p\\rfloor=\\lfloor 32.64\\rfloor=32$$",
+   "commonMistakes": "Forgetting the parallel-line cases (using only concurrency would give $p=16/25$ and answer 0), or making sign errors while expanding the 3x3 determinant so that $\\alpha=4/5$ is lost.",
+   "alternativeMethod": null,
+   "verification": "$p=16+16+16/25=32.64$, and the greatest integer less than or equal to $p$ is 32, matching the printed answer.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2024 (2024-01-27 Evening), Q.24"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ24-0127-E-M-25",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:binomial-theorem",
+  "type": "numerical",
+  "text": "The coefficient of $x^{2012}$ in the expansion of $(1-x)^{2008}(1+x+x^2)^{2007}$ is equal to ______.",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 0.0,
+  "numericalTolerance": 0,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2024,
+  "sourceDate": "2024-01-27 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 25,
+  "sourceReference": "JEE Main 2024 official paper — 2024-01-27 Evening shift, Q.25 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2024/PYQ24-0127-E-M-25-fs1.webp",
+    "altText": "displayed use of the identity (1 - x)(1 + x + x^2) = 1 - x^3 and the binomial expansion in the solution",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "Group one factor of $(1-x)$ with $(1+x+x^2)$ using $(1-x)(1+x+x^2)=1-x^3$. Every exponent in $(1-x)(1-x^3)^{2007}$ is of the form $3r$ or $3r+1$; since $2012\\equiv 2\\pmod 3$, the power $x^{2012}$ never appears and its coefficient is 0.",
+   "formulas": [
+    "$$(1-x)(1+x+x^2)=1-x^3$$",
+    "$$(1-x^3)^{2007}=\\sum_{r=0}^{2007}{}^{2007}C_r(-x^3)^r$$"
+   ],
+   "body": "Regroup the product by pairing one factor of $(1-x)$ with the whole of $(1+x+x^2)^{2007}$:\n$$(1-x)^{2008}(1+x+x^2)^{2007}=(1-x)\\left[(1-x)(1+x+x^2)\\right]^{2007}=(1-x)(1-x^3)^{2007}$$\nExpand the binomial:\n$$(1-x)\\sum_{r=0}^{2007}{}^{2007}C_r(-1)^r x^{3r}=\\sum_{r=0}^{2007}{}^{2007}C_r(-1)^r x^{3r}-\\sum_{r=0}^{2007}{}^{2007}C_r(-1)^r x^{3r+1}$$\nSo the only powers of $x$ that occur are $3r$ and $3r+1$, i.e. all exponents are congruent to $0$ or $1$ modulo $3$.\nFor $x^{2012}$:\n$$3r=2012\\Rightarrow r=670\\tfrac{2}{3}\\ \\text{(not an integer)}$$\n$$3r+1=2012\\Rightarrow 3r=2011\\ \\text{(not divisible by 3)}$$\nSince $2012=3\\times670+2$ leaves remainder $2$, no term of the expansion contains $x^{2012}$.\n$$\\Rightarrow \\text{coefficient of }x^{2012}=0$$",
+   "commonMistakes": "Expanding $(1-x)^{2008}$ and $(1+x+x^2)^{2007}$ separately and trying to pair terms with $r+2s=2012$ (messy and error-prone), or forgetting that the extra $(1-x)$ factor only shifts powers from $3r$ to $3r+1$, never to $3r+2$.",
+   "alternativeMethod": null,
+   "verification": "$2012=3(670)+2$ leaves remainder 2 on division by 3, so $x^{2012}$ cannot occur and the coefficient $0$ matches the printed answer.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2024 (2024-01-27 Evening), Q.25"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ24-0127-E-M-26",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:coordinate-geometry",
+  "type": "numerical",
+  "text": "The lines $\\dfrac{x-2}{2}=\\dfrac{y}{-2}=\\dfrac{z-7}{16}$ and $\\dfrac{x+3}{4}=\\dfrac{y+2}{3}=\\dfrac{z+2}{1}$ intersect at the point P. If the distance of P from the line $\\dfrac{x+1}{2}=\\dfrac{y-1}{3}=\\dfrac{z-1}{1}$ is $l$, then $14l^2$ is equal to _____.",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 108.0,
+  "numericalTolerance": 0,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2024,
+  "sourceDate": "2024-01-27 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 26,
+  "sourceReference": "JEE Main 2024 official paper — 2024-01-27 Evening shift, Q.26 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2024/PYQ24-0127-E-M-26-fq1.webp",
+    "altText": "3-D sketch of two lines intersecting at the point P and a third line from which the distance of P is l",
+    "kind": "question",
+    "isOriginalExamImage": true
+   },
+   {
+    "url": "/pyq/2024/PYQ24-0127-E-M-26-fs1.webp",
+    "altText": "parametric equations of the two lines equated to locate the intersection point P(1, 1, -1)",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   },
+   {
+    "url": "/pyq/2024/PYQ24-0127-E-M-26-fs2.webp",
+    "altText": "right-angled triangle A-M-P showing the projection AM of AP on the line and the perpendicular PM = l",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "Find the intersection point P by equating the parametric points of the two lines. The distance from P to a line through A with direction vector $\\vec b$ is the perpendicular PM, obtained from the right triangle APM: $l^2=PM^2=AP^2-AM^2$, where AM is the projection of $\\vec{AP}$ on the line.",
+   "formulas": [
+    "$$l^2=PM^2=AP^2-AM^2,\\qquad AM=\\dfrac{\\vec{AP}\\cdot\\vec b}{|\\vec b|}$$",
+    "$$|\\vec b|^2=2^2+3^2+1^2=14$$"
+   ],
+   "body": "Parametrize the first line by $\\lambda$ and the second by $t$:\n$$\\dfrac{x-2}{2}=\\dfrac{y}{-2}=\\dfrac{z-7}{16}=\\lambda\\Rightarrow (x,y,z)=(2\\lambda+2,\\ -2\\lambda,\\ 16\\lambda+7)$$\n$$\\dfrac{x+3}{4}=\\dfrac{y+2}{3}=\\dfrac{z+2}{1}=t\\Rightarrow (x,y,z)=(4t-3,\\ 3t-2,\\ t-2)$$\nAt the intersection the coordinates coincide:\n$$2\\lambda+2=4t-3,\\qquad -2\\lambda=3t-2,\\qquad 16\\lambda+7=t-2$$\nFrom the first two: $2\\lambda=4t-5$ and $2\\lambda=2-3t$, hence $4t-5=2-3t\\Rightarrow 7t=7\\Rightarrow t=1$ and then $\\lambda=-\\dfrac{1}{2}$.\nCheck in the third: $16\\left(-\\dfrac{1}{2}\\right)+7=-1$ and $t-2=1-2=-1$, which agree.\nSo the intersection point is\n$$P=(2\\lambda+2,\\ -2\\lambda,\\ 16\\lambda+7)=(1,\\ 1,\\ -1)$$\nThe line $\\dfrac{x+1}{2}=\\dfrac{y-1}{3}=\\dfrac{z-1}{1}$ passes through $A(-1,\\ 1,\\ 1)$ with direction $\\vec b=2\\hat i+3\\hat j+\\hat k$, so $|\\vec b|^2=4+9+1=14$.\n$$\\vec{AP}=P-A=(2,\\ 0,\\ -2)=2\\hat i-2\\hat k\\Rightarrow AP^2=4+0+4=8$$\n$$\\vec{AP}\\cdot\\vec b=(2)(2)+(0)(3)+(-2)(1)=4-2=2$$\nProjection of AP on the line: $AM=\\dfrac{\\vec{AP}\\cdot\\vec b}{|\\vec b|}=\\dfrac{2}{\\sqrt{14}}$, so\n$$AM^2=\\dfrac{(\\vec{AP}\\cdot\\vec b)^2}{|\\vec b|^2}=\\dfrac{4}{14}=\\dfrac{2}{7}$$\nPerpendicular distance from P to the line (with M the foot of the perpendicular):\n$$l^2=PM^2=AP^2-AM^2=8-\\dfrac{2}{7}=\\dfrac{56-2}{7}=\\dfrac{54}{7}$$\n$$14l^2=14\\times\\dfrac{54}{7}=2\\times 54=108$$",
+   "commonMistakes": "Sign slips while equating the parametric coordinates (the y-equation $-2\\lambda=3t-2$ has no constant term, unlike the x and z equations), or using a wrong point A on the third line when forming $\\vec{AP}$.",
+   "alternativeMethod": null,
+   "verification": "$14l^2=14\\times\\dfrac{54}{7}=108$, matching the printed answer.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2024 (2024-01-27 Evening), Q.26"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ24-0127-E-M-27",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:statistics",
+  "type": "numerical",
+  "text": "The mean and standard deviation of 15 observations were found to be 12 and 3 respectively. On rechecking it was found that an observation was read as 10 in place of 12. If $\\mu$ and $\\sigma^2$ denote the mean and variance of the correct observations respectively, then $15(\\mu+\\mu^2+\\sigma^2)$ is equal to ______.",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 2521.0,
+  "numericalTolerance": 0,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2024,
+  "sourceDate": "2024-01-27 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 27,
+  "sourceReference": "JEE Main 2024 official paper — 2024-01-27 Evening shift, Q.27 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Corrections act on the raw sums: replace the wrong observation 10 by the correct 12 in $\\sum x_i$, and $10^2$ by $12^2$ in $\\sum x_i^2$. Then $\\mu=\\sum x_i/15$ and $\\sigma^2=\\sum x_i^2/15-\\mu^2$, so the combination $\\mu^2+\\sigma^2$ collapses to $\\sum x_i^2/15$.",
+   "formulas": [
+    "$$\\mu=\\dfrac{\\sum x_i}{n},\\qquad \\sigma^2=\\dfrac{\\sum x_i^2}{n}-\\mu^2$$"
+   ],
+   "body": "Incorrect data: $n=15$ observations, mean $\\mu'=12$, standard deviation $\\sigma'=3$.\nTotal of the (incorrect) observations:\n$$\\sum x_i=15\\times12=180$$\nThe observation 10 should have been 12, so the correct sum is\n$$\\sum x_i=180-10+12=182\\Rightarrow \\mu=\\dfrac{182}{15}$$\nVariance of the incorrect data: $\\sigma'^2=3^2=9$ with $\\sigma'^2=\\dfrac{\\sum x_i^2}{15}-(\\mu')^2$:\n$$\\dfrac{\\sum x_i^2}{15}-12^2=9\\Rightarrow \\sum x_i^2=15\\times153=2295$$\nCorrecting the squares ($10^2=100$ is replaced by $12^2=144$):\n$$\\sum x_i^2=2295-100+144=2339$$\nCorrect variance:\n$$\\sigma^2=\\dfrac{2339}{15}-\\mu^2$$\nTherefore\n$$15(\\mu+\\mu^2+\\sigma^2)=15\\left(\\mu+\\mu^2+\\dfrac{2339}{15}-\\mu^2\\right)=15\\mu+2339$$\n$$=15\\times\\dfrac{182}{15}+2339=182+2339=2521$$",
+   "commonMistakes": "Correcting $\\sum x_i$ but forgetting to correct $\\sum x_i^2$ (or subtracting 144 and adding 100 in the reverse direction), which destroys the cancellation of $\\mu^2$ against the variance formula.",
+   "alternativeMethod": null,
+   "verification": "$15\\mu+2339=182+2339=2521$, matching the printed answer.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2024 (2024-01-27 Evening), Q.27"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ24-0127-E-M-28",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:matrices-determinants",
+  "type": "numerical",
+  "text": "Let A be a $2\\times2$ real matrix and I be the identity matrix of order 2. If the roots of the equation $|A-xI|=0$ be $-1$ and $3$, then the sum of the diagonal elements of the matrix $A^2$ is ______.",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 10.0,
+  "numericalTolerance": 0,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2024,
+  "sourceDate": "2024-01-27 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 28,
+  "sourceReference": "JEE Main 2024 official paper — 2024-01-27 Evening shift, Q.28 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2024/PYQ24-0127-E-M-28-fq1.webp",
+    "altText": "display of the 2x2 real matrix A together with the identity matrix I of order 2",
+    "kind": "question",
+    "isOriginalExamImage": true
+   },
+   {
+    "url": "/pyq/2024/PYQ24-0127-E-M-28-fs1.webp",
+    "altText": "element-wise computation of the matrix product A squared shown as a 2x2 matrix",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "$|A-xI|=0$ is the characteristic equation of A. Its roots (the eigenvalues) satisfy: sum $=\\lambda_1+\\lambda_2=\\operatorname{tr}(A)=a+d$ and product $=\\lambda_1\\lambda_2=\\det A=ad-bc$. The trace of $A^2$ equals the sum of the squared eigenvalues.",
+   "formulas": [
+    "$$|A-xI|=x^2-(a+d)x+(ad-bc)=0$$",
+    "$$\\operatorname{tr}(A^2)=\\lambda_1^2+\\lambda_2^2=(\\lambda_1+\\lambda_2)^2-2\\lambda_1\\lambda_2$$"
+   ],
+   "body": "Let\n$$A=\\begin{bmatrix}a&b\\\\c&d\\end{bmatrix}$$\nThen\n$$|A-xI|=\\begin{vmatrix}a-x&b\\\\c&d-x\\end{vmatrix}=(a-x)(d-x)-bc=0$$\nExpanding:\n$$x^2-(a+d)x+(ad-bc)=0$$\nThe roots are $-1$ and $3$, so by Vieta's relations:\n$$a+d=-1+3=2,\\qquad ad-bc=(-1)(3)=-3$$\nNow compute $A^2$:\n$$A^2=\\begin{bmatrix}a&b\\\\c&d\\end{bmatrix}\\begin{bmatrix}a&b\\\\c&d\\end{bmatrix}=\\begin{bmatrix}a^2+bc&ab+bd\\\\ac+cd&bc+d^2\\end{bmatrix}$$\nSum of the diagonal elements (trace of $A^2$):\n$$a^2+d^2+2bc=(a+d)^2-2ad+2bc=(a+d)^2-2(ad-bc)$$\n$$=2^2-2(-3)=4+6=10$$\n(Equivalently, $\\operatorname{tr}(A^2)=\\lambda_1^2+\\lambda_2^2=(-1)^2+3^2=1+9=10$.)",
+   "commonMistakes": "Writing $(a+d)^2-2(ad-bc)$ with the wrong sign (which gives $4-6=-2$), or reporting the sum of the eigenvalues (2) instead of the sum of their squares.",
+   "alternativeMethod": null,
+   "verification": "The eigenvalues $-1$ and $3$ give $\\operatorname{tr}(A^2)=(-1)^2+3^2=10$, matching the printed answer.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2024 (2024-01-27 Evening), Q.28"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ24-0127-E-M-29",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:coordinate-geometry",
+  "type": "numerical",
+  "text": "Consider a circle $(x-\\alpha)^2+(y-\\beta)^2=50$, where $\\alpha,\\beta>0$. If the circle touches the line $y+x=0$ at the point P, whose distance from the origin is $4\\sqrt{2}$, then $(\\alpha+\\beta)^2$ is equal to ______.",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 100.0,
+  "numericalTolerance": 0,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2024,
+  "sourceDate": "2024-01-27 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 29,
+  "sourceReference": "JEE Main 2024 official paper — 2024-01-27 Evening shift, Q.29 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2024/PYQ24-0127-E-M-29-fs1.webp",
+    "altText": "circle (x - alpha)^2 + (y - beta)^2 = 50 touching the line y + x = 0 at the point P",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   },
+   {
+    "url": "/pyq/2024/PYQ24-0127-E-M-29-fs2.webp",
+    "altText": "radius to the contact point P making angle theta with the coordinate axes",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "A point of the circle $(x-\\alpha)^2+(y-\\beta)^2=r^2$ can be written as $(\\alpha+r\\cos\\theta,\\ \\beta+r\\sin\\theta)$, and the tangent there is $(x-\\alpha)\\cos\\theta+(y-\\beta)\\sin\\theta=r$. Comparing this tangent with the given line $x+y=0$ fixes $\\theta$ and yields $\\alpha+\\beta$.",
+   "formulas": [
+    "$$(x-\\alpha)\\cos\\theta+(y-\\beta)\\sin\\theta=r\\quad\\text{(tangent at } (\\alpha+r\\cos\\theta,\\ \\beta+r\\sin\\theta)\\text{)}$$"
+   ],
+   "body": "Here $r=\\sqrt{50}=5\\sqrt{2}$. Write the point of contact as\n$$P=\\left(\\alpha+5\\sqrt{2}\\cos\\theta,\\ \\beta+5\\sqrt{2}\\sin\\theta\\right)$$\nThe tangent to the circle at P is\n$$(x-\\alpha)\\cos\\theta+(y-\\beta)\\sin\\theta=5\\sqrt{2}$$\n$$\\Rightarrow x\\cos\\theta+y\\sin\\theta=\\alpha\\cos\\theta+\\beta\\sin\\theta+5\\sqrt{2}$$\nThis must be the same line as $x+y=0$. Comparing the coefficients of $x$ and $y$ and the constant terms:\n$$\\dfrac{\\cos\\theta}{1}=\\dfrac{\\sin\\theta}{1}=\\dfrac{\\alpha\\cos\\theta+\\beta\\sin\\theta+5\\sqrt{2}}{0}$$\nHence $\\cos\\theta=\\sin\\theta$ (so $\\tan\\theta=1$) and $\\alpha\\cos\\theta+\\beta\\sin\\theta+5\\sqrt{2}=0$.\nWith $\\cos\\theta=\\sin\\theta$ and $\\cos^2\\theta+\\sin^2\\theta=1$:\n$$\\cos\\theta=\\sin\\theta=\\dfrac{1}{\\sqrt{2}}\\quad\\text{or}\\quad \\cos\\theta=\\sin\\theta=-\\dfrac{1}{\\sqrt{2}}$$\nCase 1: $\\cos\\theta=\\sin\\theta=\\dfrac{1}{\\sqrt{2}}$:\n$$\\dfrac{\\alpha+\\beta}{\\sqrt{2}}+5\\sqrt{2}=0\\Rightarrow \\alpha+\\beta=-10$$\nThis is impossible since $\\alpha,\\beta>0$.\nCase 2: $\\cos\\theta=\\sin\\theta=-\\dfrac{1}{\\sqrt{2}}$:\n$$-\\dfrac{\\alpha+\\beta}{\\sqrt{2}}+5\\sqrt{2}=0\\Rightarrow \\alpha+\\beta=10$$\n(Consistency check: then $P=(\\alpha-5,\\ \\beta-5)$, and $|P|^2=(\\alpha-5)^2+(\\beta-5)^2=32$ together with $\\alpha+\\beta=10$ gives $\\alpha\\beta=9$, so $(\\alpha,\\beta)=(9,1)$ or $(1,9)$ and indeed $|P|=4\\sqrt{2}$.)\n$$(\\alpha+\\beta)^2=10^2=100$$",
+   "commonMistakes": "Keeping only $\\cos\\theta=\\sin\\theta=1/\\sqrt{2}$, which forces $\\alpha+\\beta=-10$ and contradicts $\\alpha,\\beta>0$; or trying to use the distance $4\\sqrt{2}$ as the primary condition instead of the tangency comparison.",
+   "alternativeMethod": null,
+   "verification": "Since $\\alpha,\\beta>0$, we take $\\alpha+\\beta=10$, so $(\\alpha+\\beta)^2=100$, matching the printed answer.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2024 (2024-01-27 Evening), Q.29"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ24-0127-E-M-30",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:sequences-series",
+  "type": "numerical",
+  "text": "If the solution curve, of the differential equation $\\dfrac{dy}{dx}=\\dfrac{x+y-2}{x-y}$, passing through the point $(2,\\ 1)$ is $$\\frac{1}{\\alpha}\\tan^{-1}\\!\\left(\\frac{y-1}{x-1}\\right)-\\frac{1}{\\beta}\\log_e\\!\\left(1+\\frac{(y-1)^2}{(x-1)^2}\\right)=\\log_e|x-1|,$$ then $5\\beta+\\alpha$ is equal to ______.",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 11.0,
+  "numericalTolerance": 0,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2024,
+  "sourceDate": "2024-01-27 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 30,
+  "sourceReference": "JEE Main 2024 official paper — 2024-01-27 Evening shift, Q.30 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2024/PYQ24-0127-E-M-30-fq1.webp",
+    "altText": "sketch of the solution curve of the differential equation passing through the point (2, 1)",
+    "kind": "question",
+    "isOriginalExamImage": true
+   },
+   {
+    "url": "/pyq/2024/PYQ24-0127-E-M-30-fs1.webp",
+    "altText": "steps showing the origin shift to (1, 1) and the substitution Y = tX reducing the equation to separable form",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "The differential equation $\\dfrac{dy}{dx}=\\dfrac{x+y-2}{x-y}$ is reducible to homogeneous form by shifting the origin to the intersection $(1,1)$ of the lines $x+y-2=0$ and $x-y=0$; the substitution $Y=tX$ then separates the variables and integrates to an arctangent plus a logarithm.",
+   "formulas": [
+    "$$\\dfrac{dY}{dX}=\\dfrac{X+Y}{X-Y},\\qquad Y=tX\\Rightarrow X\\dfrac{dt}{dX}=\\dfrac{1+t^2}{1-t}$$",
+    "$$\\int\\dfrac{1-t}{1+t^2}\\,dt=\\tan^{-1}t-\\dfrac{1}{2}\\ln(1+t^2)$$"
+   ],
+   "body": "The lines $x+y-2=0$ and $x-y=0$ intersect at $(1,\\ 1)$, so shift the origin there: put $x=X+1$, $y=Y+1$. Then\n$$\\dfrac{dY}{dX}=\\dfrac{x+y-2}{x-y}=\\dfrac{X+Y}{X-Y}$$\nSubstitute $Y=tX$, so that $\\dfrac{dY}{dX}=t+X\\dfrac{dt}{dX}$:\n$$t+X\\dfrac{dt}{dX}=\\dfrac{1+t}{1-t}$$\n$$X\\dfrac{dt}{dX}=\\dfrac{1+t}{1-t}-t=\\dfrac{1+t-t+t^2}{1-t}=\\dfrac{1+t^2}{1-t}$$\nSeparating the variables:\n$$\\dfrac{1-t}{1+t^2}\\,dt=\\dfrac{dX}{X}$$\nIntegrating both sides:\n$$\\int\\left(\\dfrac{1}{1+t^2}-\\dfrac{t}{1+t^2}\\right)dt=\\ln|X|$$\n$$\\tan^{-1}t-\\dfrac{1}{2}\\ln(1+t^2)=\\ln|X|+C$$\nBack-substitute $t=\\dfrac{Y}{X}=\\dfrac{y-1}{x-1}$ and $X=x-1$:\n$$\\tan^{-1}\\dfrac{y-1}{x-1}-\\dfrac{1}{2}\\ln\\left(1+\\dfrac{(y-1)^2}{(x-1)^2}\\right)=\\ln|x-1|+C$$\nThe curve passes through $(2,\\ 1)$: $\\tan^{-1}0-\\dfrac{1}{2}\\ln 1=\\ln 1+C$, so $C=0$.\nComparing with $\\dfrac{1}{\\alpha}\\tan^{-1}\\dfrac{y-1}{x-1}-\\dfrac{1}{\\beta}\\log_e\\left(1+\\dfrac{(y-1)^2}{(x-1)^2}\\right)=\\log_e|x-1|$:\n$$\\dfrac{1}{\\alpha}=1\\Rightarrow \\alpha=1,\\qquad \\dfrac{1}{\\beta}=\\dfrac{1}{2}\\Rightarrow \\beta=2$$\n$$5\\beta+\\alpha=5(2)+1=11$$",
+   "commonMistakes": "Losing the factor $1/2$ in $\\int\\dfrac{t}{1+t^2}dt$ (which would give $\\beta=1$ and answer 6), or forgetting that the constant C vanishes because the curve passes through (2, 1) where both sides are zero.",
+   "alternativeMethod": null,
+   "verification": "$\\alpha=1$ and $\\beta=2$ give $5\\beta+\\alpha=11$, matching the printed answer.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2024 (2024-01-27 Evening), Q.30"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ24-0129-M-M-17",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:matrices-determinants",
+  "type": "mcq_single",
+  "text": "Let $A$ be a square matrix such that $AA^{T} = I$. Then $\\frac{1}{2}A\\left[(A + A^{T})^{2} + (A - A^{T})^{2}\\right]$ is equal to:",
+  "options": [
+   "$A^{2} + A^{T}$",
+   "$A^{2} + I$",
+   "$A^{3} + I$",
+   "$A^{3} + A^{T}$"
+  ],
+  "correctOptions": [
+   3
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2024,
+  "sourceDate": "2024-01-29 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 17,
+  "sourceReference": "JEE Main 2024 official paper — 2024-01-29 Morning shift, Q.17 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2024/PYQ24-0129-M-M-17-fq1.webp",
+    "altText": "Typeset matrix expression $\\frac{1}{2}A[(A+A^{T})^{2}+(A-A^{T})^{2}]$ given together with the condition $AA^{T}=I$",
+    "kind": "question",
+    "isOriginalExamImage": true
+   },
+   {
+    "url": "/pyq/2024/PYQ24-0129-M-M-17-fs1.webp",
+    "altText": "Step-by-step expansion of $(A+A^{T})^{2}$ and $(A-A^{T})^{2}$ showing cancellation of the $AA^{T}$ and $A^{T}A$ cross terms",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "Expand $(A \\pm A^{T})^{2}$ without assuming that $A$ and $A^{T}$ commute; in the sum the cross terms $AA^{T}$ and $A^{T}A$ cancel, and the given condition $AA^{T} = I$ then collapses the surviving product.",
+   "formulas": [
+    "$$(A + A^{T})^{2} = A^{2} + AA^{T} + A^{T}A + (A^{T})^{2}$$",
+    "$$(A - A^{T})^{2} = A^{2} - AA^{T} - A^{T}A + (A^{T})^{2}$$",
+    "$$AA^{T} = I$$"
+   ],
+   "body": "Let $B = \\frac{1}{2}A\\left[(A + A^{T})^{2} + (A - A^{T})^{2}\\right]$.\n\nExpand each square, keeping the order of the matrix products:\n$$(A + A^{T})^{2} = A^{2} + AA^{T} + A^{T}A + (A^{T})^{2}$$\n$$(A - A^{T})^{2} = A^{2} - AA^{T} - A^{T}A + (A^{T})^{2}$$\n\nAdding the two expansions, the cross terms $AA^{T}$ and $A^{T}A$ cancel:\n$$B = \\frac{1}{2}A\\left(A^{2} + (A^{T})^{2} + AA^{T} + A^{T}A + A^{2} + (A^{T})^{2} - AA^{T} - A^{T}A\\right) = \\frac{1}{2}A\\left(2A^{2} + 2(A^{T})^{2}\\right)$$\n\nSo $B = A\\left(A^{2} + A^{T}A^{T}\\right) = A^{3} + A\\cdot A^{T}\\cdot A^{T}$.\n\nNow use the given condition $AA^{T} = I$:\n$$A\\cdot A^{T}\\cdot A^{T} = (AA^{T})A^{T} = I\\cdot A^{T} = A^{T}$$\n\nHence $B = A^{3} + A^{T}$, which is option (4).",
+   "commonMistakes": "Reading the bracket as a difference of the two squares (which would collapse to $2A$), or assuming $A$ and $A^{T}$ commute so that $(A + A^{T})^{2} = A^{2} + 2AA^{T} + (A^{T})^{2}$.",
+   "alternativeMethod": null,
+   "verification": "Check: $A^{3} + AA^{T}A^{T} = A^{3} + (AA^{T})A^{T} = A^{3} + A^{T}$, exactly printed option (4).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2024 (2024-01-29 Morning), Q.17"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ24-0129-M-M-18",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:coordinate-geometry",
+  "type": "mcq_single",
+  "text": "Let $\\left(5, \\frac{a}{4}\\right)$ be the circumcentre of a triangle with vertices $A(a, -2)$, $B(a, 6)$ and $C\\left(\\frac{a}{4}, -2\\right)$. Let $\\alpha$ denote the circumradius, $\\beta$ denote the area and $\\gamma$ denote the perimeter of the triangle. Then $\\alpha + \\beta + \\gamma$ is:",
+  "options": [
+   "62",
+   "60",
+   "30",
+   "53"
+  ],
+  "correctOptions": [
+   3
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2024,
+  "sourceDate": "2024-01-29 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 18,
+  "sourceReference": "JEE Main 2024 official paper — 2024-01-29 Morning shift, Q.18 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2024/PYQ24-0129-M-M-18-fs1.webp",
+    "altText": "Coordinate-plane figure of the right triangle with vertices $A(8, -2)$, $B(8, 6)$, $C(2, -2)$, legs 8 and 6, hypotenuse 10, and circumcentre $(5, 2)$",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "The circumcentre lies on the perpendicular bisector of every side; equating the given circumcentre with the perpendicular bisector of the vertical side $AB$ fixes $a$, and the resulting 6–8–10 right triangle has circumradius equal to half its hypotenuse.",
+   "formulas": [
+    "$$\\text{Perpendicular bisector of vertical side } AB: y = \\frac{y_A + y_B}{2}$$",
+    "$$\\text{Area of right triangle} = \\frac{1}{2} \\times \\text{leg}_1 \\times \\text{leg}_2$$",
+    "$$\\text{Circumradius of right triangle} = \\frac{\\text{hypotenuse}}{2}$$"
+   ],
+   "body": "$A(a, -2)$ and $B(a, 6)$ have the same $x$-coordinate $a$, so $AB$ is the vertical segment on the line $x = a$ with midpoint $(a, 2)$. Its perpendicular bisector is therefore the horizontal line $y = 2$.\n\nThe circumcentre $\\left(5, \\frac{a}{4}\\right)$ must lie on this perpendicular bisector, so its $y$-coordinate gives\n$$\\frac{a}{4} = 2 \\Rightarrow a = 8$$\n\nHence the vertices are $A(8, -2)$, $B(8, 6)$ and $C(2, -2)$. The side lengths are\n$$AB = 6 - (-2) = 8, \\quad AC = 8 - 2 = 6, \\quad BC = \\sqrt{8^{2} + 6^{2}} = 10$$\nso the triangle is right-angled at $A$ (a 6–8–10 triangle).\n\nPerimeter: $\\gamma = 6 + 8 + 10 = 24$.\n\nArea: $\\beta = \\frac{1}{2} \\times 8 \\times 6 = 24$ square units.\n\nCircumradius: for a right triangle the circumcentre is the midpoint of the hypotenuse, so $\\alpha = \\frac{10}{2} = 5$; indeed the midpoint of $BC$ is $\\left(\\frac{8+2}{2}, \\frac{6-2}{2}\\right) = (5, 2) = \\left(5, \\frac{a}{4}\\right)$, consistent with the given circumcentre.\n\nTherefore $\\alpha + \\beta + \\gamma = 5 + 24 + 24 = 53$.",
+   "commonMistakes": "Taking the circumradius as the full hypotenuse $10$ instead of half of it, or trying to determine $a$ from a lengthy distance equation instead of using the perpendicular bisector of $AB$ directly.",
+   "alternativeMethod": null,
+   "verification": "The midpoint of hypotenuse $BC$ is $(5, 2)$, matching the given circumcentre at $a = 8$, and $24 + 24 + 5 = 53$ matches option (4).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2024 (2024-01-29 Morning), Q.18"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ24-0129-M-M-19",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:sets-relations-functions",
+  "type": "mcq_single",
+  "text": "Let $R$ be a relation on $\\mathbb{Z} \\times \\mathbb{Z}$ defined by $(a, b) R (c, d)$ if and only if $ad - bc$ is divisible by $5$. Then $R$ is:",
+  "options": [
+   "Reflexive and symmetric but not transitive",
+   "Reflexive but neither symmetric nor transitive",
+   "Reflexive and transitive but not symmetric",
+   "Reflexive, symmetric and transitive"
+  ],
+  "correctOptions": [
+   0
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2024,
+  "sourceDate": "2024-01-29 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 19,
+  "sourceReference": "JEE Main 2024 official paper — 2024-01-29 Morning shift, Q.19 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Test the relation for reflexivity, symmetry and transitivity using the divisibility condition $5 \\mid (ad - bc)$; a single failing chain of two related pairs is enough to destroy transitivity.",
+   "formulas": [
+    "$$(a, b)R(c, d) \\iff 5 \\mid (ad - bc)$$",
+    "$$cb - da = -(ad - bc)$$",
+    "$$(a, b)R(a, b) \\iff 5 \\mid (ab - ba) = 0$$"
+   ],
+   "body": "Reflexivity: for any $(a, b) \\in \\mathbb{Z} \\times \\mathbb{Z}$, we need $(a, b)R(a, b)$, i.e. $5 \\mid (ab - ba)$. Since $ab - ba = 0$ and $0$ is divisible by $5$, every pair is related to itself, so $R$ is reflexive.\n\nSymmetry: suppose $(a, b)R(c, d)$, so $ad - bc$ is divisible by $5$. To check $(c, d)R(a, b)$ we need $cb - da$ divisible by $5$. But $cb - da = -(ad - bc)$, which is also divisible by $5$. Hence $R$ is symmetric.\n\nTransitivity: take $(a, b) = (6, 1)$, $(c, d) = (0, 0)$ and $(e, f) = (1, 7)$.\n$(6, 1)R(0, 0)$: $ad - bc = 6\\cdot 0 - 1\\cdot 0 = 0$, divisible by $5$ — holds.\n$(0, 0)R(1, 7)$: $ad - bc = 0\\cdot 7 - 0\\cdot 1 = 0$, divisible by $5$ — holds.\n$(6, 1)R(1, 7)$: $ad - bc = 6\\cdot 7 - 1\\cdot 1 = 41$, which is NOT divisible by $5$ — fails.\nSo two successive relations do not imply the composite one, and $R$ is not transitive.\n\nTherefore $R$ is reflexive and symmetric but not transitive, which is option (1).",
+   "commonMistakes": "Assuming the relation chains through $(0, 0)$ (since it relates to everything), or forgetting that symmetry must be checked with $cb - da$, which is simply the negative of $ad - bc$.",
+   "alternativeMethod": null,
+   "verification": "Counterexample $(6,1) \\to (0,0) \\to (1,7)$: the end pairs give $41$, not divisible by 5, so transitivity fails while reflexivity and symmetry hold — option (1).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2024 (2024-01-29 Morning), Q.19"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ24-0129-M-M-20",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:probability",
+  "type": "mcq_single",
+  "text": "A fair die is thrown until 2 appears. Then the probability, that 2 appears in even number of throws, is:",
+  "options": [
+   "$\\frac{6}{11}$",
+   "$\\frac{5}{6}$",
+   "$\\frac{5}{11}$",
+   "$\\frac{1}{6}$"
+  ],
+  "correctOptions": [
+   2
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2024,
+  "sourceDate": "2024-01-29 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 20,
+  "sourceReference": "JEE Main 2024 official paper — 2024-01-29 Morning shift, Q.20 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2024/PYQ24-0129-M-M-20-fs1.webp",
+    "altText": "Illustration of the geometric series of probabilities for the first 2 appearing on throws 2, 4, 6, ...",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "The waiting time for the first 2 follows a geometric distribution; restricting the first 2 to an even throw number produces an infinite geometric series with common ratio $\\left(\\frac{5}{6}\\right)^{2}$.",
+   "formulas": [
+    "$$P(\\text{first 2 on throw } n) = \\left(\\frac{5}{6}\\right)^{n-1}\\frac{1}{6}$$",
+    "$$S_{\\infty} = \\frac{a}{1 - r}$$",
+    "$$P(A) = \\frac{5/36}{1 - 25/36}$$"
+   ],
+   "body": "Let $B$ be the event that a throw shows 2. For a fair die, $P(B) = \\frac{1}{6}$ and $P(\\bar{B}) = \\frac{5}{6}$, and successive throws are independent.\n\nThe first 2 appears exactly on throw $n$ when the first $n-1$ throws fail to show 2 and the $n$-th throw shows 2:\n$$P(\\text{first 2 on throw } n) = \\left(\\frac{5}{6}\\right)^{n-1}\\cdot\\frac{1}{6}$$\n\nFor 2 to appear in an even number of throws, the first 2 must occur on throw 2, 4, 6, $\\ldots$:\n$$P(A) = \\frac{5}{6}\\cdot\\frac{1}{6} + \\left(\\frac{5}{6}\\right)^{3}\\cdot\\frac{1}{6} + \\left(\\frac{5}{6}\\right)^{5}\\cdot\\frac{1}{6} + \\cdots$$\n\nThis is an infinite geometric series with first term $a = \\frac{5}{36}$ and common ratio $r = \\left(\\frac{5}{6}\\right)^{2} = \\frac{25}{36}$:\n$$P(A) = \\frac{5/36}{1 - 25/36} = \\frac{5/36}{11/36} = \\frac{5}{11}$$\n\nHence the required probability is $\\frac{5}{11}$, which is option (3).",
+   "commonMistakes": "Using the ratio $\\frac{5}{6}$ instead of $\\left(\\frac{5}{6}\\right)^{2}$ (each even-numbered step consumes two throws), which gives $\\frac{5}{6}$, or reporting the probability of an odd number of throws instead.",
+   "alternativeMethod": null,
+   "verification": "Formula check: $P(\\text{even}) = \\frac{1-p}{2-p}$ with $p = \\frac{1}{6}$ gives $\\frac{5/6}{11/6} = \\frac{5}{11}$, matching option (3).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2024 (2024-01-29 Morning), Q.20"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ24-0129-M-M-21",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:sequences-series",
+  "type": "numerical",
+  "text": "If $\\frac{{}^{11}C_{1}}{2} + \\frac{{}^{11}C_{2}}{3} + \\cdots + \\frac{{}^{11}C_{9}}{10} = \\frac{n}{m}$ with $\\gcd(n, m) = 1$, then $n + m$ is equal to _______.",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 2041.0,
+  "numericalTolerance": 0,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2024,
+  "sourceDate": "2024-01-29 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 21,
+  "sourceReference": "JEE Main 2024 official paper — 2024-01-29 Morning shift, Q.21 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2024/PYQ24-0129-M-M-21-fq1.webp",
+    "altText": "Displayed equation $\\frac{{}^{11}C_{1}}{2} + \\frac{{}^{11}C_{2}}{3} + \\cdots + \\frac{{}^{11}C_{9}}{10} = \\frac{n}{m}$ with $\\gcd(n, m) = 1$",
+    "kind": "question",
+    "isOriginalExamImage": true
+   },
+   {
+    "url": "/pyq/2024/PYQ24-0129-M-M-21-fs1.webp",
+    "altText": "Term-by-term integration of the binomial expansion of $(1+x)^{11}$ between the limits 0 and 1",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "Convert the binomial-coefficient sum into an integral over $[0, 1]$ of the expansion of $(1 + x)^{11}$, evaluate it as $\\frac{(1+x)^{12}}{12}$, and subtract the terms outside the required range.",
+   "formulas": [
+    "$$(1 + x)^{11} = \\sum_{k=0}^{11} {}^{11}C_{k}\\,x^{k}$$",
+    "$$\\int_{0}^{1} x^{k}\\,dx = \\frac{1}{k+1}$$",
+    "$$\\int_{0}^{1} (1 + x)^{11}\\,dx = \\left[\\frac{(1 + x)^{12}}{12}\\right]_{0}^{1} = \\frac{2^{12} - 1}{12}$$"
+   ],
+   "body": "Expand and integrate term by term:\n$$(1+x)^{11} = {}^{11}C_{0} + {}^{11}C_{1}x + {}^{11}C_{2}x^{2} + \\cdots + {}^{11}C_{11}x^{11}$$\n$$\\int_{0}^{1}(1+x)^{11}\\,dx = \\left[{}^{11}C_{0}x + \\frac{{}^{11}C_{1}x^{2}}{2} + \\frac{{}^{11}C_{2}x^{3}}{3} + \\cdots + \\frac{{}^{11}C_{9}x^{10}}{10} + \\frac{{}^{11}C_{10}x^{11}}{11} + \\frac{{}^{11}C_{11}x^{12}}{12}\\right]_{0}^{1}$$\n\nThe left side evaluates directly:\n$$\\left[\\frac{(1+x)^{12}}{12}\\right]_{0}^{1} = \\frac{2^{12} - 1}{12} = \\frac{4095}{12}$$\n\nThe right side at $x = 1$ equals\n$$1 + \\left(\\frac{{}^{11}C_{1}}{2} + \\frac{{}^{11}C_{2}}{3} + \\cdots + \\frac{{}^{11}C_{9}}{10}\\right) + \\frac{{}^{11}C_{10}}{11} + \\frac{{}^{11}C_{11}}{12}$$\nHere $\\frac{{}^{11}C_{10}}{11} = \\frac{11}{11} = 1$ and $\\frac{{}^{11}C_{11}}{12} = \\frac{1}{12}$, so the required sum is\n$$\\frac{{}^{11}C_{1}}{2} + \\frac{{}^{11}C_{2}}{3} + \\cdots + \\frac{{}^{11}C_{9}}{10} = \\frac{4095}{12} - 1 - 1 - \\frac{1}{12} = \\frac{4095 - 12 - 12 - 1}{12} = \\frac{4070}{12} = \\frac{2035}{6}$$\n\nThus $\\frac{n}{m} = \\frac{2035}{6}$. Since $2035 = 5 \\times 11 \\times 37$ shares no factor with $6$, $\\gcd(2035, 6) = 1$, giving $n = 2035$ and $m = 6$.\n\nTherefore $n + m = 2035 + 6 = 2041$.",
+   "commonMistakes": "Forgetting to subtract the out-of-range terms $\\frac{{}^{11}C_{0}}{1} = 1$, $\\frac{{}^{11}C_{10}}{11} = 1$ and $\\frac{{}^{11}C_{11}}{12} = \\frac{1}{12}$ from the full integral, or failing to reduce $\\frac{4070}{12}$ to lowest terms before reading off $n$ and $m$.",
+   "alternativeMethod": null,
+   "verification": "Direct addition: $\\frac{11}{2} + \\frac{55}{3} + \\frac{165}{4} + 66 + 77 + 66 + \\frac{330}{8} + \\frac{165}{9} + \\frac{55}{10} = \\frac{2035}{6}$, so $n + m = 2035 + 6 = 2041$.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2024 (2024-01-29 Morning), Q.21"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ24-0129-M-M-22",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:sequences-series",
+  "type": "numerical",
+  "text": "Let $\\alpha, \\beta$ be the roots of the equation $x^{2} - x + 2 = 0$ with $\\text{Im}(\\alpha) > \\text{Im}(\\beta)$. Then $\\alpha^{6} + \\alpha^{4} + \\beta^{4} - 5\\alpha^{2}$ is equal to _______.",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 13.0,
+  "numericalTolerance": 0,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2024,
+  "sourceDate": "2024-01-29 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 22,
+  "sourceReference": "JEE Main 2024 official paper — 2024-01-29 Morning shift, Q.22 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2024/PYQ24-0129-M-M-22-fq1.webp",
+    "altText": "Displayed equation $x^{2} - x + 2 = 0$ with roots $\\alpha, \\beta$ where $\\text{Im}(\\alpha) > \\text{Im}(\\beta)$",
+    "kind": "question",
+    "isOriginalExamImage": true
+   },
+   {
+    "url": "/pyq/2024/PYQ24-0129-M-M-22-fs1.webp",
+    "altText": "Chain of power reductions $x^{2} = x - 2 \\Rightarrow x^{4} = -3x^{2} - 4 \\Rightarrow x^{6} = 5x^{2} + 12$ used in the solution",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "Every root of $x^{2} - x + 2 = 0$ satisfies $x^{2} = x - 2$, which lets higher powers be reduced to expressions in $x^{2}$; the symmetric part is then handled with Vieta's relations.",
+   "formulas": [
+    "$$x^{2} - x + 2 = 0 \\Rightarrow x^{2} + 2 = x$$",
+    "$$\\alpha + \\beta = 1, \\quad \\alpha\\beta = 2$$",
+    "$$\\alpha^{2} + \\beta^{2} = (\\alpha + \\beta)^{2} - 2\\alpha\\beta$$"
+   ],
+   "body": "Both roots satisfy $x^{2} - x + 2 = 0$, i.e. $x^{2} + 2 = x$. Squaring both sides:\n$$x^{4} + 4x^{2} + 4 = x^{2} \\Rightarrow x^{4} = -3x^{2} - 4$$\n\nMultiplying by $x^{2}$:\n$$x^{6} = -3x^{4} - 4x^{2} = -3(-3x^{2} - 4) - 4x^{2} = 5x^{2} + 12$$\n\nSubstituting $x = \\alpha$ (the root with the larger imaginary part) gives\n$$\\alpha^{6} - 5\\alpha^{2} = 12$$\n\nHence\n$$\\alpha^{6} + \\alpha^{4} + \\beta^{4} - 5\\alpha^{2} = (\\alpha^{6} - 5\\alpha^{2}) + (\\alpha^{4} + \\beta^{4}) = 12 + (\\alpha^{4} + \\beta^{4})$$\n\nFrom $x^{4} = -3x^{2} - 4$ applied to both roots:\n$$\\alpha^{4} + \\beta^{4} = -3(\\alpha^{2} + \\beta^{2}) - 8, \\quad \\text{so } \\alpha^{4} + \\beta^{4} + 12 = 4 - 3(\\alpha^{2} + \\beta^{2})$$\n\nBy Vieta's relations, $\\alpha + \\beta = 1$ and $\\alpha\\beta = 2$, so\n$$\\alpha^{2} + \\beta^{2} = (\\alpha + \\beta)^{2} - 2\\alpha\\beta = 1 - 4 = -3$$\n\nTherefore $\\alpha^{4} + \\beta^{4} = -3(-3) - 8 = 1$, and the required value is\n$$\\alpha^{6} + \\alpha^{4} + \\beta^{4} - 5\\alpha^{2} = 12 + 1 = 13$$",
+   "commonMistakes": "Sign slips in Vieta's relations ($\\alpha + \\beta = 1$, $\\alpha\\beta = 2$) or trying to compute $\\alpha^{6}$ directly from $\\alpha = \\frac{1 + i\\sqrt{7}}{2}$ and making arithmetic errors with the imaginary parts.",
+   "alternativeMethod": null,
+   "verification": "With $\\alpha = \\frac{1 + i\\sqrt{7}}{2}$: $\\alpha^{6} = \\frac{9 + 5i\\sqrt{7}}{2}$, $\\alpha^{4} = \\frac{1 - 3i\\sqrt{7}}{2}$, $\\beta^{4} = \\frac{1 + 3i\\sqrt{7}}{2}$, $\\alpha^{2} = \\frac{-3 + i\\sqrt{7}}{2}$; the combination gives $\\frac{26}{2} = 13$.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2024 (2024-01-29 Morning), Q.22"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ24-0129-M-M-23",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:coordinate-geometry",
+  "type": "numerical",
+  "text": "A line with direction ratios 2, 1, 2 meets the lines $x = y + 2 = z$ and $x + 2 = 2y = 2z$ respectively at the points $P$ and $Q$. If the length of the perpendicular from the point $(1, 2, 12)$ to the line $PQ$ is $l$, then $l^{2}$ is _______.",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 65.0,
+  "numericalTolerance": 0,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2024,
+  "sourceDate": "2024-01-29 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 23,
+  "sourceReference": "JEE Main 2024 official paper — 2024-01-29 Morning shift, Q.23 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2024/PYQ24-0129-M-M-23-fq1.webp",
+    "altText": "3D diagram of the two given skew lines and the line with direction ratios 2, 1, 2 meeting them at points P and Q",
+    "kind": "question",
+    "isOriginalExamImage": true
+   },
+   {
+    "url": "/pyq/2024/PYQ24-0129-M-M-23-fs1.webp",
+    "altText": "Parametric points P(\\lambda, \\lambda-2, \\lambda) and Q(\\mu-2, \\mu/2, \\mu/2) on the two given lines with PQ parallel to \\langle 2, 1, 2\\rangle",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   },
+   {
+    "url": "/pyq/2024/PYQ24-0129-M-M-23-fs2.webp",
+    "altText": "Perpendicular from the point (1, 2, 12) meeting the line PQ at the foot (6, 4, 6)",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "Parametrize both given lines, impose the direction ratios $\\langle 2, 1, 2\\rangle$ on the segment $PQ$ to locate $P$ and $Q$, then find the foot of the perpendicular from $(1, 2, 12)$ onto line $PQ$ via the orthogonality condition.",
+   "formulas": [
+    "$$x = y + 2 = z = \\lambda \\Rightarrow P(\\lambda, \\lambda - 2, \\lambda)$$",
+    "$$x + 2 = 2y = 2z = \\mu \\Rightarrow Q(\\mu - 2, \\mu/2, \\mu/2)$$",
+    "$$\\vec{v}\\cdot\\langle 2, 1, 2\\rangle = 0 \\text{ at the foot of the perpendicular}$$"
+   ],
+   "body": "Parametrize the two lines:\n$$x = y + 2 = z = \\lambda \\Rightarrow P(\\lambda, \\lambda - 2, \\lambda)$$\n$$x + 2 = 2y = 2z = \\mu \\Rightarrow Q(\\mu - 2, \\mu/2, \\mu/2)$$\n\nSince $PQ$ has direction ratios $\\langle 2, 1, 2\\rangle$, the vector $\\overrightarrow{QP} = (\\lambda - \\mu + 2,\\ \\lambda - 2 - \\mu/2,\\ \\lambda - \\mu/2)$ is proportional to $\\langle 2, 1, 2\\rangle$:\n$$\\frac{\\lambda - \\mu + 2}{2} = \\frac{\\lambda - 2 - \\mu/2}{1} = \\frac{\\lambda - \\mu/2}{2}$$\nEquating the first and third ratios: $\\lambda - \\mu + 2 = \\lambda - \\mu/2 \\Rightarrow \\mu = 4$. Then $\\frac{\\lambda - 2}{2} = \\lambda - 4 \\Rightarrow \\lambda = 6$.\n\nHence $P(6, 4, 6)$ and $Q(2, 2, 2)$.\n\nThe line $PQ$ is\n$$\\frac{x - 2}{2} = \\frac{y - 2}{1} = \\frac{z - 2}{2} = K$$\nso a general point on $PQ$ is $(2K + 2, K + 2, 2K + 2)$.\n\nThe vector from $(1, 2, 12)$ to this point is $\\langle 2K + 1, K, 2K - 10\\rangle$. At the foot of the perpendicular it is orthogonal to the direction $\\langle 2, 1, 2\\rangle$:\n$$2(2K + 1) + K + 2(2K - 10) = 0 \\Rightarrow 9K - 18 = 0 \\Rightarrow K = 2$$\n\nSo the foot of the perpendicular is $(6, 4, 6)$, and the required length satisfies\n$$l^{2} = (6 - 1)^{2} + (4 - 2)^{2} + (12 - 6)^{2} = 25 + 4 + 36 = 65$$",
+   "commonMistakes": "Solving the proportionality of $PQ$ with a wrong sign in $\\overrightarrow{QP}$ (giving $\\mu, \\lambda$ that do not fit both ratios), or forgetting to subtract the coordinates of $(1, 2, 12)$ when computing $l^{2}$.",
+   "alternativeMethod": null,
+   "verification": "Check $\\overrightarrow{QP} = (4, 2, 4) = 2\\langle 2, 1, 2\\rangle$ and $\\langle 6-1, 4-2, 6-12\\rangle \\cdot \\langle 2, 1, 2\\rangle = 10 + 2 - 12 = 0$, so $(6, 4, 6)$ is indeed the foot and $l^{2} = 65$.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2024 (2024-01-29 Morning), Q.23"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ24-0129-M-M-24",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:permutations-combinations",
+  "type": "numerical",
+  "text": "All the letters of the word \"GTWENTY\" are written in all possible ways with or without meaning and these words are written as in a dictionary. The serial number of word \"GTWENTY\" is ______.",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 553.0,
+  "numericalTolerance": 0,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2024,
+  "sourceDate": "2024-01-29 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 24,
+  "sourceReference": "JEE Main 2024 official paper — 2024-01-29 Morning shift, Q.24 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2024/PYQ24-0129-M-M-24-fs1.webp",
+    "altText": "Dictionary-rank counting of the word GTWENTY block by block (E, GE/GN, GTE/GTN/GTT, GTWENTY)",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "Find the dictionary rank of a word with repeated letters by counting, block by block, all arrangements that come strictly before it, dividing by the factorials of the repeated letters.",
+   "formulas": [
+    "$$\\text{Words starting with a fixed prefix} = \\frac{(\\text{remaining letters})!}{(\\text{repeats})!}$$",
+    "$$\\text{Rank} = \\sum \\text{words before each prefix block} + 1$$"
+   ],
+   "body": "The word GTWENTY has 7 letters: G, T, W, E, N, T, Y, with the letter T repeated twice. In dictionary (alphabetical) order the letters are E, G, N, T, T, W, Y.\n\nCount the words that appear before GTWENTY:\n\n(1) Words starting with E: the remaining letters G, N, T, T, W, Y can be arranged in $\\frac{6!}{2!} = 360$ ways.\n\n(2) Words starting with GE: remaining N, T, T, W, Y give $\\frac{5!}{2!} = 60$ ways. Words starting with GN: remaining E, T, T, W, Y give $\\frac{5!}{2!} = 60$ ways.\n\n(3) Words starting with GTE: remaining N, T, W, Y give $4! = 24$ ways. Words starting with GTN: remaining E, T, W, Y give $4! = 24$ ways. Words starting with GTT: remaining E, N, W, Y give $4! = 24$ ways.\n\n(4) The first word beginning with GTW is GTWENTY itself (after G, T, W the leftover letters E, N, T, Y are already in alphabetical order, so GTWENTY is the very first GTW-word); it contributes 1 for the word itself.\n\nTotal serial (dictionary) number:\n$$360 + 60 + 60 + 24 + 24 + 24 + 1 = 553$$",
+   "commonMistakes": "Forgetting to divide by $2!$ for the repeated T in the 6-letter and 5-letter blocks, or missing the GTT block (words starting with the double T) before reaching GTW.",
+   "alternativeMethod": null,
+   "verification": "Recount: $360 + 60 + 60 + 3 \\times 24 + 1 = 480 + 72 + 1 = 553$, matching the printed answer.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2024 (2024-01-29 Morning), Q.24"
+   ],
+   "isAiGenerated": false
+  }
+ }
+]

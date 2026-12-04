@@ -1,1 +1,492 @@
-[]
+[
+ {
+  "publicId": "PYQ25-0122-M-M-01",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:sets-relations-functions",
+  "type": "mcq_single",
+  "text": "The number of non-empty equivalence relations on the set $\\{1, 2, 3\\}$ is :",
+  "options": [
+   "6",
+   "7",
+   "5",
+   "4"
+  ],
+  "correctOptions": [
+   2
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2025,
+  "sourceDate": "2025-01-22 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 1,
+  "sourceReference": "JEE Main 2025 official paper — 2025-01-22 Morning shift, Q.1 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2025/PYQ25-0122-M-M-01-fq1.webp",
+    "altText": "diagram of the set {1, 2, 3} with its three elements",
+    "kind": "question",
+    "isOriginalExamImage": true
+   },
+   {
+    "url": "/pyq/2025/PYQ25-0122-M-M-01-fs1.webp",
+    "altText": "diagram listing the five partition cases of the set {1,2,3} used to count equivalence relations",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "An equivalence relation on a set corresponds exactly to a partition of the set into disjoint equivalence classes. Every equivalence relation must contain the diagonal (identity) pairs, and the count of equivalence relations on a 3-element set is the Bell number $B(3) = 5$.",
+   "formulas": [
+    "$$\\text{equivalence relation on a set} \\leftrightarrow \\text{partition of the set}$$",
+    "$$B(3) = 1 + 3 + 1 = 5$$"
+   ],
+   "body": "Let $R$ be the required equivalence relation. Every equivalence relation on $\\{1, 2, 3\\}$ is reflexive, so it must contain the diagonal\n$$A = \\{(1, 1), (2, 2), (3, 3)\\}$$\nWe count the possibilities case by case, exactly as the printed solution does.\n(i) $R = A$ (the identity relation): here $|R| = 3$. This gives 1 relation.\n(ii) Exactly one pair of distinct elements is glued into one equivalence class: for the pair $\\{a, b\\}$ we must add both $(a, b)$ and $(b, a)$, e.g.\n$$R = A \\cup \\{(1, 2), (2, 1)\\}$$\nso $|R| = 5$. The unordered pair can be chosen in $\\binom{3}{2} = 3$ ways, so the number of such R is 3.\n(iii) All three elements in one class: the universal relation\n$$R = \\{1, 2, 3\\} \\times \\{1, 2, 3\\}$$\nwith $|R| = 9$. This gives 1 relation.\nHence the total number of equivalence relations on $\\{1, 2, 3\\}$ is\n$$1 + 3 + 1 = 5$$\nwhich is option (3), matching the printed answer.",
+   "commonMistakes": "Students often count all reflexive-symmetric relations (there are 64 of them) or forget that the equivalence classes must be pairwise disjoint, which inflates the count beyond 5.",
+   "alternativeMethod": null,
+   "verification": "The 5 partitions of {1,2,3} are {123}, {1}{2}{3}, {12}{3}, {13}{2}, {23}{1} — exactly 5, i.e. option (3).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2025 (2025-01-22 Morning), Q.1"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ25-0122-M-M-02",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:application-of-derivatives",
+  "type": "mcq_single",
+  "text": "Let $f : \\mathbb{R} \\to \\mathbb{R}$ be a twice differentiable function such that $f(x + y) = f(x) f(y)$ for all $x, y \\in \\mathbb{R}$. If $f'(0) = 4a$ and $f$ satisfies $f''(x) - 3a f'(x) - f(x) = 0$, $a > 0$, then the area of the region $R = \\{(x, y) \\mid 0 \\le y \\le f(ax),\\ 0 \\le x \\le 2\\}$ is :",
+  "options": [
+   "$e^2 - 1$",
+   "$e^4 + 1$",
+   "$e^4 - 1$",
+   "$e^2 + 1$"
+  ],
+  "correctOptions": [
+   0
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2025,
+  "sourceDate": "2025-01-22 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 2,
+  "sourceReference": "JEE Main 2025 official paper — 2025-01-22 Morning shift, Q.2 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2025/PYQ25-0122-M-M-02-fq1.webp",
+    "altText": "graph of the region bounded by y = f(ax), the x-axis, x = 0 and x = 2",
+    "kind": "question",
+    "isOriginalExamImage": true
+   },
+   {
+    "url": "/pyq/2025/PYQ25-0122-M-M-02-fs1.webp",
+    "altText": "graph of y = f(ax) = eˣ over [0, 2] with the shaded area region under it",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "The exponential Cauchy equation $f(x+y) = f(x)f(y)$ with differentiability forces $f(x) = e^{\\lambda x}$. Substituting this exponential into the given linear differential equation yields an algebraic condition on $\\lambda$, which determines $a$; the required area is then a definite integral of $f(ax)$.",
+   "formulas": [
+    "$$f(x+y) = f(x)f(y) \\Rightarrow f(x) = e^{\\lambda x}$$",
+    "$$f'' - 3af' - f = 0 \\Rightarrow \\lambda^2 - 3a\\lambda - 1 = 0$$",
+    "$$\\text{Area} = \\int_0^2 f(ax)\\,dx$$"
+   ],
+   "body": "Step 1: Solve the functional equation. For a differentiable function satisfying $f(x + y) = f(x) f(y)$ for all real $x, y$, the only non-trivial solutions are exponentials:\n$$f(x) = e^{\\lambda x}$$\nStep 2: Use the initial condition. Then $f'(x) = \\lambda e^{\\lambda x}$, and the given condition $f'(0) = 4a$ gives\n$$f'(0) = \\lambda = 4a$$\nSo $f(x) = e^{4ax}$.\nStep 3: Impose the differential equation. Since $f''(x) = \\lambda^2 e^{\\lambda x}$, $f'(x) = \\lambda e^{\\lambda x}$, substituting $f(x) = e^{\\lambda x}$ into $f''(x) - 3af'(x) - f(x) = 0$ and dividing by $e^{\\lambda x}$:\n$$\\lambda^2 - 3a\\lambda - 1 = 0$$\nWith $\\lambda = 4a$:\n$$16a^2 - 12a^2 - 1 = 0 \\Rightarrow 4a^2 = 1 \\Rightarrow a = \\frac{1}{2}$$\n(taking the positive root since $a > 0$).\nStep 4: Write the function explicitly. Now $\\lambda = 4a = 2$, so\n$$f(x) = e^{2x}$$\nStep 5: Compute the area. The region uses $f(ax)$ with $a = \\frac{1}{2}$, so $f(ax) = f\\left(\\frac{x}{2}\\right) = e^{2 \\cdot x/2} = e^{x}$, which is positive on $[0, 2]$. Hence\n$$\\text{Area} = \\int_0^2 e^{x} \\, dx = \\left[e^x\\right]_0^2 = e^2 - e^0 = e^2 - 1$$\nSo the area is $e^2 - 1$, which is option (1).",
+   "commonMistakes": "Integrating $e^{2x}$ (i.e. forgetting that the region involves $f(ax) = f(x/2) = e^x$, not $f(x)$) gives the wrong value $\\frac{e^4 - 1}{2}$; also taking $a = -\\frac{1}{2}$ violates $a > 0$.",
+   "alternativeMethod": null,
+   "verification": "With a = 1/2, f(x) = e^{2x} satisfies f'(0) = 2 = 4a and f'' - 3af' - f = (4 - 3 - 1)e^{2x} = 0; ∫₀² eˣ dx = e² - 1 ≈ 6.389, matching option (1).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2025 (2025-01-22 Morning), Q.2"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ25-0122-M-M-03",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:coordinate-geometry",
+  "type": "mcq_single",
+  "text": "Let the triangle PQR be the image of the triangle with vertices $(1, 3)$, $(3, 1)$ and $(2, 4)$ in the line $x + 2y = 2$. If the centroid of $\\triangle PQR$ is the point $(\\alpha, \\beta)$, then $15(\\alpha - \\beta)$ is equal to :",
+  "options": [
+   "24",
+   "19",
+   "21",
+   "22"
+  ],
+  "correctOptions": [
+   3
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2025,
+  "sourceDate": "2025-01-22 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 3,
+  "sourceReference": "JEE Main 2025 official paper — 2025-01-22 Morning shift, Q.3 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2025/PYQ25-0122-M-M-03-fs1.webp",
+    "altText": "diagram showing the centroid G, its reflection (α, β) across the line x + 2y = 2, and the two triangles",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "Reflection (image) in a line maps the centroid of a triangle to the centroid of the image triangle, so it suffices to reflect the centroid once. The image of $(x_1, y_1)$ in the line $ax + by + c = 0$ is obtained from $(x - x_1)/a = (y - y_1)/b = -2(ax_1 + by_1 + c)/(a^2 + b^2)$.",
+   "formulas": [
+    "$$G = \\left(\\frac{x_1+x_2+x_3}{3}, \\frac{y_1+y_2+y_3}{3}\\right)$$",
+    "$$\\frac{x - x_1}{a} = \\frac{y - y_1}{b} = \\frac{-2(ax_1 + by_1 + c)}{a^2 + b^2}$$"
+   ],
+   "body": "Step 1: Find the centroid G of the original triangle with vertices $(1, 3)$, $(3, 1)$ and $(2, 4)$:\n$$G = \\left(\\frac{1 + 3 + 2}{3}, \\frac{3 + 1 + 4}{3}\\right) = \\left(2, \\frac{8}{3}\\right)$$\nStep 2: Reflect G in the line $x + 2y = 2$, i.e. $x + 2y - 2 = 0$ (so $a = 1$, $b = 2$, $c = -2$). Using the image formula, the image $(\\alpha, \\beta)$ satisfies\n$$\\frac{\\alpha - 2}{1} = \\frac{\\beta - \\frac{8}{3}}{2} = \\frac{-2\\left(1 \\cdot 2 + 2 \\cdot \\frac{8}{3} - 2\\right)}{1^2 + 2^2}$$\nCompute the numerator: $1 \\cdot 2 + 2 \\cdot \\frac{8}{3} - 2 = 2 + \\frac{16}{3} - 2 = \\frac{16}{3}$, so\n$$\\frac{-2 \\cdot \\frac{16}{3}}{5} = -\\frac{32}{15}$$\nStep 3: Extract the coordinates.\n$$\\alpha = 2 - \\frac{32}{15} = \\frac{30 - 32}{15} = -\\frac{2}{15}$$\n$$\\beta = \\frac{8}{3} + 2\\left(-\\frac{32}{15}\\right) = \\frac{40}{15} - \\frac{64}{15} = -\\frac{24}{15}$$\nStep 4: Compute $15(\\alpha - \\beta)$.\n$$15\\alpha = -2, \\qquad 15\\beta = -24$$\n$$15(\\alpha - \\beta) = -2 - (-24) = -2 + 24 = 22$$\nSince reflection maps the centroid of the original triangle to the centroid $(\\alpha, \\beta)$ of $\\triangle PQR$, the required value is $22$, i.e. option (4).",
+   "commonMistakes": "Reflecting all three vertices and then recomputing the centroid wastes time (though it gives the same result); a sign error in the image formula, e.g. using $+\\frac{2(ax_1+by_1+c)}{a^2+b^2}$ or swapping $\\alpha - \\beta$ with $\\beta - \\alpha$, flips the answer to $-22$ or a wrong option.",
+   "alternativeMethod": null,
+   "verification": "G = (2, 8/3); 15α = 30 - 32 = -2 and 15β = 40 - 64 = -24, so 15(α - β) = -2 + 24 = 22 = option (4).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2025 (2025-01-22 Morning), Q.3"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ25-0122-M-M-04",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:circles",
+  "type": "mcq_single",
+  "text": "Let $z_1$, $z_2$ and $z_3$ be three complex numbers on the circle $|z| = 1$ with $\\arg(z_1) = -\\frac{\\pi}{4}$, $\\arg(z_2) = 0$ and $\\arg(z_3) = \\frac{\\pi}{4}$. If $|z_1\\bar{z}_2 + z_2\\bar{z}_3 + z_3\\bar{z}_1|^2 = \\alpha + \\beta\\sqrt{2}$, $\\alpha, \\beta \\in \\mathbb{Z}$, then the value of $\\alpha^2 + \\beta^2$ is :",
+  "options": [
+   "24",
+   "41",
+   "31",
+   "29"
+  ],
+  "correctOptions": [
+   3
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2025,
+  "sourceDate": "2025-01-22 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 4,
+  "sourceReference": "JEE Main 2025 official paper — 2025-01-22 Morning shift, Q.4 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2025/PYQ25-0122-M-M-04-fq1.webp",
+    "altText": "diagram of the unit circle showing z₁, z₂, z₃ at arguments –π/4, 0 and π/4",
+    "kind": "question",
+    "isOriginalExamImage": true
+   },
+   {
+    "url": "/pyq/2025/PYQ25-0122-M-M-04-fs1.webp",
+    "altText": "diagram of the unit circle with z₁, z₂, z₃ marked and the vector sum of the three products",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "On the unit circle a complex number with argument θ is $z = e^{i\\theta}$ and $\\bar{z} = e^{-i\\theta} = 1/z$. Products of such numbers add their arguments, and $|w|^2 = (\\Re w)^2 + (\\Im w)^2$.",
+   "formulas": [
+    "$$z = e^{i\\theta} \\Rightarrow \\bar{z} = e^{-i\\theta}$$",
+    "$$|w|^2 = (\\Re w)^2 + (\\Im w)^2$$",
+    "$$e^{i\\theta} = \\cos\\theta + i\\sin\\theta$$"
+   ],
+   "body": "Step 1: Write the three numbers using $z = e^{i\\arg z}$ on $|z| = 1$:\n$$z_1 = e^{-i\\pi/4}, \\quad z_2 = e^{0} = 1, \\quad z_3 = e^{i\\pi/4}$$\nso the conjugates are $\\bar{z}_1 = e^{i\\pi/4}$, $\\bar{z}_2 = 1$, $\\bar{z}_3 = e^{-i\\pi/4}$.\nStep 2: Form the required combination $z_1\\bar{z}_2 + z_2\\bar{z}_3 + z_3\\bar{z}_1$:\n$$z_1\\bar{z}_2 = e^{-i\\pi/4} \\cdot 1 = e^{-i\\pi/4}$$\n$$z_2\\bar{z}_3 = 1 \\cdot e^{-i\\pi/4} = e^{-i\\pi/4}$$\n$$z_3\\bar{z}_1 = e^{i\\pi/4} \\cdot e^{i\\pi/4} = e^{i\\pi/2} = i$$\nHence the sum is\n$$2e^{-i\\pi/4} + i = 2\\left(\\frac{\\sqrt{2}}{2} - \\frac{\\sqrt{2}}{2}i\\right) + i = \\sqrt{2} + (1 - \\sqrt{2})i$$\nStep 3: Compute the square of the modulus:\n$$|z_1\\bar{z}_2 + z_2\\bar{z}_3 + z_3\\bar{z}_1|^2 = (\\sqrt{2})^2 + (1 - \\sqrt{2})^2$$\n$$= 2 + 1 + 2 - 2\\sqrt{2} = 5 - 2\\sqrt{2}$$\nStep 4: Identify $\\alpha$ and $\\beta$:\n$$\\alpha = 5, \\qquad \\beta = -2$$\nStep 5: Compute the required value:\n$$\\alpha^2 + \\beta^2 = 5^2 + (-2)^2 = 25 + 4 = 29$$\nwhich is option (4).",
+   "commonMistakes": "Dropping the conjugate bars (computing $|z_1z_2 + z_2z_3 + z_3z_1| = 1 + \\sqrt{2}$ instead) or forgetting that $z_3\\bar{z}_1 = e^{i\\pi/2} = i$ (adding arguments $\\pi/4 + \\pi/4$); both errors destroy the $5 - 2\\sqrt{2}$ structure.",
+   "alternativeMethod": null,
+   "verification": "(√2)² + (1-√2)² = 2 + (3 - 2√2) = 5 - 2√2, so α = 5, β = -2 and α² + β² = 25 + 4 = 29 = option (4).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2025 (2025-01-22 Morning), Q.4"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ25-0122-M-M-05",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:binomial-theorem",
+  "type": "mcq_single",
+  "text": "Using the principal values of the inverse trigonometric functions, the sum of the maximum and the minimum values of $16\\left((\\sec^{-1}x)^2 + (\\cosec^{-1}x)^2\\right)$ is :",
+  "options": [
+   "$24\\pi^2$",
+   "$18\\pi^2$",
+   "$31\\pi^2$",
+   "$22\\pi^2$"
+  ],
+  "correctOptions": [
+   3
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2025,
+  "sourceDate": "2025-01-22 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 5,
+  "sourceReference": "JEE Main 2025 official paper — 2025-01-22 Morning shift, Q.5 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2025/PYQ25-0122-M-M-05-fs1.webp",
+    "altText": "graph of the quadratic E(a) = 16(2a² - πa + π²/4) on [0, π] marking the minimum at a = π/4 and maximum at a = π",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "With principal values, $\\sec^{-1}x + \\cosec^{-1}x = \\frac{\\pi}{2}$, so putting $a = \\sec^{-1}x$ the expression becomes a quadratic in $a$ on $a \\in [0, \\pi] \\setminus \\{\\frac{\\pi}{2}\\}$; a convex quadratic attains its minimum at its vertex and its maximum at an endpoint of the interval.",
+   "formulas": [
+    "$$\\sec^{-1}x + \\cosec^{-1}x = \\frac{\\pi}{2}$$",
+    "$$E(a) = 16\\left[2a^2 - \\pi a + \\frac{\\pi^2}{4}\\right], \\quad a \\in [0, \\pi] \\setminus \\{\\tfrac{\\pi}{2}\\}$$",
+    "$$E_{\\min} \\text{ at } a = \\frac{\\pi}{4}, \\quad E_{\\max} \\text{ at } a = \\pi$$"
+   ],
+   "body": "Step 1: Use the principal-value identity. Let\n$$a = \\sec^{-1}x \\in [0, \\pi] - \\left\\{\\frac{\\pi}{2}\\right\\}$$\nThen by the principal-branch identity,\n$$\\cosec^{-1}x = \\frac{\\pi}{2} - a$$\nStep 2: Rewrite the expression as a quadratic in $a$:\n$$E = 16\\left[a^2 + \\left(\\frac{\\pi}{2} - a\\right)^2\\right] = 16\\left[a^2 + \\frac{\\pi^2}{4} - \\pi a + a^2\\right] = 16\\left[2a^2 - \\pi a + \\frac{\\pi^2}{4}\\right]$$\nStep 3: Minimum. $E'(a) = 16(4a - \\pi) = 0$ gives the vertex $a = \\frac{\\pi}{4}$ (which lies in the domain):\n$$E_{\\min} = 16\\left[2 \\cdot \\frac{\\pi^2}{16} - \\pi \\cdot \\frac{\\pi}{4} + \\frac{\\pi^2}{4}\\right] = 16\\left[\\frac{\\pi^2}{8} - \\frac{\\pi^2}{4} + \\frac{\\pi^2}{4}\\right] = 16 \\cdot \\frac{\\pi^2}{8} = 2\\pi^2$$\nStep 4: Maximum. The quadratic opens upward, so the maximum on the domain occurs at an endpoint. At $a = 0$: $E = 16 \\cdot \\frac{\\pi^2}{4} = 4\\pi^2$; at $a = \\pi$:\n$$E = 16\\left[2\\pi^2 - \\pi^2 + \\frac{\\pi^2}{4}\\right] = 16 \\cdot \\frac{5\\pi^2}{4} = 20\\pi^2$$\nSo $E_{\\max} = 20\\pi^2$ (at $\\sec^{-1}x = \\pi$, i.e. $x = -1$).\nStep 5: Sum of maximum and minimum values:\n$$E_{\\max} + E_{\\min} = 20\\pi^2 + 2\\pi^2 = 22\\pi^2$$\nwhich is option (4).",
+   "commonMistakes": "Forgetting the principal branch restriction and treating $a$ as unbounded (looking for a maximum at infinity), or evaluating the maximum at $a = 0$ instead of $a = \\pi$ (getting $4\\pi^2$ and the wrong sum $6\\pi^2$).",
+   "alternativeMethod": null,
+   "verification": "At a = π (x = -1): 16(π² + π²/4) = 20π²; at a = π/4: 16(π²/16 + π²/16) = 2π²; sum = 22π² = option (4).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2025 (2025-01-22 Morning), Q.5"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ25-0122-M-M-06",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:statistics",
+  "type": "mcq_single",
+  "text": "A coin is tossed three times. Let X denote the number of times a tail follows a head. If $\\mu$ and $\\sigma^2$ denote the mean and variance of X, then the value of $64(\\mu + \\sigma^2)$ is :",
+  "options": [
+   "51",
+   "48",
+   "32",
+   "64"
+  ],
+  "correctOptions": [
+   1
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2025,
+  "sourceDate": "2025-01-22 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 6,
+  "sourceReference": "JEE Main 2025 official paper — 2025-01-22 Morning shift, Q.6 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2025/PYQ25-0122-M-M-06-fq1.webp",
+    "altText": "tree diagram of three coin tosses showing the value of X for each outcome",
+    "kind": "question",
+    "isOriginalExamImage": true
+   },
+   {
+    "url": "/pyq/2025/PYQ25-0122-M-M-06-fs1.webp",
+    "altText": "table of the eight coin-toss outcomes with X values and the resulting probability distribution of X",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "For a discrete random variable, build its probability distribution by listing the sample space, then use $\\mu = \\sum x_i p_i$ and $\\sigma^2 = \\sum x_i^2 p_i - \\mu^2$. Here X counts adjacent (H, T) pairs among the three tosses.",
+   "formulas": [
+    "$$\\mu = \\sum x_i p_i$$",
+    "$$\\sigma^2 = \\sum x_i^2 p_i - \\mu^2$$",
+    "$$64(\\mu + \\sigma^2) = 64\\sum x_i(x_i + 1)p_i / 2$$"
+   ],
+   "body": "Step 1: List all 8 equally likely outcomes of three tosses and count, for each, how many times a tail immediately follows a head (i.e. adjacent positions $(k, k+1)$ with H then T):\n$HHH$: no T after H, $X = 0$.\n$HHT$: the pair (H, T) at positions (2, 3), $X = 1$.\n$HTH$: the pair (H, T) at positions (1, 2), $X = 1$.\n$HTT$: the pair (H, T) at positions (1, 2) only (positions (2, 3) are T, T), $X = 1$.\n$THH$: no H immediately followed by T, $X = 0$.\n$THT$: the pair (H, T) at positions (2, 3), $X = 1$.\n$TTH$: no, $X = 0$.\n$TTT$: no, $X = 0$.\nStep 2: Probability distribution. $X = 0$ for $\\{HHH, THH, TTH, TTT\\}$ and $X = 1$ for $\\{HHT, HTH, HTT, THT\\}$, each outcome having probability $\\frac{1}{8}$:\n$$P(X = 0) = \\frac{4}{8} = \\frac{1}{2}, \\qquad P(X = 1) = \\frac{4}{8} = \\frac{1}{2}$$\nStep 3: Mean.\n$$\\mu = \\sum x_i p_i = 0 \\cdot \\frac{1}{2} + 1 \\cdot \\frac{1}{2} = \\frac{1}{2}$$\nStep 4: Variance.\n$$\\sum x_i^2 p_i = 0^2 \\cdot \\frac{1}{2} + 1^2 \\cdot \\frac{1}{2} = \\frac{1}{2}$$\n$$\\sigma^2 = \\frac{1}{2} - \\left(\\frac{1}{2}\\right)^2 = \\frac{1}{2} - \\frac{1}{4} = \\frac{1}{4}$$\nStep 5: Final computation.\n$$64(\\mu + \\sigma^2) = 64\\left(\\frac{1}{2} + \\frac{1}{4}\\right) = 64 \\cdot \\frac{3}{4} = 48$$\nwhich is option (2).",
+   "commonMistakes": "Counting non-adjacent H-then-T pairs (e.g. counting HTH as 2 because a T appears somewhere after each H) which turns X into a variable taking values up to 2 and changes $\\mu$; the printed table confirms only adjacent pairs count.",
+   "alternativeMethod": null,
+   "verification": "X ~ Bernoulli(1/2): μ = 1/2, σ² = 1/4, and 64(1/2 + 1/4) = 64 × 0.75 = 48 = option (2).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2025 (2025-01-22 Morning), Q.6"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ25-0122-M-M-07",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:trigonometry",
+  "type": "mcq_single",
+  "text": "Let $a_1, a_2, a_3, \\ldots$ be a G.P. of increasing positive terms. If $a_1 a_5 = 28$ and $a_2 + a_4 = 29$, then $a_6$ is equal to :",
+  "options": [
+   "628",
+   "526",
+   "784",
+   "812"
+  ],
+  "correctOptions": [
+   2
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2025,
+  "sourceDate": "2025-01-22 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 7,
+  "sourceReference": "JEE Main 2025 official paper — 2025-01-22 Morning shift, Q.7 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2025/PYQ25-0122-M-M-07-fs1.webp",
+    "altText": "diagram of the G.P. terms a₁ through a₆ showing a₂a₄ = a₁a₅ = 28 and r² = 28",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "In a G.P. with first term $a$ and ratio $r$, $a_k = ar^{k-1}$, and terms symmetric about the centre multiply to a constant: $a_2 a_4 = a_1 a_5 = a^2 r^4$. Hence $a_2$ and $a_4$ are the roots of a quadratic with known sum and product.",
+   "formulas": [
+    "$$a_k = ar^{k-1}$$",
+    "$$a_2 a_4 = a_1 a_5 = a^2 r^4$$",
+    "$$t^2 - (a_2 + a_4)t + a_2 a_4 = 0$$"
+   ],
+   "body": "Step 1: Set up with $a_1 = a$, ratio $r$ ($r > 1$ for increasing positive terms).\n$$a_1 a_5 = a \\cdot ar^4 = a^2 r^4 = 28 \\quad \\ldots(1)$$\n$$a_2 + a_4 = ar + ar^3 = 29 \\Rightarrow ar(1 + r^2) = 29 \\Rightarrow a^2r^2(1 + r^2)^2 = (29)^2 \\quad \\ldots(2)$$\nStep 2: Recognise a sum-and-product pair. Note that\n$$a_2 \\cdot a_4 = (ar)(ar^3) = a^2r^4 = 28$$\nusing (1). So $a_2 = ar$ and $a_4 = ar^3$ have sum 29 and product 28; they are the roots of\n$$t^2 - 29t + 28 = 0 \\Rightarrow (t - 1)(t - 28) = 0 \\Rightarrow t = 1 \\text{ or } 28$$\nSince the G.P. is increasing, $a_2 < a_4$, hence\n$$a_2 = ar = 1, \\qquad a_4 = ar^3 = 28$$\nStep 3: Find the ratio.\n$$\\frac{a_4}{a_2} = r^2 = \\frac{28}{1} = 28$$\nStep 4: Find $a_1$. From (1):\n$$a^2r^4 = 28 \\Rightarrow a^2 \\times (28)^2 = 28 \\Rightarrow a^2 = \\frac{1}{28}$$\nStep 5: Compute $a_6$.\n$$a_6 = ar^5 = (ar) \\cdot r^2 \\cdot r^2 = 1 \\times 28 \\times 28 = 784$$\nSo $a_6 = 784$, which is option (3).",
+   "commonMistakes": "Treating $a_1a_5 = 28$ as $(a_1 + a_5)$-type data or solving the messy quartic $28r^4 - 785r^2 + 28 = 0$ directly instead of spotting the sum-product pair $\\{a_2, a_4\\}$; also assigning $a_2 = 28, a_4 = 1$ contradicts the increasing nature of the G.P.",
+   "alternativeMethod": null,
+   "verification": "a₂ = 1, a₄ = 28 give sum 29 ✓ and product 28 = a₁a₅ ✓; with r² = 28 and ar = 1, a₆ = a₄·r² = 28 × 28 = 784 = option (3).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2025 (2025-01-22 Morning), Q.7"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ25-0122-M-M-08",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:trigonometry",
+  "type": "mcq_single",
+  "text": "Let $L_1 : \\frac{x - 1}{2} = \\frac{y - 2}{3} = \\frac{z - 3}{4}$ and $L_2 : \\frac{x - 2}{3} = \\frac{y - 4}{4} = \\frac{z - 5}{5}$ be two lines. Then which of the following points lies on the line of the shortest distance between $L_1$ and $L_2$?",
+  "options": [
+   "$\\left(-\\frac{5}{3},\\ -1,\\ 7\\right)$",
+   "$\\left(\\frac{1}{3},\\ 3,\\ 2\\right)$",
+   "$\\left(\\frac{8}{3},\\ -\\frac{1}{3},\\ 1\\right)$",
+   "$\\left(\\frac{14}{3},\\ -3,\\ \\frac{22}{3}\\right)$"
+  ],
+  "correctOptions": [
+   3
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2025,
+  "sourceDate": "2025-01-22 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 8,
+  "sourceReference": "JEE Main 2025 official paper — 2025-01-22 Morning shift, Q.8 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2025/PYQ25-0122-M-M-08-fq1.webp",
+    "altText": "diagram of the two skew lines L₁ and L₂ with their common perpendicular (line of shortest distance)",
+    "kind": "question",
+    "isOriginalExamImage": true
+   },
+   {
+    "url": "/pyq/2025/PYQ25-0122-M-M-08-fs1.webp",
+    "altText": "diagram showing P on L₁ and Q on L₂ with segment PQ perpendicular to both lines",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   },
+   {
+    "url": "/pyq/2025/PYQ25-0122-M-M-08-fs2.webp",
+    "altText": "diagram of the line of shortest distance PQ extended, with the answer point (14/3, –3, 22/3) marked on it",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "The line of shortest distance between two skew lines is the unique line meeting both lines perpendicularly. Parametrise a point P on L₁ and Q on L₂, impose $\\vec{PQ} \\cdot \\vec{b}_1 = 0$ and $\\vec{PQ} \\cdot \\vec{b}_2 = 0$ (where $\\vec{b}_1, \\vec{b}_2$ are the direction vectors), solve for the two parameters, and then test which option lies on the resulting line PQ.",
+   "formulas": [
+    "$$P = (a_1 + \\lambda b_1), \\quad Q = (a_2 + \\mu b_2)$$",
+    "$$\\vec{PQ} \\cdot \\vec{b}_1 = 0, \\qquad \\vec{PQ} \\cdot \\vec{b}_2 = 0$$",
+    "$$\\frac{x - x_1}{l} = \\frac{y - y_1}{m} = \\frac{z - z_1}{n}$$"
+   ],
+   "body": "Step 1: Parametrise the two lines. For $L_1$ with point $(1,2,3)$ and direction $(2,3,4)$, and $L_2$ with point $(2,4,5)$ and direction $(3,4,5)$:\n$$P(2\\lambda + 1,\\ 3\\lambda + 2,\\ 4\\lambda + 3) \\text{ on } L_1$$\n$$Q(3\\mu + 2,\\ 4\\mu + 4,\\ 5\\mu + 5) \\text{ on } L_2$$\nStep 2: Direction ratios of PQ.\n$$\\vec{PQ} = (3\\mu - 2\\lambda + 1,\\ 4\\mu - 3\\lambda + 2,\\ 5\\mu - 4\\lambda + 2)$$\nStep 3: Perpendicularity with $L_1$ (dot with $(2,3,4)$):\n$$2(3\\mu - 2\\lambda + 1) + 3(4\\mu - 3\\lambda + 2) + 4(5\\mu - 4\\lambda + 2) = 0$$\n$$38\\mu - 29\\lambda + 16 = 0 \\quad \\ldots(1)$$\nStep 4: Perpendicularity with $L_2$ (dot with $(3,4,5)$):\n$$3(3\\mu - 2\\lambda + 1) + 4(4\\mu - 3\\lambda + 2) + 5(5\\mu - 4\\lambda + 2) = 0$$\n$$50\\mu - 38\\lambda + 21 = 0 \\quad \\ldots(2)$$\nStep 5: Solve (1) and (2). Multiplying (1) by 38 and (2) by 29 and subtracting gives $6\\mu = -1$, so $\\mu = -\\frac{1}{6}$; substituting back gives $\\lambda = \\frac{1}{3}$.\nStep 6: Feet of the common perpendicular.\n$$P = \\left(\\frac{5}{3},\\ 3,\\ \\frac{13}{3}\\right), \\qquad Q = \\left(\\frac{3}{2},\\ \\frac{10}{3},\\ \\frac{25}{6}\\right)$$\nStep 7: Equation of the line PQ. $\\vec{PQ} \\propto \\left(\\frac{3}{2} - \\frac{5}{3},\\ \\frac{10}{3} - 3,\\ \\frac{25}{6} - \\frac{13}{3}\\right) = \\left(-\\frac{1}{6},\\ \\frac{1}{3},\\ -\\frac{1}{6}\\right) \\propto (1, -2, 1)$, so\n$$\\frac{x - \\frac{5}{3}}{1} = \\frac{y - 3}{-2} = \\frac{z - \\frac{13}{3}}{1}$$\nStep 8: Test option (4) $\\left(\\frac{14}{3}, -3, \\frac{22}{3}\\right)$: taking the parameter value 3,\n$$\\left(\\frac{5}{3} + 3,\\ 3 - 2 \\cdot 3,\\ \\frac{13}{3} + 3\\right) = \\left(\\frac{14}{3}, -3, \\frac{22}{3}\\right)$$\nwhich matches exactly. (The other options fail this test.)\nHence the required point is $\\left(\\frac{14}{3}, -3, \\frac{22}{3}\\right)$, i.e. option (4).",
+   "commonMistakes": "Solving the two linear equations with sign slips (getting $\\lambda = -1/3, \\mu = 1/6$, which swaps P and Q and shifts the line), or testing options against the segment PQ only instead of the full line of shortest distance.",
+   "alternativeMethod": null,
+   "verification": "P(5/3, 3, 13/3) and Q(3/2, 10/3, 25/6) both satisfy the line (x-5/3)/1 = (y-3)/(-2) = (z-13/3)/1 (parameters 0 and -1/6 respectively), and the option (4) point corresponds to parameter 3 — consistent with the printed answer.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2025 (2025-01-22 Morning), Q.8"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ25-0122-M-M-09",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:application-of-derivatives",
+  "type": "mcq_single",
+  "text": "The product of all solutions of the equation $e^{5(\\log x)^{2}+3} = x^{8}$, $x > 0$, is :",
+  "options": [
+   "$e^{8/5}$",
+   "$e^{6/5}$",
+   "$e^2$",
+   "$e$"
+  ],
+  "correctOptions": [
+   0
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2025,
+  "sourceDate": "2025-01-22 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 9,
+  "sourceReference": "JEE Main 2025 official paper — 2025-01-22 Morning shift, Q.9 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2025/PYQ25-0122-M-M-09-fq1.webp",
+    "altText": "graph of the curves y = e^{5(log x)²+3} and y = x⁸ showing their intersection points",
+    "kind": "question",
+    "isOriginalExamImage": true
+   },
+   {
+    "url": "/pyq/2025/PYQ25-0122-M-M-09-fs1.webp",
+    "altText": "graph showing the two solution points of the equation after the substitution t = log x",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "An equation with the unknown only inside logarithms becomes algebraic after taking logarithms and substituting $t = \\log x$. For the resulting quadratic, only the sum of roots is needed, and $x_1 x_2 = e^{t_1 + t_2}$ turns the root sum directly into the product of solutions.",
+   "formulas": [
+    "$$\\ln e^{u} = u, \\qquad \\ln x^{8} = 8\\ln x \\ (x > 0)$$",
+    "$$5t^2 - 8t + 3 = 0 \\Rightarrow t_1 + t_2 = \\frac{8}{5}$$",
+    "$$x_1 x_2 = e^{\\ln x_1 + \\ln x_2} = e^{t_1 + t_2}$$"
+   ],
+   "body": "Step 1: Take natural logarithms of both sides (valid since both sides are positive for $x > 0$):\n$$\\ln\\left(e^{5(\\log x)^{2}+3}\\right) = \\ln\\left(x^{8}\\right)$$\n$$\\Rightarrow 5(\\log x)^{2} + 3 = 8\\log x$$\n(using $\\log x$ in the natural sense, as in the printed solution.)\nStep 2: Substitute $t = \\log x$ to obtain a quadratic:\n$$5t^{2} - 8t + 3 = 0$$\nStep 3: Sum of the roots. By Vieta's formula,\n$$t_1 + t_2 = \\frac{8}{5}$$\n(In fact $5t^2 - 8t + 3 = (5t - 3)(t - 1)$, so $t = 1, \\frac{3}{5}$, and indeed $1 + \\frac{3}{5} = \\frac{8}{5}$; both roots give $x = e^t > 0$, so both are valid solutions.)\nStep 4: Product of the solutions. If $x_1 = e^{t_1}$ and $x_2 = e^{t_2}$, then\n$$\\ln(x_1 x_2) = \\ln x_1 + \\ln x_2 = t_1 + t_2 = \\frac{8}{5}$$\n$$\\Rightarrow x_1 x_2 = e^{8/5}$$\nHence the product of all solutions is $e^{8/5}$, which is option (1).",
+   "commonMistakes": "Multiplying the roots $t_1 t_2 = \\frac{3}{5}$ instead of adding them (giving $e^{3/5}$-type wrong answers), or forgetting that only the root sum is needed and attempting to solve for irrational-looking roots unnecessarily.",
+   "alternativeMethod": null,
+   "verification": "5t² - 8t + 3 = 0 has roots t = 1 and t = 3/5 (sum 8/5), so x₁x₂ = e¹ · e^{3/5} = e^{8/5} ≈ 4.95, matching option (1).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2025 (2025-01-22 Morning), Q.9"
+   ],
+   "isAiGenerated": false
+  }
+ }
+]

@@ -1,1 +1,1090 @@
-[]
+[
+ {
+  "publicId": "PYQ22-0624-M-P-01",
+  "subjectKey": "physics",
+  "chapterKey": "physics:units-and-measurements",
+  "type": "mcq_single",
+  "text": "The bulk modulus of a liquid is $3 \\times 10^{10}\\ \\text{Nm}^{-2}$. The pressure required to reduce the volume of liquid by 2% is",
+  "options": [
+   "$3 \\times 10^{8}\\ \\text{Nm}^{-2}$",
+   "$9 \\times 10^{8}\\ \\text{Nm}^{-2}$",
+   "$6 \\times 10^{8}\\ \\text{Nm}^{-2}$",
+   "$12 \\times 10^{8}\\ \\text{Nm}^{-2}$"
+  ],
+  "correctOptions": [
+   2
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2022,
+  "sourceDate": "2022-06-24 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 1,
+  "sourceReference": "JEE Main 2022 official paper — 2022-06-24 Morning shift, Q.1 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Bulk modulus relates pressure change to fractional volume change: $B = -\\frac{\\Delta P}{\\Delta V/V}$.",
+   "formulas": [
+    "B = -\\dfrac{\\Delta P}{\\Delta V/V}"
+   ],
+   "body": "Given: $B = 3 \\times 10^{10}\\ \\text{Nm}^{-2}$, fractional volume reduction $\\frac{\\Delta V}{V} = 2\\% = 0.02$.\n$$B = \\frac{\\Delta P}{\\left(-\\dfrac{\\Delta V}{V}\\right)}$$\n$$\\Delta P = B \\times 0.02 = 3 \\times 10^{10} \\times 0.02$$\n$$\\Delta P = 6 \\times 10^{8}\\ \\text{N/m}^2$$",
+   "commonMistakes": "Students often forget to convert 2% into 0.02 or use a wrong sign convention, or multiply by $B$ incorrectly.",
+   "alternativeMethod": null,
+   "verification": "$3 \\times 10^{10} \\times 0.02 = 6 \\times 10^{8}$, matching option (3).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2022 (2022-06-24 Morning), Q.1"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ22-0624-M-P-02",
+  "subjectKey": "physics",
+  "chapterKey": "physics:electrostatics",
+  "type": "mcq_single",
+  "text": "Given below are two statements: One is labelled as Assertion (A) and the other is labelled as Reason (R). Assertion (A): In an uniform magnetic field, speed and energy remains the same for a moving charged particle. Reason (R): Moving charged particle experiences magnetic force perpendicular to its direction of motion.",
+  "options": [
+   "Both (A) and (R) true and (R) is the correct explanation of (A).",
+   "Both (A) and (R) are true but (R) is NOT the correct explanation of (A).",
+   "is true but (R) is false.",
+   "is false but (R) is true."
+  ],
+  "correctOptions": [
+   0
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2022,
+  "sourceDate": "2022-06-24 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 2,
+  "sourceReference": "JEE Main 2022 official paper — 2022-06-24 Morning shift, Q.2 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "The magnetic force on a moving charge is always perpendicular to its velocity, so it does no work and cannot change the particle's kinetic energy or speed.",
+   "formulas": [
+    "$\\vec{F} = q(\\vec{v} \\times \\vec{B})$",
+    "$W = \\vec{F} \\cdot \\vec{d}$",
+    "$W = \\Delta KE$"
+   ],
+   "body": "Given: a charged particle moves in a uniform magnetic field.\n\nThe magnetic force is:\n$$\\vec{F} = q(\\vec{v} \\times \\vec{B})$$\nSince $\\vec{F} \\perp \\vec{V}$ at every instant, the work done by the magnetic force is zero:\n$$W_b = 0$$\nBy the work–energy theorem:\n$$W_b = \\Delta KE = 0$$\nHence the kinetic energy and speed remain constant, so both (A) and (R) are true and (R) correctly explains (A).\n\nFinal answer: [1]",
+   "commonMistakes": "Students often think the magnetic force can change kinetic energy; it only changes the direction of velocity, never the speed.",
+   "alternativeMethod": null,
+   "verification": "Magnetic force is always perpendicular to velocity, so power $P = \\vec{F}\\cdot\\vec{v} = 0$ — speed constant, confirming (A).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2022 (2022-06-24 Morning), Q.2"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ22-0624-M-P-03",
+  "subjectKey": "physics",
+  "chapterKey": "physics:current-electricity",
+  "type": "mcq_single",
+  "text": "Two identical cells each of emf 1.5 V are connected in parallel across a parallel combination of two resistors each of resistance $20\\ \\Omega$. A voltmeter connected in the circuit measures 1.2 V. The internal resistance of each cell is",
+  "options": [
+   "$2.5\\ \\Omega$",
+   "$4\\ \\Omega$",
+   "$5\\ \\Omega$",
+   "$10\\ \\Omega$"
+  ],
+  "correctOptions": [
+   2
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2022,
+  "sourceDate": "2022-06-24 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 3,
+  "sourceReference": "JEE Main 2022 official paper — 2022-06-24 Morning shift, Q.3 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "For identical cells in parallel, net emf = single cell emf and net internal resistance = $r/n$; terminal voltage across external resistance follows from the voltage divider.",
+   "formulas": [
+    "r_{\\text{eq}} = \\dfrac{r}{2}",
+    "V = \\dfrac{\\varepsilon R}{R + r_{\\text{eq}}}"
+   ],
+   "body": "Two resistors of $20\\ \\Omega$ in parallel give external resistance:\n$$R = \\frac{20 \\times 20}{20 + 20} = 10\\ \\Omega$$\nTwo identical cells of emf $\\varepsilon = 1.5\\ \\text{V}$ in parallel, each with internal resistance $r$, give net internal resistance $\\frac{r}{2}$.\nTerminal voltage (voltmeter reading) is the potential across $R$:\n$$V = \\frac{\\varepsilon R}{R + \\dfrac{r}{2}}$$\n$$\\frac{1.5 \\times 10}{10 + \\dfrac{r}{2}} = 1.2$$\n$$10 + \\frac{r}{2} = \\frac{15}{1.2} = 12.5$$\n$$\\frac{r}{2} = 2.5 \\Rightarrow r = 5\\ \\Omega$$",
+   "commonMistakes": "Using total emf 3 V for parallel cells, or forgetting that parallel equal resistors halve to $10\\ \\Omega$.",
+   "alternativeMethod": null,
+   "verification": "$\\frac{1.5 \\times 10}{10 + 2.5} = \\frac{15}{12.5} = 1.2\\ \\text{V}$, matching the voltmeter reading.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2022 (2022-06-24 Morning), Q.3"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ22-0624-M-P-05",
+  "subjectKey": "physics",
+  "chapterKey": "physics:kinematics",
+  "type": "mcq_single",
+  "text": "A projectile is projected with velocity of 25 m/s at an angle $\\theta$ with the horizontal. After $t$ seconds its inclination with horizontal becomes zero. If $R$ represents horizontal range of the projectile, the value of $\\theta$ will be [use g = 10 m/s²]",
+  "options": [
+   "$\\dfrac{1}{2}\\sin^{-1}\\left[\\dfrac{5t^2}{4R}\\right]$",
+   "$\\dfrac{1}{2}\\sin^{-1}\\left[\\dfrac{4R}{5t^2}\\right]$",
+   "$\\tan^{-1}\\left[\\dfrac{4t^2}{5R}\\right]$",
+   "$\\cot^{-1}\\left[\\dfrac{R}{20t^2}\\right]$"
+  ],
+  "correctOptions": [
+   3
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2022,
+  "sourceDate": "2022-06-24 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 5,
+  "sourceReference": "JEE Main 2022 official paper — 2022-06-24 Morning shift, Q.5 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Inclination becoming zero after time $t$ means $t$ is the time to reach maximum height; combine with the range formula to eliminate $\\sin\\theta$.",
+   "formulas": [
+    "t = \\dfrac{u\\sin\\theta}{g}",
+    "R = \\dfrac{u^2 \\sin 2\\theta}{g}"
+   ],
+   "body": "At maximum height the velocity is horizontal, so inclination with the horizontal is zero. Thus $t$ = time of ascent:\n$$t = \\frac{u\\sin\\theta}{g} = \\frac{25\\sin\\theta}{g} \\Rightarrow \\sin\\theta = \\frac{gt}{25}$$\nHorizontal range:\n$$R = \\frac{u^2 \\sin 2\\theta}{g} = \\frac{(25)^2 (2\\sin\\theta\\cos\\theta)}{g}$$\nSubstituting $\\sin\\theta = \\frac{gt}{25}$:\n$$R = \\frac{25 \\times 25 \\times 2}{g} \\times \\frac{gt}{25} \\times \\cos\\theta = 50t\\cos\\theta$$\nTherefore:\n$$\\tan\\theta = \\frac{\\sin\\theta}{\\cos\\theta} = \\frac{gt}{25} \\times \\frac{50t}{R} = \\frac{20t^2}{R}$$\n$$\\theta = \\cot^{-1}\\left(\\frac{R}{20t^2}\\right)$$",
+   "commonMistakes": "Misinterpreting 'inclination becomes zero' as landing time instead of time to maximum height; also errors in substituting $\\sin\\theta$ into the range formula.",
+   "alternativeMethod": null,
+   "verification": "$\\tan\\theta = 20t^2/R \\Rightarrow \\cot\\theta = R/(20t^2)$, matching option (4).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2022 (2022-06-24 Morning), Q.5"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ22-0624-M-P-06",
+  "subjectKey": "physics",
+  "chapterKey": "physics:laws-of-motion",
+  "type": "mcq_single",
+  "text": "A block of mass 10 kg starts sliding on a surface with an initial velocity of $9.8\\ \\text{ms}^{-1}$. The coefficient of friction between the surface and block is 0.5. The distance covered by the block before coming to rest is [use $g = 9.8\\ \\text{ms}^{-2}$]",
+  "options": [
+   "4.9 m",
+   "9.8 m",
+   "12.5 m",
+   "19.6 m"
+  ],
+  "correctOptions": [
+   1
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2022,
+  "sourceDate": "2022-06-24 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 6,
+  "sourceReference": "JEE Main 2022 official paper — 2022-06-24 Morning shift, Q.6 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Friction provides a constant deceleration $a = \\mu g$; the stopping distance follows from the kinematic equation $v^2 = u^2 - 2aS$ with $v = 0$.",
+   "formulas": [
+    "$a = \\mu g$",
+    "$v^2 = u^2 - 2aS$",
+    "$S = \\frac{u^2}{2a}$"
+   ],
+   "body": "Given: mass $m = 10\\ \\text{kg}$, initial velocity $u = 9.8\\ \\text{m/s}$, coefficient of friction $\\mu = 0.5$, $g = 9.8\\ \\text{m/s}^2$.\n\nRetardation due to friction:\n$$a = \\mu g = 0.5 \\times 9.8 = 4.9\\ \\text{m/s}^2$$\nUsing $v^2 = u^2 - 2aS$ with final velocity $v = 0$:\n$$0 = u^2 - 2aS \\Rightarrow S = \\frac{u^2}{2a}$$\nSubstituting $a = \\mu g$:\n$$S = \\frac{u^2}{2(\\mu g)} = \\frac{(9.8)^2}{2 \\times 0.5 \\times 9.8}$$\n$$S = \\frac{96.04}{9.8} = \\frac{9.8}{1} = 9.8\\ \\text{m}$$\n\nFinal answer: [2]",
+   "commonMistakes": "Using $a = \\mu g / m$ or forgetting that mass cancels out; also mixing up $g$ value or squaring errors in $(9.8)^2$.",
+   "alternativeMethod": null,
+   "verification": "Time to stop $t = u/a = 2$ s, distance $= u^2/2a = 96.04/9.8 = 9.8$ m ✓.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2022 (2022-06-24 Morning), Q.6"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ22-0624-M-P-08",
+  "subjectKey": "physics",
+  "chapterKey": "physics:electrostatics",
+  "type": "mcq_single",
+  "text": "A vertical electric field of magnitude $4.9 \\times 10^5\\ \\text{N/C}$ just prevents a water droplet of a mass 0.1 g from falling. The value charge on the droplet will be (Given $g = 9.8\\ \\text{m/s}^2$)",
+  "options": [
+   "$1.6 \\times 10^{-9}\\ \\text{C}$",
+   "$2.0 \\times 10^{-9}\\ \\text{C}$",
+   "$3.2 \\times 10^{-9}\\ \\text{C}$",
+   "$0.5 \\times 10^{-9}\\ \\text{C}$"
+  ],
+  "correctOptions": [
+   1
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2022,
+  "sourceDate": "2022-06-24 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 8,
+  "sourceReference": "JEE Main 2022 official paper — 2022-06-24 Morning shift, Q.8 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "For a charged droplet held stationary in a vertical electric field, the electric force $qE$ balances the weight $mg$ (equilibrium).",
+   "formulas": [
+    "$\\vec{F}_e = q\\vec{E}$",
+    "$F_{\\text{net}} = 0 \\Rightarrow qE = mg$",
+    "$q = \\frac{mg}{E}$"
+   ],
+   "body": "Given: $E = 4.9 \\times 10^5\\ \\text{N/C}$, mass $m = 0.1\\ \\text{g} = 0.1 \\times 10^{-3}\\ \\text{kg} = 10^{-4}\\ \\text{kg}$, $g = 9.8\\ \\text{m/s}^2$.\n\nSince the droplet is at rest:\n$$\\text{Net force} = 0$$\n$$\\Rightarrow mg = qE$$\n$$\\Rightarrow q = \\frac{mg}{E} = \\frac{(10^{-4} \\times 9.8)}{4.9 \\times 10^5}$$\n$$q = \\frac{9.8 \\times 10^{-4}}{4.9 \\times 10^5} = 2 \\times 10^{-9}\\ \\text{C}$$\n\nFinal answer: [2]",
+   "commonMistakes": "Forgetting to convert mass from grams to kilograms (using 0.1 instead of $10^{-4}$ kg) gives a wrong charge by a factor of $10^3$.",
+   "alternativeMethod": null,
+   "verification": "Check: $qE = 2 \\times 10^{-9} \\times 4.9 \\times 10^5 = 9.8 \\times 10^{-4}\\ \\text{N} = mg$ ✓.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2022 (2022-06-24 Morning), Q.8"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ22-0624-M-P-10",
+  "subjectKey": "physics",
+  "chapterKey": "physics:units-and-measurements",
+  "type": "mcq_single",
+  "text": "The approximate height from the surface of earth at which the weight of the body becomes $\\frac{1}{3}$ of its weight on the surface of earth is [Radius of earth R = 6400 km and $\\sqrt{3}$ = 1.732 ]",
+  "options": [
+   "3840 km",
+   "4685 km",
+   "2133 km",
+   "4267 km"
+  ],
+  "correctOptions": [
+   1
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2022,
+  "sourceDate": "2022-06-24 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 10,
+  "sourceReference": "JEE Main 2022 official paper — 2022-06-24 Morning shift, Q.10 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Weight varies inversely with the square of the distance from Earth's centre; at height h, $g_h = g\\frac{R^2}{(R+h)^2}$.",
+   "formulas": [
+    "\\frac{GM}{(R+h)^2} = \\frac{1}{3}\\frac{GM}{R^2}",
+    "h = (\\sqrt{3}-1)R"
+   ],
+   "body": "Given: weight at height h is $\\frac{1}{3}$ of surface weight, $R = 6400$ km, $\\sqrt{3} = 1.732$.\n\nWeight is proportional to the gravitational field:\n$$\\frac{GM}{(R+h)^2} = \\frac{1}{3} \\times \\frac{GM}{R^2}$$\n\nCancel GM and take the square root:\n$$\\frac{1}{R+h} = \\frac{1}{\\sqrt{3}\\,R} \\Rightarrow R+h = \\sqrt{3}\\,R$$\n\nTherefore:\n$$h = (\\sqrt{3}-1)R = (1.732 - 1) \\times 6400 = 0.732 \\times 6400 = 4684.8 \\simeq 4685\\ \\text{km}$$",
+   "commonMistakes": "Students often forget to take the square root before solving for (R + h), or subtract incorrectly to get h instead of R + h.",
+   "alternativeMethod": null,
+   "verification": "0.732 × 6400 ≈ 4685 km, matching option (2).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2022 (2022-06-24 Morning), Q.10"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ22-0624-M-P-12",
+  "subjectKey": "physics",
+  "chapterKey": "physics:waves",
+  "type": "mcq_single",
+  "text": "The equations of two waves are given by :\n$y_1 = 5\\sin 2\\pi(x - vt)$ cm\n$y_2 = 3\\sin 2\\pi(x - vt + 1.5)$ cm\nThese waves are simultaneously passing through a string. The amplitude of the resulting wave is :",
+  "options": [
+   "2 cm",
+   "4 cm",
+   "5.8 cm",
+   "8 cm"
+  ],
+  "correctOptions": [
+   0
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2022,
+  "sourceDate": "2022-06-24 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 12,
+  "sourceReference": "JEE Main 2022 official paper — 2022-06-24 Morning shift, Q.12 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Resultant amplitude of two superposing waves uses phasor addition: $A_{net} = \\sqrt{A_1^2 + A_2^2 + 2A_1A_2\\cos\\phi}$; here $\\phi = 3\\pi$ gives destructive interference.",
+   "formulas": [
+    "\\phi = 2\\pi(1.5) = 3\\pi",
+    "A_{\\text{net}} = \\sqrt{A_1^2 + A_2^2 + 2A_1A_2\\cos\\phi}"
+   ],
+   "body": "Given: $y_1 = 5\\sin 2\\pi(x-vt)$ cm, $y_2 = 3\\sin 2\\pi(x - vt + 1.5)$ cm.\n\nRewrite:\n$$y_1 = 5\\sin(2\\pi x - 2\\pi vt)\\ \\text{cm}$$\n$$y_2 = 3\\sin(2\\pi x - 2\\pi vt + 2\\pi \\times 1.5) = 3\\sin(2\\pi x - 2\\pi vt + 3\\pi)$$\n\nPhase difference:\n$$\\phi = 3\\pi$$\n\nResultant amplitude:\n$$A_{\\text{net}} = \\sqrt{A_1^2 + A_2^2 + 2A_1A_2\\cos(3\\pi)}$$\n$$A_{\\text{net}} = \\sqrt{5^2 + 3^2 + 2(5)(3)(-1)} = \\sqrt{25 + 9 - 30} = \\sqrt{4} = 2\\ \\text{cm}$$",
+   "commonMistakes": "Forgetting that cos(3π) = −1 (not +1), or misidentifying the phase difference as 1.5 instead of 3π radians.",
+   "alternativeMethod": null,
+   "verification": "With φ = odd multiple of π, A_net = |5 − 3| = 2 cm, matching option (1).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2022 (2022-06-24 Morning), Q.12"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ22-0624-M-P-13",
+  "subjectKey": "physics",
+  "chapterKey": "physics:magnetic-effects-of-current",
+  "type": "mcq_single",
+  "text": "A plane electromagnetic waves travels in a medium of relative permeability 1.61 and relative permittivity 6.44. If magnitude of magnetic intensity is $4.5 \\times 10^{-2}\\ \\text{Am}^{-1}$ at a point, what will be the approximate magnitude of electric field intensity at that point? (Given : Permeability of free space $\\mu_0 = 4\\pi \\times 10^{-7}\\ \\text{NA}^{-2}$, speed of light in vacuum $c = 3 \\times 10^8\\ \\text{ms}^{-1}$)",
+  "options": [
+   "$16.96\\ \\text{Vm}^{-1}$",
+   "$2.25 \\times 10^{-2}\\ \\text{Vm}^{-1}$",
+   "$8.48\\ \\text{Vm}^{-1}$",
+   "$6.75 \\times 10^{6}\\ \\text{Vm}^{-1}$"
+  ],
+  "correctOptions": [
+   2
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2022,
+  "sourceDate": "2022-06-24 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 13,
+  "sourceReference": "JEE Main 2022 official paper — 2022-06-24 Morning shift, Q.13 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "In a medium, B = $\\mu_0\\mu_r$H and the electric field amplitude is E = $\\frac{c}{n}$B where $n = \\sqrt{\\mu_r\\varepsilon_r}$ is the refractive index of the medium.",
+   "formulas": [
+    "B = \\mu_0 \\mu_r H",
+    "n = \\sqrt{\\mu_r \\varepsilon_r}",
+    "E = \\frac{c}{n} B"
+   ],
+   "body": "Given: $\\mu_r = 1.61$, $\\varepsilon_r = 6.44$, $H = 4.5 \\times 10^{-2}\\ \\text{Am}^{-1}$, $\\mu_0 = 4\\pi \\times 10^{-7}\\ \\text{NA}^{-2}$, $c = 3 \\times 10^8\\ \\text{ms}^{-1}$.\nMagnetic flux density in the medium:\n$$B = \\mu_0 \\mu_r H = 4\\pi \\times 10^{-7} \\times 1.61 \\times 4.5 \\times 10^{-2}$$\nRefractive index of the medium:\n$$n = \\sqrt{\\mu_r \\varepsilon_r} = \\sqrt{1.61 \\times 6.44}$$\nElectric field intensity:\n$$E = \\frac{c}{n} B = \\frac{3 \\times 10^8 \\times 4\\pi \\times 10^{-7} \\times 1.61 \\times 4.5 \\times 10^{-2}}{\\sqrt{1.61 \\times 6.44}}$$\n$$E \\approx 8.48\\ \\text{Vm}^{-1}$$\nFinal answer: $E \\approx 8.48\\ \\text{Vm}^{-1}$, which matches option (3).",
+   "commonMistakes": "Students often use E = cB (vacuum relation) ignoring the refractive index of the medium, or forget that B = $\\mu_0\\mu_r$H rather than B = $\\mu_0$H.",
+   "alternativeMethod": null,
+   "verification": "$\\sqrt{1.61 \\times 6.44} = \\sqrt{10.3684} \\approx 3.22$; numerator $\\approx 0.273$, so E $\\approx 0.273/3.22 \\times 100 \\approx 8.48$.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2022 (2022-06-24 Morning), Q.13"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ22-0624-M-P-15",
+  "subjectKey": "physics",
+  "chapterKey": "physics:atoms-and-nuclei",
+  "type": "mcq_single",
+  "text": "Nucleus A is having mass number 220 and its binding energy per nucleon is 5.6 MeV. It splits in two fragments 'B' and 'C' of mass numbers 105 and 115. The binding energy of nucleons in 'B' and 'C' is 6.4 MeV per nucleon. The energy Q released per fission will be :",
+  "options": [
+   "0.8 MeV",
+   "275 MeV",
+   "220 MeV",
+   "176 MeV"
+  ],
+  "correctOptions": [
+   3
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2022,
+  "sourceDate": "2022-06-24 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 15,
+  "sourceReference": "JEE Main 2022 official paper — 2022-06-24 Morning shift, Q.15 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Energy released in fission Q equals the difference between the total binding energy of the fragments and the binding energy of the parent nucleus.",
+   "formulas": [
+    "Q = (BE_{\\text{fragments}}) - (BE_{\\text{parent}})",
+    "BE = \\text{mass number} \\times \\text{BE per nucleon}"
+   ],
+   "body": "Reaction: ${}^{220}\\text{A} \\rightarrow {}^{105}\\text{B} + {}^{115}\\text{C}$\nBinding energy of fragments:\n$$BE_{B+C} = 105 \\times 6.4 + 115 \\times 6.4 = 672 + 736 = 1408\\ \\text{MeV}$$\nBinding energy of parent A:\n$$BE_A = 220 \\times 5.6 = 1232\\ \\text{MeV}$$\nEnergy released:\n$$Q = [105 \\times 6.4 + 115 \\times 6.4] - [220 \\times 5.6] = 1408 - 1232 = 176\\ \\text{MeV}$$\nFinal answer: Q = 176 MeV, which matches option (4).",
+   "commonMistakes": "Students may compute only the difference in binding energy per nucleon ($6.4 - 5.6 = 0.8$ MeV) and forget to multiply by the mass number 220.",
+   "alternativeMethod": null,
+   "verification": "Total BE increases from 1232 MeV to 1408 MeV, difference = 176 MeV.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2022 (2022-06-24 Morning), Q.15"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ22-0624-M-P-16",
+  "subjectKey": "physics",
+  "chapterKey": "physics:kinematics",
+  "type": "mcq_single",
+  "text": "A baseband signal of 3.5 MHz frequency is modulated with a carrier signal of 3.5 GHz frequency using amplitude modulation method. What should be the minimum size of antenna required to transmit the modulated signal?",
+  "options": [
+   "42.8 m",
+   "42.8 mm",
+   "21.4 mm",
+   "21.4 m"
+  ],
+  "correctOptions": [
+   2
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2022,
+  "sourceDate": "2022-06-24 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 16,
+  "sourceReference": "JEE Main 2022 official paper — 2022-06-24 Morning shift, Q.16 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Minimum antenna size should be about a quarter of the wavelength of the carrier signal: $L = \\lambda/4 = c/(4\\nu_c)$.",
+   "formulas": [
+    "\\lambda = \\frac{c}{\\nu_c}",
+    "L = \\frac{\\lambda}{4}"
+   ],
+   "body": "Given: carrier frequency $\\nu_c = 3.5 \\times 10^9$ Hz, $c = 3 \\times 10^8$ m/s.\n\nWavelength of carrier:\n$$\\lambda = \\frac{c}{\\nu_c} = \\frac{3 \\times 10^8}{3.5 \\times 10^9} = 8.57 \\times 10^{-2}\\ \\text{m}$$\n\nMinimum antenna size:\n$$\\text{Size of antenna} = \\frac{\\lambda}{4} = \\frac{8.57 \\times 10^{-2}}{4} = 2.14 \\times 10^{-2}\\ \\text{m} = 21.4\\ \\text{mm}$$",
+   "commonMistakes": "Using the baseband (modulating) frequency instead of the carrier frequency, or using $\\lambda$ instead of $\\lambda/4$ for the antenna length.",
+   "alternativeMethod": null,
+   "verification": "(3×10⁸)/(4×3.5×10⁹) = 0.0214 m = 21.4 mm, matching option (3).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2022 (2022-06-24 Morning), Q.16"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ22-0624-M-P-17",
+  "subjectKey": "physics",
+  "chapterKey": "physics:thermodynamics",
+  "type": "mcq_single",
+  "text": "A Carnot engine whose heat sinks at 27$^\\circ$C, has an efficiency of 25%. By how many degrees should the temperature of the source be changed to increase the efficiency by 100% of the original efficiency?",
+  "options": [
+   "Increases by 18$^\\circ$C",
+   "Increases by 200$^\\circ$C",
+   "Increases by 120$^\\circ$C",
+   "Increases by 73$^\\circ$C"
+  ],
+  "correctOptions": [
+   1
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2022,
+  "sourceDate": "2022-06-24 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 17,
+  "sourceReference": "JEE Main 2022 official paper — 2022-06-24 Morning shift, Q.17 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Carnot engine efficiency is $\\eta = 1 - \\frac{T_{\\text{sink}}}{T_{\\text{source}}}$ with temperatures in kelvin; increasing efficiency from 25% to 50% raises the required source temperature.",
+   "formulas": [
+    "\\eta = 1 - \\frac{T_C}{T_H}"
+   ],
+   "body": "Sink temperature: $T_C = 27^\\circ\\text{C} = 300$ K. Initial efficiency: $\\eta = 25\\% = \\frac{1}{4}$.\nInitially:\n$$\\frac{1}{4} = 1 - \\frac{300}{T_H} \\Rightarrow \\frac{300}{T_H} = \\frac{3}{4} \\Rightarrow T_H = 400\\ \\text{K}$$\nFinally, efficiency increases by 100% of original, i.e. becomes $\\frac{1}{2}$:\n$$\\frac{1}{2} = 1 - \\frac{300}{T'_H} \\Rightarrow \\frac{300}{T'_H} = \\frac{1}{2} \\Rightarrow T'_H = 600\\ \\text{K}$$\nChange in source temperature:\n$$\\Delta T = 600 - 400 = 200\\ \\text{K} = 200^\\circ\\text{C}$$\nFinal answer: temperature of the source increases by 200$^\\circ$C, matching option (2).",
+   "commonMistakes": "Students may misread 'increase efficiency by 100%' as efficiency becoming 100%, or forget to convert 27$^\\circ$C to 300 K.",
+   "alternativeMethod": null,
+   "verification": "Check: $1 - 300/600 = 0.5 = 2 \\times 0.25$, so the efficiency has indeed doubled.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2022 (2022-06-24 Morning), Q.17"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ22-0624-M-P-19",
+  "subjectKey": "physics",
+  "chapterKey": "physics:current-electricity",
+  "type": "mcq_single",
+  "text": "The magnetic field at the centre of a circular coil of radius r, due to current I flowing through it, is B. The magnetic field at a point along the axis at a distance $\\frac{r}{2}$ from the centre is :",
+  "options": [
+   "$\\frac{B}{2}$",
+   "2B",
+   "$\\left(\\frac{2}{\\sqrt{5}}\\right)^{3} B$",
+   "$\\left(\\frac{2}{\\sqrt{3}}\\right)^{3} B$"
+  ],
+  "correctOptions": [
+   2
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2022,
+  "sourceDate": "2022-06-24 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 19,
+  "sourceReference": "JEE Main 2022 official paper — 2022-06-24 Morning shift, Q.19 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Magnetic field on the axis of a current-carrying circular coil compared with the field at its centre.",
+   "formulas": [
+    "B_{\\text{centre}} = \\frac{\\mu_0 I}{2r}",
+    "B_{\\text{axis}} = \\frac{\\mu_0 I r^2}{2(r^2 + x^2)^{3/2}}"
+   ],
+   "body": "Field at the centre of the coil of radius $r$:\n$$B = \\frac{\\mu_0 I}{2r}$$\nField on the axis at distance $x = \\frac{r}{2}$:\n$$B_a = \\frac{\\mu_0 I r^2}{2\\left(r^2 + \\frac{r^2}{4}\\right)^{3/2}} = \\frac{\\mu_0 I r^2}{2\\left(\\frac{5r^2}{4}\\right)^{3/2}}$$\nDividing by $B$:\n$$\\frac{B_a}{B} = \\frac{r^3}{\\left(\\frac{5r^2}{4}\\right)^{3/2}} = \\frac{r^3}{\\frac{5\\sqrt{5}}{8} r^3} = \\left(\\frac{2}{\\sqrt{5}}\\right)^3$$\n$$\\Rightarrow B_a = \\left(\\frac{2}{\\sqrt{5}}\\right)^3 B$$",
+   "commonMistakes": "Forgetting the power $3/2$ in the axial field formula, i.e. missing the cube of the denominator term.",
+   "alternativeMethod": null,
+   "verification": "$\\left(\\frac{2}{\\sqrt{5}}\\right)^3 = \\frac{8}{11.18} \\approx 0.716$, less than 1 as expected for an axial point.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2022 (2022-06-24 Morning), Q.19"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ22-0624-E-P-01",
+  "subjectKey": "physics",
+  "chapterKey": "physics:units-and-measurements",
+  "type": "mcq_single",
+  "text": "Identify the pair of physical quantities that have same dimensions :",
+  "options": [
+   "velocity gradient and decay constant",
+   "wien's constant and Stefan constant",
+   "angular frequency and angular momentum",
+   "wave number and Avogadro number"
+  ],
+  "correctOptions": [
+   0
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2022,
+  "sourceDate": "2022-06-24 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 1,
+  "sourceReference": "JEE Main 2022 official paper — 2022-06-24 Evening shift, Q.1 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Dimensional analysis: two quantities have the same dimensions if their defining formulas reduce to the same powers of M, L, T.",
+   "formulas": [
+    "\\text{velocity gradient} = \\frac{dv}{dx}",
+    "\\frac{dN}{dt} = -\\lambda N"
+   ],
+   "body": "Velocity gradient is the rate of change of velocity with distance:\n$$\\text{velocity gradient} = \\frac{dv}{dx}$$\nIts dimensions are:\n$$\\frac{[LT^{-1}]}{[L]} = [T^{-1}]$$\nDecay constant $\\lambda$ appears in radioactive decay:\n$$\\frac{dN}{dt} = -\\lambda N \\Rightarrow \\lambda = \\frac{dN/dt}{N} = [T^{-1}]$$\nSince both quantities have dimensions $[T^{-1}]$, velocity gradient and decay constant have the same dimensions.",
+   "commonMistakes": "Students often confuse Wien's constant ($[L^1 T^0 K^1]$) with Stefan's constant ($[M^1 L^0 T^{-3} K^{-4}]$), which do not match.",
+   "alternativeMethod": null,
+   "verification": "Both reduce to $[T^{-1}]$, confirming option (1).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2022 (2022-06-24 Evening), Q.1"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ22-0624-E-P-03",
+  "subjectKey": "physics",
+  "chapterKey": "physics:laws-of-motion",
+  "type": "mcq_single",
+  "text": "A stone of mass m tied to a string is being whirled in a vertical circle with a uniform speed. The tension in the string is",
+  "options": [
+   "the same throughout the motion.",
+   "minimum at the highest position of the circular path.",
+   "minimum at the lowest position of the circular path.",
+   "minimum when the rope is in the horizontal position."
+  ],
+  "correctOptions": [
+   1
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2022,
+  "sourceDate": "2022-06-24 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 3,
+  "sourceReference": "JEE Main 2022 official paper — 2022-06-24 Evening shift, Q.3 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "In vertical circular motion, the radial component of gravity plus tension provides the centripetal force; tension varies with position even at uniform speed.",
+   "formulas": [
+    "T - mg\\cos\\theta = \\frac{mv^2}{R}",
+    "T = mg\\cos\\theta + \\frac{mv^2}{R}"
+   ],
+   "body": "At any angular position $\\theta$ (measured from the downward vertical), resolve forces along the string (radial direction):\n$$T - mg\\cos\\theta = \\frac{mv^2}{R}$$\n$$\\Rightarrow T = mg\\cos\\theta + \\frac{mv^2}{R}$$\nSince v is constant, $\\frac{mv^2}{R}$ is constant, so T will be minimum when $\\cos\\theta$ is minimum.\n$\\cos\\theta$ is minimum ($= -1$) at $\\theta = 180^\\circ$, i.e., at the highest point of the circle.\n$$\\theta = 180^\\circ \\text{ corresponds to } T_{\\text{minimum}}$$\nHence tension is minimum at the highest position of the circular path.",
+   "commonMistakes": "Students may think tension is maximum at the highest point; actually gravity assists centripetal force there, reducing tension.",
+   "alternativeMethod": null,
+   "verification": "At the top ($\\theta = 180^\\circ$): $T = \\frac{mv^2}{R} - mg$, which is the smallest value over the circle.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2022 (2022-06-24 Evening), Q.3"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ22-0624-E-P-05",
+  "subjectKey": "physics",
+  "chapterKey": "physics:thermodynamics",
+  "type": "mcq_single",
+  "text": "A Carnot engine takes 5000 kcal of heat from a reservoir at 727°C and gives heat to a sink at 127°C. The work done by the engine is",
+  "options": [
+   "$3 \\times 10^6\\ \\text{J}$",
+   "Zero",
+   "$12.6 \\times 10^6\\ \\text{J}$",
+   "$8.4 \\times 10^6\\ \\text{J}$"
+  ],
+  "correctOptions": [
+   2
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2022,
+  "sourceDate": "2022-06-24 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 5,
+  "sourceReference": "JEE Main 2022 official paper — 2022-06-24 Evening shift, Q.5 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Carnot engine efficiency depends only on reservoir temperatures (in kelvin), and work done is W = ηQ.",
+   "formulas": [
+    "\\eta = 1 - \\frac{T_L}{T_H}",
+    "W = \\eta Q"
+   ],
+   "body": "Convert temperatures to kelvin:\n$$T_H = 727^\\circ\\text{C} = 1000\\ \\text{K}, \\quad T_L = 127^\\circ\\text{C} = 400\\ \\text{K}$$\nEfficiency of the Carnot engine:\n$$\\eta = 1 - \\frac{T_L}{T_H} = 1 - \\frac{400}{1000} = 0.6$$\nSince $\\eta = \\frac{W}{Q}$:\n$$0.6 = \\frac{W}{Q}$$\n$$\\Rightarrow W = 0.6Q = 0.6 \\times 5000\\ \\text{kcal} = 3000\\ \\text{kcal}$$\nConverting to joules ($1\\ \\text{kcal} = 4200\\ \\text{J}$):\n$$W = 3000 \\times 4200\\ \\text{J} = 12.6 \\times 10^6\\ \\text{J}$$",
+   "commonMistakes": "Using Celsius temperatures directly in the efficiency formula instead of kelvin gives a wrong η.",
+   "alternativeMethod": null,
+   "verification": "η = 0.6 of 5000 kcal = 3000 kcal ≈ 12.6 × 10⁶ J, matching option (3).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2022 (2022-06-24 Evening), Q.5"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ22-0624-E-P-07",
+  "subjectKey": "physics",
+  "chapterKey": "physics:current-electricity",
+  "type": "mcq_single",
+  "text": "What will be the most suitable combination of three resistors A = 2 $\\Omega$, B = 4 $\\Omega$, C = 6 $\\Omega$ so that $\\left(\\frac{22}{3}\\right)$ $\\Omega$ is equivalent resistance of combination?",
+  "options": [
+   "Parallel combination of A and C connected in series with B.",
+   "Parallel combination of A and B connected in series with C",
+   "Series combination of A and C connected in parallel with B.",
+   "Series combination of B and C connected in parallel with A."
+  ],
+  "correctOptions": [
+   1
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2022,
+  "sourceDate": "2022-06-24 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 7,
+  "sourceReference": "JEE Main 2022 official paper — 2022-06-24 Evening shift, Q.7 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "For series-parallel resistor networks, combine parallel resistors via the product-over-sum rule and add series resistors.",
+   "formulas": [
+    "R_{parallel} = \\frac{R_1 R_2}{R_1 + R_2}",
+    "R_{series} = R_1 + R_2"
+   ],
+   "body": "Given: A = 2 $\\Omega$, B = 4 $\\Omega$, C = 6 $\\Omega$, target equivalent resistance $= \\frac{22}{3}\\ \\Omega$.\n\nCheck option (2): A and B in parallel, then in series with C.\nParallel of A and B:\n$$R_{AB} = \\frac{2 \\times 4}{2 + 4} = \\frac{8}{6} = \\frac{4}{3}\\ \\Omega$$\nIn series with C:\n$$R_{eq} = \\frac{4}{3} + 6 = \\frac{4 + 18}{3} = \\frac{22}{3}\\ \\Omega$$\nThis matches the required value, so A and B are in parallel and C is in series (option 2).",
+   "commonMistakes": "Students may mix up which pair is in parallel; testing each combination is needed since only one gives 22/3 $\\Omega$.",
+   "alternativeMethod": null,
+   "verification": "$\\frac{4}{3} + 6 = \\frac{22}{3}\\ \\Omega$ as required.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2022 (2022-06-24 Evening), Q.7"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ22-0624-E-P-09",
+  "subjectKey": "physics",
+  "chapterKey": "physics:kinematics",
+  "type": "mcq_single",
+  "text": "A proton, a deuteron and an $\\alpha$-particle with same kinetic energy enter into a uniform magnetic field at right angle to magnetic field. The ratio of the radii of their respective circular paths is :",
+  "options": [
+   "$1 : \\sqrt{2} : \\sqrt{2}$",
+   "$1 : 1 : \\sqrt{2}$",
+   "$\\sqrt{2} : 1 : 1$",
+   "$1 : \\sqrt{2} : 1$"
+  ],
+  "correctOptions": [
+   3
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2022,
+  "sourceDate": "2022-06-24 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 9,
+  "sourceReference": "JEE Main 2022 official paper — 2022-06-24 Evening shift, Q.9 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Radius of a charged particle's circular path in a magnetic field depends on momentum and charge; with equal KE, $r \\propto \\frac{\\sqrt{m}}{q}$.",
+   "formulas": [
+    "r = \\frac{mv}{qB} = \\frac{\\sqrt{2m(KE)}}{qB}"
+   ],
+   "body": "Given: proton, deuteron and $\\alpha$-particle have the same kinetic energy (KE) and enter perpendicular to a uniform magnetic field B.\n\nRadius of circular path:\n$$r = \\frac{mv}{qB} = \\frac{\\sqrt{2m(KE)}}{qB}$$\nSince KE and B are the same for all three:\n$$r_1 : r_2 : r_3 = \\frac{\\sqrt{m_1}}{q_1} : \\frac{\\sqrt{m_2}}{q_2} : \\frac{\\sqrt{m_3}}{q_3}$$\nMasses (in amu): $m_p = 1$, $m_d = 2$, $m_\\alpha = 4$; charges (in units of e): $q_p = 1$, $q_d = 1$, $q_\\alpha = 2$.\n$$= \\frac{\\sqrt{1}}{1} : \\frac{\\sqrt{2}}{1} : \\frac{\\sqrt{4}}{2}$$\n$$= 1 : \\sqrt{2} : 1$$\nHence the ratio is $1 : \\sqrt{2} : 1$, i.e. option (4).",
+   "commonMistakes": "Using $r \\propto \\frac{m}{q}$ (valid for equal momentum, not equal KE), or forgetting the $\\alpha$-particle has charge 2e.",
+   "alternativeMethod": null,
+   "verification": "$\\sqrt{4}/2 = 1$, so proton and $\\alpha$ radii are equal, deuteron's is $\\sqrt{2}$ times larger.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2022 (2022-06-24 Evening), Q.9"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ22-0624-E-P-11",
+  "subjectKey": "physics",
+  "chapterKey": "physics:electrostatics",
+  "type": "mcq_single",
+  "text": "Potential energy as a function of r is given by $U = \\frac{A}{r^{10}} - \\frac{B}{r^5}$, where r is the interatomic distance, A and B are positive constants. The equilibrium distance between the two atoms will be:",
+  "options": [
+   "$\\left(\\frac{A}{B}\\right)^{\\frac{1}{5}}$",
+   "$\\left(\\frac{B}{A}\\right)^{\\frac{1}{5}}$",
+   "$\\left(\\frac{2A}{B}\\right)^{\\frac{1}{5}}$",
+   "$\\left(\\frac{B}{2A}\\right)^{\\frac{1}{5}}$"
+  ],
+  "correctOptions": [
+   2
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2022,
+  "sourceDate": "2022-06-24 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 11,
+  "sourceReference": "JEE Main 2022 official paper — 2022-06-24 Evening shift, Q.11 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "At equilibrium, the force is zero, i.e. the derivative of potential energy with respect to r vanishes.",
+   "formulas": [
+    "F = -\\frac{dU}{dr}",
+    "\\frac{d}{dr}(r^{-n}) = -n r^{-n-1}"
+   ],
+   "body": "Given: $U = \\frac{A}{r^{10}} - \\frac{B}{r^5}$ with A, B positive constants.\n\nFor equilibrium, $F = -\\frac{dU}{dr} = 0$:\n$$-\\frac{dU}{dr} = 0 = \\frac{10A}{r^{11}} - \\frac{5B}{r^6}$$\nSolving:\n$$\\frac{10A}{r^{11}} = \\frac{5B}{r^6}$$\n$$10A = 5B\\, r^5$$\n$$r^5 = \\frac{2A}{B}$$\nAnd:\n$$r = \\left(\\frac{2A}{B}\\right)^{1/5}$$\nHence option (3).",
+   "commonMistakes": "Sign errors while differentiating (the minus in $F = -dU/dr$ cancels the differentiation minus signs), or dropping the factor 2 from 10A/5B.",
+   "alternativeMethod": null,
+   "verification": "Substituting $r^5 = 2A/B$ back gives $\\frac{10A}{r^{11}} = \\frac{5B}{r^6}$, confirming $dU/dr = 0$.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2022 (2022-06-24 Evening), Q.11"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ22-0624-E-P-19",
+  "subjectKey": "physics",
+  "chapterKey": "physics:units-and-measurements",
+  "type": "mcq_single",
+  "text": "Two light beams of intensities in the ratio of $9 : 4$ are allowed to interfere. The ratio of the intensity of maxima and minima will be:",
+  "options": [
+   "$2 : 3$",
+   "$16 : 81$",
+   "$25 : 169$",
+   "$25 : 1$"
+  ],
+  "correctOptions": [
+   3
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2022,
+  "sourceDate": "2022-06-24 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 19,
+  "sourceReference": "JEE Main 2022 official paper — 2022-06-24 Evening shift, Q.19 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "In interference, the ratio of maximum to minimum intensity depends on the square roots of the individual intensities.",
+   "formulas": [
+    "\\dfrac{I_{\\max}}{I_{\\min}} = \\left(\\dfrac{\\sqrt{I_1} + \\sqrt{I_2}}{\\sqrt{I_1} - \\sqrt{I_2}}\\right)^2"
+   ],
+   "body": "Given: $I_1 : I_2 = 9 : 4$.\n\nRatio of amplitudes: $\\sqrt{I_1} : \\sqrt{I_2} = 3 : 2$.\n\n$$\\frac{I_{\\max}}{I_{\\min}} = \\left(\\frac{\\sqrt{I_1} + \\sqrt{I_2}}{\\sqrt{I_1} - \\sqrt{I_2}}\\right)^2 = \\left(\\frac{3+2}{3-2}\\right)^2 = \\left(\\frac{5}{1}\\right)^2$$\n\n$$\\frac{I_{\\max}}{I_{\\min}} = \\frac{25}{1}$$\n\nFinal answer: option (4) $25 : 1$.",
+   "commonMistakes": "Students often use intensities directly instead of their square roots (amplitudes) in the max/min formula.",
+   "alternativeMethod": null,
+   "verification": "$\\sqrt{9}=3$, $\\sqrt{4}=2$; $(3+2)^2/(3-2)^2 = 25/1$ ✓",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2022 (2022-06-24 Evening), Q.19"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ22-0625-M-P-01",
+  "subjectKey": "physics",
+  "chapterKey": "physics:units-and-measurements",
+  "type": "mcq_single",
+  "text": "If $Z = \\dfrac{A^2B^3}{C^4}$ , then the relative error in Z will be",
+  "options": [
+   "$\\dfrac{\\Delta A}{A} + \\dfrac{\\Delta B}{B} + \\dfrac{\\Delta C}{C}$",
+   "$\\dfrac{2\\Delta A}{A} + \\dfrac{3\\Delta B}{B} - \\dfrac{4\\Delta C}{C}$",
+   "$\\dfrac{2\\Delta A}{A} + \\dfrac{3\\Delta B}{B} + \\dfrac{4\\Delta C}{C}$",
+   "$\\dfrac{\\Delta A}{A} + \\dfrac{\\Delta B}{B} - \\dfrac{\\Delta C}{C}$"
+  ],
+  "correctOptions": [
+   2
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2022,
+  "sourceDate": "2022-06-25 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 1,
+  "sourceReference": "JEE Main 2022 official paper — 2022-06-25 Morning shift, Q.1 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "For a quantity expressed as a product of powers, the relative error is the sum of the power-weighted fractional errors of each factor (all terms added, using magnitudes).",
+   "formulas": [
+    "If $Z = \\dfrac{A^a B^b}{C^c}$, then $\\dfrac{\\Delta Z}{Z} = a\\dfrac{\\Delta A}{A} + b\\dfrac{\\Delta B}{B} + c\\dfrac{\\Delta C}{C}$"
+   ],
+   "body": "Given: $Z = \\dfrac{A^2B^3}{C^4}$\n\nThe relative error in a quantity of the form $Z = \\dfrac{A^a B^b}{C^c}$ is obtained by adding the fractional errors weighted by their powers:\n\n$$\\frac{\\Delta Z}{Z} = 2\\frac{\\Delta A}{A} + 3\\frac{\\Delta B}{B} + 4\\frac{\\Delta C}{C}$$\n\nHence the relative error in $Z$ is $\\dfrac{2\\Delta A}{A} + \\dfrac{3\\Delta B}{B} + \\dfrac{4\\Delta C}{C}$, which matches option (3).",
+   "commonMistakes": "Students often subtract the error of the denominator quantity; error contributions are always added (maximum possible error), even for quantities in the denominator.",
+   "alternativeMethod": null,
+   "verification": "Power of C is 4 and it appears in the denominator, yet its error term $4\\Delta C/C$ is added — consistent with option (3).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2022 (2022-06-25 Morning), Q.1"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ22-0625-M-P-03",
+  "subjectKey": "physics",
+  "chapterKey": "physics:units-and-measurements",
+  "type": "mcq_single",
+  "text": "Which of the following relations is true for two unit vector $\\hat{A}$ and $\\hat{B}$ making an angle $\\theta$ to each other?",
+  "options": [
+   "$\\left|\\hat{A} + \\hat{B}\\right| = \\left|\\hat{A} - \\hat{B}\\right| \\tan\\dfrac{\\theta}{2}$",
+   "$\\left|\\hat{A} - \\hat{B}\\right| = \\left|\\hat{A} + \\hat{B}\\right| \\tan\\dfrac{\\theta}{2}$",
+   "$\\left|\\hat{A} + \\hat{B}\\right| = \\left|\\hat{A} - \\hat{B}\\right| \\cos\\dfrac{\\theta}{2}$",
+   "$\\left|\\hat{A} - \\hat{B}\\right| = \\left|\\hat{A} + \\hat{B}\\right| \\cos\\dfrac{\\theta}{2}$"
+  ],
+  "correctOptions": [
+   1
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2022,
+  "sourceDate": "2022-06-25 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 3,
+  "sourceReference": "JEE Main 2022 official paper — 2022-06-25 Morning shift, Q.3 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Magnitudes of sum and difference of two unit vectors with angle θ between them are $2\\cos(\\theta/2)$ and $2\\sin(\\theta/2)$ respectively.",
+   "formulas": [
+    "$|\\vec{A} + \\vec{B}| = \\sqrt{A^2 + B^2 + 2AB\\cos\\theta}$",
+    "$|\\vec{A} - \\vec{B}| = \\sqrt{A^2 + B^2 - 2AB\\cos\\theta}$"
+   ],
+   "body": "Given: $\\hat{A}$ and $\\hat{B}$ are unit vectors with angle $\\theta$ between them, so $|\\hat{A}| = |\\hat{B}| = 1$.\n\nMagnitude of the difference:\n\n$$\\left|\\hat{A} - \\hat{B}\\right| = \\sqrt{1 + 1 - 2\\cos\\theta} = \\sqrt{2(1 - \\cos\\theta)}$$\n\nUsing $1 - \\cos\\theta = 2\\sin^2\\dfrac{\\theta}{2}$:\n\n$$\\left|\\hat{A} - \\hat{B}\\right| = \\sqrt{4\\sin^2\\dfrac{\\theta}{2}} = 2\\sin\\left(\\dfrac{\\theta}{2}\\right)$$\n\nMagnitude of the sum:\n\n$$\\left|\\hat{A} + \\hat{B}\\right| = \\sqrt{1 + 1 + 2\\cos\\theta} = \\sqrt{2(1 + \\cos\\theta)}$$\n\nUsing $1 + \\cos\\theta = 2\\cos^2\\dfrac{\\theta}{2}$:\n\n$$\\left|\\hat{A} + \\hat{B}\\right| = 2\\cos\\left(\\dfrac{\\theta}{2}\\right)$$\n\nTaking the ratio:\n\n$$\\frac{\\left|\\hat{A} - \\hat{B}\\right|}{\\left|\\hat{A} + \\hat{B}\\right|} = \\frac{2\\sin\\left(\\dfrac{\\theta}{2}\\right)}{2\\cos\\left(\\dfrac{\\theta}{2}\\right)} = \\tan\\left(\\dfrac{\\theta}{2}\\right)$$\n\n$$\\Rightarrow \\left|\\hat{A} - \\hat{B}\\right| = \\left|\\hat{A} + \\hat{B}\\right| \\tan\\dfrac{\\theta}{2}$$\n\nThis matches option (2).",
+   "commonMistakes": "Mixing up which magnitude carries the sine and which the cosine; the difference vector magnitude is $2\\sin(\\theta/2)$ and the sum is $2\\cos(\\theta/2)$.",
+   "alternativeMethod": null,
+   "verification": "At θ = 90°: $|\\hat{A}+\\hat{B}| = \\sqrt{2}$, $|\\hat{A}-\\hat{B}| = \\sqrt{2}$, and $\\tan 45° = 1$ — the relation holds.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2022 (2022-06-25 Morning), Q.3"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ22-0625-M-P-05",
+  "subjectKey": "physics",
+  "chapterKey": "physics:kinematics",
+  "type": "mcq_single",
+  "text": "The height of any point P above the surface of earth is equal to diameter of earth. The value of acceleration due to gravity at point P will be (Given g = acceleration due to gravity at the surface of earth)",
+  "options": [
+   "$\\dfrac{g}{2}$",
+   "$\\dfrac{g}{4}$",
+   "$\\dfrac{g}{3}$",
+   "$\\dfrac{g}{9}$"
+  ],
+  "correctOptions": [
+   3
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2022,
+  "sourceDate": "2022-06-25 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 5,
+  "sourceReference": "JEE Main 2022 official paper — 2022-06-25 Morning shift, Q.5 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Acceleration due to gravity at height h above the Earth's surface follows the inverse-square law: $g' = GM/(R+h)^2$, while surface gravity is $g = GM/R^2$.",
+   "formulas": [
+    "$g = \\dfrac{GM}{R^2}$",
+    "$g' = \\dfrac{GM}{(R+h)^2}$"
+   ],
+   "body": "Given: height of point P equals the diameter of Earth, i.e. $h = 2R$.\n\nAcceleration due to gravity at height $h$:\n\n$$g' = \\frac{GM}{(R + h)^2}$$\n\nSubstituting $h = 2R$:\n\n$$g' = \\frac{GM}{(R + 2R)^2} = \\frac{GM}{(3R)^2} = \\frac{GM}{9R^2}$$\n\nSince surface gravity $g = \\dfrac{GM}{R^2}$:\n\n$$g' = \\frac{1}{9}\\cdot\\frac{GM}{R^2} = \\frac{g}{9}$$\n\nHence the acceleration due to gravity at point P is $\\dfrac{g}{9}$, which matches option (4).",
+   "commonMistakes": "Confusing 'height equal to diameter' with distance from the centre: the distance from Earth's centre is $R + h = 3R$, not $2R$; also students may use the approximation $g' = g(1 - 2h/R)$, invalid for large h.",
+   "alternativeMethod": null,
+   "verification": "Distance from centre is 3R, i.e. 3 times the surface radius, so by inverse-square law gravity falls by $3^2 = 9$: $g' = g/9$.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2022 (2022-06-25 Morning), Q.5"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ22-0625-M-P-07",
+  "subjectKey": "physics",
+  "chapterKey": "physics:kinetic-theory",
+  "type": "mcq_single",
+  "text": "The relation between root mean square speed ($v_{\\text{rms}}$) and most probable speed ($v_p$) for the molar mass M of oxygen gas molecule at the temperature of 300 K will be",
+  "options": [
+   "$v_{\\text{rms}} = \\sqrt{\\frac{2}{3}}\\ v_p$",
+   "$v_{\\text{rms}} = \\sqrt{\\frac{3}{2}}\\ v_p$",
+   "$v_{\\text{rms}} = v_p$",
+   "$v_{\\text{rms}} = \\sqrt{\\frac{1}{3}}\\ v_p$"
+  ],
+  "correctOptions": [
+   1
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2022,
+  "sourceDate": "2022-06-25 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 7,
+  "sourceReference": "JEE Main 2022 official paper — 2022-06-25 Morning shift, Q.7 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Ratios of rms speed and most probable speed of gas molecules from kinetic theory.",
+   "formulas": [
+    "v_{\\text{rms}} = \\sqrt{\\frac{3RT}{M}}",
+    "v_p = \\sqrt{\\frac{2RT}{M}}"
+   ],
+   "body": "Given: molar mass $M$ of oxygen, temperature $T = 300\\ \\text{K}$.\n\nRoot mean square speed:\n$$v_{\\text{rms}} = \\sqrt{\\frac{3RT}{M}}$$\n\nMost probable speed:\n$$v_p = \\sqrt{\\frac{2RT}{M}}$$\n\nTaking the ratio:\n$$\\frac{v_{\\text{rms}}}{v_p} = \\sqrt{\\frac{3RT/M}{2RT/M}} = \\sqrt{\\frac{3}{2}}$$\n\nTherefore:\n$$v_{\\text{rms}} = \\sqrt{\\frac{3}{2}}\\ v_p$$\n\nThis corresponds to option (2). (Note that the ratio is independent of temperature, so $T = 300\\ \\text{K}$ does not affect it.)",
+   "commonMistakes": "Students often invert the ratio ($\\sqrt{2/3}$) by dividing $v_p$ by $v_{\\text{rms}}$, or confuse $v_{\\text{rms}}$ with average speed $\\sqrt{8RT/\\pi M}$.",
+   "alternativeMethod": null,
+   "verification": "$v_{\\text{rms}}/v_p = \\sqrt{3/2} \\approx 1.22 > 1$, consistent with rms speed being larger than most probable speed.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2022 (2022-06-25 Morning), Q.7"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ22-0625-M-P-09",
+  "subjectKey": "physics",
+  "chapterKey": "physics:kinematics",
+  "type": "mcq_single",
+  "text": "Match List-I with List-II\n\n| List-I | List-II |\n|---|---|\n| (1) AC generator | (I) Detects the presence of current in the circuit |\n| (2) Galvanometer | (II) Converts mechanical energy into electrical energy |\n| (3) Transformer | (III) Works on the principle of resonance in AC circuit |\n| (4) Metal detector | (IV) Changes an alternating voltage for smaller or greater value |\n\nChoose the correct answer from the options given below",
+  "options": [
+   "- (II), (2) - (I), (3) - (IV), (4) - (III)",
+   "- (II), (2) - (I), (3) - (III), (4) - (IV)",
+   "- (III), (2) - (IV), (3) - (II), (4) - (I)",
+   "- (III), (2) - (I), (3) - (II), (4) - (IV)"
+  ],
+  "correctOptions": [
+   0
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2022,
+  "sourceDate": "2022-06-25 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 9,
+  "sourceReference": "JEE Main 2022 official paper — 2022-06-25 Morning shift, Q.9 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Working principles of common electromagnetic devices: AC generator, galvanometer, transformer and metal detector.",
+   "formulas": [],
+   "body": "Match each device with its function:\n\n- AC generator: converts mechanical energy into electrical energy → (II)\n- Galvanometer: detects the presence of current in the circuit → (I)\n- Transformer: changes an alternating voltage for smaller or greater value → (IV)\n- Metal detector: works on the principle of resonance in AC circuit → (III)\n\nSo the matching is (1) - (II), (2) - (I), (3) - (IV), (4) - (III), i.e. option (1).",
+   "commonMistakes": "Confusing the transformer with the AC generator (both involve electromagnetic induction), or matching metal detector with galvanometer functions.",
+   "alternativeMethod": null,
+   "verification": "Each device is used exactly once and every match agrees with standard textbook descriptions, giving option (1).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2022 (2022-06-25 Morning), Q.9"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ22-0625-M-P-11",
+  "subjectKey": "physics",
+  "chapterKey": "physics:current-electricity",
+  "type": "mcq_single",
+  "text": "If wattles current flows in the AC circuit, then the circuit is :",
+  "options": [
+   "Purely Resistive circuit",
+   "Purely inductive circuit",
+   "LCR series circuit",
+   "RC series circuit only"
+  ],
+  "correctOptions": [
+   1
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2022,
+  "sourceDate": "2022-06-25 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 11,
+  "sourceReference": "JEE Main 2022 official paper — 2022-06-25 Morning shift, Q.11 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Wattless current corresponds to zero average power, occurring when current and voltage are 90° out of phase (purely reactive circuit).",
+   "formulas": [
+    "P_{\\text{avg}} = V_{\\text{rms}} I_{\\text{rms}} \\cos\\phi",
+    "\\cos\\phi = \\frac{R}{Z}"
+   ],
+   "body": "Average power in an AC circuit is:\n$$P_{\\text{avg}} = V_{\\text{rms}} I_{\\text{rms}} \\cos\\phi$$\n\nWattless current means zero power dissipation, so $\\cos\\phi = 0$, i.e. $\\phi = 90^\\circ$.\n\nThis happens when the circuit is purely reactive (no resistance), such as a purely inductive circuit, where current lags the voltage by $90^\\circ$.\n\nHence the circuit is a purely inductive circuit, corresponding to option (2).",
+   "commonMistakes": "Confusing wattless (reactive) current with current in a purely resistive circuit, where power is maximum ($\\cos\\phi = 1$). Note any purely reactive circuit (pure L or pure C) gives wattless current.",
+   "alternativeMethod": null,
+   "verification": "For a pure inductor, $\\phi = 90^\\circ$ so $P_{\\text{avg}} = V_{\\text{rms}}I_{\\text{rms}}\\cos 90^\\circ = 0$ — wattless, matching option (2).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2022 (2022-06-25 Morning), Q.11"
+   ],
+   "isAiGenerated": false
+  }
+ }
+]

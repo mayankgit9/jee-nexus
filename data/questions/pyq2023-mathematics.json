@@ -1,1 +1,466 @@
-[]
+[
+ {
+  "publicId": "PYQ23-0124-M-M-01",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:complex-numbers",
+  "type": "mcq_single",
+  "text": "Let $N$ denote the number that turns up when a fair die is rolled. If the probability that the system of equations $x + y + z = 1$, $2x + Ny + 2z = 2$, $3x + 3y + Nz = 3$ has a unique solution is $\\frac{k}{6}$, then the sum of value of $k$ and all possible values of $N$ is",
+  "options": [
+   "$18$",
+   "$20$",
+   "$21$",
+   "$19$"
+  ],
+  "correctOptions": [
+   1
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2023,
+  "sourceDate": "2023-01-24 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 1,
+  "sourceReference": "JEE Main 2023 official paper — 2023-01-24 Morning shift, Q.1 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "A linear system $AX = B$ has a unique solution iff $\\det(A) \\neq 0$ (Cramer's rule). Since the die is fair, each value $N \\in \\{1, 2, 3, 4, 5, 6\\}$ turns up with probability $\\frac{1}{6}$.",
+   "formulas": [
+    "$$\\text{Unique solution} \\iff \\begin{vmatrix} 1 & 1 & 1 \\\\ 2 & N & 2 \\\\ 3 & 3 & N \\end{vmatrix} \\neq 0$$",
+    "$$P = \\frac{\\text{favourable outcomes}}{6} = \\frac{k}{6}$$"
+   ],
+   "body": "For the system $x + y + z = 1$, $2x + Ny + 2z = 2$, $3x + 3y + Nz = 3$ to have a unique solution, the determinant of the coefficient matrix must be non-zero:\n$$\\Delta = \\begin{vmatrix} 1 & 1 & 1 \\\\ 2 & N & 2 \\\\ 3 & 3 & N \\end{vmatrix} \\neq 0$$\nExpanding along the first row:\n$$\\Delta = 1(N \\cdot N - 2 \\cdot 3) - 1(2N - 2 \\cdot 3) + 1(2 \\cdot 3 - 3N)$$\n$$\\Delta = (N^2 - 6) - (2N - 6) + (6 - 3N) = N^2 - 5N + 6$$\nSo a unique solution requires $N^2 - 5N + 6 \\neq 0$, i.e.\n$$(N - 2)(N - 3) \\neq 0 \\Rightarrow N \\neq 2 \\text{ and } N \\neq 3$$\nSince $N$ is the outcome of a fair die, $N \\in \\{1, 2, 3, 4, 5, 6\\}$; the favourable values giving a unique solution are $N = 1, 4, 5, 6$, i.e. 4 of the 6 equally likely outcomes. Hence\n$$P = \\frac{4}{6} = \\frac{2}{3}$$\nComparing with the given form $P = \\frac{k}{6}$:\n$$\\frac{k}{6} = \\frac{2}{3} \\Rightarrow k = 4$$\nSum of the value of $k$ and all possible values of $N$:\n$$1 + 4 + 5 + 6 + 4 = 20$$\nHence option (2) is correct.",
+   "commonMistakes": "Solving $N^2 - 5N + 6 = 0$ and taking $N = 2, 3$ as the favourable outcomes (reversing the determinant condition), or forgetting to add $k$ to the sum of the possible values of $N$.",
+   "alternativeMethod": null,
+   "verification": "$N \\in \\{1,4,5,6\\}$ gives $P = \\frac{4}{6} = \\frac{2}{3} = \\frac{k}{6} \\Rightarrow k = 4$, and $1 + 4 + 5 + 6 + 4 = 20$ matches option (2).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2023 (2023-01-24 Morning), Q.1"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ23-0124-M-M-02",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:vectors",
+  "type": "mcq_single",
+  "text": "Let $\\vec{u} = \\hat{i} - \\hat{j} + 2\\hat{k}$ and $\\vec{v} = 2\\hat{i} + \\hat{j} + \\hat{k}$. If $\\vec{w}$ is a vector such that $\\vec{v} \\cdot \\vec{w} = 2$ and $\\vec{v} \\times \\vec{w} = \\vec{u} + \\lambda \\vec{v}$, then $\\vec{w} \\cdot \\vec{u}$ is equal to",
+  "options": [
+   "$\\frac{3}{2}$",
+   "$1$",
+   "$2$",
+   "$-\\frac{2}{3}$"
+  ],
+  "correctOptions": [
+   1
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2023,
+  "sourceDate": "2023-01-24 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 2,
+  "sourceReference": "JEE Main 2023 official paper — 2023-01-24 Morning shift, Q.2 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Dotting a cross product with one of its own vectors gives zero: $\\vec{a} \\cdot (\\vec{a} \\times \\vec{b}) = [\\vec{a}\\ \\vec{a}\\ \\vec{b}] = 0$. This eliminates the unknown vector $\\vec{w}$ step by step and determines $\\lambda$, then $\\vec{u} \\cdot \\vec{w}$.",
+   "formulas": [
+    "$$\\vec{a} \\cdot (\\vec{a} \\times \\vec{b}) = 0, \\qquad \\vec{b} \\cdot (\\vec{a} \\times \\vec{b}) = 0$$",
+    "$$\\vec{v} \\cdot \\vec{u} = 2(1) + 1(-1) + 1(2) = 3, \\qquad |\\vec{v}|^2 = 2^2 + 1^2 + 1^2 = 6$$"
+   ],
+   "body": "Given $\\vec{u} = \\hat{i} - \\hat{j} + 2\\hat{k}$, $\\vec{v} = 2\\hat{i} + \\hat{j} + \\hat{k}$, $\\vec{v} \\cdot \\vec{w} = 2$ and\n$$\\vec{v} \\times \\vec{w} = \\vec{u} + \\lambda \\vec{v} \\quad \\text{...(i)}$$\nTake the dot product of (i) with $\\vec{v}$. Since a scalar triple product with two equal vectors vanishes, $\\vec{v} \\cdot (\\vec{v} \\times \\vec{w}) = [\\vec{v}\\ \\vec{v}\\ \\vec{w}] = 0$:\n$$0 = \\vec{v} \\cdot \\vec{u} + \\lambda |\\vec{v}|^2$$\nCompute the needed values from the given vectors:\n$$\\vec{v} \\cdot \\vec{u} = (2)(1) + (1)(-1) + (1)(2) = 2 - 1 + 2 = 3$$\n$$|\\vec{v}|^2 = 2^2 + 1^2 + 1^2 = 6$$\nSubstituting these values:\n$$6\\lambda + 3 = 0 \\Rightarrow \\lambda = -\\frac{1}{2}$$\nSo equation (i) becomes\n$$\\vec{v} \\times \\vec{w} = \\vec{u} - \\frac{1}{2}\\vec{v} \\quad \\text{...(ii)}$$\nNow take the dot product of (ii) with $\\vec{w}$. Again $\\vec{w} \\cdot (\\vec{v} \\times \\vec{w}) = 0$:\n$$0 = \\vec{u} \\cdot \\vec{w} - \\frac{1}{2}(\\vec{v} \\cdot \\vec{w})$$\nUsing the given $\\vec{v} \\cdot \\vec{w} = 2$:\n$$\\vec{u} \\cdot \\vec{w} = \\frac{\\vec{v} \\cdot \\vec{w}}{2} = \\frac{2}{2} = 1$$\nHence $\\vec{w} \\cdot \\vec{u} = 1$, i.e. option (2) is correct.",
+   "commonMistakes": "Trying to find $\\vec{w}$ explicitly (it is not uniquely determined) instead of exploiting $\\vec{a} \\cdot (\\vec{a} \\times \\vec{b}) = 0$; or dotting (i) with $\\vec{u}$ first, which does not eliminate $\\vec{w}$.",
+   "alternativeMethod": null,
+   "verification": "From (ii), $0 = \\vec{u} \\cdot \\vec{w} - \\frac{1}{2}(2) \\Rightarrow \\vec{u} \\cdot \\vec{w} = 1$, matching the printed answer and option (2).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2023 (2023-01-24 Morning), Q.2"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ23-0124-M-M-03",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:trigonometry",
+  "type": "mcq_single",
+  "text": "The distance of the point $(-1, 9, -16)$ from the plane $2x + 3y - z = 5$ measured parallel to the line $\\frac{x+4}{3} = \\frac{2-y}{4} = \\frac{z-3}{12}$ is",
+  "options": [
+   "$20\\sqrt{2}$",
+   "$13\\sqrt{2}$",
+   "$26$",
+   "$31$"
+  ],
+  "correctOptions": [
+   2
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2023,
+  "sourceDate": "2023-01-24 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 3,
+  "sourceReference": "JEE Main 2023 official paper — 2023-01-24 Morning shift, Q.3 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "The distance of a point from a plane measured parallel to a given line is the length of the segment from the point to the plane along a line parallel to the given one — found by parametrising that line and imposing the plane equation.",
+   "formulas": [
+    "$$\\text{Line through } P(-1,9,-16): \\frac{x+1}{3} = \\frac{y-9}{-4} = \\frac{z+16}{12} = \\lambda$$",
+    "$$AP = \\sqrt{(x_2-x_1)^2 + (y_2-y_1)^2 + (z_2-z_1)^2}$$"
+   ],
+   "body": "The given line $\\frac{x+4}{3} = \\frac{2-y}{4} = \\frac{z-3}{12}$ has direction ratios $(3, -4, 12)$, since $2 - y = 4t \\Rightarrow y - 2 = -4t$.\nThe line through $P(-1, 9, -16)$ parallel to it is\n$$\\frac{x+1}{3} = \\frac{y-9}{-4} = \\frac{z+16}{12} = \\lambda$$\nso any point on it is $A(3\\lambda - 1, -4\\lambda + 9, 12\\lambda - 16)$.\nImpose the condition that $A$ lies on the plane $2x + 3y - z = 5$:\n$$2(3\\lambda - 1) + 3(-4\\lambda + 9) - (12\\lambda - 16) = 5$$\n$$6\\lambda - 2 - 12\\lambda + 27 - 12\\lambda + 16 = 5$$\n$$-18\\lambda + 41 = 5 \\Rightarrow \\lambda = 2$$\nHence the point where the parallel line meets the plane is\n$$A = (3(2) - 1,\\ -4(2) + 9,\\ 12(2) - 16) = (5, 1, 8)$$\nThe required distance is\n$$AP = \\sqrt{(5 - (-1))^2 + (1 - 9)^2 + (8 - (-16))^2} = \\sqrt{6^2 + 8^2 + 24^2}$$\n$$AP^2 = 36 + 64 + 576 = 676 = 4 \\times 169 = 4(9 + 16 + 144)$$\n$$AP = 2 \\times 13 = 26$$\nSo the distance measured parallel to the line is $26$, i.e. option (3).",
+   "commonMistakes": "Using the perpendicular distance formula $\\frac{|ax_1+by_1+cz_1+d|}{\\sqrt{a^2+b^2+c^2}}$ instead of the distance along the parallel line, or taking the middle direction ratio as $+4$ instead of $-4$.",
+   "alternativeMethod": null,
+   "verification": "$(5,1,8)$ satisfies $2x+3y-z = 10+3-8 = 5$ and $AP = \\sqrt{676} = 26$, matching option (3).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2023 (2023-01-24 Morning), Q.3"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ23-0124-M-M-04",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:integral-calculus",
+  "type": "mcq_single",
+  "text": "Let $y = y(x)$ be the solution of the differential equation $x^3\\,dy + (xy - 1)\\,dx = 0$, $x > 0$, $y\\left(\\frac{1}{2}\\right) = 3 - e$. Then $y(1)$ is equal to",
+  "options": [
+   "$e$",
+   "$2 - e$",
+   "$3$",
+   "$1$"
+  ],
+  "correctOptions": [
+   3
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2023,
+  "sourceDate": "2023-01-24 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 4,
+  "sourceReference": "JEE Main 2023 official paper — 2023-01-24 Morning shift, Q.4 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "The equation reduces to a first-order linear ODE $\\frac{dy}{dx} + P(x)y = Q(x)$ with integrating factor $e^{\\int P\\,dx}$; the RHS integral is handled by the substitution $t = -1/x$.",
+   "formulas": [
+    "$$\\frac{dy}{dx} + \\frac{y}{x^2} = \\frac{1}{x^3}, \\qquad I.F. = e^{\\int \\frac{1}{x^2}dx} = e^{-1/x}$$",
+    "$$ye^{-1/x} = \\int \\frac{1}{x^3}e^{-1/x}dx, \\qquad t = -\\frac{1}{x} \\Rightarrow \\frac{1}{x^2}dx = dt$$"
+   ],
+   "body": "The differential equation $x^3\\,dy + (xy - 1)\\,dx = 0$ can be rewritten as\n$$x^3\\frac{dy}{dx} = 1 - xy \\Rightarrow \\frac{dy}{dx} + \\frac{y}{x^2} = \\frac{1}{x^3}$$\nThis is linear in $y$ with $P(x) = \\frac{1}{x^2}$ and $Q(x) = \\frac{1}{x^3}$, so the integrating factor is\n$$I.F. = e^{\\int \\frac{1}{x^2}dx} = e^{-1/x}$$\nMultiplying by the I.F. and integrating:\n$$ye^{-1/x} = \\int \\frac{1}{x^3}e^{-1/x}\\,dx$$\nFor the RHS put $t = -\\frac{1}{x}$, so that $\\frac{1}{x^2}dx = dt$ and $\\frac{1}{x} = -t$; then $\\frac{1}{x^3}e^{-1/x}dx = -te^{t}\\,dt$:\n$$ye^{-1/x} = \\int -te^{t}\\,dt = -te^{t} + e^{t} + c$$\nBack-substituting $t = -\\frac{1}{x}$:\n$$ye^{-1/x} = \\frac{1}{x}e^{-1/x} + e^{-1/x} + c \\quad \\text{...(i)}$$\nApply the initial condition $y\\left(\\frac{1}{2}\\right) = 3 - e$ (here $\\frac{1}{x} = 2$ and $e^{-1/x} = e^{-2}$):\n$$(3 - e)e^{-2} = 2e^{-2} + e^{-2} + c$$\n$$c = (3 - e - 3)e^{-2} = -e \\cdot e^{-2} = -\\frac{1}{e} \\quad \\text{...(ii)}$$\nFor $y(1)$, put $x = 1$ and $c = -e^{-1}$ in equation (i):\n$$ye^{-1} = 1 \\cdot e^{-1} + e^{-1} - e^{-1} = e^{-1}$$\n$$\\Rightarrow y = 1$$\nHence $y(1) = 1$, i.e. option (4) is correct.",
+   "commonMistakes": "Misreading the condition as $y(2) = 3 - e$ (the $\\frac{1}{2}$ subscript splits in the PDF layer), or forgetting that $\\int te^t dt = (t-1)e^t$, which flips the signs of the two terms in (i).",
+   "alternativeMethod": null,
+   "verification": "$y = 1 + \\frac{1}{x} - e^{1/x - 1}$ satisfies $y\\left(\\frac{1}{2}\\right) = 1 + 2 - e^{1} = 3 - e$ and gives $y(1) = 1 + 1 - e^{0} = 1$, matching option (4).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2023 (2023-01-24 Morning), Q.4"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ23-0124-M-M-09",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:complex-numbers",
+  "type": "mcq_single",
+  "text": "The area enclosed by the curves $y^2 + 4x = 4$ and $y - 2x = 2$ is",
+  "options": [
+   "$\\frac{23}{3}$",
+   "$\\frac{22}{3}$",
+   "$\\frac{25}{3}$",
+   "$9$"
+  ],
+  "correctOptions": [
+   3
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2023,
+  "sourceDate": "2023-01-24 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 9,
+  "sourceReference": "JEE Main 2023 official paper — 2023-01-24 Morning shift, Q.9 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Area between a parabola and a line using horizontal strips: integrate $x_{\\text{right}} - x_{\\text{left}}$ with respect to $y$ between the ordinates of intersection.",
+   "formulas": [
+    "$$y^2 + 4x = 4 \\Rightarrow x = \\frac{4-y^2}{4},\\qquad y - 2x = 2 \\Rightarrow x = \\frac{y-2}{2}$$",
+    "$$\\text{Area} = \\int_{-4}^{2}\\left(\\frac{4-y^2}{4} - \\frac{y-2}{2}\\right)dy$$"
+   ],
+   "body": "Rewrite both curves as functions of $y$: the parabola $y^2 + 4x = 4$ gives $x = \\frac{4-y^2}{4}$ and the line $y - 2x = 2$ gives $x = \\frac{y-2}{2}$.\nIntersection: $\\frac{4-y^2}{4} = \\frac{y-2}{2} \\Rightarrow 4 - y^2 = 2y - 4 \\Rightarrow y^2 + 2y - 8 = 0 \\Rightarrow (y+4)(y-2) = 0$, so $y = -4$ and $y = 2$.\nFor $-4 \\le y \\le 2$ the parabola lies to the right of the line, so\n$$\\text{Area} = \\int_{-4}^{2}\\left(\\frac{4-y^2}{4} - \\frac{y-2}{2}\\right)dy = \\int_{-4}^{2}\\frac{8-2y-y^2}{4}\\,dy = \\frac{1}{4}\\left[8y - y^2 - \\frac{y^3}{3}\\right]_{-4}^{2}.$$\nAt $y = 2$: $16 - 4 - \\frac{8}{3} = \\frac{28}{3}$. At $y = -4$: $-32 - 16 + \\frac{64}{3} = -\\frac{80}{3}$.\n$$\\text{Area} = \\frac{1}{4}\\left(\\frac{28}{3} + \\frac{80}{3}\\right) = \\frac{1}{4}\\cdot\\frac{108}{3} = 9 \\text{ square units}.$$\nThe area enclosed is $9$ square units — option (4).",
+   "commonMistakes": "Integrating with respect to $x$ (which needs two pieces) or dropping the factor $\\frac{1}{4}$ from the antiderivative, which turns the correct value 9 into 36; wrong limits give the distractors $\\frac{22}{3}$ or $\\frac{25}{3}$.",
+   "alternativeMethod": null,
+   "verification": "$\\frac{1}{4}\\left[8y - y^2 - \\frac{y^3}{3}\\right]_{-4}^{2} = \\frac{1}{4}\\left(\\frac{28}{3} + \\frac{80}{3}\\right) = 9$ square units, matching the printed answer.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2023 (2023-01-24 Morning), Q.9"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ23-0124-M-M-11",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:complex-numbers",
+  "type": "mcq_single",
+  "text": "The value of $\\displaystyle\\sum_{r=0}^{22}{}^{22}C_r\\,{}^{23}C_r$ is",
+  "options": [
+   "${}^{44}C_{22}$",
+   "${}^{45}C_{24}$",
+   "${}^{44}C_{23}$",
+   "${}^{45}C_{23}$"
+  ],
+  "correctOptions": [
+   3
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2023,
+  "sourceDate": "2023-01-24 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 11,
+  "sourceReference": "JEE Main 2023 official paper — 2023-01-24 Morning shift, Q.11 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Vandermonde convolution: multiply the expansions of $(1+x)^{22}$ and $(x+1)^{23}$ and equate the coefficient of $x^{23}$; since ${}^{23}C_{23-r} = {}^{23}C_r$, the convolution equals the given sum.",
+   "formulas": [
+    "$$(1+x)^{22}(x+1)^{23} = (1+x)^{45}$$",
+    "$$\\sum_{r=0}^{22}{}^{22}C_r\\,{}^{23}C_r = {}^{45}C_{23}$$"
+   ],
+   "body": "Expand both binomials:\n$$(1+x)^{22} = {}^{22}C_0 + {}^{22}C_1x + \\cdots + {}^{22}C_{21}x^{21} + {}^{22}C_{22}x^{22} \\quad \\text{...(i)}$$\n$$(x+1)^{23} = {}^{23}C_0x^{23} + {}^{23}C_1x^{22} + \\cdots + {}^{23}C_{22}x + {}^{23}C_{23} \\quad \\text{...(ii)}$$\nMultiplying (i) and (ii): $(1+x)^{22}(x+1)^{23} = (1+x)^{45}$.\nOn the right, the coefficient of $x^{23}$ is the convolution $\\sum_{j+k=23}{}^{22}C_j\\,{}^{23}C_k$. Writing $k = 23 - j$ and using the symmetry ${}^{23}C_{23-j} = {}^{23}C_j$, this becomes exactly $\\sum_{r=0}^{22}{}^{22}C_r\\,{}^{23}C_r$.\nOn the left, the coefficient of $x^{23}$ in $(1+x)^{45}$ is ${}^{45}C_{23}$.\nTherefore $\\sum_{r=0}^{22}{}^{22}C_r\\,{}^{23}C_r = {}^{45}C_{23}$ — option (4).",
+   "commonMistakes": "Adding the upper indices as $22 + 23 = 44$ (giving ${}^{44}C_{22}$ or ${}^{44}C_{23}$) or failing to convert ${}^{23}C_{23-r}$ into ${}^{23}C_r$ via the symmetry ${}^{n}C_k = {}^{n}C_{n-k}$.",
+   "alternativeMethod": null,
+   "verification": "Small case check: $\\sum_{r=0}^{1}{}^{1}C_r\\,{}^{2}C_r = 1 + 2 = 3 = {}^{3}C_{1}$; the same identity gives ${}^{45}C_{23}$ here, matching the printed answer.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2023 (2023-01-24 Morning), Q.11"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ23-0124-M-M-12",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:trigonometry",
+  "type": "mcq_single",
+  "text": "Let a tangent to the curve $y^2 = 24x$ meet the curve $xy = 2$ at the points A and B. Then the mid points of such line segments AB lie on a parabola with the",
+  "options": [
+   "Directrix $4x = 3$",
+   "Length of latus rectum $\\frac{3}{2}$",
+   "Length of latus rectum $2$",
+   "Directrix $4x = -3$"
+  ],
+  "correctOptions": [
+   0
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2023,
+  "sourceDate": "2023-01-24 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 12,
+  "sourceReference": "JEE Main 2023 official paper — 2023-01-24 Morning shift, Q.12 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "For $y^2 = 4ax$ the tangent at parameter $t$ is $ty = x + at^2$; intersecting it with a second curve and using the sum of roots gives the mid-point, and eliminating $t$ yields the locus (a parabola).",
+   "formulas": [
+    "$$y^2 = 24x \\Rightarrow 4a = 24 \\Rightarrow a = 6;\\ \\text{tangent: } ty = x + 6t^2$$",
+    "$$y_1 + y_2 = \\frac{6t^2}{t} = 6t,\\qquad x_1 + x_2 = -6t^2$$",
+    "$$\\text{Locus: } y^2 = -3x \\Rightarrow 4a = 3,\\ a = \\frac{3}{4}$$"
+   ],
+   "body": "For $y^2 = 24x$, comparing with $y^2 = 4ax$ gives $4a = 24$, so $a = 6$ and the tangent at parameter $t$ is $ty = x + 6t^2$, i.e. $x = ty - 6t^2$.\nThis tangent meets $xy = 2$ at A and B.\nSubstituting $x = ty - 6t^2$ into $xy = 2$: $(ty - 6t^2)y = 2 \\Rightarrow ty^2 - 6t^2y - 2 = 0$, so $y_1 + y_2 = \\frac{6t^2}{t} = 6t$.\nSubstituting $y = \\frac{x + 6t^2}{t}$ into $xy = 2$: $\\frac{x(x + 6t^2)}{t} = 2 \\Rightarrow x^2 + 6t^2x - 2t = 0$, so $x_1 + x_2 = -6t^2$.\nMid-point of AB: $P = \\left(\\frac{x_1 + x_2}{2}, \\frac{y_1 + y_2}{2}\\right) = (-3t^2, 3t)$, i.e. $h = -3t^2$, $k = 3t$.\nEliminating $t$: $t = \\frac{k}{3}$, hence $h = -3\\left(\\frac{k}{3}\\right)^2 = -\\frac{k^2}{3}$, i.e. $k^2 = -3h$.\nSo the mid-points lie on the parabola $y^2 = -3x$, for which $4a = 3 \\Rightarrow a = \\frac{3}{4}$.\nIts latus rectum is $4a = 3$ and its directrix is $x = a = \\frac{3}{4}$, i.e. $4x = 3$ — option (1).",
+   "commonMistakes": "A sign error in $x_1 + x_2 = -6t^2$ gives the locus $y^2 = 3x$ and hence directrix $4x = -3$; confusing the latus rectum $4a = 3$ with $2a = \\frac{3}{2}$ picks option (2).",
+   "alternativeMethod": null,
+   "verification": "For $t = 1$ the tangent is $y = x + 6$; solving with $xy = 2$ gives $x_1 + x_2 = -6$ and mid-point $(-3, 3)$, which satisfies $y^2 = -3x$ since $9 = -3(-3)$; hence directrix $x = \\frac{3}{4}$, i.e. $4x = 3$ — matching the printed answer.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2023 (2023-01-24 Morning), Q.12"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ23-0124-M-M-13",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:sets-relations-functions",
+  "type": "mcq_single",
+  "text": "The equation $x^2 - 4x + [x] + 3 = x[x]$, where $[x]$ denotes the greatest integer function, has",
+  "options": [
+   "Exactly two solutions in $(-\\infty, \\infty)$",
+   "No solution",
+   "A unique solution in $(-\\infty, 1)$",
+   "A unique solution in $(-\\infty, \\infty)$"
+  ],
+  "correctOptions": [
+   3
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2023,
+  "sourceDate": "2023-01-24 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 13,
+  "sourceReference": "JEE Main 2023 official paper — 2023-01-24 Morning shift, Q.13 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Factor the equation using $x^2 - 4x + 3 = (x-1)(x-3)$ and $x[x] - [x] = (x-1)[x]$; the fractional part $\\{x\\} = x - [x]$ always satisfies $0 \\le \\{x\\} < 1$.",
+   "formulas": [
+    "$$x - [x] = \\{x\\},\\qquad 0 \\le \\{x\\} < 1$$",
+    "$$(x - 1)(x - 3 - [x]) = 0$$"
+   ],
+   "body": "Start from $x^2 - 4x + [x] + 3 = x[x]$.\nMove everything to one side: $x^2 - 4x + 3 + [x] - x[x] = (x - 1)(x - 3) - (x - 1)[x] = (x - 1)\\big(x - 3 - [x]\\big) = 0$.\nCase 1: $x = 1$. Check in the original equation: LHS $= 1 - 4 + [1] + 3 = 1 - 4 + 1 + 3 = 1$; RHS $= 1 \\cdot [1] = 1$. Both sides equal 1, so $x = 1$ is a valid solution.\nCase 2: $x - 3 - [x] = 0 \\Rightarrow x - [x] = 3 \\Rightarrow \\{x\\} = 3$. But the fractional part of any real number lies in $[0, 1)$, so $\\{x\\} = 3$ is impossible and this branch gives no solution.\nHence the equation has exactly one solution, $x = 1$ — a unique solution in $(-\\infty, \\infty)$ — option (4).",
+   "commonMistakes": "Accepting $\\{x\\} = 3$ (forgetting that a fractional part is always less than 1) wrongly yields two solutions; note also that $x = 1 \\notin (-\\infty, 1)$, so option (3) is false.",
+   "alternativeMethod": null,
+   "verification": "At $x = 1$: $1 - 4 + 1 + 3 = 1 = 1\\cdot[1]$, and the branch $x - 3 - [x] = 0$ has no root since $\\{x\\} < 1$ — a unique solution in $(-\\infty, \\infty)$, matching the printed answer.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2023 (2023-01-24 Morning), Q.13"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ23-0124-M-M-14",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:trigonometry",
+  "type": "mcq_single",
+  "text": "The distance of a point $(7, -3, -4)$ from the plane passing through the points $(2, -3, 1)$, $(-1, 1, -2)$ and $(3, -4, 2)$ is",
+  "options": [
+   "$4\\sqrt{2}$",
+   "$4$",
+   "$5\\sqrt{2}$",
+   "$5$"
+  ],
+  "correctOptions": [
+   2
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2023,
+  "sourceDate": "2023-01-24 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 14,
+  "sourceReference": "JEE Main 2023 official paper — 2023-01-24 Morning shift, Q.14 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "The plane through three points has normal $\\vec{n} = \\vec{AB} \\times \\vec{AC}$; the distance of $P(x_0, y_0, z_0)$ from $ax + by + cz + d = 0$ is $\\frac{|ax_0 + by_0 + cz_0 + d|}{\\sqrt{a^2 + b^2 + c^2}}$.",
+   "formulas": [
+    "$$\\vec{n} = \\vec{AB} \\times \\vec{AC}$$",
+    "$$d = \\frac{|ax_0 + by_0 + cz_0 + d|}{\\sqrt{a^2 + b^2 + c^2}}$$"
+   ],
+   "body": "Let A(2, -3, 1), B(-1, 1, -2), C(3, -4, 2).\n$$\\vec{AB} = \\langle -1-2,\\ 1-(-3),\\ -2-1 \\rangle = \\langle -3, 4, -3 \\rangle,\\qquad \\vec{AC} = \\langle 3-2,\\ -4-(-3),\\ 2-1 \\rangle = \\langle 1, -1, 1 \\rangle.$$\nA normal vector to the plane is\n$$\\vec{n} = \\vec{AB} \\times \\vec{AC} = \\begin{vmatrix}\\hat{i} & \\hat{j} & \\hat{k}\\\\ -3 & 4 & -3\\\\ 1 & -1 & 1\\end{vmatrix} = \\hat{i}(4 - 3) - \\hat{j}(-3 + 3) + \\hat{k}(3 - 4) = \\langle 1, 0, -1 \\rangle.$$\nSo the plane has the form $x - z + \\lambda = 0$. Substituting A(2, -3, 1): $2 - 1 + \\lambda = 0 \\Rightarrow \\lambda = -1$.\nHence the plane is $x - z - 1 = 0$ (check: B gives $-1 + 2 - 1 = 0$ and C gives $3 - 2 - 1 = 0$).\nDistance of the point (7, -3, -4):\n$$d = \\frac{|7 - (-4) - 1|}{\\sqrt{1^2 + 0^2 + (-1)^2}} = \\frac{|10|}{\\sqrt{2}} = 5\\sqrt{2}.$$\nThe required distance is $5\\sqrt{2}$ — option (3).",
+   "commonMistakes": "Sign slips in the cross product (e.g. getting $\\langle 1, 0, 1 \\rangle$) or substituting $z = 4$ instead of $z = -4$ in $x - z - 1$, which gives 4 or $\\frac{2}{\\sqrt{2}}$ instead of $5\\sqrt{2}$.",
+   "alternativeMethod": null,
+   "verification": "B and C both satisfy $x - z - 1 = 0$, and $\\frac{10}{\\sqrt{2}} = 5\\sqrt{2}$, matching the printed answer.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2023 (2023-01-24 Morning), Q.14"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ23-0124-M-M-15",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:mathematical-reasoning",
+  "type": "mcq_single",
+  "text": "The compound statement $\\sim(P \\wedge Q) \\vee ((\\sim P) \\wedge Q) \\Rightarrow ((\\sim P) \\wedge (\\sim Q))$ is equivalent to",
+  "options": [
+   "$((\\sim P) \\vee Q) \\wedge (\\sim Q)$",
+   "$(\\sim Q) \\vee P$",
+   "$(\\sim P) \\vee Q$",
+   "$((\\sim P) \\vee Q) \\wedge ((\\sim Q) \\vee P)$"
+  ],
+  "correctOptions": [
+   3
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2023,
+  "sourceDate": "2023-01-24 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 15,
+  "sourceReference": "JEE Main 2023 official paper — 2023-01-24 Morning shift, Q.15 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "De Morgan's law, distributivity of $\\vee$ over $\\wedge$, and the implication identity $A \\Rightarrow B \\equiv \\sim A \\vee B$ reduce the statement to the biconditional $P \\leftrightarrow Q$.",
+   "formulas": [
+    "$$\\sim(P \\wedge Q) \\equiv \\sim P \\vee \\sim Q$$",
+    "$$A \\Rightarrow B \\equiv \\sim A \\vee B$$",
+    "$$P \\leftrightarrow Q \\equiv (\\sim P \\vee Q) \\wedge (\\sim Q \\vee P)$$"
+   ],
+   "body": "Let $S = \\big(\\sim(P \\wedge Q)\\big) \\vee \\big((\\sim P) \\wedge Q\\big) \\Rightarrow \\big((\\sim P) \\wedge (\\sim Q)\\big)$.\nBy De Morgan's law, $\\sim(P \\wedge Q) = \\sim P \\vee \\sim Q$, so the antecedent is $(\\sim P \\vee \\sim Q) \\vee (\\sim P \\wedge Q)$.\nDistributing $\\vee$ over $\\wedge$ (with $X = \\sim P \\vee \\sim Q$, using $X \\vee (Y \\wedge Z) = (X \\vee Y) \\wedge (X \\vee Z)$):\n$$(\\sim P \\vee \\sim Q \\vee \\sim P) \\wedge (\\sim P \\vee \\sim Q \\vee Q) = (\\sim P \\vee \\sim Q) \\wedge T = \\sim P \\vee \\sim Q,$$\nusing $\\sim Q \\vee Q = T$ (tautology).\nSo $S = (\\sim P \\vee \\sim Q) \\Rightarrow (\\sim P \\wedge \\sim Q)$. Since $A \\Rightarrow B \\equiv \\sim A \\vee B$:\n$$S = \\sim(\\sim P \\vee \\sim Q) \\vee (\\sim P \\wedge \\sim Q) = (P \\wedge Q) \\vee (\\sim P \\wedge \\sim Q),$$\nagain by De Morgan. This is precisely the biconditional $P \\leftrightarrow Q$ (true exactly when $P$ and $Q$ have the same truth value), and\n$$P \\leftrightarrow Q \\equiv (P \\Rightarrow Q) \\wedge (Q \\Rightarrow P) = (\\sim P \\vee Q) \\wedge (\\sim Q \\vee P).$$\nHence the compound statement is equivalent to $((\\sim P) \\vee Q) \\wedge ((\\sim Q) \\vee P)$ — option (4).",
+   "commonMistakes": "Stopping halfway and choosing a single implication such as $(\\sim P) \\vee Q$ or $(\\sim Q) \\vee P$; also mis-negating $\\sim P \\vee \\sim Q$ (its negation is $P \\wedge Q$, not $P \\vee Q$).",
+   "alternativeMethod": null,
+   "verification": "Truth table: $S$ is true only for $(P, Q) = (T, T)$ and $(F, F)$ — exactly the table of $P \\leftrightarrow Q = (\\sim P \\vee Q) \\wedge (\\sim Q \\vee P)$, matching the printed answer.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2023 (2023-01-24 Morning), Q.15"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ23-0124-M-M-16",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:sets-relations-functions",
+  "type": "mcq_single",
+  "text": "Let $S$ be the sample space and $A \\subseteq S$ be an event.\nGiven below are two statements:\n(S1): If $P(A) = 0$, then $A = \\varnothing$\n(S2): If $P(A) = 1$, then $A = S$\nThen",
+  "options": [
+   "Both (S1) and (S2) are false",
+   "Only (S1) is true",
+   "Only (S2) is true",
+   "Both (S1) and (S2) are true"
+  ],
+  "correctOptions": [
+   3
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2023,
+  "sourceDate": "2023-01-24 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 16,
+  "sourceReference": "JEE Main 2023 official paper — 2023-01-24 Morning shift, Q.16 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Axioms of probability: $P(S) = 1$, $P(A') = 1 - P(A)$, and in a (finite) sample space an event has probability zero only when it is the empty event.",
+   "formulas": [
+    "$$P(A') = 1 - P(A)$$",
+    "$$P(A) = \\frac{n(A)}{n(S)}\\ \\text{(equally likely finite sample space)}$$"
+   ],
+   "body": "For any event $A \\subseteq S$, the axioms of probability give $0 \\le P(A) \\le 1$, $P(S) = 1$ and $P(A') = 1 - P(A)$, where $A'$ is the complement of $A$ in $S$.\n(S1): In a finite (equally likely) sample space, $P(A) = \\frac{n(A)}{n(S)}$. If $P(A) = 0$, then $n(A) = 0$, so $A$ contains no outcome, i.e. $A = \\varnothing$. Hence (S1) is true.\n(S2): If $P(A) = 1$, then $P(A') = 1 - P(A) = 0$. By the same argument an event of probability 0 must be empty, so $A' = \\varnothing$, which means every outcome of $S$ lies in $A$, i.e. $A = S$. Hence (S2) is true.\nBoth (S1) and (S2) are true — option (4).",
+   "commonMistakes": "Marking the statements false by recalling that in continuous probability spaces $P(A) = 0$ does not force $A = \\varnothing$; in this question's setting both statements are taken as correct, so 'only one true' options are the traps.",
+   "alternativeMethod": null,
+   "verification": "$P(A) = 1 \\Rightarrow P(A') = 0 \\Rightarrow A' = \\varnothing \\Rightarrow A = S$, and similarly $P(A) = 0 \\Rightarrow A = \\varnothing$ — both statements true, matching the printed answer.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2023 (2023-01-24 Morning), Q.16"
+   ],
+   "isAiGenerated": false
+  }
+ }
+]

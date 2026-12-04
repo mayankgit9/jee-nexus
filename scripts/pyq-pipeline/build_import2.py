@@ -439,9 +439,18 @@ def main():
             if int(vlm_answer) - 1 != correct[0]:
                 log['answer_from_agent_order'] += 1
             correct = [int(vlm_answer) - 1]
-        elif vlm_answer and int(vlm_answer) - 1 != correct[0]:
-            log['answer_mismatch_pdf_wins'] += 1
-            issues.append(f'{pid}: agent said {vlm_answer}, PDF says {correct[0] + 1} (PDF wins)')
+        elif vlm_answer and 1 <= int(vlm_answer) <= len(options) and int(vlm_answer) - 1 != correct[0]:
+            if order_status == 'ok':
+                # verified option order + disagreeing keys: the transcription
+                # read the printed key WITH its full block context (locate2's
+                # answerVal suffers text-layer bleed in 2025+ two-column
+                # papers) -> trust the transcription, log for review
+                log['answer_mismatch_agent_wins'] += 1
+                issues.append(f'{pid}: agent said {vlm_answer}, locate2 said {correct[0] + 1} (agent wins, order ok)')
+                correct = [int(vlm_answer) - 1]
+            else:
+                log['answer_mismatch_pdf_wins'] += 1
+                issues.append(f'{pid}: agent said {vlm_answer}, PDF says {correct[0] + 1} (PDF wins)')
 
         body = (sol.get('body') or '').strip()
         if len(body) < 60:

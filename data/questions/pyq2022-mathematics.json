@@ -1,1 +1,126 @@
-[]
+[
+ {
+  "publicId": "PYQ22-0624-M-M-02",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:matrices-determinants",
+  "type": "mcq_single",
+  "text": "The remainder when $3^{2022}$ is divided by 5 is :",
+  "options": [
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "correctOptions": [
+   3
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2022,
+  "sourceDate": "2022-06-24 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 2,
+  "sourceReference": "JEE Main 2022 official paper — 2022-06-24 Morning shift, Q.2 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Binomial expansion of $3^{2022} = (10-1)^{1011}$ gives a multiple of 5 minus 1.",
+   "formulas": [
+    "(a+b)^n = \\sum_{r=0}^{n} {}^{n}C_r\\, a^{n-r} b^r"
+   ],
+   "body": "Write $3^{2022} = (10 - 1)^{1011}$.\nExpanding by the binomial theorem:\n$$3^{2022} = (10-1)^{1011} = {}^{1011}C_0 (10)^{1011}(-1)^0 + {}^{1011}C_1 (10)^{1010}(-1)^1 + \\cdots + {}^{1011}C_{1010}(10)^1(-1)^{1010} + {}^{1011}C_{1011}(10)^0(-1)^{1011}$$\nAll terms except the last contain a factor of 10, hence are divisible by 5. The last term is $(-1)^{1011} = -1$.\nSo:\n$$3^{2022} = 5k - 1, \\quad k \\in \\mathbb{I}$$\nWhen divided by 5, $5k - 1 \\equiv 4 \\pmod{5}$, so it leaves remainder 4.",
+   "commonMistakes": "Treating $5k-1$ as remainder $-1$ instead of converting to the positive remainder 4.",
+   "alternativeMethod": null,
+   "verification": "Check: $3^2 = 9 \\equiv 4 \\pmod 5$, and $2022$ is even so $3^{2022} = 9^{1011} \\equiv 4^{1011} \\equiv 4 \\pmod 5$. ✓",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2022 (2022-06-24 Morning), Q.2"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ22-0624-M-M-04",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:probability",
+  "type": "mcq_single",
+  "text": "Bag A contains 2 white, 1 black and 3 red balls and bag B contains 3 black, 2 red and n white balls. One bag is chosen at random and 2 balls drawn from it at random, are found to be 1 red and 1 black. If the probability that both balls come from Bag A is $\\frac{6}{11}$, then n is equal to ______.",
+  "options": [
+   "13",
+   "6",
+   "4",
+   "3"
+  ],
+  "correctOptions": [
+   2
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2022,
+  "sourceDate": "2022-06-24 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 4,
+  "sourceReference": "JEE Main 2022 official paper — 2022-06-24 Morning shift, Q.4 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Bayes' theorem: posterior probability of bag A given the draw is 1 red and 1 black.",
+   "formulas": [
+    "P(A|E) = \\frac{P(A)P(E|A)}{P(A)P(E|A)+P(B)P(E|B)}",
+    "{}^{n}C_r = \\frac{n!}{r!(n-r)!}"
+   ],
+   "body": "Bag A: 2W, 1B, 3R (6 balls); Bag B: nW, 3B, 2R (n+5 balls).\n$$P(1R \\text{ and } 1B) = P(A)\\cdot P\\left(\\frac{1R1B}{A}\\right) + P(B)\\cdot P\\left(\\frac{1R1B}{B}\\right) = \\frac{1}{2}\\cdot\\frac{{}^3C_1\\,{}^1C_1}{{}^6C_2} + \\frac{1}{2}\\cdot\\frac{{}^2C_1\\,{}^3C_1}{{}^{n+5}C_2}$$\nNow, $\\frac{{}^3C_1\\,{}^1C_1}{{}^6C_2} = \\frac{3}{15} = \\frac{1}{10}$ and $\\frac{{}^2C_1\\,{}^3C_1}{{}^{n+5}C_2} = \\frac{6}{\\frac{(n+5)(n+4)}{2}} = \\frac{12}{(n+5)(n+4)}$.\nBy Bayes' theorem:\n$$P\\left(\\frac{1R1B}{A}\\right) = \\frac{\\frac{1}{2}\\cdot\\frac{3}{15}}{\\frac{1}{2}\\cdot\\frac{3}{15} + \\frac{1}{2}\\cdot\\frac{6}{(n+5)(n+4)/2}} = \\frac{6}{11}$$\n$$\\Rightarrow \\frac{\\frac{1}{10}}{\\frac{1}{10} + \\frac{6}{(n+5)(n+4)}} = \\frac{6}{11}$$\n$$\\Rightarrow \\frac{11}{10} = \\frac{6}{10} + \\frac{36}{(n+5)(n+4)}$$\n$$\\Rightarrow \\frac{5}{10 \\times 36} = \\frac{1}{(n+5)(n+4)}$$\n$$\\Rightarrow (n+5)(n+4) = 72 \\Rightarrow n^2 + 9n - 52 = 0$$\n$$\\Rightarrow n = 4 \\text{ is the only possible value (n must be positive)}$$",
+   "commonMistakes": "Forgetting the factor of 2 in ${}^{n+5}C_2 = \\frac{(n+5)(n+4)}{2}$, or keeping the negative root of the quadratic.",
+   "alternativeMethod": null,
+   "verification": "n = 4: $(9)(8) = 72$ ✓ and $n^2+9n-52 = 16+36-52 = 0$ ✓",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2022 (2022-06-24 Morning), Q.4"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ22-0624-M-M-06",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:matrices-determinants",
+  "type": "mcq_single",
+  "text": "The number of values of $\\alpha$ for which the system of equations :\n$x + y + z = \\alpha$\n$\\alpha x + 2\\alpha y + 3z = -1$\n$x + 3\\alpha y + 5z = 4$\nis inconsistent, is",
+  "options": [
+   "0",
+   "1",
+   "2",
+   "3"
+  ],
+  "correctOptions": [
+   1
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2022,
+  "sourceDate": "2022-06-24 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 6,
+  "sourceReference": "JEE Main 2022 official paper — 2022-06-24 Morning shift, Q.6 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "A linear system is inconsistent when the determinant of coefficients is zero and the equations contradict; check candidate values by elimination.",
+   "formulas": [
+    "\\Delta = \\begin{vmatrix} a_1 & b_1 & c_1 \\\\ a_2 & b_2 & c_2 \\\\ a_3 & b_3 & c_3 \\end{vmatrix}"
+   ],
+   "body": "Coefficient determinant:\n$$\\Delta = \\begin{vmatrix} 1 & 1 & 1 \\\\ \\alpha & 2\\alpha & 3 \\\\ 1 & 3\\alpha & 5 \\end{vmatrix}$$\n$$= 1(10\\alpha - 9\\alpha) - 1(5\\alpha - 3) + 1(3\\alpha^2 - 2\\alpha)$$\n$$= \\alpha - 5\\alpha + 3 + 3\\alpha^2 - 2\\alpha = 3\\alpha^2 - 6\\alpha + 3 = 3(\\alpha-1)^2$$\nFor inconsistency, $\\Delta = 0 \\Rightarrow \\alpha = 1$.\nCheck $\\alpha = 1$: the system becomes\n$$x + y + z = 1 \\quad \\cdots(i)$$\n$$x + 2y + 3z = -1 \\quad \\cdots(ii)$$\n$$x + 3y + 5z = 4 \\quad \\cdots(iii)$$\nBy $(ii) \\times 2 - (i) \\times 1$: $x + 3y + 5z = -3$, which contradicts (iii) ($x + 3y + 5z = 4$).\nSo the equations are inconsistent only for $\\alpha = 1$: exactly 1 value of $\\alpha$.",
+   "commonMistakes": "Concluding the count equals the number of roots of $\\Delta = 0$ without verifying actual inconsistency (here $3(\\alpha-1)^2=0$ has a repeated root, but only one distinct value).",
+   "alternativeMethod": null,
+   "verification": "For α = 1, (iii) and 2×(ii)–(i) give 4 vs –3, a genuine contradiction, so exactly one α works.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2022 (2022-06-24 Morning), Q.6"
+   ],
+   "isAiGenerated": false
+  }
+ }
+]

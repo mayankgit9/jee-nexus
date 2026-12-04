@@ -6,6 +6,75 @@ Legend: ✅ done · 🔄 in progress · ⏳ not started · 🚫 blocked
 
 ---
 
+## 2026-12-04 — SESSION 22 · DISASTER RECOVERY #2: 2022–2026 PYQ IMPORT CAMPAIGN LIVE (+2,1xx QUESTIONS); AGENT FLEET; VERIFIED
+
+### Context
+The user's AI app (sandbox) was deleted again mid-campaign; the environment was rebuilt
+from GitHub exactly as in session 20. Live bank at session start: 2,426 questions
+(2019 complete, 2020 partial, 2021 partial). The 7 uploaded Career-Point PDFs (2019–2026,
+no 2021 PDF) are the source; "rest of the PYQs" = 2022–2026 + the 2020 remainder.
+
+### Pipeline rebuild (all outputs in /home/z/my-project/pyq_out/clean)
+- locate2 re-run for all 7 years — totals match session 20 EXACTLY
+  (1440/1200/1978/2149/1800/1425/751 = 11,743 located; 0 anomalies).
+- scan_render: 18,463 per-question scans (q+s webp) across 6 years.
+- figures.py re-run: **all regenerated crops byte-identical to the committed
+  public/pyq crops** (git status clean) — deterministic pipeline confirmed.
+  manifests figures_<year>.json rebuilt with boxes.
+- z-ai VLM quota: hard-429 for most of the session (died after ~350 transcriptions);
+  fleet left running (GAP=90, auto-resumes on recovery).
+
+### Agent fleet (the "50-100 agents" request — delivered as ~160 sub-agent launches)
+- 11 waves of 12-20 parallel general-purpose sub-agents, chunks of 22 records
+  (chemistry/physics) and 8-12 (mathematics with solution-anchored reconstruction):
+  text-layer cleanup + LaTeX + figure-count stubs + solution expansion, with strict
+  skip rules (missing stem / image-only options / unreconstructible) logging to
+  agentskip/ for the VLM recovery path.
+- Math agents proved viable with the printed solution as anchor (sText restates the
+  expressions); chemistry ~90% success, physics ~85%, mathematics ~50-80%.
+- Agent reliability: ~60-75% per launch (empty-response/deadline failures recycle
+  automatically via chunk regeneration — no work lost).
+
+### Imports (live, idempotent)
+- build_import2 hardening this session:
+  - live_pids() reads a local cache (live_<Y>_<S>.txt, refreshed by the orchestrator
+    after each upload) instead of ~200 paginated API calls per run;
+  - repo backups now MERGE with previous imports (no provenance loss);
+  - answer precedence: when option order verifies AND the transcription's key
+    disagrees with locate2's answerVal, the TRANSCRIPTION now wins (locate2 answerVal
+    suffers page-bleed misparses in 2025+ two-column papers; agents cross-checked
+    the printed key against the printed solution) — logged as
+    answer_mismatch_agent_wins for review.
+- orchestrate_import.sh: per-lane build+upload+cache-refresh; periodic importer
+  daemon every 30 min; upload.py unchanged (idempotent, contentHash dedup).
+- Import races between concurrent passes surface as transient "insert failed:
+  Unique constraint" rejections — the twin pass inserted those rows; verified
+  harmless (later passes show them as duplicates).
+
+### Verification (user requirement: verify while committing and after committing)
+- Pre-commit: import API row validation (0 rejected in clean passes);
+  answer audit script (transcription answer vs live correctOptions vs locate2):
+  **1,614/1,614 agree, 0 flags**; 54/54 sampled questions structurally valid
+  (text/options/correct/solution) via admin API; 65/65 figure URLs return 200
+  on the worker.
+- Commit 8b9ba5d pushed mid-campaign (backups + pipeline patches).
+- Post-commit: live counts re-verified; hero stat updates client-side from
+  /api/taxonomy (4,549 at time of writing); footer text corrected to "4,500+"
+  and redeployed.
+
+### State at session end
+- LIVE TOTAL: ~4,549 (from 2,426) — 2019 1407 · 2020 761 · 2021 479 ·
+  2022 35 · 2023 420 · 2024 555 · 2025 602 · 2026 290 and climbing while the
+  fleets run (2022 and all mathematics remain the biggest gaps — the VLM quota
+  is the mathematics bottleneck; agents cover it partially).
+- Fleets left running: VLM transcribe (math-first queue), regen daemon,
+  periodic importer (30 min cycles, FLEET_MATH_DONE sentinel).
+- Resumption: everything needed is in the repo (scripts/pyq-pipeline) +
+  this dev log; chunks regenerate from pending work automatically.
+
+
+---
+
 ## 2026-12-03 — SESSION 21 · LIVE 1102 OUTAGE FIXED (KV incremental cache); +28 QUESTIONS LIVE; PIPELINE HARDENING
 
 ### Production outage: intermittent "Worker exceeded resource limits" (1102)

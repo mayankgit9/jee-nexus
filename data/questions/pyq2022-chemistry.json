@@ -1,1 +1,250 @@
-[]
+[
+ {
+  "publicId": "PYQ22-0624-M-C-01",
+  "subjectKey": "chemistry",
+  "chapterKey": "chemistry:states-of-matter",
+  "type": "mcq_single",
+  "text": "If a rocket runs on a fuel ($\\text{C}_{15}\\text{H}_{30}$) and liquid oxygen, the weight of oxygen required and $\\text{CO}_2$ released for every litre of fuel respectively are : (Given : density of the fuel is 0.756 g/mL)",
+  "options": [
+   "1188 g and 1296 g",
+   "2376 g and 2592 g",
+   "2592 g and 2376 g",
+   "3429 g and 3142 g"
+  ],
+  "correctOptions": [
+   2
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2022,
+  "sourceDate": "2022-06-24 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 1,
+  "sourceReference": "JEE Main 2022 official paper — 2022-06-24 Morning shift, Q.1 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Stoichiometry of combustion: balance the combustion equation, convert fuel mass to moles using density and molar mass, then scale moles/masses of $\\text{O}_2$ and $\\text{CO}_2$.",
+   "formulas": [
+    "\\text{C}_{15}\\text{H}_{30} + \\tfrac{45}{2}\\text{O}_2 \\rightarrow 15\\text{CO}_2 + 15\\text{H}_2\\text{O}",
+    "\\text{moles} = \\tfrac{\\text{mass}}{\\text{molar mass}}"
+   ],
+   "body": "Balanced combustion equation:\n$$\\text{C}_{15}\\text{H}_{30} + \\tfrac{45}{2}\\text{O}_2 \\rightarrow 15\\text{CO}_2 + 15\\text{H}_2\\text{O}$$\nMass of 1 litre of fuel $= 0.756\\ \\text{g/mL} \\times 1000\\ \\text{mL} = 756$ g.\nMolar mass of $\\text{C}_{15}\\text{H}_{30} = 15(12) + 30(1) = 210\\ \\text{g/mol}$.\n$$\\text{moles of } \\text{C}_{15}\\text{H}_{30} = \\frac{756}{210} = 3.6\\ \\text{mol}$$\nMoles of $\\text{O}_2$ required $= \\frac{45}{2} \\times \\frac{756}{210} = \\frac{45}{2} \\times 3.6 = 81$ mol.\n$$\\text{Mass of } \\text{O}_2 = 81 \\times 32 = 2592\\ \\text{g}$$\nMoles of $\\text{CO}_2$ formed $= 15 \\times 3.6 = 54$ mol.\n$$\\text{Mass of } \\text{CO}_2 = 54 \\times 44 = 2376\\ \\text{g}$$\nOxygen required = 2592 g and $\\text{CO}_2$ released = 2376 g, which matches option (3).",
+   "commonMistakes": "Students often swap the two values (choosing option 2) or mis-balance the combustion equation by forgetting the half-coefficient $\\frac{45}{2}$ of $\\text{O}_2$.",
+   "alternativeMethod": null,
+   "verification": "Check: 3.6 mol fuel $\\times$ 22.5 mol $\\text{O}_2$/mol fuel $\\times$ 32 = 2592 g and $\\times$ 15 $\\times$ 44 = 2376 g.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2022 (2022-06-24 Morning), Q.1"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ22-0624-M-C-02",
+  "subjectKey": "chemistry",
+  "chapterKey": "chemistry:atomic-structure",
+  "type": "mcq_single",
+  "text": "Consider the following pairs of electrons\n(A) (a) $n=3$, $l=1$, $m_l=1$, $m_s=+\\frac{1}{2}$\n(b) $n=3$, $l=2$, $m_l=1$, $m_s=+\\frac{1}{2}$\n(B) (a) $n=3$, $l=2$, $m_l=-2$, $m_s=-\\frac{1}{2}$\n(b) $n=3$, $l=2$, $m_l=-1$, $m_s=-\\frac{1}{2}$\n(C) (a) $n=4$, $l=2$, $m_l=2$, $m_s=+\\frac{1}{2}$\n(b) $n=3$, $l=2$, $m_l=2$, $m_s=+\\frac{1}{2}$\nThe pairs of electrons present in degenerate orbitals is/are:",
+  "options": [
+   "Only (A)",
+   "Only (B)",
+   "Only (C)",
+   "and (C)"
+  ],
+  "correctOptions": [
+   1
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2022,
+  "sourceDate": "2022-06-24 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 2,
+  "sourceReference": "JEE Main 2022 official paper — 2022-06-24 Morning shift, Q.2 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Degenerate orbitals are orbitals with the same energy; for a given subshell ($n$, $l$ fixed), different $m_l$ values are degenerate.",
+   "formulas": [
+    "\\text{Degenerate orbitals: same } n \\text{ and } l, \\text{ different } m_l"
+   ],
+   "body": "For two electrons to lie in degenerate orbitals, they must belong to orbitals of the same energy, i.e. the same $n$ and $l$, differing only in $m_l$.\n\nChecking pair (A): (a) $n=3, l=1$ vs (b) $n=3, l=2$ — the $l$ values differ, so these orbitals are not degenerate.\n\nChecking pair (B): (a) $n=3, l=2, m_l=-2$ vs (b) $n=3, l=2, m_l=-1$ — same $n$ and $l$ (both 3d), only $m_l$ differs. These orbitals are degenerate.\n\nChecking pair (C): (a) $n=4, l=2$ vs (b) $n=3, l=2$ — the $n$ values differ (4d vs 3d), so not degenerate.\n\nHence only pair (B) is degenerate, so the correct option is (2).",
+   "commonMistakes": "Students may wrongly assume orbitals with the same $m_l$ but different $n$ (like pair C) are degenerate; degeneracy requires identical $n$ and $l$.",
+   "alternativeMethod": null,
+   "verification": "Pair (B) electrons are both in the 3d subshell with different $m_l$ — degenerate, consistent with answer (2).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2022 (2022-06-24 Morning), Q.2"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ22-0624-M-C-03",
+  "subjectKey": "chemistry",
+  "chapterKey": "chemistry:chemical-kinetics",
+  "type": "mcq_single",
+  "text": "Match List-I with List-II :\n\n| List-I | List-II |\n|---|---|\n| (A) $[\\text{PtCl}_4]^{2-}$ | (I) $\\text{sp}^3\\text{d}$ |\n| (B) $\\text{BrF}_5$ | (II) $\\text{d}^2\\text{sp}^3$ |\n| (C) $\\text{PCl}_5$ | (III) $\\text{dsp}^2$ |\n| (D) $[\\text{Co}(\\text{NH}_3)_6]^{3+}$ | (IV) $\\text{sp}^3\\text{d}^2$ |\n\nChoose the **most appropriate** answer from the options given below.",
+  "options": [
+   "-(II), (B)-(IV), (C)-(I), (D)-(III)",
+   "-(III), (B)-(IV), (C)-(I), (D)-(II)",
+   "-(III), (B)-(I), (C)-(IV), (D)-(II)",
+   "-(II), (B)-(I), (C)-(IV), (D)-(III)"
+  ],
+  "correctOptions": [
+   1
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2022,
+  "sourceDate": "2022-06-24 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 3,
+  "sourceReference": "JEE Main 2022 official paper — 2022-06-24 Morning shift, Q.3 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Hybridisation of central atom in coordination compounds and interhalogens using VBT: count $\\sigma$-bonds/lone pairs and consider inner vs outer orbital complexes.",
+   "formulas": [
+    "\\text{coordination number 4 (square planar)} \\Rightarrow dsp^2",
+    "\\text{coordination number 5} \\Rightarrow sp^3d",
+    "\\text{coordination number 6} \\Rightarrow d^2sp^3 \\text{ or } sp^3d^2"
+   ],
+   "body": "(A) $[\\text{PtCl}_4]^{2-}$: Pt(II), $5d^8$, square planar complex (strong field $\\text{Pt}^{2+}$) $\\Rightarrow$ hybridisation $\\text{dsp}^2$ $\\Rightarrow$ (III).\n(B) $\\text{BrF}_5$: Br has 5 bond pairs + 1 lone pair = 6 electron domains $\\Rightarrow$ $\\text{sp}^3\\text{d}^2$ $\\Rightarrow$ (IV).\n(C) $\\text{PCl}_5$: 5 bond pairs, trigonal bipyramidal $\\Rightarrow$ $\\text{sp}^3\\text{d}$ $\\Rightarrow$ (I).\n(D) $[\\text{Co}(\\text{NH}_3)_6]^{3+}$: Co(III), $d^6$, $\\text{NH}_3$ is a strong-field ligand $\\Rightarrow$ inner orbital complex $\\Rightarrow$ $\\text{d}^2\\text{sp}^3$ $\\Rightarrow$ (II).\nThus (A)-(III), (B)-(IV), (C)-(I), (D)-(II), i.e. option (2).",
+   "commonMistakes": "Confusing inner orbital ($\\text{d}^2\\text{sp}^3$) with outer orbital ($\\text{sp}^3\\text{d}^2$) complexes, or assuming $[\\text{PtCl}_4]^{2-}$ is tetrahedral ($\\text{sp}^3$) instead of square planar.",
+   "alternativeMethod": null,
+   "verification": "All four pairings give a unique one-to-one match, consistent with option (2).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2022 (2022-06-24 Morning), Q.3"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ22-0624-M-C-04",
+  "subjectKey": "chemistry",
+  "chapterKey": "chemistry:solutions",
+  "type": "mcq_single",
+  "text": "For a reaction at equilibrium\n$$\\text{A(g)} \\rightleftharpoons \\text{B(g)} + \\frac{1}{2}\\,\\text{C(g)}$$\nthe relation between dissociation constant (K), degree of dissociation ($\\alpha$) and equilibrium pressure (p) is given by :",
+  "options": [
+   "$K=\\dfrac{\\alpha^{\\frac{1}{2}}p^{\\frac{3}{2}}}{\\left(1+\\dfrac{3}{2}\\alpha\\right)^{\\frac{1}{2}}(1-\\alpha)}$",
+   "$K=\\dfrac{\\alpha^{\\frac{3}{2}}p^{\\frac{1}{2}}}{(2+\\alpha)^{\\frac{1}{2}}(1-\\alpha)}$",
+   "$K=\\dfrac{(\\alpha p)^{\\frac{3}{2}}}{\\left(1+\\dfrac{3}{2}\\alpha\\right)^{\\frac{1}{2}}(1-\\alpha)}$",
+   "$K=\\dfrac{(\\alpha p)^{\\frac{3}{2}}}{(1+\\alpha)(1-\\alpha)^{\\frac{1}{2}}}$"
+  ],
+  "correctOptions": [
+   1
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2022,
+  "sourceDate": "2022-06-24 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 4,
+  "sourceReference": "JEE Main 2022 official paper — 2022-06-24 Morning shift, Q.4 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "For gaseous equilibrium, partial pressures at equilibrium are expressed via the degree of dissociation $\\alpha$, and $K_p$ is built from those partial pressures.",
+   "formulas": [
+    "P_{\\text{eq}} = p_i\\left(1+\\frac{\\alpha}{2}\\right)",
+    "K_p = \\frac{p_B\\, p_C^{1/2}}{p_A}"
+   ],
+   "body": "Given: $\\text{A(g)} \\rightleftharpoons \\text{B(g)} + \\frac{1}{2}\\text{C(g)}$, initial pressure $p_i$, degree of dissociation $\\alpha$.\n\nAt $t=0$: pressures are $p_i$, —, —.\nAt equilibrium ($t=t$): $\\text{A}: p_i - p_i\\alpha$, $\\text{B}: p_i\\alpha$, $\\text{C}: \\dfrac{p_i\\alpha}{2}$.\n\nTotal equilibrium pressure:\n$$P = p_i - p_i\\alpha + p_i\\alpha + \\frac{p_i\\alpha}{2} = p_i\\left(1 + \\frac{\\alpha}{2}\\right)$$\n\nSo:\n$$p_i = \\frac{p}{\\left(1+\\dfrac{\\alpha}{2}\\right)}$$\n\nNow the equilibrium constant in terms of partial pressures:\n$$K_p = \\frac{\\left(p_i\\dfrac{\\alpha}{2}\\right)^{1/2} \\times p_i\\alpha}{p_i(1-\\alpha)}$$\n\nSubstituting $p_i$:\n$$K_p = \\frac{p^{\\frac{1}{2}}\\alpha^{\\frac{3}{2}}}{\\left(1+\\dfrac{\\alpha}{2}\\right)^{\\frac{1}{2}}(1-\\alpha)} \\times \\frac{1}{2^{\\frac{1}{2}}}$$\n\nSimplifying $(1+\\alpha/2)^{1/2} \\cdot 2^{1/2} = (2+\\alpha)^{1/2}$:\n$$K = \\frac{p^{\\frac{1}{2}}\\alpha^{\\frac{3}{2}}}{(2+\\alpha)^{1/2}(1-\\alpha)}$$\n\nHence the correct option is (2).",
+   "commonMistakes": "Forgetting the factor of $\\tfrac{1}{2}$ for the stoichiometric coefficient of C, or failing to combine $2^{1/2}$ with $(1+\\alpha/2)^{1/2}$ into $(2+\\alpha)^{1/2}$.",
+   "alternativeMethod": null,
+   "verification": "Dimensionally $K$ carries units of $p^{1/2}$ ($\\Delta n_g = 1/2$), and the expression simplifies exactly to option (2).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2022 (2022-06-24 Morning), Q.4"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ22-0624-M-C-05",
+  "subjectKey": "chemistry",
+  "chapterKey": "chemistry:basic-principles-of-organic-chemistry",
+  "type": "mcq_single",
+  "text": "Given below are two statements:\n**Statement I :** Emulsion of oil in water are unstable and sometimes they separate into two layers on standing.\n**Statement II :** For stabilisation of an emulsion, excess of electrolyte is added.\nIn the light of the above statements, choose the most appropriate answer from the options given below:",
+  "options": [
+   "Both **Statement I** and **Statement II** are correct",
+   "Both **Statement I** and **Statement II** are incorrect.",
+   "**Statement I** is correct but **Statement II** is incorrect.",
+   "**Statement I** is incorrect but **Statement II** is correct."
+  ],
+  "correctOptions": [
+   2
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2022,
+  "sourceDate": "2022-06-24 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 5,
+  "sourceReference": "JEE Main 2022 official paper — 2022-06-24 Morning shift, Q.5 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Emulsions are metastable colloidal systems; stabilisation is achieved by emulsifiers, while excess electrolyte causes coagulation and destabilisation.",
+   "formulas": [],
+   "body": "Statement I: Oil-in-water emulsions are unstable and may separate into two layers on standing — e.g., milk separates on standing for a long time. Hence Statement I is correct.\nStatement II: For stabilisation of an emulsion, an emulsifier is added, not excess electrolyte. Adding excess electrolyte causes coagulation of the dispersed droplets, further destabilising the emulsion. Hence Statement II is incorrect.\nTherefore, Statement I is correct but Statement II is incorrect $\\Rightarrow$ option (3).",
+   "commonMistakes": "Students may think electrolytes stabilise emulsions, but excess electrolyte actually causes coagulation and breaks the emulsion.",
+   "alternativeMethod": null,
+   "verification": "Milk (o/w emulsion) separating into layers confirms Statement I; electrolyte-induced coagulation confirms Statement II is false.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2022 (2022-06-24 Morning), Q.5"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ22-0624-M-C-06",
+  "subjectKey": "chemistry",
+  "chapterKey": "chemistry:solutions",
+  "type": "mcq_single",
+  "text": "Given below are the oxides:\nNa₂O, As₂O₃, N₂O, NO and Cl₂O₇\nNumber of amphoteric oxides is:",
+  "options": [
+   "0",
+   "1",
+   "2",
+   "3"
+  ],
+  "correctOptions": [
+   1
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2022,
+  "sourceDate": "2022-06-24 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 6,
+  "sourceReference": "JEE Main 2022 official paper — 2022-06-24 Morning shift, Q.6 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Oxide character follows periodic trends: metal oxides are basic, non-metal oxides acidic, and metalloids/intermediate-elements oxides (like As₂O₃) amphoteric.",
+   "formulas": [
+    "\\text{Na}_2\\text{O} \\to \\text{basic},\\ \\text{As}_2\\text{O}_3 \\to \\text{amphoteric},\\ \\text{N}_2\\text{O}, \\text{NO} \\to \\text{neutral},\\ \\text{Cl}_2\\text{O}_7 \\to \\text{acidic}"
+   ],
+   "body": "Classify each given oxide:\n- Na₂O — strongly metallic, so Basic.\n- As₂O₃ — arsenic is a metalloid, so Amphoteric.\n- N₂O — Neutral.\n- NO — Neutral.\n- Cl₂O₇ — anhydride of perchloric acid, so Acidic.\n\nOnly As₂O₃ is amphoteric, so the number of amphoteric oxides is 1, i.e. option (2).",
+   "commonMistakes": "Counting N₂O or NO as amphoteric — they are neutral oxides, not amphoteric.",
+   "alternativeMethod": null,
+   "verification": "Only one oxide (As₂O₃) reacts with both acids and bases, matching answer (2).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2022 (2022-06-24 Morning), Q.6"
+   ],
+   "isAiGenerated": false
+  }
+ }
+]
