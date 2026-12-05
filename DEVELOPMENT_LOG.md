@@ -6,6 +6,72 @@ Legend: ✅ done · 🔄 in progress · ⏳ not started · 🚫 blocked
 
 ---
 
+## 2026-12-05 — SESSION 23 · 2022 CLOSED (P+C), 2023/2024 IMPORTS LIVE; FLEET-AS-WAVES; GENTLE IMPORT PASSES
+
+### Context
+Session 22 ended with the DB-compute exhaustion incident; the sandbox was recycled twice
+mid-session (agent waves lost a few launches to server_shutdown — the auto-recycle design
+absorbed it). GitHub token valid (mayankgit9); the Supabase and Cloudflare PATs provided
+this session were INVALID (revoked with the deleted AI app) — imports therefore run through
+the site's own admin API (agent18), which needs no external tokens; no redeploy needed for
+question data (crops + app already live).
+
+### Recovery / pipeline rebuild
+- locate2 re-run for all 6 campaign years — totals match session 20/22 EXACTLY
+  (1200/1978/2149/1800/1425/751 = 9,303; 0 anomalies; ~6 s/PDF).
+- live pid caches rebuilt: 2022–2026 from repo backups (counts matched the live API
+  exactly), 2020 via API pagination (761 questions).
+- fetch_live.py rewritten (was lost with the old clean/ dir); verify_wave.py added
+  (structural gate: schema/answers/figure-counts/JSON validity, run before every import);
+  trim_batches.py added (uploads trimmed to not-yet-attempted pids — ~4x less DB load
+  than re-uploading cumulative batches).
+- 24 sampled pending-question figure crops verified 200 on the worker (all crops
+  deployed; no redeploy required for imports).
+
+### Agent fleet (8 waves x 20 parallel sub-agents = 160 launches)
+- Waves 1–8 over c2022_*/c2023_*/c2024_* chunks (22 records) and m*_ math chunks
+  (11 records, solution-anchored). ~101 clean wave completions + partial output from
+  agents that died to server_shutdown (files they wrote before dying are kept — the
+  gate validates them); failed chunks auto-recycle via make_chunks regeneration.
+- ~2,100 new transcriptions this session; verify_wave gate: 0 errors in waves 1–8
+  (2 malformed JSON + 2 structurally-bad files caught and deleted for re-transcription).
+- Known recurring content: chemistry image-only organic structures and physics
+  graph/circuit options -> agentskip (VLM recovery path); "mcq" chunk metadata
+  mislabels for Section-B numericals -> agents emit numerical (build_import2's
+  mcq_recovered_as_numerical branch handles them; ~60 this session).
+
+### Imports (gentle passes — the DB-compute lesson applied)
+- Pass 1 (orchestrate_import.sh, 5 lanes): 2022 physics imported to COMPLETION
+  (477 live), 2022 chemistry partial (batch_003 hit a 503 mid-pass).
+- Passes 2–3 (new gentle_import.sh: build -> trim to new pids -> upload -> one lane
+  at a time): 2022 chemistry closed (562 live), 2022 mathematics +43, 2023 physics
+  +201, 2023 chemistry +32 (one 503, remainder re-run), 2023 mathematics, 2024 physics,
+  2025 P/C stragglers, 2020 chemistry leftover (1 row, content-dupe).
+- The 503s hit exactly ONE batch per heavy pass — the free-tier DB compute budget;
+  recovery is automatic after a cooldown (verified: API 200 again within minutes).
+- 2022 P/C now CLOSED: physics 477/477 importable, chemistry 562/562
+  (locate totals minus skips/agentskip backlog).
+
+### Verification (user requirement: verify while committing and after committing)
+- Pre-import: verify_wave.py gate on every new batch of files (0 errors at final pass).
+- Import-time: /api/admin/import row validation (rejected=0 in clean passes);
+  NTA cross-paper content dupes correctly rejected (contentHash).
+- Pre-commit: audit_answers.py (transcription answer vs printed key vs live);
+  verify_live.py live sampling (structure + solutions + figure URLs).
+- Post-commit: live year-overview counts re-checked against backups; answer audit
+  re-run; sample question details fetched from the worker.
+
+### Session totals
+- Live bank: 4,764 -> 6,359 (+1,595 verified live): 2022 P +369 (477, CLOSED),
+  2022 C +423 (562, CLOSED), 2022 M +43, 2023 P +201, 2023 C +359, 2023 M +41,
+  2024 P +159. Answer audit 0 flags; import rejections 0; NTA cross-paper
+  content dupes correctly skipped (contentHash).
+- Remaining for the next session: 2024 C/M + 2025/2026 P/C/M waves (chunks
+  regenerate from pending automatically), 2020 M tail, math continuation for all
+  years, and the agentskip/VLM backlog.
+
+---
+
 ## 2026-12-04 — SESSION 22 · DISASTER RECOVERY #2: 2022–2026 PYQ IMPORT CAMPAIGN LIVE (+2,1xx QUESTIONS); AGENT FLEET; VERIFIED
 
 ### Context
@@ -2748,4 +2814,4 @@ committed and pushed the moment it is written** (`scripts/push.sh` helper). No b
 | Automated tests | ✅ (chat 73 + regression 14 + core API 20, all green locally; live audit 17/17; Playwright suite pending) |
 | Community chat (DMs + study groups) | ✅ LIVE with real users: DMs, groups, search, typing indicators, presence, Seen receipts, reactions, unread badges (chat e2e 73/73) |
 | Leaderboard + study streaks | ✅ LIVE: public week/all-time boards (practice+CBT merged, email-leak-guarded), podium UI, IST-day streaks on Home/Performance (e2e +9) |
-| Question bank depth (2019–2026 target) | ✅ corpus closed at 11,886 gradeable questions (12,089 rows − 203 NTA cross-paper dupes): 10 former rejects root-caused via local replay — 3 repaired from their own solutions, 7 bonus/ambiguous removed; verification import re-run in flight |
+| Question bank depth (2019–2026 target) | 🔄 6,359 live after session 23 (2019+2022 P/C closed; corpus target 11,886 gradeable — transcriptions ongoing, 11,886 gradeable questions (12,089 rows − 203 NTA cross-paper dupes): 10 former rejects root-caused via local replay — 3 repaired from their own solutions, 7 bonus/ambiguous removed; verification import re-run in flight |

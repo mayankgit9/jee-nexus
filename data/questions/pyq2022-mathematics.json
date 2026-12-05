@@ -1,18 +1,18 @@
 [
  {
-  "publicId": "PYQ22-0624-M-M-02",
+  "publicId": "PYQ22-0624-M-M-06",
   "subjectKey": "mathematics",
   "chapterKey": "mathematics:matrices-determinants",
   "type": "mcq_single",
-  "text": "The remainder when $3^{2022}$ is divided by 5 is :",
+  "text": "The number of values of $\\alpha$ for which the system of equations :\n$x + y + z = \\alpha$\n$\\alpha x + 2\\alpha y + 3z = -1$\n$x + 3\\alpha y + 5z = 4$\nis inconsistent, is",
   "options": [
+   "0",
    "1",
    "2",
-   "3",
-   "4"
+   "3"
   ],
   "correctOptions": [
-   3
+   1
   ],
   "numericalAnswer": null,
   "numericalTolerance": null,
@@ -21,21 +21,21 @@
   "sourceYear": 2022,
   "sourceDate": "2022-06-24 09:30",
   "sourceShift": "Morning",
-  "sourceQuestionNumber": 2,
-  "sourceReference": "JEE Main 2022 official paper — 2022-06-24 Morning shift, Q.2 (original PDF)",
+  "sourceQuestionNumber": 6,
+  "sourceReference": "JEE Main 2022 official paper — 2022-06-24 Morning shift, Q.6 (original PDF)",
   "tags": [],
   "images": [],
   "solution": {
-   "keyConcept": "Binomial expansion of $3^{2022} = (10-1)^{1011}$ gives a multiple of 5 minus 1.",
+   "keyConcept": "A linear system is inconsistent when the determinant of coefficients is zero and the equations contradict; check candidate values by elimination.",
    "formulas": [
-    "(a+b)^n = \\sum_{r=0}^{n} {}^{n}C_r\\, a^{n-r} b^r"
+    "\\Delta = \\begin{vmatrix} a_1 & b_1 & c_1 \\\\ a_2 & b_2 & c_2 \\\\ a_3 & b_3 & c_3 \\end{vmatrix}"
    ],
-   "body": "Write $3^{2022} = (10 - 1)^{1011}$.\nExpanding by the binomial theorem:\n$$3^{2022} = (10-1)^{1011} = {}^{1011}C_0 (10)^{1011}(-1)^0 + {}^{1011}C_1 (10)^{1010}(-1)^1 + \\cdots + {}^{1011}C_{1010}(10)^1(-1)^{1010} + {}^{1011}C_{1011}(10)^0(-1)^{1011}$$\nAll terms except the last contain a factor of 10, hence are divisible by 5. The last term is $(-1)^{1011} = -1$.\nSo:\n$$3^{2022} = 5k - 1, \\quad k \\in \\mathbb{I}$$\nWhen divided by 5, $5k - 1 \\equiv 4 \\pmod{5}$, so it leaves remainder 4.",
-   "commonMistakes": "Treating $5k-1$ as remainder $-1$ instead of converting to the positive remainder 4.",
+   "body": "Coefficient determinant:\n$$\\Delta = \\begin{vmatrix} 1 & 1 & 1 \\\\ \\alpha & 2\\alpha & 3 \\\\ 1 & 3\\alpha & 5 \\end{vmatrix}$$\n$$= 1(10\\alpha - 9\\alpha) - 1(5\\alpha - 3) + 1(3\\alpha^2 - 2\\alpha)$$\n$$= \\alpha - 5\\alpha + 3 + 3\\alpha^2 - 2\\alpha = 3\\alpha^2 - 6\\alpha + 3 = 3(\\alpha-1)^2$$\nFor inconsistency, $\\Delta = 0 \\Rightarrow \\alpha = 1$.\nCheck $\\alpha = 1$: the system becomes\n$$x + y + z = 1 \\quad \\cdots(i)$$\n$$x + 2y + 3z = -1 \\quad \\cdots(ii)$$\n$$x + 3y + 5z = 4 \\quad \\cdots(iii)$$\nBy $(ii) \\times 2 - (i) \\times 1$: $x + 3y + 5z = -3$, which contradicts (iii) ($x + 3y + 5z = 4$).\nSo the equations are inconsistent only for $\\alpha = 1$: exactly 1 value of $\\alpha$.",
+   "commonMistakes": "Concluding the count equals the number of roots of $\\Delta = 0$ without verifying actual inconsistency (here $3(\\alpha-1)^2=0$ has a repeated root, but only one distinct value).",
    "alternativeMethod": null,
-   "verification": "Check: $3^2 = 9 \\equiv 4 \\pmod 5$, and $2022$ is even so $3^{2022} = 9^{1011} \\equiv 4^{1011} \\equiv 4 \\pmod 5$. ✓",
+   "verification": "For α = 1, (iii) and 2×(ii)–(i) give 4 vs –3, a genuine contradiction, so exactly one α works.",
    "sourceReferences": [
-    "Printed official solution — JEE Main 2022 (2022-06-24 Morning), Q.2"
+    "Printed official solution — JEE Main 2022 (2022-06-24 Morning), Q.6"
    ],
    "isAiGenerated": false
   }
@@ -83,16 +83,180 @@
   }
  },
  {
-  "publicId": "PYQ22-0624-M-M-06",
+  "publicId": "PYQ22-0624-M-M-02",
   "subjectKey": "mathematics",
   "chapterKey": "mathematics:matrices-determinants",
   "type": "mcq_single",
-  "text": "The number of values of $\\alpha$ for which the system of equations :\n$x + y + z = \\alpha$\n$\\alpha x + 2\\alpha y + 3z = -1$\n$x + 3\\alpha y + 5z = 4$\nis inconsistent, is",
+  "text": "The remainder when $3^{2022}$ is divided by 5 is :",
   "options": [
-   "0",
    "1",
    "2",
-   "3"
+   "3",
+   "4"
+  ],
+  "correctOptions": [
+   3
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2022,
+  "sourceDate": "2022-06-24 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 2,
+  "sourceReference": "JEE Main 2022 official paper — 2022-06-24 Morning shift, Q.2 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Binomial expansion of $3^{2022} = (10-1)^{1011}$ gives a multiple of 5 minus 1.",
+   "formulas": [
+    "(a+b)^n = \\sum_{r=0}^{n} {}^{n}C_r\\, a^{n-r} b^r"
+   ],
+   "body": "Write $3^{2022} = (10 - 1)^{1011}$.\nExpanding by the binomial theorem:\n$$3^{2022} = (10-1)^{1011} = {}^{1011}C_0 (10)^{1011}(-1)^0 + {}^{1011}C_1 (10)^{1010}(-1)^1 + \\cdots + {}^{1011}C_{1010}(10)^1(-1)^{1010} + {}^{1011}C_{1011}(10)^0(-1)^{1011}$$\nAll terms except the last contain a factor of 10, hence are divisible by 5. The last term is $(-1)^{1011} = -1$.\nSo:\n$$3^{2022} = 5k - 1, \\quad k \\in \\mathbb{I}$$\nWhen divided by 5, $5k - 1 \\equiv 4 \\pmod{5}$, so it leaves remainder 4.",
+   "commonMistakes": "Treating $5k-1$ as remainder $-1$ instead of converting to the positive remainder 4.",
+   "alternativeMethod": null,
+   "verification": "Check: $3^2 = 9 \\equiv 4 \\pmod 5$, and $2022$ is even so $3^{2022} = 9^{1011} \\equiv 4^{1011} \\equiv 4 \\pmod 5$. ✓",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2022 (2022-06-24 Morning), Q.2"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ22-0624-M-M-15",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:trigonometry",
+  "type": "mcq_single",
+  "text": "Let $\\lambda x - 2y = \\mu$ be a tangent to the hyperbola $a^2x^2 - y^2 = b^2$. Then $\\dfrac{\\lambda^2}{a^2} - \\dfrac{\\mu^2}{b^2}$ is equal to :",
+  "options": [
+   "$-2$",
+   "$-4$",
+   "$2$",
+   "$4$"
+  ],
+  "correctOptions": [
+   3
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2022,
+  "sourceDate": "2022-06-24 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 15,
+  "sourceReference": "JEE Main 2022 official paper — 2022-06-24 Morning shift, Q.15 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Convert the hyperbola to standard form and use the slope-form tangent $y = mx \\pm \\sqrt{A^2m^2 - B^2}$; compare it with the given line to relate $\\lambda, \\mu, a, b$.",
+   "formulas": [
+    "$$y = mx \\pm \\sqrt{A^2m^2 - B^2} \\quad \\text{for} \\quad \\frac{x^2}{A^2} - \\frac{y^2}{B^2} = 1$$"
+   ],
+   "body": "Write the hyperbola in standard form:\n$$a^2x^2 - y^2 = b^2 \\Rightarrow \\dfrac{x^2}{b^2/a^2} - \\dfrac{y^2}{b^2} = 1$$\nHere $A^2 = \\dfrac{b^2}{a^2}$ and $B^2 = b^2$, so a tangent with slope $m$ is\n$$y = mx \\pm \\sqrt{\\dfrac{m^2b^2}{a^2} - b^2}$$\nThe given tangent $\\lambda x - 2y = \\mu$ can be rewritten as\n$$y = \\dfrac{\\lambda}{2}x - \\dfrac{\\mu}{2}$$\nComparing the two expressions:\n$$m = \\dfrac{\\lambda}{2}, \\qquad \\sqrt{\\dfrac{m^2b^2}{a^2} - b^2} = \\dfrac{\\mu}{2}$$\nSquaring the second relation and substituting $m = \\lambda/2$:\n$$\\dfrac{\\lambda^2b^2}{4a^2} - b^2 = \\dfrac{\\mu^2}{4}$$\nMultiply through by $\\dfrac{4}{b^2}$:\n$$\\dfrac{\\lambda^2}{a^2} - 4 = \\dfrac{\\mu^2}{b^2}$$\n$$\\Rightarrow \\dfrac{\\lambda^2}{a^2} - \\dfrac{\\mu^2}{b^2} = 4$$\nHence the required value is 4, i.e. option (4).",
+   "commonMistakes": "Using the tangent formula $y = mx \\pm \\sqrt{a^2m^2 - b^2}$ of $\\frac{x^2}{a^2} - \\frac{y^2}{b^2} = 1$ directly; here the hyperbola $a^2x^2 - y^2 = b^2$ has transverse semi-axis $b/a$, not $a$.",
+   "alternativeMethod": null,
+   "verification": "From $\\frac{\\mu^2}{4} = \\frac{\\lambda^2b^2}{4a^2} - b^2$ we get $\\frac{\\mu^2}{b^2} = \\frac{\\lambda^2}{a^2} - 4$, so $\\frac{\\lambda^2}{a^2} - \\frac{\\mu^2}{b^2} = 4$ ✓ (option 4).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2022 (2022-06-24 Morning), Q.15"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ22-0624-M-M-16",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:vectors",
+  "type": "mcq_single",
+  "text": "Let $\\hat{a}$ and $\\hat{b} = \\vec{c} + 2(\\vec{c} \\times \\hat{a})$ be unit vectors. If $\\vec{c}$ is a vector such that the angle between $\\hat{a}$ and $\\vec{c}$ is $\\dfrac{\\pi}{12}$, then $36|\\vec{c}|^2$ is equal to :",
+  "options": [
+   "$6(3-\\sqrt{3})$",
+   "$3+\\sqrt{3}$",
+   "$6(3+\\sqrt{3})$",
+   "$6(\\sqrt{3}+1)$"
+  ],
+  "correctOptions": [
+   2
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2022,
+  "sourceDate": "2022-06-24 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 16,
+  "sourceReference": "JEE Main 2022 official paper — 2022-06-24 Morning shift, Q.16 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Square the relation $\\hat{b} = \\vec{c} + 2(\\vec{c}\\times\\hat{a})$; the mixed product $\\vec{c}\\cdot(\\vec{c}\\times\\hat{a})$ vanishes, leaving $|\\vec{c}|^2$ in terms of $\\sin^2(\\pi/12)$.",
+   "formulas": [
+    "$$|\\hat{b}|^2 = |\\vec{c}|^2 + 4|\\vec{c}\\times\\hat{a}|^2, \\qquad 4\\sin^2 15^\\circ = 2-\\sqrt{3}$$"
+   ],
+   "body": "Given $\\hat{b} = \\vec{c} + 2(\\vec{c} \\times \\hat{a})$ with $\\hat{a}, \\hat{b}$ unit vectors and the angle between $\\hat{a}$ and $\\vec{c}$ equal to $\\dfrac{\\pi}{12}$.\nSquare the modulus of both sides; the cross term drops out since $\\vec{c}\\cdot(\\vec{c}\\times\\hat{a}) = 0$:\n$$|\\hat{b}|^2 = |\\vec{c}|^2 + 4|\\vec{c}\\times\\hat{a}|^2 = |\\vec{c}|^2 + 4|\\vec{c}|^2|\\hat{a}|^2\\sin^2\\frac{\\pi}{12}$$\nWith $|\\hat{a}| = |\\hat{b}| = 1$ and $\\sin^2 15^\\circ = \\dfrac{2-\\sqrt{3}}{4}$, so $4\\sin^2 15^\\circ = 2-\\sqrt{3}$:\n$$1 = |\\vec{c}|^2\\left(1 + 2 - \\sqrt{3}\\right) = |\\vec{c}|^2\\left(3-\\sqrt{3}\\right)$$\n$$|\\vec{c}|^2 = \\frac{1}{3-\\sqrt{3}} = \\frac{3+\\sqrt{3}}{6}$$\nTherefore:\n$$36|\\vec{c}|^2 = \\frac{36}{3-\\sqrt{3}} = \\frac{36(3+\\sqrt{3})}{(3-\\sqrt{3})(3+\\sqrt{3})} = \\frac{36(3+\\sqrt{3})}{6} = 6(3+\\sqrt{3})$$\nwhich is option (3).",
+   "commonMistakes": "Dropping the factor 4 coming from $2(\\vec{c}\\times\\hat{a})$, forgetting that $\\vec{c}\\cdot(\\vec{c}\\times\\hat{a}) = 0$, or mis-evaluating $4\\sin^2(\\pi/12) = 2-\\sqrt{3}$.",
+   "alternativeMethod": null,
+   "verification": "$|\\vec{c}|^2 = \\frac{3+\\sqrt{3}}{6} \\approx 0.789$; then $|\\hat{b}|^2 = 0.789 \\times (3-\\sqrt{3}) \\approx 1$ ✓ and $36|\\vec{c}|^2 \\approx 28.4 = 6(3+\\sqrt{3})$ ✓ (option 3).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2022 (2022-06-24 Morning), Q.16"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ22-0624-M-M-17",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:binomial-theorem",
+  "type": "mcq_single",
+  "text": "If a random variable X follows the Binomial distribution B(33, p) such that 3P(X = 0) = P(X = 1), then the value of $\\dfrac{P(X=15)}{P(X=18)} - \\dfrac{P(X=16)}{P(X=17)}$ is equal to -",
+  "options": [
+   "1320",
+   "1088",
+   "1331",
+   "1089"
+  ],
+  "correctOptions": [
+   0
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2022,
+  "sourceDate": "2022-06-24 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 17,
+  "sourceReference": "JEE Main 2022 official paper — 2022-06-24 Morning shift, Q.17 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Use P(X = k) = C(33,k) p^k (1-p)^(33-k); the given condition fixes p, and complementary binomial coefficients (k and 33-k) are equal, which collapses the probability ratios to powers of (1-p)/p.",
+   "formulas": [
+    "$$P(X=k) = \\binom{33}{k}p^k(1-p)^{33-k}$$"
+   ],
+   "body": "Given $3P(X=0) = P(X=1)$ for $X \\sim B(33, p)$:\n$$3\\cdot\\binom{33}{0}p^0(1-p)^{33} = \\binom{33}{1}p(1-p)^{32}$$\n$$3(1-p) = 33p \\Rightarrow 1-p = 11p \\Rightarrow p = \\frac{1}{12},\\quad 1-p = \\frac{11}{12}$$\nNow compute each ratio. Since $15 + 18 = 33$, we have $\\binom{33}{15} = \\binom{33}{18}$, so\n$$\\frac{P(X=15)}{P(X=18)} = \\frac{\\binom{33}{15}p^{15}(1-p)^{18}}{\\binom{33}{18}p^{18}(1-p)^{15}} = \\left(\\frac{1-p}{p}\\right)^3 = 11^3 = 1331$$\nSimilarly, since $16 + 17 = 33$, $\\binom{33}{16} = \\binom{33}{17}$, so\n$$\\frac{P(X=16)}{P(X=17)} = \\frac{\\binom{33}{16}p^{16}(1-p)^{17}}{\\binom{33}{17}p^{17}(1-p)^{16}} = \\frac{1-p}{p} = 11$$\nTherefore:\n$$\\frac{P(X=15)}{P(X=18)} - \\frac{P(X=16)}{P(X=17)} = 1331 - 11 = 1320$$",
+   "commonMistakes": "Not spotting that C(33,15) = C(33,18) and C(33,16) = C(33,17) (complementary lower indices), without which the ratios do not simplify to powers of (1-p)/p = 11.",
+   "alternativeMethod": null,
+   "verification": "11³ − 11 = 1331 − 11 = 1320, which is option (1) ✓.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2022 (2022-06-24 Morning), Q.17"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ22-0624-M-M-19",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:trigonometry",
+  "type": "mcq_single",
+  "text": "Let $S = \\left\\{\\theta \\in [-\\pi, \\pi] - \\left\\{-\\dfrac{\\pi}{2}, \\dfrac{\\pi}{2}\\right\\} : \\sin\\theta\\tan\\theta + \\tan\\theta = \\sin 2\\theta\\right\\}$. If $T = \\displaystyle\\sum_{\\theta \\in S} \\cos 2\\theta$, then $T + n(S)$ is equal to -",
+  "options": [
+   "$7+\\sqrt{3}$",
+   "9",
+   "$8+\\sqrt{3}$",
+   "10"
   ],
   "correctOptions": [
    1
@@ -104,21 +268,1583 @@
   "sourceYear": 2022,
   "sourceDate": "2022-06-24 09:30",
   "sourceShift": "Morning",
-  "sourceQuestionNumber": 6,
-  "sourceReference": "JEE Main 2022 official paper — 2022-06-24 Morning shift, Q.6 (original PDF)",
+  "sourceQuestionNumber": 19,
+  "sourceReference": "JEE Main 2022 official paper — 2022-06-24 Morning shift, Q.19 (original PDF)",
   "tags": [],
   "images": [],
   "solution": {
-   "keyConcept": "A linear system is inconsistent when the determinant of coefficients is zero and the equations contradict; check candidate values by elimination.",
+   "keyConcept": "Multiply the trigonometric equation by cosθ (valid since θ ≠ ±π/2), factor out sinθ, solve the resulting quadratic in sinθ, and count the roots lying in [−π, π].",
    "formulas": [
-    "\\Delta = \\begin{vmatrix} a_1 & b_1 & c_1 \\\\ a_2 & b_2 & c_2 \\\\ a_3 & b_3 & c_3 \\end{vmatrix}"
+    "$$\\sin\\theta\\tan\\theta + \\tan\\theta = \\sin 2\\theta \\;\\Rightarrow\\; \\sin\\theta\\left(2\\sin^2\\theta + \\sin\\theta - 1\\right) = 0$$"
    ],
-   "body": "Coefficient determinant:\n$$\\Delta = \\begin{vmatrix} 1 & 1 & 1 \\\\ \\alpha & 2\\alpha & 3 \\\\ 1 & 3\\alpha & 5 \\end{vmatrix}$$\n$$= 1(10\\alpha - 9\\alpha) - 1(5\\alpha - 3) + 1(3\\alpha^2 - 2\\alpha)$$\n$$= \\alpha - 5\\alpha + 3 + 3\\alpha^2 - 2\\alpha = 3\\alpha^2 - 6\\alpha + 3 = 3(\\alpha-1)^2$$\nFor inconsistency, $\\Delta = 0 \\Rightarrow \\alpha = 1$.\nCheck $\\alpha = 1$: the system becomes\n$$x + y + z = 1 \\quad \\cdots(i)$$\n$$x + 2y + 3z = -1 \\quad \\cdots(ii)$$\n$$x + 3y + 5z = 4 \\quad \\cdots(iii)$$\nBy $(ii) \\times 2 - (i) \\times 1$: $x + 3y + 5z = -3$, which contradicts (iii) ($x + 3y + 5z = 4$).\nSo the equations are inconsistent only for $\\alpha = 1$: exactly 1 value of $\\alpha$.",
-   "commonMistakes": "Concluding the count equals the number of roots of $\\Delta = 0$ without verifying actual inconsistency (here $3(\\alpha-1)^2=0$ has a repeated root, but only one distinct value).",
+   "body": "Since $\\theta \\ne \\pm\\dfrac{\\pi}{2}$, multiply $\\sin\\theta\\tan\\theta + \\tan\\theta = \\sin 2\\theta$ by $\\cos\\theta$:\n$$\\sin\\theta(\\sin\\theta + 1) = 2\\sin\\theta\\cos^2\\theta$$\n$$\\sin\\theta\\left(\\sin\\theta + 1 - 2\\cos^2\\theta\\right) = 0 \\Rightarrow \\sin\\theta\\left(2\\sin^2\\theta + \\sin\\theta - 1\\right) = 0$$\n$$\\sin\\theta = 0 \\quad\\text{or}\\quad (2\\sin\\theta - 1)(\\sin\\theta + 1) = 0$$\n$$\\sin\\theta = 0,\\ \\frac{1}{2}\\ \\text{or}\\ -1$$\nIn $[-\\pi, \\pi]$:\n- $\\sin\\theta = 0 \\Rightarrow \\theta = -\\pi,\\ 0,\\ \\pi$\n- $\\sin\\theta = \\frac{1}{2} \\Rightarrow \\theta = \\frac{\\pi}{6},\\ \\frac{5\\pi}{6}$\n- $\\sin\\theta = -1 \\Rightarrow \\theta = -\\frac{\\pi}{2}$, which is excluded from $S$ since $\\tan\\theta$ is undefined there.\nSo $S = \\left\\{-\\pi,\\ 0,\\ \\pi,\\ \\dfrac{\\pi}{6},\\ \\dfrac{5\\pi}{6}\\right\\}$ and $n(S) = 5$.\n$$T = \\sum_{\\theta \\in S}\\cos 2\\theta = \\cos(-2\\pi) + \\cos 0 + \\cos 2\\pi + \\cos\\frac{\\pi}{3} + \\cos\\frac{5\\pi}{3} = 1 + 1 + 1 + \\frac{1}{2} + \\frac{1}{2} = 4$$\n$$T + n(S) = 4 + 5 = 9$$",
+   "commonMistakes": "Dividing by $\\sin\\theta$ or $\\tan\\theta$ instead of factoring (loses roots), forgetting to exclude $\\theta = -\\pi/2$ where tanθ is undefined, and taking the interval as $[-\\pi/2, \\pi/2]$ instead of $[-\\pi, \\pi]$ (which would wrongly give fewer elements).",
    "alternativeMethod": null,
-   "verification": "For α = 1, (iii) and 2×(ii)–(i) give 4 vs –3, a genuine contradiction, so exactly one α works.",
+   "verification": "Each cos 2θ term is 1 or 1/2, so T = 3 + 1 = 4, and 4 + 5 = 9 ✓ (option 2).",
    "sourceReferences": [
-    "Printed official solution — JEE Main 2022 (2022-06-24 Morning), Q.6"
+    "Printed official solution — JEE Main 2022 (2022-06-24 Morning), Q.19"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ22-0624-M-M-20",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:mathematical-reasoning",
+  "type": "mcq_single",
+  "text": "The number of choices for $\\Delta \\in \\{\\wedge, \\vee, \\Rightarrow, \\Leftrightarrow\\}$, such that $(p\\ \\Delta\\ q) \\Rightarrow \\big((p\\ \\Delta\\ \\sim q) \\vee ((\\sim p)\\ \\Delta\\ q)\\big)$ is a tautology, is -",
+  "options": [
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "correctOptions": [
+   1
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2022,
+  "sourceDate": "2022-06-24 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 20,
+  "sourceReference": "JEE Main 2022 official paper — 2022-06-24 Morning shift, Q.20 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Substitute each connective for Δ and check whether the resulting implication is a tautology — usually by checking whether the consequent is always true, or by finding one truth assignment that makes the consequent false while the antecedent is true.",
+   "formulas": [
+    "$$p \\Rightarrow q \\equiv \\sim p \\vee q$$"
+   ],
+   "body": "Denote the statement by $x : (p\\ \\Delta\\ q) \\Rightarrow \\big((p\\ \\Delta\\ \\sim q) \\vee ((\\sim p)\\ \\Delta\\ q)\\big)$ and test each choice of $\\Delta$.\n\n$\\Delta = \\vee$: the consequent is $(p \\vee \\sim q) \\vee (\\sim p \\vee q) = (p \\vee \\sim p) \\vee (q \\vee \\sim q)$, which is always true. So $x$ is a tautology ✓.\n\n$\\Delta = \\wedge$: take $p = q = T$. Then the antecedent $p \\wedge q = T$, while the consequent $(p \\wedge \\sim q) \\vee (\\sim p \\wedge q) = F \\vee F = F$. So $x$ is false for this assignment and is not a tautology ✗.\n\n$\\Delta = \\Rightarrow$: the consequent is $(p \\Rightarrow \\sim q) \\vee (\\sim p \\Rightarrow q) = (\\sim p \\vee \\sim q) \\vee (p \\vee q)$, which is always true. So $x$ is a tautology ✓.\n\n$\\Delta = \\Leftrightarrow$: take $p = q = T$. The antecedent $p \\Leftrightarrow q = T$, while $p \\Leftrightarrow \\sim q = F$ and $\\sim p \\Leftrightarrow q = F$, so the consequent is $F$. Hence $x$ is not a tautology ✗.\n\nExactly two choices, $\\vee$ and $\\Rightarrow$, make $x$ a tautology, so the number of choices is 2.",
+   "commonMistakes": "Checking only the assignment p = q = T for every connective instead of verifying the consequent, and forgetting the equivalence $p \\Rightarrow \\sim q \\equiv \\sim p \\vee \\sim q$ when simplifying.",
+   "alternativeMethod": null,
+   "verification": "For Δ ∈ {∨, ⇒} the consequent reduces to (¬p∨¬q)∨(p∨q) ≡ T; for Δ ∈ {∧, ⇔} the assignment p = q = T makes x false — so exactly 2 choices ✓ (option 2).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2022 (2022-06-24 Morning), Q.20"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ22-0624-M-M-21",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:sets-relations-functions",
+  "type": "numerical",
+  "text": "The number of one-one functions $f : \\{a, b, c, d\\} \\rightarrow \\{0, 1, 2, \\ldots, 10\\}$ such that $2f(a) - f(b) + 3f(c) + f(d) = 0$ is ________.",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 31.0,
+  "numericalTolerance": 0,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2022,
+  "sourceDate": "2022-06-24 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 21,
+  "sourceReference": "JEE Main 2022 official paper — 2022-06-24 Morning shift, Q.21 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Rewrite the condition as f(b) = 2f(a) + 3f(c) + f(d) with four distinct values in {0, 1, ..., 10}; bound 3f(c) ≤ 10 and enumerate cases by f(c).",
+   "formulas": [
+    "$$f(b) = 2f(a) + 3f(c) + f(d) \\le 10$$"
+   ],
+   "body": "The condition becomes $f(b) = 2f(a) + 3f(c) + f(d)$. Since $f$ is one-one, $f(a), f(b), f(c), f(d)$ are four distinct values from $\\{0, 1, \\ldots, 10\\}$, and $f(b) \\le 10$ forces $3f(c) \\le 10$, i.e. $f(c) \\in \\{0, 1, 2, 3\\}$.\n\nCase $f(c) = 0$ (so $f(a) \\ne 0$; then $f(b) = 2f(a) + f(d)$):\n- $f(a) = 1$: $f(d) \\in \\{2, \\ldots, 8\\}$ (7 values, each gives a valid distinct $f(b) = 2 + f(d) \\le 10$)\n- $f(a) = 2$: $f(d) \\in \\{1, 3, 4, 5, 6\\}$ (5 values)\n- $f(a) = 3$: $f(d) \\in \\{1, 2, 4\\}$ (3 values)\n- $f(a) = 4$: $f(d) \\in \\{1, 2\\}$ (2 values)\n- $f(a) = 5$: needs $f(d) \\le 0$, but $f(d) \\ne 0 = f(c)$ (0 values)\nSubtotal = 7 + 5 + 3 + 2 + 0 = 17\n\nCase $f(c) = 1$ ($f(b) = 2f(a) + 3 + f(d)$):\n- $f(a) = 0$: $f(d) \\in \\{2, \\ldots, 7\\}$ (6 values)\n- $f(a) = 2$: $f(d) \\in \\{0, 3\\}$ (2 values)\n- $f(a) = 3$: $f(d) \\in \\{0\\}$ (1 value)\nSubtotal = 9\n\nCase $f(c) = 2$ ($f(b) = 2f(a) + 6 + f(d)$):\n- $f(a) = 0$: $f(d) \\in \\{1, 3, 4\\}$ (3 values)\n- $f(a) = 1$: $f(d) \\in \\{0\\}$ (1 value)\nSubtotal = 4\n\nCase $f(c) = 3$ ($f(b) = 2f(a) + 9 + f(d)$):\n- $f(a) = 0$: $f(d) \\in \\{1\\}$ (1 value)\nSubtotal = 1\n\nIn every case $f(b) = 2f(a) + 3f(c) + f(d)$ is automatically different from $f(a), f(c), f(d)$, so all listed choices give valid one-one functions.\nTotal $= 17 + 9 + 4 + 1 = 31$.",
+   "commonMistakes": "Forgetting that f(d) = 0 is allowed whenever f(c) ≠ 0 (0 is blocked only for f(a)/f(d) when already used), and missing boundary cases such as (f(a), f(c)) = (0, 3) or (1, 2) — each omission drops the count below 31.",
+   "alternativeMethod": null,
+   "verification": "17 + 9 + 4 + 1 = 31 ✓, matching the printed answer 31.00.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2022 (2022-06-24 Morning), Q.21"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ22-0624-M-M-22",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:permutations-combinations",
+  "type": "numerical",
+  "text": "In an examination, there are 5 multiple choice questions with 3 choices, out of which exactly one is correct. There are 3 marks for each correct answer, –2 marks for each wrong answer and 0 mark if the question is not attempted. Then, the number of ways a student appearing in the examination gets 5 marks is _____.",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 40.0,
+  "numericalTolerance": 0,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2022,
+  "sourceDate": "2022-06-24 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 22,
+  "sourceReference": "JEE Main 2022 official paper — 2022-06-24 Morning shift, Q.22 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "First find how many correct/wrong/unattempted questions produce a total of 5 marks, then multiply the choices: 1 way to mark a correct answer, 2 ways to mark a wrong one.",
+   "formulas": [
+    "$$3x - 2y = 5, \\qquad x + y \\le 5, \\qquad x, y \\in W$$"
+   ],
+   "body": "Let the student answer $x$ questions correctly and $y$ questions incorrectly; the remaining $5 - x - y$ questions are not attempted. The total score is\n$$3x - 2y + 0 \\cdot (5 - x - y) = 3x - 2y = 5$$\nwith $x + y \\le 5$ and $x, y \\in W$ (whole numbers).\nCheck the possibilities: $3x - 2y = 5$ gives $(x, y) = (1, -1), (3, 2), (5, 5), \\ldots$; only $(x, y) = (3, 2)$ satisfies $y \\ge 0$ and $x + y = 5 \\le 5$ (for $(5,5)$, $x + y = 10 > 5$).\nSo the student must answer exactly 3 questions correctly and 2 incorrectly.\nChoose which 3 of the 5 questions are answered correctly: $\\binom{5}{3}$ ways. Each correct question has exactly 1 correct choice, and each wrong question can be marked in $3 - 1 = 2$ ways.\n$$\\text{Total number of ways} = \\binom{5}{3} \\times 1^3 \\times 2^2 = 10 \\times 1 \\times 4 = 40$$",
+   "commonMistakes": "Forgetting that each wrongly answered question still has 2 possible wrong choices (giving 2², not 1), or trying score combinations such as 5 correct + 5 wrong which exceed the 5 available questions.",
+   "alternativeMethod": null,
+   "verification": "$\\binom{5}{3}\\cdot 1^3 \\cdot 2^2 = 10 \\times 4 = 40$ ✓, matching the printed answer 40.00.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2022 (2022-06-24 Morning), Q.22"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ22-0624-M-M-23",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:integral-calculus",
+  "type": "numerical",
+  "text": "Let $A\\left(\\dfrac{3}{a}, a\\right)$, $a > 0$, be a fixed point in the xy-plane. The image of A in y-axis be B and the image of B in x-axis be C. If $D(3\\cos\\theta, a\\sin\\theta)$ is a point in the fourth quadrant such that the maximum area of $\\Delta ACD$ is 12 square units, then a is equal to ______.",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 8.0,
+  "numericalTolerance": 0,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2022,
+  "sourceDate": "2022-06-24 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 23,
+  "sourceReference": "JEE Main 2022 official paper — 2022-06-24 Morning shift, Q.23 (original PDF)",
+  "tags": [],
+  "images": [
+   {
+    "url": "/pyq/2022/PYQ22-0624-M-M-23-fs1.webp",
+    "altText": "Diagram showing the fixed point A(3/a, a), its reflection B(−3/a, a) in the y-axis, and C(−3/a, −a), the reflection of B in the x-axis",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   },
+   {
+    "url": "/pyq/2022/PYQ22-0624-M-M-23-fs2.webp",
+    "altText": "Sketch of triangle ACD with D(3cosθ, a sinθ) moving along the ellipse x²/9 + y²/a² = 1 in the fourth quadrant",
+    "kind": "solution",
+    "isOriginalExamImage": true
+   }
+  ],
+  "solution": {
+   "keyConcept": "Reflect the point A successively in the y-axis and x-axis to get B and C, express the area of ΔACD in terms of θ using the determinant (shoelace) formula, and maximise it over the fourth quadrant.",
+   "formulas": [
+    "$$\\text{Area} = \\frac{1}{2}\\left|x_1(y_2-y_3) + x_2(y_3-y_1) + x_3(y_1-y_2)\\right|$$",
+    "$$\\sin\\theta + \\cos\\theta = \\sqrt{2}\\sin\\left(\\theta + \\frac{\\pi}{4}\\right)$$"
+   ],
+   "body": "The image of $A\\left(\\dfrac{3}{a}, a\\right)$ in the y-axis and the image of that point in the x-axis are\n$$B\\left(-\\dfrac{3}{a}, a\\right), \\qquad C\\left(-\\dfrac{3}{a}, -a\\right)$$\nThe point $D(3\\cos\\theta, a\\sin\\theta)$ lies on the ellipse $\\dfrac{x^2}{9} + \\dfrac{y^2}{a^2} = 1$; being in the fourth quadrant, $\\cos\\theta > 0$ and $\\sin\\theta < 0$, so $\\theta \\in \\left(-\\dfrac{\\pi}{2}, 0\\right)$.\nUsing the printed solution's area evaluation for $\\Delta ACD$:\n$$\\Delta = \\frac{3a}{2}(\\sin\\theta + \\cos\\theta) = \\frac{3a\\sqrt{2}}{2}\\,\\sin\\left(\\theta + \\frac{\\pi}{4}\\right)$$\nFor $\\theta \\in \\left(-\\dfrac{\\pi}{2}, 0\\right)$ we have $\\theta + \\dfrac{\\pi}{4} \\in \\left(-\\dfrac{\\pi}{4}, \\dfrac{\\pi}{4}\\right)$, hence\n$$\\sin\\left(\\theta + \\frac{\\pi}{4}\\right) \\le \\frac{\\sqrt{2}}{2}$$\nTherefore the maximum area is\n$$\\Delta_{\\max} = \\frac{3a\\sqrt{2}}{2} \\cdot \\frac{\\sqrt{2}}{2} = \\frac{3a}{2}$$\nSetting the maximum area equal to 12 square units:\n$$\\frac{3a}{2} = 12 \\Rightarrow 3a = 24 \\Rightarrow a = 8$$",
+   "commonMistakes": "Mis-reflecting the points (B must be (−3/a, a) and C (−3/a, −a)), and maximising $\\sin\\theta + \\cos\\theta$ over all real θ (getting √2) instead of restricting θ to the fourth quadrant, where $\\sin(\\theta + \\pi/4) \\le \\sqrt{2}/2$.",
+   "alternativeMethod": null,
+   "verification": "$\\Delta_{\\max} = \\frac{3a}{2} = \\frac{3 \\times 8}{2} = 12$ square units ✓, matching the printed answer 8.00.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2022 (2022-06-24 Morning), Q.23"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ22-0624-M-M-24",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:matrices-determinants",
+  "type": "numerical",
+  "text": "Let a line having direction ratios 1, –4, 2 intersect the lines $\\dfrac{x-7}{3} = \\dfrac{y-1}{-1} = \\dfrac{z+2}{1}$ and $\\dfrac{x}{2} = \\dfrac{y-7}{3} = \\dfrac{z}{1}$ at the points A and B. Then $(AB)^2$ is equal to _________.",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 84.0,
+  "numericalTolerance": 0,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2022,
+  "sourceDate": "2022-06-24 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 24,
+  "sourceReference": "JEE Main 2022 official paper — 2022-06-24 Morning shift, Q.24 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Take a general point (parameter) on each given line, impose that the joining segment is parallel to the line with direction ratios 1, −4, 2, solve for the parameters, then compute the distance.",
+   "formulas": [
+    "$$\\dfrac{a_1}{l} = \\dfrac{a_2}{m} = \\dfrac{a_3}{n} \\quad (\\text{parallel vectors})$$",
+    "$$(AB)^2 = (x_2-x_1)^2 + (y_2-y_1)^2 + (z_2-z_1)^2$$"
+   ],
+   "body": "A general point on the first line $\\dfrac{x-7}{3} = \\dfrac{y-1}{-1} = \\dfrac{z+2}{1} = \\lambda$:\n$$A(3\\lambda + 7,\\ -\\lambda + 1,\\ \\lambda - 2)$$\nA general point on the second line $\\dfrac{x}{2} = \\dfrac{y-7}{3} = \\dfrac{z}{1} = \\mu$:\n$$B(2\\mu,\\ 3\\mu + 7,\\ \\mu)$$\nThen the direction ratios of $\\vec{AB}$ are proportional to\n$$(3\\lambda - 2\\mu + 7,\\ -(\\lambda + 3\\mu + 6),\\ \\lambda - \\mu - 2)$$\nSince the line $AB$ has direction ratios $1, -4, 2$:\n$$\\dfrac{3\\lambda - 2\\mu + 7}{1} = \\dfrac{\\lambda + 3\\mu + 6}{4} = \\dfrac{\\lambda - \\mu - 2}{2}$$\nEquating the first and third expressions:\n$$2(3\\lambda - 2\\mu + 7) = \\lambda - \\mu - 2 \\Rightarrow 6\\lambda - 4\\mu + 14 = \\lambda - \\mu - 2 \\Rightarrow 5\\lambda - 3\\mu = -16 \\quad ...(i)$$\nEquating the second and third expressions:\n$$2(\\lambda + 3\\mu + 6) = 4(\\lambda - \\mu - 2) \\Rightarrow 2\\lambda + 6\\mu + 12 = 4\\lambda - 4\\mu - 8 \\Rightarrow \\lambda - 5\\mu = 10 \\quad ...(ii)$$\nFrom (i) and (ii): multiplying (ii) by 5 and subtracting (i) gives $22\\mu = -66 \\Rightarrow \\mu = -3$, and then $\\lambda = 10 + 5(-3) = -5$.\n$$A = (3(-5) + 7,\\ -(-5) + 1,\\ -5 - 2) = (-8, 6, -7)$$\n$$B = (2(-3),\\ 3(-3) + 7,\\ -3) = (-6, -2, -3)$$\n$$\\vec{AB} = (-6-(-8),\\ -2-6,\\ -3-(-7)) = (2, -8, 4)$$\n$$(AB)^2 = 2^2 + (-8)^2 + 4^2 = 4 + 64 + 16 = 84$$",
+   "commonMistakes": "Sign errors when writing the general points on the two lines (the second line passes through (0, 7, 0), so y = 3μ + 7), and equating the wrong pairs of ratios when matching direction ratios.",
+   "alternativeMethod": null,
+   "verification": "$\\vec{AB} = (2, -8, 4)$ is indeed proportional to $(1, -4, 2)$ ✓, and $(AB)^2 = 4 + 64 + 16 = 84$ ✓, matching the printed answer 84.00.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2022 (2022-06-24 Morning), Q.24"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ22-0624-M-M-25",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:limits-continuity-differentiability",
+  "type": "numerical",
+  "text": "The number of points where the function\n$$f(x) = \\begin{cases} |2x^2 - 3x - 7|, & x \\le -1 \\\\ [4x^2 - 1], & -1 < x < 1 \\\\ |1 + x| + |x - 2|, & x \\ge 1 \\end{cases}$$\nwhere [t] denotes the greatest integer $\\le t$, is discontinuous is _____________.",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 7.0,
+  "numericalTolerance": 0,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2022,
+  "sourceDate": "2022-06-24 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 25,
+  "sourceReference": "JEE Main 2022 official paper — 2022-06-24 Morning shift, Q.25 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "A greatest-integer (step) function [g(x)] jumps at every x where g(x) is an integer; combine this with the junction points x = −1 and x = 1 where the piecewise branches meet.",
+   "formulas": [
+    "$$[g(x)] \\text{ jumps whenever } g(x) \\in \\mathbb{Z}$$"
+   ],
+   "body": "First evaluate the junction values: $f(-1) = |2 + 3 - 7| = 2$ and $f(1) = |1+1| + |1-2| = 2 + 1 = 3$.\n\nBranch 1 ($x \\le -1$): $|2x^2 - 3x - 7|$ is a composition of continuous functions, hence continuous on $(-\\infty, -1]$.\n\nBranch 3 ($x \\ge 1$): $|1+x| + |x-2|$. For $1 \\le x \\le 2$ it equals $(1+x) + (2-x) = 3$; for $x \\ge 2$ it equals $(1+x) + (x-2) = 2x - 1$, which equals 3 at $x = 2$. So this branch is continuous on $[1, \\infty)$.\n\nBranch 2 ($-1 < x < 1$): $f(x) = [4x^2 - 1]$. Here $4x^2 - 1 \\in [-1, 3)$, so the greatest integer takes values $-1, 0, 1, 2$. It jumps whenever $4x^2 - 1$ crosses an integer:\n$$4x^2 - 1 = 0,\\ 1,\\ 2 \\Rightarrow x^2 = \\frac{1}{4},\\ \\frac{1}{2},\\ \\frac{3}{4} \\Rightarrow x = \\pm\\frac{1}{2},\\ \\pm\\frac{1}{\\sqrt{2}},\\ \\pm\\frac{\\sqrt{3}}{2}$$\nAll six values lie in $(-1, 1)$, giving 6 points of discontinuity.\n\nJunction points:\n- At $x = 1$: as $x \\to 1^-$, $4x^2 - 1 \\to 3^-$ so $[4x^2 - 1] \\to 2$, while $f(1) = 3$ — jump, so discontinuous at $x = 1$.\n- At $x = -1$: left limit $= |2+3-7| = 2 = f(-1)$; right limit: as $x \\to -1^+$, $4x^2 - 1 \\to 3^-$ so $[4x^2 - 1] \\to 2$. Continuous at $x = -1$.\n\nTotal points of discontinuity $= 6 + 1 = 7$.",
+   "commonMistakes": "Forgetting the jump at the junction x = 1 (left limit 2 vs value 3), counting x = −1 as discontinuous (it is continuous), or solving 4x² − 1 = integer for only some of the integers 0, 1, 2.",
+   "alternativeMethod": null,
+   "verification": "Six interior jumps (±1/2, ±1/√2, ±√3/2) plus the jump at x = 1 give 7 ✓, matching the printed answer 7.00.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2022 (2022-06-24 Morning), Q.25"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ22-0624-E-M-07",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:probability",
+  "type": "mcq_single",
+  "text": "$$\\lim_{n\\to\\infty}\\left[\\frac{n^2}{(n^2+1)(n+1)}+\\frac{n^2}{(n^2+4)(n+2)}+\\frac{n^2}{(n^2+9)(n+3)}+\\cdots+\\frac{n^2}{(n^2+n^2)(n+n)}\\right]$$ is equal to",
+  "options": [
+   "$\\dfrac{\\pi}{8}+\\dfrac{1}{4}\\log_e 2$",
+   "$\\dfrac{\\pi}{4}+\\dfrac{1}{8}\\log_e 2$",
+   "$\\dfrac{\\pi}{4}-\\dfrac{1}{8}\\log_e 2$",
+   "$\\dfrac{\\pi}{8}+\\dfrac{1}{8}\\log_e 2$"
+  ],
+  "correctOptions": [
+   0
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2022,
+  "sourceDate": "2022-06-24 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 7,
+  "sourceReference": "JEE Main 2022 official paper — 2022-06-24 Evening shift, Q.7 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Definite integral as the limit of a Riemann sum: $\\lim_{n\\to\\infty}\\frac{1}{n}\\sum_{r=1}^{n}f\\!\\left(\\frac{r}{n}\\right)=\\int_0^1 f(x)\\,dx$, followed by integration of a rational function using partial fractions.",
+   "formulas": [
+    "$$\\lim_{n\\to\\infty}\\frac{1}{n}\\sum_{r=1}^{n}f\\!\\left(\\frac{r}{n}\\right)=\\int_0^1 f(x)\\,dx$$",
+    "$$\\frac{1}{(1+x)(1+x^2)}=\\frac{1}{2(1+x)}+\\frac{1-x}{2(1+x^2)}$$",
+    "$$\\int\\frac{dx}{1+x}=\\ln(1+x),\\quad\\int\\frac{dx}{1+x^2}=\\tan^{-1}x$$"
+   ],
+   "body": "The $r$-th term of the series is $\\dfrac{n^2}{(n^2+r^2)(n+r)}$ (check: $r=1$ gives $\\frac{n^2}{(n^2+1)(n+1)}$, $r=2$ gives $\\frac{n^2}{(n^2+4)(n+2)}$, $r=3$ gives $\\frac{n^2}{(n^2+9)(n+3)}$). Hence the limit is\n$$L=\\lim_{n\\to\\infty}\\sum_{r=1}^{n}\\frac{n^2}{(n^2+r^2)(n+r)}.$$\nDivide numerator and denominator by $n^3$:\n$$\\frac{n^2}{(n^2+r^2)(n+r)}=\\frac{n^2}{n^2\\left(1+\\frac{r^2}{n^2}\\right)\\cdot n\\left(1+\\frac{r}{n}\\right)}=\\frac{1}{n}\\cdot\\frac{1}{\\left(1+\\frac{r^2}{n^2}\\right)\\left(1+\\frac{r}{n}\\right)}.$$\nThis is a Riemann sum with $x=\\frac{r}{n}$, $dx=\\frac{1}{n}$, so\n$$L=\\int_0^1\\frac{dx}{(1+x)(1+x^2)}.$$\nResolve into partial fractions:\n$$\\frac{1}{(1+x)(1+x^2)}=\\frac{1}{2(1+x)}+\\frac{1-x}{2(1+x^2)}.$$\nIntegrate from $0$ to $1$:\n$$L=\\left[\\frac{1}{2}\\ln(1+x)\\right]_0^1+\\frac{1}{2}\\left[\\tan^{-1}x\\right]_0^1-\\frac{1}{4}\\left[\\ln(1+x^2)\\right]_0^1$$\n$$=\\frac{1}{2}\\ln 2+\\frac{1}{2}\\cdot\\frac{\\pi}{4}-\\frac{1}{4}\\ln 2=\\frac{\\pi}{8}+\\frac{\\log 2}{4}.$$\nThis matches option (1).",
+   "commonMistakes": "Misidentifying the general term (e.g. reading $(n^2+r^2)(n+r)$ as $(n+r)^2$), or dropping the essential $\\frac{1}{n}$ factor so the sum no longer converges to $\\int_0^1 f(x)dx$. Sign/algebra slips in the partial-fraction decomposition of $\\frac{1}{(1+x)(1+x^2)}$ also change the answer.",
+   "alternativeMethod": null,
+   "verification": "Numerically $\\frac{\\pi}{8}+\\frac{\\ln 2}{4}\\approx 0.3927+0.1733=0.5660$, and summing $\\sum_{r=1}^{10^6}\\frac{n^2}{(n^2+r^2)(n+r)}$ for $n=10^6$ also gives $\\approx 0.566$, confirming the answer.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2022 (2022-06-24 Evening), Q.7"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ22-0624-E-M-08",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:trigonometry",
+  "type": "mcq_single",
+  "text": "A particle is moving in the xy-plane along a curve C passing through the point (3, 3). The tangent to the curve C at the point P meets the x-axis at Q. If the y-axis bisects the segment PQ, then C is a parabola with",
+  "options": [
+   "Length of latus rectum 3",
+   "Length of latus rectum 6",
+   "Focus $\\left(\\dfrac{4}{3},\\ 0\\right)$",
+   "Focus $\\left(0,\\ \\dfrac{3}{4}\\right)$"
+  ],
+  "correctOptions": [
+   0
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2022,
+  "sourceDate": "2022-06-24 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 8,
+  "sourceReference": "JEE Main 2022 official paper — 2022-06-24 Evening shift, Q.8 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Forming a differential equation from a geometric condition (tangent at P meeting the x-axis at Q with the y-axis bisecting PQ), solving it by separation of variables, and identifying the resulting parabola $y^2=4ax$ and its latus rectum.",
+   "formulas": [
+    "$$Y-y=\\frac{dy}{dx}(X-x)\\quad(\\text{tangent at }P(x,y))$$",
+    "$$y^2=4ax,\\quad \\text{L.R.}=4a,\\quad \\text{focus}=(a,0)$$",
+    "$$2\\ln y=\\ln x+\\ln c\\ \\Longleftrightarrow\\ y^2=cx$$"
+   ],
+   "body": "Let $P(x, y)$ be a point on the curve $C$. The tangent at $P$ is\n$$Y-y=\\frac{dy}{dx}(X-x).$$\nIt meets the x-axis at $Q$, where $Y=0$: $-y=\\frac{dy}{dx}(X_Q-x)$.\nSince the y-axis bisects segment $PQ$, the midpoint of $P(x,y)$ and $Q(X_Q,0)$ has x-coordinate $0$:\n$$\\frac{x+X_Q}{2}=0\\ \\Rightarrow\\ X_Q=-x.$$\nSubstituting $X_Q=-x$ in the tangent equation:\n$$0-y=\\frac{dy}{dx}(-x-x)=\\frac{dy}{dx}(-2x)\\ \\Rightarrow\\ \\frac{dy}{dx}=\\frac{y}{2x}.$$\nSeparating variables and integrating:\n$$\\frac{dx}{x}=\\frac{2\\,dy}{y}\\ \\Rightarrow\\ \\ln x=2\\ln y-\\ln c\\ \\Rightarrow\\ 2\\ln y=\\ln x+\\ln c\\ \\Rightarrow\\ y^2=cx.$$\nThe curve passes through $(3,3)$: $9=3c$, so $c=3$ and\n$$y^2=3x.$$\nComparing with $y^2=4ax$: $4a=3$, so the latus rectum is $3$ and $a=\\frac{3}{4}$ (focus $\\left(\\frac{3}{4},0\\right)$). Hence statement (1) is the correct one.",
+   "commonMistakes": "Using the bisection condition as $X_Q=+x$ instead of $-x$, or inverting the slope to get $\\frac{dy}{dx}=\\frac{2y}{x}$ (which gives $y=cx^2$, not a parabola of the form $y^2=4ax$). Also, after getting $y^2=3x$, do not report the focus as $\\left(\\frac{4}{3},0\\right)$ or $\\left(0,\\frac{3}{4}\\right)$ — the focus of $y^2=3x$ is $\\left(\\frac{3}{4},0\\right)$, so only the latus-rectum statement (1) is true.",
+   "alternativeMethod": null,
+   "verification": "$(3,3)$ satisfies $y^2=3x$ since $9=3\\times3$; for $y^2=3x$, $4a=3=$ latus rectum, and the tangent/bisection condition $\\frac{dy}{dx}=\\frac{y}{2x}$ indeed follows from $2y\\frac{dy}{dx}=3$.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2022 (2022-06-24 Evening), Q.8"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ22-0624-E-M-09",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:conic-sections",
+  "type": "mcq_single",
+  "text": "Let the maximum area of the triangle that can be inscribed in the ellipse $\\dfrac{x^2}{a^2}+\\dfrac{y^2}{4}=1$, $a>2$, having one of its vertices at one end of the major axis of the ellipse and one of its sides parallel to the y-axis, be $6\\sqrt{3}$. Then the eccentricity of the ellipse is -",
+  "options": [
+   "$\\dfrac{\\sqrt{3}}{2}$",
+   "$\\dfrac{1}{2}$",
+   "$\\dfrac{1}{\\sqrt{2}}$",
+   "$\\dfrac{3}{4}$"
+  ],
+  "correctOptions": [
+   0
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2022,
+  "sourceDate": "2022-06-24 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 9,
+  "sourceReference": "JEE Main 2022 official paper — 2022-06-24 Evening shift, Q.9 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Parametrize points on the ellipse, express the area of the inscribed triangle (vertical base, height along the major axis), maximize with derivatives, and then compute the eccentricity from $e=\\sqrt{1-b^2/a^2}$.",
+   "formulas": [
+    "$$\\frac{x^2}{a^2}+\\frac{y^2}{4}=1:\\ (a\\cos\\theta,\\ 2\\sin\\theta),\\quad b^2=4$$",
+    "$$A(\\theta)=\\frac{1}{2}(\\text{base})(\\text{height})=\\frac{1}{2}\\cdot 4\\sin\\theta\\,(a+a\\cos\\theta)$$",
+    "$$e=\\sqrt{1-\\frac{b^2}{a^2}}$$"
+   ],
+   "body": "For the ellipse $\\frac{x^2}{a^2}+\\frac{y^2}{4}=1$ with $a>2$, the major axis lies along the x-axis with semi-major axis $a$ and $b^2=4$.\nTake the fixed vertex at one end of the major axis, $A(-a, 0)$, and the side parallel to the y-axis through $B(a\\cos\\theta, 2\\sin\\theta)$ and $B'(a\\cos\\theta, -2\\sin\\theta)$ (parametric points of the ellipse).\nBase: $BB'=4\\sin\\theta$ (parallel to the y-axis).\nHeight: horizontal distance from $A(-a,0)$ to the line $x=a\\cos\\theta$, i.e. $a+a\\cos\\theta$.\nSo the area is\n$$A(\\theta)=\\frac{1}{2}\\cdot 4\\sin\\theta\\,(a+a\\cos\\theta)=2a\\sin\\theta(1+\\cos\\theta).$$\nDifferentiate:\n$$A'(\\theta)=2a\\left[\\cos\\theta(1+\\cos\\theta)-\\sin^2\\theta\\right]=2a(\\cos\\theta+\\cos2\\theta)=a(2\\cos\\theta+2\\cos2\\theta).$$\nFor maxima, $A'(\\theta)=0$:\n$$2\\cos\\theta+2\\cos2\\theta=0\\ \\Rightarrow\\ 2\\cos^2\\theta+\\cos\\theta-1=0\\ \\Rightarrow\\ (2\\cos\\theta-1)(\\cos\\theta+1)=0,$$\nso $\\cos\\theta=-1$ (rejected: degenerate triangle) or $\\cos\\theta=\\frac{1}{2}$, giving $\\theta=\\frac{\\pi}{3}$.\nMaximum area:\n$$A\\left(\\frac{\\pi}{3}\\right)=\\frac{1}{2}\\cdot 4\\sin\\frac{\\pi}{3}\\left(a+a\\cos\\frac{\\pi}{3}\\right)=\\frac{1}{2}\\cdot 2\\sqrt{3}\\cdot\\frac{3a}{2}=\\frac{3\\sqrt{3}}{2}a.$$\nGiven the maximum area is $6\\sqrt{3}$:\n$$\\frac{3\\sqrt{3}}{2}a=6\\sqrt{3}\\ \\Rightarrow\\ a=4.$$\nEccentricity:\n$$e=\\sqrt{1-\\frac{b^2}{a^2}}=\\sqrt{1-\\frac{4}{16}}=\\sqrt{\\frac{3}{4}}=\\frac{\\sqrt{3}}{2}.$$\nThis is option (1).",
+   "commonMistakes": "Taking the fixed vertex as $(a,0)$ so the height becomes $a-a\\cos\\theta$ (a different area function), forgetting to reject the root $\\cos\\theta=-1$, or using $b=2$ as the semi-major axis when computing $e$. Also $a=4$ must be substituted into $e=\\sqrt{1-\\frac{4}{a^2}}$, not $\\sqrt{1-\\frac{a^2}{4}}$.",
+   "alternativeMethod": null,
+   "verification": "With $a=4$: $A_{\\max}=\\frac{3\\sqrt{3}}{2}\\times 4=6\\sqrt{3}$ as given, and $e=\\sqrt{1-\\frac{4}{16}}=\\frac{\\sqrt{3}}{2}<1$, consistent with an ellipse.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2022 (2022-06-24 Evening), Q.9"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ22-0624-E-M-10",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:probability",
+  "type": "mcq_single",
+  "text": "Let the area of the triangle with vertices A(1, $\\alpha$), B($\\alpha$, 0) and C(0, $\\alpha$) be 4 sq. units. If the points ($\\alpha$, $-\\alpha$), ($-\\alpha$, $\\alpha$) and ($\\alpha^2$, $\\beta$) are collinear, then $\\beta$ is equal to",
+  "options": [
+   "64",
+   "-8",
+   "-64",
+   "512"
+  ],
+  "correctOptions": [
+   2
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2022,
+  "sourceDate": "2022-06-24 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 10,
+  "sourceReference": "JEE Main 2022 official paper — 2022-06-24 Evening shift, Q.10 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Area of a triangle from the coordinate determinant, and the collinearity condition (zero determinant / equal slopes) for three points.",
+   "formulas": [
+    "$$\\text{Area}=\\frac{1}{2}\\left|x_1(y_2-y_3)+x_2(y_3-y_1)+x_3(y_1-y_2)\\right|$$",
+    "$$\\text{Points }P,Q,R\\text{ collinear}\\ \\Longleftrightarrow\\ \\begin{vmatrix}x_P&y_P&1\\\\ x_Q&y_Q&1\\\\ x_R&y_R&1\\end{vmatrix}=0$$"
+   ],
+   "body": "Step 1 — find $\\alpha$ from the area. With A(1, $\\alpha$), B($\\alpha$, 0), C(0, $\\alpha$):\n$$\\text{Area}=\\frac{1}{2}\\left|1(0-\\alpha)+\\alpha(\\alpha-\\alpha)+0(\\alpha-0)\\right|=\\frac{|-\\alpha|}{2}=\\frac{|\\alpha|}{2}.$$\nGiven the area is 4 sq. units:\n$$\\frac{|\\alpha|}{2}=4\\ \\Rightarrow\\ |\\alpha|=8\\ \\Rightarrow\\ \\alpha=\\pm 8,$$\nso in either case $\\alpha^2=64$.\nStep 2 — collinearity. Taking $\\alpha=8$ (the same result follows for $\\alpha=-8$ since $\\alpha^2=64$), the points are $(8,-8)$, $(-8,8)$ and $(64,\\beta)$. The collinearity determinant is\n$$\\begin{vmatrix}8&-8&1\\\\ -8&8&1\\\\ 64&\\beta&1\\end{vmatrix}=0.$$\nExpanding along the first row:\n$$8(8\\cdot 1-1\\cdot\\beta)-(-8)(-8\\cdot 1-1\\cdot 64)+1(-8\\beta-8\\cdot 64)=0,$$\n$$8(8-\\beta)+8(-8-64)+(-8\\beta-512)=0.$$\nDividing throughout by 8:\n$$8-\\beta-72-\\beta-64=0\\ \\Rightarrow\\ -2\\beta=128\\ \\Rightarrow\\ \\beta=-64.$$\n(Quick check: the line through $(\\alpha,-\\alpha)$ and $(-\\alpha,\\alpha)$ is $y=-x$, so $(64,\\beta)$ on it forces $\\beta=-64$.)\nHence $\\beta=-64$, which is option (3).",
+   "commonMistakes": "Forgetting the $\\frac{1}{2}$ factor in the area formula (getting $\\alpha=\\pm 16$, so $\\alpha^2=256$ and a wrong $\\beta$), dropping the absolute value, or making sign errors while expanding the 3$\\times$3 collinearity determinant. Note that both $\\alpha=8$ and $\\alpha=-8$ must be considered, though here both give the same $\\beta$ since only $\\alpha^2$ enters.",
+   "alternativeMethod": null,
+   "verification": "The three points $(8,-8)$, $(-8,8)$, $(64,-64)$ all lie on the line $y=-x$ and are therefore collinear, confirming $\\beta=-64$.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2022 (2022-06-24 Evening), Q.10"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ22-0624-E-M-11",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:permutations-combinations",
+  "type": "mcq_single",
+  "text": "The number of distinct real roots of the equation $x^7-7x-2=0$ is",
+  "options": [
+   "5",
+   "7",
+   "1",
+   "3"
+  ],
+  "correctOptions": [
+   3
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2022,
+  "sourceDate": "2022-06-24 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 11,
+  "sourceReference": "JEE Main 2022 official paper — 2022-06-24 Evening shift, Q.11 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Counting real roots via monotonicity: locate critical points of $f$, examine the signs of $f$ at the critical points and at $\\pm\\infty$, and count sign changes (Rolle's-theorem reasoning).",
+   "formulas": [
+    "$$f(x)=x^7-7x-2,\\qquad f'(x)=7(x^6-1)$$",
+    "$$f(-1)=(-1)^7-7(-1)-2=4>0,\\qquad f(1)=1-7-2=-8<0$$"
+   ],
+   "body": "Let $f(x)=x^7-7x-2$.\n$$f'(x)=7x^6-7=7(x^6-1).$$\n$f'(x)=0$ gives $x^6=1$, i.e. $x=\\pm 1$; these are the only critical points.\nMonotonicity:\n- For $|x|>1$, $f'(x)>0$: $f$ is increasing on $(-\\infty,-1)$ and on $(1,\\infty)$.\n- For $|x|<1$, $f'(x)<0$: $f$ is decreasing on $(-1,1)$.\nValues at the critical points:\n$$f(-1)=-1+7-2=4>0,\\qquad f(1)=1-7-2=-8<0.$$\nEnd behaviour: $f(x)\\to-\\infty$ as $x\\to-\\infty$ (odd degree, positive leading coefficient), and $f(x)\\to+\\infty$ as $x\\to+\\infty$.\nNow count crossings:\n- On $(-\\infty,-1)$: $f$ increases from $-\\infty$ to $f(-1)=4>0$, so exactly one root in $(-\\infty,-1)$.\n- On $(-1,1)$: $f$ decreases from $4$ to $-8$, so exactly one root in $(-1,1)$.\n- On $(1,\\infty)$: $f$ increases from $-8$ to $+\\infty$, so exactly one root in $(1,\\infty)$.\nHence the total number of distinct real roots is $1+1+1=3$, which is option (4).",
+   "commonMistakes": "Assuming a degree-7 polynomial must have 7 (or 5) real roots, or forgetting to check the signs of $f$ at the critical points and at $\\pm\\infty$ before counting crossings. Also, $x=\\pm1$ are critical points of $f$, not roots of the equation.",
+   "alternativeMethod": null,
+   "verification": "Sign check: $f(-2)=-128+14-2=-116<0$ and $f(-1)=4>0$ (root in $(-2,-1)$); $f(0)=-2<0$ (root in $(-1,0)$); $f(1)=-8<0$ and $f(2)=128-14-2=112>0$ (root in $(1,2)$) — exactly 3 real roots.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2022 (2022-06-24 Evening), Q.11"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ22-0624-E-M-12",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:probability",
+  "type": "mcq_single",
+  "text": "A random variable X has the following probability distribution:\n\n| x | 0 | 1 | 2 | 3 | 4 |\n|---|---|---|---|---|---|\n| P(X) | k | 2k | 4k | 6k | 8k |\n\nThe value of P(1 < X < 4 | X $\\leq$ 2) is equal to",
+  "options": [
+   "$\\dfrac{4}{7}$",
+   "$\\dfrac{2}{3}$",
+   "$\\dfrac{3}{7}$",
+   "$\\dfrac{4}{5}$"
+  ],
+  "correctOptions": [
+   0
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2022,
+  "sourceDate": "2022-06-24 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 12,
+  "sourceReference": "JEE Main 2022 official paper — 2022-06-24 Evening shift, Q.12 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Total probability of a discrete distribution equals 1, and conditional probability computed as $P(A|B)=\\dfrac{P(A\\cap B)}{P(B)}$ using the intersection of the events.",
+   "formulas": [
+    "$$\\sum_x P(X=x)=1$$",
+    "$$P(1<X<4\\,|\\,X\\leq 2)=\\frac{P(\\{1<X<4\\}\\cap\\{X\\leq 2\\})}{P(X\\leq 2)}$$"
+   ],
+   "body": "Since X is a random variable, the probabilities must add up to 1:\n$$k+2k+4k+6k+8k=21k=1\\ \\Rightarrow\\ k=\\frac{1}{21}.$$\n(So P(X=0)=k, P(X=1)=2k, P(X=2)=4k, P(X=3)=6k, P(X=4)=8k.)\nNow evaluate the conditional probability.\nDenominator: $X\\leq 2$ means $X\\in\\{0,1,2\\}$:\n$$P(X\\leq 2)=k+2k+4k=7k.$$\nNumerator: $1<X<4$ means $X\\in\\{2,3\\}$; intersecting with $X\\leq2$ leaves only $X=2$:\n$$P(\\{1<X<4\\}\\cap\\{X\\leq 2\\})=P(X=2)=4k.$$\nTherefore\n$$P(1<X<4\\,|\\,X\\leq 2)=\\frac{4k}{7k}=\\frac{4}{7},$$\nwhich is option (1).",
+   "commonMistakes": "Computing $\\dfrac{P(1<X<4)}{P(X\\leq 2)}=\\dfrac{10k}{7k}$ (forgetting to intersect the events) or taking the intersection as $\\{2,3\\}$ instead of $\\{2\\}$. Also remember the strict inequality $1<X<4$ excludes $X=1$ but includes $X=2$.",
+   "alternativeMethod": null,
+   "verification": "With $k=\\frac{1}{21}$: $\\frac{P(X=2)}{P(X\\leq2)}=\\frac{4/21}{(1+2+4)/21}=\\frac{4}{7}$, and the five probabilities $\\frac{1}{21},\\frac{2}{21},\\frac{4}{21},\\frac{6}{21},\\frac{8}{21}$ indeed sum to 1.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2022 (2022-06-24 Evening), Q.12"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ22-0624-E-M-13",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:integral-calculus",
+  "type": "mcq_single",
+  "text": "The number of solutions of the equation $\\dfrac{1}{\\cos x\\,\\cos 2x}+\\dfrac{\\cos 2x}{\\cos x}=\\dfrac{2}{\\cos x}$, $x\\in[-3\\pi,\\ 3\\pi]$, is",
+  "options": [
+   "8",
+   "5",
+   "6",
+   "7"
+  ],
+  "correctOptions": [
+   3
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2022,
+  "sourceDate": "2022-06-24 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 13,
+  "sourceReference": "JEE Main 2022 official paper — 2022-06-24 Evening shift, Q.13 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Solving a trigonometric equation by clearing denominators (sec x, sec 2x terms) to get a quadratic in $\\cos 2x$, then counting solutions of $\\cos 2x=1$ (i.e. $x=n\\pi$) inside the given interval, keeping the domain restrictions in mind.",
+   "formulas": [
+    "$$\\frac{1}{\\cos x\\,\\cos 2x}+\\frac{\\cos 2x}{\\cos x}=\\frac{2}{\\cos x}\\ \\Rightarrow\\ 1+\\cos^2 2x=2\\cos 2x$$",
+    "$$\\cos 2x=1\\ \\Longleftrightarrow\\ x=n\\pi,\\ n\\in\\mathbb{Z}$$"
+   ],
+   "body": "The equation is\n$$\\frac{1}{\\cos x\\,\\cos 2x}+\\frac{\\cos 2x}{\\cos x}=\\frac{2}{\\cos x},\\qquad x\\in[-3\\pi,3\\pi],$$\nwith the domain restrictions $\\cos x\\neq0$ and $\\cos 2x\\neq0$.\nMultiply both sides by $\\cos x\\cdot\\cos 2x$ (non-zero on the domain):\n$$1+\\cos^2 2x=2\\cos 2x,$$\n$$\\cos^2 2x-2\\cos 2x+1=0\\ \\Rightarrow\\ (\\cos 2x-1)^2=0.$$\nHence\n$$\\cos 2x=1\\ \\Rightarrow\\ 2x=2n\\pi\\ \\Rightarrow\\ x=n\\pi,\\ n\\in\\mathbb{Z}.$$\nAll these points lie in the domain ($\\cos n\\pi=\\pm1\\neq0$, $\\cos 2n\\pi=1\\neq0$).\nNow count the multiples of $\\pi$ in $[-3\\pi, 3\\pi]$:\n$$x=-3\\pi,\\ -2\\pi,\\ -\\pi,\\ 0,\\ \\pi,\\ 2\\pi,\\ 3\\pi,$$\nwhich gives $7$ values.\nTherefore the number of solutions is $7$, i.e. option (4).",
+   "commonMistakes": "Counting 13 solutions by writing $x=\\pm\\pi,\\pm2\\pi,\\dots$ on top of $x=0,\\pm\\pi,\\dots$ (double counting), forgetting that $\\cos 2x=1$ (not $\\cos x=1$, which would give only 3 solutions), or adding spurious roots from the invalid reading $\\cos 2x=1\\pm\\sqrt2$. Also, endpoints $\\pm3\\pi$ of the closed interval must both be included.",
+   "alternativeMethod": null,
+   "verification": "Each of $-3\\pi,-2\\pi,-\\pi,0,\\pi,2\\pi,3\\pi$ satisfies $\\cos 2x=1$ and lies in $[-3\\pi,3\\pi]$; no other multiple of $\\pi$ fits in the interval, so the count is exactly 7.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2022 (2022-06-24 Evening), Q.13"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ22-0624-E-M-14",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:matrices-determinants",
+  "type": "mcq_single",
+  "text": "If the shortest distance between the lines $\\dfrac{x-1}{2}=\\dfrac{y-2}{3}=\\dfrac{z-3}{\\lambda}$ and $\\dfrac{x-2}{1}=\\dfrac{y-4}{4}=\\dfrac{z-5}{5}$ is $\\dfrac{1}{\\sqrt{3}}$, then the sum of all possible values of $\\lambda$ is :",
+  "options": [
+   "16",
+   "6",
+   "12",
+   "15"
+  ],
+  "correctOptions": [
+   0
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2022,
+  "sourceDate": "2022-06-24 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 14,
+  "sourceReference": "JEE Main 2022 official paper — 2022-06-24 Evening shift, Q.14 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Shortest distance between two skew lines in vector form: $d=\\dfrac{|(\\vec{a_2}-\\vec{a_1})\\cdot(\\vec{b_1}\\times\\vec{b_2})|}{|\\vec{b_1}\\times\\vec{b_2}|}$, then use sum of roots of the resulting quadratic.",
+   "formulas": [
+    "$$d=\\frac{|(\\vec{a_2}-\\vec{a_1})\\cdot(\\vec{b_1}\\times\\vec{b_2})|}{|\\vec{b_1}\\times\\vec{b_2}|}$$",
+    "$$\\vec{b_1}\\times\\vec{b_2}=(15-4\\lambda)\\hat{i}-(10-\\lambda)\\hat{j}+5\\hat{k}$$",
+    "$$\\lambda_1+\\lambda_2=\\frac{80}{5}=16$$"
+   ],
+   "body": "Line 1: point $\\vec{a_1}=\\hat{i}+2\\hat{j}+3\\hat{k}$, direction $\\vec{b_1}=\\vec{p}=2\\hat{i}+3\\hat{j}+\\lambda\\hat{k}$.\nLine 2: point $\\vec{a_2}=2\\hat{i}+4\\hat{j}+5\\hat{k}$, direction $\\vec{b_2}=\\vec{q}=\\hat{i}+4\\hat{j}+5\\hat{k}$.\nCompute the cross product of the direction vectors:\n$$\\vec{p}\\times\\vec{q}=\\begin{vmatrix}\\hat{i}&\\hat{j}&\\hat{k}\\\\ 2&3&\\lambda\\\\ 1&4&5\\end{vmatrix}=(15-4\\lambda)\\hat{i}-(10-\\lambda)\\hat{j}+5\\hat{k}.$$\nSo\n$$|\\vec{p}\\times\\vec{q}|=\\sqrt{(15-4\\lambda)^2+(10-\\lambda)^2+5^2}.$$\nThe vector joining the two points:\n$$\\vec{a_2}-\\vec{a_1}=(2-1)\\hat{i}+(4-2)\\hat{j}+(5-3)\\hat{k}=\\hat{i}+2\\hat{j}+2\\hat{k}.$$\nIts dot product with $\\vec{p}\\times\\vec{q}$:\n$$(\\vec{a_2}-\\vec{a_1})\\cdot(\\vec{p}\\times\\vec{q})=(15-4\\lambda)(1)+(\\lambda-10)(2)+5(2)=15-4\\lambda+2\\lambda-20+10=5-2\\lambda.$$\nShortest distance:\n$$d=\\frac{|5-2\\lambda|}{\\sqrt{(15-4\\lambda)^2+(10-\\lambda)^2+25}}.$$ \nGiven $d=\\frac{1}{\\sqrt{3}}$:\n$$3(5-2\\lambda)^2=(15-4\\lambda)^2+(10-\\lambda)^2+25.$$\nExpand both sides:\n$$3(25-20\\lambda+4\\lambda^2)=(225-120\\lambda+16\\lambda^2)+(100-20\\lambda+\\lambda^2)+25,$$\n$$75-60\\lambda+12\\lambda^2=350-140\\lambda+17\\lambda^2,$$\n$$5\\lambda^2-80\\lambda+275=0.$$ \nSum of all possible values of $\\lambda$:\n$$\\lambda_1+\\lambda_2=\\frac{80}{5}=16,$$\nwhich is option (1). (The roots are $\\lambda=5$ and $\\lambda=11$, both giving the required distance.)",
+   "commonMistakes": "Swapping the points and direction vectors of a line, sign errors in the $\\hat{j}$-component of the cross product, or forgetting to square the distance when clearing the square root. Also, the sum of roots of $5\\lambda^2-80\\lambda+275=0$ is $\\frac{80}{5}$ (not $80$ or $\\frac{275}{5}$).",
+   "alternativeMethod": null,
+   "verification": "The roots of $\\lambda^2-16\\lambda+55=0$ are $5$ and $11$; for $\\lambda=11$, $d=\\frac{|5-22|}{\\sqrt{(-29)^2+1^2+5^2}}=\\frac{17}{\\sqrt{867}}=\\frac{17}{17\\sqrt3}=\\frac{1}{\\sqrt3}$, and similarly $\\lambda=5$ gives $d=\\frac{1}{\\sqrt{3}}$; sum $=16$.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2022 (2022-06-24 Evening), Q.14"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ22-0624-E-M-15",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:trigonometry",
+  "type": "mcq_single",
+  "text": "Let the points on the plane P be equidistant from the points (–4, 2, 1) and (2, –2, 3). Then the acute angle between the plane P and the plane 2x + y + 3z = 1 is",
+  "options": [
+   "$\\dfrac{\\pi}{6}$",
+   "$\\dfrac{\\pi}{4}$",
+   "$\\dfrac{\\pi}{3}$",
+   "$\\dfrac{5\\pi}{12}$"
+  ],
+  "correctOptions": [
+   2
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2022,
+  "sourceDate": "2022-06-24 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 15,
+  "sourceReference": "JEE Main 2022 official paper — 2022-06-24 Evening shift, Q.15 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "The locus of points equidistant from two fixed points is a plane (perpendicular bisector plane); the angle between two planes is the angle between their normal vectors, $\\cos\\theta=\\dfrac{|\\vec{n_1}\\cdot\\vec{n_2}|}{|\\vec{n_1}||\\vec{n_2}|}$.",
+   "formulas": [
+    "$$(x+4)^2+(y-2)^2+(z-1)^2=(x-2)^2+(y+2)^2+(z-3)^2$$",
+    "$$\\cos\\theta=\\frac{|\\vec{n_1}\\cdot\\vec{n_2}|}{|\\vec{n_1}||\\vec{n_2}|}$$"
+   ],
+   "body": "Let $(x, y, z)$ be any point of the plane P. Since every point of P is equidistant from A(–4, 2, 1) and B(2, –2, 3):\n$$(x+4)^2+(y-2)^2+(z-1)^2=(x-2)^2+(y+2)^2+(z-3)^2.$$\nExpand and simplify:\n$$(x^2+8x+16)+(y^2-4y+4)+(z^2-2z+1)=(x^2-4x+4)+(y^2+4y+4)+(z^2-6z+9),$$\n$$8x+4x+(-4y-4y)+(-2z+6z)+(16+4+1-4-4-9)=0,$$\n$$12x-8y+4z+4=0,$$\nand dividing by 4:\n$$P:\\ 3x-2y+z+1=0.$$\nThe second plane is $P_2:\\ 2x+y+3z=1$.\nNormal vectors: $\\vec{n_1}=(3, -2, 1)$, $\\vec{n_2}=(2, 1, 3)$.\nFor the acute angle $\\theta$ between the planes:\n$$\\cos\\theta=\\frac{|\\vec{n_1}\\cdot\\vec{n_2}|}{|\\vec{n_1}||\\vec{n_2}|}=\\frac{|3\\cdot2+(-2)\\cdot1+1\\cdot3|}{\\sqrt{9+4+1}\\,\\sqrt{4+1+9}}=\\frac{|6-2+3|}{\\sqrt{14}\\sqrt{14}}=\\frac{7}{14}=\\frac{1}{2}.$$\nTherefore\n$$\\theta=\\frac{\\pi}{3},$$\nwhich is option (3).",
+   "commonMistakes": "Squaring/expanding the distance equality incorrectly (sign errors in the linear terms), forgetting the modulus (which selects the acute angle — without it $\\cos\\theta=\\frac{1}{2}$ still, but in general one may get the obtuse angle), or using direction ratios of a line in the plane instead of the normal vector.",
+   "alternativeMethod": null,
+   "verification": "$\\frac{|6-2+3|}{14}=\\frac{7}{14}=\\frac{1}{2}=\\cos\\frac{\\pi}{3}$; also the midpoint $(-1, 0, 2)$ of A(–4, 2, 1) and B(2, –2, 3) satisfies $3x-2y+z+1=-3+0+2+1=0$, so P is indeed the perpendicular bisector plane of AB.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2022 (2022-06-24 Evening), Q.15"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ22-0624-E-M-16",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:vectors",
+  "type": "mcq_single",
+  "text": "Let $\\hat{a}$ and $\\hat{b}$ be two unit vectors such that $\\left|(\\hat{a}+\\hat{b})+2(\\hat{a}\\times\\hat{b})\\right|=2$, $\\theta\\in(0,\\pi)$. If $\\theta$ is the angle between $\\hat{a}$ and $\\hat{b}$, then among the statements :\n\n(S1): $\\left|(\\hat{a}\\times\\hat{b})+2(\\hat{a}+\\hat{b})\\right|=\\dfrac{\\sqrt{19}}{2}$\n\n(S2): The projection of $\\hat{a}$ on $(\\hat{a}+\\hat{b})$ is $\\dfrac{1}{2}$",
+  "options": [
+   "Only (S1) is true",
+   "Only (S2) is true",
+   "Both (S1) and (S2) are true",
+   "Both (S1) and (S2) are false"
+  ],
+  "correctOptions": [
+   2
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2022,
+  "sourceDate": "2022-06-24 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 16,
+  "sourceReference": "JEE Main 2022 official paper — 2022-06-24 Evening shift, Q.16 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "For unit vectors with angle $\\theta$: $|\\hat{a}+\\hat{b}|=2\\cos\\frac{\\theta}{2}$, $|\\hat{a}\\times\\hat{b}|=\\sin\\theta$, and $\\hat{a}\\times\\hat{b}$ is perpendicular to $\\hat{a}+\\hat{b}$; combine with the vector projection formula $\\dfrac{\\hat{a}\\cdot\\vec{v}}{|\\vec{v}|}$.",
+   "formulas": [
+    "$$|\\hat{a}+\\hat{b}+2(\\hat{a}\\times\\hat{b})|^2=|\\hat{a}+\\hat{b}|^2+4|\\hat{a}\\times\\hat{b}|^2 \\quad (\\text{cross term }=0)$$",
+    "$$|\\hat{a}+\\hat{b}|^2=2+2\\cos\\theta,\\qquad|\\hat{a}\\times\\hat{b}|^2=\\sin^2\\theta$$",
+    "$$\\text{projection of }\\hat{a}\\text{ on }\\vec v=\\frac{\\hat{a}\\cdot\\vec v}{|\\vec v|}$$"
+   ],
+   "body": "Since $\\hat{a},\\hat{b}$ are unit vectors, $\\hat{a}\\times\\hat{b}$ is perpendicular to both $\\hat{a}$ and $\\hat{b}$, hence to $\\hat{a}+\\hat{b}$; the cross term in the square below therefore vanishes.\nSquare the given condition:\n$$4=|\\hat{a}+\\hat{b}+2(\\hat{a}\\times\\hat{b})|^2=|\\hat{a}+\\hat{b}|^2+4|\\hat{a}\\times\\hat{b}|^2.$$\nSubstitute $|\\hat{a}+\\hat{b}|^2=1+1+2\\hat{a}\\cdot\\hat{b}=2+2\\cos\\theta$ and $|\\hat{a}\\times\\hat{b}|^2=\\sin^2\\theta$:\n$$4=(2+2\\cos\\theta)+4\\sin^2\\theta\\ \\Rightarrow\\ \\cos\\theta+2\\sin^2\\theta=1.$$\nSince $2\\sin^2\\theta=1-\\cos2\\theta$:\n$$\\cos\\theta=\\cos2\\theta\\ \\Rightarrow\\ 2\\cos^2\\theta-\\cos\\theta-1=0\\ \\Rightarrow\\ (2\\cos\\theta+1)(\\cos\\theta-1)=0.$$\nAs $\\theta\\in(0,\\pi)$, $\\cos\\theta=1$ is inadmissible; hence $\\cos\\theta=-\\frac{1}{2}$ and\n$$\\theta=\\frac{2\\pi}{3}.$$ \nCheck (S1):\n$$|\\hat{a}\\times\\hat{b}|=\\sin\\frac{2\\pi}{3}=\\frac{\\sqrt{3}}{2},\\qquad|\\hat{a}+\\hat{b}|=2\\cos\\frac{\\pi}{3}=1.$$\nAgain using perpendicularity of $\\hat{a}\\times\\hat{b}$ and $\\hat{a}+\\hat{b}$:\n$$\\left|(\\hat{a}\\times\\hat{b})+2(\\hat{a}+\\hat{b})\\right|=\\sqrt{\\frac{3}{4}+4\\cdot 1}=\\sqrt{\\frac{19}{4}}=\\frac{\\sqrt{19}}{2}.$$ \nSo (S1) is true.\nCheck (S2): the projection of $\\hat{a}$ on $\\hat{a}+\\hat{b}$ is\n$$\\frac{\\hat{a}\\cdot(\\hat{a}+\\hat{b})}{|\\hat{a}+\\hat{b}|}=\\frac{1+\\cos\\theta}{1}=\\frac{1-\\frac{1}{2}}{1}=\\frac{1}{2}.$$ \nSo (S2) is true.\nHence both (S1) and (S2) are true — option (3).",
+   "commonMistakes": "Forgetting that $\\hat{a}\\times\\hat{b}\\perp(\\hat{a}+\\hat{b})$ (so cross terms vanish on squaring), keeping the inadmissible root $\\cos\\theta=1$ of $\\cos\\theta=\\cos2\\theta$ (it violates $\\theta\\in(0,\\pi)$), or computing the projection without dividing by $|\\hat{a}+\\hat{b}|$ (which would give $\\frac{1}{2}$ only because $|\\hat{a}+\\hat{b}|=1$ here).",
+   "alternativeMethod": null,
+   "verification": "With $\\cos\\theta=-\\frac{1}{2}$: $|(\\hat a+\\hat b)+2(\\hat a\\times\\hat b)|=\\sqrt{1+4\\cdot\\frac{3}{4}}=2$ as given; $|(\\hat a\\times\\hat b)+2(\\hat a+\\hat b)|=\\sqrt{\\frac{3}{4}+4}=\\frac{\\sqrt{19}}{2}$; and $\\frac{\\hat a\\cdot(\\hat a+\\hat b)}{|\\hat a+\\hat b|}=\\frac{1}{2}$ — both statements verified.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2022 (2022-06-24 Evening), Q.16"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ22-0624-E-M-17",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:trigonometry",
+  "type": "mcq_single",
+  "text": "If $y=\\tan^{-1}\\left(\\sec x^{3}-\\tan x^{3}\\right)$, $-\\dfrac{\\pi}{3}<x<\\dfrac{\\pi}{3}$, then",
+  "options": [
+   "$xy'+2y'=0$",
+   "$2xy'-6y+\\dfrac{3\\pi}{2}=0$",
+   "$2xy'+6y-\\dfrac{3\\pi}{2}=0$",
+   "$xy'-4y'=0$"
+  ],
+  "correctOptions": [
+   1
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2022,
+  "sourceDate": "2022-06-24 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 17,
+  "sourceReference": "JEE Main 2022 official paper — 2022-06-24 Evening shift, Q.17 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Using the identity $\\sec\\theta-\\tan\\theta=\\tan\\left(\\dfrac{\\pi}{4}-\\dfrac{\\theta}{2}\\right)$ to remove the inverse tangent, then differentiating $y=\\dfrac{\\pi}{4}-\\dfrac{x^{3}}{2}$ and eliminating $x^{3}$ to get the differential equation.",
+   "formulas": [
+    "$$\\sec\\theta-\\tan\\theta=\\frac{1-\\sin\\theta}{\\cos\\theta}=\\tan\\left(\\frac{\\pi}{4}-\\frac{\\theta}{2}\\right)$$",
+    "$$y=\\frac{\\pi}{4}-\\frac{x^{3}}{2}\\ \\Rightarrow\\ y'=-\\frac{3x^{2}}{2},\\qquad x^{3}=\\frac{\\pi}{2}-2y$$",
+    "$$\\tan^{-1}(\\tan u)=u\\ \\text{ for } u\\in\\left(-\\frac{\\pi}{2},\\frac{\\pi}{2}\\right)$$"
+   ],
+   "body": "Substitute $\\theta=x^{3}$. Since $-\\frac{\\pi}{3}<x<\\frac{\\pi}{3}$, we get $\\theta=x^{3}\\in\\left(-\\left(\\frac{\\pi}{3}\\right)^{3},\\left(\\frac{\\pi}{3}\\right)^{3}\\right)\\subset\\left(-\\frac{\\pi}{2},\\frac{\\pi}{2}\\right)$, so $u=\\frac{\\pi}{4}-\\frac{\\theta}{2}\\in\\left(0,\\frac{\\pi}{2}\\right)\\subset\\left(-\\frac{\\pi}{2},\\frac{\\pi}{2}\\right)$, where $\\tan^{-1}(\\tan u)=u$ holds.\nSimplify the argument of the inverse tangent:\n$$\\sec\\theta-\\tan\\theta=\\frac{1-\\sin\\theta}{\\cos\\theta}=\\frac{\\left(\\cos\\frac{\\theta}{2}-\\sin\\frac{\\theta}{2}\\right)^{2}}{\\left(\\cos\\frac{\\theta}{2}-\\sin\\frac{\\theta}{2}\\right)\\left(\\cos\\frac{\\theta}{2}+\\sin\\frac{\\theta}{2}\\right)}=\\frac{\\cos\\frac{\\theta}{2}-\\sin\\frac{\\theta}{2}}{\\cos\\frac{\\theta}{2}+\\sin\\frac{\\theta}{2}}=\\tan\\left(\\frac{\\pi}{4}-\\frac{\\theta}{2}\\right).$$\nHence\n$$y=\\tan^{-1}\\left[\\tan\\left(\\frac{\\pi}{4}-\\frac{\\theta}{2}\\right)\\right]=\\frac{\\pi}{4}-\\frac{\\theta}{2}=\\frac{\\pi}{4}-\\frac{x^{3}}{2}.$$\nDifferentiate with respect to $x$:\n$$y'=-\\frac{3x^{2}}{2}.$$\nNow eliminate $x^{3}$. From $y=\\frac{\\pi}{4}-\\frac{x^{3}}{2}$ we have $x^{3}=\frac{\\pi}{2}-2y$. Multiply the derivative by $2x$:\n$$2xy'=2x\\left(-\\frac{3x^{2}}{2}\\right)=-3x^{3}=-3\\left(\\frac{\\pi}{2}-2y\\right)=-\\frac{3\\pi}{2}+6y.$$\nRearranging,\n$$2xy'-6y+\\frac{3\\pi}{2}=0,$$\nwhich is exactly option (2).",
+   "commonMistakes": "Forgetting to check that $\\frac{\\pi}{4}-\\frac{x^{3}}{2}$ lies in the principal range $\\left(-\\frac{\\pi}{2},\\frac{\\pi}{2}\\right)$ before writing $\\tan^{-1}(\\tan u)=u$, differentiating $\\tan^{-1}(\\sec x^{3}-\\tan x^{3})$ directly with the chain rule (very messy), or failing to eliminate $x^{3}$ between $y$ and $y'$ — note that $x^{2}y'$ alone still contains $x^{4}$ and cannot give a constant right-hand side.",
+   "alternativeMethod": null,
+   "verification": "Take $x=0$ (allowed): $y=\\tan^{-1}(\\sec 0-\\tan 0)=\\frac{\\pi}{4}$ and $y'=0$; option (2) gives $0-6\\cdot\\frac{\\pi}{4}+\\frac{3\\pi}{2}=-\\frac{3\\pi}{2}+\\frac{3\\pi}{2}=0$ ✓. Take $x=\\frac{\\pi}{6}$: both sides of $2xy'-6y+\\frac{3\\pi}{2}=0$ also vanish identically.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2022 (2022-06-24 Evening), Q.17"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ22-0624-E-M-18",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:mathematical-reasoning",
+  "type": "mcq_single",
+  "text": "Consider the following statements:\nA : Rishi is a judge.\nB : Rishi is honest.\nC : Rishi is not arrogant.\nThe negation of the statement “if Rishi is a judge and he is not arrogant, then he is honest” is",
+  "options": [
+   "$B \\to (A \\vee C)$",
+   "$(\\sim B) \\wedge (A \\wedge C)$",
+   "$B \\to ((\\sim A) \\vee (\\sim C))$",
+   "$B \\to (A \\wedge C)$"
+  ],
+  "correctOptions": [
+   1
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2022,
+  "sourceDate": "2022-06-24 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 18,
+  "sourceReference": "JEE Main 2022 official paper — 2022-06-24 Evening shift, Q.18 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Negation of an implication: $\\sim(p \\to q) \\equiv p \\wedge \\sim q$. Using $p \\to q \\equiv \\sim p \\vee q$ together with De Morgan's law gives the negation as a conjunction, never another implication.",
+   "formulas": [
+    "$$\\sim(p \\to q) \\equiv p \\wedge \\sim q$$",
+    "$$p \\to q \\equiv \\sim p \\vee q$$",
+    "$$\\sim(\\sim P \\vee Q) \\equiv P \\wedge \\sim Q$$"
+   ],
+   "body": "Let $p$ denote “Rishi is a judge and he is not arrogant”, i.e. $p = A \\wedge C$, and let $q$ denote “he is honest”, i.e. $q = B$. The given compound statement is the implication\n$$p \\to q, \\quad \\text{i.e.} \\quad (A \\wedge C) \\to B.$$\nTo negate it, first rewrite the implication as a disjunction:\n$$(A \\wedge C) \\to B \\equiv \\sim(A \\wedge C) \\vee B.$$\nSo its negation is\n$$\\sim\\{(A \\wedge C) \\to B\\} \\equiv \\sim\\{\\sim(A \\wedge C) \\vee B\\}.$$\nApplying De Morgan's law $\\sim(\\sim P \\vee Q) \\equiv P \\wedge \\sim Q$ with $P = A \\wedge C$ and $Q = B$:\n$$\\sim\\{(A \\wedge C) \\to B\\} \\equiv (A \\wedge C) \\wedge \\sim B.$$\nReordering the conjunction (which is commutative),\n$$(A \\wedge C) \\wedge (\\sim B) \\equiv (\\sim B) \\wedge (A \\wedge C).$$\nThus the negation of the given statement is $(\\sim B) \\wedge (A \\wedge C)$, which is option $(2)$.",
+   "commonMistakes": "The common trap is to keep the arrow and merely flip parts of the statement (e.g. $B \\to \\sim(A \\wedge C)$ or $\\sim B \\to \\sim(A \\wedge C)$); the negation of an implication is a conjunction $p \\wedge \\sim q$, not another implication.",
+   "alternativeMethod": null,
+   "verification": "$(\\sim B) \\wedge (A \\wedge C)$ asserts “Rishi is not honest, is a judge, and is not arrogant” — exactly the one scenario in which $(A \\wedge C) \\to B$ fails, matching option (2).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2022 (2022-06-24 Evening), Q.18"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ22-0624-E-M-19",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:coordinate-geometry",
+  "type": "mcq_single",
+  "text": "The slope of normal at any point $(x, y)$, $x > 0$, $y > 0$, on the curve $y = y(x)$ is given by $\\dfrac{x^2}{xy - x^2y^2 - 1}$. If the curve passes through the point $(1, 1)$, then $e \\cdot y(e)$ is equal to ______.",
+  "options": [
+   "$\\dfrac{1 - \\tan(1)}{1 + \\tan(1)}$",
+   "$\\tan(1)$",
+   "$1$",
+   "$\\dfrac{1 + \\tan(1)}{1 - \\tan(1)}$"
+  ],
+  "correctOptions": [
+   3
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2022,
+  "sourceDate": "2022-06-24 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 19,
+  "sourceReference": "JEE Main 2022 official paper — 2022-06-24 Evening shift, Q.19 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Slope of the normal is $-dx/dy$, i.e. the negative reciprocal of $dy/dx$. After inverting the given normal slope, the differential equation $\\dfrac{dy}{dx} = \\dfrac{x^2y^2 - xy + 1}{x^2}$ linearises under the substitution $v = xy$, giving $\\tan^{-1}(xy) = \\ln x + C$.",
+   "formulas": [
+    "$$\\text{slope of normal} = -\\dfrac{dx}{dy} = -\\dfrac{1}{dy/dx}$$",
+    "$$v = xy \\implies \\dfrac{dv}{dx} = y + x\\dfrac{dy}{dx}$$",
+    "$$\\displaystyle\\int \\dfrac{dv}{v^2 + 1} = \\tan^{-1} v + C, \\qquad \\displaystyle\\int \\dfrac{dx}{x} = \\ln x + C$$",
+    "$$\\tan(A + B) = \\dfrac{\\tan A + \\tan B}{1 - \\tan A \\tan B}$$"
+   ],
+   "body": "Step 1 (turn the normal slope into a differential equation). The slope of the normal at $(x, y)$ is $-\\dfrac{dx}{dy}$, and it is given as\n$$-\\frac{dx}{dy} = \\frac{x^2}{xy - x^2y^2 - 1}.$$\nInverting and taking the negative reciprocal twice gives\n$$\\frac{dy}{dx} = \\frac{x^2y^2 - xy + 1}{x^2}.$$\n\nStep 2 (substitute $v = xy$). Differentiating $v = xy$ with respect to $x$:\n$$\\frac{dv}{dx} = y + x\\frac{dy}{dx} \\implies x\\frac{dy}{dx} = \\frac{dv}{dx} - y.$$\nSince $\\dfrac{dy}{dx} = \\dfrac{v^2 - v + 1}{x^2}$ (with $x^2y^2 = v^2$, $xy = v$),\n$$\\frac{dv}{dx} - y = x \\cdot \\frac{v^2 - v + 1}{x^2} = \\frac{v^2 - v + 1}{x} = \\frac{(v^2 - v + 1)y}{v},$$\nwhere the last equality uses $y = \\dfrac{v}{x}$. Hence\n$$\\frac{dv}{dx} = y + \\frac{(v^2 - v + 1)y}{v} = \\frac{y\\,(v + v^2 - v + 1)}{v} = \\frac{y(v^2 + 1)}{v}.$$\nAgain using $y = \\dfrac{v}{x}$:\n$$\\frac{dv}{dx} = \\frac{v}{x} \\cdot \\frac{v^2 + 1}{v} = \\frac{v^2 + 1}{x}.$$\n\nStep 3 (separate and integrate).\n$$\\frac{dv}{v^2 + 1} = \\frac{dx}{x} \\implies \\tan^{-1} v = \\ln x + C, \\quad \\text{i.e.} \\quad \\tan^{-1}(xy) = \\ln x + C.$$\n\nStep 4 (use the initial condition $y(1) = 1$). At $x = 1$, $v = xy = 1$, so\n$$\\tan^{-1}(1) = \\ln 1 + C \\implies C = \\tan^{-1}(1) = \\frac{\\pi}{4}.$$\nTherefore\n$$\\tan^{-1}(xy) = \\ln x + \\tan^{-1}(1).$$\n\nStep 5 (evaluate at $x = e$). Since $\\ln e = 1$ and $y = y(e)$:\n$$\\tan^{-1}(e \\cdot y(e)) = 1 + \\tan^{-1}(1) = 1 + \\frac{\\pi}{4},$$\nso, taking tangent of both sides and using the addition formula with $\\tan\\frac{\\pi}{4} = 1$:\n$$e \\cdot y(e) = \\tan\\left(1 + \\frac{\\pi}{4}\\right) = \\frac{\\tan 1 + 1}{1 - \\tan 1 \\cdot 1} = \\frac{1 + \\tan(1)}{1 - \\tan(1)}.$$\nThis is option $(4)$ (with $1$ in radians).",
+   "commonMistakes": "Treating the given normal slope as if it were $dy/dx$ itself (forgetting both the minus sign and the reciprocal) ruins the substitution $v = xy$; a second slip is expanding $\\tan(1 + \\pi/4)$ as $\\tan 1 + 1$ instead of applying the tangent addition formula.",
+   "alternativeMethod": null,
+   "verification": "Consistency at the initial point: $dy/dx$ at $(1,1)$ from the derived equation is $\\frac{1-1+1}{1} = 1$, so the normal slope is $-1$, and the given formula $\\frac{x^2}{xy - x^2y^2 - 1} = \\frac{1}{1-1-1} = -1$ agrees; the final value $\\frac{1+\\tan 1}{1-\\tan 1} \\approx 3.41$ matches the printed answer option (4).",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2022 (2022-06-24 Evening), Q.19"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ22-0624-E-M-20",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:sets-relations-functions",
+  "type": "mcq_single",
+  "text": "Let $\\lambda^*$ be the largest value of $\\lambda$ for which the function $f_\\lambda(x) = 4\\lambda x^3 - 36\\lambda x^2 + 36x + 48$ is increasing for all $x \\in \\mathbb{R}$. Then $f_{\\lambda^*}(1) + f_{\\lambda^*}(-1)$ is equal to ______.",
+  "options": [
+   "$36$",
+   "$48$",
+   "$64$",
+   "$72$"
+  ],
+  "correctOptions": [
+   3
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2022,
+  "sourceDate": "2022-06-24 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 20,
+  "sourceReference": "JEE Main 2022 official paper — 2022-06-24 Evening shift, Q.20 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "A differentiable function is increasing on all of $\\mathbb{R}$ when its derivative is non-negative everywhere; for an upward quadratic this forces the discriminant to be $\\le 0$, which bounds $\\lambda$ and yields $\\lambda^* = 1/3$.",
+   "formulas": [
+    "$$f_\\lambda'(x) = 12\\lambda x^2 - 72\\lambda x + 36 = 12(\\lambda x^2 - 6\\lambda x + 3) \\ge 0 \\ \\ \\forall x \\in \\mathbb{R}$$",
+    "$$\\text{Discriminant} \\le 0 \\iff (-6\\lambda)^2 - 4(\\lambda)(3) \\le 0 \\iff 36\\lambda^2 - 12\\lambda \\le 0$$",
+    "$$0 \\le \\lambda \\le \\dfrac{1}{3} \\implies \\lambda^* = \\dfrac{1}{3}$$"
+   ],
+   "body": "Step 1 (derivative). Differentiate the given family:\n$$f_\\lambda(x) = 4\\lambda x^3 - 36\\lambda x^2 + 36x + 48 \\implies f'_\\lambda(x) = 12\\lambda x^2 - 72\\lambda x + 36 = 12(\\lambda x^2 - 6\\lambda x + 3).$$\nFor $f_\\lambda$ to be increasing on all of $\\mathbb{R}$ we need $f'_\\lambda(x) \\ge 0$ for every $x$.\n\nStep 2 (condition on $\\lambda$). If $\\lambda < 0$, the quadratic $\\lambda x^2 - 6\\lambda x + 3$ opens downward and becomes negative for large $|x|$ — not allowed. If $\\lambda = 0$, then $f' = 36 > 0$ — allowed. If $\\lambda > 0$, the upward quadratic is non-negative everywhere exactly when its discriminant is $\\le 0$:\n$$(-6\\lambda)^2 - 4 \\cdot \\lambda \\cdot 3 \\le 0 \\implies 36\\lambda^2 - 12\\lambda \\le 0 \\implies 12\\lambda(3\\lambda - 1) \\le 0 \\implies 0 \\le \\lambda \\le \\frac{1}{3}.$$\nHence $\\lambda \\in \\left[0, \\frac{1}{3}\\right]$ and the largest admissible value is\n$$\\lambda^* = \\frac{1}{3}.$$\n\nStep 3 (evaluate at $\\lambda^* = 1/3$).\n$$f_{\\lambda^*}(x) = \\frac{4}{3}x^3 - 12x^2 + 36x + 48.$$\nAt $x = 1$:\n$$f_{\\lambda^*}(1) = \\frac{4}{3} - 12 + 36 + 48 = \\frac{4}{3} + 72 = \\frac{220}{3} = 73\\tfrac{1}{3}.$$\nAt $x = -1$:\n$$f_{\\lambda^*}(-1) = -\\frac{4}{3} - 12 - 36 + 48 = -\\frac{4}{3} = -1\\tfrac{1}{3}.$$\n\nStep 4 (final sum).\n$$f_{\\lambda^*}(1) + f_{\\lambda^*}(-1) = \\frac{220}{3} - \\frac{4}{3} = \\frac{216}{3} = 72.$$\nSo $f_{\\lambda^*}(1) + f_{\\lambda^*}(-1) = 72$, which is option $(4)$.",
+   "commonMistakes": "Solving $36\\lambda^2 - 12\\lambda \\le 0$ incorrectly (getting $\\lambda \\ge 1/3$ or $\\lambda \\le 0$), or forgetting the endpoint $\\lambda = 0$; also arithmetic slips when substituting $\\lambda^* = 1/3$ into the two evaluations, since the $-12 - 36 + 48$ terms must cancel exactly at $x = -1$.",
+   "alternativeMethod": null,
+   "verification": "Check the derivative at $\\lambda^* = 1/3$: $f'(x) = 12\\left(\\frac{x^2}{3} - 2x + 3\\right) = 4(x^2 - 6x + 9) = 4(x-3)^2 \\ge 0$ for all $x$, confirming $f$ is increasing; and $\\frac{220}{3} - \\frac{4}{3} = 72$ matches the printed answer.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2022 (2022-06-24 Evening), Q.20"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ22-0624-E-M-21",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:matrices-determinants",
+  "type": "numerical",
+  "text": "Let $S = \\{z \\in \\mathbb{C} : |z - 3| \\le 1 \\text{ and } z(4 + 3i) + \\bar{z}(4 - 3i) \\le 24\\}$. If $\\alpha + i\\beta$ is the point in $S$ which is closest to $4i$, then $25(\\alpha + \\beta)$ is equal to ______.",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 80.0,
+  "numericalTolerance": 0,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2022,
+  "sourceDate": "2022-06-24 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 21,
+  "sourceReference": "JEE Main 2022 official paper — 2022-06-24 Evening shift, Q.21 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "For $z = x + iy$, $z(4+3i) + \\bar{z}(4-3i) = 2\\,\\mathrm{Re}(z(4+3i)) = 2(4x - 3y)$, so $S$ is the unit disk centred at $3 + 0i$ cut by the half-plane $4x - 3y \\le 12$; the closest point to $4i$ lies on the disk along the line joining the centre $(3, 0)$ to $(0, 4)$.",
+   "formulas": [
+    "$$|z - 3| \\le 1 \\iff (x - 3)^2 + y^2 \\le 1 \\quad (z = x + iy)$$",
+    "$$z(4 + 3i) + \\bar z(4 - 3i) = 2\\,\\mathrm{Re}\\left(z(4 + 3i)\\right) = 2(4x - 3y)$$",
+    "$$\\text{closest point of the disk} = \\text{centre} + \\dfrac{\\text{target} - \\text{centre}}{|\\text{target} - \\text{centre}|} \\cdot r$$"
+   ],
+   "body": "Step 1 (translate the conditions). Write $z = x + iy$. The modulus condition is the disk\n$$|z - 3| \\le 1 \\iff (x - 3)^2 + y^2 \\le 1,$$\ncentred at $O(3, 0)$ with radius $1$. For the second condition, expand both products:\n$$z(4 + 3i) = (4x - 3y) + i(3x + 4y), \\qquad \\bar z(4 - 3i) = (4x - 3y) - i(3x + 4y).$$\nAdding them, the imaginary parts cancel:\n$$z(4 + 3i) + \\bar z(4 - 3i) = 2(4x - 3y) \\le 24 \\iff 4x - 3y \\le 12.$$\nSo $S$ is the part of the disk on the side $4x - 3y \\le 12$ of that line.\n\nStep 2 (closest point to $4i$). The target is the point $(0, 4)$. The vector from the centre $(3, 0)$ to $(0, 4)$ is $(-3, 4)$, which has length $5$; its direction makes an angle $\\theta$ with $\\tan\\theta = \\dfrac{4}{3}$, so $\\cos\\theta = \\dfrac{3}{5}$, $\\sin\\theta = \\dfrac{4}{5}$. The closest point of the full disk is therefore one radius along this direction:\n$$P = (3 - \\cos\\theta, \\sin\\theta) = \\left(3 - \\frac{3}{5}, \\frac{4}{5}\\right) = \\left(\\frac{12}{5}, \\frac{4}{5}\\right).$$\n\nStep 3 (check the half-plane). At $P$:\n$$4 \\cdot \\frac{12}{5} - 3 \\cdot \\frac{4}{5} = \\frac{48 - 12}{5} = \\frac{36}{5} = 7.2 \\le 12,$$\nso $P \\in S$; since $P$ is the closest point of the whole disk, it is also the closest point of $S$.\n\nStep 4 (compute the answer). Here $\\alpha + i\\beta = \\dfrac{12}{5} + \\dfrac{4}{5}i$, i.e. $\\alpha = \\dfrac{12}{5}$, $\\beta = \\dfrac{4}{5}$:\n$$25(\\alpha + \\beta) = 25\\left(\\frac{12}{5} + \\frac{4}{5}\\right) = 25 \\cdot \\frac{16}{5} = 5 \\times 16 = 80.$$",
+   "commonMistakes": "Expanding $z(4+3i) + \\bar z(4-3i)$ incorrectly (the sum is purely real, $2(4x - 3y)$, not $8x$ or $8x - 6y$), and picking the closest point to $4i$ as $(3, 4)$ or forgetting to verify it lies in the half-plane part of $S$.",
+   "alternativeMethod": null,
+   "verification": "Distance check: $|P - 4i| = \\left|\\frac{12}{5} + i\\left(\\frac{4}{5} - 4\\right)\\right| = \\sqrt{\\frac{144}{25} + \\frac{256}{25}} = \\sqrt{16} = 4 = |(0,4) - (3,0)| - 1 = 5 - 1$, the expected minimum distance; and $25 \\cdot \\frac{16}{5} = 80$ matches the printed answer.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2022 (2022-06-24 Evening), Q.21"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ22-0624-E-M-22",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:matrices-determinants",
+  "type": "numerical",
+  "text": "Let $S = \\left\\{\\begin{pmatrix} -1 & a \\\\ 0 & b \\end{pmatrix} : a, b \\in \\{1, 2, 3, \\ldots, 100\\}\\right\\}$ and let $T_n = \\{A \\in S : A^{n(n+1)} = I\\}$. Then the number of elements in $\\displaystyle\\bigcap_{n=1}^{100} T_n$ is ______.",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 100.0,
+  "numericalTolerance": 0,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2022,
+  "sourceDate": "2022-06-24 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 22,
+  "sourceReference": "JEE Main 2022 official paper — 2022-06-24 Evening shift, Q.22 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Powers of an upper-triangular $2 \\times 2$ matrix: $A^n$ keeps diagonal entries $(-1)^n$ and $b^n$, and for $A^n = I$ we need $b^n = 1$ with the off-diagonal term vanishing; since $n(n+1)$ is always even, $b = 1$ makes every $A^{n(n+1)} = I$.",
+   "formulas": [
+    "$$A^2 = \\begin{pmatrix} -1 & a \\\\ 0 & b \\end{pmatrix}^2 = \\begin{pmatrix} 1 & a(b - 1) \\\\ 0 & b^2 \\end{pmatrix}$$",
+    "$$A^{2k} = \\begin{pmatrix} 1 & a(b-1)(1 + b^2 + \\cdots + b^{2k-2}) \\\\ 0 & b^{2k} \\end{pmatrix}$$",
+    "$$n(n+1) \\text{ is even for every } n \\ge 1$$"
+   ],
+   "body": "Step 1 (powers of $A$). For $A = \\begin{pmatrix} -1 & a \\\\ 0 & b \\end{pmatrix}$, multiplying out,\n$$A^2 = \\begin{pmatrix} 1 & -a + ab \\\\ 0 & b^2 \\end{pmatrix} = \\begin{pmatrix} 1 & a(b - 1) \\\\ 0 & b^2 \\end{pmatrix},$$\nand in general, for even powers,\n$$A^{2k} = \\begin{pmatrix} 1 & a(b-1)(1 + b^2 + b^4 + \\cdots + b^{2k-2}) \\\\ 0 & b^{2k} \\end{pmatrix}.$$\n\nStep 2 (when is $A^{n(n+1)} = I$?). Since $b$ is a positive integer ($b \\in \\{1, \\ldots, 100\\}$), the condition $b^{n(n+1)} = 1$ forces $b = 1$. With $b = 1$ the factor $(b - 1)$ kills the off-diagonal entry, so\n$$A^{2k} = \\begin{pmatrix} 1 & 0 \\\\ 0 & 1 \\end{pmatrix} = I \\quad \\text{for every } a \\in \\{1, \\ldots, 100\\},$$\nwhile for $b \\ne 1$ we have $b^{n(n+1)} \\ge 2^{2} \\ne 1$, so $A^{n(n+1)} \\ne I$.\n\nStep 3 (use that $n(n+1)$ is even). A product of two consecutive integers is always even, so the exponent $n(n+1)$ is even for every $n = 1, 2, \\ldots, 100$. Consequently, for every $n$,\n$$T_n = \\{A \\in S : b = 1,\\ a \\in \\{1, 2, \\ldots, 100\\}\\},$$\nthe same set of $100$ matrices (one for each choice of $a$) for all $n$.\n\nStep 4 (intersection). Since all the $T_n$ are identical,\n$$\\left|\\bigcap_{n=1}^{100} T_n\\right| = |T_1| = 100.$$",
+   "commonMistakes": "Reading the matrix as $\\begin{pmatrix} 1 & a \\\\ 0 & b \\end{pmatrix}$ (missing the $-1$ entry): with $+1$ on the diagonal no matrix with $a \\ge 1$ satisfies $A^{n(n+1)} = I$; also forgetting that $b$ must be a positive integer, which is what rules out $b = -1$.",
+   "alternativeMethod": null,
+   "verification": "Quick check with $a = 5$, $b = 1$: $A = \\begin{pmatrix} -1 & 5 \\\\ 0 & 1 \\end{pmatrix}$ gives $A^2 = \\begin{pmatrix} 1 & -5 + 5 \\\\ 0 & 1 \\end{pmatrix} = I$, so $A^{n(n+1)} = I$ for every even exponent; there are exactly $100$ such matrices (one per $a$), matching the printed answer.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2022 (2022-06-24 Evening), Q.22"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ22-0624-E-M-23",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:trigonometry",
+  "type": "numerical",
+  "text": "The number of 7-digit numbers which are multiples of 11 and are formed using all the digits 1, 2, 3, 4, 5, 7 and 9 is _____.",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 576.0,
+  "numericalTolerance": 0,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2022,
+  "sourceDate": "2022-06-24 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 23,
+  "sourceReference": "JEE Main 2022 official paper — 2022-06-24 Evening shift, Q.23 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Divisibility rule for 11: a number is divisible by 11 iff (sum of digits in odd positions) $-$ (sum of digits in even positions) is a multiple of 11. With digit sum 31, the only feasible split is $\\{21, 10\\}$ between the four odd and three even positions, giving four valid digit-splits.",
+   "formulas": [
+    "$$S_{\\text{odd}} - S_{\\text{even}} \\equiv 0 \\pmod{11}$$",
+    "$$S_{\\text{odd}} + S_{\\text{even}} = 1 + 2 + 3 + 4 + 5 + 7 + 9 = 31$$",
+    "$$\\text{count} = (\\text{number of splits}) \\times 4! \\times 3!$$"
+   ],
+   "body": "Step 1 (divisibility rule). For a 7-digit number, positions 1, 3, 5, 7 are “odd” positions (four of them) and positions 2, 4, 6 are “even” positions (three of them). Divisibility by 11 requires\n$$S_{\\text{odd}} - S_{\\text{even}} \\equiv 0 \\pmod{11}.$$\nThe total digit sum is\n$$S_{\\text{odd}} + S_{\\text{even}} = 1 + 2 + 3 + 4 + 5 + 7 + 9 = 31.$$\n\nStep 2 (feasible differences). Since 31 is odd, $S_{\\text{odd}} = S_{\\text{even}}$ (difference 0) is impossible. A difference of $\\pm 22$ would need $S_{\\text{odd}} = \\frac{31 \\pm 22}{2} = 26.5$ or $4.5$, not an integer — impossible. Hence the difference must be $\\pm 11$:\n$$\\{S_{\\text{odd}}, S_{\\text{even}}\\} = \\{21, 10\\}.$$\n\nStep 3 (list the splits). Either the three even-position digits sum to 10 (complement four odd digits sum to 21), or the four odd-position digits sum to 10 (complement three even digits sum to 21). The 3-element subsets of $\\{1,2,3,4,5,7,9\\}$ with sum 10 are\n$$\\{1, 2, 7\\}, \\quad \\{2, 3, 5\\}, \\quad \\{1, 4, 5\\},$$\nand the only 4-element subset with sum 10 is $\\{1, 2, 3, 4\\}$ (its complement $\\{5, 7, 9\\}$ sums to 21). Thus the four valid splits are:\n- even positions $\\{5, 7, 9\\}$, odd positions $\\{1, 2, 3, 4\\}$ (difference $10 - 21 = -11$);\n- even positions $\\{1, 2, 7\\}$, odd positions $\\{3, 4, 5, 9\\}$;\n- even positions $\\{2, 3, 5\\}$, odd positions $\\{1, 4, 7, 9\\}$;\n- even positions $\\{1, 4, 5\\}$, odd positions $\\{2, 3, 7, 9\\}$.\n\nStep 4 (count arrangements). For each split, the 4 odd-position digits can be permuted in $4!$ ways and the 3 even-position digits in $3!$ ways, so each split contributes $4! \\times 3!$ numbers. Therefore\n$$\\text{total} = 4 \\times 4! \\times 3! = 4 \\times 24 \\times 6 = 576.$$",
+   "commonMistakes": "Forgetting that the digit sum 31 is odd (so a zero difference is impossible) and counting only the splits where the even positions sum to 10, thereby missing the split $\\{1,2,3,4\\}$ in the odd positions and getting $3 \\times 4! \\times 3! = 432$.",
+   "alternativeMethod": null,
+   "verification": "Sample check: with odd positions $\\{2,3,7,9\\}$ (sum 21) and even positions $\\{1,4,5\\}$ (sum 10), the number $2134759$ has $2-1+3-4+7-5+9 = 11$, divisible by 11; and $4 \\times 4! \\times 3! = 4 \\times 144 = 576$ matches the printed answer.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2022 (2022-06-24 Evening), Q.23"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ22-0624-E-M-24",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:sets-relations-functions",
+  "type": "numerical",
+  "text": "The sum of all the elements of the set $\\{\\alpha \\in \\{1, 2, \\ldots, 100\\} : \\mathrm{HCF}(\\alpha, 24) = 1\\}$ is ______.",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 1633.0,
+  "numericalTolerance": 0,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2022,
+  "sourceDate": "2022-06-24 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 24,
+  "sourceReference": "JEE Main 2022 official paper — 2022-06-24 Evening shift, Q.24 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Coprimality with 24 $= 2^3 \\cdot 3$ is periodic with period 24 ($\\varphi(24) = 8$ residues): in each block of 24 consecutive integers there are exactly 8 numbers coprime to 24, obtained by adding $24m$ to the residues $1, 5, 7, 11, 13, 17, 19, 23$.",
+   "formulas": [
+    "$$\\mathrm{HCF}(\\alpha, 24) = 1 \\iff \\alpha \\text{ is divisible by neither } 2 \\text{ nor } 3$$",
+    "$$\\text{sum in block } [24m+1, 24m+24] = 8 \\cdot 24m + 96$$",
+    "$$96 + 288 + 480 + 672 + 97 = 1633$$"
+   ],
+   "body": "Step 1 (residues coprime to 24). Since $24 = 2^3 \\cdot 3$, an integer $\\alpha$ has $\\mathrm{HCF}(\\alpha, 24) = 1$ exactly when it is divisible by neither 2 nor 3. Up to 24 these are\n$$1, 5, 7, 11, 13, 17, 19, 23$$\n— eight numbers ($\\varphi(24) = 8$), with sum\n$$1 + 5 + 7 + 11 + 13 + 17 + 19 + 23 = 96.$$\n\nStep 2 (periodicity). Coprimality with 24 repeats every 24 integers: in the block $[24m + 1,\\ 24m + 24]$ the numbers coprime to 24 are $24m + r$ for the same eight residues $r$, so their sum is\n$$8 \\times 24m + 96.$$\nThe blocks covering $1$ to $96$ are $[1, 24]$, $[25, 48]$, $[49, 72]$, $[73, 96]$ (four blocks, $m = 0, 1, 2, 3$), giving block sums\n$$96, \\qquad 24 \\times 8 + 96 = 288, \\qquad 48 \\times 8 + 96 = 480, \\qquad 72 \\times 8 + 96 = 672.$$\n\nStep 3 (the tail up to 100). Of $97, 98, 99, 100$, only $97$ is coprime to 24 ($98$ is even, $99$ is divisible by 3, $100$ is even).\n\nStep 4 (total).\n$$96 + 288 + 480 + 672 + 97 = 1633.$$",
+   "commonMistakes": "Missing the lone number 97 after the fourth block, or counting only 100/24 $\\approx 4$ blocks and forgetting that the residues are 8 in each block; also including 25 or 49-type numbers by confusing “not divisible by 2” with “odd” alone.",
+   "alternativeMethod": null,
+   "verification": "Block-sum check: $96 + 288 + 480 + 672 = 1536$, plus $97$ gives $1536 + 97 = 1633$, matching the printed answer.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2022 (2022-06-24 Evening), Q.24"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ22-0624-E-M-25",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:matrices-determinants",
+  "type": "numerical",
+  "text": "The remainder on dividing $1 + 3 + 3^2 + 3^3 + \\ldots + 3^{2021}$ by $50$ is ______.",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 4.0,
+  "numericalTolerance": 0,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2022,
+  "sourceDate": "2022-06-24 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 25,
+  "sourceReference": "JEE Main 2022 official paper — 2022-06-24 Evening shift, Q.25 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Sum the geometric series $\\dfrac{3^{2022} - 1}{2}$, write $3^{2022} = 9^{1011} = (10 - 1)^{1011}$, and expand binomially: every term from $10^2$ upward is a multiple of 100, so the whole sum is a multiple of 50 plus a fixed remainder.",
+   "formulas": [
+    "$$1 + 3 + 3^2 + \\cdots + 3^{2021} = \\dfrac{3^{2022} - 1}{3 - 1} = \\dfrac{3^{2022} - 1}{2}$$",
+    "$$3^{2022} = 9^{1011} = (10 - 1)^{1011}$$",
+    "$$(10 - 1)^{1011} = -1 + \\binom{1011}{1}10 - \\binom{1011}{2}10^2 + \\cdots = 100k_1 + 10110 - 1$$"
+   ],
+   "body": "Step 1 (geometric sum). The series has 2022 terms with ratio 3:\n$$1 + 3 + 3^2 + \\cdots + 3^{2021} = \\frac{3^{2022} - 1}{3 - 1} = \\frac{3^{2022} - 1}{2}.$$ \nStep 2 (rewrite the power of 3). Since $3^{2022} = 9^{1011} = (10 - 1)^{1011}$, expand by the binomial theorem:\n$$(10 - 1)^{1011} = \\sum_{j=0}^{1011} \\binom{1011}{j} 10^{\\,1011-j} (-1)^{j}.$$\nThe $j = 1011$ term is $(-1)^{1011} = -1$; the $j = 1010$ term is $\\binom{1011}{1} \\cdot 10 \\cdot (-1)^{1010} = 1011 \\times 10 = 10110$; every other term contains $10^2 = 100$ or higher. Hence\n$$(10 - 1)^{1011} = 100k_1 + 10110 - 1$$\nfor some integer $k_1$.\n\nStep 3 (divide by 2). \n$$\\frac{3^{2022} - 1}{2} = \\frac{\\{100k_1 + 10110 - 1\\} - 1}{2} = \\frac{100k_1 + 10108}{2} = 50k_1 + 5054.$$\n\nStep 4 (reduce mod 50). Since $5054 = 50 \\times 101 + 4$, \n$$1 + 3 + 3^2 + \\cdots + 3^{2021} = 50(k_1 + 101) + 4,$$\nwhich is of the form $50k + 4$. Therefore the remainder on division by 50 is $4$.",
+   "commonMistakes": "Forgetting the $-1$ in the numerator of the geometric sum (using $3^{2022}/2$), and dropping one of the two “$-1$” terms when combining $(10-1)^{1011} - 1$; also mixing up $10110 - 1 - 1 = 10108$ and halving it incorrectly.",
+   "alternativeMethod": null,
+   "verification": "Check the arithmetic: $10110 - 1 - 1 = 10108$, $(100k_1 + 10108)/2 = 50k_1 + 5054$, and $5054 = 50 \\times 101 + 4$ leaves remainder 4 on division by 50, matching the printed answer.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2022 (2022-06-24 Evening), Q.25"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ22-0624-E-M-26",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:conic-sections",
+  "type": "numerical",
+  "text": "The area (in sq. units) of the region enclosed between the parabola $y^2 = 2x$ and the line $x + y = 4$ is ______.",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 18.0,
+  "numericalTolerance": 0,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2022,
+  "sourceDate": "2022-06-24 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 26,
+  "sourceReference": "JEE Main 2022 official paper — 2022-06-24 Evening shift, Q.26 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "For the region between the line $x = 4 - y$ and the parabola $x = y^2/2$, integrate with respect to $y$: area $= \\displaystyle\\int_{y_1}^{y_2}\\left[(4 - y) - \\frac{y^2}{2}\\right] dy$, where $y_1, y_2$ are the ordinates of the intersection points.",
+   "formulas": [
+    "$$y^2 = 2x \\iff x = \\dfrac{y^2}{2}, \\qquad x + y = 4 \\iff x = 4 - y$$",
+    "$$y^2 + 2y - 8 = 0 \\implies (y + 4)(y - 2) = 0 \\implies y = -4, 2$$",
+    "$$\\text{Area} = \\displaystyle\\int_{-4}^{2}\\left(4 - y - \\frac{y^2}{2}\\right) dy = \\left[4y - \\frac{y^2}{2} - \\frac{y^3}{6}\\right]_{-4}^{2}$$"
+   ],
+   "body": "Step 1 (intersection points). Substitute $x = 4 - y$ from the line into $y^2 = 2x$:\n$$y^2 = 2(4 - y) \\implies y^2 + 2y - 8 = 0 \\implies (y + 4)(y - 2) = 0,$$\nso $y = 2$ and $y = -4$. The corresponding points are $(2, 2)$ (from $x = 4 - 2$) and $(8, -4)$ (from $x = 4 + 4$).\n\nStep 2 (set up the integral in $y$). For $-4 \\le y \\le 2$ the line lies to the right of the parabola, since\n$$4 - y \\ge \\frac{y^2}{2} \\iff y^2 + 2y - 8 \\le 0 \\iff -4 \\le y \\le 2.$$\nSo the enclosed area is\n$$\\text{Area} = \\int_{-4}^{2}\\left[(4 - y) - \\frac{y^2}{2}\\right] dy = \\int_{-4}^{2}\\left(4 - y - \\frac{y^2}{2}\\right) dy.$$\n\nStep 3 (antiderivative). \n$$\\int\\left(4 - y - \\frac{y^2}{2}\\right) dy = 4y - \\frac{y^2}{2} - \\frac{y^3}{6}.$$\n\nStep 4 (evaluate). At the upper limit $y = 2$:\n$$4(2) - \\frac{2^2}{2} - \\frac{2^3}{6} = 8 - 2 - \\frac{4}{3} = \\frac{14}{3}.$$\nAt the lower limit $y = -4$:\n$$4(-4) - \\frac{(-4)^2}{2} - \\frac{(-4)^3}{6} = -16 - 8 + \\frac{32}{3} = -\\frac{40}{3}.$$\nTherefore\n$$\\text{Area} = \\frac{14}{3} - \\left(-\\frac{40}{3}\\right) = \\frac{54}{3} = 18.$$\nThe area of the enclosed region is $18$ square units.",
+   "commonMistakes": "Integrating in $x$ and forgetting to split at $x = 2$ (the parabola's left/right branches swap), or evaluating the antiderivative at $-4$ with sign errors on $(-4)^2$ and $(-4)^3$.",
+   "alternativeMethod": null,
+   "verification": "Recompute the endpoints: at $y = 2$: $8 - 2 - 8/6 = 14/3$; at $y = -4$: $-16 - 8 + 64/6 = -40/3$; difference $54/3 = 18$, matching the printed answer.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2022 (2022-06-24 Evening), Q.26"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ22-0624-E-M-27",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:circles",
+  "type": "numerical",
+  "text": "Let a circle $C : (x - h)^2 + (y - k)^2 = r^2$, $k > 0$, touch the x-axis at $(1, 0)$. If the line $x + y = 0$ intersects the circle $C$ at $P$ and $Q$ such that the length of the chord $PQ$ is $2$, then the value of $h + k + r$ is equal to ____.",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 7.0,
+  "numericalTolerance": 0,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2022,
+  "sourceDate": "2022-06-24 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 27,
+  "sourceReference": "JEE Main 2022 official paper — 2022-06-24 Evening shift, Q.27 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "A circle touching the x-axis at $(1, 0)$ has centre $(1, k)$ with $r = k$. For a chord cut by a line, the perpendicular from the centre to the line (to midpoint $M$) satisfies $OM^2 = r^2 - (\\text{half chord})^2$, with $OM$ equal to the point-line distance $\\frac{|1 + r|}{\\sqrt{2}}$ for the line $x + y = 0$.",
+   "formulas": [
+    "$$\\text{circle touches x-axis at } (1, 0) \\implies \\text{centre} = (1, r), \\ h = 1, \\ k = r$$",
+    "$$d\\left(O, x + y = 0\\right) = \\dfrac{|1 + r|}{\\sqrt{1^2 + 1^2}} = \\dfrac{1 + r}{\\sqrt{2}}$$",
+    "$$OM^2 = OP^2 - PM^2 = r^2 - 1^2 \\quad (PQ = 2 \\implies PM = 1)$$"
+   ],
+   "body": "Step 1 (locate the centre). The circle touches the x-axis at $(1, 0)$ and $k > 0$, so the centre is directly above the tangency point: $O = (1, k)$ with radius $r = k$, i.e. $h = 1$ and $k = r$.\n\nStep 2 (chord geometry). The line $x + y = 0$ cuts the circle at $P$ and $Q$ with $PQ = 2$. If $M$ is the midpoint of the chord, $OM \\perp PQ$ and $PM = \\dfrac{PQ}{2} = 1$. In the right triangle $OMP$ (hypotenuse $OP = r$):\n$$OM^2 = OP^2 - PM^2 = r^2 - 1.$$\n\nStep 3 (compute $OM$ from the line). $OM$ is the distance from $O(1, r)$ to the line $x + y = 0$:\n$$OM = \\frac{|1 + r|}{\\sqrt{1^2 + 1^2}} = \\frac{1 + r}{\\sqrt{2}} \\quad (\\text{since } r > 0),$$\nso\n$$\\left(\\frac{1 + r}{\\sqrt{2}}\\right)^2 = \\frac{(1 + r)^2}{2} = r^2 - 1.$$\n\nStep 4 (solve for $r$). \n$$(1 + r)^2 = 2r^2 - 2 \\implies 1 + 2r + r^2 = 2r^2 - 2 \\implies r^2 - 2r - 3 = 0.$$\nFactorising:\n$$(r - 3)(r + 1) = 0 \\implies r = 3 \\ (r > 0).$$\n\nStep 5 (read off $h, k, r$). With $r = 3$: $k = r = 3$, $h = 1$, and the circle is\n$$(x - 1)^2 + (y - 3)^2 = 9.$$\nTherefore\n$$h + k + r = 1 + 3 + 3 = 7.$$",
+   "commonMistakes": "Taking the distance to the line as $\\frac{1 + r}{2}$ (forgetting $\\sqrt{2}$) which gives a wrong quadratic, or using $OM^2 = r^2 + 1$ instead of $r^2 - 1$; also forgetting that touching the x-axis forces $k = r$ and $h = 1$.",
+   "alternativeMethod": null,
+   "verification": "Check: with $r = 3$, $OM = \\frac{1 + 3}{\\sqrt{2}} = 2\\sqrt{2}$, so $OM^2 = 8 = r^2 - 1 = 9 - 1$ and the half-chord $= \\sqrt{9 - 8} = 1$, i.e. chord $PQ = 2$ as required; $1 + 3 + 3 = 7$ matches the printed answer.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2022 (2022-06-24 Evening), Q.27"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ22-0624-E-M-28",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:probability",
+  "type": "numerical",
+  "text": "In an examination, there are 10 true-false type questions. Out of 10, a student can guess the answer of 4 questions correctly with probability $\\dfrac{3}{4}$ and the remaining 6 questions correctly with probability $\\dfrac{1}{4}$. If the probability that the student guesses the answers of exactly 8 questions correctly out of 10 is $\\dfrac{27k}{4^{10}}$, then $k$ is equal to ____.",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 479.0,
+  "numericalTolerance": 0,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2022,
+  "sourceDate": "2022-06-24 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 28,
+  "sourceReference": "JEE Main 2022 official paper — 2022-06-24 Evening shift, Q.28 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Exactly 8 correct out of 10 means exactly 2 wrong. Split the wrong guesses by section (4 questions with $p = 3/4$ correct, 6 with $p = 1/4$ correct) into three cases, multiply binomial counts with the section-wise success probabilities, and simplify over the common denominator $4^{10}$.",
+   "formulas": [
+    "$$P(\\text{exactly 2 wrong}) = P(\\text{both wrong in 1st}) + P(\\text{both wrong in 2nd}) + P(\\text{one wrong in each})$$",
+    "$${}^nC_r\\, p^r (1 - p)^{n - r}$$",
+    "$$\\dfrac{54 + 10935 + 1944}{4^{10}} = \\dfrac{12933}{4^{10}} = \\dfrac{27 \\times 479}{4^{10}}$$"
+   ],
+   "body": "Step 1 (set up the cases). Guessing exactly 8 correct out of 10 means exactly 2 wrong. The 2 wrong answers can fall in three ways:\n(i) both among the 4 questions whose success probability is $\\frac{3}{4}$;\n(ii) both among the 6 questions whose success probability is $\\frac{1}{4}$;\n(iii) one in each group.\n\nStep 2 (case (i): both wrong from the first group). Choose the 2 wrong out of 4, keep the other 2 of the group correct, and get all 6 of the second group right:\n$${}^4C_2\\left(\\frac{3}{4}\\right)^2\\left(\\frac{1}{4}\\right)^2 \\times \\left(\\frac{1}{4}\\right)^6 = \\frac{6 \\times 9}{4^{10}} = \\frac{54}{4^{10}}.$$\n\nStep 3 (case (ii): both wrong from the second group). All 4 of the first group correct, and 4 of the 6 right (2 wrong, chosen with ${}^6C_2$):\n$$\\left(\\frac{3}{4}\\right)^4 \\times {}^6C_2\\left(\\frac{1}{4}\\right)^4\\left(\\frac{3}{4}\\right)^2 = \\frac{15 \\times 3^6}{4^{10}} = \\frac{15 \\times 729}{4^{10}} = \\frac{10935}{4^{10}}.$$\n\nStep 4 (case (iii): one wrong in each group). One wrong in the first group and one wrong in the second:\n$${}^4C_1\\left(\\frac{3}{4}\\right)^3\\left(\\frac{1}{4}\\right) \\times {}^6C_1\\left(\\frac{1}{4}\\right)^5\\left(\\frac{3}{4}\\right) = \\frac{24 \\times 3^4}{4^{10}} = \\frac{24 \\times 81}{4^{10}} = \\frac{1944}{4^{10}}.$$\n\nStep 5 (total). \n$$P = \\frac{54 + 10935 + 1944}{4^{10}} = \\frac{12933}{4^{10}}.$$\nFactor out $27 = 3^3$:\n$$12933 = 27 \\times 479 \\quad \\text{and} \\quad 54 = 27 \\times 2, \\quad 10935 = 27 \\times 405 = 27 \\times (27 \\times 15), \\quad 1944 = 27 \\times 72,$$\nso\n$$P = \\frac{27\\,[\\,2 + 27 \\times 15 + 72\\,]}{4^{10}} = \\frac{27 \\times 479}{4^{10}}.$$\nComparing with $\\dfrac{27k}{4^{10}}$ gives $k = 479$.",
+   "commonMistakes": "Swapping the success/failure probabilities inside the second group: for the 6 questions with $p = 1/4$, a WRONG answer has probability $3/4$ (not $1/4$); using $C(6,2)(1/4)^2(3/4)^4$ there is the classic slip and yields a wrong $k$.",
+   "alternativeMethod": null,
+   "verification": "Numerically $P = \\frac{12933}{1048576} \\approx 0.01234$ (a valid probability); checking the middle term: $15 \\times 729 = 10935$ and $27 \\times 479 = 12933 = 54 + 10935 + 1944$, so $k = 479$ matches the printed answer.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2022 (2022-06-24 Evening), Q.28"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ22-0624-E-M-29",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:integral-calculus",
+  "type": "numerical",
+  "text": "Let the hyperbola $H: \\dfrac{x^2}{a^2} - \\dfrac{y^2}{1} = 1$, $a > 0$, and the ellipse $E: 3x^2 + 4y^2 = 12$ be such that the length of the latus rectum of $H$ is equal to the length of the latus rectum of $E$. If $e_H$ and $e_E$ are the eccentricities of $H$ and $E$ respectively, then the value of $12(e_H^2 + e_E^2)$ is equal to ________.",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 42.0,
+  "numericalTolerance": 0,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2022,
+  "sourceDate": "2022-06-24 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 29,
+  "sourceReference": "JEE Main 2022 official paper — 2022-06-24 Evening shift, Q.29 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Latus rectum of a hyperbola $x^2/a^2 - y^2/b^2 = 1$ is $2b^2/a$, and of an ellipse $x^2/a^2 + y^2/b^2 = 1$ is $2b^2/a$; eccentricities are $e_H^2 = 1 + b^2/a^2$ and $e_E^2 = 1 - b^2/a^2$.",
+   "formulas": [
+    "$$\\text{LR}_{\\text{hyperbola}} = \\dfrac{2b^2}{a}$$",
+    "$$\\text{LR}_{\\text{ellipse}} = \\dfrac{2b^2}{a}$$",
+    "$$e_H^2 = 1 + \\dfrac{b^2}{a^2}, \\qquad e_E^2 = 1 - \\dfrac{b^2}{a^2}$$"
+   ],
+   "body": "For the ellipse $E: 3x^2 + 4y^2 = 12$, divide by 12 to get $\\dfrac{x^2}{4} + \\dfrac{y^2}{3} = 1$, so $a_E^2 = 4$ ($a_E = 2$) and $b_E^2 = 3$.\n\nLength of latus rectum of $E$:\n$$\\text{LR}_E = \\frac{2b_E^2}{a_E} = \\frac{2 \\times 3}{2} = 3$$\n\nFor the hyperbola $H: \\dfrac{x^2}{a^2} - \\dfrac{y^2}{1} = 1$, we have $b^2 = 1$, so its latus rectum is\n$$\\text{LR}_H = \\frac{2b^2}{a} = \\frac{2 \\times 1}{a} = \\frac{2}{a}$$\n\nSince the two latus recta are equal:\n$$\\frac{2}{a} = 3 \\implies a = \\frac{2}{3}$$\n\nEccentricity of the hyperbola:\n$$e_H^2 = 1 + \\frac{b^2}{a^2} = 1 + \\frac{1}{(2/3)^2} = 1 + \\frac{9}{4} = \\frac{13}{4}$$\n\nEccentricity of the ellipse:\n$$e_E^2 = 1 - \\frac{b_E^2}{a_E^2} = 1 - \\frac{3}{4} = \\frac{1}{4}$$\n\nTherefore,\n$$12(e_H^2 + e_E^2) = 12\\left(\\frac{13}{4} + \\frac{1}{4}\\right) = 12 \\times \\frac{14}{4} = 12 \\times \\frac{7}{2} = 42$$\n\nHence the value of $12(e_H^2 + e_E^2)$ is $42$.",
+   "commonMistakes": "Using $2b^2/a$ with the wrong $a$ (confusing $a^2$ with $a$), or using the ellipse eccentricity formula $1 + b^2/a^2$ instead of $1 - b^2/a^2$ for the ellipse; also, forgetting that the hyperbola's $b^2 = 1$ here.",
+   "alternativeMethod": null,
+   "verification": "Check: $12\\left(\\frac{13}{4} + \\frac{1}{4}\\right) = 12 \\cdot \\frac{7}{2} = 42$, which matches the printed answer.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2022 (2022-06-24 Evening), Q.29"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ22-0624-E-M-30",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:conic-sections",
+  "type": "numerical",
+  "text": "Let $P_1$ be a parabola with vertex $(3, 2)$ and focus $(4, 4)$ and $P_2$ be its mirror image with respect to the line $x + 2y = 6$. Then the directrix of $P_2$ is $x + 2y = $ _______.",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 10.0,
+  "numericalTolerance": 0,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2022,
+  "sourceDate": "2022-06-24 14:30",
+  "sourceShift": "Evening",
+  "sourceQuestionNumber": 30,
+  "sourceReference": "JEE Main 2022 official paper — 2022-06-24 Evening shift, Q.30 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "For a parabola, the vertex is the midpoint of the focus and the point where the directrix meets the axis; reflection of a figure maps the directrix of $P_1$ to the directrix of $P_2$.",
+   "formulas": [
+    "$$A = 2V - F \\quad (\\text{directrix-axis point from vertex } V \\text{ and focus } F)$$",
+    "$$\\dfrac{x_2 - x_1}{a} = \\dfrac{y_2 - y_1}{b} = \\dfrac{-2(ax_1 + by_1 + c)}{a^2 + b^2} \\quad (\\text{image in line } ax + by + c = 0)$$"
+   ],
+   "body": "Focus of $P_1$ is $F = (4, 4)$ and vertex is $V = (3, 2)$. The axis of the parabola passes through $F$ and $V$, and the directrix meets the axis at the point $A$ which is the reflection of the focus in the vertex:\n$$A = 2V - F = (2 \\times 3 - 4,\\ 2 \\times 2 - 4) = (2, 0)$$\n\nNow find the image $B(x_2, y_2)$ of $A(2, 0)$ in the line $x + 2y - 6 = 0$ (here $a = 1$, $b = 2$, $c = -6$):\n$$\\frac{x_2 - 2}{1} = \\frac{y_2 - 0}{2} = \\frac{-2(1 \\cdot 2 + 2 \\cdot 0 - 6)}{1^2 + 2^2} = \\frac{-2(-4)}{5} = \\frac{8}{5}$$\n\nHence\n$$x_2 = 2 + \\frac{8}{5} = \\frac{18}{5}, \\qquad y_2 = 0 + 2 \\cdot \\frac{8}{5} = \\frac{16}{5}$$\n\nSo $B = \\left(\\dfrac{18}{5}, \\dfrac{16}{5}\\right)$ is the point where the directrix of the reflected parabola $P_2$ meets its axis. Since reflection preserves the direction of the directrix, the directrix of $P_2$ is of the form $x + 2y = \\lambda$. Substituting $B$:\n$$\\lambda = \\frac{18}{5} + 2 \\cdot \\frac{16}{5} = \\frac{18 + 32}{5} = \\frac{50}{5} = 10$$\n\nTherefore the directrix of $P_2$ is $x + 2y = 10$.",
+   "commonMistakes": "Taking the directrix-axis point as $2F - V$ instead of $2V - F$, or using $+2(ax_1 + by_1 + c)$ instead of $-2(ax_1 + by_1 + c)$ in the image formula, which lands the image point on the wrong side of the mirror line.",
+   "alternativeMethod": null,
+   "verification": "Directrix of $P_1$ is $x + 2y = 2$ (through $A = (2,0)$, perpendicular to axis); a line parallel to the mirror $x + 2y = 6$ reflects to $x + 2y = 2 \\times 6 - 2 = 10$ ✓, matching the printed answer.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2022 (2022-06-24 Evening), Q.30"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ22-0625-M-M-01",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:trigonometry",
+  "type": "mcq_single",
+  "text": "Let a circle $C$ touch the lines $L_1 : 4x - 3y + K_1 = 0$ and $L_2 : 4x - 3y + K_2 = 0$, $K_1, K_2 \\in \\mathbb{R}$. If a line passing through the centre of the circle $C$ intersects $L_1$ at $(-1, 2)$ and $L_2$ at $(3, -6)$, then the equation of the circle $C$ is :",
+  "options": [
+   "$(x - 1)^2 + (y - 2)^2 = 4$",
+   "$(x + 1)^2 + (y - 2)^2 = 4$",
+   "$(x - 1)^2 + (y + 2)^2 = 16$",
+   "$(x - 1)^2 + (y - 2)^2 = 16$"
+  ],
+  "correctOptions": [
+   2
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2022,
+  "sourceDate": "2022-06-25 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 1,
+  "sourceReference": "JEE Main 2022 official paper — 2022-06-25 Morning shift, Q.1 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "A circle tangent to two parallel lines has its centre on the midline between them, so any transversal through the centre is bisected by it; the distance between the parallel lines equals the diameter.",
+   "formulas": [
+    "$$d = \\dfrac{|K_1 - K_2|}{\\sqrt{a^2 + b^2}} \\quad (\\text{distance between } ax + by + K_1 = 0 \\text{ and } ax + by + K_2 = 0)$$",
+    "$$(x - h)^2 + (y - k)^2 = r^2 \\quad (\\text{circle with centre } (h, k))$$"
+   ],
+   "body": "Since $L_1$ and $L_2$ are parallel (both of the form $4x - 3y + K = 0$), the circle touching both has its centre exactly halfway between them. The given line through the centre meets $L_1$ at $A(-1, 2)$ and $L_2$ at $B(3, -6)$; because the centre lies on the midline, it is the midpoint of $AB$:\n$$\\text{Centre} = \\left(\\frac{-1 + 3}{2}, \\frac{2 + (-6)}{2}\\right) = (1, -2)$$\n\nFind the constants of the lines. Since $A(-1, 2) \\in L_1$:\n$$4(-1) - 3(2) + K_1 = 0 \\implies -4 - 6 + K_1 = 0 \\implies K_1 = 10$$\nSince $B(3, -6) \\in L_2$:\n$$4(3) - 3(-6) + K_2 = 0 \\implies 12 + 18 + K_2 = 0 \\implies K_2 = -30$$\n\nSo $L_1 : 4x - 3y + 10 = 0$ and $L_2 : 4x - 3y - 30 = 0$.\n\nDistance between the parallel lines:\n$$d = \\frac{|10 - (-30)|}{\\sqrt{4^2 + (-3)^2}} = \\frac{40}{5} = 8$$\n\nThis distance equals the diameter (the circle is sandwiched between the two tangents), so the radius is\n$$r = \\frac{8}{2} = 4$$\n\nHence the circle with centre $(1, -2)$ and radius $4$ is\n$$(x - 1)^2 + (y + 2)^2 = 16$$\n\nwhich is option (3).",
+   "commonMistakes": "Assuming the segment $AB$ itself is the diameter and computing radius $= \\frac{1}{2}|AB| = \\sqrt{20}$, instead of realizing that only the centre (midpoint of $AB$) is usable and the radius comes from the distance between the parallel tangent lines.",
+   "alternativeMethod": null,
+   "verification": "Check tangency: distance from $(1, -2)$ to $L_1: 4x - 3y + 10 = 0$ is $\\frac{|4 + 6 + 10|}{5} = 4$, and to $L_2: 4x - 3y - 30 = 0$ is $\\frac{|4 + 6 - 30|}{5} = 4 = r$ ✓.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2022 (2022-06-25 Morning), Q.1"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ22-0625-M-M-02",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:integral-calculus",
+  "type": "mcq_single",
+  "text": "The value of $\\displaystyle\\int_0^{\\pi} \\frac{(1 + e^{\\cos x})\\sin x}{\\left(2 + e^{\\cos x} + e^{-\\cos x}\\right)\\left(1 + \\cos^2 x\\right)}\\ dx$ is equal to :",
+  "options": [
+   "$\\dfrac{\\pi^2}{4}$",
+   "$\\dfrac{\\pi^2}{2}$",
+   "$\\dfrac{\\pi}{4}$",
+   "$\\dfrac{\\pi}{2}$"
+  ],
+  "correctOptions": [
+   2
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2022,
+  "sourceDate": "2022-06-25 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 2,
+  "sourceReference": "JEE Main 2022 official paper — 2022-06-25 Morning shift, Q.2 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Substitute $t = \\cos x$ (the limits $0 \\to \\pi$ become $1 \\to -1$, i.e. $-1 \\to 1$), then use the reflection property $\\int_{-1}^{1} f(t)\\,dt = \\int_{-1}^{1} f(-t)\\,dt$ so that adding the two forms cancels the exponential terms.",
+   "formulas": [
+    "$$\\int_{-a}^{a} f(t)\\,dt = \\int_{-a}^{a} f(-t)\\,dt$$",
+    "$$\\int \\frac{dt}{1 + t^2} = \\tan^{-1} t + C$$"
+   ],
+   "body": "Let\n$$I = \\int_0^{\\pi} \\frac{(1 + e^{\\cos x})\\sin x}{\\left(2 + e^{\\cos x} + e^{-\\cos x}\\right)\\left(1 + \\cos^2 x\\right)}\\ dx$$\n\nPut $t = \\cos x$, so that $-\\sin x\\,dx = dt$. When $x = 0$, $t = 1$; when $x = \\pi$, $t = -1$. The integral becomes\n$$I = \\int_{-1}^{1} \\frac{1 + e^t}{\\left(2 + e^t + e^{-t}\\right)\\left(1 + t^2\\right)}\\ dt \\quad \\ldots (i)$$\n\nApply the property $\\int_{-1}^{1} f(t)\\,dt = \\int_{-1}^{1} f(-t)\\,dt$ by replacing $t \\to -t$:\n$$I = \\int_{-1}^{1} \\frac{1 + e^{-t}}{\\left(2 + e^{-t} + e^{t}\\right)\\left(1 + t^2\\right)}\\ dt \\quad \\ldots (ii)$$\n\nAdding (i) and (ii): the numerator $(1 + e^t) + (1 + e^{-t}) = 2 + e^t + e^{-t}$, which exactly cancels the factor $2 + e^t + e^{-t}$ in the denominator:\n$$2I = \\int_{-1}^{1} \\frac{2 + e^t + e^{-t}}{\\left(2 + e^t + e^{-t}\\right)\\left(1 + t^2\\right)}\\ dt = \\int_{-1}^{1} \\frac{dt}{1 + t^2}$$\n\nIntegrating:\n$$2I = \\left[\\tan^{-1} t\\right]_{-1}^{1} = \\frac{\\pi}{4} - \\left(-\\frac{\\pi}{4}\\right) = \\frac{\\pi}{2}$$\n\nTherefore\n$$I = \\frac{\\pi}{4}$$\n\nHence option (3) is correct.",
+   "commonMistakes": "Dropping the minus sign in $dt = -\\sin x\\,dx$ (which just flips the limits and is easy to mishandle), or trying to find an antiderivative in closed form instead of using the $t \\to -t$ symmetry trick over $[-1, 1]$.",
+   "alternativeMethod": null,
+   "verification": "Sanity check at $t = 0$: adding the two integrands gives $\\frac{(1+1) + (1+1)}{(2+1+1)\\cdot 1} = 1$, and $\\frac{1}{1+0^2} = 1$ ✓, consistent with $2I = \\int_{-1}^{1}\\frac{dt}{1+t^2} = \\frac{\\pi}{2}$, so $I = \\frac{\\pi}{4}$.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2022 (2022-06-25 Morning), Q.2"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ22-0625-M-M-03",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:circles",
+  "type": "mcq_single",
+  "text": "Let $a$, $b$ and $c$ be the lengths of sides of a triangle $ABC$ such that $\\dfrac{a + b}{7} = \\dfrac{b + c}{8} = \\dfrac{c + a}{9}$. If $r$ and $R$ are the radius of incircle and radius of circumcircle of the triangle $ABC$, respectively, then the value of $\\dfrac{r}{R}$ is equal to :",
+  "options": [
+   "$\\dfrac{2}{5}$",
+   "$\\dfrac{2}{3}$",
+   "$2$",
+   "$1$"
+  ],
+  "correctOptions": [
+   0
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2022,
+  "sourceDate": "2022-06-25 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 3,
+  "sourceReference": "JEE Main 2022 official paper — 2022-06-25 Morning shift, Q.3 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Convert the given proportion into linear equations to get the side lengths, then use the standard formulas $\\Delta = \\sqrt{s(s-a)(s-b)(s-c)}$, $R = \\frac{abc}{4\\Delta}$ and $r = \\frac{\\Delta}{s}$.",
+   "formulas": [
+    "$$\\Delta = \\sqrt{s(s - a)(s - b)(s - c)}, \\qquad s = \\frac{a + b + c}{2}$$",
+    "$$R = \\dfrac{abc}{4\\Delta}, \\qquad r = \\dfrac{\\Delta}{s}$$"
+   ],
+   "body": "Let\n$$\\frac{a + b}{7} = \\frac{b + c}{8} = \\frac{c + a}{9} = \\lambda$$\nThen\n$$a + b = 7\\lambda, \\quad b + c = 8\\lambda, \\quad c + a = 9\\lambda$$\n\nAdding all three:\n$$2(a + b + c) = 24\\lambda \\implies a + b + c = 12\\lambda$$\n\nSolving for each side:\n$$a = 12\\lambda - 8\\lambda = 4\\lambda, \\quad b = 12\\lambda - 9\\lambda = 3\\lambda, \\quad c = 12\\lambda - 7\\lambda = 5\\lambda$$\n\nSo the triangle is a $3\\lambda\\text{-}4\\lambda\\text{-}5\\lambda$ right triangle. The semi-perimeter is\n$$s = \\frac{4\\lambda + 3\\lambda + 5\\lambda}{2} = 6\\lambda$$\n\nArea by Heron's formula:\n$$\\Delta = \\sqrt{s(s - a)(s - b)(s - c)} = \\sqrt{6\\lambda \\cdot 2\\lambda \\cdot 3\\lambda \\cdot \\lambda} = \\sqrt{36\\lambda^4} = 6\\lambda^2$$\n\nCircumradius:\n$$R = \\frac{abc}{4\\Delta} = \\frac{(4\\lambda)(3\\lambda)(5\\lambda)}{4 \\cdot 6\\lambda^2} = \\frac{60\\lambda^3}{24\\lambda^2} = \\frac{5\\lambda}{2}$$\n\nInradius:\n$$r = \\frac{\\Delta}{s} = \\frac{6\\lambda^2}{6\\lambda} = \\lambda$$\n\nTherefore\n$$\\frac{r}{R} = \\frac{\\lambda}{5\\lambda/2} = \\frac{2}{5}$$\n\nHence option (1) is correct.",
+   "commonMistakes": "Solving the three linear equations incorrectly (mixing up which pair sums to $7\\lambda, 8\\lambda, 9\\lambda$), or using $R = abc/4\\Delta$ with $\\Delta$ computed for the non-scaled triangle; also note $r/R$ must be less than $\\frac{1}{2}$ (Euler), which rules out options like $2$ or $1$.",
+   "alternativeMethod": null,
+   "verification": "For a right triangle $R = \\frac{\\text{hypotenuse}}{2} = \\frac{5\\lambda}{2}$ and $r = \\frac{a + b - c}{2} = \\frac{4\\lambda + 3\\lambda - 5\\lambda}{2} = \\lambda$, giving $\\frac{r}{R} = \\frac{2}{5}$ ✓, matching the printed answer.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2022 (2022-06-25 Morning), Q.3"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ22-0625-M-M-04",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:matrices-determinants",
+  "type": "mcq_single",
+  "text": "Let $f : \\mathbb{N} \\to \\mathbb{R}$ be a function such that $f(x + y) = 2f(x)f(y)$ for natural numbers $x$ and $y$. If $f(1) = 2$, then the value of $\\alpha$ for which $\\displaystyle\\sum_{k = 1}^{10} f(\\alpha + k) = \\frac{512\\left(2^{20} - 1\\right)}{3}$ holds, is :",
+  "options": [
+   "$2$",
+   "$3$",
+   "$4$",
+   "$6$"
+  ],
+  "correctOptions": [
+   2
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2022,
+  "sourceDate": "2022-06-25 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 4,
+  "sourceReference": "JEE Main 2022 official paper — 2022-06-25 Morning shift, Q.4 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "The functional equation $f(x + y) = 2f(x)f(y)$ with $f(1) = 2$ generates the exponential $f(x) = 2^{2x - 1}$; the sum $\\sum_{k=1}^{10} f(\\alpha + k)$ then collapses via $f(\\alpha + k) = 2f(\\alpha)f(k)$ into a geometric series in $k$.",
+   "formulas": [
+    "$$f(x + y) = 2f(x)f(y),\\ f(1) = 2 \\implies f(x) = 2^{2x - 1}$$",
+    "$$f(\\alpha + k) = 2f(\\alpha)f(k)$$",
+    "$$2 + 2^3 + 2^5 + \\ldots + 2^{19} = \\frac{2\\left(4^{10} - 1\\right)}{4 - 1} = \\frac{2\\left(2^{20} - 1\\right)}{3}$$"
+   ],
+   "body": "Given $f(x + y) = 2f(x)f(y)$ for natural numbers $x, y$, and $f(1) = 2$.\n\nTaking $x = y = 1$:\n$$f(2) = 2f(1)f(1) = 2 \\times 2 \\times 2 = 8 = 2^3$$\n\nTaking $x = 2, y = 1$:\n$$f(3) = 2f(2)f(1) = 2 \\times 8 \\times 2 = 32 = 2^5$$\n\nIn general, $f(x + 1) = 2f(x)f(1) = 4f(x)$, so starting from $f(1) = 2$ each increment multiplies by $4$:\n$$f(x) = 2 \\cdot 4^{x - 1} = 2^{2x - 1}$$\n\nNow evaluate the sum:\n$$\\sum_{k = 1}^{10} f(\\alpha + k) = \\sum_{k = 1}^{10} 2f(\\alpha)f(k) = 2f(\\alpha)\\left[f(1) + f(2) + \\ldots + f(10)\\right]$$\n\nUsing $f(k) = 2^{2k - 1}$:\n$$f(1) + f(2) + \\ldots + f(10) = 2 + 2^3 + 2^5 + \\ldots + 2^{19} \\quad (10 \\text{ terms})$$\n\nThis is a geometric progression with first term $2$, ratio $4$ and $10$ terms:\n$$S = \\frac{2\\left(4^{10} - 1\\right)}{4 - 1} = \\frac{2\\left(2^{20} - 1\\right)}{3}$$\n\nSubstituting into the given equation:\n$$2f(\\alpha) \\cdot \\frac{2\\left(2^{20} - 1\\right)}{3} = \\frac{512\\left(2^{20} - 1\\right)}{3}$$\n\nThe factor $\\dfrac{2^{20} - 1}{3}$ cancels from both sides:\n$$4f(\\alpha) = 512 \\implies f(\\alpha) = 128$$\n\nSince $f(\\alpha) = 2^{2\\alpha - 1}$:\n$$2^{2\\alpha - 1} = 128 = 2^7 \\implies 2\\alpha - 1 = 7 \\implies \\alpha = 4$$\n\nHence option (3) is correct.",
+   "commonMistakes": "Mis-summing the geometric series (using ratio $2$ instead of $4$, since the exponents $1, 3, 5, \\ldots, 19$ step by $2$), or failing to cancel the common factor $\\frac{2^{20}-1}{3}$ and getting bogged down in huge numbers before solving $2^{2\\alpha-1} = 128$.",
+   "alternativeMethod": null,
+   "verification": "Check with $\\alpha = 4$: $\\sum_{k=1}^{10} f(4 + k) = \\sum_{k=1}^{10} 2^{7 + 2k} = 2^7 \\cdot \\frac{4(4^{10} - 1)}{3} = \\frac{512(2^{20} - 1)}{3}$ ✓, and $f(4) = 2^7 = 128$ ✓, matching the printed answer $\\alpha = 4$.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2022 (2022-06-25 Morning), Q.4"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ22-0625-M-M-05",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:matrices-determinants",
+  "type": "mcq_single",
+  "text": "Let $A$ be a $3 \\times 3$ real matrix such that $A \\begin{pmatrix} 1 & 1 \\\\ 1 & 0 \\\\ 0 & 1 \\end{pmatrix} = \\begin{pmatrix} 1 & -1 \\\\ 1 & 0 \\\\ 0 & 1 \\end{pmatrix}$ and $A \\begin{pmatrix} 0 \\\\ 0 \\\\ 1 \\end{pmatrix} = \\begin{pmatrix} 1 \\\\ 1 \\\\ 2 \\end{pmatrix}$. If $X = (x_1, x_2, x_3)^T$ and $I$ is an identity matrix of order 3, then the system $(A - 2I)X = \\begin{pmatrix} 4 \\\\ 1 \\\\ 1 \\end{pmatrix}$ has :",
+  "options": [
+   "no solution",
+   "Infinitely many solutions",
+   "Unique solution",
+   "Exactly two solutions"
+  ],
+  "correctOptions": [
+   1
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2022,
+  "sourceDate": "2022-06-25 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 5,
+  "sourceReference": "JEE Main 2022 official paper — 2022-06-25 Morning shift, Q.5 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Multiply out $A$ times each given column vector to get nine linear equations for the entries of $A$; then test consistency of the system $(A - 2I)X = b$ by checking whether one equation is a linear combination of the others.",
+   "formulas": [
+    "$$A\\mathbf{u} = \\mathbf{v} \\quad \\Rightarrow \\quad \\text{componentwise linear equations in } a, b, c, \\ldots, i$$",
+    "$$\\text{Non-trivial combination } \\lambda_1 E_1 + \\lambda_2 E_2 + \\lambda_3 E_3 = 0 \\text{ (consistent) } \\Rightarrow \\text{ infinitely many solutions}$$"
+   ],
+   "body": "Let\n$$A = \\begin{pmatrix} a & b & c \\\\ d & e & f \\\\ g & h & i \\end{pmatrix}$$\n\nFrom the first condition, $A \\begin{pmatrix} 1 \\\\ 1 \\\\ 0 \\end{pmatrix} = \\begin{pmatrix} 1 \\\\ 1 \\\\ 0 \\end{pmatrix}$ (first column pair) and $A \\begin{pmatrix} 1 \\\\ 0 \\\\ 1 \\end{pmatrix} = \\begin{pmatrix} -1 \\\\ 0 \\\\ 1 \\end{pmatrix}$ (second column pair):\n$$\\begin{pmatrix} a + b \\\\ d + e \\\\ g + h \\end{pmatrix} = \\begin{pmatrix} 1 \\\\ 1 \\\\ 0 \\end{pmatrix} \\implies a + b = 1,\\ d + e = 1,\\ g + h = 0$$\n$$\\begin{pmatrix} a + c \\\\ d + f \\\\ g + i \\end{pmatrix} = \\begin{pmatrix} -1 \\\\ 0 \\\\ 1 \\end{pmatrix} \\implies a + c = -1,\\ d + f = 0,\\ g + i = 1$$\n\nFrom the second condition, $A \\begin{pmatrix} 0 \\\\ 0 \\\\ 1 \\end{pmatrix} = \\begin{pmatrix} 1 \\\\ 1 \\\\ 2 \\end{pmatrix}$, i.e. the third column of $A$:\n$$c = 1,\\ f = 1,\\ i = 2$$\n\nSolving these nine equations:\n$$c = 1 \\Rightarrow a = -1 - c = -2, \\quad f = 1 \\Rightarrow d = -f = -1, \\quad i = 2 \\Rightarrow g = 1 - i = -1$$\n$$a = -2 \\Rightarrow b = 1 - a = 3, \\quad d = -1 \\Rightarrow e = 1 - d = 2, \\quad g = -1 \\Rightarrow h = 0 - g = 1$$\n\nHence\n$$A = \\begin{pmatrix} -2 & 3 & 1 \\\\ -1 & 2 & 1 \\\\ -1 & 1 & 2 \\end{pmatrix}, \\qquad A - 2I = \\begin{pmatrix} -4 & 3 & 1 \\\\ -1 & 0 & 1 \\\\ -1 & 1 & 0 \\end{pmatrix}$$\n\nThe system $(A - 2I)X = \\begin{pmatrix} 4 \\\\ 1 \\\\ 1 \\end{pmatrix}$ becomes:\n$$-4x_1 + 3x_2 + x_3 = 4 \\quad \\ldots (i)$$\n$$-x_1 + x_3 = 1 \\quad \\ldots (ii)$$\n$$-x_1 + x_2 = 1 \\quad \\ldots (iii)$$\n\nMultiply (iii) by 3 and add (ii):\n$$3(-x_1 + x_2) + (-x_1 + x_3) = 3(1) + 1 \\implies -4x_1 + 3x_2 + x_3 = 4$$\n\nwhich is exactly equation (i). So equation (i) carries no new information: the system has rank $2 \\times$ consistency with 3 unknowns, leaving one free parameter. Note $\\det(A - 2I) = 0$ (indeed $(1,1,1)^T$ is an eigenvector of $A$ with eigenvalue 2, since every row of $A$ sums to 2).\n\nTherefore the system has infinitely many solutions, i.e. option (2).",
+   "commonMistakes": "Sign errors while solving the nine small equations (especially $a + c = -1$ with the negative right side), and concluding 'no solution' from $\\det(A - 2I) = 0$ without checking that the right-hand side is consistent (here it is, since $3 \\times (iii) + (ii) = (i)$).",
+   "alternativeMethod": null,
+   "verification": "Consistency check: $3 \\times (iii) + (ii)$ gives exactly (i) with the same right side $3(1) + 1 = 4$ ✓; e.g. $x_1 = 0, x_2 = 1, x_3 = 1$ satisfies all three equations ($3 + 1 = 4$ ✓, $1 = 1$ ✓, $1 = 1$ ✓), confirming infinitely many solutions.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2022 (2022-06-25 Morning), Q.5"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ22-0625-M-M-06",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:sets-relations-functions",
+  "type": "mcq_single",
+  "text": "Let $f : \\mathbb{R} \\to \\mathbb{R}$ be defined as $f(x) = x^3 + x - 5$. If $g(x)$ is a function such that $f(g(x)) = x$, $\\forall \\ x \\in \\mathbb{R}$, then $g'(63)$ is equal to________.",
+  "options": [
+   "$\\dfrac{1}{49}$",
+   "$\\dfrac{3}{49}$",
+   "$\\dfrac{43}{49}$",
+   "$\\dfrac{91}{49}$"
+  ],
+  "correctOptions": [
+   0
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2022,
+  "sourceDate": "2022-06-25 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 6,
+  "sourceReference": "JEE Main 2022 official paper — 2022-06-25 Morning shift, Q.6 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "If $f(g(x)) = x$ for all $x$, then $g = f^{-1}$; differentiating $g(f(x)) = x$ gives $g'(f(x)) \\cdot f'(x) = 1$, so the derivative of the inverse at $f(a)$ is $1/f'(a)$.",
+   "formulas": [
+    "$$g(f(x)) = x \\implies g'(f(x)) = \\dfrac{1}{f'(x)}$$",
+    "$$f'(x) = 3x^2 + 1 \\quad \\text{for } f(x) = x^3 + x - 5$$"
+   ],
+   "body": "Given $f(x) = x^3 + x - 5$. Its derivative is\n$$f'(x) = 3x^2 + 1$$\n\nSince $f'(x) = 3x^2 + 1 \\geq 1 > 0$ for all $x$, $f$ is strictly increasing and hence bijective; therefore $g$, satisfying $f(g(x)) = x$ for all $x$, is the inverse function $g = f^{-1}$.\n\nDifferentiate the identity $g(f(x)) = x$ with respect to $x$ (chain rule):\n$$g'(f(x)) \\cdot f'(x) = 1 \\implies g'(f(x)) = \\frac{1}{f'(x)} = \\frac{1}{3x^2 + 1}$$\n\nNow find the input that produces 63:\n$$f(4) = 4^3 + 4 - 5 = 64 + 4 - 5 = 63$$\n\nSo $g(63) = 4$, i.e. $63 = f(4)$. Substituting $x = 4$:\n$$g'(63) = g'(f(4)) = \\frac{1}{3 \\cdot 4^2 + 1} = \\frac{1}{48 + 1} = \\frac{1}{49}$$\n\nHence option (1) is correct.",
+   "commonMistakes": "Substituting $x = 63$ into $1/(3x^2+1)$ instead of the pre-image $x = 4$ (i.e. evaluating $g'(63)$ at the wrong point), or forgetting the chain-rule factor and writing $g'(x) = 1/f'(x)$ without composing at $f(x)$.",
+   "alternativeMethod": null,
+   "verification": "Check: $f(4) = 63$ ✓ and $f'(4) = 3(16) + 1 = 49$, so $g'(63) = 1/49$ ✓, matching the printed answer.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2022 (2022-06-25 Morning), Q.6"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ22-0625-M-M-07",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:mathematical-reasoning",
+  "type": "mcq_single",
+  "text": "Consider the following two propositions :\n$P_1 : \\sim (p \\rightarrow \\sim q)$\n$P_2 : (p \\wedge \\sim q) \\wedge ((\\sim p) \\vee q)$\nIf the proposition $p \\rightarrow ((\\sim p) \\vee q)$ is evaluated as FALSE, then :",
+  "options": [
+   "$P_1$ is TRUE and $P_2$ is FALSE",
+   "$P_1$ is FALSE and $P_2$ is TRUE",
+   "Both $P_1$ and $P_2$ are FALSE",
+   "Both $P_1$ and $P_2$ are TRUE"
+  ],
+  "correctOptions": [
+   2
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2022,
+  "sourceDate": "2022-06-25 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 7,
+  "sourceReference": "JEE Main 2022 official paper — 2022-06-25 Morning shift, Q.7 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "An implication $A \\rightarrow B$ is false only when $A$ is true and $B$ is false; evaluate the compound propositions $P_1, P_2$ by substituting the resulting truth values of $p$ and $q$.",
+   "formulas": [
+    "$$A \\rightarrow B \\equiv \\text{FALSE} \\iff A = T \\text{ and } B = F$$",
+    "$$\\sim(A \\rightarrow B) \\equiv A \\wedge \\sim B$$"
+   ],
+   "body": "We are told that $p \\rightarrow ((\\sim p) \\vee q)$ is FALSE.\n\nAn implication is false only when its antecedent is true and its consequent is false, so:\n- $p$ is TRUE, and\n- $(\\sim p) \\vee q$ is FALSE.\n\nFor $\\sim p \\vee q$ to be false with $p$ true: $\\sim p = \\sim T = F$, so we need $F \\vee q = F$, which forces\n$$q \\text{ is FALSE}$$\n\nSo the assignment is $p = T$, $q = F$.\n\nEvaluate $P_1 = \\sim(p \\rightarrow \\sim q)$:\n$$p \\rightarrow \\sim q = T \\rightarrow \\sim F = T \\rightarrow T = T$$\nHence\n$$P_1 = \\sim(T) = \\text{FALSE}$$\n\n(Equivalently: $\\sim(p \\rightarrow \\sim q) \\equiv p \\wedge q = T \\wedge F = F$.)\n\nEvaluate $P_2 = (p \\wedge \\sim q) \\wedge ((\\sim p) \\vee q)$:\n$$p \\wedge \\sim q = T \\wedge \\sim F = T \\wedge T = T$$\n$$(\\sim p) \\vee q = \\sim T \\vee F = F \\vee F = F$$\nHence\n$$P_2 = T \\wedge F = \\text{FALSE}$$\n\nBoth $P_1$ and $P_2$ are FALSE, which is option (3).",
+   "commonMistakes": "Forgetting that the negation of an implication satisfies $\\sim(A \\to B) \\equiv A \\wedge \\sim B$ (so $P_1 \\equiv p \\wedge q$, not $\\sim p \\wedge q$), or wrongly taking $p$ itself to be false when the given implication is false.",
+   "alternativeMethod": null,
+   "verification": "Truth check: with $p = T, q = F$, $P_1 \\equiv p \\wedge q = F$ and $P_2 \\equiv (T \\wedge T) \\wedge (F \\vee F) = F$ ✓, matching the printed answer that both are FALSE.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2022 (2022-06-25 Morning), Q.7"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ22-0625-M-M-08",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:matrices-determinants",
+  "type": "mcq_single",
+  "text": "If [sum defining $K$ — garbled unrecoverably in the PDF text layer; the printed solution reduces it to $K = 3^{10} - 2^{10}$], then the remainder when $K$ is divided by 6 is :",
+  "options": [
+   "$1$",
+   "$2$",
+   "$3$",
+   "$5$"
+  ],
+  "correctOptions": [
+   3
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2022,
+  "sourceDate": "2022-06-25 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 8,
+  "sourceReference": "JEE Main 2022 official paper — 2022-06-25 Morning shift, Q.8 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Expand $(1+2)^{10}$ by the binomial theorem and group the middle terms as multiples of 6 to read off $K \\bmod 6$. THE PRINTED ANSWER IS AUTHORITATIVE: the remainder is 5.",
+   "formulas": [
+    "$$(1 + x)^{n} = \\sum_{k=0}^{n} \\binom{n}{k} x^{k}$$",
+    "$$K \\equiv \\text{remainder} \\pmod 6 \\text{ found by grouping terms divisible by 6}$$"
+   ],
+   "body": "From the printed solution, the given constant is\n$$K = 3^{10} - 2^{10}$$\n\nWrite $3^{10} = (1 + 2)^{10}$ and expand by the binomial theorem:\n$$K = (1 + 2)^{10} - 2^{10}$$\n$$= \\binom{10}{0} + \\binom{10}{1} \\cdot 2 + \\binom{10}{2} \\cdot 2^2 + \\binom{10}{3} \\cdot 2^3 + \\ldots + \\binom{10}{9} \\cdot 2^{9} + \\binom{10}{10} \\cdot 2^{10} - 2^{10}$$\n\nThe term $\\binom{10}{10}2^{10} = 2^{10}$ cancels the subtracted $2^{10}$:\n$$K = \\binom{10}{0} + \\binom{10}{1} \\cdot 2 + \\binom{10}{2} \\cdot 2^2 + \\ldots + \\binom{10}{9} \\cdot 2^{9}$$\n\nNow group the terms modulo 6:\n- First term: $\\binom{10}{0} = 1$\n- Second term: $\\binom{10}{1} \\cdot 2 = 20$\n- Middle terms ($k = 2$ to $8$): each $\\binom{10}{k}2^{k}$ is divisible by 6 (e.g. $\\binom{10}{2}2^2 = 45 \\times 4 = 180 = 6 \\times 30$; similarly $\\binom{10}{3}2^3 = 960$, $\\binom{10}{4}2^4 = 3360$, $\\ldots$, $\\binom{10}{8}2^8 = 11520$), so they are collected as $6\\lambda$, $\\lambda \\in \\mathbb{N}$.\n- Last term: $\\binom{10}{9} \\cdot 2^{9} = 10 \\times 512 = 5120$\n\nTherefore, exactly as in the printed solution:\n$$K = 1 + 20 + 5120 + 6\\lambda = 5141 + 6\\lambda = 5136 + 6\\lambda + 5 = 6\\mu + 5$$\n\nfor integers $\\lambda, \\mu \\in \\mathbb{N}$ (with $\\mu = 856$ when $\\lambda = 0$). Hence when $K$ is divided by 6, the remainder is $5$, i.e. option (4).",
+   "commonMistakes": "Stopping at $K = 3^{10} - 2^{10}$ and trying to evaluate the huge number by hand, or forgetting that the last binomial term $\\binom{10}{10}2^{10}$ cancels with $-2^{10}$; also note that only the middle terms ($k = 2$ to $8$) are multiples of 6 — the first, second and last terms must be kept separate.",
+   "alternativeMethod": null,
+   "verification": "Direct check: $3^{10} = 59049$ and $2^{10} = 1024$, so $K = 59049 - 1024 = 58025 = 6 \\times 9670 + 5$ ✓, remainder 5, matching the printed answer.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2022 (2022-06-25 Morning), Q.8"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ22-0625-M-M-09",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:sets-relations-functions",
+  "type": "mcq_single",
+  "text": "Let $f(x)$ be a polynomial function such that $f(x) + f'(x) + f''(x) = x^5 + 64$. Then, the value of $\\displaystyle\\lim_{x \\to 1} \\frac{f(x)}{x - 1}$ is equal to :",
+  "options": [
+   "$-15$",
+   "$-60$",
+   "$60$",
+   "$15$"
+  ],
+  "correctOptions": [
+   0
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2022,
+  "sourceDate": "2022-06-25 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 9,
+  "sourceReference": "JEE Main 2022 official paper — 2022-06-25 Morning shift, Q.9 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "Since $f(x) + f'(x) + f''(x)$ equals a degree-5 polynomial, $f$ itself is a degree-5 polynomial with leading coefficient 1; determine $f$ by matching coefficients, then evaluate the $\\frac{0}{0}$ limit via L'Hospital's rule (it is just $f'(1)$).",
+   "formulas": [
+    "$$f(x) + f'(x) + f''(x) = x^5 + 64 \\implies \\text{coefficient matching}$$",
+    "$$\\lim_{x \\to 1}\\frac{f(x)}{x - 1} = f'(1) \\quad \\left(\\tfrac{0}{0} \\text{ form, L'Hospital}\\right)$$"
+   ],
+   "body": "Since $f(x) + f'(x) + f''(x)$ is a polynomial, let\n$$f(x) = x^5 + ax^4 + bx^3 + cx^2 + dx + e$$\n\nThen\n$$f'(x) = 5x^4 + 4ax^3 + 3bx^2 + 2cx + d$$\n$$f''(x) = 20x^3 + 12ax^2 + 6bx + 2c$$\n\nAdding all three:\n$$x^5 + (a + 5)x^4 + (b + 4a + 20)x^3 + (c + 3b + 12a)x^2 + (d + 2c + 6b)x + (e + d + 2c) = x^5 + 64$$\n\nEquating coefficients of like powers:\n$$a + 5 = 0 \\implies a = -5$$\n$$b + 4a + 20 = 0 \\implies b = -4(-5) - 20 = 0$$\n$$c + 3b + 12a = 0 \\implies c = -12(-5) - 0 = 60$$\n$$d + 2c + 6b = 0 \\implies d = -2(60) - 0 = -120$$\n$$e + d + 2c = 64 \\implies e = 64 + 120 - 120 = 64$$\n\nHence\n$$f(x) = x^5 - 5x^4 + 60x^2 - 120x + 64$$\n\nCheck the limit's form: $f(1) = 1 - 5 + 60 - 120 + 64 = 0$, so\n$$\\lim_{x \\to 1}\\frac{f(x)}{x - 1}$$\nis a $\\frac{0}{0}$ form. Applying L'Hospital's rule once (differentiate numerator and denominator):\n$$\\lim_{x \\to 1}\\frac{f'(x)}{1} = \\lim_{x \\to 1}\\left(5x^4 - 20x^3 + 120x - 120\\right) = 5 - 20 + 120 - 120 = -15$$\n\nTherefore the value of the limit is $-15$, i.e. option (1).",
+   "commonMistakes": "Sign errors while matching the five coefficients (each equation feeds the next), or trying to apply L'Hospital's rule repeatedly / factor $(x-1)^5$ out of the numerator instead of noticing the numerator vanishes only to first order at $x = 1$, so one differentiation suffices.",
+   "alternativeMethod": null,
+   "verification": "Consistency: with $f(x) = x^5 - 5x^4 + 60x^2 - 120x + 64$, we get $f + f' + f'' = x^5 + 0x^4 + 0x^3 + 0x^2 + 0x + 64 = x^5 + 64$ ✓, and $\\lim_{x\\to 1}\\frac{f(x)}{x-1} = f'(1) = -15$ ✓, matching the printed answer.",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2022 (2022-06-25 Morning), Q.9"
    ],
    "isAiGenerated": false
   }
