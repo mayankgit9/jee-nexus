@@ -6,6 +6,56 @@ Legend: ✅ done · 🔄 in progress · ⏳ not started · 🚫 blocked
 
 ---
 
+---
+
+## 2026-12-06 — SESSION 24 · FULL LIVE-SITE QA AUDIT (6,359 questions); P0 ANSWER-LEAK CROPS HIDDEN; 127-AGENT AUDIT FLEET
+
+### Context
+User directive: stop fleet transcription, go to the live website and check every question —
+images OK, solutions OK — using multiple parallel agents plus the orchestrator itself.
+
+### Method (5 independent verification layers)
+- Full API sweep of ALL 24 lanes (636 pages, gentle pagination) — definitive live inventory,
+  counts re-verified (6,359 = 6,359 solutions = 4,042 image rows).
+- 127 parallel QA agents content-audited 5,036 records (live text + options + answers + full
+  solution bodies from backups): re-derived answers, checked option sanity, text quality,
+  solution coherence, figure-vs-image attachment. 855 real issue lines / 916 flagged pids.
+- Offline structural audit of every dumped question (77 issues, all 2019-2021 legacy).
+- Image verification: site's own server-side audit + HTTP checks — all 3,549 dump+backup
+  URLs 200; the 631 "broken" flags are FALSE POSITIVES (fs check can't see CF-served assets).
+- Browser verification (agent-browser): library → chapter → detail → answer → solution flows;
+  KaTeX 0 errors; figures load; MISSING-FIGURE defect confirmed student-visible.
+- Artifacts removed: 776 MISSING-SOLUTION + 202 no-key flags were merge artifacts
+  (2019-2021 have no repo backups); live DB verified 1:1 solutions + answers via admin API.
+
+### Findings (data/qa/, workbook+report in session download)
+- 91.5% of live questions fully clean. Systematic defects: option "(A)"-label stripping
+  (233; build_import2.py regex), missing figure attachments (158; no post-import attach
+  route), 2019-2021 legacy garbles/LaTeX (219), solution-body defects (107), printed-key
+  conflicts (52 verified by re-derivation), answer keys visible in ~30 pre-answer fq crops.
+
+### Fixes applied live (admin API, no deploy needed)
+- 19 answer-leaking question-side crops HIDDEN (PATCH /api/admin/images) — students can no
+  longer see printed answers before answering. 11 more 2026 crops pending image-id lookup
+  (unstable sort ties in the images queue; listed in data/qa/leak_fq_targets.json).
+
+### Known limitations this session
+- Free-tier DB flaps under sustained load (503 bursts every ~30 page-reads / ~write batch);
+  everything run gently + resumable. Cloudflare/Supabase PATs still invalid — deploy-gated
+  fixes (figure-attach API, footer "4,500+" copy) documented but not applied.
+
+### Deliverables
+- JEE_Nexus_PYQ_Audit_Report.docx / .pdf + JEE_Nexus_PYQ_Audit_Issues.xlsx (user download)
+- data/qa/: final_issues.json, audit_master.json, leak_fq_targets.json, image_inventory.json
+- scripts/pyq-pipeline/: sweep_live, admin_sweep, audit_structure, audit_solutions,
+  build_qa_chunks, aggregate_qa, pull_image_inventory (all resumable/gentle)
+
+### Next
+- Hide remaining 11 leak crops; batch-restore stripped option labels from locate2 source
+  (PATCH /api/admin/questions options); resolve 52 answer-key conflicts case-by-case;
+  re-author 107 broken solutions; then resume the transcription fleet (3,917 pending)
+  and the agentskip/VLM backlog.
+
 ## 2026-12-05 — SESSION 23 · 2022 CLOSED (P+C), 2023/2024 IMPORTS LIVE; FLEET-AS-WAVES; GENTLE IMPORT PASSES
 
 ### Context
