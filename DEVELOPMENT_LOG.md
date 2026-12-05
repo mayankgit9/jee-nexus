@@ -73,6 +73,23 @@ no 2021 PDF) are the source; "rest of the PYQs" = 2022–2026 + the 2020 remaind
   this dev log; chunks regenerate from pending work automatically.
 
 
+### ⚠ Incident & handoff (end of session 22)
+- Sustained import bursts (periodic importer + concurrent manual sweeps racing)
+  exhausted the Supabase free-tier compute: DB-bound routes began hanging
+  (wrangler tail: "Worker's code had hung" → 1101/1102, home KV shell
+  intermittently 503). ALL fleets were stopped at session end; the site
+  recovers on its own when the daily compute resets (light routes already
+  answer 200; data is committed and safe).
+- LESSON: run ONE import pass per wave, never concurrent sweeps; keep the
+  periodic importer OFF or at ≥2h cadence; 30/min admin import limit is NOT
+  the safe DB rate.
+- Resume with: rebuild chunks (make_chunks.py), agent waves, VLM fleet
+  (GAP=90+), then ONE orchestrate_import.sh pass; commit backups.
+- Session totals: ~174 sub-agent launches (11 waves + tests), VLM fleet,
+  ~2,300 questions imported and verified live (2,426 → ~4,700 peak read;
+  flaky API reads under throttling make exact counts vary), 3 commits
+  (8b9ba5d, af4e4fb, 7041224) + one deploy (footer stat fix).
+
 ---
 
 ## 2026-12-03 — SESSION 21 · LIVE 1102 OUTAGE FIXED (KV incremental cache); +28 QUESTIONS LIVE; PIPELINE HARDENING
