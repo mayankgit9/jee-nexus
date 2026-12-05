@@ -1,85 +1,106 @@
 [
  {
-  "publicId": "PYQ20-0108-M-M-16",
+  "publicId": "PYQ20-0108-M-M-23",
   "subjectKey": "mathematics",
   "chapterKey": "mathematics:probability",
-  "type": "mcq_single",
-  "text": "Let $f(x) = \\left(\\sin\\left(\\tan^{-1}x\\right) + \\sin\\left(\\cot^{-1}x\\right)\\right)^{2} - 1$, $|x| > 1$. If $\\frac{dy}{dx} = \\frac{1}{2}\\frac{d}{dx}\\left(\\sin^{-1}\\left(f(x)\\right)\\right)$ and $y\\left(\\sqrt{3}\\right) = \\frac{\\pi}{6}$, then $y\\left(-\\sqrt{3}\\right)$ is equal to -",
-  "options": [
-   "$\\frac{2\\pi}{3}$",
-   "$\\frac{5\\pi}{6}$",
-   "$-\\frac{\\pi}{6}$",
-   "$\\frac{\\pi}{3}$"
-  ],
-  "correctOptions": [
-   1
-  ],
-  "numericalAnswer": null,
-  "numericalTolerance": null,
+  "type": "numerical",
+  "text": "The sum $\\sum_{k=1}^{20}\\left(1 + 2 + 3 + .... + k\\right)$ is __________.",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 1540.0,
+  "numericalTolerance": 0,
   "difficulty": "medium",
   "sourceExam": "JEE Main",
   "sourceYear": 2020,
   "sourceDate": "2020-01-08 09:30",
   "sourceShift": "Morning",
-  "sourceQuestionNumber": 16,
-  "sourceReference": "JEE Main 2020 official paper — 2020-01-08 Morning shift, Q.16 (original PDF)",
+  "sourceQuestionNumber": 23,
+  "sourceReference": "JEE Main 2020 official paper — 2020-01-08 Morning shift, Q.23 (original PDF)",
   "tags": [],
   "images": [],
   "solution": {
-   "keyConcept": "For $|x| > 1$, $\\sin^{-1}\\left(\\frac{2x}{1+x^{2}}\\right) = \\sin^{-1}(\\sin 2\\theta)$ with $x = \\tan\\theta$, and since $2\\theta \\notin \\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right]$, it simplifies piecewise to $\\pm\\pi - 2\\tan^{-1}x$, whose derivative is the same on both intervals.",
+   "keyConcept": "Replace the inner sum by $\\frac{k(k+1)}{2}$, then use the standard summation formulas $\\sum k^{2} = \\frac{n(n+1)(2n+1)}{6}$ and $\\sum k = \\frac{n(n+1)}{2}$.",
    "formulas": [
-    "\\sin(\\tan^{-1}x) = \\frac{x}{\\sqrt{1+x^{2}}},\\ \\sin(\\cot^{-1}x) = \\frac{1}{\\sqrt{1+x^{2}}}",
-    "\\sin^{-1}(\\sin 2\\theta) = \\pi - 2\\theta \\text{ for } 2\\theta \\in \\left(\\frac{\\pi}{2}, \\pi\\right)",
-    "\\frac{dy}{dx} = \\frac{1}{2}\\frac{d}{dx}\\left(\\sin^{-1}(f(x))\\right)"
+    "1 + 2 + 3 + \\ldots + k = \\frac{k(k+1)}{2}",
+    "\\sum_{k=1}^{n} k^{2} = \\frac{n(n+1)(2n+1)}{6}",
+    "\\sum_{k=1}^{n} k = \\frac{n(n+1)}{2}"
    ],
-   "body": "**Step 1 — Simplify $f(x)$.** Since $\\sin(\\tan^{-1}x) = \\dfrac{x}{\\sqrt{1+x^{2}}}$ and $\\sin(\\cot^{-1}x) = \\dfrac{1}{\\sqrt{1+x^{2}}}$,\n$$f(x) = \\left(\\frac{x}{\\sqrt{1+x^{2}}} + \\frac{1}{\\sqrt{1+x^{2}}}\\right)^{2} - 1 = \\frac{(x+1)^{2}}{1+x^{2}} - 1 = \\frac{x^{2} + 2x + 1 - 1 - x^{2}}{1+x^{2}} = \\frac{2x}{1+x^{2}}$$\n**Step 2 — Rewrite $\\sin^{-1}(f(x))$.** Put $x = \\tan\\theta$; $|x| > 1$ gives $\\theta \\in \\left(\\frac{\\pi}{4}, \\frac{\\pi}{2}\\right) \\cup \\left(-\\frac{\\pi}{2}, -\\frac{\\pi}{4}\\right)$ and\n$$\\sin^{-1}(f(x)) = \\sin^{-1}\\left(\\frac{2\\tan\\theta}{1+\\tan^{2}\\theta}\\right) = \\sin^{-1}(\\sin 2\\theta),\\quad 2\\theta \\in \\left(\\frac{\\pi}{2}, \\pi\\right) \\cup \\left(-\\pi, -\\frac{\\pi}{2}\\right)$$\n**Step 3 — Remove $\\sin^{-1}$ piecewise.** For $2\\theta \\in \\left(\\frac{\\pi}{2}, \\pi\\right)$ ($x > 1$): $\\sin^{-1}(\\sin 2\\theta) = \\pi - 2\\theta = \\pi - 2\\tan^{-1}x$. For $2\\theta \\in \\left(-\\pi, -\\frac{\\pi}{2}\\right)$ ($x < -1$): $\\sin^{-1}(\\sin 2\\theta) = -\\pi - 2\\theta = -\\pi - 2\\tan^{-1}x$.\n**Step 4 — Differentiate.** On both intervals the constant $\\pm\\pi$ has zero derivative:\n$$\\frac{dy}{dx} = \\frac{1}{2}\\frac{d}{dx}\\left(\\pm\\pi - 2\\tan^{-1}x\\right) = \\frac{1}{2}\\left(\\frac{-2}{1+x^{2}}\\right) = \\frac{-1}{1+x^{2}}$$\n**Step 5 — Integrate.**\n$$\\int dy = \\int \\frac{-dx}{1+x^{2}} \\Rightarrow y = -\\tan^{-1}x + c$$\n**Step 6 — Use the initial condition.** $\\sqrt{3} > 1$, so using this branch:\n$$y(\\sqrt{3}) = -\\tan^{-1}(\\sqrt{3}) + c = -\\frac{\\pi}{3} + c = \\frac{\\pi}{6} \\Rightarrow c = \\frac{\\pi}{6} + \\frac{\\pi}{3} = \\frac{\\pi}{2}$$\n$$y = -\\tan^{-1}x + \\frac{\\pi}{2}$$\n**Step 7 — Evaluate at $x = -\\sqrt{3}$.**\n$$y(-\\sqrt{3}) = -\\tan^{-1}(-\\sqrt{3}) + \\frac{\\pi}{2} = \\frac{\\pi}{3} + \\frac{\\pi}{2} = \\frac{5\\pi}{6}$$\nHence $y(-\\sqrt{3}) = \\dfrac{5\\pi}{6}$, which is option (2).",
-   "commonMistakes": "Writing $\\sin^{-1}(\\sin 2\\theta) = 2\\theta$ directly (valid only for $2\\theta \\in [-\\frac{\\pi}{2}, \\frac{\\pi}{2}]$, but here $|x| > 1$ pushes $2\\theta$ outside); also, strictly the integration constants on $x > 1$ and $x < -1$ should be different (as the printed note remarks), so the printed key effectively uses the single constant $c = \\frac{\\pi}{2}$.",
+   "body": "**Step 1 — Simplify the inner sum.** For each $k$,\n$$1 + 2 + 3 + \\ldots + k = \\frac{k(k+1)}{2}$$\nso\n$$S = \\sum_{k=1}^{20} \\frac{k(k+1)}{2} = \\frac{1}{2}\\sum_{k=1}^{20}\\left(k^{2} + k\\right) = \\sum_{k=1}^{20}\\frac{k^{2}}{2} + \\sum_{k=1}^{20}\\frac{k}{2}$$\n**Step 2 — Apply the summation formulas with $n = 20$.**\n$$\\sum_{k=1}^{20} k^{2} = \\frac{20 \\times 21 \\times 41}{6} = 2870,\\qquad \\sum_{k=1}^{20} k = \\frac{20 \\times 21}{2} = 210$$\n**Step 3 — Combine.**\n$$S = \\frac{1}{2} \\cdot \\frac{20 \\times 21 \\times 41}{6} + \\frac{1}{2} \\cdot \\frac{20 \\times 21}{2} = \\frac{2870}{2} + \\frac{210}{2} = 1435 + 105$$\n**Step 4 — Final answer.**\n$$S = 1540$$",
+   "commonMistakes": "Using $\\frac{n(n+1)(2n+1)}{2}$ instead of $\\div 6$ for $\\sum k^{2}$, or dropping the overall factor $\\frac{1}{2}$ after expanding $\\frac{k(k+1)}{2}$.",
    "alternativeMethod": null,
-   "verification": "$y(-\\sqrt{3}) = -\\left(-\\frac{\\pi}{3}\\right) + \\frac{\\pi}{2} = \\frac{\\pi}{3} + \\frac{\\pi}{2} = \\frac{5\\pi}{6}$ — matches printed answer [2] $\\left(\\frac{5\\pi}{6}\\right)$.",
+   "verification": "$\\frac{2870 + 210}{2} = \\frac{3080}{2} = 1540$ ✓ — matches the printed answer [1540].",
    "sourceReferences": [
-    "Printed official solution — JEE Main 2020 (2020-01-08 Morning), Q.16"
+    "Printed official solution — JEE Main 2020 (2020-01-08 Morning), Q.23"
    ],
    "isAiGenerated": false
   }
  },
  {
-  "publicId": "PYQ20-0108-M-M-17",
+  "publicId": "PYQ20-0108-M-M-22",
   "subjectKey": "mathematics",
-  "chapterKey": "mathematics:mathematical-reasoning",
-  "type": "mcq_single",
-  "text": "The mean and the standard deviation (s.d.) of 10 observations are 20 and 2 respectively. Each of these 10 observations is multiplied by $p$ and then reduced by $q$, where $p \\neq 0$ and $q \\neq 0$. If the new mean and new s.d. become half of their original values, then $q$ is equal to -",
-  "options": [
-   "$-10$",
-   "$-5$",
-   "$-20$",
-   "$10$"
-  ],
-  "correctOptions": [
-   2
-  ],
-  "numericalAnswer": null,
-  "numericalTolerance": null,
+  "chapterKey": "mathematics:permutations-combinations",
+  "type": "numerical",
+  "text": "An urn contains 5 red marbles, 4 black marbles and 3 white marbles. Then the number of ways in which 4 marbles can be drawn so that at the most three of them are red is __________.",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 490.0,
+  "numericalTolerance": 0,
   "difficulty": "medium",
   "sourceExam": "JEE Main",
   "sourceYear": 2020,
   "sourceDate": "2020-01-08 09:30",
   "sourceShift": "Morning",
-  "sourceQuestionNumber": 17,
-  "sourceReference": "JEE Main 2020 official paper — 2020-01-08 Morning shift, Q.17 (original PDF)",
+  "sourceQuestionNumber": 22,
+  "sourceReference": "JEE Main 2020 official paper — 2020-01-08 Morning shift, Q.22 (original PDF)",
   "tags": [],
   "images": [],
   "solution": {
-   "keyConcept": "A linear transformation $x \\mapsto px + q$ changes the mean to $p\\,\\bar{x} + q$ and the standard deviation to $|p|\\,\\sigma$ (the s.d. is unaffected by the shift $q$ and scales by $|p|$, not $p$).",
+   "keyConcept": "Complementary counting: \"at most three red\" among 4 drawn marbles excludes only the single case where all 4 drawn marbles are red.",
    "formulas": [
-    "\\text{new mean} = p\\,\\bar{x} + q",
-    "\\text{new s.d.} = |p|\\,\\sigma"
+    "{}^{n}C_{r} = \\frac{n!}{r!\\,(n-r)!}",
+    "\\text{at most 3 red} = \\text{total selections} - \\text{selections with 4 red}"
    ],
-   "body": "**Step 1 — Effect of multiplying by $p$.** For observations $x_{1}, x_{2}, \\ldots, x_{10}$ with mean $20$ and s.d. $2$:\n$$px_{1}, px_{2}, \\ldots, px_{10} \\Rightarrow \\text{mean} = 20p,\\ \\text{s.d.} = |p| \\cdot 2$$\n**Step 2 — Effect of then reducing by $q$.** Subtracting the same constant $q$ from every observation shifts only the mean:\n$$px_{1} - q, px_{2} - q, \\ldots, px_{10} - q \\Rightarrow \\text{mean} = 20p - q,\\ \\text{s.d.} = |p| \\cdot 2$$\n**Step 3 — Apply the s.d. condition.** The new s.d. is half of the original $2$, i.e. $1$:\n$$|p| \\cdot 2 = 1 \\Rightarrow |p| = \\frac{1}{2} \\Rightarrow p = \\frac{1}{2} \\text{ or } p = -\\frac{1}{2}$$\n**Step 4 — Apply the mean condition.** The new mean is half of $20$, i.e. $10$:\n$$20p - q = 10$$\nIf $p = \\frac{1}{2}$: $10 - q = 10 \\Rightarrow q = 0$, which is rejected since $q \\neq 0$.\nIf $p = -\\frac{1}{2}$: $20\\left(-\\frac{1}{2}\\right) - q = 10 \\Rightarrow -10 - q = 10 \\Rightarrow q = -20$\n**Step 5 — Final answer.**\n$$q = -20$$\nwhich is option (3).",
-   "commonMistakes": "Taking the new s.d. as $p \\cdot 2$ instead of $|p| \\cdot 2$ (this loses the root $p = -\\frac{1}{2}$ and, combined with $q \\neq 0$, leaves no answer); also forgetting that $q = 0$ must be discarded because the problem states $q \\neq 0$.",
+   "body": "**Step 1 — Total marbles.** The urn has $5 + 4 + 3 = 12$ marbles.\n**Step 2 — Total ways to draw 4 marbles.** Any 4 marbles out of 12 can be selected in\n$${}^{12}C_{4} = \\frac{12 \\times 11 \\times 10 \\times 9}{4 \\times 3 \\times 2 \\times 1} = 495 \\text{ ways}$$\n**Step 3 — Subtract the excluded case.** \"At most three red\" fails only when all 4 drawn marbles are red; there are only 5 red marbles, so this happens in\n$${}^{5}C_{4} = 5 \\text{ ways}$$\n**Step 4 — Required count.**\n$$\\text{Required ways} = 495 - 5 = 490$$",
+   "commonMistakes": "Doing laborious casework on 0, 1, 2, 3 red marbles and dropping a case, or reading \"at most three\" as \"exactly three\"; the complement (all 4 red) is a single subtraction.",
    "alternativeMethod": null,
-   "verification": "With $p = -\\frac{1}{2}$, $q = -20$: new mean $= 20\\left(-\\frac{1}{2}\\right) - (-20) = -10 + 20 = 10$ (half of 20) and new s.d. $= \\left|-\\frac{1}{2}\\right| \\cdot 2 = 1$ (half of 2) ✓ — matching the printed answer $q = -20$.",
+   "verification": "${}^{12}C_{4} - {}^{5}C_{4} = 495 - 5 = 490$ ✓ — matches the printed answer [490].",
    "sourceReferences": [
-    "Printed official solution — JEE Main 2020 (2020-01-08 Morning), Q.17"
+    "Printed official solution — JEE Main 2020 (2020-01-08 Morning), Q.22"
+   ],
+   "isAiGenerated": false
+  }
+ },
+ {
+  "publicId": "PYQ20-0108-M-M-21",
+  "subjectKey": "mathematics",
+  "chapterKey": "mathematics:sets-relations-functions",
+  "type": "numerical",
+  "text": "The number of all $3 \\times 3$ matrices $A$, with entries from the set $\\{-1, 0, 1\\}$ such that the sum of the diagonal elements of $AA^{T}$ is 3, is __________.",
+  "options": [],
+  "correctOptions": null,
+  "numericalAnswer": 672.0,
+  "numericalTolerance": 0,
+  "difficulty": "medium",
+  "sourceExam": "JEE Main",
+  "sourceYear": 2020,
+  "sourceDate": "2020-01-08 09:30",
+  "sourceShift": "Morning",
+  "sourceQuestionNumber": 21,
+  "sourceReference": "JEE Main 2020 official paper — 2020-01-08 Morning shift, Q.21 (original PDF)",
+  "tags": [],
+  "images": [],
+  "solution": {
+   "keyConcept": "The $i$-th diagonal element of $AA^{T}$ is the squared length of the $i$-th row of $A$, so the trace of $AA^{T}$ equals the sum of squares of ALL entries of $A$ (squared Frobenius norm).",
+   "formulas": [
+    "\\text{tr}(AA^{T}) = \\sum_{i=1}^{3}\\sum_{j=1}^{3} a_{ij}^{2}",
+    "{}^{n}C_{r} = \\frac{n!}{r!\\,(n-r)!}"
+   ],
+   "body": "**Step 1 — Set up $A$.** Let\n$$A = \\begin{bmatrix} a_{1} & a_{2} & a_{3}\\\\ b_{1} & b_{2} & b_{3}\\\\ c_{1} & c_{2} & c_{3}\\end{bmatrix},\\qquad A^{T} = \\begin{bmatrix} a_{1} & b_{1} & c_{1}\\\\ a_{2} & b_{2} & c_{2}\\\\ a_{3} & b_{3} & c_{3}\\end{bmatrix}$$\n**Step 2 — Diagonal entries of $AA^{T}$.** The $(1,1)$ entry of $AA^{T}$ is the dot product of row 1 of $A$ with itself:\n$$(AA^{T})_{11} = a_{1}^{2} + a_{2}^{2} + a_{3}^{2},\\quad (AA^{T})_{22} = b_{1}^{2} + b_{2}^{2} + b_{3}^{2},\\quad (AA^{T})_{33} = c_{1}^{2} + c_{2}^{2} + c_{3}^{2}$$\n**Step 3 — Sum of the diagonal elements.**\n$$\\text{Sum} = (a_{1}^{2} + a_{2}^{2} + a_{3}^{2}) + (b_{1}^{2} + b_{2}^{2} + b_{3}^{2}) + (c_{1}^{2} + c_{2}^{2} + c_{3}^{2}) = \\sum_{\\text{all 9 entries}} a_{ij}^{2} = 3$$\nSince every entry lies in $\\{-1, 0, 1\\}$, each $a_{ij}^{2}$ is either $0$ or $1$. A total of $3$ means exactly three entries have square $1$ (i.e. they are $1$ or $-1$) and the remaining six entries are $0$.\n**Step 4 — Count the matrices.** Choose which 3 of the 9 positions are non-zero:\n$${}^{9}C_{3} = \\frac{9 \\times 8 \\times 7}{3 \\times 2} = 84 \\text{ ways}$$\nEach of these three chosen entries can independently be $1$ or $-1$: $2 \\times 2 \\times 2 = 8$ ways.\n**Step 5 — Total.**\n$$84 \\times 2 \\times 2 \\times 2 = 672$$",
+   "commonMistakes": "Assuming only the diagonal entries of $A$ contribute (which would give just $2^{3} = 8$), or forgetting that each chosen non-zero position can be $+1$ OR $-1$ (giving only ${}^{9}C_{3} = 84$).",
+   "alternativeMethod": null,
+   "verification": "${}^{9}C_{3} \\times 2^{3} = 84 \\times 8 = 672$ ✓ — matches the printed answer [672].",
+   "sourceReferences": [
+    "Printed official solution — JEE Main 2020 (2020-01-08 Morning), Q.21"
    ],
    "isAiGenerated": false
   }
@@ -127,107 +148,86 @@
   }
  },
  {
-  "publicId": "PYQ20-0108-M-M-21",
+  "publicId": "PYQ20-0108-M-M-17",
   "subjectKey": "mathematics",
-  "chapterKey": "mathematics:sets-relations-functions",
-  "type": "numerical",
-  "text": "The number of all $3 \\times 3$ matrices $A$, with entries from the set $\\{-1, 0, 1\\}$ such that the sum of the diagonal elements of $AA^{T}$ is 3, is __________.",
-  "options": [],
-  "correctOptions": null,
-  "numericalAnswer": 672.0,
-  "numericalTolerance": 0,
+  "chapterKey": "mathematics:mathematical-reasoning",
+  "type": "mcq_single",
+  "text": "The mean and the standard deviation (s.d.) of 10 observations are 20 and 2 respectively. Each of these 10 observations is multiplied by $p$ and then reduced by $q$, where $p \\neq 0$ and $q \\neq 0$. If the new mean and new s.d. become half of their original values, then $q$ is equal to -",
+  "options": [
+   "$-10$",
+   "$-5$",
+   "$-20$",
+   "$10$"
+  ],
+  "correctOptions": [
+   2
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
   "difficulty": "medium",
   "sourceExam": "JEE Main",
   "sourceYear": 2020,
   "sourceDate": "2020-01-08 09:30",
   "sourceShift": "Morning",
-  "sourceQuestionNumber": 21,
-  "sourceReference": "JEE Main 2020 official paper — 2020-01-08 Morning shift, Q.21 (original PDF)",
+  "sourceQuestionNumber": 17,
+  "sourceReference": "JEE Main 2020 official paper — 2020-01-08 Morning shift, Q.17 (original PDF)",
   "tags": [],
   "images": [],
   "solution": {
-   "keyConcept": "The $i$-th diagonal element of $AA^{T}$ is the squared length of the $i$-th row of $A$, so the trace of $AA^{T}$ equals the sum of squares of ALL entries of $A$ (squared Frobenius norm).",
+   "keyConcept": "A linear transformation $x \\mapsto px + q$ changes the mean to $p\\,\\bar{x} + q$ and the standard deviation to $|p|\\,\\sigma$ (the s.d. is unaffected by the shift $q$ and scales by $|p|$, not $p$).",
    "formulas": [
-    "\\text{tr}(AA^{T}) = \\sum_{i=1}^{3}\\sum_{j=1}^{3} a_{ij}^{2}",
-    "{}^{n}C_{r} = \\frac{n!}{r!\\,(n-r)!}"
+    "\\text{new mean} = p\\,\\bar{x} + q",
+    "\\text{new s.d.} = |p|\\,\\sigma"
    ],
-   "body": "**Step 1 — Set up $A$.** Let\n$$A = \\begin{bmatrix} a_{1} & a_{2} & a_{3}\\\\ b_{1} & b_{2} & b_{3}\\\\ c_{1} & c_{2} & c_{3}\\end{bmatrix},\\qquad A^{T} = \\begin{bmatrix} a_{1} & b_{1} & c_{1}\\\\ a_{2} & b_{2} & c_{2}\\\\ a_{3} & b_{3} & c_{3}\\end{bmatrix}$$\n**Step 2 — Diagonal entries of $AA^{T}$.** The $(1,1)$ entry of $AA^{T}$ is the dot product of row 1 of $A$ with itself:\n$$(AA^{T})_{11} = a_{1}^{2} + a_{2}^{2} + a_{3}^{2},\\quad (AA^{T})_{22} = b_{1}^{2} + b_{2}^{2} + b_{3}^{2},\\quad (AA^{T})_{33} = c_{1}^{2} + c_{2}^{2} + c_{3}^{2}$$\n**Step 3 — Sum of the diagonal elements.**\n$$\\text{Sum} = (a_{1}^{2} + a_{2}^{2} + a_{3}^{2}) + (b_{1}^{2} + b_{2}^{2} + b_{3}^{2}) + (c_{1}^{2} + c_{2}^{2} + c_{3}^{2}) = \\sum_{\\text{all 9 entries}} a_{ij}^{2} = 3$$\nSince every entry lies in $\\{-1, 0, 1\\}$, each $a_{ij}^{2}$ is either $0$ or $1$. A total of $3$ means exactly three entries have square $1$ (i.e. they are $1$ or $-1$) and the remaining six entries are $0$.\n**Step 4 — Count the matrices.** Choose which 3 of the 9 positions are non-zero:\n$${}^{9}C_{3} = \\frac{9 \\times 8 \\times 7}{3 \\times 2} = 84 \\text{ ways}$$\nEach of these three chosen entries can independently be $1$ or $-1$: $2 \\times 2 \\times 2 = 8$ ways.\n**Step 5 — Total.**\n$$84 \\times 2 \\times 2 \\times 2 = 672$$",
-   "commonMistakes": "Assuming only the diagonal entries of $A$ contribute (which would give just $2^{3} = 8$), or forgetting that each chosen non-zero position can be $+1$ OR $-1$ (giving only ${}^{9}C_{3} = 84$).",
+   "body": "**Step 1 — Effect of multiplying by $p$.** For observations $x_{1}, x_{2}, \\ldots, x_{10}$ with mean $20$ and s.d. $2$:\n$$px_{1}, px_{2}, \\ldots, px_{10} \\Rightarrow \\text{mean} = 20p,\\ \\text{s.d.} = |p| \\cdot 2$$\n**Step 2 — Effect of then reducing by $q$.** Subtracting the same constant $q$ from every observation shifts only the mean:\n$$px_{1} - q, px_{2} - q, \\ldots, px_{10} - q \\Rightarrow \\text{mean} = 20p - q,\\ \\text{s.d.} = |p| \\cdot 2$$\n**Step 3 — Apply the s.d. condition.** The new s.d. is half of the original $2$, i.e. $1$:\n$$|p| \\cdot 2 = 1 \\Rightarrow |p| = \\frac{1}{2} \\Rightarrow p = \\frac{1}{2} \\text{ or } p = -\\frac{1}{2}$$\n**Step 4 — Apply the mean condition.** The new mean is half of $20$, i.e. $10$:\n$$20p - q = 10$$\nIf $p = \\frac{1}{2}$: $10 - q = 10 \\Rightarrow q = 0$, which is rejected since $q \\neq 0$.\nIf $p = -\\frac{1}{2}$: $20\\left(-\\frac{1}{2}\\right) - q = 10 \\Rightarrow -10 - q = 10 \\Rightarrow q = -20$\n**Step 5 — Final answer.**\n$$q = -20$$\nwhich is option (3).",
+   "commonMistakes": "Taking the new s.d. as $p \\cdot 2$ instead of $|p| \\cdot 2$ (this loses the root $p = -\\frac{1}{2}$ and, combined with $q \\neq 0$, leaves no answer); also forgetting that $q = 0$ must be discarded because the problem states $q \\neq 0$.",
    "alternativeMethod": null,
-   "verification": "${}^{9}C_{3} \\times 2^{3} = 84 \\times 8 = 672$ ✓ — matches the printed answer [672].",
+   "verification": "With $p = -\\frac{1}{2}$, $q = -20$: new mean $= 20\\left(-\\frac{1}{2}\\right) - (-20) = -10 + 20 = 10$ (half of 20) and new s.d. $= \\left|-\\frac{1}{2}\\right| \\cdot 2 = 1$ (half of 2) ✓ — matching the printed answer $q = -20$.",
    "sourceReferences": [
-    "Printed official solution — JEE Main 2020 (2020-01-08 Morning), Q.21"
+    "Printed official solution — JEE Main 2020 (2020-01-08 Morning), Q.17"
    ],
    "isAiGenerated": false
   }
  },
  {
-  "publicId": "PYQ20-0108-M-M-22",
-  "subjectKey": "mathematics",
-  "chapterKey": "mathematics:permutations-combinations",
-  "type": "numerical",
-  "text": "An urn contains 5 red marbles, 4 black marbles and 3 white marbles. Then the number of ways in which 4 marbles can be drawn so that at the most three of them are red is __________.",
-  "options": [],
-  "correctOptions": null,
-  "numericalAnswer": 490.0,
-  "numericalTolerance": 0,
-  "difficulty": "medium",
-  "sourceExam": "JEE Main",
-  "sourceYear": 2020,
-  "sourceDate": "2020-01-08 09:30",
-  "sourceShift": "Morning",
-  "sourceQuestionNumber": 22,
-  "sourceReference": "JEE Main 2020 official paper — 2020-01-08 Morning shift, Q.22 (original PDF)",
-  "tags": [],
-  "images": [],
-  "solution": {
-   "keyConcept": "Complementary counting: \"at most three red\" among 4 drawn marbles excludes only the single case where all 4 drawn marbles are red.",
-   "formulas": [
-    "{}^{n}C_{r} = \\frac{n!}{r!\\,(n-r)!}",
-    "\\text{at most 3 red} = \\text{total selections} - \\text{selections with 4 red}"
-   ],
-   "body": "**Step 1 — Total marbles.** The urn has $5 + 4 + 3 = 12$ marbles.\n**Step 2 — Total ways to draw 4 marbles.** Any 4 marbles out of 12 can be selected in\n$${}^{12}C_{4} = \\frac{12 \\times 11 \\times 10 \\times 9}{4 \\times 3 \\times 2 \\times 1} = 495 \\text{ ways}$$\n**Step 3 — Subtract the excluded case.** \"At most three red\" fails only when all 4 drawn marbles are red; there are only 5 red marbles, so this happens in\n$${}^{5}C_{4} = 5 \\text{ ways}$$\n**Step 4 — Required count.**\n$$\\text{Required ways} = 495 - 5 = 490$$",
-   "commonMistakes": "Doing laborious casework on 0, 1, 2, 3 red marbles and dropping a case, or reading \"at most three\" as \"exactly three\"; the complement (all 4 red) is a single subtraction.",
-   "alternativeMethod": null,
-   "verification": "${}^{12}C_{4} - {}^{5}C_{4} = 495 - 5 = 490$ ✓ — matches the printed answer [490].",
-   "sourceReferences": [
-    "Printed official solution — JEE Main 2020 (2020-01-08 Morning), Q.22"
-   ],
-   "isAiGenerated": false
-  }
- },
- {
-  "publicId": "PYQ20-0108-M-M-23",
+  "publicId": "PYQ20-0108-M-M-16",
   "subjectKey": "mathematics",
   "chapterKey": "mathematics:probability",
-  "type": "numerical",
-  "text": "The sum $\\sum_{k=1}^{20}\\left(1 + 2 + 3 + .... + k\\right)$ is __________.",
-  "options": [],
-  "correctOptions": null,
-  "numericalAnswer": 1540.0,
-  "numericalTolerance": 0,
+  "type": "mcq_single",
+  "text": "Let $f(x) = \\left(\\sin\\left(\\tan^{-1}x\\right) + \\sin\\left(\\cot^{-1}x\\right)\\right)^{2} - 1$, $|x| > 1$. If $\\frac{dy}{dx} = \\frac{1}{2}\\frac{d}{dx}\\left(\\sin^{-1}\\left(f(x)\\right)\\right)$ and $y\\left(\\sqrt{3}\\right) = \\frac{\\pi}{6}$, then $y\\left(-\\sqrt{3}\\right)$ is equal to -",
+  "options": [
+   "$\\frac{2\\pi}{3}$",
+   "$\\frac{5\\pi}{6}$",
+   "$-\\frac{\\pi}{6}$",
+   "$\\frac{\\pi}{3}$"
+  ],
+  "correctOptions": [
+   1
+  ],
+  "numericalAnswer": null,
+  "numericalTolerance": null,
   "difficulty": "medium",
   "sourceExam": "JEE Main",
   "sourceYear": 2020,
   "sourceDate": "2020-01-08 09:30",
   "sourceShift": "Morning",
-  "sourceQuestionNumber": 23,
-  "sourceReference": "JEE Main 2020 official paper — 2020-01-08 Morning shift, Q.23 (original PDF)",
+  "sourceQuestionNumber": 16,
+  "sourceReference": "JEE Main 2020 official paper — 2020-01-08 Morning shift, Q.16 (original PDF)",
   "tags": [],
   "images": [],
   "solution": {
-   "keyConcept": "Replace the inner sum by $\\frac{k(k+1)}{2}$, then use the standard summation formulas $\\sum k^{2} = \\frac{n(n+1)(2n+1)}{6}$ and $\\sum k = \\frac{n(n+1)}{2}$.",
+   "keyConcept": "For $|x| > 1$, $\\sin^{-1}\\left(\\frac{2x}{1+x^{2}}\\right) = \\sin^{-1}(\\sin 2\\theta)$ with $x = \\tan\\theta$, and since $2\\theta \\notin \\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right]$, it simplifies piecewise to $\\pm\\pi - 2\\tan^{-1}x$, whose derivative is the same on both intervals.",
    "formulas": [
-    "1 + 2 + 3 + \\ldots + k = \\frac{k(k+1)}{2}",
-    "\\sum_{k=1}^{n} k^{2} = \\frac{n(n+1)(2n+1)}{6}",
-    "\\sum_{k=1}^{n} k = \\frac{n(n+1)}{2}"
+    "\\sin(\\tan^{-1}x) = \\frac{x}{\\sqrt{1+x^{2}}},\\ \\sin(\\cot^{-1}x) = \\frac{1}{\\sqrt{1+x^{2}}}",
+    "\\sin^{-1}(\\sin 2\\theta) = \\pi - 2\\theta \\text{ for } 2\\theta \\in \\left(\\frac{\\pi}{2}, \\pi\\right)",
+    "\\frac{dy}{dx} = \\frac{1}{2}\\frac{d}{dx}\\left(\\sin^{-1}(f(x))\\right)"
    ],
-   "body": "**Step 1 — Simplify the inner sum.** For each $k$,\n$$1 + 2 + 3 + \\ldots + k = \\frac{k(k+1)}{2}$$\nso\n$$S = \\sum_{k=1}^{20} \\frac{k(k+1)}{2} = \\frac{1}{2}\\sum_{k=1}^{20}\\left(k^{2} + k\\right) = \\sum_{k=1}^{20}\\frac{k^{2}}{2} + \\sum_{k=1}^{20}\\frac{k}{2}$$\n**Step 2 — Apply the summation formulas with $n = 20$.**\n$$\\sum_{k=1}^{20} k^{2} = \\frac{20 \\times 21 \\times 41}{6} = 2870,\\qquad \\sum_{k=1}^{20} k = \\frac{20 \\times 21}{2} = 210$$\n**Step 3 — Combine.**\n$$S = \\frac{1}{2} \\cdot \\frac{20 \\times 21 \\times 41}{6} + \\frac{1}{2} \\cdot \\frac{20 \\times 21}{2} = \\frac{2870}{2} + \\frac{210}{2} = 1435 + 105$$\n**Step 4 — Final answer.**\n$$S = 1540$$",
-   "commonMistakes": "Using $\\frac{n(n+1)(2n+1)}{2}$ instead of $\\div 6$ for $\\sum k^{2}$, or dropping the overall factor $\\frac{1}{2}$ after expanding $\\frac{k(k+1)}{2}$.",
+   "body": "**Step 1 — Simplify $f(x)$.** Since $\\sin(\\tan^{-1}x) = \\dfrac{x}{\\sqrt{1+x^{2}}}$ and $\\sin(\\cot^{-1}x) = \\dfrac{1}{\\sqrt{1+x^{2}}}$,\n$$f(x) = \\left(\\frac{x}{\\sqrt{1+x^{2}}} + \\frac{1}{\\sqrt{1+x^{2}}}\\right)^{2} - 1 = \\frac{(x+1)^{2}}{1+x^{2}} - 1 = \\frac{x^{2} + 2x + 1 - 1 - x^{2}}{1+x^{2}} = \\frac{2x}{1+x^{2}}$$\n**Step 2 — Rewrite $\\sin^{-1}(f(x))$.** Put $x = \\tan\\theta$; $|x| > 1$ gives $\\theta \\in \\left(\\frac{\\pi}{4}, \\frac{\\pi}{2}\\right) \\cup \\left(-\\frac{\\pi}{2}, -\\frac{\\pi}{4}\\right)$ and\n$$\\sin^{-1}(f(x)) = \\sin^{-1}\\left(\\frac{2\\tan\\theta}{1+\\tan^{2}\\theta}\\right) = \\sin^{-1}(\\sin 2\\theta),\\quad 2\\theta \\in \\left(\\frac{\\pi}{2}, \\pi\\right) \\cup \\left(-\\pi, -\\frac{\\pi}{2}\\right)$$\n**Step 3 — Remove $\\sin^{-1}$ piecewise.** For $2\\theta \\in \\left(\\frac{\\pi}{2}, \\pi\\right)$ ($x > 1$): $\\sin^{-1}(\\sin 2\\theta) = \\pi - 2\\theta = \\pi - 2\\tan^{-1}x$. For $2\\theta \\in \\left(-\\pi, -\\frac{\\pi}{2}\\right)$ ($x < -1$): $\\sin^{-1}(\\sin 2\\theta) = -\\pi - 2\\theta = -\\pi - 2\\tan^{-1}x$.\n**Step 4 — Differentiate.** On both intervals the constant $\\pm\\pi$ has zero derivative:\n$$\\frac{dy}{dx} = \\frac{1}{2}\\frac{d}{dx}\\left(\\pm\\pi - 2\\tan^{-1}x\\right) = \\frac{1}{2}\\left(\\frac{-2}{1+x^{2}}\\right) = \\frac{-1}{1+x^{2}}$$\n**Step 5 — Integrate.**\n$$\\int dy = \\int \\frac{-dx}{1+x^{2}} \\Rightarrow y = -\\tan^{-1}x + c$$\n**Step 6 — Use the initial condition.** $\\sqrt{3} > 1$, so using this branch:\n$$y(\\sqrt{3}) = -\\tan^{-1}(\\sqrt{3}) + c = -\\frac{\\pi}{3} + c = \\frac{\\pi}{6} \\Rightarrow c = \\frac{\\pi}{6} + \\frac{\\pi}{3} = \\frac{\\pi}{2}$$\n$$y = -\\tan^{-1}x + \\frac{\\pi}{2}$$\n**Step 7 — Evaluate at $x = -\\sqrt{3}$.**\n$$y(-\\sqrt{3}) = -\\tan^{-1}(-\\sqrt{3}) + \\frac{\\pi}{2} = \\frac{\\pi}{3} + \\frac{\\pi}{2} = \\frac{5\\pi}{6}$$\nHence $y(-\\sqrt{3}) = \\dfrac{5\\pi}{6}$, which is option (2).",
+   "commonMistakes": "Writing $\\sin^{-1}(\\sin 2\\theta) = 2\\theta$ directly (valid only for $2\\theta \\in [-\\frac{\\pi}{2}, \\frac{\\pi}{2}]$, but here $|x| > 1$ pushes $2\\theta$ outside); also, strictly the integration constants on $x > 1$ and $x < -1$ should be different (as the printed note remarks), so the printed key effectively uses the single constant $c = \\frac{\\pi}{2}$.",
    "alternativeMethod": null,
-   "verification": "$\\frac{2870 + 210}{2} = \\frac{3080}{2} = 1540$ ✓ — matches the printed answer [1540].",
+   "verification": "$y(-\\sqrt{3}) = -\\left(-\\frac{\\pi}{3}\\right) + \\frac{\\pi}{2} = \\frac{\\pi}{3} + \\frac{\\pi}{2} = \\frac{5\\pi}{6}$ — matches printed answer [2] $\\left(\\frac{5\\pi}{6}\\right)$.",
    "sourceReferences": [
-    "Printed official solution — JEE Main 2020 (2020-01-08 Morning), Q.23"
+    "Printed official solution — JEE Main 2020 (2020-01-08 Morning), Q.16"
    ],
    "isAiGenerated": false
   }
