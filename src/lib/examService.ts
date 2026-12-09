@@ -64,6 +64,8 @@ export interface GenerateExamInput {
   filters?: BuilderFilters
   /** Total question target — divided across the selected subjects */
   totalQuestions?: number
+  /** Explicit per-subject question counts, e.g. { physics: 10, chemistry: 20 } */
+  subjectCounts?: Partial<Record<SubjectKey, number>>
   userId?: string
 }
 
@@ -127,6 +129,12 @@ export async function generateExam(input: GenerateExamInput): Promise<{ examId: 
     const total = Math.min(Math.max(input.totalQuestions, 1), 90)
     perSubject = Math.max(1, Math.ceil(total / sectionKeys.length))
   }
+  const clampCount = (n: number) => Math.min(Math.max(Math.round(n), 1), 90)
+  const countFor = (sk: SubjectKey): number => {
+    const explicit = input.subjectCounts?.[sk]
+    if (explicit != null) return clampCount(explicit)
+    return clampCount(perSubject)
+  }
 
   const durationMinutes =
     input.durationMinutes ?? (sectionKeys.length === 1 ? Math.round(pattern.durationMinutes / 3) : pattern.durationMinutes)
@@ -139,7 +147,8 @@ export async function generateExam(input: GenerateExamInput): Promise<{ examId: 
       patternId: pattern.id,
       subjectKey: input.subjectKey ?? (sectionKeys.length === 1 ? sectionKeys[0] : null),
       year: input.year ?? input.filters?.year ?? null,
-      config: { ...input, seed, perSubject, durationMinutes } as unknown as Prisma.InputJsonValue,
+      config: { ...input, seed, perSubject, subjectCounts: input.subjectCounts ?? null, durationMinutes } as unknown as Prisma.InputJsonValue,
+      createdById: input.userId ?? null,
       isPublished: true,
     },
   })
@@ -212,11 +221,12 @@ export async function generateExam(input: GenerateExamInput): Promise<{ examId: 
     // pool must cover the WHOLE matching bank: a small `take` without ORDER BY
     // returns rows in physical (insertion) order — with year-clustered imports
     // every mock would silently draw from the same oldest year.
+    const want = countFor(sk)
     const shuffled = pool.map((q) => ({ q, r: rand() })).sort((a, b) => a.r - b.r)
-    const chosen = shuffled.slice(0, perSubject).map((x) => x.q.id)
-    if (chosen.length < perSubject) {
+    const chosen = shuffled.slice(0, want).map((x) => x.q.id)
+    if (chosen.length < want) {
       warnings.push(
-        `${sk}: only ${chosen.length} questions available (wanted ${perSubject}) — exam shortened honestly.`
+        `${sk}: only ${chosen.length} questions available (wanted ${want}) — exam shortened honestly.`
       )
     }
     for (const qid of chosen) {

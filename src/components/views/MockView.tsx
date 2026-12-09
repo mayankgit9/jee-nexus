@@ -240,6 +240,8 @@ export function MockView({ loggedIn, onRequireAuth }: { loggedIn: boolean; onReq
   const list = useApi<{ exams: ExamListItem[] }>('/api/exam/list')
   const history = useApi<{ attempts: AttemptListItem[] }>(loggedIn ? '/api/exam/result' : null)
 
+  const [lastAttemptId, setLastAttemptId] = useState<string | null>(null)
+
   const startExam = async (examId: string) => {
     if (!loggedIn) { onRequireAuth(); return }
     try {
@@ -263,10 +265,14 @@ export function MockView({ loggedIn, onRequireAuth }: { loggedIn: boolean; onReq
     return (
       <ExamRunner
         data={activeAttempt}
-        onFinish={async () => {
+        onFinish={async (attemptId?: string) => {
           setActiveAttempt(null)
           list.reload()
           history.reload()
+          if (attemptId) {
+            setLastAttemptId(attemptId)
+            await openResult(attemptId)
+          }
         }}
       />
     )
@@ -307,6 +313,7 @@ function ExamListView({ list, history, loggedIn, onStart, onOpenResult, onRequir
   const [ctAttemptState, setCtAttemptState] = useState<AttemptStateFilter>('all')
   const [ctCount, setCtCount] = useState(10)
   const [ctMinutes, setCtMinutes] = useState(30)
+  const [ctPerSubject, setCtPerSubject] = useState<Partial<Record<SubjectKey, number>>>({})
   const [creating, setCreating] = useState(false)
   const [warnings, setWarnings] = useState<string[]>([])
   const [generatingFull, setGeneratingFull] = useState(false)
@@ -421,6 +428,7 @@ function ExamListView({ list, history, loggedIn, onStart, onOpenResult, onRequir
         kind: 'custom',
         durationMinutes: ctMinutes,
         totalQuestions: ctCount,
+        ...(Object.keys(ctPerSubject).length ? { subjectCounts: ctPerSubject } : {}),
         filters: buildFilters(),
       })
       setCreateOpen(false)
@@ -444,7 +452,7 @@ function ExamListView({ list, history, loggedIn, onStart, onOpenResult, onRequir
     try {
       await api('/api/exam/configs', {
         name,
-        config: { ...buildFilters(), totalQuestions: ctCount, durationMinutes: ctMinutes },
+        config: { ...buildFilters(), totalQuestions: ctCount, durationMinutes: ctMinutes, subjectCounts: ctPerSubject },
       })
       toast({ title: 'Configuration saved', description: `Load "${name}" any time from the saved list.` })
       setSaveName('')
@@ -467,6 +475,7 @@ function ExamListView({ list, history, loggedIn, onStart, onOpenResult, onRequir
     setCtShift(cfg.shift ?? '')
     setCtAttemptState(ATTEMPT_STATE_CHIPS.some((s) => s.key === cfg.attemptState) ? (cfg.attemptState as AttemptStateFilter) : 'all')
     setCtCount(Math.min(Math.max(cfg.totalQuestions ?? 10, 1), 90))
+    setCtPerSubject((cfg.subjectCounts ?? {}) as Partial<Record<SubjectKey, number>>)
     setCtMinutes(Math.min(Math.max(cfg.durationMinutes ?? 30, 5), 240))
     toast({ title: `Loaded "${c.name}"`, description: 'Tweak anything, then generate & start.' })
     // bump the preset's last-used timestamp (fire and forget)
@@ -736,6 +745,38 @@ function ExamListView({ list, history, loggedIn, onStart, onOpenResult, onRequir
                 <Label htmlFor="ct-min">Duration (5–240 min)</Label>
                 <Input id="ct-min" type="number" min={5} max={240} value={ctMinutes} onChange={(e) => setCtMinutes(Number(e.target.value))} />
               </div>
+            </div>
+
+            <div className="space-y-1.5">
+              <Label>Questions per subject (optional — overrides the even split)</Label>
+              <div className="grid grid-cols-3 gap-2">
+                {SUBJECT_CHIPS.map((s) => {
+                  const active = ctSubjects.length === 0 || ctSubjects.includes(s.key)
+                  return (
+                    <div key={s.key} className={active ? '' : 'opacity-40'}>
+                      <Input
+                        aria-label={`${s.label} question count`}
+                        type="number"
+                        min={0}
+                        max={90}
+                        placeholder={s.label.slice(0, 3) + '.'}
+                        disabled={!active}
+                        value={ctPerSubject[s.key] ?? ''}
+                        onChange={(e) => {
+                          const v = e.target.value === '' ? undefined : Math.min(Math.max(Number(e.target.value), 0), 90)
+                          setCtPerSubject((m) => {
+                            const next = { ...m }
+                            if (v == null || v === 0) delete next[s.key]
+                            else next[s.key] = v
+                            return next
+                          })
+                        }}
+                      />
+                    </div>
+                  )
+                })}
+              </div>
+              <p className="text-xs text-muted-foreground">Leave empty for an even split of the total across selected subjects.</p>
             </div>
 
             <Separator />

@@ -66,6 +66,25 @@ export async function computeExamAnalytics(userId: string, attemptId: string) {
 
   const answers = attempt.answers as unknown as AnswerRow[]
 
+  // Full exam composition — totals must come from the exam itself, otherwise
+  // never-visited questions (no answer row) are silently missing from max/total.
+  const examComposition = await db.examQuestion.findMany({
+    where: { examId: attempt.examId },
+    select: {
+      section: true,
+      question: { select: { id: true, chapter: { select: { key: true, name: true } } } },
+    },
+  })
+  const examTotalBySection: Record<string, number> = {}
+  const examChapters: Record<string, { name: string; subject: string; total: number }> = {}
+  const examQuestionCount = examComposition.length
+  for (const eq of examComposition) {
+    examTotalBySection[eq.section] = (examTotalBySection[eq.section] ?? 0) + 1
+    const ck = eq.question.chapter.key
+    examChapters[ck] = examChapters[ck] ?? { name: eq.question.chapter.name, subject: eq.section, total: 0 }
+    examChapters[ck].total++
+  }
+
   // ---------- score analysis ----------
   const subjectScore: Record<string, { marks: number; correct: number; incorrect: number; unattempted: number; negative: number; time: number; total: number }> = {}
   const chapterAgg: Record<string, { name: string; subject: string; correct: number; incorrect: number; unattempted: number; marks: number; negative: number; time: number; total: number }> = {}
@@ -111,7 +130,7 @@ export async function computeExamAnalytics(userId: string, attemptId: string) {
     }
   }
 
-  const maxMarks = (attempt.maxMarks ?? answers.length * 4) || 0
+  const maxMarks = (attempt.maxMarks ?? examQuestionCount * 4) || 0
   const attempted = totalCorrect + totalIncorrect
   const accuracy = attempted > 0 ? Math.round((100 * totalCorrect) / attempted) : 0
   const percentage = maxMarks > 0 ? Math.round((100 * totalMarks) / maxMarks) : 0
@@ -162,10 +181,18 @@ export async function computeExamAnalytics(userId: string, attemptId: string) {
   const typeAverage = Object.fromEntries(
     Object.entries(typeStats).map(([k, v]) => [k, v.n > 0 ? Math.round(v.sum / v.n) : null])
   )
-  const avgByType: Record<string, number> = {}
+  // pooled mean per type (sum over all difficulties / n) — NOT the sum of
+  // per-(type,difficulty) averages, which inflated the baseline
+  const typePool: Record<string, { sum: number; n: number }> = {}
   for (const [k, v] of Object.entries(typeStats)) {
     const type = k.split('|')[0]
-    avgByType[type] = (avgByType[type] ?? 0) + (v.n > 0 ? Math.round(v.sum / v.n) : 0)
+    typePool[type] = typePool[type] ?? { sum: 0, n: 0 }
+    typePool[type].sum += v.sum
+    typePool[type].n += v.n
+  }
+  const avgByType: Record<string, number> = {}
+  for (const [type, v] of Object.entries(typePool)) {
+    avgByType[type] = v.n > 0 ? Math.round(v.sum / v.n) : 0
   }
 
   // Question selection analysis: flag genuinely inefficient choices.
@@ -235,17 +262,21 @@ export async function computeExamAnalytics(userId: string, attemptId: string) {
       incorrect: totalIncorrect,
       unattempted: totalUnattempted,
       negative: Math.round(totalNegative * 100) / 100,
-      subjects: Object.entries(subjectScore).map(([key, s]) => ({
+      subjects: Object.entries(subjectScore).map(([key, s]) => {
+        const examTotal = examTotalBySection[key] ?? s.total
+        return {
         key,
         marks: Math.round(s.marks * 100) / 100,
-        max: s.total * 4,
+        max: examTotal * 4,
         correct: s.correct,
         incorrect: s.incorrect,
-        unattempted: s.unattempted,
+        unattempted: s.unattempted + Math.max(0, examTotal - s.total),
         negative: Math.round(s.negative * 100) / 100,
         accuracy: s.correct + s.incorrect > 0 ? Math.round((100 * s.correct) / (s.correct + s.incorrect)) : 0,
         time: s.time,
-      })),
+        total: examTotal,
+        }
+      }),
     },
     time: {
       total: totalTime,
@@ -263,7 +294,7 @@ export async function computeExamAnalytics(userId: string, attemptId: string) {
 export async function computeHistoryTrends(userId: string) {
   const attempts = await db.examAttempt.findMany({
     where: { userId, status: { not: 'in_progress' } },
-    orderBy: { submittedAt: 'asc' },
+    orderBy: { submittedAt: 'desc' },
     take: 60,
     include: {
       answers: { select: { isCorrect: true, marksAwarded: true, timeSpentSeconds: true, examQuestion: { select: { section: true, question: { select: { chapter: { select: { key: true, name: true } } } } } } } },
@@ -271,7 +302,8 @@ export async function computeHistoryTrends(userId: string) {
     },
   })
 
-  const timeline = attempts.map((a, i) => {
+  const ordered = [...attempts].reverse()
+  const timeline = ordered.map((a, i) => {
     const graded = a.answers.filter((x) => x.isCorrect !== null)
     const correct = a.answers.filter((x) => x.isCorrect === true).length
     const incorrect = graded.length - correct

@@ -37,7 +37,7 @@ export interface StartResponse {
 }
 export type AnswerState = { selectedOptions: number[]; numericalValue: string; visited: boolean; markedForReview: boolean }
 
-export function ExamRunner({ data, onFinish }: { data: StartResponse; onFinish: () => void }) {
+export function ExamRunner({ data, onFinish }: { data: StartResponse; onFinish: (attemptId?: string) => void }) {
   const questions = data.questions
   const sections = useMemo(() => {
     const seen = new Map<string, { key: SubjectKey; label: string; ids: string[] }>()
@@ -64,7 +64,12 @@ export function ExamRunner({ data, onFinish }: { data: StartResponse; onFinish: 
     }
     return init
   })
-  const [remainingMs, setRemainingMs] = useState(() => new Date(data.endsAt).getTime() - Date.now())
+  const serverSkewRef = useRef(0)
+  if (data.serverNow) {
+    const skew = Date.now() - new Date(data.serverNow).getTime()
+    if (Math.abs(skew) > 2000) serverSkewRef.current = skew
+  }
+  const [remainingMs, setRemainingMs] = useState(() => new Date(data.endsAt).getTime() - (Date.now() - serverSkewRef.current))
   const [submitOpen, setSubmitOpen] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const submittedRef = useRef(false)
@@ -81,7 +86,7 @@ export function ExamRunner({ data, onFinish }: { data: StartResponse; onFinish: 
 
   // countdown
   useEffect(() => {
-    const t = setInterval(() => setRemainingMs(new Date(data.endsAt).getTime() - Date.now()), 1000)
+    const t = setInterval(() => setRemainingMs(new Date(data.endsAt).getTime() - (Date.now() - serverSkewRef.current)), 1000)
     return () => clearInterval(t)
   }, [data.endsAt])
 
@@ -116,19 +121,30 @@ export function ExamRunner({ data, onFinish }: { data: StartResponse; onFinish: 
       })
       toast({
         title: `Submitted — ${r.totalMarks}/${r.maxMarks}`,
-        description: r.status === 'expired' ? 'Auto-submitted at time limit.' : 'Open the result from attempt history.',
+        description: r.status === 'expired' ? 'Auto-submitted at time limit.' : 'Opening your analysis…',
       })
-      onFinish()
+      onFinish(data.attemptId)
     } catch (e) {
+      // retry with backoff — never hammer the endpoint every second
       submittedRef.current = false
       setSubmitting(false)
+      submitRetryRef.current = Math.min((submitRetryRef.current ?? 0) + 1, 5)
       toast({ title: 'Submission failed', description: (e as Error).message, variant: 'destructive' })
     }
   }, [data.attemptId, onFinish])
 
-  // auto-submit at zero (client trigger; server remains authoritative on grading)
+  // auto-submit at zero (client trigger; server remains authoritative on grading).
+  // Backoff so a failing submit is retried a few seconds apart, not every tick.
+  const retryRef = useRef(0)
+  const submitRetryRef = useRef(0)
   useEffect(() => {
-    if (remainingMs <= 0 && !submittedRef.current) doSubmit()
+    if (remainingMs > 0 || submittedRef.current) return
+    const delay = Math.min(1000 * Math.pow(2, retryRef.current), 8000)
+    const t = setTimeout(() => {
+      retryRef.current += 1
+      doSubmit()
+    }, delay)
+    return () => clearTimeout(t)
   }, [remainingMs, doSubmit])
 
   const counts = useMemo(() => {
@@ -145,14 +161,36 @@ export function ExamRunner({ data, onFinish }: { data: StartResponse; onFinish: 
     return { answered, notAnswered, marked, answeredMarked, notVisited }
   }, [answers, questions])
 
-  if (!current) return null
+  if (!current) {
+    return (
+      <div className="min-h-screen flex flex-col items-center justify-center gap-4 p-8 text-center">
+        <p className="text-lg font-medium">This test has no questions.</p>
+        <button className="underline text-sm" onClick={() => onFinish()}>Back to mock tests</button>
+      </div>
+    )
+  }
 
   const setAnswer = (patch: Partial<AnswerState>, persistPatch: Partial<AnswerState>) => {
     setAnswers((a) => ({ ...a, [currentId]: { ...a[currentId], ...patch } }))
     persist(currentId, persistPatch)
   }
 
-  const goTo = (id: string) => setCurrentId(id)
+  const goTo = (id: string) => {
+    // flush the outgoing question's time so palette-heavy users get honest
+    // time analytics (the answer API upserts; visited-only rows are fine)
+    const cur = questions.find((q) => q.examQuestionId === currentId)
+    const spent = Math.round((Date.now() - questionStartRef.current) / 1000)
+    questionStartRef.current = Date.now()
+    if (cur && spent >= 1) {
+      api('/api/exam/answer', {
+        attemptId: data.attemptId,
+        examQuestionId: cur.examQuestionId,
+        visited: true,
+        timeDeltaSeconds: Math.min(spent, 600),
+      }).catch(() => {})
+    }
+    setCurrentId(id)
+  }
   const nextQ = () => {
     const ids = sections[sectionIdx].ids
     const pos = ids.indexOf(currentId)

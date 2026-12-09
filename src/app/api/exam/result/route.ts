@@ -76,10 +76,18 @@ export async function GET(req: NextRequest) {
       const ans = byExamQuestionId.get(eq.id)
       const sec = sectionTotals.get(eq.section) ?? { marks: 0, max: 0, correct: 0, wrong: 0, unattempted: 0 }
       sec.marks += ans?.marksAwarded ?? 0
+      const graded = ans != null && ans.isCorrect !== null
       sec.max += 4
-      if (ans?.marksAwarded === null || ans?.marksAwarded === undefined) sec.unattempted++
-      else if ((ans?.isCorrect ?? false) || (ans?.marksAwarded ?? 0) > 0) sec.correct++
-      else sec.wrong++
+      if (graded && (ans.isCorrect === true || (ans.marksAwarded ?? 0) > 0)) {
+        sec.correct++
+      } else if (graded) {
+        sec.incorrect++
+        sec.wrong++
+      } else {
+        // no graded answer row: either visited-but-skipped or never visited —
+        // both are honestly unattempted
+        sec.unattempted++
+      }
       sectionTotals.set(eq.section, sec)
 
       return {

@@ -23,7 +23,7 @@ const config: runtime.GetPrismaClientConfig = {
       "value": "prisma-client"
     },
     "output": {
-      "value": "/home/z/jee-nexus-repo/src/generated/worker",
+      "value": "/home/z/my-project/repo/src/generated/worker",
       "fromEnvVar": null
     },
     "config": {
@@ -40,7 +40,7 @@ const config: runtime.GetPrismaClientConfig = {
       }
     ],
     "previewFeatures": [],
-    "sourceFilePath": "/home/z/jee-nexus-repo/prisma/schema.prisma",
+    "sourceFilePath": "/home/z/my-project/repo/prisma/schema.prisma",
     "isCustomOutput": true
   },
   "relativePath": "../../../prisma",

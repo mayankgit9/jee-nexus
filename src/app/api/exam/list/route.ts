@@ -1,5 +1,5 @@
 import { db } from '@/lib/db'
-import { jsonError, requireUser, rateLimit } from '@/lib/auth'
+import { jsonError, requireUser, rateLimit, getSessionUser } from '@/lib/auth'
 import { generateExam, ensureDefaultPatterns } from '@/lib/examService'
 
 /**
@@ -9,8 +9,18 @@ import { generateExam, ensureDefaultPatterns } from '@/lib/examService'
 export async function GET() {
   try {
     await ensureDefaultPatterns()
+    // Custom builder exams are personal — only list your own. Shared presets
+    // (full_length / subject / chapter) stay public for everyone.
+    const me = await getSessionUser().catch(() => null)
     const exams = await db.exam.findMany({
-      where: { isPublished: true, kind: { not: 'pyq_year' } }, // PYQ papers live in their own dedicated section
+      where: {
+        isPublished: true,
+        kind: { not: 'pyq_year' },
+        OR: [
+          { kind: { not: 'custom' } },
+          ...(me ? [{ createdById: me.id }] : []),
+        ],
+      },
       include: {
         pattern: true,
         _count: { select: { examQuestions: true, attempts: true } },
@@ -56,6 +66,12 @@ export async function POST(req: Request) {
     const chapterKey = body.chapterKey ? String(body.chapterKey) : undefined
     const year = body.year ? Number(body.year) : undefined
     const questionsPerSubject = body.questionsPerSubject ? Math.min(Math.max(Number(body.questionsPerSubject), 1), 25) : undefined
+    const rawCounts = (body.subjectCounts ?? {}) as Record<string, unknown>
+    const subjectCounts = Object.fromEntries(
+      Object.entries(rawCounts)
+        .filter(([k, v]) => ['physics', 'chemistry', 'mathematics'].includes(k) && v != null && Number(v) > 0)
+        .map(([k, v]) => [k, Math.min(Math.max(Math.round(Number(v)), 1), 90)])
+    )
     const durationMinutes = body.durationMinutes ? Math.min(Math.max(Number(body.durationMinutes), 5), 240) : undefined
 
     // ---- Custom Test Builder filters (0019, Part F) ----
@@ -94,6 +110,9 @@ export async function POST(req: Request) {
       durationMinutes,
       ...(hasBuilderFilters ? { filters } : {}),
       ...(totalQuestions ? { totalQuestions } : {}),
+      ...(Object.keys(subjectCounts).length
+        ? { subjectCounts: subjectCounts as Partial<Record<'physics' | 'chemistry' | 'mathematics', number>> }
+        : {}),
       userId: user.id,
     })
     return Response.json(r)

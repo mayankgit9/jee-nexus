@@ -1,0 +1,25 @@
+name: Import PYQ corpus (2026 rebuild)
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'dry-run | import'
+        required: true
+        default: 'import'
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - name: Install
+        run: bun install
+      - name: Prisma generate
+        run: bunx prisma generate
+      - name: Import corpus
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: bun scripts/pyq2026/import_corpus.ts ${{ github.event.inputs.mode == 'dry-run' && '--dry-run' || '' }}
