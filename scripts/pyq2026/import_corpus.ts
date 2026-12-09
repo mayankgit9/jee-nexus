@@ -142,6 +142,11 @@ async function main() {
     return
   }
 
+  // real run: load the corpus
+  for (const y of [2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]) {
+    const rows: CorpusRecord[] = JSON.parse(readFileSync(join(dir, `${y}.json`), 'utf-8'))
+    records.push(...rows)
+  }
   console.log(`[import] ${records.length} corpus records loaded`)
 
   console.log('[import] wiping all existing PYQ data…')
