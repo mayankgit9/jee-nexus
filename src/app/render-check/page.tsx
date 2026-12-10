@@ -47,9 +47,19 @@ export default function RenderCheckPage() {
       get state() { return { ...stateRef.current, issues: [...stateRef.current.issues] } },
       stop() { stateRef.current.stop = true },
     }
-    api<{ user: { role: string } | null }>('/api/auth/me')
-      .then((r) => setAuth(r.user?.role === 'admin' ? 'admin' : 'denied'))
-      .catch(() => setAuth('denied'))
+    ;(async () => {
+      for (let attempt = 0; attempt < 5; attempt++) {
+        try {
+          const r = await api<{ user: { role: string } | null }>('/api/auth/me')
+          setAuth(r.user?.role === 'admin' ? 'admin' : 'denied')
+          if (r.user?.role === 'admin') return
+          return // non-admin: stop retrying
+        } catch {
+          await new Promise((res) => setTimeout(res, 8000 + attempt * 6000))
+        }
+      }
+      setAuth('denied')
+    })()
   }, [])
 
   const waitImages = useCallback(async (root: HTMLElement): Promise<string[]> => {
