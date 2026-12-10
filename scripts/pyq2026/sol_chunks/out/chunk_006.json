@@ -1,0 +1,230 @@
+{
+ "PYQ26-0124-M-P-36": {
+  "keyConcept": "For a cut spring, k·L = constant, so a piece with quarter of the original length is four times as stiff.",
+  "formulas": [
+   "$kL = k'L'$",
+   "$k' = \\frac{kL}{L/4} = 4k$"
+  ],
+  "body": "Concept: for a uniform spring the stiffness per unit length is fixed, so when it is cut, each piece's force constant scales inversely with its length (the pieces in series must rebuild the original k).\nGoverning relation: k × L = k′ × L′ for every piece of the same spring.\nThe cut ratio is 1:3, so the smaller piece has length L′ = L/4; hence k′ = k × L/(L/4) = 4k.\nWith k = 15 N/m for the full spring, the smaller piece has k′ = 4 × 15 = 60 N/m. ∴ the correct answer is option (3).",
+  "derivedAnswer": "3",
+  "keyConflict": false
+ },
+ "PYQ26-0124-M-P-37": {
+  "keyConcept": "Meter bridge balance R_left/R_right = l/(100 − l) applied before and after shunting one gap with the unknown resistance.",
+  "formulas": [
+   "$\\frac{R_1}{R_2} = \\frac{\\ell}{100-\\ell}$",
+   "$R_{eq} = \\frac{3R}{3+R}$"
+  ],
+  "body": "Concept: at the null point of a meter bridge (100 cm wire), the two gap resistances are in the ratio of the two wire segments: R_left/R_right = l/(100 − l).\nInitially: 2/3 = l/(100 − l), which gives l = 40 cm measured from the end of the 2 Ω gap.\nWith the unknown R connected in parallel with 3 Ω, that gap becomes 3R/(3 + R); the null shifts 22.5 cm toward Y, so the new balance length is 62.5 cm.\nBalance again: 2 ÷ [3R/(3 + R)] = 62.5/37.5 = 5/3, which reduces to 2(3 + R) = 5R.\nSolving, 6 + 2R = 5R gives R = 2 Ω. ∴ the correct answer is option (2).",
+  "derivedAnswer": "2",
+  "keyConflict": false
+ },
+ "PYQ26-0124-M-P-38": {
+  "keyConcept": "BE per nucleon peaks near ⁵⁶Fe and falls for heavy nuclei; nuclear reactions proceed toward products with higher BE per nucleon.",
+  "formulas": [
+   "$\\left(\\frac{E_b}{A}\\right)_{max} \\approx 8.8\\ \\mathrm{MeV}$"
+  ],
+  "body": "Concept: the binding energy per nucleon curve rises steeply for light nuclei, flattens near A ≈ 50–80 with a maximum of about 8.8 MeV at ⁵⁶Fe, and then decreases slowly for heavy nuclei (about 7.6 MeV for ²³⁸U).\nStatement I claims BE per nucleon always grows with nuclear mass, but heavy nuclei such as uranium have lower BE per nucleon than mid-mass iron, so the claim fails — Statement I is false.\nStatement II expresses the driving principle of nuclear energy: heavy nuclei split by fission and light nuclei merge by fusion so that the products move toward higher BE per nucleon, releasing energy — Statement II is true.\n∴ the correct answer is option (4).",
+  "derivedAnswer": "4",
+  "keyConflict": false
+ },
+ "PYQ26-0124-M-P-40": {
+  "keyConcept": "From potential V = αr³ + β, Gauss law on the unit sphere gives the enclosed charge through E = −dV/dr.",
+  "formulas": [
+   "$E = -\\frac{dV}{dr}$",
+   "$Q = \\varepsilon_0 E\\,4\\pi R^2$"
+  ],
+  "body": "Concept: the field follows from the potential gradient, and the total charge inside the unit sphere follows from Gauss law applied over the spherical surface r = 1.\nE(r) = −dV/dr = −d(αr³ + β)/dr = −3αr².\nFlux through the unit sphere: Φ = E(1) × 4π(1)² = (−3α) × 4π = −12πα.\nGauss law: Q = ε₀Φ = −12απε₀, so the charge equals (−12) × πε₀. ∴ the correct answer is option (1).",
+  "derivedAnswer": "1",
+  "keyConflict": false
+ },
+ "PYQ26-0124-M-P-42": {
+  "keyConcept": "Brewster angle: reflected and refracted rays are perpendicular when tan θB equals the relative refractive index of the two media.",
+  "formulas": [
+   "$\\tan\\theta_B = \\frac{\\mu_2}{\\mu_1}$"
+  ],
+  "body": "Concept: at the polarising (Brewster) angle the reflected beam is completely plane polarised, and the reflected ray is at 90° to the refracted ray.\nBrewster's law: tan θB = μ₂/μ₁, the relative refractive index of the second medium with respect to the first.\nHere μ₁ = 2 (incident medium) and μ₂ = 2√3, so tan θB = 2√3 ÷ 2 = √3.\nθB = tan⁻¹(√3) = 60°, consistent with θB + θr = 90°. ∴ the correct answer is option (1).",
+  "derivedAnswer": "1",
+  "keyConflict": false
+ },
+ "PYQ26-0124-M-P-43": {
+  "keyConcept": "Projectile vertical motion: time to maximum height fixes u_y, and the height after the total flight time follows from y = u_y t − ½gt².",
+  "formulas": [
+   "$t_{peak} = \\frac{u_y}{g}$",
+   "$H = u_y t - \\frac{1}{2}gt^2$"
+  ],
+  "body": "Concept: only the vertical motion matters for the height; the 45° launch angle is not needed once the time to the top of the trajectory is known.\nAt maximum height v_y = 0, so t_peak = u_y/g = 2 s, giving u_y = g × t_peak = 10 × 2 = 20 m/s.\nVertical displacement after the total flight time t = 3 s: H = u_y t − ½gt² = 20 × 3 − ½ × 10 × 9.\nH = 60 − 45 = 15 m. ∴ the correct answer is option (4).",
+  "derivedAnswer": "4",
+  "keyConflict": false
+ },
+ "PYQ26-0124-M-P-46": {
+  "keyConcept": "Magnetic dipole: torque mB sinθ at 30° fixes mB, and the work to invert the dipole from stable to unstable is 2mB.",
+  "formulas": [
+   "$\\tau = mB\\sin\\theta$",
+   "$W = U(180^\\circ) - U(0^\\circ) = 2mB$"
+  ],
+  "body": "Concept: the needle is a magnetic dipole in a uniform field with U = −mB cosθ and τ = mB sinθ; the given torque at θ = 30° fixes the product mB.\n0.016 = mB × sin30° = mB/2, so mB = 0.032 J.\nMost stable position θ = 0°: U_i = −mB; most unstable θ = 180°: U_f = +mB.\nW_ext = U_f − U_i = mB − (−mB) = 2mB = 2 × 0.032 = 0.064 J = 64 × 10⁻³ J, so α = 64. ∴ the required answer is 64.",
+  "derivedAnswer": "64",
+  "keyConflict": false
+ },
+ "PYQ26-0124-M-P-47": {
+  "keyConcept": "Isochoric heating: Gay-Lussac's law P ∝ T uses absolute (kelvin) temperature, so doubling the kelvin temperature doubles the pressure.",
+  "formulas": [
+   "$\\frac{P_1}{T_1} = \\frac{P_2}{T_2}$"
+  ],
+  "body": "Concept: a closed rigid cylinder keeps the volume constant, so for a fixed mass of gas the pressure is proportional to the absolute (kelvin) temperature.\nGay-Lussac's law: P₁/T₁ = P₂/T₂, with temperature necessarily in kelvin.\nT₁ = 50°C = 323 K; doubling the temperature gives T₂ = 2 × 323 = 646 K; P₁ = 3.23 kPa = 3230 Pa.\nP₂ = P₁ × T₂/T₁ = 3230 × 646/323 = 3230 × 2 (Pa).\n∴ the required answer is 6460 Pa; the printed key of 3730 Pa disagrees because it doubles the Celsius reading (50°C → 100°C = 373 K), which is thermodynamically incorrect since gas laws require absolute temperature.",
+  "derivedAnswer": "6460",
+  "keyConflict": true
+ },
+ "PYQ26-0124-M-P-48": {
+  "keyConcept": "Zener regulator: the protective series resistance drops the excess input voltage at the maximum current allowed by the diode's power rating.",
+  "formulas": [
+   "$I_{Z,max} = \\frac{P_Z}{V_Z}$",
+   "$R_s = \\frac{V_{in}-V_Z}{I_{Z,max}}$"
+  ],
+  "body": "Concept: in a Zener voltage regulator the series (protective) resistance limits the current so that the diode never exceeds its rated power dissipation.\nMaximum safe Zener current: I_Z = P/V_Z = 0.4 W ÷ 10 V = 0.04 A.\nAt this current the voltage drop across the protective resistance is V_in − V_Z = 15 − 10 = 5 V.\nR_s = 5/0.04 = 125 Ω. ∴ the required answer is 125.",
+  "derivedAnswer": "125",
+  "keyConflict": false
+ },
+ "PYQ26-0124-M-P-49": {
+  "keyConcept": "Stacked-block sliding force balance needs the missing figure; each sliding contact contributes kinetic friction μN.",
+  "formulas": [
+   "$f = \\mu N$"
+  ],
+  "body": "Concept: to slide a block with constant speed, the applied force must balance the kinetic friction (μ × normal reaction) at every contact over which relative sliding occurs.\nThe question refers to 'the given figure', which is missing from the record, so the arrangement of the 4 kg, 6 kg and 8 kg blocks and the point of application of F cannot be established.\nFor the natural stacked reading (C on the floor, B on C, A on B, F on C) the contact frictions are μ(4+6+8)g = 90 N, μ(4+6)g = 50 N and μ(4)g = 20 N; adding all three gives 160 N, while block C's own force balance alone gives 140 N — neither reproduces the recorded official value of 210 N, whose sketch adds an extra 70 N (20 + 50) term that cannot be reconciled with the text.\nThe recorded key of 210 N therefore cannot be verified or reproduced from the available stem.\n∴ the required figure is missing, so the question is flagged as unresolvable and no answer is derived.",
+  "derivedAnswer": null,
+  "keyConflict": true
+ },
+ "PYQ26-0128-E-P-27": {
+  "keyConcept": "Plane EM wave: B₀ = E₀/c and E × B must point along the propagation direction (+z for sin(kz − ωt)).",
+  "formulas": [
+   "$\\vec{B} = \\frac{1}{c}\\,\\hat{k}\\times\\vec{E}$",
+   "$B_0 = \\frac{E_0}{c}$"
+  ],
+  "body": "Concept: the field pattern sin(kz − ωt) propagates along +z; with E oscillating along +ĵ, B must be perpendicular to both so that E × B points along +ẑ.\nDirection: B ∝ k̂ × E = k̂ × 54 ĵ = 54 (k̂ × ĵ) = −54 î, i.e. along the negative x-axis.\nMagnitude: B₀ = E₀/c = 54 ÷ (3 × 10⁸) = 1.8 × 10⁻⁷ T.\nHence B = −1.8 × 10⁻⁷ sin(kz − ωt) î T. ∴ the correct answer is option (1).",
+  "derivedAnswer": "1",
+  "keyConflict": false
+ },
+ "PYQ26-0128-E-P-29": {
+  "keyConcept": "Kinetic-theory mean free path λ = k_BT/(√2 π d² P); with matching 1.38 factors and T ≈ 100π the result simplifies cleanly.",
+  "formulas": [
+   "$\\lambda = \\frac{k_B T}{\\sqrt{2}\\,\\pi d^2 P}$"
+  ],
+  "body": "Concept: for hard-sphere molecules of diameter d, kinetic theory gives the mean free path λ = k_B T/(√2 π d² P).\nConvert the data: T = 41°C = 314 K, d = 5 × 10⁻¹⁰ m, P = 1.38 × 10⁵ Pa, k_B = 1.38 × 10⁻²³ J/K.\nλ = (1.38 × 10⁻²³ × 314) ÷ [√2 × 3.14 × (5 × 10⁻¹⁰)² × 1.38 × 10⁵]; the common factor 1.38 cancels and 314 ≈ 100π.\nλ = (π × 10⁻²⁶) ÷ (√2 × π × 25 × 10⁻²⁰) = 1/(25√2) × 10⁻⁶ = 2.83 × 10⁻⁸ m = 2√2 × 10⁻⁸ m.\n∴ the correct answer is option (3).",
+  "derivedAnswer": "3",
+  "keyConflict": false
+ },
+ "PYQ26-0128-E-P-30": {
+  "keyConcept": "Diode logic gate: a pulled-up output node with input diodes is clamped low by any low input and high only when both inputs are high.",
+  "formulas": [],
+  "body": "Concept: the output node C is connected to the supply through a resistor, and a diode runs from each input signal to this node.\nIf either input A or B is low (0), the corresponding diode becomes forward biased, current flows through the resistor and the output C is pulled down to 0.\nOnly when both A and B are high are both diodes non-conducting; then no current is drawn and C stays at the high level.\nTruth table: (0,0) → 0, (0,1) → 0, (1,0) → 0, (1,1) → 1, which is exactly the AND operation.\n∴ the correct answer is option (4).",
+  "derivedAnswer": "4",
+  "keyConflict": false
+ },
+ "PYQ26-0128-E-P-31": {
+  "keyConcept": "Unbalanced Wheatstone bridge: each branch is a potential divider; heating one arm to 1.1R offsets the two mid-point potentials.",
+  "formulas": [
+   "$V_A = \\frac{V}{2}$",
+   "$V_B = \\frac{V R_4}{R_3+R_4}$"
+  ],
+  "body": "Concept: with all four arms equal the bridge is balanced and both mid-points sit at V/2; heating R₃ unbalances only the right-hand divider.\nAfter heating, R₃ = 1.1R while the left pair is unchanged: V_A = V/2 and V_B = V × R/(1.1R + R) = V/2.1.\nV_A − V_B = V × (1/2 − 1/2.1) = V × 0.1/(2 × 2.1) = V/42.\nWith the 40 V supply shown in the circuit: V_A − V_B = 40/42 ≈ 0.95 V. ∴ the correct answer is option (3).",
+  "derivedAnswer": "3",
+  "keyConflict": false
+ },
+ "PYQ26-0128-E-P-32": {
+  "keyConcept": "Least count equals the smallest interval an instrument can record, shown by the finest digit that changes among repeated readings.",
+  "formulas": [],
+  "body": "Concept: the least count of an instrument equals the smallest change in the measured quantity that the instrument can reliably detect and record.\nThe four readings 1.24 mm, 1.25 mm, 1.23 mm and 1.21 mm all differ from one another in the second decimal place, changing in steps of 0.01 mm.\nNo digit finer than the hundredths place ever appears, so the instrument cannot resolve 0.001 mm, while it clearly records up to 0.01 mm.\nHence the expected least count of the instrument is 0.01 mm. ∴ the correct answer is option (1).",
+  "derivedAnswer": "1",
+  "keyConflict": false
+ },
+ "PYQ26-0128-E-P-33": {
+  "keyConcept": "Position x = 4t³ − 3t: turning point from v = 12t² − 3 = 0; acceleration 24t is non-negative yet the velocity changes sign, so the particle turns back.",
+  "formulas": [
+   "$v = \\frac{dx}{dt} = 12t^2 - 3$",
+   "$a = \\frac{dv}{dt} = 24t$"
+  ],
+  "body": "Concept: the coordinate is x = 4t³ − 3t from t = 0; turning points follow from v = dx/dt = 0 and the return time from setting x = 0 again.\nv = 12t² − 3 = 0 gives t = ½ s, where x = 4(1/8) − 3(1/2) = ½ − 3/2 = −1: the turning point lies 1 unit from the origin — statement B true, D false.\na = dv/dt = 24t ≥ 0 for all t ≥ 0 — statement C true; yet v starts at −3 and changes sign at t = ½ s, so the particle does turn back — E false.\nx = 0 again when 4t³ = 3t, i.e. t = √3/2 ≈ 0.866 s after the start — statement A true.\n∴ the correct answer is option (2).",
+  "derivedAnswer": "2",
+  "keyConflict": false
+ },
+ "PYQ26-0128-E-P-39": {
+  "keyConcept": "Inside a uniformly current-carrying solid cylinder B = μ₀Ir/2πR² rises linearly with r: zero on the axis, maximum at the surface.",
+  "formulas": [
+   "$B = \\frac{\\mu_0 I r}{2\\pi R^2}$"
+  ],
+  "body": "Concept: for a long cylindrical conductor with current spread uniformly over its cross-section, apply Ampère's law on a circular Amperian loop of radius r.\nFor r ≤ R: B × 2πr = μ₀ × I × (r²/R²), giving B = μ₀Ir/(2πR²), which increases linearly with r from the axis outward.\nThus B = 0 (minimum) at the axis and B = μ₀I/(2πR²) (maximum) at the surface; beyond the surface B falls off as 1/r.\nStatements B (max at axis), C (min at surface), E (same everywhere) and A (end-versus-midpoint variation) are all wrong; only D (minimum at the axis) holds.\n∴ the correct answer is option (1).",
+  "derivedAnswer": "1",
+  "keyConflict": false
+ },
+ "PYQ26-0128-E-P-41": {
+  "keyConcept": "Electrostatic fields are conservative and inverse-square: no closed field lines, zero closed-path work, Gauss law tied to 1/r², central-force motion is planar.",
+  "formulas": [
+   "$\\oint \\vec{E}\\cdot d\\vec{A} = \\frac{q}{\\varepsilon_0}$"
+  ],
+  "body": "Concept: test each statement against the defining properties of the electrostatic field and the Coulomb force.\nA is false: electrostatic field lines start on positive charges and end on negative ones and never form closed loops (closed loops belong to induced, non-conservative fields).\nB is true: lines of a positive charge point radially outward. C is true: the flux theorem ∮E·dA = q/ε₀ holds only because the field obeys the inverse-square law. D is true: the electrostatic field is conservative, so the work over any closed path is zero.\nE is true: the Coulomb force is central, angular momentum is conserved and the motion is confined to a plane.\n∴ the correct answer is option (3).",
+  "derivedAnswer": "3",
+  "keyConflict": false
+ },
+ "PYQ26-0128-E-P-42": {
+  "keyConcept": "Two blocks joined by a spring on a frictionless floor oscillate about their fixed centre of mass with reduced mass μ = m₁m₂/(m₁+m₂), ω = √(k/μ).",
+  "formulas": [
+   "$\\mu = \\frac{m_1 m_2}{m_1+m_2}$",
+   "$\\omega = \\sqrt{k/\\mu}$"
+  ],
+  "body": "Concept: when the two masses are released, the centre of mass stays fixed and the pair executes SHM relative to it; the effective inertia is the reduced mass.\nμ = m₁m₂/(m₁ + m₂) = (1 × 0.2)/(1 + 0.2) = 0.2/1.2 = 1/6 kg.\nThe relative oscillation obeys ω = √(k/μ) with the spring constant k = 150 N/m marked in the figure.\nω = √(150 × 6) = √900 = 30 rad/s in SI units. ∴ the correct answer is option (1).",
+  "derivedAnswer": "1",
+  "keyConflict": false
+ },
+ "PYQ26-0128-E-P-44": {
+  "keyConcept": "From T = 2π√(m/k), the relative error in k is Δm/m + 2ΔT/T, with the watch resolution shared across the 50 oscillations.",
+  "formulas": [
+   "$\\frac{\\Delta k}{k} = \\frac{\\Delta m}{m} + 2\\frac{\\Delta T}{T}$"
+  ],
+  "body": "Concept: T = 2π√(m/k) gives k = 4π²m/T², so the fractional error in k receives the mass error once and the time-period error with weight two.\nTime for 50 oscillations is 60 s with a 2 s resolution: T = 60/50 = 1.2 s and ΔT = 2/50 = 0.04 s, hence ΔT/T = 0.04/1.2 = 1/30.\nMass: m = 10 g with Δm = 10 mg, so Δm/m = 0.01/10 = 0.001.\nΔk/k = 2 × (1/30) + 0.001 = 0.0667 + 0.001 = 0.0676, i.e. a percentage error of 6.76%. ∴ the correct answer is option (4).",
+  "derivedAnswer": "4",
+  "keyConflict": false
+ },
+ "PYQ26-0128-E-P-46": {
+  "keyConcept": "Beat frequency is |f_A − f_B|; waxing a fork only lowers its frequency, which decides between the two candidate values.",
+  "formulas": [
+   "$f_{beat} = |f_A - f_B|$"
+  ],
+  "body": "Concept: sounding two forks together produces beats at the rate given by the magnitude of (f_A − f_B); 8 beats in 2 s means a beat frequency of 4 Hz.\nWith f_B = 380 Hz: the magnitude of (f_A − 380) equals 4, so f_A = 384 Hz or 376 Hz.\nLoading A with wax lowers its frequency, and the beats then fall to 4 in 2 s = 2 Hz, meaning the loaded fork sits 2 Hz away from 380.\nIf f_A were 376 Hz, waxing would carry it further from 380 and the beats would grow; only f_A = 384 Hz, which moves toward 382 Hz on loading, fits.\n∴ the required answer is 384.",
+  "derivedAnswer": "384",
+  "keyConflict": false
+ },
+ "PYQ26-0128-E-P-47": {
+  "keyConcept": "Work over a cyclic process equals the enclosed area on the P-V indicator diagram, positive for a clockwise cycle.",
+  "formulas": [
+   "$W_{cycle} = \\frac{1}{2}\\,\\Delta P\\,\\Delta V$"
+  ],
+  "body": "Concept: over a complete cycle the internal energy returns to its initial value (ΔU = 0), so the total work done by the system equals the area enclosed by the cycle on the P-V diagram.\nThe triangular cycle ABC encloses a right triangle with base ΔV = 3 (volume-axis units) and height ΔP = 200 (pressure-axis units), as read from the figure.\nArea = ½ × base × height = ½ × 3 × 200.\nW = 300 J for the clockwise cycle. ∴ the required answer is 300.",
+  "derivedAnswer": "300",
+  "keyConflict": false
+ },
+ "PYQ26-0128-E-P-48": {
+  "keyConcept": "Coil: stored energy ½LI² gives L, joule heating I²R gives R, and XL/R = ωL/R follows at the given frequency.",
+  "formulas": [
+   "$U = \\frac{1}{2}LI^2$",
+   "$X_L = 2\\pi f L$"
+  ],
+  "body": "Concept: a real coil stores magnetic energy ½LI² and dissipates I²R in its winding resistance, both carrying the same rms current I = 2 A.\n½ × L × 2² = 16 gives L = 32/4 = 8 H; and 2² × R = 32 gives R = 8 Ω.\nInductive reactance at 50 Hz: XL = ωL = 2π × 50 × 8 = 800 × 3.14 = 2512 Ω.\nRequired ratio XL/R = 2512/8 = 314. ∴ the required answer is 314.",
+  "derivedAnswer": "314",
+  "keyConflict": false
+ },
+ "PYQ25-0122-E-C-51": {
+  "keyConcept": "Dipole moment is the vector sum of bond moments; lone-pair opposition makes NF₃ smallest, and geometry makes CHCl₃ largest (NCERT data).",
+  "formulas": [],
+  "body": "Concept: the molecular dipole moment is the vector sum of all bond moments plus the lone-pair contribution, so both electronegativity difference and geometry matter.\nNF₃: the three strongly polar N–F bond moments point from N toward F, opposing the nitrogen lone-pair moment, so they largely cancel — μ = 0.24 D, the smallest of the four.\nHBr has a moderately polar single bond (μ = 0.79 D); bent H₂S carries two S–H bond moments that reinforce each other (μ = 0.95 D).\nCHCl₃ is tetrahedral, where the three C–Cl bond moments together with the C–H contribution add constructively — μ = 1.04 D, the largest.\nIncreasing order: NF₃ (0.24 D) < HBr (0.79 D) < H₂S (0.95 D) < CHCl₃ (1.04 D). ∴ the correct answer is option (1).",
+  "derivedAnswer": "1",
+  "keyConflict": false
+ },
+ "PYQ25-0122-E-C-52": {
+  "keyConcept": "Fischer projections of an aldotetrose with two stereocentres; the garbled record omits the question stem that states what must be counted.",
+  "formulas": [],
+  "body": "Concept: the four drawings are Fischer projections of 2,3-dihydroxybutanal (an aldotetrose, CHO–CHOH–CHOH–CH₂OH) with two stereocentres, giving four stereoisomers: D/L-erythrose and D/L-threose.\nWithin the full set, the two erythrose forms form one enantiomeric pair and the two threose forms another; every erythrose–threose pairing (four such pairs) is a pair of diastereomers.\nThe scraped record preserves only the garbled structures and the option words (three, two, four, one) — the actual question line stating what must be counted is missing.\nDifferent readings of the missing stem lead to different counts (two enantiomeric pairs, four diastereomeric pairs, number of distinct structures, etc.), so the recorded key of 'three' cannot be verified.\n∴ the stem is incomplete and the structures are unreadable, so the question is flagged as unresolvable and no answer is derived.",
+  "derivedAnswer": null,
+  "keyConflict": true
+ }
+}
