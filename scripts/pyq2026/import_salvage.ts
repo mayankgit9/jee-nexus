@@ -124,11 +124,12 @@ async function main() {
       where: { publicId: { in: pidChunk } },
       select: {
         publicId: true,
-        _count: { select: { options: true, solution: true } },
+        _count: { select: { options: true } },
+        solution: { select: { id: true } },
       },
     })
     for (const row of rows) {
-      if (row._count.options === 0 || row._count.solution === 0) partialPids.push(row.publicId)
+      if (row._count.options === 0 || !row.solution) partialPids.push(row.publicId)
     }
   }
   if (partialPids.length) {
