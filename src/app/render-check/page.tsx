@@ -108,8 +108,16 @@ export default function RenderCheckPage() {
       try {
         let page = 1, pagesDone = 0
         while (!cancelled && !st.stop && pagesDone < maxPages) {
-          const d = await api<{ questions: PublicQuestion[]; pageCount: number; page: number }>(
-            `/api/pyq?year=${year}&subject=${subject}&page=${page}`)
+          let d: { questions: PublicQuestion[]; pageCount: number; page: number } | null = null
+          for (let attempt = 0; attempt < 5 && !d; attempt++) {
+            try {
+              d = await api<{ questions: PublicQuestion[]; pageCount: number; page: number }>(
+                `/api/pyq?year=${year}&subject=${subject}&page=${page}`)
+            } catch {
+              await new Promise((r) => setTimeout(r, 12000 + attempt * 10000))
+            }
+          }
+          if (!d) { st.issues.push({ pid: '-', kind: 'api_flap_gave_up', detail: `page ${page}` }); break }
           if (!d.questions.length) break
           for (const q of d.questions) {
             if (cancelled || st.stop) break
