@@ -58,11 +58,24 @@ ARROW_FUSE = {'a': 'ā', 'b': 'b̄', 'c': 'c̄', 'A': 'Ā', 'B': 'B̄', 'C': 'C�
 
 
 def decode_str(s):
-    """Decode PUA codepoints inside an extracted string."""
+    """Decode PUA codepoints inside an extracted string.
+
+    Known SymbolMT bytes map to their Unicode glyphs; 0xF020 is a PUA space;
+    the 0xF0E0-0xF0FF range in MathType output is bracket-extension pieces
+    (big-paren assembly parts) — stripped as noise.
+    """
     out = []
     for c in s:
         o = ord(c)
-        out.append(PUA_MAP.get(o, c) if 0xE000 <= o <= 0xF8FF else c)
+        if 0xE000 <= o <= 0xF8FF:
+            if o == 0xF020:
+                out.append(' ')
+                continue
+            if 0xF0D0 <= o <= 0xF0FF:
+                continue  # bracket pieces / ornaments
+            out.append(PUA_MAP.get(o, ''))
+        else:
+            out.append(c)
     return ''.join(out)
 
 
