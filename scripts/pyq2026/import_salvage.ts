@@ -95,32 +95,6 @@ async function main() {
   const chapterIds = new Map(chapters.map((c) => [c.key, c.id]))
   const chapterSubjects = new Map(chapters.map((c) => [c.key, c.subjectId]))
 
-  // ---- heal partial imports (BEFORE loading existing pids) ----
-  // A previously failed run can leave questions inserted WITHOUT options
-  // (the FK failure hit after the question createMany). Those rows match a
-  // salvage publicId but have zero options — delete them so this run can
-  // re-insert them whole.
-  const salvagePidList = records.map((r) => r.publicId)
-  const partialPids: string[] = []
-  for (const pidChunk of chunk(salvagePidList, 500)) {
-    const rows = await prisma.question.findMany({
-      where: { publicId: { in: pidChunk } },
-      select: { publicId: true, _count: { select: { options: true } } },
-    })
-    for (const row of rows) {
-      if (row._count.options === 0) partialPids.push(row.publicId)
-    }
-  }
-  if (partialPids.length) {
-    console.log(`[import] healing ${partialPids.length} partial-import row(s) (no options)`)
-    if (!dryRun) {
-      for (const pidChunk of chunk(partialPids, 300)) {
-        const del = await prisma.question.deleteMany({ where: { publicId: { in: pidChunk } } })
-        console.log(`[import] deleted ${del.count} partial rows`)
-      }
-    }
-  }
-
   // existing pids + content hashes (skip anything already present)
   const existingPids = new Set<string>()
   {
@@ -137,6 +111,37 @@ async function main() {
     }
   }
   console.log(`[import] existing questions: ${existingPids.size}`)
+
+  // ---- heal partial imports ----
+  // A previously failed run can leave questions inserted WITHOUT options
+  // (FK failure after the question createMany) or WITH options but WITHOUT a
+  // solution row (a later loop failed). Heal any salvage row missing
+  // children — delete it so this run re-inserts it whole.
+  const salvagePidList = records.map((r) => r.publicId)
+  const partialPids: string[] = []
+  for (const pidChunk of chunk(salvagePidList, 500)) {
+    const rows = await prisma.question.findMany({
+      where: { publicId: { in: pidChunk } },
+      select: {
+        publicId: true,
+        _count: { select: { options: true, solution: true } },
+      },
+    })
+    for (const row of rows) {
+      if (row._count.options === 0 || row._count.solution === 0) partialPids.push(row.publicId)
+    }
+  }
+  if (partialPids.length) {
+    console.log(`[import] healing ${partialPids.length} partial-import row(s) (missing options or solution)`)
+    if (!dryRun) {
+      for (const pidChunk of chunk(partialPids, 300)) {
+        const del = await prisma.question.deleteMany({ where: { publicId: { in: pidChunk } } })
+        console.log(`[import] deleted ${del.count} partial rows`)
+      }
+      // rows deleted above were counted as existing — unmark so they are re-inserted
+      for (const p of partialPids) existingPids.delete(p)
+    }
+  }
 
   const qRows: Prisma.QuestionCreateManyInput[] = []
   const optRows: Prisma.QuestionOptionCreateManyInput[] = []
