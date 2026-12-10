@@ -2975,3 +2975,20 @@ question; improve the chapter-wise mock builder; fix bugs; test.
 ### Infra
 - admin images GET ?url= lookup (for pipeline image hide/fix by URL).
 - Salvage VLM fleet resumed for the 1,204 not-live questions (paused/quota-managed against 429s).
+
+### Salvage import (round 1) — 467 questions live
+- Fleet transcribed 545/1,204 of the not-live salvage manifest before the vision-quota
+  throttle (429s) locked the account; merged 470 records (415 mcq + 55 numerical,
+  121 with figures) → 3 NTA cross-paper content dupes dropped → 467 imported.
+- Import hardening (each failure root-caused and fixed in import_salvage.ts):
+  1. FK violation — question createMany skipDuplicates silently dropped
+     contentHash dupes while child inserts proceeded → pre-filter by hash.
+  2. NUL bytes (PG UTF8) → scrub() on every string field + merge-side scrub.
+  3. Partial-import healing — failed runs left rows without options/solutions;
+     the import now heals (deletes + re-inserts whole) any salvage row missing
+     children, before computing the insert set.
+- FINAL STATE after round 1: 12,030 questions · 12,030 solutions · 14,862 images.
+- Browser verification wave 2 (2019-2022, the affected pairs, fresh results):
+  2019 chem/math/phys + 2020 chem/math/phys + 2021 chem/math + 2022 chem all clean
+  (only the known "NaN 3" spaced-azide cosmetic flag). The 663 remaining salvage
+  questions await vision-quota reset (fleet auto-resumes; done.txt resumes).
