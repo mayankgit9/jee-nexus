@@ -90,6 +90,32 @@ async function main() {
   const chapterIds = new Map(chapters.map((c) => [c.key, c.id]))
   const chapterSubjects = new Map(chapters.map((c) => [c.key, c.subjectId]))
 
+  // ---- heal partial imports (BEFORE loading existing pids) ----
+  // A previously failed run can leave questions inserted WITHOUT options
+  // (the FK failure hit after the question createMany). Those rows match a
+  // salvage publicId but have zero options — delete them so this run can
+  // re-insert them whole.
+  const salvagePidList = records.map((r) => r.publicId)
+  const partialPids: string[] = []
+  for (const pidChunk of chunk(salvagePidList, 500)) {
+    const rows = await prisma.question.findMany({
+      where: { publicId: { in: pidChunk } },
+      select: { publicId: true, _count: { select: { options: true } } },
+    })
+    for (const row of rows) {
+      if (row._count.options === 0) partialPids.push(row.publicId)
+    }
+  }
+  if (partialPids.length) {
+    console.log(`[import] healing ${partialPids.length} partial-import row(s) (no options)`)
+    if (!dryRun) {
+      for (const pidChunk of chunk(partialPids, 300)) {
+        const del = await prisma.question.deleteMany({ where: { publicId: { in: pidChunk } } })
+        console.log(`[import] deleted ${del.count} partial rows`)
+      }
+    }
+  }
+
   // existing pids + content hashes (skip anything already present)
   const existingPids = new Set<string>()
   {
@@ -194,16 +220,47 @@ async function main() {
   console.log(`[import] options ${optRows.length} · images ${imgRows.length} · solutions ${solRows.length}`)
   if (dryRun || qRows.length === 0) return
 
-  for (const c of chunk(qRows, 400)) {
+  // ---- filter out content-hash collisions with the LIVE bank ----
+  // skipDuplicates on question.createMany would silently drop those rows and
+  // the child inserts (options) would then violate the FK. Drop the whole
+  // record set (question + options + images + solution) for any hash that
+  // already exists in the DB.
+  const idsByHash = new Map(qRows.map((q) => [q.contentHash as string, q.id]))
+  const droppedIds = new Set<string>()
+  for (const hashChunk of chunk([...idsByHash.keys()], 500)) {
+    const rows = await prisma.question.findMany({
+      where: { contentHash: { in: hashChunk } },
+      select: { contentHash: true, publicId: true },
+    })
+    for (const row of rows) {
+      const id = idsByHash.get(row.contentHash)
+      if (id) droppedIds.add(id)
+      console.log(`[import] drop content-dupe ${row.publicId} (hash ${row.contentHash.slice(0, 10)})`)
+    }
+  }
+  let finalQ = qRows
+  let finalOpt = optRows
+  let finalImg = imgRows
+  let finalSol = solRows
+  if (droppedIds.size) {
+    console.log(`[import] dropping ${droppedIds.size} content-duplicate record(s) with all child rows`)
+    finalQ = qRows.filter((q) => !droppedIds.has(q.id))
+    finalOpt = optRows.filter((o) => !droppedIds.has(o.questionId))
+    finalImg = imgRows.filter((o) => !droppedIds.has(o.questionId))
+    finalSol = solRows.filter((o) => !droppedIds.has(o.questionId))
+    console.log(`[import] after dupe-drop: questions ${finalQ.length} · options ${finalOpt.length} · images ${finalImg.length} · solutions ${finalSol.length}`)
+  }
+
+  for (const c of chunk(finalQ, 400)) {
     await prisma.question.createMany({ data: c, skipDuplicates: true })
   }
-  for (const c of chunk(optRows, 900)) {
+  for (const c of chunk(finalOpt, 900)) {
     await prisma.questionOption.createMany({ data: c, skipDuplicates: true })
   }
-  for (const c of chunk(imgRows, 700)) {
+  for (const c of chunk(finalImg, 700)) {
     await prisma.questionImage.createMany({ data: c, skipDuplicates: true })
   }
-  for (const c of chunk(solRows, 400)) {
+  for (const c of chunk(finalSol, 400)) {
     await prisma.solution.createMany({ data: c, skipDuplicates: true })
   }
 
