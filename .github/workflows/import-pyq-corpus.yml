@@ -7,6 +7,10 @@ on:
         description: 'dry-run | import'
         required: true
         default: 'import'
+      corpus:
+        description: 'rebuild (wipe+full) | salvage (additive)'
+        required: true
+        default: 'salvage'
 
 jobs:
   import:
@@ -22,4 +26,6 @@ jobs:
       - name: Import corpus
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
-        run: bun scripts/pyq2026/import_rebuild.ts ${{ github.event.inputs.mode == 'dry-run' && '--dry-run' || '' }}
+        run: >
+          bun scripts/pyq2026/${{ github.event.inputs.corpus == 'salvage' && 'import_salvage.ts' || 'import_rebuild.ts' }}
+          ${{ github.event.inputs.mode == 'dry-run' && '--dry-run' || '' }}
