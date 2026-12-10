@@ -32,7 +32,7 @@ interface AdminDetail {
 }
 
 export default function RenderCheckPage() {
-  const [params] = useState(() => new URLSearchParams(window.location.search))
+  const [params, setParams] = useState<URLSearchParams | null>(null)
   const [auth, setAuth] = useState<'checking' | 'admin' | 'denied'>('checking')
   const [current, setCurrent] = useState<PublicQuestion | null>(null)
   const [currentSol, setCurrentSol] = useState<string | null>(null)
@@ -42,6 +42,7 @@ export default function RenderCheckPage() {
   })
 
   useEffect(() => {
+    setParams(new URLSearchParams(window.location.search))
     ;(window as unknown as { __renderCheck: object }).__renderCheck = {
       get state() { return { ...stateRef.current, issues: [...stateRef.current.issues] } },
       stop() { stateRef.current.stop = true },
@@ -91,7 +92,7 @@ export default function RenderCheckPage() {
   }, [waitImages])
 
   useEffect(() => {
-    if (auth !== 'admin') return
+    if (auth !== 'admin' || !params) return
     const year = params.get('year')
     const subject = params.get('subject') ?? 'physics'
     const maxPages = Number(params.get('pages') ?? 9999)
@@ -152,7 +153,7 @@ export default function RenderCheckPage() {
   return (
     <div className="min-h-screen bg-background p-4 text-foreground">
       <div className="mb-3 rounded-lg border border-border bg-card p-3 text-sm">
-        <b>Render check</b> — {params.get('year')} {params.get('subject')} · status: {status} ·
+        <b>Render check</b> — {params?.get('year') ?? '…'} {params?.get('subject') ?? ''} · status: {status} ·
         auth: {auth}
       </div>
       {auth === 'denied' && <div className="p-6 text-center text-muted-foreground">admin session required</div>}
