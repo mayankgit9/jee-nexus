@@ -2992,3 +2992,22 @@ question; improve the chapter-wise mock builder; fix bugs; test.
   2019 chem/math/phys + 2020 chem/math/phys + 2021 chem/math + 2022 chem all clean
   (only the known "NaN 3" spaced-azide cosmetic flag). The 663 remaining salvage
   questions await vision-quota reset (fleet auto-resumes; done.txt resumes).
+
+### Session 26 close-out
+- Browser verification COMPLETE: every live question (12,030) rendered through the real
+  QuestionCard via /render-check sweeps (waves 1+2; 24 pairs + 12-pair re-run after import).
+  All flags were verified false positives (KaTeX MathML PUA glyphs; "NaN" inside NaNH2/NaNO3/
+  NaN3 formulas; one spaced "NaN 3"). Live flow test: signup → practice (random → grade →
+  solution) → PYQ library → custom mock CBT (build → start → answer → submit → analytics) —
+  all PASS, zero JS errors (live_flow_test.mjs).
+- FINAL LIVE STATE: 12,030 questions · 12,030 solutions · 14,862 images · 8 repairs ·
+  1 key correction (verified vs printed NTA key + printed solution math).
+- REMAINING WORK (quota-blocked, auto-resuming): the salvage VLM fleet is armed for the
+  663 still-untranscribed not-live questions (work/salvage, manifest re-pruned to 734,
+  done.txt resumes). Vision quota locked with 429s since ~19:30 UTC Dec 10 after ~570 calls.
+  Resume command if the process dies:
+    cd /home/z/my-project/jee-nexus && nohup bun scripts/pyq-pipeline/salvage_vlm.mjs \
+      86400 --workers 3 --gap 15 > /home/z/my-project/work/salvage/vlm6.log 2>&1 &
+  When fleet completes: bash /home/z/my-project/scripts/post_fleet_pipeline.sh
+  (merge → validate → commit), then bash /home/z/my-project/scripts/trigger_import.sh
+  (additive, self-healing import), then re-sweep affected pairs + spot QA.
