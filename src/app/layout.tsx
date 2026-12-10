@@ -1,24 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-// JEE NEXUS 2.0 display face — geometric, technical, exam-hall confidence
-const displayFont = Space_Grotesk({
-  variable: "--font-display",
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-});
+// Self-hosted variable fonts (src/fonts + @font-face in globals.css) — the
+// build no longer depends on Google Fonts at build time (CI fetches were
+// flapping and broke deploys).
 
 export const metadata: Metadata = {
   title: "JEE NEXUS — JEE Main Practice & CBT Platform",
@@ -58,7 +44,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="light" suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${displayFont.variable} antialiased bg-background text-foreground`}
+        className={"antialiased bg-background text-foreground"}
       >
         {children}
         <Toaster />
