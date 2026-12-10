@@ -227,7 +227,7 @@ async function main() {
   // already exists in the DB.
   const idsByHash = new Map(qRows.map((q) => [q.contentHash as string, q.id]))
   const droppedIds = new Set<string>()
-  for (const hashChunk of chunk([...idsByHash.keys()], 500)) {
+  for (const hashChunk of chunk(Array.from(idsByHash.keys()), 500)) {
     const rows = await prisma.question.findMany({
       where: { contentHash: { in: hashChunk } },
       select: { contentHash: true, publicId: true },
