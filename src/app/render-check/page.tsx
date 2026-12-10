@@ -17,6 +17,23 @@ function PUAcheck(s: string): boolean {
   return /[\uE000-\uF8FF\u0000-\u0008\u000B\u000C\u000E-\u001F]/.test(s)
 }
 
+// PUA outside KaTeX math rendering (KaTeX/MathML annotation layers carry
+// private-use glyphs for math symbols legitimately)
+function puaOutsideKatex(el: HTMLElement): boolean {
+  const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT)
+  let node: Node | null
+  while ((node = walker.nextNode())) {
+    let p: HTMLElement | null = node.parentElement
+    let inKatex = false
+    while (p) {
+      if (p.classList && (p.classList.contains('katex') || p.classList.contains('katex-mathml'))) { inKatex = true; break }
+      p = p.parentElement
+    }
+    if (!inKatex && PUAcheck(node.nodeValue ?? '')) return true
+  }
+  return false
+}
+
 async function api<T>(path: string): Promise<T> {
   const r = await fetch(path, { headers: { accept: 'application/json' } })
   if (!r.ok) throw new Error(`${path} -> ${r.status}`)
@@ -82,8 +99,8 @@ export default function RenderCheckPage() {
     const issues: Issue[] = []
     const text = (cardEl.innerText ?? '').trim()
     if (text.length < 15) issues.push({ pid: q.publicId, kind: 'text_missing' })
-    if (/undefined|NaN|\[object/.test(text)) issues.push({ pid: q.publicId, kind: 'garbage_text', detail: text.slice(0, 80) })
-    if (PUAcheck(text)) issues.push({ pid: q.publicId, kind: 'pua_chars' })
+    if (/\bundefined\b|\bNaN\b|\[object/.test(text)) issues.push({ pid: q.publicId, kind: 'garbage_text', detail: text.slice(0, 80) })
+    if (puaOutsideKatex(cardEl)) issues.push({ pid: q.publicId, kind: 'pua_chars' })
     const isMcq = q.type === 'mcq_single' || q.type === 'mcq_multi'
     if (isMcq) {
       const rows = cardEl.querySelectorAll('[role="radio"], [role="checkbox"], button, label').length
@@ -94,9 +111,10 @@ export default function RenderCheckPage() {
       issues.push({ pid: q.publicId, kind: 'image_broken', detail: bad })
     }
     if (solBody !== null && solBody.length >= 20) {
-      const solText = (cardEl.dataset.solText ?? '').trim()
+      const solEl2 = document.getElementById('rc-sol')
+      const solText = (solEl2?.innerText ?? '').trim()
       if (solText.length < 15) issues.push({ pid: q.publicId, kind: 'solution_render_missing' })
-      if (/undefined|NaN|\[object/.test(solText)) issues.push({ pid: q.publicId, kind: 'solution_garbage' })
+      if (/\bundefined\b|\bNaN\b|\[object/.test(solText)) issues.push({ pid: q.publicId, kind: 'solution_garbage' })
     }
     return issues
   }, [waitImages])
