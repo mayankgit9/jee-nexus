@@ -1,0 +1,177 @@
+{
+ "PYQ26-0123-E-P-44": {
+  "keyConcept": "Reflected light is fully polarized only at the Brewster angle, where tan iₚ = μ and the refracted ray makes 90° − iₚ with the normal.",
+  "formulas": ["$\\tan i_p = \\mu$", "$i_p + r = 90^\\circ$"],
+  "body": "Polarization by reflection: the reflected beam is completely plane polarized only when light falls at the Brewster angle iₚ, for which tan iₚ = μ of the glass relative to air.\ntan iₚ = 1.52 ⇒ iₚ = 57.7° (given). At this angle the reflected and refracted rays are perpendicular to each other, so iₚ + r = 90°.\nAngle of the refracted ray with the normal: r = 90° − 57.7° = 32.3°.\n∴ the correct answer is option (2).",
+  "derivedAnswer": "2",
+  "keyConflict": false
+ },
+ "PYQ26-0123-E-P-45": {
+  "keyConcept": "At terminal velocity the apparent weight of the sphere balances the Stokes drag; in CGS units v scales as r²(ρ−σ)g/η.",
+  "formulas": ["$v_t = \\dfrac{2r^2(\\rho-\\sigma)g}{9\\eta}$"],
+  "body": "At terminal velocity the net force on the sphere is zero: its apparent weight (4/3)πr³(ρ−σ)g is balanced by the Stokes viscous drag 6πηrv.\nThis gives v = 2r²(ρ−σ)g/(9η). Taking r = 1 mm = 0.1 cm, ball density ρ = 10.5 g/cm³, liquid density σ = 1.5 g/cm³, viscosity η = 10 poise and g = 1000 cm/s²:\nv = 2×(0.1)²×(10.5−1.5)×1000/(9×10) = (2×0.01×9×1000)/90 = 180/90 = 2 cm/s.\n∴ the correct answer is option (1).",
+  "derivedAnswer": "1",
+  "keyConflict": false
+ },
+ "PYQ26-0123-E-P-47": {
+  "keyConcept": "Equal image sizes at two object positions mean equal and opposite magnifications; with m = f/(u+f) this fixes the focal length.",
+  "formulas": ["$m = \\dfrac{f}{u+f}$", "$\\dfrac{1}{v}-\\dfrac{1}{u}=\\dfrac{1}{f}$"],
+  "body": "For a thin lens, combining m = v/u with the lens equation 1/v − 1/u = 1/f gives m = f/(u+f), where u is negative for a real object.\nEqual image sizes at u₁ = −8 cm and u₂ = −24 cm means m₁ = −m₂, so f/(u₁+f) = −f/(u₂+f) ⇒ u₁+f = −(u₂+f).\nWith u₁ = −8 and u₂ = −24: −8+f = 24−f ⇒ 2f = 32 ⇒ f = 16 cm.\nCheck: u = −8 gives v = −16 cm with magnification 2; u = −24 gives v = +48 cm with magnification −2, so the image sizes are equal as required.\n∴ the required answer is 16.",
+  "derivedAnswer": "16",
+  "keyConflict": false
+ },
+ "PYQ26-0123-E-P-48": {
+  "keyConcept": "Dimensional balance of t = A ρᵃ rᵇ ηᶜ σᵈ against M⁰L⁰T¹ fixes every exponent.",
+  "formulas": ["$t = A\\,\\rho^{a}r^{b}\\eta^{c}\\sigma^{d}$", "$[\\eta] = ML^{-1}T^{-1}$"],
+  "body": "Let t = A ρᵃ rᵇ ηᶜ σᵈ, where the two densities have dimensions ML⁻³, the radius has L and the viscosity has ML⁻¹T⁻¹.\nDimensionally: (ML⁻³)ᵃ Lᵇ (ML⁻¹T⁻¹)ᶜ (ML⁻³)ᵈ = M⁰L⁰T¹.\nComparing T: −c = 1 ⇒ c = −1. Comparing M: a+c+d = 0 ⇒ a+d = 1. Comparing L: −3a+b−c−3d = 0 ⇒ b = 3(a+d)+c = 3−1 = 2.\nHence (b+c)/(a+d) = (2−1)/1 = 1.\n∴ the required answer is 1.",
+  "derivedAnswer": "1",
+  "keyConflict": false
+ },
+ "PYQ26-0123-E-P-50": {
+  "keyConcept": "Sound speed in a gas grows as the square root of absolute temperature, so doubling v needs four times the kelvin temperature.",
+  "formulas": ["$v = \\sqrt{\\dfrac{\\gamma RT}{M}}$", "$T_2 = 4T_1$"],
+  "body": "For an ideal gas the speed of sound is v = √(γRT/M), so at fixed composition v ∝ √T with T the absolute (kelvin) temperature.\nDoubling the velocity requires √(T₂/T₁) = 2 ⇒ T₂ = 4T₁.\nWith T₁ = 0°C = 273 K: T₂ = 4×273 = 1092 K.\nConverting back to the Celsius scale: θ₂ = 1092 − 273 = 819°C, hence α = 819.\n∴ the required answer is 819.",
+  "derivedAnswer": "819",
+  "keyConflict": false
+ },
+ "PYQ26-0124-E-P-26": {
+  "keyConcept": "Incomplete record: circuit figure and nearly the whole stem are missing, so the steady-state current cannot be re-derived.",
+  "formulas": ["$I = \\dfrac{V}{R_{net}}$"],
+  "body": "The stored stem is only the fragment 'resistance of the ammeter) is … A'; the circuit diagram, battery voltage, resistances and the capacitor or inductor data are all missing.\nIn steady state a capacitor behaves as an open circuit (an inductor as a short), so the reading would follow from I = V/R(net), but no component values survive to compute it.\nThree of the four printed options are unreadable, so the key cannot be cross-checked against any option text either.\n∴ the question is truncated beyond recovery and cannot be solved confidently; the printed key (option 2) is left unverified, and this conflict is flagged.",
+  "derivedAnswer": null,
+  "keyConflict": true
+ },
+ "PYQ26-0124-E-P-27": {
+  "keyConcept": "Vernier least count = 1 MSD − 1 VSD; the shortfall per vernier division from 50 VSD = 48 MSD sets it.",
+  "formulas": ["$LC = 1\\,MSD - 1\\,VSD$"],
+  "body": "The least count of a vernier scale is the smallest length it can resolve: LC = 1 MSD − 1 VSD.\nGiven 50 vernier divisions = 48 main scale divisions, 1 VSD = (48/50) MSD, so each vernier division falls short of an MSD by MSD×(1 − 48/50) = MSD×(2/50).\nWith 1 MSD = 0.05 mm: LC = 0.05×(2/50) = 0.1/50 = 0.002 mm.\n∴ the correct answer is option (1).",
+  "derivedAnswer": "1",
+  "keyConflict": false
+ },
+ "PYQ26-0124-E-P-29": {
+  "keyConcept": "Symmetry puts the centre of the hexagon-plus-spokes network at half the applied potential; node equations at the side corners give R(eq).",
+  "formulas": ["$\\sum \\dfrac{V_k - V_n}{r} = 0$"],
+  "body": "Let the current enter at corner A (potential V) and leave at the opposite corner D (0 V). Symmetry about the diagonal AD gives V(B) = V(F) = x and V(C) = V(E) = y, and the mid-plane symmetry fixes the centre O at V/2.\nKirchhoff at B (every branch has resistance r): (V−x)+(y−x)+(V/2−x) = 0; at C: (x−y)+(0−y)+(V/2−y) = 0. Setting V = 1: x = 5/8 and y = 3/8.\nCurrent drawn from A: (1−5/8)/r + (1−5/8)/r + (1−1/2)/r = (3/8+3/8+1/2)/r = (5/4)/r.\nEquivalent resistance R(eq) = V/I = r×(4/5) = 4r/5.\n∴ the correct answer is option (1).",
+  "derivedAnswer": "1",
+  "keyConflict": false
+ },
+ "PYQ26-0124-E-P-31": {
+  "keyConcept": "Rod falling about a fixed pivot: COM drop times Mg becomes rotational KE, with I(pivot) from the parallel-axis theorem.",
+  "formulas": ["$Mg\\,\\Delta h = \\tfrac{1}{2}I_p\\omega^2$", "$I_p = \\dfrac{ML^2}{12} + Md^2$"],
+  "body": "Energy conservation: the gravitational PE lost by the centre of mass appears as rotational KE about the fixed pivot.\nThe pivot sits L/3 above the table, so as the rod swings from vertical to horizontal its COM drops from L/2 to L/3, i.e. Δh = L/6.\nParallel-axis theorem: I(pivot) = ML²/12 + M(L/6)² = ML²/12 + ML²/36 = ML²/9.\nMg(L/6) = ½×(ML²/9)×ω² ⇒ ω² = (gL/6)×(18/L²) = 3g/L ⇒ ω = √(3g/L).\n∴ the correct answer is option (4).",
+  "derivedAnswer": "4",
+  "keyConflict": false
+ },
+ "PYQ26-0124-E-P-32": {
+  "keyConcept": "On-axis field of a loop decays as (r²+d²)^(−3/2); with each loop a distance r from O the two fields oppose and the 4I loop dominates.",
+  "formulas": ["$B = \\dfrac{\\mu_0 I r^2}{2(r^2+d^2)^{3/2}}$"],
+  "body": "Field on the axis of a circular loop at distance d from its centre: B = μ₀Ir²/(2(r²+d²)^(3/2)), directed along the loop's magnetic moment on both sides of the loop.\nO lies on the common axis with each loop a distance r away. Both currents are clockwise as seen from O, so each loop's moment points away from O and each field at O points back toward its own loop: the two fields oppose.\nB(P) = μ₀Ir²/(2(r²+r²)^(3/2)) = μ₀Ir²/(2×2√2r³) = μ₀I/(4√2r) toward P; the loop carrying 4I gives B(Q) = 4μ₀I/(4√2r) toward Q.\nNet field at O = (4−1)×μ₀I/(4√2r) = 3μ₀I/(4√2r), directed towards Q.\n∴ the correct answer is option (4).",
+  "derivedAnswer": "4",
+  "keyConflict": false
+ },
+ "PYQ26-0124-E-P-34": {
+  "keyConcept": "A closed pipe supports odd harmonics (2n−1)v/4L; equate its 5th harmonic to the open-pipe fundamental v/2L.",
+  "formulas": ["$f_{closed} = \\dfrac{(2n-1)v}{4L_c}$", "$f_{open} = \\dfrac{v}{2L_o}$"],
+  "body": "A closed pipe supports only odd harmonics: f(n) = (2n−1)v/(4L(closed)); its 5th harmonic (n = 3) is 5v/(4L(closed)). An open pipe of length L(open) has fundamental v/(2L(open)).\nThe given condition equates them: 5v/(4L(closed)) = v/(2L(open)).\nCancelling v: 5×2L(open) = 4L(closed) ⇒ L(closed)/L(open) = 10/4 = 5/2.\nThe stated ratio L(closed)/L(open) = 5/x therefore gives x = 2.\n∴ the correct answer is option (2).",
+  "derivedAnswer": "2",
+  "keyConflict": false
+ },
+ "PYQ26-0124-E-P-36": {
+  "keyConcept": "Q value equals the gain in total binding energy (a free neutron has none); compare the BE changes across the two reactions.",
+  "formulas": ["$Q = \\Delta BE$"],
+  "body": "In nuclear reactions the released Q value equals the increase in total binding energy, and a free neutron contributes zero binding energy.\n₂He³ + ₀n¹ → ₂He⁴ + 20 MeV ⇒ BE(He⁴) − BE(He³) = 20 MeV, so He⁴ is far more tightly bound than He³.\n₂He⁴ + ₀n¹ → ₂He⁵ − 0.9 MeV ⇒ BE(He⁵) − BE(He⁴) = −0.9 MeV, so He⁵ is slightly less bound than He⁴.\nSince 20 MeV exceeds 0.9 MeV, BE(He⁴) > BE(He⁵) > BE(He³), giving the stability order X₄ > X₅ > X₃.\n∴ the correct answer is option (1).",
+  "derivedAnswer": "1",
+  "keyConflict": false
+ },
+ "PYQ26-0124-E-P-37": {
+  "keyConcept": "Floatation: the submerged fraction of a floating block equals its density ratio ρ(block)/ρ(liquid).",
+  "formulas": ["$\\rho_b A H g = \\rho_l A h g$"],
+  "body": "In equilibrium a floating body displaces liquid whose weight equals its own: ρ(block)×A×H×g = ρ(liquid)×A×h×g, with A the base area, H = 8.0 cm the block height and h the submerged depth.\nArea and g cancel, so the submerged fraction is h/H = ρ(block)/ρ(liquid) = 600/900 = 2/3.\nh = (2/3)×8.0 = 16/3 = 5.33 cm ≈ 5.3 cm, leaving about 2.7 cm of the cube above the liquid.\n∴ the correct answer is option (4).",
+  "derivedAnswer": "4",
+  "keyConflict": false
+ },
+ "PYQ26-0124-E-P-38": {
+  "keyConcept": "Ammeter conversion: a low shunt in parallel carries the excess current, S = I(g)G/(I − I(g)).",
+  "formulas": ["$S = \\dfrac{I_g G}{I - I_g}$"],
+  "body": "To convert a galvanometer into an ammeter, a small shunt S is connected in parallel with the coil so that at full scale I(g) flows through the coil and (I − I(g)) through the shunt, both branches sharing the same voltage.\nI(g)×G = (I − I(g))×S ⇒ S = I(g)G/(I − I(g)).\nWith G = 100 Ω and the ratio I(g) : I = 1 : 5: S = (1×100)/(5−1) = 100/4 = 25 Ω.\n∴ the correct answer is option (1).",
+  "derivedAnswer": "1",
+  "keyConflict": false
+ },
+ "PYQ26-0124-E-P-39": {
+  "keyConcept": "Reduce the gate network with De Morgan's theorem to a single Boolean expression in A and B.",
+  "formulas": ["$Y = A\\cdot\\overline{A\\cdot B}$"],
+  "body": "The circuit feeds an AND gate with A and with the NAND of A and B, so the output is Y = A·(A·B)′.\nBy De Morgan's theorem (A·B)′ = A′ + B′, hence Y = A(A′+B′) = AA′ + AB′ = 0 + AB′ = AB′.\nThe output is 1 only for the input pair A = 1, B = 0, and 0 for (0,0), (0,1) and (1,1).\nThis matches the truth table with rows (0,0)→0, (0,1)→0, (1,0)→1, (1,1)→0.\n∴ the correct answer is option (4).",
+  "derivedAnswer": "4",
+  "keyConflict": false
+ },
+ "PYQ26-0124-E-P-40": {
+  "keyConcept": "Chain equilibrium: vertical component of each support tension carries half the weight; the constant horizontal component is the lowest-point tension.",
+  "formulas": ["$T\\sin\\theta = \\dfrac{mg}{2}$", "$T_0 = T\\cos\\theta$"],
+  "body": "Each half of the chain is in static equilibrium: the vertical component of the support tension carries half the total weight, T sin30° = mg/2, so T = (mg/2)÷sin30° = mg.\nThe horizontal component of the tension is the same at every point of the chain and equals the tension T₀ at the lowest point, where the chain is horizontal.\nT₀ = T cos30° = mg×(√3/2) = (√3/2)mg ≈ 0.87 mg.\n∴ the correct answer is option (1).",
+  "derivedAnswer": "1",
+  "keyConflict": false
+ },
+ "PYQ26-0124-E-P-41": {
+  "keyConcept": "Point-source intensity falls as 1/R²; volume ×8 means radius ×2 for the spherical detector.",
+  "formulas": ["$I = \\dfrac{P}{4\\pi R^2}$", "$V = \\tfrac{4}{3}\\pi R^3$"],
+  "body": "A point source radiates uniformly, so the intensity at the inner surface of the spherical detector is I = P/(4πR²), while the enclosed volume is V = (4/3)πR³.\nVolume increased 8 times ⇒ radius increased 2 times, because V ∝ R³.\nThe surface area 4πR² then grows 4 times, and the same total power now spreads over 4 times the area.\nSo I(new) = I(old)/4: the intensity decreases by 4 times.\n∴ the correct answer is option (4).",
+  "derivedAnswer": "4",
+  "keyConflict": false
+ },
+ "PYQ26-0124-E-P-43": {
+  "keyConcept": "Isochoric process: W = 0, so Q = nCᵥΔT; with nRΔT = VΔP the heat follows from the pressure change alone.",
+  "formulas": ["$Q = nC_v\\Delta T = \\dfrac{C_v}{R}V\\Delta P$"],
+  "body": "In an isochoric (constant volume) process the work done is zero, so the heat supplied equals the internal energy change: Q = nCᵥΔT.\nThe ideal gas law at fixed volume gives nRΔT = VΔP, so the mole number cancels: Q = (Cᵥ/R)×V×(P₂−P₁).\nWith Cᵥ = 21 J/(K mol), R = 8.3 J/(mol K), P₂ − P₁ = 30 − 21.7 = 8.3 Pa and V = 1 m³: Q = (21/8.3)×8.3×1 = 21 J.\n∴ the correct answer is option (3).",
+  "derivedAnswer": "3",
+  "keyConflict": false
+ },
+ "PYQ26-0124-E-P-47": {
+  "keyConcept": "Axial force of a uniformly charged rod on a point charge: integrate dF = kqλdx/x² over the rod length.",
+  "formulas": ["$dF = \\dfrac{kq\\lambda\\,dx}{x^2}$", "$F = kq\\lambda\\left(\\dfrac{1}{x_1}-\\dfrac{1}{x_2}\\right)$"],
+  "body": "Each element dx of the rod at distance x from the point charge carries λdx and exerts dF = kqλdx/x² along the axis; integrating over the whole rod sums these collinear contributions.\nHere q = 1 μC, Q = 24 μC spread over L = 10 cm so that λ = Q/L = 2.4×10⁻⁴ C/m, and the rod spans x₁ = 2 cm to x₂ = 12 cm.\nF = kqλ(1/x₁ − 1/x₂) = (9×10⁹)(10⁻⁶)(2.4×10⁻⁴)×(50 − 8.33) = 2.16×41.67 = 90 N.\n∴ the required answer is 90.",
+  "derivedAnswer": "90",
+  "keyConflict": false
+ },
+ "PYQ26-0124-E-P-50": {
+  "keyConcept": "A soap bubble has two surfaces, so blowing work is S×ΔA with ΔA = 8π(r₂² − r₁²).",
+  "formulas": ["$W = 8\\pi S(r_2^2 - r_1^2)$"],
+  "body": "A soap bubble has two free surfaces, so its surface energy is S×2×4πr² = 8πr²S and the work done in blowing equals the increase: W = 8πS(r₂² − r₁²).\nBlown from radius 3.5 cm to radius 7 cm (diameter 14 cm) with S = 0.04 N/m: W = 8×(22/7)×0.04×(0.07² − 0.035²) = 8×(22/7)×0.04×36.75×10⁻⁴.\nW = 25.14×0.04×36.75×10⁻⁴ ≈ 3.696×10⁻³ J = 3696 μJ.\nThe work is stated as (15000 − x) μJ, so 15000 − x = 3696 ⇒ x = 11304.\n∴ the required answer is 11304.",
+  "derivedAnswer": "11304",
+  "keyConflict": false
+ },
+ "PYQ26-0124-M-P-27": {
+  "keyConcept": "Net dipole moment about the origin is the charge-weighted position sum p = Σqᵢrᵢ, added vectorially.",
+  "formulas": ["$\\vec{p} = \\sum_i q_i\\,\\vec{r}_i$"],
+  "body": "The dipole moment of a charge distribution about the origin is the vector sum p = q₁r₁ + q₂r₂ + q₃r₃; here Σq = 2q+3q−4q = 0, so the value does not depend on the choice of origin.\np = (2q)(0, −3a) + (3q)(2a, 0) + (−4q)(−2a, 0) = (0, −6qa) + (6qa, 0) + (8qa, 0).\nAdding the components: p = (14qa)î − (6qa)ĵ = 2qa(7î − 3ĵ).\n∴ the correct answer is option (3).",
+  "derivedAnswer": "3",
+  "keyConflict": false
+ },
+ "PYQ26-0124-M-P-30": {
+  "keyConcept": "A real voltmeter loads the circuit: it parallels one resistor and changes the current distribution.",
+  "formulas": ["$R_p = \\dfrac{R_1 R_2}{R_1+R_2}$"],
+  "body": "The 400 Ω voltmeter is connected in parallel with one 100 Ω resistor: R(parallel) = (400×100)/(400+100) = 80 Ω.\nTotal circuit resistance = 100 + 80 = 180 Ω, so the battery drives I = 9/180 = 0.05 A through it.\nVoltmeter reading = I×80 = 0.05×80 = 4 V, less than the ideal 4.5 V because the voltmeter itself draws current and lowers the parallel resistance.\n∴ the correct answer is option (3).",
+  "derivedAnswer": "3",
+  "keyConflict": false
+ },
+ "PYQ26-0124-M-P-31": {
+  "keyConcept": "At minimum deviation r = A/2; grazing emergence makes r equal to the critical angle set by the prism index.",
+  "formulas": ["$r = A/2$", "$\\sin\\theta_C = 1/\\mu$"],
+  "body": "At minimum deviation the ray passes symmetrically through the prism, so the angle of refraction at each refracting face is r = A/2.\nMeeting the critical-angle condition exactly means the ray inside the prism strikes the second face at the critical angle and grazes along the surface (emergent angle 90°): A/2 = θ(critical).\nFor the prism of refractive index μ = 2: sin θ(critical) = 1/μ = 1/2 ⇒ θ(critical) = 30°.\nHence the prism angle A = 2×30° = 60°.\n∴ the correct answer is option (1).",
+  "derivedAnswer": "1",
+  "keyConflict": false
+ },
+ "PYQ26-0124-M-P-33": {
+  "keyConcept": "Microscope in normal adjustment: M = (L/f₀)(D/fₑ) with tube length and near point.",
+  "formulas": ["$M = \\dfrac{L}{f_0}\\cdot\\dfrac{D}{f_e}$"],
+  "body": "For a compound microscope used in normal adjustment (final image at infinity), the magnifying power is M = (L/f₀)×(D/fₑ), with L the tube length and D the near-point distance.\nWith the given values f₀ = 2 cm, fₑ = 5 cm, L = 10 cm and D = 25 cm: M = (10/2)×(25/5) = 5×5 = 25.\nWriting M = 5ᵏ gives 5ᵏ = 5², hence k = 2.\n∴ the correct answer is option (1).",
+  "derivedAnswer": "1",
+  "keyConflict": false
+ },
+ "PYQ26-0124-M-P-34": {
+  "keyConcept": "Series LCR: power factor is R/Z with Z from the impedance triangle of R and net reactance.",
+  "formulas": ["$Z = \\sqrt{R^2 + (X_L - X_C)^2}$", "$\\cos\\phi = R/Z$"],
+  "body": "For a series LCR circuit the impedance is Z = √(R² + (ωL − 1/ωC)²) and the power factor is cos φ = R/Z.\nFrom the given circuit R = 60 Ω, ωL = 150 Ω and 1/ωC = 70 Ω, so the net reactance is 150 − 70 = 80 Ω.\nZ = √(60² + 80²) = √(3600+6400) = √10000 = 100 Ω, giving power factor = 60/100 = 0.6 = 6×10⁻¹, so α = 6.\n∴ the correct answer is option (3).",
+  "derivedAnswer": "3",
+  "keyConflict": false
+ }
+}

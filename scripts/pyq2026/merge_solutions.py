@@ -73,7 +73,7 @@ def main():
                                   "key": inp.get("correctOptions") or inp.get("numericalAnswer"),
                                   "note": "derived != key"})
                 continue
-            year = int(inp["pid"][4:8])
+            year = 2000 + int(inp["pid"][3:5])
             by_year[year][pid] = {
                 "keyConcept": (sol.get("keyConcept") or "").strip() or None,
                 "formulas": sol.get("formulas") or [],

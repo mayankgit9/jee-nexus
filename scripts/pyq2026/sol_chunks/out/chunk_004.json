@@ -1,0 +1,242 @@
+{
+ "PYQ26-0122-E-P-41": {
+  "keyConcept": "Work done by a force is W = ∫F·dr (no minus sign); for a conservative force the work between two fixed points is path-independent.",
+  "formulas": [
+   "$W=\\int_{\\vec r_1}^{\\vec r_2}\\vec F\\cdot d\\vec r$",
+   "$\\Delta U=-W$",
+   "$\\oint\\vec F\\cdot d\\vec r=0$"
+  ],
+  "body": "Work done by a force along a path is defined as the line integral of the force over the displacement, W = ∫F·dr, taken from the initial position to the final position; there is no minus sign in this definition.\nThe negative sign belongs to the potential-energy bookkeeping, ΔU = −W, so Statement I, which writes W = −∫F·dr, carries an extra minus sign and is incorrect.\nFor a conservative force the integral around any closed loop vanishes (∮F·dr = 0), which forces the work between two fixed points to be identical along every path joining them.\nStatement II asserts that for a conservative force the work done changes with the path followed, contradicting this defining path-independence, so it is also incorrect.\nBoth statements are false. ∴ the correct answer is option (4).",
+  "derivedAnswer": "4",
+  "keyConflict": false
+ },
+ "PYQ26-0122-E-P-42": {
+  "keyConcept": "At the centre of a regular pentagon, identical corner charges give zero net field by symmetry; scalar potentials add: V = 5kq/ρ.",
+  "formulas": [
+   "$V=\\sum_i \\frac{kq_i}{r_i}=\\frac{5q}{4\\pi\\varepsilon_0\\rho}$",
+   "$\\vec E_{net}=\\sum_i\\vec E_i=0$"
+  ],
+  "body": "In a regular pentagon an identical positive charge q sits at each vertex, and every vertex lies at the same distance ρ from the centre O; with k = 1/(4πε₀) each charge contributes potential kq/ρ at O.\nElectric potential is a scalar, so the five equal contributions simply add: V = 5 × kq/ρ = 5q/(4πε₀ρ).\nThe electric field is a vector: the five fields at O each have magnitude kq/ρ² and point along five radial directions evenly spaced 72° apart, so the five equal vectors close to zero and E = 0.\nHence at the centre V = 5q/(4πε₀ρ) and E = 0. ∴ the correct answer is option (1).",
+  "derivedAnswer": "1",
+  "keyConflict": false
+ },
+ "PYQ26-0122-E-P-44": {
+  "keyConcept": "Photoelectrons of zero kinetic energy mean the photon energy just equals the work function: hν = φ, giving ω = 2πφ/h.",
+  "formulas": [
+   "$h\\nu=\\varphi$",
+   "$\\omega=2\\pi\\nu=\\frac{2\\pi\\varphi}{h}$"
+  ],
+  "body": "Photoelectrons emitted with zero kinetic energy correspond to the threshold condition: the photon energy exactly supplies the work function φ and nothing is left over as kinetic energy.\nEinstein's photoelectric equation hν = φ + KE(max) reduces for zero kinetic energy to hν = φ, so the angular frequency of the incident light is ω = 2πν = 2πφ/h.\nSubstituting φ = 110×10⁻²⁰ J and h = 6.63×10⁻³⁴ J·s: ω = (2 × 3.14 × 110 × 10⁻²⁰)/(6.63 × 10⁻³⁴) = 690.8×10⁻²⁰/6.63×10⁻³⁴ ≈ 1.04×10¹⁶ rad/s.\n∴ the correct answer is option (1).",
+  "derivedAnswer": "1",
+  "keyConflict": false
+ },
+ "PYQ26-0122-E-P-45": {
+  "keyConcept": "König's theorem: system KE = KE of the centre of mass plus KE of the particles relative to the centre of mass; KE is additive.",
+  "formulas": [
+   "$K=\\sum \\frac{1}{2}mv^2$",
+   "$K=\\frac{1}{2}MV_{cm}^2+\\sum\\frac{1}{2}mu^2$"
+  ],
+  "body": "Kinetic energy is a scalar, so for a system of many particles the total KE is simply the sum of the individual kinetic energies — Statement I is a standard additive result.\nWriting every particle velocity as the centre-of-mass velocity V plus a relative velocity u, the total KE expands to Σ½m(V + u)² = ½MV² + Σ½mu², because the cross term Σmu = 0 by the definition of the centre of mass.\nThis is König's theorem: total KE = KE of the centre of mass w.r.t. the origin + KE of all particles w.r.t. the centre of mass, exactly as Statement II claims.\nBoth statements are true. ∴ the correct answer is option (1).",
+  "derivedAnswer": "1",
+  "keyConflict": false
+ },
+ "PYQ26-0122-E-P-46": {
+  "keyConcept": "Rotating loop in a uniform field: flux Φ = BAcosθ gives emf = BAωsinθ with A = πR².",
+  "formulas": [
+   "$\\Phi=BA\\cos\\theta$",
+   "$\\varepsilon=BA\\omega\\sin\\theta$",
+   "$A=\\pi R^2$"
+  ],
+  "body": "A circular loop spinning about its diameter in a uniform field B (B perpendicular to the rotation axis) has flux Φ = BAcosθ, where θ is the angle turned away from the flux-maximum (horizontal) position and A = πR².\nThe induced emf is the rate of change of this flux taken in magnitude: ε = BAωsinθ.\nAt θ = 30°: 15.4×10⁻³ V = 0.5 × πR² × 100 × sin30° = 0.5 × πR² × 100 × 0.5 = 25πR².\nSo R² = 15.4×10⁻³/(25 × 22/7) = 15.4×10⁻³ × 7/550 = 1.96×10⁻⁴ m², giving R = 0.014 m = 14 mm.\n∴ the required answer is 14.",
+  "derivedAnswer": "14",
+  "keyConflict": false
+ },
+ "PYQ26-0122-E-P-47": {
+  "keyConcept": "Atwood machine with a massive pulley: net PE loss = ½Mv² + ½(2M)v² + ½Iω², with ω = v/R (string does not slip).",
+  "formulas": [
+   "$\\frac{1}{2}Mv^2+\\frac{1}{2}(2M)v^2+\\frac{1}{2}I\\omega^2=Mgh$",
+   "$\\omega=v/R$"
+  ],
+  "body": "This is a massive-pulley Atwood machine: when the 2M block descends by h = 3.6 m, the other block rises by h and the pulley rotates with ω = v/R because the string does not slip.\nEnergy conservation: net PE loss = total KE, i.e. (2M − M)gh = ½Mv² + ½(2M)v² + ½I(v/R)², where I is the pulley's moment of inertia.\nThe captured stem is truncated: the sentence that gives the second hanging mass and the pulley's mass (which fixes I) is missing, so the coefficient multiplying v² cannot be fixed from the visible text.\nThe official key's route corresponds to a pulley disc of mass 30M (I = 15MR²) giving 9Mv² = Mgh, but that data is absent from the recorded question.\n∴ the question is flagged for review; derivedAnswer is null because the stem is incomplete.",
+  "derivedAnswer": null,
+  "keyConflict": true
+ },
+ "PYQ26-0122-E-P-48": {
+  "keyConcept": "Isolated capacitor sharing conserves total charge; common potential V = C₁V₁/(C₁+C₂), then Q = C₂V.",
+  "formulas": [
+   "$V=\\frac{C_1V_1+C_2V_2}{C_1+C_2}$",
+   "$Q_2=C_2V$"
+  ],
+  "body": "After the battery is disconnected the total charge is trapped, and at equilibrium the two capacitors acquire a common potential V.\nCharge conservation gives V = (C₁V₁ + C₂V₂)/(C₁ + C₂) = (10×10⁻⁶ × 6.0 + 0)/(10×10⁻⁶ + 20×10⁻⁶) = 60×10⁻⁶/30×10⁻⁶ = 2.0 V.\nThe charge now on capacitor Q is q = C₂V = 20×10⁻⁶ × 2.0 = 40×10⁻⁶ C = 4×10⁻⁵ C.\nComparing with α×10⁻⁵ C gives α = 4. ∴ the required answer is 4.",
+  "derivedAnswer": "4",
+  "keyConflict": false
+ },
+ "PYQ26-0122-E-P-49": {
+  "keyConcept": "Mobility µ = v_d/E with v_d = I/(neA) and E = V/L, so µ = IL/(VneA).",
+  "formulas": [
+   "$v_d=\\frac{I}{neA}$",
+   "$\\mu=\\frac{v_d}{E}=\\frac{IL}{VneA}$"
+  ],
+  "body": "Drift velocity equals I/(neA) and the axial field inside the conductor is E = V/L; mobility is the drift velocity per unit field, so µ = IL/(VneA).\nSubstitute I = 1.6 A, L = 2 m, V = 2 V, n = 5×10²⁸ m⁻³, e = 1.6×10⁻¹⁹ C, A = 0.2 mm² = 0.2×10⁻⁶ m²: µ = (1.6 × 2)/(2 × 5×10²⁸ × 1.6×10⁻¹⁹ × 0.2×10⁻⁶) = 3.2/3200 = 1×10⁻³ m²/(V·s).\nComparing with α×10⁻³ m²/(V·s) gives α = 1. ∴ the required answer is 1.",
+  "derivedAnswer": "1",
+  "keyConflict": false
+ },
+ "PYQ26-0122-E-P-50": {
+  "keyConcept": "For a fixed amount of gas, P₁V₁/T₁ = P₂V₂/T₂ with temperatures in kelvin.",
+  "formulas": [
+   "$\\frac{P_1V_1}{T_1}=\\frac{P_2V_2}{T_2}$"
+  ],
+  "body": "The amount of gas is unchanged, so the ideal-gas law connects the two states: P₁V₁/T₁ = P₂V₂/T₂, with T₁ = 27 + 273 = 300 K and T₂ = 77 + 273 = 350 K.\nP₂ = P₁ × (V₁/V₂) × (T₂/T₁) = 2 × (60/20) × (350/300).\nP₂ = 2 × 3 × 7/6 = 7, in the same units as P₁ (atmospheres).\nThe final pressure is 7 atm. ∴ the required answer is 7.",
+  "derivedAnswer": "7",
+  "keyConflict": false
+ },
+ "PYQ26-0122-M-P-28": {
+  "keyConcept": "Net field at the centre of a circle of charges is the vector sum of the kq/R² radial contributions; equal diametrically opposite charges cancel.",
+  "formulas": [
+   "$\\vec E_{net}=\\sum_i \\frac{kq_i}{R^2}\\hat r_i$"
+  ],
+  "body": "Each charge placed 60° apart on the circle of radius R produces at the centre a field of magnitude kq/R² (k = 1/4πε₀), directed along the radius through that charge, away from a positive charge.\nThe net field is the vector sum of the six radial contributions: charges that are diametrically opposite and equal cancel in pairs, while partial groups combine through components such as 2E₀cos30° and 2E₀sin30° along chosen axes.\nThe stem defers the magnitudes and signs of the six charges to a figure ('as shown in figure') that is missing from the record, so the vector sum cannot be reconstructed uniquely and none of the four vector options can be checked.\n∴ the question is flagged for review; derivedAnswer is null because the figure specifying the six charges is missing.",
+  "derivedAnswer": null,
+  "keyConflict": true
+ },
+ "PYQ26-0122-M-P-29": {
+  "keyConcept": "Terminal speed when the magnetic braking force B²λ²v/R (rail separation λ) balances the weight mg.",
+  "formulas": [
+   "$\\varepsilon=B\\lambda v$",
+   "$mg=\\frac{B^2\\lambda^2 v_t}{R}$"
+  ],
+  "body": "As the rod slides down the smooth rails (separation λ) the loop area grows, giving a motional emf ε = Bλv; the extra rod length (L > λ) beyond the rails takes no part in the circuit.\nThe current is I = Bλv/R, and the magnetic force on the rod acts upward with magnitude F = BIλ = B²λ²v/R.\nTerminal speed means zero net force: mg = B²λ²v/R with v now the terminal speed.\nHence v = mgR/(B²λ²). ∴ the correct answer is option (4).",
+  "derivedAnswer": "4",
+  "keyConflict": false
+ },
+ "PYQ26-0122-M-P-32": {
+  "keyConcept": "The horizontal velocity component of a projectile is conserved: u cos60° = v cos45° at the 45° instant.",
+  "formulas": [
+   "$u\\cos 60^\\circ=20\\cos 45^\\circ$"
+  ],
+  "body": "In projectile motion without air resistance the horizontal component of the velocity never changes, so it is the same at launch and at every later instant.\nAt the moment when the velocity is 20 m/s making 45° with the horizontal, its horizontal component is 20 cos45°.\nEquating horizontal components: u cos60° = 20 cos45°, so u × 0.5 = 20/√2, giving u = 40/√2 = 20√2 ≈ 28.3 m/s.\n∴ the correct answer is option (4).",
+  "derivedAnswer": "4",
+  "keyConflict": false
+ },
+ "PYQ26-0122-M-P-34": {
+  "keyConcept": "An LED glows only when forward biased, which requires the driving gate network to output the conducting (high) level across it.",
+  "formulas": [],
+  "body": "An LED conducts and emits light only in forward bias, i.e. when its anode is driven positive relative to its cathode by at least the turn-on voltage; so the logic network feeding the LED must output the high state for the chosen input combination.\nThe standard method is to evaluate the network output for each 4-bit option (0100, 0011, 1000, 1101) and keep the combination that forward-biases the LED branch through its series resistor.\nThe circuit diagram showing how inputs A, B, C, D feed the gates and how the LED is wired is missing from the record, so the outputs cannot be evaluated and the correct combination cannot be identified.\n∴ the question is flagged for review; derivedAnswer is null because the figure is missing.",
+  "derivedAnswer": null,
+  "keyConflict": true
+ },
+ "PYQ26-0122-M-P-35": {
+  "keyConcept": "Gravitational force on a corner mass is the vector sum of the G·m₁m₂/r² pulls from the masses at the other corners.",
+  "formulas": [
+   "$F=G\\frac{m_1 m_2}{r^2}$"
+  ],
+  "body": "The net gravitational force on any one corner mass is the vector sum of three pulls of the form G×m₁m₂/r² from the masses at the other corners; interchanging 3M and 4M between two corners changes this resultant from F₁ to F₂, and the ratio F₁/F₂ depends on which mass sits at which corner.\nThat corner assignment is carried only by the figure, which is missing here.\nIn addition all four option strings are unreadable (rendered as dashes), so neither the configuration nor the answer choices can be reconstructed reliably.\n∴ the question is flagged for review; derivedAnswer is null because the figure and the options are missing or garbled.",
+  "derivedAnswer": null,
+  "keyConflict": true
+ },
+ "PYQ26-0122-M-P-36": {
+  "keyConcept": "Nuclear mass defect converts to energy E = Δmc², and the emitted photon frequency is ν = E/h.",
+  "formulas": [
+   "$E=\\Delta m c^2$",
+   "$\\nu=E/h$"
+  ],
+  "body": "In a nuclear reaction the energy released equals Δmc², where Δm is the difference between the total initial rest mass and the total final rest mass; a photon carrying this energy has frequency ν = E/h, which here must be expressed in kHz.\nThe visible record contains only the trailing '____ kHz' and the constants: mass of He nucleus = 4.002 amu, 1 amu = 1.66×10⁻²⁷ kg, h = 6.6×10⁻³⁴ J·s, c = 3×10⁸ m/s.\nThe sentence describing the reaction (which nuclei combine or split, and their masses) is cut off, so the mass defect cannot be derived from the question text itself.\n∴ the question is flagged for review; derivedAnswer is null because the stem is truncated.",
+  "derivedAnswer": null,
+  "keyConflict": true
+ },
+ "PYQ26-0122-M-P-40": {
+  "keyConcept": "Grazing emergence from a prism means e = 90°, so the internal angle at the exit face equals the critical angle and r₁ = A − r₂.",
+  "formulas": [
+   "$\\sin r_2=1/\\mu$",
+   "$r_1=A-r_2$"
+  ],
+  "body": "For a ray passing through a prism, r₁ + r₂ = A where A is the prism angle; if the emergent ray grazes along the second surface, the angle of emergence is 90° and the internal angle r₂ equals the critical angle, sin r₂ = 1/µ.\nThe angle of refraction at the incident surface is then r₁ = A − sin⁻¹(1/µ), a result that depends on both the prism angle A and the refractive index µ.\nThe captured stem begins mid-sentence ('angle i. If the emergent ray…'), so A and µ are absent from the record; the official route (equilateral prism, µ = √2, giving r₂ = 45° and r₁ = 15°) cannot be verified against the printed question text.\n∴ the question is flagged for review; derivedAnswer is null because the truncated stem omits A and µ.",
+  "derivedAnswer": null,
+  "keyConflict": true
+ },
+ "PYQ26-0122-M-P-43": {
+  "keyConcept": "Equilibrium of a charged pendulum bob: the tension balances the resultant of the perpendicular vectors mg and qE.",
+  "formulas": [
+   "$T=\\sqrt{(mg)^2+(qE)^2}$"
+  ],
+  "body": "In the equilibrium position the bob hangs tilted, at rest under three forces: the weight mg downward, the electric force qE along the uniform horizontal field, and the tension T along the string.\nSince the bob is in equilibrium, T must exactly balance the resultant of mg and qE, and these two are mutually perpendicular.\nT = √((mg)² + (qE)²) = √(m²g² + q²E²).\n∴ the correct answer is option (3).",
+  "derivedAnswer": "3",
+  "keyConflict": false
+ },
+ "PYQ26-0122-M-P-47": {
+  "keyConcept": "EM wave speed v = ω/k = c/√(µ_r ε_r); with µ_r = 1 the dielectric constant is (c/v)².",
+  "formulas": [
+   "$v=\\omega/k$",
+   "$v=c/\\sqrt{\\mu_r\\varepsilon_r}$"
+  ],
+  "body": "For the wave E = 20 sin(3×10⁶ x − 4.5×10¹⁴ t) V/m, comparison with the standard form E₀ sin(kx − ωt) gives k = 3×10⁶ rad/m and ω = 4.5×10¹⁴ rad/s.\nThe wave speed in the medium is v = ω/k = 4.5×10¹⁴/3×10⁶ = 1.5×10⁸ m/s, which is exactly c/2.\nIn a medium v = c/√(µ_r ε_r); taking the medium as non-magnetic (µ_r = 1) gives ε_r = (c/v)² = 2² = 4, which is the dielectric constant.\n∴ the required answer is 4.",
+  "derivedAnswer": "4",
+  "keyConflict": false
+ },
+ "PYQ26-0122-M-P-48": {
+  "keyConcept": "Refraction at a single spherical surface: µ₂/v − µ₁/u = (µ₂−µ₁)/R; a parallel beam means u = ∞.",
+  "formulas": [
+   "$\\frac{\\mu_2}{v}-\\frac{\\mu_1}{u}=\\frac{\\mu_2-\\mu_1}{R}$"
+  ],
+  "body": "For refraction at one spherical surface, µ₂/v − µ₁/u = (µ₂−µ₁)/R, with light going from air (µ₁ = 1.0) into glass (µ₂ = 1.5) at a convex surface of radius R = +50 cm.\nA parallel beam has u = ∞, so µ₂/v = (µ₂−µ₁)/R = 0.5/50.\nHence v = 1.5 × 50/0.5 = 150 cm from the vertex, measured inside the glass.\nThe centre of curvature lies 50 cm from the vertex on the same side, so the convergence point is 150 − 50 = 100 cm from the centre of curvature. ∴ the required answer is 100.",
+  "derivedAnswer": "100",
+  "keyConflict": false
+ },
+ "PYQ26-0122-M-P-49": {
+  "keyConcept": "Uniform disc: I = ½πρR⁴t; equal moments of inertia tie the thickness ratio to the fourth power of the radius ratio.",
+  "formulas": [
+   "$I=\\frac{1}{2}MR^2=\\frac{1}{2}\\pi\\rho R^4 t$"
+  ],
+  "body": "For a uniform disc of density ρ, radius R and thickness t, the mass is M = πR²tρ and the moment of inertia is I = ½MR² = ½πρR⁴t.\nEqual moments of inertia require R₁⁴t₁ = R₂⁴t₂, so t₁/t₂ = (R₂/R₁)⁴ = (1/2)⁴ = 1/16.\nThus the disc with the larger radius (R₁ = 2R₂) is 16 times thinner: t₂ = 16t₁, consistent with the printed ratio form for α.\nHence α = 16. ∴ the required answer is 16.",
+  "derivedAnswer": "16",
+  "keyConflict": false
+ },
+ "PYQ26-0123-E-P-26": {
+  "keyConcept": "Heating a gas under a movable piston at atmospheric pressure: Q = ΔU + PΔV, with ΔU = nC_vΔT and ΔV = A·x.",
+  "formulas": [
+   "$Q=\\Delta U+W$",
+   "$W=P\\,A\\,x$"
+  ],
+  "body": "The piston slides against the constant atmospheric pressure, so the work done by the gas is W = PΔV = P·A·x with A = 17 cm² = 17×10⁻⁴ m² and x the piston displacement.\nThe first law for the slow heating gives Q = ΔU + W, where ΔU = nC_vΔT needs both the number of moles n and the gas type (for a monatomic gas ΔU = (3/2)nRΔT with ΔT = 4 K).\nThe captured stem is cut off before the gas amount and its nature are stated, so ΔU, and therefore W = Q − ΔU and x = W/(P·A), cannot be determined from the given text.\n∴ the question is flagged for review; derivedAnswer is null because the stem is truncated.",
+  "derivedAnswer": null,
+  "keyConflict": true
+ },
+ "PYQ26-0123-E-P-29": {
+  "keyConcept": "Finite straight-wire field B = (µ₀/4π)(I/d)(sinθ₁ + sinθ₂); all segment contributions add at the centroid.",
+  "formulas": [
+   "$B=\\frac{\\mu_0 I}{4\\pi d}(\\sin\\theta_1+\\sin\\theta_2)$"
+  ],
+  "body": "The magnetic field at a point at perpendicular distance d from a finite straight current segment is B = (µ₀/4π)(I/d)(sinθ₁ + sinθ₂), where θ₁ and θ₂ are the angles subtended by the two ends of the segment; at a symmetry centroid all segment contributions point the same way and add.\nThe official route uses (sin60° + sin60°) per segment and multiplies by three identical segments, indicating a triangular current loop whose current and dimensions are specified in the missing part of the stem.\nThe record begins at 'The magnetic field at its centroid…', so the current value, the loop geometry and the size (or the centroid distance) are all absent, and B cannot be computed from the given data.\n∴ the question is flagged for review; derivedAnswer is null because the stem and figure are incomplete.",
+  "derivedAnswer": null,
+  "keyConflict": true
+ },
+ "PYQ26-0123-E-P-30": {
+  "keyConcept": "Piecewise kinematics: free fall for 2 s, then uniform deceleration under the parachute, then constant-speed descent; add the three distances.",
+  "formulas": [
+   "$h=\\frac{1}{2}gt^2$",
+   "$v^2=u^2-2as$"
+  ],
+  "body": "Split the descent into three phases: free fall for 2 s, deceleration while the parachute opens, then the final 10 m of steady descent.\nPhase 1: h₁ = ½ × 10 × 2² = 20 m and the acquired speed is v = 10 × 2 = 20 m/s.\nPhase 2 (deceleration at 3 m/s² until the speed drops to 5 m/s): h₂ = (20² − 5²)/(2 × 3) = 375/6 = 62.5 m.\nPhase 3: the last 10 m are covered at the steady 5 m/s, so h₃ = 10 m.\nTotal initial height H = 20 + 62.5 + 10 = 92.5 m. ∴ the correct answer is option (2).",
+  "derivedAnswer": "2",
+  "keyConflict": false
+ },
+ "PYQ26-0123-E-P-37": {
+  "keyConcept": "Isobars have the same mass number A but different atomic numbers Z.",
+  "formulas": [
+   "$A=Z+N$"
+  ],
+  "body": "Isobars are nuclides with the same mass number A (protons + neutrons) but different atomic numbers Z.\nCheck the pairs: ²₁H and ³₁H share Z = 1 (isotopes); ²³⁶₉₂U and ²³⁸₉₂U share Z = 92 (isotopes); ¹⁹⁸₈₀Hg and ¹⁹⁷₇₉Au differ in both A and Z (they are isotones with N = 118 each).\n³₁H (tritium) and ³₂He (helium-3) both have A = 3 while Z differs (1 versus 2), so this pair is isobaric.\n∴ the correct answer is option (4).",
+  "derivedAnswer": "4",
+  "keyConflict": false
+ },
+ "PYQ26-0123-E-P-43": {
+  "keyConcept": "EM wave speed in a medium: v = 1/√(µε) = c/√(ε_r µ_r); speed ratios follow from the ε_r and µ_r of the two media.",
+  "formulas": [
+   "$v=\\frac{1}{\\sqrt{\\mu\\varepsilon}}$",
+   "$\\frac{v_1}{v_2}=\\sqrt{\\frac{\\mu_2\\varepsilon_2}{\\mu_1\\varepsilon_1}}$"
+  ],
+  "body": "An electromagnetic wave travels with speed v = 1/√(µε); relative to vacuum, v = c/√(ε_r µ_r), so any ratio of speeds (or wavelengths) between two media follows from their relative permittivities and permeabilities.\nThe captured stem starts mid-sentence ('…3, permeability of µ = µ₀/2, is (µ₀ = permeability of vacuum)'), leaving it unclear which two media, or which quantities, are being compared.\nThe option strings are also garbled, with two identical-looking entries, so the intended ratio cannot be reconstructed confidently from the record.\n∴ the question is flagged for review; derivedAnswer is null because the stem is truncated and the options are garbled.",
+  "derivedAnswer": null,
+  "keyConflict": true
+ }
+}

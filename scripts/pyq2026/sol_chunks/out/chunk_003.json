@@ -1,0 +1,177 @@
+{
+ "PYQ26-0121-E-P-33": {
+  "keyConcept": "KE of a SHM oscillator varies at twice the oscillator frequency: 2ω = 176 rad/s ⇒ ω = 88 rad/s and f = ω/2π = 14 Hz.",
+  "formulas": ["$KE=\\frac{1}{2}m\\omega^2A^2\\cos^2(\\omega t)$", "$\\cos^2\\omega t=\\frac{1+\\cos 2\\omega t}{2}$", "$f=\\frac{\\omega}{2\\pi}$"],
+  "body": "In SHM the displacement is x = A sin(ωt), so the velocity is v = Aω cos(ωt) and the kinetic energy is KE = (1/2)mω²A²cos²(ωt).\nSince cos²(ωt) = [1 + cos(2ωt)]/2, the KE contains a cos(2ωt) term and therefore oscillates with angular frequency 2ω, double that of the oscillator itself.\nThe KE is given to oscillate at 2ω = 176 rad/s, so the oscillator itself has ω = 88 rad/s.\nFrequency f = ω/2π = 88 ÷ (2 × 22/7) = 88 × 7 ÷ 44 = 616 ÷ 44 = 14 Hz.\n∴ the required answer is 14.",
+  "derivedAnswer": "14",
+  "keyConflict": false
+ },
+ "PYQ26-0121-E-P-34": {
+  "keyConcept": "Angular fringe width βθ = λ/d is independent of the screen distance D but increases with wavelength λ.",
+  "formulas": ["$\\beta=\\frac{\\lambda D}{d}$", "$\\beta_\\theta=\\frac{\\beta}{D}=\\frac{\\lambda}{d}$"],
+  "body": "In Young's double slit experiment the linear fringe width on a screen is β = λD/d, so the angular fringe width is βθ = β/D = λ/d.\nThe expression λ/d contains no screen distance D, so moving the screen away from the plane of the slits changes only the linear fringe width, not the angular separation: Statement I is false.\nReplacing the source by another monochromatic source of higher wavelength increases λ, and since βθ ∝ λ, the angular separation increases: Statement II is true.\n∴ the correct answer is option (3).",
+  "derivedAnswer": "3",
+  "keyConflict": false
+ },
+ "PYQ26-0121-E-P-35": {
+  "keyConcept": "Power in the load, P = E²R/(R + r)², is maximum when dP/dR = 0, which gives the condition R = r.",
+  "formulas": ["$P=i^2R=\\frac{E^2R}{(R+r)^2}$", "$\\frac{dP}{dR}=0\\;\\Rightarrow\\;R=r$"],
+  "body": "The current in the loop is i = E/(R + r), so the power consumed in the external resistance R is P = i²R = E²R/(R + r)².\nFor maximum power differentiate with respect to R: dP/dR = E²[(R + r)² − 2R(R + r)]/(R + r)⁴ = E²(r − R)/(R + r)³.\nSetting dP/dR = 0 gives r − R = 0, i.e. R = r: power delivered to R is maximum when the load resistance equals the internal resistance of the battery.\n∴ the correct answer is option (4).",
+  "derivedAnswer": "4",
+  "keyConflict": false
+ },
+ "PYQ26-0121-E-P-36": {
+  "keyConcept": "In addition, the result is rounded to the fewest decimal places among the terms; 153.2 has 1 dp, so the sum is 205.3 µm.",
+  "formulas": ["$52.01+153.2+0.123=205.333\\;\\mu m$"],
+  "body": "Add the three values: 52.01 + 153.2 + 0.123 = 205.333 µm.\nFor addition and subtraction, the rule of significant figures is that the answer must retain the smallest number of decimal places present in any term: 52.01 has 2, 153.2 has 1 and 0.123 has 3 decimal places.\nThe limiting term is 153.2 with only 1 decimal place, so the sum is rounded to 1 decimal place: 205.333 → 205.3 µm.\n∴ the correct answer is option (4).",
+  "derivedAnswer": "4",
+  "keyConflict": false
+ },
+ "PYQ26-0121-E-P-37": {
+  "keyConcept": "Stokes law gives η = 2r²(σ − ρ)g/(9v₀); with errors only in r and v₀, Δη/η = 2Δr/r + Δv₀/v₀.",
+  "formulas": ["$v_0=\\frac{2r^2(\\sigma-\\rho)g}{9\\eta}$", "$\\frac{\\Delta\\eta}{\\eta}=2\\frac{\\Delta r}{r}+\\frac{\\Delta v_0}{v_0}$"],
+  "body": "At terminal velocity the apparent weight equals the Stokes drag: (4/3)πr³(σ − ρ)g = 6πηrv₀, giving η = 2r²(σ − ρ)g/(9v₀).\nThus η ∝ r² and η ∝ 1/v₀, while the errors in σ, ρ and g are to be ignored.\nFor a product of powers, the maximum fractional error is the sum of the fractional errors of the factors, each multiplied by its power: Δη/η = 2(Δr/r) + (Δv₀/v₀).\nSo the maximum estimated error in η is 2Δρ/ρ + Δς₀/ς₀, using the printed symbols for radius and terminal velocity.\n∴ the correct answer is option (2).",
+  "derivedAnswer": "2",
+  "keyConflict": false
+ },
+ "PYQ26-0121-E-P-38": {
+  "keyConcept": "Capillary rise h = 2Tcosθ/(ρgr) ∝ 1/r; for equal-density liquids with equal surface tension the narrower tube rises higher.",
+  "formulas": ["$h=\\frac{2T\\cos\\theta}{\\rho g r}$"],
+  "body": "Equating the upward surface-tension force 2πrTcosθ with the weight πr²hρg of the raised liquid column gives the capillary rise h = 2Tcosθ/(ρgr).\nFor liquids of the same density measured under identical wetting conditions the surface tension is the same, T₁ = T₂, so the rise depends only on the tube radius: h ∝ 1/r.\nSince r₁ > r₂, the wider tube shows the smaller rise: h₁ < h₂.\nHence the consistent relation is h₁ < h₂ together with T₁ = T₂.\n∴ the correct answer is option (1).",
+  "derivedAnswer": "1",
+  "keyConflict": false
+ },
+ "PYQ26-0121-E-P-39": {
+  "keyConcept": "Minimum round trip when the boat heads straight across: 2 × (200/10) = 40 s; drift = 5 × 20 on each leg gives 200 m along the bank.",
+  "formulas": ["$t_{min}=\\frac{d}{v_b}$", "$x_{drift}=v_r\\,t$"],
+  "body": "Convert the speeds: boat v_b = 36 km/h = 10 m/s and river v_r = 18 km/h = 5 m/s, with width d = 200 m.\nCrossing time is minimum when the boat points straight across, so the crossing speed is the full 10 m/s: t = 200/10 = 20 s per crossing, and the round trip takes 2 × 20 = 40 s.\nDuring each crossing the stream drifts the boat downstream at 5 m/s for 20 s: drift = 5 × 20 = 100 m, and on the return leg the drift is again 100 m in the same downstream direction.\nNet displacement along the bank = 100 + 100 = 200 m, so the minimum time is 40 s with 200 m displacement along the bank.\n∴ the correct answer is option (3).",
+  "derivedAnswer": "3",
+  "keyConflict": false
+ },
+ "PYQ26-0121-E-P-40": {
+  "keyConcept": "Self-similar ladder of series 2R and shunt R: X = R ∥ (2R + X) gives X² + 2RX − 2R² = 0, so X = (√3 − 1)R.",
+  "formulas": ["$X=\\frac{R(2R+X)}{3R+X}$", "$X^2+2RX-2R^2=0$"],
+  "body": "As per the figure the network repeats itself after one section (series 2R followed by the shunt R), so removing one unit leaves the same equivalent resistance X between A and B.\nOne unit in parallel with the rest: X = R ∥ (2R + X) = R(2R + X)/(R + 2R + X) = R(2R + X)/(3R + X).\nCross-multiplying: X(3R + X) = 2R² + RX ⇒ X² + 2RX − 2R² = 0.\nSolving the quadratic, X = [−2R + √(4R² + 8R²)]/2 = [−2R + 2√3 R]/2 = (√3 − 1)R, taking the positive root (≈ 0.73R).\n∴ the correct answer is option (1).",
+  "derivedAnswer": "1",
+  "keyConflict": false
+ },
+ "PYQ26-0121-E-P-43": {
+  "keyConcept": "Normal force N = Mω²R supplies the centripetal force; friction µN must balance Mg, giving ω(min) = √(g/(µR)).",
+  "formulas": ["$N=M\\omega^2 R$", "$\\mu N=Mg\\;\\Rightarrow\\;\\omega_{min}=\\sqrt{\\frac{g}{\\mu R}}$"],
+  "body": "For a body pressed against the inner wall of the spinning drum, the wall pushes inward with normal reaction N, which provides the centripetal force: N = Mω²R.\nThe vertical friction force f = µN must hold the body against its weight, so we need µMω²R ≥ Mg.\nAt the minimum angular speed friction is limiting: ω² = g/(µR), hence ω(min) = √(g/(µR)), which is independent of the mass M.\n∴ the correct answer is option (4).",
+  "derivedAnswer": "4",
+  "keyConflict": false
+ },
+ "PYQ26-0121-E-P-44": {
+  "keyConcept": "x(t) = t² + t + 1 m for m = 2 kg gives v = 2t + 1; by the work-energy theorem W = ΔKE = (1/2) × 2 × (7² − 5²) = 24 J.",
+  "formulas": ["$v=\\frac{dx}{dt}=2\\alpha t+\\beta$", "$W=\\Delta KE=\\frac{1}{2}m(v_f^2-v_i^2)$"],
+  "body": "Given x(t) = αt² + βt + γ with α = 1 m/s², β = 1 m/s and γ = 1 m, the velocity is v(t) = dx/dt = 2t + 1 m/s and the acceleration is constant, a = 2 m/s² along x.\nVelocities at the limits: v(2 s) = 5 m/s and v(3 s) = 7 m/s.\nWork-energy theorem: W = ΔKE = (1/2) × 2 × (7² − 5²) = 49 − 25 = 24 J.\nCross-check with W = F·s: F = ma = 4 N and s = x(3) − x(2) = (9 + 3 + 1) − (4 + 2 + 1) = 6 m, so W = 4 × 6 = 24 J.\n∴ the required answer is 24.",
+  "derivedAnswer": "24",
+  "keyConflict": false
+ },
+ "PYQ26-0121-E-P-47": {
+  "keyConcept": "By Stokes law terminal velocity scales as v₀ ∝ r²; reducing the radius from 6 mm to 3 mm gives v₂ = 20 × (1/2)² = 5 cm/s.",
+  "formulas": ["$v_0=\\frac{2r^2(\\sigma-\\rho)g}{9\\eta}\\;\\Rightarrow\\;v_0\\propto r^2$"],
+  "body": "By Stokes' law the terminal velocity of a spherical ball in a viscous fluid is v₀ = 2r²(σ − ρ)g/(9η); for the same material in the same fluid, v₀ ∝ r².\nFor the two balls r₁ = 6 mm and r₂ = 3 mm, so v₂/v₁ = (r₂/r₁)² = (3/6)² = 1/4.\nWith v₁ = 20 cm/s: v₂ = 20 × (1/4) = 5 cm/s.\n∴ the required answer is 5.",
+  "derivedAnswer": "5",
+  "keyConflict": false
+ },
+ "PYQ26-0121-E-P-48": {
+  "keyConcept": "de Broglie wavelength of an accelerated charge: λ = h/√(2mqV); the given numbers give λ = 10⁻¹¹ m = 10 × 10⁻¹² m, so α = 10.",
+  "formulas": ["$\\lambda=\\frac{h}{\\sqrt{2mqV}}$"],
+  "body": "A charge q accelerated from rest through a potential V gains kinetic energy qV = p²/2m, so the associated matter wave has wavelength λ = h/√(2mqV).\nCompute the denominator: 2mqV = 2 × 6×10⁻²⁷ × 3×10⁻¹⁹ × 1.21 = 43.56×10⁻⁴⁶, hence √(2mqV) = 6.6×10⁻²³ kg·m/s.\nλ = 6.6×10⁻³⁴ ÷ 6.6×10⁻²³ = 1×10⁻¹¹ m = 10×10⁻¹² m.\nComparing with λ = α×10⁻¹² m gives α = 10.\n∴ the required answer is 10.",
+  "derivedAnswer": "10",
+  "keyConflict": false
+ },
+ "PYQ26-0121-E-P-50": {
+  "keyConcept": "Stem truncated to the answer blank; surviving source traces indicate an isobaric process with W = nRΔT = 100 J and diatomic Q = (7/2)W = 350 J.",
+  "formulas": ["$W=nR\\Delta T$", "$Q=nC_p\\Delta T=\\frac{7}{2}nR\\Delta T$"],
+  "body": "The printed stem of this question is truncated — only the answer blank survives — so the gas, the process and the quantity asked cannot be read from the question itself.\nThe surviving source steps indicate an isobaric process in which W = nRΔT = 100 J, and for a diatomic gas Cp = (7/2)R, giving the heat supplied as Q = nCpΔT = (7/2) × 100 = 350 J.\nThe arithmetic is internally consistent, but with the stem unreadable the intended question cannot be confirmed independently.\nKey conflict note: the question is truncated/unreadable, so it cannot be solved confidently; flagged with derivedAnswer set to null (the source traces point to 350 J for the heat supplied).",
+  "derivedAnswer": null,
+  "keyConflict": true
+ },
+ "PYQ26-0121-M-P-39": {
+  "keyConcept": "Rod rotates about the intact end: mg(l/2) = (ml²/3)α ⇒ a(cm) = 3g/4, and mg − T = m·a(cm) gives T = mg/4.",
+  "formulas": ["$mg\\frac{l}{2}=\\frac{ml^2}{3}\\alpha$", "$mg-T=m\\,\\alpha\\frac{l}{2}$"],
+  "body": "With one string cut, the rod begins rotating about the end where the other string is still attached; at that instant it has angular acceleration α while the pivot point is momentarily at rest.\nTorque about the intact end: mg(l/2) = Iα, where I = ml²/3 for a uniform rod about its end, so α = 3g/(2l).\nThe centre of mass, at distance l/2 from the pivot, accelerates downward with a = α(l/2) = 3g/4.\nNewton's law for the translation of the rod: mg − T = m(3g/4), hence T = mg − 3mg/4 = mg/4.\n∴ the correct answer is option (2).",
+  "derivedAnswer": "2",
+  "keyConflict": false
+ },
+ "PYQ26-0121-M-P-46": {
+  "keyConcept": "Two convex lenses acting as a collimated beam expander satisfy d₂/d₁ = f₂/f₁ = 14/2 = 7, so f₂ = 7 × 40 = 280 mm.",
+  "formulas": ["$\\frac{d_2}{d_1}=\\frac{f_2}{f_1}$"],
+  "body": "A pair of convex lenses separated by f₁ + f₂ expands a collimated beam: the first lens bends the rays toward its focal plane and the second lens recollimates them, so the emerging beam is still parallel but wider.\nThe expansion factor equals the ratio of the focal lengths: d₂/d₁ = f₂/f₁.\nWith input diameter d₁ = 2 mm, output diameter d₂ = 14 mm and f₁ = 40 mm: f₂ = 40 × (14/2) = 40 × 7 = 280 mm.\n∴ the required answer is 280.",
+  "derivedAnswer": "280",
+  "keyConflict": false
+ },
+ "PYQ26-0121-M-P-47": {
+  "keyConcept": "Total loop resistance = 1 Ω internal + 2 Ω between A and B ⇒ i = 3 A; heat H = i²R(AB)t = 3² × 2 × 60 = 1080 J.",
+  "formulas": ["$i=\\frac{E}{r+R_{AB}}$", "$H=i^2R_{AB}t$"],
+  "body": "With the 9 V battery (internal resistance 1 Ω) connected across A and B, the external network between A and B has equivalent resistance 2 Ω, so the total loop resistance is 1 + 2 = 3 Ω.\nThe steady current is i = 9/3 = 3 A, and this entire current passes through the section between A and B.\nHeat generated between A and B in time t = 1 minute = 60 s: H = i²R(AB)t = 3² × 2 × 60 = 9 × 120 = 1080 J.\n∴ the required answer is 1080.",
+  "derivedAnswer": "1080",
+  "keyConflict": false
+ },
+ "PYQ26-0121-M-P-50": {
+  "keyConcept": "Normal adjustment magnification of a compound microscope: m = (L/f₀)(D/fₑ) = (32/2) × (25/4) = 16 × 6.25 = 100.",
+  "formulas": ["$m=\\frac{L}{f_0}\\cdot\\frac{D}{f_e}$"],
+  "body": "For a compound microscope used in normal adjustment (final image at infinity), the magnifying power is m = (L/f₀) × (D/fₑ), where L is the tube length and D = 25 cm is the least distance of distinct vision.\nThe data are objective f₀ = 2 cm, eyepiece fₑ = 4 cm and tube length L = 32 cm, so L/f₀ = 32/2 = 16 and D/fₑ = 25/4 = 6.25.\nm = 16 × 6.25 = 100.\n∴ the required answer is 100.",
+  "derivedAnswer": "100",
+  "keyConflict": false
+ },
+ "PYQ26-0122-E-P-26": {
+  "keyConcept": "Displacement current density ε₀ dE/dt has dimensions A L⁻², i.e. SI unit A/m² (the option printed as A/µ²).",
+  "formulas": ["$J_d=\\varepsilon_0\\frac{dE}{dt}$", "$[\\varepsilon_0]=M^{-1}L^{-3}T^4A^2$"],
+  "body": "The quantity involved is the displacement current density ε₀(dE/dt) appearing in the Ampere–Maxwell law.\nDimensionally, [ε₀] = M⁻¹L⁻³T⁴A² and [E] = MLT⁻³A⁻¹, so [dE/dt] = MLT⁻⁴A⁻¹.\nMultiplying, the M, L and T dimensions cancel: [ε₀ dE/dt] = A¹L⁻², i.e. the SI unit is ampere per square metre (A/m²).\n∴ the correct answer is option (3).",
+  "derivedAnswer": "3",
+  "keyConflict": false
+ },
+ "PYQ26-0122-E-P-27": {
+  "keyConcept": "T = 2π√(L/g) ⇒ T² = (4π²/g)L, so the correct plot is the straight line of T² versus L through the origin with slope 4π²/g.",
+  "formulas": ["$T=2\\pi\\sqrt{\\frac{L}{g}}$", "$T^2=\\frac{4\\pi^2}{g}L$"],
+  "body": "The time period of a simple pendulum is T = 2π√(L/g), which on squaring gives T² = (4π²/g)·L.\nT² is directly proportional to L, so the correct graph must be the straight-line representation of T² ∝ L (equivalently L ∝ T²): a straight line through the origin with slope 4π²/g when T² is plotted against L.\nA plot of T against L would be a parabola (T ∝ √L), not a straight line through the origin.\n∴ the correct answer is option (2).",
+  "derivedAnswer": "2",
+  "keyConflict": false
+ },
+ "PYQ26-0122-E-P-30": {
+  "keyConcept": "Coalescence conserves volume and charge: R = 3^(1/3) r and Q = 3q, so V(big) = 3^(2/3) V(small); the ratio is 1 : 3^(2/3).",
+  "formulas": ["$\\frac{4}{3}\\pi R^3=3\\cdot\\frac{4}{3}\\pi r^3$", "$V=\\frac{kQ}{R}$"],
+  "body": "Volume conservation on coalescence of three identical bubbles: (4/3)πR³ = 3 × (4/3)πr³, so the bigger bubble has radius R = 3^(1/3)·r.\nCharge conservation: if each small bubble carries charge q, the bigger bubble carries Q = 3q.\nPotential of a charged bubble V = kQ/R: for one initial bubble V₁ = kq/r, and for the bigger bubble V₂ = 3kq/R = 3kq/(3^(1/3) r) = 3^(2/3)·kq/r.\nHence V₁ : V₂ = 1 : 3^(2/3).\n∴ the correct answer is option (4).",
+  "derivedAnswer": "4",
+  "keyConflict": false
+ },
+ "PYQ26-0122-E-P-31": {
+  "keyConcept": "Parallax removal needs a real image in space; a concave mirror forms real images only for object positions beyond F.",
+  "formulas": ["$\\frac{1}{v}+\\frac{1}{u}=\\frac{1}{f}$"],
+  "body": "In the parallax method the object pin and its image must be brought to coincidence (no relative shift when the eye is moved sideways), which is possible only for a real image formed in space where a search pin can be placed.\nBy the mirror formula, a concave mirror forms a real inverted image for every object position beyond the focus F: between F and C the image lies beyond C, at C the image forms at C itself, and beyond C it lies between F and C.\nFor an object between the pole P and F the image is virtual and erect behind the mirror, where coincidence with a pin cannot be achieved.\nHence the object pin should be placed at any point beyond the focus F of the concave mirror.\n∴ the correct answer is option (2).",
+  "derivedAnswer": "2",
+  "keyConflict": false
+ },
+ "PYQ26-0122-E-P-33": {
+  "keyConcept": "Open pipe harmonics f(n) = nv/2L; f₆ − f₃ = 3v/2L = 2200 Hz gives L = 3 × 330/4400 = 0.225 m = 225 mm.",
+  "formulas": ["$f_n=\\frac{nv}{2L}$"],
+  "body": "For an open organ pipe all harmonics are present: f(n) = nv/(2L), so f₆ = 6v/(2L) = 3v/L and f₃ = 3v/(2L).\nTheir difference: f₆ − f₃ = 3v/L − 3v/(2L) = 3v/(2L).\nSubstituting v = 330 m/s: 3 × 330/(2L) = 2200, which gives L = 990/4400 = 0.225 m.\nConverting units: L = 0.225 m = 225 mm.\n∴ the required answer is 225.",
+  "derivedAnswer": "225",
+  "keyConflict": false
+ },
+ "PYQ26-0122-E-P-34": {
+  "keyConcept": "h ∝ T/(ρr); when T, ρ and r each decrease by 1%, Δh/h = −1 − (−1) − (−1) = +1%.",
+  "formulas": ["$h=\\frac{2T\\cos\\theta}{\\rho g r}$", "$\\frac{\\Delta h}{h}=\\frac{\\Delta T}{T}-\\frac{\\Delta\\rho}{\\rho}-\\frac{\\Delta r}{r}$"],
+  "body": "Capillary rise is h = 2Tcosθ/(ρgr); with the contact angle unchanged, h ∝ T·ρ⁻¹·r⁻¹.\nThe fractional change follows: Δh/h = ΔT/T − Δρ/ρ − Δr/r.\nEach of T, ρ and r decreases by 1%, so each contributes −1%: Δh/h = (−1) − (−1) − (−1) = +1%.\nThe liquid height therefore increases by about 1% (exactly h × 0.99/0.99² ≈ 1.0101h).\n∴ the correct answer is option (4).",
+  "derivedAnswer": "4",
+  "keyConflict": false
+ },
+ "PYQ26-0122-E-P-35": {
+  "keyConcept": "Logic-circuit figure missing and truth-table digits scrambled in the source, so the correct table cannot be identified confidently.",
+  "formulas": [],
+  "body": "The logic-circuit diagram of this question is missing and the truth-table entries in both the stem and the options are scrambled in the source, so the gate arrangement cannot be reconstructed reliably.\nThe surviving source traces suggest an output formed from (A AND B) combined with (C OR D), but the type of the final gate cannot be established, and the printed table rows are mutually inconsistent.\nWithout the figure and clean tables the correct option cannot be determined with confidence.\nKey conflict note: the question is unreadable (missing figure, corrupted truth tables), so it is flagged with derivedAnswer set to null.",
+  "derivedAnswer": null,
+  "keyConflict": true
+ },
+ "PYQ26-0122-E-P-38": {
+  "keyConcept": "Just after the switch is closed an inductor behaves as an open circuit (its current cannot jump), so the ammeter reads 9 V/9 Ω = 1 A.",
+  "formulas": ["$I(0^+)=\\frac{E}{R_{net}}$"],
+  "body": "An inductor opposes any sudden change of current through it, so at the instant switch K is closed (t = 0⁺) the inductor branch carries zero current and behaves like an open circuit.\nThe ammeter, placed in the resistive path of total resistance 9 Ω, therefore reads only the current driven by the 9 V battery through that path.\nI = 9/9 = 1 A; the inductor current then grows gradually toward its steady value rather than appearing instantly.\n∴ the required answer is 1.",
+  "derivedAnswer": "1",
+  "keyConflict": false
+ }
+}
