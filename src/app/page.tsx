@@ -609,7 +609,7 @@ export default function App() {
           <div className="mx-auto flex max-w-6xl flex-wrap items-start justify-between gap-x-8 gap-y-4 px-4 md:px-6 text-xs text-muted-foreground">
             <div className="max-w-xs space-y-1.5">
               <div className="font-display text-sm font-bold tracking-[0.14em] text-foreground">JEE NEXUS</div>
-              <p>Free JEE Main practice · 4,500+ previous-year questions with detailed solutions and true NTA-style CBT.</p>
+              <p>Free JEE Main practice · 11,900+ previous-year questions (2019–2026) with detailed solutions and true NTA-style CBT.</p>
               <a href="https://github.com/mayankgit9/jee-nexus" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-primary hover:underline">
                 GitHub
               </a>

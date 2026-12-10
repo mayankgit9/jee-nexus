@@ -81,7 +81,6 @@ export async function GET(req: NextRequest) {
       if (graded && (ans.isCorrect === true || (ans.marksAwarded ?? 0) > 0)) {
         sec.correct++
       } else if (graded) {
-        sec.incorrect++
         sec.wrong++
       } else {
         // no graded answer row: either visited-but-skipped or never visited —

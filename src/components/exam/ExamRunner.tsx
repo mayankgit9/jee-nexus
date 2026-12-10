@@ -31,6 +31,7 @@ export interface ExamQuestionPayload {
 export interface StartResponse {
   attemptId: string
   endsAt: string
+  serverNow?: string
   exam: { id: string; title: string; durationMinutes: number; pattern: { name: string } }
   savedAnswers: Record<string, { selectedOptions?: number[]; numericalValue?: string; visited: boolean; markedForReview?: boolean }>
   questions: ExamQuestionPayload[]

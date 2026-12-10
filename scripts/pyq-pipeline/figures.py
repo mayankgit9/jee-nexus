@@ -85,6 +85,63 @@ def collect_ink(page, qrect, wm_centers, text_lines):
     return inks, rules
 
 
+def find_tables(page, qrect):
+    """Ruled data tables: >=3 stacked horizontal rules sharing an x-range,
+    bound by >=2 vertical rules.  Returns grid boxes (page coords)."""
+    hs, vs = [], []
+    for dr in page.get_drawings():
+        r = fitz.Rect(dr['rect'])
+        inter = r & qrect
+        if inter.is_empty:
+            continue
+        for it in dr['items']:
+            if it[0] != 'l':
+                continue
+            p1, p2 = it[1], it[2]
+            if abs(p1.y - p2.y) < 0.8 and abs(p1.x - p2.x) > 12:
+                if qrect.x0 - 4 <= (p1.x + p2.x) / 2 <= qrect.x1 + 4:
+                    hs.append((min(p1.x, p2.x), max(p1.x, p2.x), (p1.y + p2.y) / 2))
+            if abs(p1.x - p2.x) < 0.8 and abs(p1.y - p2.y) > 6:
+                if qrect.y0 - 4 <= (p1.y + p2.y) / 2 <= qrect.y1 + 4:
+                    vs.append((min(p1.y, p2.y), max(p1.y, p2.y), (p1.x + p2.x) / 2))
+    if len(hs) < 3 or len(vs) < 2:
+        return []
+    # stack horizontal rules by x-overlap
+    hs.sort(key=lambda h: h[2])
+    boxes = []
+    used = [False] * len(hs)
+    for i, h in enumerate(hs):
+        if used[i]:
+            continue
+        grp = [h]
+        used[i] = True
+        for j in range(i + 1, len(hs)):
+            if used[j]:
+                continue
+            g = hs[j]
+            ov = min(grp[-1][1], g[1]) - max(grp[-1][0], g[0])
+            if ov > 0.6 * min(grp[-1][1] - grp[-1][0], g[1] - g[0]):
+                grp.append(g)
+                used[j] = True
+        ys = [g[2] for g in grp]
+        if len(grp) < 3:
+            continue
+        x0 = min(g[0] for g in grp); x1 = max(g[1] for g in grp)
+        y0, y1 = min(ys), max(ys)
+        if y1 - y0 < 14 or x1 - x0 < 40:
+            continue
+        vcount = 0
+        for v in vs:
+            if x0 - 2 <= v[2] <= x1 + 2 and v[0] <= y0 + 6 and v[1] >= y1 - 6:
+                vcount += 1
+        if vcount < 2:
+            continue
+        box = fitz.Rect(x0 - 3, y0 - 10, x1 + 3, y1 + 10) & (qrect + (2, 2, -2, -2))
+        if not box.is_empty and box.width >= 40 and box.height >= 14:
+            boxes.append(box)
+    return boxes
+
+
 def cluster(inks):
     n = len(inks)
     parent = list(range(n))
@@ -201,6 +258,7 @@ def region_box(box, page, qrect):
     opt_rows = []
     opt_re = re.compile(r'^\s*(\(\s*[1-6A-D]\s*\)\s*\S|[1-6]\s*[.)]\s+\S)')
     opt_any = re.compile(r'\(\s*[1-4]\s*\)')
+    ans_re = re.compile(r'^\s*Ans\b|^\s*\[\s*[1-9A-D]\s*\]', re.I)
     d = page.get_text('dict')
     for b in d['blocks']:
         if b.get('type') != 0:
@@ -209,6 +267,8 @@ def region_box(box, page, qrect):
             txt = ''.join(s.get('text', '') for s in l.get('spans', []))
             r = fitz.Rect(l['bbox'])
             if HEADER_Y < r.y0 and r.y1 < FOOTER_Y and r.width <= LABEL_MAX_W and r.height <= 14:
+                if ans_re.match(txt):   # printed answer row — NEVER snapped in
+                    continue
                 if opt_re.match(txt) or opt_any.search(txt):
                     opt_rows.append(r)  # option row / fragment
                     continue
@@ -314,6 +374,10 @@ def main():
                         rb = region_box(box, page, qrect)
                         if rb:
                             boxes.append((p, rb))
+                for tbox in find_tables(page, qrect):
+                    if not any((tbox & fitz.Rect(b[1])).get_area() > 0.4 * tbox.get_area()
+                               for b in boxes):
+                        boxes.append((p, tbox + (-1, -1, 1, 1)))
             for n, (p, box) in enumerate(boxes):
                 data = render(doc[p], box)
                 if not data:
@@ -326,7 +390,8 @@ def main():
         if entry['q'] or entry['s']:
             manifest[r['publicId']] = entry
 
-    out_json = f'/home/z/my-project/pyq_out/clean/figures_{year}' + (f'_{subject}' if subject else '') + '.json'
+    out_json = f'/home/z/my-project/work/figures/figures_{year}' + (f'_{subject}' if subject else '') + '.json'
+    os.makedirs(os.path.dirname(out_json), exist_ok=True)
     with open(out_json, 'w') as f:
         json.dump(manifest, f, indent=0)
     print(f'records: {len(records)} | with figures: {len(manifest)} | figure crops: {nfig}')

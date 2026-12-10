@@ -1,4 +1,4 @@
-name: Import PYQ corpus (2026 rebuild)
+name: Import PYQ rebuild corpus
 
 on:
   workflow_dispatch:
@@ -22,4 +22,4 @@ jobs:
       - name: Import corpus
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
-        run: bun scripts/pyq2026/import_corpus.ts ${{ github.event.inputs.mode == 'dry-run' && '--dry-run' || '' }}
+        run: bun scripts/pyq2026/import_rebuild.ts ${{ github.event.inputs.mode == 'dry-run' && '--dry-run' || '' }}

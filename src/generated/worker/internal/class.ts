@@ -23,12 +23,12 @@ const config: runtime.GetPrismaClientConfig = {
       "value": "prisma-client"
     },
     "output": {
-      "value": "/home/z/my-project/repo/src/generated/worker",
+      "value": "/home/z/my-project/jee-nexus/src/generated/worker",
       "fromEnvVar": null
     },
     "config": {
-      "runtime": "cloudflare",
       "moduleFormat": "esm",
+      "runtime": "cloudflare",
       "generatedFileExtension": "ts",
       "engineType": "library"
     },
@@ -40,7 +40,7 @@ const config: runtime.GetPrismaClientConfig = {
       }
     ],
     "previewFeatures": [],
-    "sourceFilePath": "/home/z/my-project/repo/prisma/schema.prisma",
+    "sourceFilePath": "/home/z/my-project/jee-nexus/prisma/schema.prisma",
     "isCustomOutput": true
   },
   "relativePath": "../../../prisma",
@@ -50,7 +50,7 @@ const config: runtime.GetPrismaClientConfig = {
     "db"
   ],
   "activeProvider": "postgresql",
-  "postinstall": true,
+  "postinstall": false,
   "inlineDatasources": {
     "db": {
       "url": {

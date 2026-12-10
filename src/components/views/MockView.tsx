@@ -2,7 +2,7 @@
 
 // JEE NEXUS — mock test hub: exam list, custom test builder (Part F), attempt history
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
-import { ClipboardList, AlertTriangle, Plus, History, RotateCcw, Save, Trash2, Upload, Library, Loader2 } from 'lucide-react'
+import { ClipboardList, AlertTriangle, Plus, History, RotateCcw, Save, Trash2, Upload, Library, Loader2, Target } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
@@ -73,7 +73,11 @@ interface BuilderFilters {
 interface SavedConfig {
   id: string
   name: string
-  config: BuilderFilters & { totalQuestions?: number; durationMinutes?: number }
+  config: BuilderFilters & {
+    totalQuestions?: number
+    durationMinutes?: number
+    subjectCounts?: Partial<Record<SubjectKey, number>>
+  }
   createdAt: string
   updatedAt: string
   lastUsedAt: string | null
@@ -314,6 +318,8 @@ function ExamListView({ list, history, loggedIn, onStart, onOpenResult, onRequir
   const [ctCount, setCtCount] = useState(10)
   const [ctMinutes, setCtMinutes] = useState(30)
   const [ctPerSubject, setCtPerSubject] = useState<Partial<Record<SubjectKey, number>>>({})
+  const [chapterSearch, setChapterSearch] = useState('')
+  const [pickingWeak, setPickingWeak] = useState(false)
   const [creating, setCreating] = useState(false)
   const [warnings, setWarnings] = useState<string[]>([])
   const [generatingFull, setGeneratingFull] = useState(false)
@@ -642,38 +648,116 @@ function ExamListView({ list, history, loggedIn, onStart, onOpenResult, onRequir
             <div>
               <div className="flex items-center justify-between">
                 <Label className="mb-2 block">
-                  Chapters <span className="font-normal text-muted-foreground">(optional — leave empty for all)</span>
+                  Chapters{' '}
+                  {ctChapters.length > 0 && (
+                    <span className="font-semibold text-primary">
+                      ({ctChapters.length} selected)
+                    </span>
+                  )}
+                  <span className="font-normal text-muted-foreground"> (optional — leave empty for all)</span>
                 </Label>
                 {ctChapters.length > 0 && (
                   <Button variant="ghost" size="sm" className="h-7" onClick={() => setCtChapters([])}>Clear</Button>
                 )}
               </div>
+              {taxonomy && availableChapters.length > 0 && (
+                <div className="mb-2 flex flex-wrap items-center gap-2">
+                  <Input
+                    aria-label="Search chapters"
+                    placeholder="Search chapters…"
+                    value={chapterSearch}
+                    onChange={(e) => setChapterSearch(e.target.value)}
+                    className="h-8 max-w-[220px]"
+                  />
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="h-8"
+                    disabled={!loggedIn || pickingWeak}
+                    onClick={async () => {
+                      setPickingWeak(true)
+                      try {
+                        const s = await api<{ chapters: { key: string; attempted: number; accuracy: number }[] }>('/api/stats')
+                        const weak = new Set(
+                          (s.chapters ?? [])
+                            .filter((c) => c.attempted >= 3)
+                            .sort((a, b) => a.accuracy - b.accuracy)
+                            .slice(0, 5)
+                            .map((c) => c.key)
+                        )
+                        const pick = availableChapters.filter((c) => weak.has(c.key)).map((c) => c.key)
+                        if (pick.length) {
+                          setCtChapters(pick)
+                          toast({ title: `Selected your ${pick.length} weakest chapters`, description: 'Based on your practice and mock accuracy.' })
+                        } else {
+                          toast({ title: 'Not enough history yet', description: 'Attempt a few questions first, then this builds a drill from your weakest chapters.' })
+                        }
+                      } catch (e) {
+                        toast({ title: 'Could not load your weak chapters', description: (e as Error).message, variant: 'destructive' })
+                      } finally {
+                        setPickingWeak(false)
+                      }
+                    }}
+                  >
+                    {pickingWeak ? <Loader2 className="mr-2 h-3.5 w-3.5 animate-spin" /> : <Target className="mr-2 h-3.5 w-3.5" />}
+                    Weakest chapters
+                  </Button>
+                </div>
+              )}
               {taxonomyApi.loading && <Skeleton className="h-24 w-full" />}
               {taxonomyApi.error && <p className="text-sm text-rose-600 dark:text-rose-400">{taxonomyApi.error}</p>}
               {taxonomy && availableChapters.length === 0 && (
                 <p className="text-sm text-muted-foreground">No chapters with questions for the selected subjects.</p>
               )}
-              {taxonomy && availableChapters.length > 0 && (
-                <ScrollArea className="max-h-44 rounded-lg border border-border p-3">
-                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                    {availableChapters.map((c) => (
-                      <label key={c.key} className="flex cursor-pointer items-start gap-2 text-sm">
-                        <Checkbox
-                          checked={ctChapters.includes(c.key)}
-                          onCheckedChange={(v) =>
-                            setCtChapters((cs) => (v ? [...cs, c.key] : cs.filter((k) => k !== c.key)))
-                          }
-                          className="mt-0.5"
-                        />
-                        <span className="leading-tight">
-                          {c.name}
-                          <span className="ml-1 text-xs text-muted-foreground">({c.questionCount})</span>
-                        </span>
-                      </label>
+              {taxonomy && availableChapters.length > 0 && (() => {
+                const q = chapterSearch.trim().toLowerCase()
+                const shown = q
+                  ? availableChapters.filter((c) => c.name.toLowerCase().includes(q))
+                  : availableChapters
+                const groups = (taxonomy.length > 0
+                  ? taxonomy.filter((s) => availableChapters.some((c) => c.key.startsWith(s.key + ':')))
+                  : []
+                ).map((s) => ({
+                  subject: s,
+                  chapters: shown.filter((c) => c.key.startsWith(s.key + ':')),
+                }))
+                return (
+                  <ScrollArea className="max-h-56 rounded-lg border border-border p-3">
+                    {groups.map(({ subject, chapters }) => chapters.length > 0 && (
+                      <div key={subject.key} className="mb-3 last:mb-0">
+                        <div className="mb-1.5 flex items-center justify-between gap-2">
+                          <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                            {subject.name}
+                          </span>
+                          <span className="text-[11px] text-muted-foreground">
+                            {chapters.filter((c) => ctChapters.includes(c.key)).length}/{chapters.length}
+                          </span>
+                        </div>
+                        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                          {chapters.map((c) => (
+                            <label key={c.key} className="flex cursor-pointer items-start gap-2 text-sm">
+                              <Checkbox
+                                checked={ctChapters.includes(c.key)}
+                                onCheckedChange={(v) =>
+                                  setCtChapters((cs) => (v ? [...cs, c.key] : cs.filter((k) => k !== c.key)))
+                                }
+                                className="mt-0.5"
+                              />
+                              <span className="leading-tight">
+                                {c.name}
+                                <span className="ml-1 text-xs text-muted-foreground">({c.questionCount})</span>
+                              </span>
+                            </label>
+                          ))}
+                        </div>
+                      </div>
                     ))}
-                  </div>
-                </ScrollArea>
-              )}
+                    {shown.length === 0 && (
+                      <p className="text-sm text-muted-foreground">No chapters match “{chapterSearch}”.</p>
+                    )}
+                  </ScrollArea>
+                )
+              })()}
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2">
