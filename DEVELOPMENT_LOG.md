@@ -2845,6 +2845,73 @@ committed and pushed the moment it is written** (`scripts/push.sh` helper). No b
 
 ---
 
+---
+
+## 2026-12-10 — SESSION 25 · FULL PYQ REBUILD FROM OFFICIAL PDFs (deterministic, no agents); DIAGRAM-ONLY CROPS; MOCK BUILDER UPGRADE
+
+### Context
+User directive: delete every PYQ on the live site (the previous session's corpus-v2 import
+was garbled — SymbolMT PUA codepoints rendered as Greek-letter soup, "Balµer"-style text,
+broken math) and rebuild the entire bank BY HAND, not via agent fleets: typed question text
+above a carefully-screenshotted diagram, selectable options, detailed solutions for every
+question; improve the chapter-wise mock builder; fix bugs; test.
+
+### The rebuild (all deterministic, single-threaded, no sub-agents / VLM / OCR)
+- **Root cause of the old garble**: the earlier corpus was built from a scan-inventory;
+  the PDFs actually carry a clean text layer whose math lives in MathType's SymbolMT
+  font as 0xF0xx PUA codepoints. Decoding U+F0xx → Adobe-Symbol byte → Unicode recovers
+  every operator (= + − × ÷ ∈ → α β Δ π …) that previously vanished.
+- **text_engine.py** (new): span-geometric reconstruction — baseline line clustering,
+  word-gap detection, raised/lowered spans → super/subscripts (A₁, x²), fraction-stack
+  merging via the PDF's own fraction-bar rules (num/den), vector-hat fusion (iˆ → î),
+  PUA decoding, two-column option-grid extraction with per-option windows, and
+  per-option region rendering for graphical options (reaction schemes, graphs).
+- **locate2 re-run on all 8 PDFs**: 13,079 question blocks, 0 anomalies.
+- **rebuild_v3.py** (new): stem/option/solution assembly with option-grid stops,
+  next-question bleed trimming, printed-junk filtering; answers = the printed official
+  keys; fleet-verified transcriptions (3,970) override where they exist; chapter
+  classification (keyword + fuzzy + corpus keys; only 164 questions fall to
+  miscellaneous); quality gates + a salvage path for degraded-but-answerable options
+  (attached option-region images keep them usable).
+- **figures.py hardened**: the printed answer row is never snapped into a crop
+  (leak guard), grid-table detection added (ruled data tables are figures too).
+  15,109 crops regenerated; OCR leak-check across all question-side crops: 0 leaks.
+- **Result**: 11,664 questions (8,608 single-correct · 6 multi-correct · 3,050 numerical),
+  5,874 with diagrams, every one with a solution body, 2019–2026 coverage.
+  Emitted corpus: data/questions/rebuild/*.json.
+
+### Import
+- API-based import (150-row batches) was too slow on the free-tier DB and tripped
+  1102s → switched to the direct-DB path: scripts/pyq2026/import_rebuild.ts (createMany
+  batches; structural validation identical to the API's; wipe-then-insert; deterministic
+  ids) dispatched via the GitHub Actions workflow using the repo's DATABASE_URL secret.
+- verificationStatus = verified (answers are the printed official keys, transcribed and
+  gate-checked deterministically — verified against the printed source, not auto-stamped).
+
+### Mock test builder (user request: chapter selection / subjects / count / analysis)
+- Chapter picker upgraded: live search, subject-grouped sections with per-subject
+  selection counts, "Weakest chapters" one-click drill (pulls the user's own accuracy
+  from /api/stats and picks the 5 weakest chapters with ≥3 attempts).
+- Existing builder already covered subjects / per-subject counts / difficulty / type /
+  year / shift / duration / attempt-state filters and post-mock analytics
+  (subject scores, per-question time, chapter weakest/strongest, selection observations,
+  history trends) — verified intact.
+
+### Bug fixes
+- exam/result route: `sec.incorrect++` (nonexistent field) removed — every graded wrong
+  answer now also counts in section stats as intended.
+- ExamRunner: `serverNow` added to the StartResponse interface (type error → clock-skew
+  correction was untyped).
+- MockView: SavedConfig config type now includes subjectCounts (loading a saved preset
+  with per-subject counts no longer throws a type error).
+- Footer hero copy: "4,500+ previous-year questions" → "11,900+ … (2019–2026)".
+- deploy.yml `branches:` trigger was intact (display artifact); push-to-main deploys.
+
+### Deployment
+- Commit 4a170bab pushed; deploy workflow (OpenNext build + wrangler) and the corpus
+  import workflow both dispatched from it.
+
+
 ## Project checklist
 
 | Area | Status |

@@ -6265,7 +6265,7 @@
 "solution": {
 "keyConcept": null,
 "formulas": [],
-"body": "Substitute $\\theta=x^{3}$. Since $-\\frac{\\pi}{3}<x<\\frac{\\pi}{3}$, we get $\\theta=x^{3}\\in\\left(-\\left(\\frac{\\pi}{3}\\right)^{3},\\left(\\frac{\\pi}{3}\\right)^{3}\\right)\\subset\\left(-\\frac{\\pi}{2},\\frac{\\pi}{2}\\right)$, so $u=\\frac{\\pi}{4}-\\frac{\\theta}{2}\\in\\left(0,\\frac{\\pi}{2}\\right)\\subset\\left(-\\frac{\\pi}{2},\\frac{\\pi}{2}\\right)$, where $\\tan^{-1}(\\tan u)=u$ holds.\nSimplify the argument of the inverse tangent:\n$$\\sec\\theta-\\tan\\theta=\\frac{1-\\sin\\theta}{\\cos\\theta}=\\frac{\\left(\\cos\\frac{\\theta}{2}-\\sin\\frac{\\theta}{2}\\right)^{2}}{\\left(\\cos\\frac{\\theta}{2}-\\sin\\frac{\\theta}{2}\\right)\\left(\\cos\\frac{\\theta}{2}+\\sin\\frac{\\theta}{2}\\right)}=\\frac{\\cos\\frac{\\theta}{2}-\\sin\\frac{\\theta}{2}}{\\cos\\frac{\\theta}{2}+\\sin\\frac{\\theta}{2}}=\\tan\\left(\\frac{\\pi}{4}-\\frac{\\theta}{2}\\right).$$\nHence\n$$y=\\tan^{-1}\\left[\\tan\\left(\\frac{\\pi}{4}-\\frac{\\theta}{2}\\right)\\right]=\\frac{\\pi}{4}-\\frac{\\theta}{2}=\\frac{\\pi}{4}-\\frac{x^{3}}{2}.$$\nDifferentiate with respect to $x$:\n$$y'=-\\frac{3x^{2}}{2}.$$\nNow eliminate $x^{3}$. From $y=\\frac{\\pi}{4}-\\frac{x^{3}}{2}$ we have $x^{3}=\frac{\\pi}{2}-2y$. Multiply the derivative by $2x$:\n$$2xy'=2x\\left(-\\frac{3x^{2}}{2}\\right)=-3x^{3}=-3\\left(\\frac{\\pi}{2}-2y\\right)=-\\frac{3\\pi}{2}+6y.$$\nRearranging,\n$$2xy'-6y+\\frac{3\\pi}{2}=0,$$\nwhich is exactly option (2).",
+"body": "Substitute $\\theta=x^{3}$. Since $-\\frac{\\pi}{3}<x<\\frac{\\pi}{3}$, we get $\\theta=x^{3}\\in\\left(-\\left(\\frac{\\pi}{3}\\right)^{3},\\left(\\frac{\\pi}{3}\\right)^{3}\\right)\\subset\\left(-\\frac{\\pi}{2},\\frac{\\pi}{2}\\right)$, so $u=\\frac{\\pi}{4}-\\frac{\\theta}{2}\\in\\left(0,\\frac{\\pi}{2}\\right)\\subset\\left(-\\frac{\\pi}{2},\\frac{\\pi}{2}\\right)$, where $\\tan^{-1}(\\tan u)=u$ holds.\nSimplify the argument of the inverse tangent:\n$$\\sec\\theta-\\tan\\theta=\\frac{1-\\sin\\theta}{\\cos\\theta}=\\frac{\\left(\\cos\\frac{\\theta}{2}-\\sin\\frac{\\theta}{2}\\right)^{2}}{\\left(\\cos\\frac{\\theta}{2}-\\sin\\frac{\\theta}{2}\\right)\\left(\\cos\\frac{\\theta}{2}+\\sin\\frac{\\theta}{2}\\right)}=\\frac{\\cos\\frac{\\theta}{2}-\\sin\\frac{\\theta}{2}}{\\cos\\frac{\\theta}{2}+\\sin\\frac{\\theta}{2}}=\\tan\\left(\\frac{\\pi}{4}-\\frac{\\theta}{2}\\right).$$\nHence\n$$y=\\tan^{-1}\\left[\\tan\\left(\\frac{\\pi}{4}-\\frac{\\theta}{2}\\right)\\right]=\\frac{\\pi}{4}-\\frac{\\theta}{2}=\\frac{\\pi}{4}-\\frac{x^{3}}{2}.$$\nDifferentiate with respect to $x$:\n$$y'=-\\frac{3x^{2}}{2}.$$\nNow eliminate $x^{3}$. From $y=\\frac{\\pi}{4}-\\frac{x^{3}}{2}$ we have $x^{3}=rac{\\pi}{2}-2y$. Multiply the derivative by $2x$:\n$$2xy'=2x\\left(-\\frac{3x^{2}}{2}\\right)=-3x^{3}=-3\\left(\\frac{\\pi}{2}-2y\\right)=-\\frac{3\\pi}{2}+6y.$$\nRearranging,\n$$2xy'-6y+\\frac{3\\pi}{2}=0,$$\nwhich is exactly option (2).",
 "verification": "Take $x=0$ (allowed): $y=\\tan^{-1}(\\sec 0-\\tan 0)=\\frac{\\pi}{4}$ and $y'=0$; option (2) gives $0-6\\cdot\\frac{\\pi}{4}+\\frac{3\\pi}{2}=-\\frac{3\\pi}{2}+\\frac{3\\pi}{2}=0$ ✓. Take $x=\\frac{\\pi}{6}$: both sides of $2xy'-6y+\\frac{3\\pi}{2}=0$ also vanish identically.",
 "isAiGenerated": false
 }
@@ -10601,7 +10601,7 @@
 "solution": {
 "keyConcept": null,
 "formulas": [],
-"body": "We know that\n1/3\nR = R0A\n⎛ R ⎞ 1\n⇒ ln⎜⎟ = ln(A)\n⎜⎟\b/⎝ R0 ⎠N3\n\b x\nm\ny\n⇒Straight line",
+"body": "We know that\n1/3\nR = R0A\n⎛ R ⎞ 1\n⇒ ln⎜⎟ = ln(A)\n⎜⎟/⎝ R0 ⎠N3\n x\nm\ny\n⇒Straight line",
 "verification": "Matches option (2).",
 "isAiGenerated": false
 }
@@ -54482,7 +54482,7 @@
 "solution": {
 "keyConcept": null,
 "formulas": [],
-"body": "Letz=x+iy\n2 2 2 2 2 2\nv=x +y + (x– 3) +y +x + (y– 6)\n2 2\n= (3x – 6x+ 9) + (3y – 12y+ 36)\n2 2\n= 3(x +y – 2x– 4y+ 15\n2 2\n= 3[(x– 1) + (y– 2) + 10]\nvminatz= 1 + 2i=z0andv0= 30\n2 3 2\nso |2(1 + 2i) – (1 – 2i) + 3| + 900\n3 2\n= |2(–3 + 4i) – (1 – 8i – 6i(1 – 2i) + 3| + 900\n2\n= |–6 + 8i– (1 + 8i– 6i– 12) + 3| + 900\n2\n= |8 + 6i| + 900\n= 1000\n∅ 1 2  2\nQ.4 Let A =∩ Letα,βR be such thatαA +βA = 2λ\u0000Thenα+βis equal to\n∩/∪− 2 − 5",
+"body": "Letz=x+iy\n2 2 2 2 2 2\nv=x +y + (x– 3) +y +x + (y– 6)\n2 2\n= (3x – 6x+ 9) + (3y – 12y+ 36)\n2 2\n= 3(x +y – 2x– 4y+ 15\n2 2\n= 3[(x– 1) + (y– 2) + 10]\nvminatz= 1 + 2i=z0andv0= 30\n2 3 2\nso |2(1 + 2i) – (1 – 2i) + 3| + 900\n3 2\n= |2(–3 + 4i) – (1 – 8i – 6i(1 – 2i) + 3| + 900\n2\n= |–6 + 8i– (1 + 8i– 6i– 12) + 3| + 900\n2\n= |8 + 6i| + 900\n= 1000\n∅ 1 2  2\nQ.4 Let A =∩ Letα,βR be such thatαA +βA = 2λThenα+βis equal to\n∩/∪− 2 − 5",
 "verification": "Matches option (1).",
 "isAiGenerated": false
 }
@@ -54492,7 +54492,7 @@
 "subjectKey": "mathematics",
 "chapterKey": "mathematics:coordinate-geometry",
 "type": "mcq_single",
-"text": "Let A =∩ Letα,βR be such thatαA +βA = 2λ\u0000Thenα+βis equal to\n∩/∪− 2 − 5",
+"text": "Let A =∩ Letα,βR be such thatαA +βA = 2λThenα+βis equal to\n∩/∪− 2 − 5",
 "options": [
 "– 10",
 "–6",
