@@ -107,15 +107,43 @@ export default function RenderCheckPage() {
     if (startedRef.current) return // exactly one sweep loop ever
     startedRef.current = true
     const year = params.get('year')
+    const singlePid = params.get('pid')
     const subject = params.get('subject') ?? 'physics'
     const maxPages = Number(params.get('pages') ?? 9999)
     const withSolutions = params.get('solutions') === '1'
-    if (!year) { setStatus('missing ?year= param'); return }
+    if (!year && !singlePid) { setStatus('missing ?year= or ?pid= param'); return }
     let cancelled = false
     ;(async () => {
       stateRef.current.running = true
       const st = stateRef.current
       try {
+        // ---- single-question mode (?pid=PYQ…&solutions=1): render one card for screenshot QA ----
+        if (singlePid) {
+          const d = await api<{ question: PublicQuestion }>(`/api/questions/detail?publicId=${encodeURIComponent(singlePid)}`)
+          const q = d.question
+          let solBody: string | null = null
+          try {
+            const a = await api<AdminDetail>(`/api/admin/questions?id=${encodeURIComponent(q.id)}`)
+            solBody = a.question.solution?.body ?? null
+          } catch { solBody = null }
+          setCurrent(q)
+          setCurrentSol(solBody)
+          setStatus(`single ${q.publicId}`)
+          await new Promise((r) => setTimeout(r, 1500))
+          const cardEl = document.getElementById('rc-card') as HTMLElement | null
+          if (cardEl) {
+            const solEl = document.getElementById('rc-sol')
+            if (solEl && solBody !== null) solEl.dataset.solText = solEl.innerText
+            const issues = await checkOne(q, solBody, cardEl)
+            st.issues.push(...issues)
+            if (issues.length) st.failed++
+            st.checked++
+          }
+          stateRef.current.done = true
+          stateRef.current.running = false
+          setStatus(`done: single ${q.publicId}, ${st.failed} issues`)
+          return
+        }
         let page = 1, pagesDone = 0
         while (!cancelled && !st.stop && pagesDone < maxPages) {
           let d: { questions: PublicQuestion[]; pageCount: number; page: number } | null = null
