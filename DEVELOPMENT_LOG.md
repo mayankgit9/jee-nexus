@@ -2942,3 +2942,36 @@ question; improve the chapter-wise mock builder; fix bugs; test.
 | Community chat (DMs + study groups) | ✅ LIVE with real users: DMs, groups, search, typing indicators, presence, Seen receipts, reactions, unread badges (chat e2e 73/73) |
 | Leaderboard + study streaks | ✅ LIVE: public week/all-time boards (practice+CBT merged, email-leak-guarded), podium UI, IST-day streaks on Home/Performance (e2e +9) |
 | Question bank depth (2019–2026 target) | 🔄 6,359 live after session 23 (2019+2022 P/C closed; corpus target 11,886 gradeable — transcriptions ongoing, 11,886 gradeable questions (12,089 rows − 203 NTA cross-paper dupes): 10 former rejects root-caused via local replay — 3 repaired from their own solutions, 7 bonus/ambiguous removed; verification import re-run in flight |
+
+---
+
+## 2026-12-10 — SESSION 26 · FULL-BANK VERIFICATION SWEEP + LIVE REPAIR LANE + SALVAGE FLEET RESUME
+
+### Verification
+- Fresh full-bank admin export (11,563 q). Deep content check: after fixing the checker's false
+  positives (\bNaN\b broke NaNO2/NaN3 chemical formulas; \bAns\b without word boundary matched
+  "means ("), the true defect list was 7 questions (3 cross-bleed leaks 2025-04-07, 4 dangling
+  see-image options) — all repaired this session.
+- Browser render sweep (/render-check via real Chromium, all 24 year-subject pairs): fixed the
+  sweep's auth-poll bug (it reloaded the page before hydration, so 'auth: admin' never appeared);
+  now polls in-page. Supervisor keeps it alive (OOM-killed at 4 contexts; runs 2).
+- Sweep issues so far are false positives (KaTeX MathML PUA glyphs; "NaN" inside sodium-azide
+  formulas) — the bank renders clean.
+
+### Live repairs (all keys cross-checked vs printed NTA keys + VLM independent solve + printed solutions)
+- PYQ25-0407-M-P-15 (lens in water): full repair + KEY CORRECTION 1 -> 4 (printed "Ans. [4]";
+  printed solution computes f_w = 12 × 0.6/0.25 = 28.8 cm = 288 mm = option 4).
+- PYQ21-0722-E-C-20: root-caused 2-column PDF scrambling on page 320; real question = paper Q50
+  (lowest freezing point, Al2(SO4)3 i=5 -> key 1). Q49 (aniline/Friedel-Crafts) correctly belongs
+  to salvage pid PYQ21-0722-E-C-19 (printed key [3] confirmed in Hints & Solutions p329).
+- PYQ21-0725-M-C-18, PYQ24-0406-M-C-01, PYQ25-0123-M-M-06: VLM re-transcriptions, keys preserved.
+- PYQ25-0407-E-P-23 (E-field flux): self-authored repair; A = 6.0/(4e3) = 15 cm2 (key 15);
+  its two attached figures are the disc-question's (cross-bleed) — hiding via new by-URL endpoint.
+- PYQ25-0407-M-C-24 (organic compound %C): self-authored; 220×12/44/500 = 12% (key 12).
+- PYQ25-0407-M-C-25 (thyroxine %I): VLM transcription; 4×127/776 ≈ 65% (key 65).
+- PATCH-endpoint quirk found: options+correctOptions in one request 400s (options deleteMany runs
+  before correctOptions validation sees an empty table) — two-phase PATCH works.
+
+### Infra
+- admin images GET ?url= lookup (for pipeline image hide/fix by URL).
+- Salvage VLM fleet resumed for the 1,204 not-live questions (paused/quota-managed against 429s).

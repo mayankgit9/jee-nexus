@@ -51,14 +51,19 @@ async function runPair(pair) {
     const page = await context.newPage()
     const errors = []
     page.on('pageerror', (e) => errors.push('pageerror: ' + String(e).slice(0, 120)))
-    // retry the whole render-check load if the API flaps
+    // poll IN-PAGE for hydration + auth (never reload mid-poll — a reload
+    // resets the /api/auth/me retry state and the app never shows 'auth: admin')
     let loaded = false
-    for (let attempt = 0; attempt < 3 && !loaded; attempt++) {
+    for (let attempt = 0; attempt < 4 && !loaded; attempt++) {
       try {
         await page.goto(`${BASE}/render-check?year=${year}&subject=${subject}`, { waitUntil: 'domcontentloaded', timeout: 90_000 })
-        const auth = await page.evaluate(() => document.body.innerText.includes('auth: admin'))
-        if (auth) loaded = true
-        else await new Promise((r) => setTimeout(r, 15000))
+        const t0 = Date.now()
+        while (Date.now() - t0 < 120_000) {
+          const s = await page.evaluate(() => document.body.innerText.slice(0, 400)).catch(() => '')
+          if (s.includes('auth: admin')) { loaded = true; break }
+          if (s.includes('auth: denied')) break // login problem → outer retry
+          await new Promise((r) => setTimeout(r, 5000))
+        }
       } catch (e) {
         await new Promise((r) => setTimeout(r, 20000))
       }

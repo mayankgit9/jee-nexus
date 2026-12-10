@@ -48,6 +48,19 @@ export async function GET(req: NextRequest) {
       return Response.json({ image: img })
     }
 
+    // ?url=/pyq/2025/…-fq1.webp — id lookup for pipeline scripts
+    const byUrl = sp.get('url')
+    if (byUrl) {
+      const imgs = await db.questionImage.findMany({
+        where: { url: byUrl },
+        include: { question: { select: { publicId: true } } },
+        take: 20,
+      })
+      return Response.json({
+        images: imgs.map((i) => ({ id: i.id, url: i.url, publicId: i.question.publicId, hidden: i.hidden, kind: i.kind })),
+      })
+    }
+
     if (filter === 'summary') {
       const [statusCounts, hidden, total, byHash] = await Promise.all([
         db.questionImage.groupBy({ by: ['status'], _count: { _all: true }, where: { hidden: false } }),
