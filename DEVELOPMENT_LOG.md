@@ -2908,8 +2908,18 @@ question; improve the chapter-wise mock builder; fix bugs; test.
 - deploy.yml `branches:` trigger was intact (display artifact); push-to-main deploys.
 
 ### Deployment
-- Commit 4a170bab pushed; deploy workflow (OpenNext build + wrangler) and the corpus
-  import workflow both dispatched from it.
+- Commits 4a170bab → 325c8a4a → a105f545 pushed; each deploy workflow (OpenNext +
+  wrangler) and the direct-DB import workflow completed successfully.
+- FINAL LIVE STATE: **11,563 questions · 11,563 solutions · 14,609 images** —
+  2019: 1,345 · 2020: 1,103 · 2021: 1,945 · 2022: 1,841 · 2023: 1,838 · 2024: 1,697 ·
+  2025: 1,293 · 2026: 601 (emitted 11,663 minus 100 NTA cross-paper content dupes).
+  5,873 questions carry diagrams; 1,919 carry printed-option images for graphical
+  options (reaction schemes / graphs).  Post-import cleanups: NUL/control-byte strip
+  (PG UTF8), SymbolMT bracket-piece PUA strip (0 remaining), 45 detached-exponent
+  options re-attached (3.75 × 10⁶ style).
+- Verified live: taxonomy counts, year grids, question detail (text/options/diagram),
+  practice flow (grade + solution reveal), chapter-wise mock creation → answer →
+  submit → section stats → analytics (chapters/time/selection), diagram crops 200.
 
 
 ## Project checklist
