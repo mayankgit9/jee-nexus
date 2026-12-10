@@ -50,6 +50,11 @@ type SalvageRecord = {
   } | null
 }
 
+function scrub(s: string): string {
+  // PG UTF8 rejects NUL and control bytes
+  return s.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').replace(/\u00A0/g, ' ')
+}
+
 function chunk<T>(rows: T[], n: number): T[][] {
   const out: T[][] = []
   for (let i = 0; i < rows.length; i += n) out.push(rows.slice(i, i + n))
@@ -165,7 +170,7 @@ async function main() {
       subjectId,
       chapterId,
       type: r.type,
-      text: r.text,
+      text: scrub(r.text),
       correctOptions:
         r.type === 'numerical'
           ? Prisma.JsonNull
@@ -189,7 +194,7 @@ async function main() {
       optRows.push({
         questionId: id,
         idx,
-        text: String(text).slice(0, 2000),
+        text: scrub(String(text)).slice(0, 2000),
         isCorrect: (r.correctOptions ?? []).includes(idx),
       })
     })
@@ -206,10 +211,10 @@ async function main() {
     })
     solRows.push({
       questionId: id,
-      keyConcept: r.solution?.keyConcept?.slice(0, 500) ?? null,
+      keyConcept: r.solution?.keyConcept ? scrub(r.solution.keyConcept).slice(0, 500) : null,
       formulas: (r.solution?.formulas ?? []) as unknown as Prisma.InputJsonArray,
-      body: r.solution?.body ?? '',
-      verification: r.solution?.verification ?? null,
+      body: r.solution?.body ? scrub(r.solution.body) : '',
+      verification: r.solution?.verification ? scrub(r.solution.verification) : null,
       isAiGenerated: r.solution?.isAiGenerated ?? false,
       reviewStatus: 'independently_checked',
       sourceReferences: [r.sourceReference] as unknown as Prisma.InputJsonArray,
