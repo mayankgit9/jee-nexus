@@ -52,7 +52,7 @@ export default function RenderCheckPage() {
       .catch(() => setAuth('denied'))
   }, [])
 
-  const waitImages = async (root: HTMLElement): Promise<string[]> => {
+  const waitImages = useCallback(async (root: HTMLElement): Promise<string[]> => {
     const bad: string[] = []
     const imgs = Array.from(root.querySelectorAll('img'))
     const deadline = Date.now() + 12_000
@@ -66,7 +66,7 @@ export default function RenderCheckPage() {
       if (!im.complete || im.naturalWidth === 0) bad.push(`image not loaded: ${im.getAttribute('src')}`)
     }
     return bad
-  }
+  }, [])
 
   const checkOne = useCallback(async (q: PublicQuestion, solBody: string | null, cardEl: HTMLElement) => {
     const issues: Issue[] = []
@@ -91,15 +91,17 @@ export default function RenderCheckPage() {
     return issues
   }, [waitImages])
 
+  const startedRef = useRef(false)
   useEffect(() => {
     if (auth !== 'admin' || !params) return
+    if (startedRef.current) return // exactly one sweep loop ever
+    startedRef.current = true
     const year = params.get('year')
     const subject = params.get('subject') ?? 'physics'
     const maxPages = Number(params.get('pages') ?? 9999)
     const withSolutions = params.get('solutions') === '1'
     if (!year) { setStatus('missing ?year= param'); return }
     let cancelled = false
-
     ;(async () => {
       stateRef.current.running = true
       const st = stateRef.current
