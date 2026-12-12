@@ -53,7 +53,14 @@ export function BookmarksView({ loggedIn, onRequireAuth }: { loggedIn: boolean; 
       <p className="mt-1 text-sm text-muted-foreground">Questions you saved for later — tap any to review with its full solution.</p>
 
       {loading && <div className="mt-6 space-y-3"><Skeleton className="h-20" /><Skeleton className="h-20" /><Skeleton className="h-20" /></div>}
-      {error && <p className="mt-6 text-sm text-rose-600 dark:text-rose-400">{error}</p>}
+      {error && (
+        <p className="mt-6 text-sm text-rose-600 dark:text-rose-400">
+          {error}{' '}
+          <button type="button" className="underline underline-offset-2" onClick={() => reload()}>
+            Retry
+          </button>
+        </p>
+      )}
       {data && data.bookmarks.length === 0 && (
         <div className="mt-8 rounded-xl border border-dashed border-border p-10 text-center">
           <p className="text-sm text-muted-foreground">No bookmarks yet.</p>

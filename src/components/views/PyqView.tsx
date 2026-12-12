@@ -154,7 +154,21 @@ export function PyqView({ yearParam, subjectParam, chapterParam, loggedIn, onReq
               </Button>
             </div>
             {searchResults.loading && <div className="mt-4 space-y-3"><Skeleton className="h-28" /><Skeleton className="h-28" /><Skeleton className="h-28" /></div>}
-            {searchResults.error && <p className="mt-4 text-sm text-rose-700 dark:text-rose-300">{searchResults.error}</p>}
+            {searchResults.error && (
+              <p className="mt-4 text-sm text-rose-700 dark:text-rose-300">
+                {searchResults.error}{' '}
+                {/* re-running the SAME search changes no state and never
+                    refetched — a transient 503 left the error up with no
+                    retry except editing the term */}
+                <button
+                  type="button"
+                  className="underline underline-offset-2"
+                  onClick={() => searchResults.reload()}
+                >
+                  Retry
+                </button>
+              </p>
+            )}
             {searchResults.data && searchResults.data.questions.length === 0 && (
               <div className="mt-6 rounded-xl border border-dashed border-border p-10 text-center text-sm text-muted-foreground">
                 No question mentions “{searchQuery}” yet. Try a shorter or more common keyword.
@@ -379,7 +393,14 @@ export function PyqView({ yearParam, subjectParam, chapterParam, loggedIn, onReq
       </div>
 
       {list.loading && <div className="mt-6 space-y-3"><Skeleton className="h-28" /><Skeleton className="h-28" /></div>}
-      {list.error && <p className="mt-6 text-sm text-rose-700 dark:text-rose-300">{list.error}</p>}
+      {list.error && (
+        <p className="mt-6 text-sm text-rose-700 dark:text-rose-300">
+          {list.error}{' '}
+          <button type="button" className="underline underline-offset-2" onClick={() => list.reload()}>
+            Retry
+          </button>
+        </p>
+      )}
       {list.data && list.data.questions.length === 0 && (
         <div className="mt-8 rounded-xl border border-dashed border-border p-10 text-center text-sm text-muted-foreground">
           No questions match this filter yet. This library grows as verified questions are imported.
