@@ -101,7 +101,7 @@ function formatAttempt(
         options: [...eq.question.options].sort((a, b) => a.idx - b.idx).map((o) => ({ idx: o.idx, text: o.text })),
         images: eq.question.images
           .filter((i) => i.kind === 'question')
-          .map((i) => ({ url: i.url, altText: i.altText, caption: i.caption ?? undefined })),
+          .map((i) => ({ url: i.url, altText: i.altText, caption: i.caption ?? undefined, isOriginalExamImage: i.isOriginalExamImage })),
         difficulty: eq.question.difficulty,
         chapterName: eq.question.chapter.name,
         sourceYear: eq.question.sourceYear,

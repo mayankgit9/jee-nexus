@@ -8,6 +8,72 @@ Legend: ✅ done · 🔄 in progress · ⏳ not started · 🚫 blocked
 
 ---
 
+## 2026-12-12 — SESSION 27 · FULL PYQ BANK REPLACEMENT (11,635 MIT-sourced Qs, 100% solutions, 7,097 SVG diagrams); CUSTOM TEST BUILDER TOPICS FILTER; EXAM RUNNER IMAGE UX FIX
+
+### Context
+User directive: replace the entire existing PYQ bank with the MIT-licensed
+jee-pyq-studio dataset (161 real papers, 2019-2026) — every question with its
+detailed solution — then verify on the browser, improve the custom mock test
+builder, and hunt bugs.
+
+### Data migration (prod bank)
+- Full pre-migration backup: 12,030 questions exported via /api/admin/export
+  (25 pages) to data/backup-20261212 (gitignored; old bank also lives in git
+  history via the previous seed files).
+- Wiped all 12,030 old questions year-by-year via DELETE /api/admin/questions
+  {confirm:DELETE, sourceYear} (gentle: 8 calls, 4s apart).
+- Transform pipeline (sandbox scripts, not repo): HTML→MathText-aware
+  conversion with MATH-SEGMENT-AWARE sub/sup handling (tags inside $...$
+  become _{x}/^{x} without breaking $ pairing; < and > inside math no longer
+  eaten by tag stripping), tables→" | " lines, picture/img extraction,
+  image-only options→"(see diagram — Option X)" + option captions,
+  answerSpec exact/range/set→numericalAnswer(+tolerance), range/set accepted
+  answers appended to solution body, conjugate ¯→\bar{}, unsafe unicode→LaTeX.
+- 11,734 source questions → 11,695 valid → 11,635 live (60 NTA content-repeats
+  correctly deduped by contentHash; 37 bonus/no-answer-key MCQs + 2 v_text
+  skipped; 38 gap-fills after batch-50 retries). Final live stats: P 4,242 /
+  C 3,686 / M 3,707; 2019:1,088 2020:980 2021:1,828 2022:1,660 2023:1,699
+  2024:1,700 2025:1,412 2026:1,268.
+- subtopic populated on every question (real topic names) → powers the new
+  builder topic filter; PYQ paper mocks group correctly from
+  (sourceYear, sourceDate, sourceShift).
+- Diagrams: 7,097 original-exam SVGs under public/pyq/<year>/ (PYQ…-fq/-fs/-opt
+  naming, option captions); old webp crops removed (git history preserves).
+
+### Import ops notes (free-tier pooler)
+- 50-question batches (150s flapped 503/timeout and left orphans that kept
+  processing server-side — retry storms made it worse); orphan-aware single
+  POST + 90s waits; two parallel streams (fwd+rev) was the sweet spot, three
+  tipped it into flap spirals. contentHash dedup made every re-run safe.
+
+### Custom Test Builder (user feature request)
+- Topics filter added (backend already supported filters.topics → subtopic IN):
+  /api/taxonomy now returns per-chapter subtopics (474 topic entries with live
+  counts, one groupBy); builder shows searchable topic chips (top-120 + search),
+  scoped to selected chapters; persists in saved configs.
+- Shift filter fixed: free-text "e.g. Shift 1" input NEVER matched the bank's
+  "Morning"/"Evening" values → replaced with Any/Morning/Evening chips.
+
+### Exam Runner image UX fix
+- "Original paper scan" badge + collapsed text showed for ANY image — wrong
+  for diagram questions (the whole new bank). Now: badge + collapsed text
+  only when images.some(isOriginalExamImage); plain diagrams render above the
+  full question text with captions; /api/exam/start sends isOriginalExamImage.
+
+### Browser verification (agent-browser, live)
+- Home: correct new bank counts. PYQ library: year → subject → chapter →
+  question list → question detail: math renders (KaTeX), answer + marking
+  ("Correct!"), full detailed solution (concept/formulas/steps/references,
+  AI-generated badge per data policy), diagram SVGs load.
+- Custom test flow E2E: builder → 2 capacitor topics → generate → CBT runner
+  (timer, palette, save, submit) → result screen (-1/16 marking, analytics,
+  question-wise review, detailed solution) — all live.
+- Search ("capacitor" → 174, 18 pages), practice, revision, notebook, formulas
+  (159 cards), study, performance, bookmarks, leaderboard: all render, no
+  console errors. Mobile 390px: no horizontal overflow (home/pyq/mock).
+- Known: cold-KV 1102/503 flaps right after deploys (pre-existing free-plan
+  CPU/pooler behaviour, documented session 21; recovers as cache warms).
+
 ## 2026-12-06 — SESSION 24 · FULL LIVE-SITE QA AUDIT (6,359 questions); P0 ANSWER-LEAK CROPS HIDDEN; 127-AGENT AUDIT FLEET
 
 ### Context

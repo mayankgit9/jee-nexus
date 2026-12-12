@@ -34,7 +34,13 @@ interface AttemptListItem {
 interface TaxonomySubject {
   key: SubjectKey
   name: string
-  chapters: { key: string; name: string; unit: string | null; questionCount: number }[]
+  chapters: {
+    key: string
+    name: string
+    unit: string | null
+    questionCount: number
+    subtopics?: { name: string; questionCount: number }[]
+  }[]
 }
 
 /** One original paper available as a mock test (GET /api/exam/pyq-papers). */
@@ -62,6 +68,7 @@ type AttemptStateFilter = 'all' | 'unattempted' | 'incorrect' | 'bookmarked'
 interface BuilderFilters {
   subjectKeys?: SubjectKey[]
   chapterKeys?: string[]
+  topics?: string[]
   difficulties?: string[]
   types?: string[]
   year?: number
@@ -103,6 +110,12 @@ const ATTEMPT_STATE_CHIPS: { key: AttemptStateFilter; label: string }[] = [
   { key: 'unattempted', label: 'Unattempted only' },
   { key: 'incorrect', label: 'Incorrect only' },
   { key: 'bookmarked', label: 'Bookmarked only' },
+]
+
+/** Shift values that actually exist in the bank (exact-match filter). */
+const SHIFT_CHIPS: { key: string; label: string }[] = [
+  { key: 'Morning', label: 'Morning' },
+  { key: 'Evening', label: 'Evening' },
 ]
 
 /** Multi-select chip in the builder form (same visual language as the practice filters). */
@@ -314,6 +327,8 @@ function ExamListView({ list, history, loggedIn, onStart, onOpenResult, onRequir
   const [ctTypes, setCtTypes] = useState<string[]>([])
   const [ctYear, setCtYear] = useState<number | null>(null)
   const [ctShift, setCtShift] = useState('')
+  const [ctTopics, setCtTopics] = useState<string[]>([])
+  const [topicSearch, setTopicSearch] = useState('')
   const [ctAttemptState, setCtAttemptState] = useState<AttemptStateFilter>('all')
   const [ctCount, setCtCount] = useState(10)
   const [ctMinutes, setCtMinutes] = useState(30)
@@ -359,6 +374,26 @@ function ExamListView({ list, history, loggedIn, onStart, onOpenResult, onRequir
     setCtChapters((cs) => (cs.every((c) => valid.has(c)) ? cs : cs.filter((c) => valid.has(c))))
   }, [taxonomy, availableChapters])
 
+  // topics visible in the picker — from selected chapters, or all chapters
+  const availableTopics = useMemo(() => {
+    const chapters = ctChapters.length
+      ? availableChapters.filter((c) => ctChapters.includes(c.key))
+      : availableChapters
+    const map = new Map<string, number>()
+    for (const c of chapters)
+      for (const t of c.subtopics ?? [])
+        map.set(t.name, (map.get(t.name) ?? 0) + t.questionCount)
+    return [...map.entries()]
+      .map(([name, questionCount]) => ({ name, questionCount }))
+      .sort((a, b) => b.questionCount - a.questionCount || a.name.localeCompare(b.name))
+  }, [availableChapters, ctChapters])
+
+  // keep selected topics inside the visible set when chapters change
+  useEffect(() => {
+    const valid = new Set(availableTopics.map((t) => t.name))
+    setCtTopics((ts) => (ts.every((t) => valid.has(t)) ? ts : ts.filter((t) => valid.has(t))))
+  }, [availableTopics])
+
   const exams = list.data?.exams ?? []
   const hasDefault = exams.some((e) => e.kind === 'full_length')
   const allSubjects = ctSubjects.length === 0 || ctSubjects.length === SUBJECT_CHIPS.length
@@ -398,6 +433,7 @@ function ExamListView({ list, history, loggedIn, onStart, onOpenResult, onRequir
   const buildFilters = (): BuilderFilters => ({
     ...(ctSubjects.length > 0 && ctSubjects.length < SUBJECT_CHIPS.length ? { subjectKeys: ctSubjects } : {}),
     ...(ctChapters.length ? { chapterKeys: ctChapters } : {}),
+    ...(ctTopics.length ? { topics: ctTopics } : {}),
     ...(ctDifficulties.length ? { difficulties: ctDifficulties } : {}),
     ...(ctTypes.length ? { types: ctTypes } : {}),
     ...(ctYear ? { year: ctYear } : {}),
@@ -475,6 +511,7 @@ function ExamListView({ list, history, loggedIn, onStart, onOpenResult, onRequir
     const cfg = c.config ?? {}
     setCtSubjects((cfg.subjectKeys ?? []).filter((s) => SUBJECT_CHIPS.some((x) => x.key === s)))
     setCtChapters(cfg.chapterKeys ?? [])
+    setCtTopics(cfg.topics ?? [])
     setCtDifficulties((cfg.difficulties ?? []).filter((d) => DIFFICULTY_CHIPS.some((x) => x.key === d)))
     setCtTypes((cfg.types ?? []).filter((t) => TYPE_CHIPS.some((x) => x.key === t)))
     setCtYear(typeof cfg.year === 'number' ? cfg.year : null)
@@ -760,6 +797,57 @@ function ExamListView({ list, history, loggedIn, onStart, onOpenResult, onRequir
               })()}
             </div>
 
+            {availableTopics.length > 0 && (
+              <div>
+                <div className="flex items-center justify-between">
+                  <Label className="mb-2 block">
+                    Topics{' '}
+                    {ctTopics.length > 0 && (
+                      <span className="font-semibold text-primary">({ctTopics.length} selected)</span>
+                    )}
+                    <span className="font-normal text-muted-foreground"> (optional — drill specific concepts)</span>
+                  </Label>
+                  {ctTopics.length > 0 && (
+                    <Button variant="ghost" size="sm" className="h-7" onClick={() => setCtTopics([])}>Clear</Button>
+                  )}
+                </div>
+                <div className="mb-2 flex items-center gap-2">
+                  <Input
+                    aria-label="Search topics"
+                    placeholder="Search topics…"
+                    value={topicSearch}
+                    onChange={(e) => setTopicSearch(e.target.value)}
+                    className="h-8 max-w-[220px]"
+                  />
+                  {ctChapters.length === 0 && (
+                    <p className="text-xs text-muted-foreground">From all chapters — pick chapters above to narrow the list.</p>
+                  )}
+                </div>
+                <ScrollArea className="max-h-40 rounded-lg border border-border p-3">
+                  <div className="flex flex-wrap gap-2">
+                    {(() => {
+                      const q = topicSearch.trim().toLowerCase()
+                      const shown = (q ? availableTopics.filter((t) => t.name.toLowerCase().includes(q)) : availableTopics).slice(0, 120)
+                      return shown.map((t) => (
+                        <BuilderChip
+                          key={t.name}
+                          active={ctTopics.includes(t.name)}
+                          onClick={() => toggleIn(ctTopics, setCtTopics, t.name)}
+                        >
+                          {t.name} <span className="ml-1 text-[11px] opacity-60">{t.questionCount}</span>
+                        </BuilderChip>
+                      ))
+                    })()}
+                    {availableTopics.length > 120 && !topicSearch.trim() && (
+                      <p className="w-full pt-1 text-xs text-muted-foreground">
+                        Showing top 120 by question count — search to see the rest.
+                      </p>
+                    )}
+                  </div>
+                </ScrollArea>
+              </div>
+            )}
+
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
                 <Label className="mb-2 block">Difficulty <span className="font-normal text-muted-foreground">(optional)</span></Label>
@@ -798,14 +886,19 @@ function ExamListView({ list, history, loggedIn, onStart, onOpenResult, onRequir
                   )}
                 </div>
               </div>
-              <div className="space-y-1.5">
-                <Label htmlFor="ct-shift">Shift <span className="font-normal text-muted-foreground">(optional)</span></Label>
-                <Input
-                  id="ct-shift"
-                  placeholder="e.g. Shift 1"
-                  value={ctShift}
-                  onChange={(e) => setCtShift(e.target.value)}
-                />
+              <div>
+                <Label className="mb-2 block">Shift <span className="font-normal text-muted-foreground">(optional)</span></Label>
+                <div className="flex flex-wrap gap-2">
+                  <BuilderChip active={!ctShift} onClick={() => setCtShift('')}>Any</BuilderChip>
+                  {SHIFT_CHIPS.map((s) => (
+                    <BuilderChip key={s.key} active={ctShift === s.key} onClick={() => setCtShift(ctShift === s.key ? '' : s.key)}>
+                      {s.label}
+                    </BuilderChip>
+                  ))}
+                </div>
+                <p className="mt-1.5 text-xs text-muted-foreground">
+                  {ctShift ? `Only ${ctShift.toLowerCase()} shift papers.` : 'Questions from both shifts.'}
+                </p>
               </div>
             </div>
 

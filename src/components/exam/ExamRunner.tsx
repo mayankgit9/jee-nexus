@@ -24,7 +24,7 @@ export interface ExamQuestionPayload {
   question: {
     id: string; publicId: string; type: string; text: string
     options: { idx: number; text: string }[]
-    images: { url: string; altText: string; caption?: string }[]
+    images: { url: string; altText: string; caption?: string; isOriginalExamImage?: boolean }[]
     difficulty: string; chapterName: string; sourceYear: number | null; sourceShift: string | null
   }
 }
@@ -249,27 +249,38 @@ export function ExamRunner({ data, onFinish }: { data: StartResponse; onFinish: 
               <span className="font-medium text-foreground">Question {currentIndex + 1} of {questions.length}</span>
               <span className="capitalize">{q.sourceShift ?? ''} {q.sourceYear ? `· ${q.sourceYear}` : ''} · {q.chapterName}</span>
             </div>
-            {/* original-paper scan first — the authoritative rendering */}
-            {q.images.length > 0 && (
-              <div className="mb-3 flex flex-wrap items-center gap-2">
-                <span className="rounded-md border border-primary/30 bg-primary/[0.07] px-2 py-0.5 text-[11px] font-medium text-primary">
-                  Original paper scan — the exact printed question
-                </span>
-              </div>
-            )}
-            {q.images.map((img, i) => (
-              <img key={i} src={img.url} alt={img.altText} className="mx-auto my-3 max-h-[560px] w-auto max-w-full rounded-lg border border-border p-2" loading="lazy" />
-            ))}
-            {q.images.length > 0 ? (
-              <details className="mb-2">
-                <summary className="cursor-pointer select-none text-xs font-medium text-muted-foreground hover:text-foreground">
-                  View extracted text (for copy / search)
-                </summary>
-                <div className="mt-2 whitespace-pre-wrap break-words text-[14px] leading-relaxed text-muted-foreground"><MathText text={q.text} /></div>
-              </details>
-            ) : (
-              <div className="min-w-0 break-words text-[15px] leading-relaxed"><MathText text={q.text} /></div>
-            )}
+            {/* original-paper scans are the authoritative rendering; plain
+                diagrams render alongside the text instead */}
+            {(() => {
+              const hasScan = q.images.some((img) => img.isOriginalExamImage)
+              return (
+                <>
+                  {hasScan && (
+                    <div className="mb-3 flex flex-wrap items-center gap-2">
+                      <span className="rounded-md border border-primary/30 bg-primary/[0.07] px-2 py-0.5 text-[11px] font-medium text-primary">
+                        Original paper scan — the exact printed question
+                      </span>
+                    </div>
+                  )}
+                  {q.images.map((img, i) => (
+                    <figure key={i}>
+                      <img src={img.url} alt={img.altText} className="mx-auto my-3 max-h-[560px] w-auto max-w-full rounded-lg border border-border p-2" loading="lazy" />
+                      {img.caption && <figcaption className="pb-1 text-center text-[11px] text-muted-foreground">{img.caption}</figcaption>}
+                    </figure>
+                  ))}
+                  {hasScan ? (
+                    <details className="mb-2">
+                      <summary className="cursor-pointer select-none text-xs font-medium text-muted-foreground hover:text-foreground">
+                        View extracted text (for copy / search)
+                      </summary>
+                      <div className="mt-2 whitespace-pre-wrap break-words text-[14px] leading-relaxed text-muted-foreground"><MathText text={q.text} /></div>
+                    </details>
+                  ) : (
+                    <div className="min-w-0 break-words text-[15px] leading-relaxed"><MathText text={q.text} /></div>
+                  )}
+                </>
+              )
+            })()}
 
             {q.type === 'mcq_single' && (
               <div className="mt-5 space-y-2.5">
