@@ -298,13 +298,13 @@ function ImportTab() {
                 <span className="text-muted-foreground">of {result.total} rows</span>
               </div>
               {result.errors.length > 0 && (
-                <ScrollArea className="mt-3 max-h-40">
+                <div className="mt-3 max-h-40 overflow-y-auto">
                   <div className="space-y-1">
                     {result.errors.map((e, i) => (
                       <p key={i} className="text-xs text-rose-700 dark:text-rose-300">Row {e.row}: {e.error}</p>
                     ))}
                   </div>
-                </ScrollArea>
+                </div>
               )}
             </div>
           )}

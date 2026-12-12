@@ -1,7 +1,8 @@
 // JEE NEXUS — question serialization + selection services
 import { createHash } from 'crypto'
 import { db, dbClient } from '@/lib/db'
-import type { Prisma, Difficulty, QuestionType } from '@prisma/client'
+import { Prisma } from '@prisma/client'
+import type { Difficulty, QuestionType } from '@prisma/client'
 import type { PublicQuestion, QuestionSolution } from '@/lib/types'
 
 /** Json columns (jsonb) already arrive parsed — coerce safely to string[] */
@@ -180,23 +181,36 @@ export async function selectRandomQuestions(f: RandomFilters): Promise<PublicQue
     }
   }
 
-  // Candidate pool: fetch ALL matching ids, then Fisher–Yates sample in JS.
-  // A `take: N` without ORDER BY returns rows in physical (insertion) order —
-  // practice would be biased to whatever was imported first (year clustering).
-  // The bank is ~6k rows; id-only select keeps the payload small. The cap is
-  // just a runaway guard for a future much larger bank.
-  const pool = await prisma.question.findMany({
-    where,
-    select: { id: true },
-    take: 50_000,
-  })
+  // SQL-side random sampling: `ORDER BY random() LIMIT n` keeps the sampling
+  // unbiased WITHOUT shipping the whole candidate pool through the Worker.
+  // The bank grew to 12k questions — the old fetch-all-ids + JS Fisher-Yates
+  // shuffle burned the Workers free-plan CPU budget (10ms) and tripped
+  // Cloudflare 1102 "Worker exceeded resource limits" on ~25% of requests.
+  // DB time is I/O (free), only Worker CPU counts, so push the shuffle down.
+  const chapterIn = (where.chapter as { key?: { in?: string[] } } | undefined)?.key?.in
+  const yearIn = (where.sourceYear as { in?: number[] } | undefined)?.in
+  const diffIn = (where.difficulty as { in?: string[] } | undefined)?.in
+  const typeIn = (where.type as { in?: string[] } | undefined)?.in
+  const subjectKey = where.subject?.key
+  const notIn = ((where.id ?? {}) as { notIn?: string[] }).notIn
+
+  const conditions: Prisma.Sql[] = [Prisma.sql`q.verification_status != 'rejected'`]
+  if (subjectKey) conditions.push(Prisma.sql`s.key = ${subjectKey}`)
+  if (chapterIn?.length) conditions.push(Prisma.sql`q.chapter_id IN (SELECT id FROM chapters WHERE key IN (${Prisma.join(chapterIn)}))`)
+  if (yearIn?.length) conditions.push(Prisma.sql`q.source_year IN (${Prisma.join(yearIn)})`)
+  if (diffIn?.length) conditions.push(Prisma.sql`q.difficulty IN (${Prisma.join(diffIn)})`)
+  if (typeIn?.length) conditions.push(Prisma.sql`q.type IN (${Prisma.join(typeIn)})`)
+  if (notIn?.length) conditions.push(Prisma.sql`q.id NOT IN (${Prisma.join(notIn)})`)
+
+  const pool = await prisma.$queryRaw<{ id: string }[]>(Prisma.sql`
+    SELECT q.id FROM questions q
+    JOIN subjects s ON s.id = q.subject_id
+    WHERE ${Prisma.join(conditions, ' AND ')}
+    ORDER BY random()
+    LIMIT ${count}
+  `)
   if (pool.length === 0) return []
-  // Fisher-Yates sample
-  const shuffled = pool
-    .map((q) => ({ q, r: Math.random() }))
-    .sort((a, b) => a.r - b.r)
-    .slice(0, count)
-    .map((x) => x.q.id)
+  const shuffled = pool.map((x) => x.id)
 
   const questions = await prisma.question.findMany({
     where: { id: { in: shuffled } },

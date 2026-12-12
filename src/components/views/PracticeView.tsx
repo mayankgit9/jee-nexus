@@ -10,7 +10,6 @@ import { Badge } from '@/components/ui/badge'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Label } from '@/components/ui/label'
 import { Skeleton } from '@/components/ui/skeleton'
-import { ScrollArea } from '@/components/ui/scroll-area'
 import { Separator } from '@/components/ui/separator'
 import { QuestionCard } from '@/components/QuestionCard'
 import type { PublicQuestion, QuestionSolution, SubmittedResult, SubjectKey } from '@/lib/types'
@@ -600,7 +599,7 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
                   <Button variant="ghost" size="sm" onClick={() => setChapters([])}>Clear</Button>
                 )}
               </div>
-              <ScrollArea className="mt-2 max-h-48 rounded-lg border border-border p-3">
+              <div className="mt-2 max-h-48 overflow-y-auto rounded-lg border border-border p-3">
                 <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                   {availableChapters.map((c) => (
                     <label key={c.key} className="flex cursor-pointer items-start gap-2 text-sm">
@@ -618,7 +617,7 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
                     </label>
                   ))}
                 </div>
-              </ScrollArea>
+              </div>
             </div>
           )}
 

@@ -32,6 +32,31 @@ type Segment =
  *  data untouched while making rendering robust. */
 function normalizeMath(input: string): string {
   return input
+    // ---- upstream dataset artifacts (SVG→text restoration leftovers) ----
+    // Vector notation: "\mathit{A}\mathit{B}\to ←" / "b\to ←" is
+    // \overrightarrow{AB} / \vec{b} mangled by the corpus's MathJax-SVG
+    // restoration. Same for subscripted arrows ("A\,_{2\to}" = A₂⃗) and
+    // "a\to =" (a vector being defined; limit arrows like "x\to 0" are
+    // untouched because they are followed by a value, not an operator).
+    .replace(/\\mathit\{([a-zA-Z])\}\\mathit\{([a-zA-Z])\}\\to\s*←/g, '\\overrightarrow{$1$2}')
+    .replace(/\\mathit\{([a-zA-Z])\}\\to\s*←/g, '\\vec{$1}')
+    .replace(/([a-zA-Z])\\to\s*←/g, '\\vec{$1}')
+    .replace(/\\mathit\{([a-zA-Z])\}\\,?\_\{([a-zA-Z0-9]+)\\to\}/g, '\\vec{$1_{$2}}')
+    .replace(/([a-zA-Z])\\to(?=\s*(?:=|\\times|\\pm|,))/g, '\\vec{$1}')
+    // unit-vector hat: "\mathit{i}ˆ" / "iˆ" means î — U+02C6 is not a KaTeX
+    // glyph, restructure into \hat{...} (proper typesetting + kills the
+    // per-formula console warning)
+    .replace(/\\mathit\{([a-zA-Z])\}ˆ/g, '\\hat{\\mathit{$1}}')
+    .replace(/([a-zA-Z])ˆ/g, '\\hat{$1}')
+    // Mathematical Alphanumeric Symbols block (𝐀–𝐳, 𝛼–𝜔): the corpus kept
+    // MathJax's italic code points; KaTeX has no metrics for most of them
+    .replace(/[\u{1D434}-\u{1D44D}]/gu, (c) => String.fromCharCode(c.codePointAt(0)! - 0x1d434 + 65))
+    .replace(/[\u{1D44E}-\u{1D467}]/gu, (c) => String.fromCharCode(c.codePointAt(0)! - 0x1d44e + 97))
+    .replace(/[\u{1D6E2}-\u{1D6FB}\u{1D706}-\u{1D71F}]/gu, (c) => String.fromCharCode(c.codePointAt(0)! - (c.codePointAt(0)! < 0x1d700 ? 0x1d6e2 : 0x1d706) + 0x391))
+    .replace(/[\u{1D6FC}-\u{1D715}\u{1D736}-\u{1D74F}]/gu, (c) => String.fromCharCode(c.codePointAt(0)! - (c.codePointAt(0)! < 0x1d700 ? 0x1d6fc : 0x1d736) + 0x3b1))
+    // "divides" bar kept as U+2223 by the corpus → plain | (magnitudes)
+    .replace(/∣/g, '|')
+    // ---- generic PDF-scrape normalizations (pre-existing) ----
     .replace(/[–—]/g, '-')
     .replace(/[−]/g, '-')
     .replace(/×/g, ' \\times ')
@@ -84,6 +109,10 @@ export function parseSegments(input: string): Segment[] {
       // them yields subscript garbage. Render as plain text instead.
       if (/_{3,}/.test(inner)) {
         segments.push({ kind: 'text', value: inner })
+      } else if (inner.trim() === '') {
+        // corpus artifact: "${}$" (empty math) marks a lost inline value —
+        // NTA prints these as blanks, so render a blank instead of nothing
+        segments.push({ kind: 'text', value: '____' })
       } else {
         segments.push({ kind: 'inline', value: inner })
       }

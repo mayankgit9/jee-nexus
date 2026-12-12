@@ -65,12 +65,16 @@ export function ExamRunner({ data, onFinish }: { data: StartResponse; onFinish: 
     }
     return init
   })
-  const serverSkewRef = useRef(0)
-  if (data.serverNow) {
-    const skew = Date.now() - new Date(data.serverNow).getTime()
-    if (Math.abs(skew) > 2000) serverSkewRef.current = skew
+  // Server clock skew — computed ONCE on mount. `data.serverNow` is a fixed
+  // timestamp captured when the attempt was fetched; recomputing skew on every
+  // render made remaining time = endsAt − serverNow (a CONSTANT), freezing the
+  // countdown at the full duration for the whole exam.
+  const serverSkewRef = useRef<number | null>(null)
+  if (serverSkewRef.current === null) {
+    const skew = data.serverNow ? Date.now() - new Date(data.serverNow).getTime() : 0
+    serverSkewRef.current = Math.abs(skew) > 2000 ? skew : 0
   }
-  const [remainingMs, setRemainingMs] = useState(() => new Date(data.endsAt).getTime() - (Date.now() - serverSkewRef.current))
+  const [remainingMs, setRemainingMs] = useState(() => new Date(data.endsAt).getTime() - (Date.now() - (serverSkewRef.current ?? 0)))
   const [submitOpen, setSubmitOpen] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const submittedRef = useRef(false)
@@ -87,7 +91,7 @@ export function ExamRunner({ data, onFinish }: { data: StartResponse; onFinish: 
 
   // countdown
   useEffect(() => {
-    const t = setInterval(() => setRemainingMs(new Date(data.endsAt).getTime() - (Date.now() - serverSkewRef.current)), 1000)
+    const t = setInterval(() => setRemainingMs(new Date(data.endsAt).getTime() - (Date.now() - (serverSkewRef.current ?? 0))), 1000)
     return () => clearInterval(t)
   }, [data.endsAt])
 

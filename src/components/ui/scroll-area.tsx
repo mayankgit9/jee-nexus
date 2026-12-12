@@ -13,7 +13,11 @@ function ScrollArea({
   return (
     <ScrollAreaPrimitive.Root
       data-slot="scroll-area"
-      className={cn("relative", className)}
+      // overflow-hidden is REQUIRED: the viewport resolves height:100% against
+      // a max-height-only root (auto height), so it can overflow the root's
+      // box — without clipping, the content bleeds over everything below
+      // (seen on the custom test builder: 3,700px chip list over the dialog).
+      className={cn("relative overflow-hidden", className)}
       {...props}
     >
       <ScrollAreaPrimitive.Viewport

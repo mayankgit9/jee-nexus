@@ -14,7 +14,6 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Skeleton } from '@/components/ui/skeleton'
-import { ScrollArea } from '@/components/ui/scroll-area'
 import { QuestionCard } from '@/components/QuestionCard'
 import type { PublicQuestion, SubmittedResult, SubjectKey } from '@/lib/types'
 import { SUBJECT_META } from '@/lib/types'
@@ -620,7 +619,7 @@ export function RevisionView({ loggedIn, onRequireAuth, taxonomy }: Props) {
                 )}
                 {activeSubject && (
                   <>
-                    <ScrollArea className="max-h-64 rounded-lg border border-border p-3">
+                    <div className="max-h-64 overflow-y-auto rounded-lg border border-border p-3">
                       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                         {activeSubject.chapters.filter((c) => c.questionCount > 0).map((c) => (
                           <button
@@ -641,7 +640,7 @@ export function RevisionView({ loggedIn, onRequireAuth, taxonomy }: Props) {
                           </button>
                         ))}
                       </div>
-                    </ScrollArea>
+                    </div>
                     {activeSubject.chapters.filter((c) => c.questionCount > 0).length === 0 && (
                       <p className="py-4 text-center text-sm text-muted-foreground">No chapters with questions in this subject yet.</p>
                     )}

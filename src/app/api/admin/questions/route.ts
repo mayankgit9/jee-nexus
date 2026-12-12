@@ -159,6 +159,19 @@ export async function PATCH(req: NextRequest) {
       if (!['easy', 'medium', 'hard'].includes(body.difficulty)) throw new HttpError(400, 'Invalid difficulty')
       data.difficulty = body.difficulty
     }
+    // chapter remap (taxonomy repair): validate the chapter exists AND its
+    // subject matches the question's subject — cross-subject mapping is how
+    // the corpus migration mis-filed 173 physics questions under
+    // chemistry/math chapters (subject split mismatched the year cards).
+    if (body.chapterKey !== undefined) {
+      const chapter = await db.chapter.findUnique({ where: { key: String(body.chapterKey) } })
+      if (!chapter) throw new HttpError(400, 'Unknown chapterKey')
+      const subject = await db.subject.findUnique({ where: { id: question.subjectId } })
+      if (subject && chapter.subjectId !== subject.id) {
+        throw new HttpError(400, `chapterKey "${chapter.key}" belongs to a different subject than ${question.publicId} (${subject.key})`)
+      }
+      data.chapter = { connect: { id: chapter.id } }
+    }
     if (body.sourceYear !== undefined) data.sourceYear = body.sourceYear ? Number(body.sourceYear) : null
     if (body.sourceShift !== undefined) data.sourceShift = body.sourceShift || null
     if (body.sourceReference !== undefined) data.sourceReference = body.sourceReference || null

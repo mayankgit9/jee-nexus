@@ -30,7 +30,8 @@ interface StatsData {
 }
 
 export function PerformanceView({ onRequireAuth }: { onRequireAuth: () => void }) {
-  const { data, loading, error } = useApi<StatsData>('/api/stats')
+  const statsApi = useApi<StatsData>('/api/stats')
+  const { data, loading, error } = statsApi
   const st = data?.stats
 
   if (error?.includes('Not authenticated')) {
@@ -40,6 +41,19 @@ export function PerformanceView({ onRequireAuth }: { onRequireAuth: () => void }
         <h2 className="mt-4 text-lg font-semibold">Performance tracking needs an account</h2>
         <p className="mt-2 text-sm text-muted-foreground">Sign in free to unlock accuracy analytics, chapter strengths and progress history.</p>
         <Button className="mt-5" onClick={onRequireAuth}>Sign in / Create account</Button>
+      </div>
+    )
+  }
+
+  // transient API errors (e.g. a 503) previously fell through to the skeleton
+  // branch below and left an infinite loading state — show a retry instead
+  if (error) {
+    return (
+      <div className="mx-auto max-w-lg rounded-2xl border border-dashed border-border p-10 text-center">
+        <BarChart3 className="mx-auto h-10 w-10 text-muted-foreground" />
+        <h2 className="mt-4 text-lg font-semibold">Could not load your analytics</h2>
+        <p className="mt-2 text-sm text-muted-foreground">{error}</p>
+        <Button className="mt-5" variant="outline" onClick={() => statsApi.reload()}>Try again</Button>
       </div>
     )
   }

@@ -758,8 +758,11 @@ function ExamListView({ list, history, loggedIn, onStart, onOpenResult, onRequir
                   subject: s,
                   chapters: shown.filter((c) => c.key.startsWith(s.key + ':')),
                 }))
+                // native overflow — Radix ScrollArea resolves viewport height:100%
+                // against a max-height-only root (auto height), so its viewport
+                // grows to content height and bled over the whole dialog
                 return (
-                  <ScrollArea className="max-h-56 rounded-lg border border-border p-3">
+                  <div className="max-h-56 overflow-y-auto rounded-lg border border-border p-3">
                     {groups.map(({ subject, chapters }) => chapters.length > 0 && (
                       <div key={subject.key} className="mb-3 last:mb-0">
                         <div className="mb-1.5 flex items-center justify-between gap-2">
@@ -792,7 +795,7 @@ function ExamListView({ list, history, loggedIn, onStart, onOpenResult, onRequir
                     {shown.length === 0 && (
                       <p className="text-sm text-muted-foreground">No chapters match “{chapterSearch}”.</p>
                     )}
-                  </ScrollArea>
+                  </div>
                 )
               })()}
             </div>
@@ -823,7 +826,7 @@ function ExamListView({ list, history, loggedIn, onStart, onOpenResult, onRequir
                     <p className="text-xs text-muted-foreground">From all chapters — pick chapters above to narrow the list.</p>
                   )}
                 </div>
-                <ScrollArea className="max-h-40 rounded-lg border border-border p-3">
+                <div className="max-h-40 overflow-y-auto rounded-lg border border-border p-3">
                   <div className="flex flex-wrap gap-2">
                     {(() => {
                       const q = topicSearch.trim().toLowerCase()
@@ -844,7 +847,7 @@ function ExamListView({ list, history, loggedIn, onStart, onOpenResult, onRequir
                       </p>
                     )}
                   </div>
-                </ScrollArea>
+                </div>
               </div>
             )}
 
