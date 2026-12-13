@@ -3077,3 +3077,24 @@ question; improve the chapter-wise mock builder; fix bugs; test.
   When fleet completes: bash /home/z/my-project/scripts/post_fleet_pipeline.sh
   (merge → validate → commit), then bash /home/z/my-project/scripts/trigger_import.sh
   (additive, self-healing import), then re-sweep affected pairs + spot QA.
+
+### Session 29 (2026-12-13) — data fix complete + new production incident
+- DATA FIX COMPLETE: all 675 ops done (173 chapter remaps + 516 text repairs),
+  0 failures (jn_datafix2.py resumable run, 3.5s pacing; 6 transient 1102s
+  swept on a final re-run). Verification sweep (jn_verify_final.py):
+  - All 8 year cards reconcile with chapter sums (2024 was P566 vs 544 — now exact).
+  - 0 orphan chapters (physics->chem/math mis-maps all moved home; the 39 vector
+    physics Qs went to physics:units-and-measurements, 134 thermo Qs to
+    physics:thermodynamics).
+  - Sampled detail texts clean of ${}$ / $∣$ / \\frac{}{ remnants.
+- NEW INCIDENT (OPEN, needs next session): ~28% of requests return 500/503.
+  CF GraphQL analytics (1h window): exceededResources 199 reqs (max CPU 40.7s),
+  scriptThrewException 16, success 487. Only DB-backed endpoints fail
+  (/api/auth/me is 100%). Supabase pooler TCP is open; admin stats API works.
+  Hypothesis: degraded isolate pool state (per-request pg clients + Hyperdrive)
+  after the 2h datafix traffic; possibly needs a worker redeploy to recycle
+  isolates, or deeper CPU analysis of the heaviest DB routes. Evidence saved:
+  scripts/jn_verify_final.py, scripts/cf_logs.py, /tmp/gql3.json (CF analytics).
+  NOT YET TRIED: wrangler tail (wrangler not installed in sandbox this session;
+  bunx wrangler tail is the next step), isolate recycle via redeploy.
+- Site remains usable (sporadic 500s recover on retry; home page serves).
