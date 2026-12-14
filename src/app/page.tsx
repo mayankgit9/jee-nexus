@@ -8,7 +8,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import {
   Home, Dice5, Library, BarChart3, BookMarked, User, LogIn, LogOut, Moon, Sun, Menu, X,
   ClipboardList, ShieldCheck, MessageSquare, MoreHorizontal, Search, Trophy, ChevronDown,
-  RefreshCw, NotebookPen, Sigma, CalendarCheck, ChevronsLeft, ChevronsRight, MonitorPlay,
+  RefreshCw, NotebookPen, Sigma, CalendarCheck, ChevronsLeft, ChevronsRight, MonitorPlay, Heart,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import {
@@ -35,6 +35,8 @@ import { RevisionView } from '@/components/views/RevisionView'
 import { FormulasView } from '@/components/views/FormulasView'
 import { StudyView } from '@/components/views/StudyView'
 import { CommandPalette } from '@/components/CommandPalette'
+import { CompanionDock, LevelUpCeremony, useLevelWatch, XPMeter } from '@/components/nexus/Companion'
+import { WaifuDexView } from '@/components/views/WaifuDexView'
 import type { SessionUser, SubjectKey } from '@/lib/types'
 import { useHashRoute, useApi, navigate, api } from '@/lib/client'
 import { installOfflineSync } from '@/lib/offline'
@@ -72,6 +74,12 @@ const NAV_GROUPS: { label: string; items: { view: string; label: string; icon: t
     ],
   },
   {
+    label: 'Companions',
+    items: [
+      { view: 'waifudex', label: 'WaifuDex', icon: Heart },
+    ],
+  },
+  {
     label: 'Community',
     items: [
       { view: 'community', label: 'Chat Rooms', icon: MessageSquare },
@@ -105,12 +113,22 @@ export default function App() {
   const route = useHashRoute()
   const [user, setUser] = useState<SessionUser | null>(null)
   const [authChecked, setAuthChecked] = useState(false)
-  const [theme, setTheme] = useState<'dark' | 'light'>('light')
+  // 8.0: dark-first — the Neo-Akatsuki design system is the primary identity
+  const [theme, setTheme] = useState<'dark' | 'light'>('dark')
   const [mobileNav, setMobileNav] = useState(false)
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false)
   const [paletteOpen, setPaletteOpen] = useState(false)
   const [chatUnread, setChatUnread] = useState(0)
   const taxonomyApi = useApi<{ subjects: TaxonomySubject[] }>('/api/taxonomy')
+
+  // 8.0 companion system: poll personal stats (XP source of truth), watch
+  // level transitions, and keep a companion resolved for the dock + ceremony
+  const statsApi = useApi<{ stats: { totalAttempts: number; correct: number } | null }>(
+    user ? '/api/stats' : null
+  )
+  const { info, waifu, ceremony, dismiss } = useLevelWatch(
+    statsApi.data?.stats ? { totalAttempts: statsApi.data.stats.totalAttempts, correct: statsApi.data.stats.correct } : null
+  )
 
   // persist sidebar collapse across reloads (best-effort, no layout flash)
   useEffect(() => {
@@ -406,6 +424,8 @@ export default function App() {
             </div>
 
             <div className="flex items-center gap-1.5">
+              {/* 8.0: XP meter — the level grind is always visible */}
+              {user && <XPMeter info={info} className="mr-1 hidden sm:block" />}
               {/* command-palette chip — doubles as the Ctrl-K hint */}
               <button
                 type="button"
@@ -590,10 +610,11 @@ export default function App() {
                 {view === 'study' && <StudyView />}
                 {(view === 'login' || view === 'profile') && <ProfileView user={user} onUserChange={setUser} />}
                 {view === 'mock' && <MockView loggedIn={!!user} onRequireAuth={() => navigate('/login')} />}
+                {view === 'waifudex' && <WaifuDexView level={info?.level ?? 1} activeSlug={waifu?.slug ?? ''} />}
                 {view === 'community' && <CommunityView user={user} loggedIn={!!user} onRequireAuth={() => navigate('/login')} />}
                 {view === 'leaderboard' && <LeaderboardView user={user} onRequireAuth={() => navigate('/login')} />}
                 {view === 'admin' && <AdminView isAdmin={user?.role === 'admin'} />}
-                {view !== 'home' && view !== 'practice' && view !== 'pyq' && view !== 'pyq-practice' && view !== 'mock' && view !== 'performance' && view !== 'bookmarks' && view !== 'login' && view !== 'profile' && view !== 'admin' && view !== 'community' && view !== 'leaderboard' && view !== 'notebook' && view !== 'revision' && view !== 'formulas' && view !== 'study' && (
+                {view !== 'home' && view !== 'practice' && view !== 'pyq' && view !== 'pyq-practice' && view !== 'mock' && view !== 'performance' && view !== 'bookmarks' && view !== 'login' && view !== 'profile' && view !== 'admin' && view !== 'community' && view !== 'leaderboard' && view !== 'notebook' && view !== 'revision' && view !== 'formulas' && view !== 'study' && view !== 'waifudex' && (
                   <div className="mx-auto max-w-lg rounded-2xl border border-dashed border-border bg-card p-10 text-center shadow-sm">
                     <h2 className="text-lg font-semibold">Page not found</h2>
                     <Button variant="outline" className="mt-4" onClick={() => navigate('/home')}>Go home</Button>
@@ -642,6 +663,14 @@ export default function App() {
         theme={theme}
         onToggleTheme={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
       />
+
+      {/* 8.0 companion system: corner companion + level-up ceremony */}
+      <CompanionDock waifu={waifu} />
+      <AnimatePresence>
+        {ceremony && (
+          <LevelUpCeremony level={ceremony.level} unlocked={ceremony.unlocked} onClose={dismiss} />
+        )}
+      </AnimatePresence>
 
       {/* mobile bottom tab bar */}
       <nav

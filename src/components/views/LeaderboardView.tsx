@@ -9,6 +9,8 @@ import { Badge } from '@/components/ui/badge'
 import { Skeleton } from '@/components/ui/skeleton'
 import { cn } from '@/lib/utils'
 import { useApi, navigate, formatDuration } from '@/lib/client'
+import { computeLevel } from '@/components/nexus/level'
+import { waifuUnlocksFor, RARITY_META } from '@/lib/waifu'
 import type { SessionUser } from '@/lib/types'
 
 interface Leader {
@@ -191,6 +193,11 @@ export function LeaderboardView({ user, onRequireAuth }: { user: SessionUser | n
           {[podium[1], podium[0], podium[2]].filter(Boolean).map((l, i) => {
             const style = PODIUM_STYLES[l.rank] ?? PODIUM_STYLES[3]
             const isFirst = l.rank === 1
+            // 8.0: XP level derived with the same shared engine as the player's
+            // own level — leaderboard levels are truthful, not decorative
+            const lvl = computeLevel({ totalAttempts: l.attempts, correct: Math.round(l.attempts * l.accuracy / 100) })
+            const comp = waifuUnlocksFor(lvl.level)
+            const waifu = comp.length ? comp[comp.length - 1] : null
             return (
               <motion.div
                 key={l.userId}
@@ -205,14 +212,22 @@ export function LeaderboardView({ user, onRequireAuth }: { user: SessionUser | n
                 )}
               >
                 {isFirst && <Crown className="absolute -top-3.5 left-1/2 h-7 w-7 -translate-x-1/2 text-amber-500 dark:text-amber-400" aria-hidden="true" />}
-                <div className={cn('flex h-12 w-12 items-center justify-center rounded-full border text-sm font-bold sm:h-14 sm:w-14', style.chip)}>
-                  {initials(l.displayName)}
-                </div>
+                {waifu ? (
+                  <span className="relative flex h-12 w-12 items-center justify-center sm:h-14 sm:w-14" title={`${waifu.name} · level ${lvl.level}`}>
+                    {/* eslint-disable-next-line @next/next/no-img-element -- static public asset */}
+                    <img src={waifu.avatar} alt="" className="h-12 w-12 rounded-full object-cover sm:h-14 sm:w-14" style={{ boxShadow: `0 0 0 2px color-mix(in srgb, ${RARITY_META[waifu.rarity].ring} 55%, transparent)` }} />
+                  </span>
+                ) : (
+                  <div className={cn('flex h-12 w-12 items-center justify-center rounded-full border text-sm font-bold sm:h-14 sm:w-14', style.chip)}>
+                    {initials(l.displayName)}
+                  </div>
+                )}
                 <div className="mt-2 line-clamp-1 max-w-full text-xs font-semibold sm:text-sm">
                   {l.displayName}
                 </div>
                 {l.isYou && <Badge className="mt-1 h-4 px-1.5 text-[9px]">You</Badge>}
-                <div className="mt-2 font-mono text-xl font-bold leading-none tabular-nums sm:text-2xl">{l.attempts.toLocaleString('en-IN')}</div>
+                <div className="mt-1 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Lv {lvl.level} · {lvl.title}</div>
+                <div className="mt-1.5 font-mono text-xl font-bold leading-none tabular-nums sm:text-2xl">{l.attempts.toLocaleString('en-IN')}</div>
                 <div className="text-[10px] text-muted-foreground">attempts</div>
                 <div className="mt-2 flex items-center gap-1.5 text-[10px] text-muted-foreground">
                   <span className="flex items-center gap-0.5"><Target className="h-3 w-3" />{l.accuracy}%</span>
@@ -239,16 +254,29 @@ export function LeaderboardView({ user, onRequireAuth }: { user: SessionUser | n
               )}
             >
               <span className="w-7 shrink-0 text-center text-sm font-semibold text-muted-foreground">{l.rank}</span>
-              <span className={cn(
-                'flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[11px] font-bold',
-                l.isYou ? 'bg-primary/20 text-primary' : 'bg-muted text-muted-foreground'
-              )}>
-                {initials(l.displayName)}
-              </span>
+              {(() => {
+                const lvl = computeLevel({ totalAttempts: l.attempts, correct: Math.round(l.attempts * l.accuracy / 100) })
+                const comp = waifuUnlocksFor(lvl.level)
+                const wf = comp.length ? comp[comp.length - 1] : null
+                return wf ? (
+                  <span className="relative flex h-8 w-8 shrink-0 items-center justify-center" title={`${wf.name} · level ${lvl.level}`}>
+                    {/* eslint-disable-next-line @next/next/no-img-element -- static public asset */}
+                    <img src={wf.avatar} alt="" className="h-8 w-8 rounded-full object-cover" style={{ boxShadow: '0 0 0 2px color-mix(in srgb, var(--primary) 40%, transparent)' }} />
+                  </span>
+                ) : (
+                  <span className={cn(
+                    'flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[11px] font-bold',
+                    l.isYou ? 'bg-primary/20 text-primary' : 'bg-muted text-muted-foreground'
+                  )}>
+                    {initials(l.displayName)}
+                  </span>
+                )
+              })()}
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-1.5 text-sm font-medium">
                   <span className="truncate">{l.displayName}</span>
                   {l.isYou && <Badge className="h-4 px-1.5 text-[9px]">You</Badge>}
+                  <span className="ml-auto shrink-0 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Lv {computeLevel({ totalAttempts: l.attempts, correct: Math.round(l.attempts * l.accuracy / 100) }).level}</span>
                 </div>
                 <div className="mt-1 h-1.5 w-full max-w-[180px] overflow-hidden rounded-full bg-muted">
                   <div className={cn('h-full rounded-full', accuracyBarClass(l.accuracy))} style={{ width: `${l.accuracy}%` }} />

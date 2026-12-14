@@ -2,7 +2,7 @@
 
 // JEE NEXUS — home view (dashboard: hero, stats, daily challenge, subjects,
 // continue-practicing launcher, PYQ spotlight)
-import { useEffect, useState, useSyncExternalStore } from 'react'
+import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import { animate, motion, useReducedMotion } from 'framer-motion'
 import type { Variants } from 'framer-motion'
 import {
@@ -16,6 +16,8 @@ import { Badge } from '@/components/ui/badge'
 import { Skeleton } from '@/components/ui/skeleton'
 import type { SessionUser, SubjectKey, PublicQuestion, QuestionSolution } from '@/lib/types'
 import { useApi, navigate, SUBJECT_COLORS } from '@/lib/client'
+import { loadCompanionPrefs, resolveCompanion, pickQuote, RARITY_META } from '@/lib/waifu'
+import { computeLevel } from '@/components/nexus/level'
 import { cn } from '@/lib/utils'
 
 interface TaxonomySubject { key: SubjectKey; name: string; icon: string; questionCount: number; chapters: { questionCount: number }[] }
@@ -51,6 +53,42 @@ interface StatsData {
 }
 
 const SUBJECT_ICONS: Record<string, LucideIcon> = { Atom, FlaskConical, Sigma }
+
+// ---------- 8.0 companion hero ----------
+/** Waifu portrait anchored in the hero band, with a greeting speech chip.
+ *  Unlocked companions only; hidden entirely below level 2 (honest gates). */
+function CompanionHero({ level }: { level: number }) {
+  const [prefs, setPrefs] = useState<{ active: string } | null>(null)
+  useEffect(() => { setPrefs(loadCompanionPrefs()) }, [])
+  const waifu = useMemo(
+    () => (prefs ? resolveCompanion(level, prefs) : null),
+    [level, prefs]
+  )
+  if (!waifu) return null
+  const meta = RARITY_META[waifu.rarity]
+  return (
+    <div className="pointer-events-none absolute bottom-0 right-0 z-[5] hidden select-none sm:block" aria-hidden="true">
+      <div className="relative">
+        {/* eslint-disable-next-line @next/next/no-img-element -- static public asset */}
+        <img
+          src={waifu.gif ?? waifu.images[0]}
+          alt=""
+          className="h-64 w-52 object-contain object-bottom opacity-90 drop-shadow-2xl md:h-80 md:w-64"
+          style={{ filter: 'saturate(1.05)' }}
+        />
+        <span
+          className="absolute -left-8 bottom-6 max-w-[12rem] rounded-xl border border-border/70 bg-card/90 px-3 py-2 text-[11px] leading-snug text-card-foreground shadow-[var(--shadow-pop)] backdrop-blur"
+          style={{ boxShadow: `0 0 0 1px color-mix(in srgb, ${meta.ring} 30%, transparent)` }}
+        >
+          <span className="bubble-pop block">{pickQuote(waifu, 'greet')}</span>
+        </span>
+        <span className="absolute right-2 top-2 rounded-full bg-black/45 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white/85 backdrop-blur">
+          {meta.sigil} Lv {waifu.level}+
+        </span>
+      </div>
+    </div>
+  )
+}
 
 // ---------- motion vocabulary ----------
 const EASE: [number, number, number, number] = [0.2, 0.8, 0.2, 1]
@@ -155,6 +193,8 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
         <div className="nexus-orb nexus-orb-1" aria-hidden="true" />
         <div className="nexus-orb nexus-orb-2" aria-hidden="true" />
         <div className="nexus-orb nexus-orb-3" aria-hidden="true" />
+        {/* 8.0 — companion presence in the hero */}
+        <CompanionHero level={st ? computeLevel({ totalAttempts: st.totalAttempts, correct: st.correct }).level : 1} />
         <div className="relative">
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-primary">
             {greeting}{firstName ? `, ${firstName}` : ', aspirant'}

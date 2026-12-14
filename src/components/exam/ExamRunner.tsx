@@ -14,6 +14,7 @@ import { Label } from '@/components/ui/label'
 import { MathText } from '@/components/MathText'
 import type { SubjectKey } from '@/lib/types'
 import { api, SUBJECT_COLORS } from '@/lib/client'
+import { dispatchCompanionEvent } from '@/components/nexus/Companion'
 import { toast } from '@/hooks/use-toast'
 import { cn } from '@/lib/utils'
 
@@ -78,6 +79,11 @@ export function ExamRunner({ data, onFinish }: { data: StartResponse; onFinish: 
   const [submitOpen, setSubmitOpen] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const submittedRef = useRef(false)
+
+  // 8.0: companion "proctors" the mock — one line when the runner opens
+  useEffect(() => {
+    dispatchCompanionEvent({ kind: 'mock-intro' })
+  }, [])
   const questionStartRef = useRef(Date.now())
 
   const currentIndex = questions.findIndex((q) => q.examQuestionId === currentId)

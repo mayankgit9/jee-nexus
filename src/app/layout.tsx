@@ -32,7 +32,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#f8f9f4" },
-    { media: "(prefers-color-scheme: dark)", color: "#161b22" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b0a14" },
   ],
 };
 
@@ -42,7 +42,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="light" suppressHydrationWarning>
+    // 8.0 "Neo-Akatsuki Dojo" is dark-first — the app shell toggles .light
+    // only when the student switches themes.
+    <html lang="en" className="dark" suppressHydrationWarning>
       <body
         className={"antialiased bg-background text-foreground"}
       >

@@ -2,6 +2,7 @@
 
 // JEE NEXUS — mock test hub: exam list, custom test builder (Part F), attempt history
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
+import { motion } from 'framer-motion'
 import { ClipboardList, AlertTriangle, Plus, History, RotateCcw, Save, Trash2, Upload, Library, Loader2, Target } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
@@ -398,6 +399,25 @@ function ExamListView({ list, history, loggedIn, onStart, onOpenResult, onRequir
   const hasDefault = exams.some((e) => e.kind === 'full_length')
   const allSubjects = ctSubjects.length === 0 || ctSubjects.length === SUBJECT_CHIPS.length
 
+  // 8.0 — the NTA Test Series: 15 seeded mocks with a rising difficulty
+  // ladder (mock 1 easy … mock 15 brutal). Detected by title prefix so the
+  // seeded exam rows stay the single source of truth.
+  const seriesExams = exams
+    .filter((e) => e.title.startsWith('NTA Test Series · Mock '))
+    .sort((a, b) => {
+      const n = (x: string) => Number(x.match(/Mock (\d+)/)?.[1] ?? 0)
+      return n(a.title) - n(b.title)
+    })
+  const seriesTier = (title: string): { label: string; chip: string } => {
+    const n = Number(title.match(/Mock (\d+)/)?.[1] ?? 0)
+    if (n <= 2) return { label: 'Easy', chip: 'border-emerald-500/40 bg-emerald-500/10 text-emerald-600 dark:text-emerald-300' }
+    if (n <= 5) return { label: 'Medium', chip: 'border-amber-500/40 bg-amber-500/10 text-amber-600 dark:text-amber-300' }
+    if (n <= 9) return { label: 'Tough', chip: 'border-orange-500/40 bg-orange-500/10 text-orange-600 dark:text-orange-300' }
+    if (n <= 12) return { label: 'Harder', chip: 'border-rose-500/40 bg-rose-500/10 text-rose-600 dark:text-rose-300' }
+    return { label: 'Brutal', chip: 'border-[var(--subj-chemistry)]/50 bg-[var(--subj-chemistry)]/15 text-[var(--subj-chemistry)]' }
+  }
+  const otherExams = exams.filter((e) => !e.title.startsWith('NTA Test Series · Mock '))
+
   /** Materialise an original paper as an Exam, then start it through the normal flow. */
   const takePaper = async (paper: PyqPaper, mode: 'simulated' | 'full') => {
     if (!loggedIn) { onRequireAuth(); return }
@@ -571,6 +591,59 @@ function ExamListView({ list, history, loggedIn, onStart, onOpenResult, onRequir
 
       {list.data && (
         <div className="space-y-3">
+          {/* 8.0 — NTA Test Series: the 15-mock difficulty ladder */}
+          {seriesExams.length > 0 && (
+            <div className="relative overflow-hidden rounded-2xl border border-border/70 bg-card/60 p-5 backdrop-blur">
+              <div className="nexus-orb nexus-orb-2" aria-hidden />
+              <div className="relative z-10">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <h2 className="flex items-center gap-2 font-display text-xl font-bold">
+                      <ClipboardList className="h-5 w-5 text-primary" /> NTA Test Series
+                    </h2>
+                    <p className="mt-1 max-w-xl text-xs leading-relaxed text-muted-foreground">
+                      Fifteen full-length mocks · 75 questions · 180 minutes · +4/−1 — with full
+                      solutions after every attempt. The paper level climbs every step: warm-up
+                      to rank-decider.
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider">
+                    <span className="rounded-full border border-emerald-500/40 bg-emerald-500/10 px-2 py-1 text-emerald-600 dark:text-emerald-300">1–2 Easy</span>
+                    <span className="rounded-full border border-amber-500/40 bg-amber-500/10 px-2 py-1 text-amber-600 dark:text-amber-300">3–5 Medium</span>
+                    <span className="rounded-full border border-orange-500/40 bg-orange-500/10 px-2 py-1 text-orange-600 dark:text-orange-300">6–9 Tough</span>
+                    <span className="rounded-full border border-rose-500/40 bg-rose-500/10 px-2 py-1 text-rose-600 dark:text-rose-300">10–12 Harder</span>
+                    <span className="rounded-full border border-[var(--subj-chemistry)]/50 bg-[var(--subj-chemistry)]/15 px-2 py-1 text-[var(--subj-chemistry)]">13–15 Brutal</span>
+                  </div>
+                </div>
+                <div className="mt-4 grid gap-2.5 sm:grid-cols-2 xl:grid-cols-3">
+                  {seriesExams.map((e, i) => {
+                    const tier = seriesTier(e.title)
+                    const name = e.title.split('— ')[1] ?? e.title
+                    return (
+                      <motion.div
+                        key={e.id}
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: Math.min(i * 0.03, 0.35), duration: 0.3, ease: [0.2, 0.8, 0.2, 1] }}
+                        className="waifu-shine group relative flex flex-col justify-between rounded-xl border border-border/60 bg-card p-3.5 transition-colors hover:border-primary/45"
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-mono text-xs font-bold text-muted-foreground">MOCK {String(i + 1).padStart(2, '0')}</span>
+                          <span className={`rounded-full border px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider ${tier.chip}`}>{tier.label}</span>
+                        </div>
+                        <div className="mt-1.5 font-display text-base font-semibold leading-tight">{name}</div>
+                        <div className="mt-1 text-[11px] text-muted-foreground">75 Q · 180 min · solutions included</div>
+                        <Button size="sm" className="mt-2.5 w-full gap-1.5" onClick={() => onStart(e.id)}>
+                          <RotateCcw className="h-3.5 w-3.5" /> {e.attemptCount > 0 ? 'Re-attempt' : 'Start mock'}
+                        </Button>
+                      </motion.div>
+                    )
+                  })}
+                </div>
+              </div>
+            </div>
+          )}
+
           {!hasDefault && (
             <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-dashed border-border p-4">
               <p className="min-w-0 flex-1 text-sm text-muted-foreground">
@@ -581,7 +654,7 @@ function ExamListView({ list, history, loggedIn, onStart, onOpenResult, onRequir
               </Button>
             </div>
           )}
-          {exams.map((e) => (
+          {otherExams.map((e) => (
             <Card key={e.id} className="transition-colors hover:border-primary/40">
               <CardContent className="flex flex-wrap items-center justify-between gap-4 p-5">
                 <div className="min-w-0">

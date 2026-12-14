@@ -18,6 +18,7 @@ import { MathText } from '@/components/MathText'
 import { SolutionView } from '@/components/QuestionCard'
 import type { QuestionSolution } from '@/lib/types'
 import { SUBJECT_COLORS, api, formatDuration } from '@/lib/client'
+import { dispatchCompanionEvent } from '@/components/nexus/Companion'
 import { cn } from '@/lib/utils'
 
 const OPTION_LABELS = ['A', 'B', 'C', 'D', 'E', 'F']
@@ -103,6 +104,13 @@ export function ResultScreen({ data, onBack }: { data: ResultView; onBack: () =>
         : filter === 'unattempted' ? r.yourAnswer.isCorrect === null
           : r.yourAnswer.isCorrect === true
   )
+
+  // 8.0: companion reacts to the mock result (dock speech bubble)
+  useEffect(() => {
+    const pct = (a.maxMarks ?? 0) > 0 ? (a.totalMarks ?? 0) / (a.maxMarks ?? 1) : 0
+    dispatchCompanionEvent({ kind: 'result', good: pct >= 0.5 })
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once per result screen
+  }, [])
 
   return (
     <div className="mx-auto max-w-4xl">
