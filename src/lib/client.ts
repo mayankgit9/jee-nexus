@@ -77,7 +77,21 @@ export function useApi<T>(path: string | null, deps: unknown[] = []) {
       }
       setLoading(true)
       setError(null)
-      api<T>(path)
+      // 2026-12-14 bug hunt: the live worker flaps (503/500 resource
+      // exhaustion) — a single transient failure used to leave stats null and
+      // silently blank the whole companion/level layer until manual reload.
+      // Retry transient 5xx with backoff; auth failures fail fast.
+      const attempt = (n: number): Promise<T> =>
+        api<T>(path).catch((e) => {
+          const transient = /Request failed \((?:5\d\d)\)/.test(e.message ?? '')
+          if (transient && n < 2 && alive) {
+            return new Promise<T>((res, rej) => {
+              setTimeout(() => attempt(n + 1).then(res, rej), 700 * (n + 1))
+            })
+          }
+          throw e
+        })
+      attempt(0)
         .then((d) => alive && setData(d))
         .catch((e) => alive && setError(e.message))
         .finally(() => alive && setLoading(false))

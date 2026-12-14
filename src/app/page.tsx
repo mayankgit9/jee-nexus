@@ -144,9 +144,29 @@ export default function App() {
   useEffect(() => {
     api_me()
     async function api_me() {
+      // 2026-12-14 bug hunt: /api/auth/me can hit transient 503/500 when the
+      // worker flaps; without retries the app booted signed-out (ASPIRANT)
+      // for an authenticated user. Retry transient failures up to 3 times.
+      async function attempt(n: number): Promise<{ user: SessionUser | null } | null> {
+        try {
+          const res = await fetch('/api/auth/me')
+          if (res.ok) return (await res.json()) as { user: SessionUser | null }
+          if (res.status >= 500 && n < 3) {
+            await new Promise((r) => setTimeout(r, 600 * (n + 1)))
+            return attempt(n + 1)
+          }
+          return null
+        } catch {
+          if (n < 3) {
+            await new Promise((r) => setTimeout(r, 600 * (n + 1)))
+            return attempt(n + 1)
+          }
+          return null
+        }
+      }
       try {
-        const r = await (await fetch('/api/auth/me')).json()
-        setUser(r.user ?? null)
+        const r = await attempt(0)
+        setUser(r?.user ?? null)
       } catch {
         setUser(null)
       } finally {

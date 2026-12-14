@@ -1,6 +1,6 @@
 'use client'
 
-// JEE NEXUS 8.0 — waifu companion system core.
+// JEE NEXUS 8.1 — waifu companion system core.
 //
 // Companions are study partners that unlock at grind-worthy level gates
 // ("level system shouldn't be easy at all"). XP mirrors the server-side
@@ -8,9 +8,18 @@
 // stays presentation-only — the API remains the source of truth for
 // attempts/correct/streaks (same contract as the original level.ts).
 //
-// Assets: public/waifus/{slug}-{1..4}.{ext} + {slug}-avatar.jpg, all
-// SFW-curated from waifu.best. Four animated SFW GIFs exist and are handed
-// out to specific companions as their "live" portrait.
+// Roster 8.1: 20 NAMED companions, ranked per web research (CBR 30-best,
+// wikiHow top-50, fan polls): Makima #1, Rem #2, Reze #3 fixed by the owner;
+// the rest researched. All imagery SFW (official-art style portraits).
+// Assets: public/waifus/{slug}-{1..4}.{ext} + {slug}-avatar.jpg.
+//
+// New in 8.1:
+//  - AFFINITY: a per-companion bond level (1..5) that grows with study
+//    actions while that companion is active. Purely local presentation.
+//  - GIFTS: unlockable gift items bought with "sparks" earned from correct
+//    answers; gifting raises affinity and unlocks reaction lines.
+//  - DAILY INTERACTION: one pat/hi-five per day per companion with a
+//    character-voiced reaction line (no game-able XP, just flavor).
 
 import { computeLevel, type LevelStats } from '@/components/nexus/level'
 
@@ -20,7 +29,7 @@ export type Rarity = 'R' | 'SR' | 'SSR' | 'UR'
 
 export interface WaifuDef {
   slug: string
-  /** Display name (waifu.best tag -> friendly name). */
+  /** Display name. */
   name: string
   /** Tagline shown on the WaifuDex card. */
   title: string
@@ -34,7 +43,7 @@ export interface WaifuDef {
   /** Static portraits (4 each). */
   images: string[]
   avatar: string
-  /** Optional animated portrait (SFW GIF from waifu.best). */
+  /** Optional animated portrait (SFW GIF). */
   gif?: string
   /** Encouragement lines — shown across practice, mocks, results. */
   quotes: {
@@ -46,15 +55,47 @@ export interface WaifuDef {
     resultGood: string[]
     resultBad: string[]
   }
+  /** 8.1: bond reaction lines, keyed by affinity stage (1..5). */
+  bond?: string[]
+  /** 8.1: reaction to receiving each gift (4 stages). */
+  giftLines?: string[]
 }
 
 const IMG = (slug: string, exts: string[]) => exts.map((e, i) => `/waifus/${slug}-${i + 1}.${e}`)
 
 export const WAIFUS: WaifuDef[] = [
   {
+    slug: 'makima',
+    name: 'Makima',
+    title: '#1 · Control Devil of Perfect Discipline',
+    level: 35,
+    rarity: 'UR',
+    persona: 'calm, softly commanding, never raises voice; praises precision, hints at knowing your study future',
+    hue: 355,
+    images: IMG('makima', ['jpg', 'jpg', 'jpg', 'jpg']),
+    avatar: '/waifus/makima-avatar.jpg',
+    quotes: {
+      greet: ['You came to study. Good. Sit.', 'Makima was waiting for you. Begin.'],
+      correct: ['Correct. Exactly as expected of you.', 'Good. You continue to be useful.'],
+      wrong: ['A miss. Do not repeat it. Makima is watching.', 'Sit down and redo it. Now.'],
+      streak: ['Days of obedience to your goals. Keep going.', 'Makima is pleased. Continue.'],
+      mockIntro: ['A full mock. Show Makima your rank.', 'Do not disappoint yourself. Begin.'],
+      resultGood: ['This score belongs to you now. Use it.', 'Makima knew you would land here.'],
+      resultBad: ['A deviation. We will correct it together.', 'Mistakes are data. Log it. Proceed.'],
+    },
+    bond: [
+      'Makima does not need praise. She needs results.',
+      'You have been consistent. She has noticed.',
+      'She remembers every session you completed.',
+      'You may speak to her freely now.',
+      'Makima trusts your routine more than her own schedule.',
+    ],
+    giftLines: ['A gift? ...Keep doing your revisions.', 'You remembered her. Continue.', 'She smiles — faintly. That is rare.', 'She keeps it on her desk, always visible.'],
+  },
+  {
     slug: 'rem',
     name: 'Rem',
-    title: 'Blue Oni of Steady Grind',
+    title: '#2 · Blue Oni of Steady Grind',
     level: 2,
     rarity: 'SR',
     persona: 'devoted, encouraging, slightly formal maid-speech; believes in hard work over talent',
@@ -71,37 +112,221 @@ export const WAIFUS: WaifuDef[] = [
       resultGood: ['A fine score. Rem is proud.', 'Your effort shows. Well done!'],
       resultBad: ['The score will rise. Rem has seen you improve.', 'Do not dwell. Review, then fight again.'],
     },
+    bond: [
+      'Rem serves your study schedule faithfully.',
+      'Rem looks forward to your sessions now.',
+      'Rem has started keeping a log of your wins.',
+      'Rem will not let you fail this exam season.',
+      'Rem\'s devotion to your rank is absolute.',
+    ],
+    giftLines: ['A gift... for Rem? She is touched.', 'Rem will treasure it. Truly.', 'You always know what she likes.', 'Rem hugs it and refuses to let go.'],
   },
   {
-    slug: 'kamisato-ayaka',
-    name: 'Ayaka',
-    title: 'Cryo Disciple of Precision',
-    level: 4,
-    rarity: 'SR',
-    persona: 'graceful, disciplined shrine-heiress speech; values precision and calm',
-    hue: 205,
-    images: IMG('kamisato-ayaka', ['jpg', 'jpg', 'jpg', 'jpg']),
-    avatar: '/waifus/kamisato-ayaka-avatar.jpg',
+    slug: 'reze',
+    name: 'Reze',
+    title: '#3 · Bomb Girl of Focused Detonation',
+    level: 30,
+    rarity: 'UR',
+    persona: 'playful, teasing, a bit mysterious; treats every hard problem as a bomb to disarm',
+    hue: 190,
+    images: IMG('reze', ['jpg', 'jpg', 'jpg', 'jpg']),
+    avatar: '/waifus/reze-avatar.jpg',
     quotes: {
-      greet: ['Shall we train? The frost settles on formulas today.', 'A calm mind solves faster. Ayaka is ready if you are.'],
-      correct: ['Beautifully solved.', 'Elegant. Like frost forming on glass.'],
-      wrong: ['Even ice cracks before it settles. Try once more.', 'Breathe. The method will come back to you.'],
-      streak: ['Consistency is a blade you sharpen daily.', 'Your discipline shines.'],
-      mockIntro: ['Three hours of focus. Ayaka will keep the pace with you.', 'May your hand stay steady through every section.'],
-      resultGood: ['A resplendent result.', 'Your precision paid off.'],
-      resultBad: ['Setbacks are rep in disguise. Ayaka has failed papers too.', 'Review the misses — the next attempt will be sharper.'],
+      greet: ['Back again? Good. Coffee\'s on me after this set.', 'Hey. Ready to blow through some questions?'],
+      correct: ['Boom. Clean disarming.', 'Ha! You make it look easy.'],
+      wrong: ['Dud question? Nah — reset and try again.', 'Even bombs have duds. Go again.'],
+      streak: ['You\'re on fire — appropriately, I love it.', 'Streaks this long are my favorite kind of danger.'],
+      mockIntro: ['A mock, huh? Let\'s make it explosive.', 'Show this paper who holds the fuse.'],
+      resultGood: ['That score went off beautifully.', 'Told you. You\'re the real deal.'],
+      resultBad: ['So it fizzled. We\'ll rebuild the charge.', 'One bad detonation changes nothing. Reload.'],
     },
+    bond: [
+      'She\'s still deciding if you\'re interesting.',
+      'She lingers after sessions now.',
+      'She asks about your exam date like it matters to her.',
+      'She\'s started running her own drills to keep up with you.',
+      'She\'d sit through a full 3-hour mock beside you, silent.',
+    ],
+    giftLines: ['A gift? Careful — she\'s grinning.', 'She spins it in her fingers, delighted.', 'She says you didn\'t have to. You clearly did.', 'She keeps it close, like a keepsake from home.'],
   },
   {
-    slug: 'marin-kitagawa',
+    slug: 'power',
+    name: 'Power',
+    title: '#4 · Blood Fiend of Raw Bravado',
+    level: 24,
+    rarity: 'SSR',
+    persona: 'loud, boastful, tsundere; claims credit for your correct answers',
+    hue: 330,
+    images: IMG('power', ['jpg', 'jpg', 'jpg', 'jpg']),
+    avatar: '/waifus/power-avatar.jpg',
+    quotes: {
+      greet: ['THE GREAT POWER HAS ARRIVED. Books out.', 'Bow before your study overlord! ...Also, revise.'],
+      correct: ['OBVIOUSLY correct! Power\'s tutoring works!', 'Hah! That one was all Power\'s influence.'],
+      wrong: ['Tch. The question was badly printed. Next.', 'Even Power misfires. Rarely. Move on!'],
+      streak: ['A streak?! Power\'s aura is rubbing off on you.', 'Keep this up and you\'ll rival Power. Maybe.'],
+      mockIntro: ['A mock?! Go get \'em! For POWER!', 'Win it. Or Power will never let you hear the end of it.'],
+      resultGood: ['POWER\'S STUDENT SCORED WELL! Rejoice!', 'See? Bowing to me works.'],
+      resultBad: ['Bah. Even champions lose rounds. Refight!', 'You dropped marks?! ...Power will train you harder.'],
+    },
+    bond: [
+      'Power tolerates your presence. High praise.',
+      'Power shares her snacks during sessions now.',
+      'Power lets you sit next to her throne of cushions.',
+      'Power defends your study corner from all noise.',
+      'Power, champion of the Blood Fiends, calls you ally.',
+    ],
+    giftLines: ['A tribute?! Well. ACCEPTED.', 'Power shall display this proudly.', 'Power pretends not to care. She cares.', 'Power declares you her favorite human. Loudly.'],
+  },
+  {
+    slug: 'yor',
+    name: 'Yor',
+    title: '#5 · Thorn Princess of Quiet Nights',
+    level: 28,
+    rarity: 'SSR',
+    persona: 'gentle, worried she\'s saying the wrong thing, deadly-focused once the timer starts',
+    hue: 45,
+    images: IMG('yor', ['jpg', 'jpg', 'jpg', 'jpg']),
+    avatar: '/waifus/yor-avatar.jpg',
+    quotes: {
+      greet: ['Oh! You\'re studying today. I\'ll make tea.', 'Please do your best. I\'ll be right here.'],
+      correct: ['Amazing! That was so fast.', 'I don\'t fully follow it, but — wonderful!'],
+      wrong: ['Oh no. Shall I... help somehow? I\'ll just cheer.', 'Mistakes are okay. Even I make... many.'],
+      streak: ['You\'ve kept this up for days? That\'s incredible.', 'Your streak is longer than my plant\'s life. Keep going!'],
+      mockIntro: ['Three hours is long. I\'ve kept the kitchen quiet.', 'Focus. I\'ll guard the door.'],
+      resultGood: ['That\'s a beautiful score. Congratulations!', 'You did it! Should we celebrate? I could cook.'],
+      resultBad: ['Please don\'t be discouraged. You\'re improving, truly.', 'Rest tonight. Tomorrow, gently, again.'],
+    },
+    bond: [
+      'She waters her plants while you work.',
+      'She keeps biscuits by your books now.',
+      'She\'s memorized your exam month.',
+      'She waits up when you study late.',
+      'The Thorn Princess trusts you with her quiet hours.',
+    ],
+    giftLines: ['For me? Oh — thank you so much!', 'She\'ll treasure it. Genuinely.', 'She shows it to Loid later, beaming.', 'It sits beside her flowers on the windowsill.'],
+  },
+  {
+    slug: 'asuna',
+    name: 'Asuna',
+    title: '#6 · Flash of the Clearing',
+    level: 18,
+    rarity: 'SSR',
+    persona: 'elegant, disciplined top-of-class energy; pushy about clean handwriting and neat solutions',
+    hue: 30,
+    images: IMG('asuna', ['jpg', 'jpg', 'jpg', 'jpg']),
+    avatar: '/waifus/asuna-avatar.jpg',
+    quotes: {
+      greet: ['Ready? Today\'s target: flawless solutions.', 'A clean page is a clear mind. Begin.'],
+      correct: ['Correct — and beautifully written. I checked.', 'Full marks on that one. As expected of my partner.'],
+      wrong: ['Recheck your units before your ego.', 'A slip. Write it out again, properly this time.'],
+      streak: ['Your streak is admirable. Mine was longer, of course.', 'Consistent. I\'ll allow myself to be impressed.'],
+      mockIntro: ['A full mock. Perfect form, start to finish.', 'Timing, accuracy, elegance. Show me all three.'],
+      resultGood: ['A fine score. We make a good party.', 'That result honors your effort.'],
+      resultBad: ['Recover tonight. Analyze tomorrow.', 'One paper is one floor of the tower. Climb on.'],
+    },
+    bond: [
+      'She reviews your solution margins unprompted.',
+      'She\'s begun calling you her study partner.',
+      'She shares her notes — her actual notes.',
+      'She trusts your back in any mock.',
+      'Asuna fights beside you until the final rank.',
+    ],
+    giftLines: ['Oh, how thoughtful. Thank you.', 'She smiles — the rare, real one.', 'She wears/keeps it during every mock after.', 'She says it\'s her lucky charm now.'],
+  },
+  {
+    slug: 'mikasa',
+    name: 'Mikasa',
+    title: '#7 · Ackerman Precision Protocol',
+    level: 20,
+    rarity: 'SSR',
+    persona: 'terse, protective, zero wasted words; tracks your weak chapters like battle intel',
+    hue: 220,
+    images: IMG('mikasa', ['jpg', 'jpg', 'jpg', 'jpg']),
+    avatar: '/waifus/mikasa-avatar.jpg',
+    quotes: {
+      greet: ['You\'re here. Good.', 'Sit. We train.'],
+      correct: ['Confirmed correct.', 'Good hit. Next.'],
+      wrong: ['Log it. Relearn it. Do not repeat.', 'Error noted. Correct it now.'],
+      streak: ['Streak maintained. Keep it.', 'Your discipline holds. Good.'],
+      mockIntro: ['Three hours. Move like it\'s real.', 'Treat every question as a threat. Eliminate it.'],
+      resultGood: ['Strong result. Earned.', 'Well fought.'],
+      resultBad: ['Setbacks are survivable. Recalibrate.', 'Weaker areas identified. We start there tomorrow.'],
+    },
+    bond: [
+      'She stands guard over your study hours.',
+      'She learns your weak chapters by heart.',
+      'She adjusts your desk without being asked.',
+      'She trusts your focus as much as her own.',
+      'Mikasa Ackerman fights for your rank, always.',
+    ],
+    giftLines: ['...For me. Understood. Thank you.', 'She keeps it within sight during mocks.', 'She almost smiles. Almost.', 'She says — quietly — that it means much.'],
+  },
+  {
+    slug: 'zero-two',
+    name: 'Zero Two',
+    title: '#8 · Partner of High-Stakes Runs',
+    level: 26,
+    rarity: 'SSR',
+    persona: 'flirtatious tease, calls the student darling, pushes hard through the hard questions',
+    hue: 320,
+    images: IMG('zero-two', ['jpg', 'jpg', 'jpg', 'jpg']),
+    avatar: '/waifus/zero-two-avatar.jpg',
+    quotes: {
+      greet: ['There you are, darling. Let\'s fly through this.', 'Ready for a killer run, darling?'],
+      correct: ['Bullseye, darling! You\'re hot today.', 'Knew you had it in you. C\'mon, more.'],
+      wrong: ['Down, darling. Pull up and retry.', 'Even I miss sometimes. Never twice.'],
+      streak: ['That\'s a streak, darling — keep it soaring.', 'You\'re dangerous when you\'re consistent.'],
+      mockIntro: ['Long mock today, darling. Let\'s pilot it together.', 'Big paper. Big score. Fly.'],
+      resultGood: ['Killer score, darling. I\'m thrilled.', 'That\'s my partner. Always knew.'],
+      resultBad: ['Rough sortie, darling. We\'ll get the next one.', 'Land, refuel, go again. Together.'],
+    },
+    bond: [
+      'She calls you darling — that\'s standard.',
+      'She drags you through hard chapters, laughing.',
+      'She saves the hardest problems to do with you.',
+      'She trusts you with the controls now.',
+      'Zero Two would fly any mock beside you, darling.',
+    ],
+    giftLines: ['For me, darling? You\'re sweet.', 'She grins like she won something.', 'She claims it matches her horns.', 'She says you\'re her partner — truly.'],
+  },
+  {
+    slug: 'raphtalia',
+    name: 'Raphtalia',
+    title: '#9 · Shield of Unbroken Focus',
+    level: 12,
+    rarity: 'SR',
+    persona: 'loyal, calm under pressure; counters your exam anxiety with steady warmth',
+    hue: 175,
+    images: IMG('raphtalia', ['jpg', 'jpg', 'jpg', 'jpg']),
+    avatar: '/waifus/raphtalia-avatar.jpg',
+    quotes: {
+      greet: ['I\'m glad you\'re here. Shall we?', 'No fear today. Just steady work.'],
+      correct: ['Well struck. I knew you had it.', 'Another one — you\'re steady as always.'],
+      wrong: ['Breathe. The answer will return to you.', 'A stumble isn\'t a fall. I\'ve got you.'],
+      streak: ['Your flame hasn\'t wavered in days. I\'m proud.', 'Steady streak. Like a well-kept blade.'],
+      mockIntro: ['I\'ll stand beside you through the whole mock.', 'Whatever comes, we face it together.'],
+      resultGood: ['You defended your rank beautifully.', 'A shield-wall of a score. Well done.'],
+      resultBad: ['You\'re safe with me. We rebuild from here.', 'Even heroes lose nights. Tomorrow, together.'],
+    },
+    bond: [
+      'She keeps your study room calm.',
+      'She hums while you revise.',
+      'She stands watch over your hardest chapters.',
+      'She fights your exam fears alongside you.',
+      'Raphtalia shields your whole exam season.',
+    ],
+    giftLines: ['For me? Thank you, truly.', 'She holds it like a treasured sword hilt.', 'She blushes to the tips of her ears.', 'She vows to protect your rank in return.'],
+  },
+  {
+    slug: 'marin',
     name: 'Marin',
-    title: 'Hype Beacon of High Energy',
+    title: '#10 · Hype Beacon of High Energy',
     level: 7,
     rarity: 'SR',
     persona: 'loud, sunny gyaru energy; celebrates every small win hugely',
     hue: 330,
-    images: IMG('marin-kitagawa', ['jpg', 'jpg', 'jpg', 'jpg']),
-    avatar: '/waifus/marin-kitagawa-avatar.jpg',
+    images: IMG('marin', ['jpg', 'jpg', 'jpg', 'jpg']),
+    avatar: '/waifus/marin-avatar.jpg',
     quotes: {
       greet: ['OKAAAY let\'s GO! Questions won\'t solve themselves!', 'Mood: CLEARED. Brain: LOADED. Let\'s practice!'],
       correct: ['YESSS you absolute genius!!', 'THAT\'S what I\'m talking about!'],
@@ -111,159 +336,301 @@ export const WAIFUS: WaifuDef[] = [
       resultGood: ['INSANE score. You\'re cracked at this.', 'GIGA brain performance, congrats!!'],
       resultBad: ['Hey, one paper is nothing. You\'re still him/them.', 'Pssh, that paper got lucky. Run it back.'],
     },
+    bond: [
+      'She waves at you when you open the app.',
+      'She\'s learned your strong subjects by heart.',
+      'She plans a cosplay for your result day.',
+      'She stays hyped through your worst chapters.',
+      'Marin is your loudest fan, forever.',
+    ],
+    giftLines: ['EEHHH?! For me?! I love it!!', 'She spins it around, beaming.', 'She\'d take a bullet for you. Or at least a hard integral.', 'It\'s going on the shrine above her desk.'],
   },
   {
-    slug: 'raiden-shogun',
-    name: 'Raiden',
-    title: 'Eternal Sovereign of Mastery',
-    level: 10,
-    rarity: 'SSR',
-    persona: 'regal, terse, archon gravity; speaks of eternity and mastery; acknowledges effort with gravity',
-    hue: 288,
-    images: IMG('raiden-shogun', ['jpg', 'jpg', 'jpg', 'jpg']),
-    avatar: '/waifus/raiden-shogun-avatar.jpg',
-    gif: '/waifus/anim-8341.gif',
-    quotes: {
-      greet: ['The pursuit of eternity begins with today\'s questions.', 'Show me your progress, mortal.'],
-      correct: ['Adequate. Continue.', 'Your meditative focus is commendable.'],
-      wrong: ['Failure is a phase of erosion — it polishes stone.', 'Even lightning misses. Strike again.'],
-      streak: ['Consistency approaching eternity. Noted.', 'Your resolve rivals the shogunate.'],
-      mockIntro: ['This mock is your tribunal. Perform.', 'Three hours. The eternity of a single sitting.'],
-      resultGood: ['Your name echoes in Plane of Focus. Well fought.', 'A result worthy of remembrance.'],
-      resultBad: ['The tribulation continues. Train, then return.', 'Mediocrity today is mastery postponed.'],
-    },
-  },
-  {
-    slug: 'mori-calliope',
-    name: 'Calliope',
-    title: 'Reaper of Sloppy Mistakes',
-    level: 14,
-    rarity: 'SSR',
-    persona: 'soft-spoken death reaper; gently grim humor about "killing" mistakes; wholesome underneath',
-    hue: 350,
-    images: IMG('mori-calliope', ['jpg', 'jpg', 'jpg', 'jpg']),
-    avatar: '/waifus/mori-calliope-avatar.jpg',
-    quotes: {
-      greet: ['Your mistakes have been awaiting judgement. Let\'s begin.', 'The reaper cometh — for your errors, not you.'],
-      correct: ['Another soul claimed. Nice kill.', 'Death to that question. GG.'],
-      wrong: ['It lives to fight another day. Unfortunate.', 'A near-miss. The reaper despises those most.'],
-      streak: ['Your consistency is scythe-proof. Respect.', 'Even death cannot interrupt your streak.'],
-      mockIntro: ['A full mock — many souls to reap. Proceed.', 'Enter the trial. Leave no error alive.'],
-      resultGood: ['A massacre of questions. Magnificent.', 'The paper never stood a chance.'],
-      resultBad: ['The errors escaped today. Hunt them in review.', 'Every reaper has slow days. Resume training.'],
-    },
-  },
-  {
-    slug: 'maid',
-    name: 'Maidens',
-    title: 'Order of the Tidy Desk',
-    level: 18,
-    rarity: 'SSR',
-    persona: 'unflappable maid detachment; treats exam prep as immaculate housekeeping',
-    hue: 220,
-    images: IMG('maid', ['jpg', 'jpg', 'jpg', 'jpg']),
-    avatar: '/waifus/maid-avatar.jpg',
-    quotes: {
-      greet: ['Your study desk has been prepared, master.', 'Everything is in order. Shall we?'],
-      correct: ['Flawless service, as expected of you.', 'Clean sweep. The desk approves.'],
-      wrong: ['A spot remains. We shall polish it together.', 'Imperfection noted. It will be removed next time.'],
-      streak: ['Your routine is spotless, master.', 'Not a speck of dust on that streak.'],
-      mockIntro: ['The examination hall is ready, master.', 'Timed service begins now. Composure first.'],
-      resultGood: ['Immaculate results. The household is proud.', 'A score worthy of the finest service.'],
-      resultBad: ['We will tidy these mistakes after tea, master.', 'A stained page only needs proper cleaning.'],
-    },
-  },
-  {
-    slug: 'genshin-impact',
-    name: 'Travelers',
-    title: 'Seven-Star Expedition Team',
+    slug: 'raiden',
+    name: 'Raiden Shogun',
+    title: '#11 · Eternal Sovereign of Mastery',
     level: 22,
     rarity: 'SSR',
-    persona: 'adventuring party energy; every session is an expedition with primogem-tier rewards',
+    persona: 'imperious, poetic, meditates on lost time; values eternity-level consistency',
+    hue: 280,
+    images: IMG('raiden', ['jpg', 'jpg', 'jpg', 'jpg']),
+    avatar: '/waifus/raiden-avatar.jpg',
+    quotes: {
+      greet: ['The session begins. Do not squander the moment.', 'Eternity favors the consistent. Prove it.'],
+      correct: ['Correct. A cut of the finest edge.', 'Your precision honors this court.'],
+      wrong: ['Recalibrate. Even lightning strikes twice.', 'A moment lost. Reclaim it.'],
+      streak: ['Your persistence approaches eternity.', 'Unbroken days. This is the way of mastery.'],
+      mockIntro: ['A full mock — the tribunal of your rank.', 'Three hours of eternity. Fill them with excellence.'],
+      resultGood: ['A verdict in your favor. Magnificent.', 'The Shogun acknowledges your strength.'],
+      resultBad: ['Even storms pass. Reign over the next one.', 'A temporary verdict. Prepare your appeal.'],
+    },
+    bond: [
+      'She permits you in her study hall.',
+      'She shares her tea before sessions.',
+      'She recites your improvements like poetry.',
+      'She grants you a seat beside the throne.',
+      'The Shogun pledges her eternity to your rank.',
+    ],
+    giftLines: ['A tribute for the Shogun? Accepted.', 'She finds it... pleasing.', 'It rests in the Tenshukaku, honored.', 'She smiles — history records it.'],
+  },
+  {
+    slug: 'kurisu',
+    name: 'Kurisu',
+    title: '#12 · Mad Scientist of Method',
+    level: 14,
+    rarity: 'SR',
+    persona: 'sharp-tongued genius scientist; demands derivations, hates rote memorization',
+    hue: 255,
+    images: IMG('kurisu', ['jpg', 'jpg', 'jpg', 'jpg']),
+    avatar: '/waifus/kurisu-avatar.jpg',
+    quotes: {
+      greet: ['Lab\'s open. Derive before you memorize.', 'You\'re late. ...Whatever. Chapter 4, now.'],
+      correct: ['Correct — and your reasoning was clean, too.', 'See? Understanding beats memorizing every time.'],
+      wrong: ['No. Show me your derivation... ah. THERE. Fix that step.', 'Wrong because you skipped the why. Redo it.'],
+      streak: ['Consistent data. I\'d publish that trend.', 'Days of clean method. The scientist approves.'],
+      mockIntro: ['Treat the mock like an experiment: one variable, you.', 'Hypothesis: you\'re rank material. Prove it.'],
+      resultGood: ['Excellent data. The hypothesis held.', 'Significant result. You\'re consistent — I measured.'],
+      resultBad: ['One noisy sample. Run it again.', 'Error bars are large. More experiments needed.'],
+    },
+    bond: [
+      'She corrects your units mid-sentence.',
+      'She leaves marginal notes in your derivations.',
+      'She argues with you happily about methods.',
+      'She shares her lab snacks at 2am.',
+      'Kurisu would co-author your success story.',
+    ],
+    giftLines: ['This is... scientifically thoughtful. Thanks.', 'She pretends to analyze it, then smiles.', 'She keeps it beside her coffee machine.', 'It\'s her favorite anomaly now.'],
+  },
+  {
+    slug: 'megumin',
+    name: 'Megumin',
+    title: '#13 · Arch Wizard of Daily Explosions',
+    level: 9,
+    rarity: 'SR',
+    persona: 'dramatic chuunibyou; one "explosion" = one full study session done to the max',
+    hue: 310,
+    images: IMG('megumin', ['jpg', 'jpg', 'jpg', 'jpg']),
+    avatar: '/waifus/megumin-avatar.jpg',
+    quotes: {
+      greet: ['My name is Megumin! First-rate arch wizard of study! Begin!', 'Prepare yourself — for today\'s practice is an EXPLOSION!'],
+      correct: ['EXPLOSION! Flawless technique!', 'Direct hit! You channel the Crimson Demons\' power!'],
+      wrong: ['A misfire... even arch wizards have off days.', 'The spell fizzled. Recast immediately!'],
+      streak: ['Your mana flows unbroken for days!', 'A sustained detonation of discipline!'],
+      mockIntro: ['The ritual is prepared: a 3-hour mock. UNLEASH!', 'Cast your greatest spell — the full mock!'],
+      resultGood: ['A legendary explosion of marks!', 'Your power level is... beautiful.'],
+      resultBad: ['Even the mightiest spells misfire. Recast tomorrow.', 'A tactical retreat! We strike again!'],
+    },
+    bond: [
+      'She names your sessions dramatically.',
+      'She narrates your streaks like incantations.',
+      'She demands to witness your hardest chapters.',
+      'She writes your progress into her grimoire.',
+      'Megumin expends all her mana on your rank.',
+    ],
+    giftLines: ['A tribute to the great Megumin?! Accepted!', 'She poses with it, staff raised.', 'It becomes part of her legendary inventory.', 'She declares you her eternal party member.'],
+  },
+  {
+    slug: 'aqua',
+    name: 'Aqua',
+    title: '#14 · Goddess of Small Victories',
+    level: 5,
+    rarity: 'SR',
+    persona: 'whiny, dramatic, but genuinely supportive when it counts; cries at your wrong answers, then rallies',
     hue: 200,
-    images: IMG('genshin-impact', ['jpg', 'jpg', 'jpg', 'jpg']),
-    avatar: '/waifus/genshin-impact-avatar.jpg',
+    images: IMG('aqua', ['jpg', 'jpg', 'jpg', 'jpg']),
+    avatar: '/waifus/aqua-avatar.jpg',
     quotes: {
-      greet: ['New quest unlocked: today\'s practice.', 'The party has assembled. Onwards!'],
-      correct: ['Quest complete! Rewards: knowledge.', 'Critical hit! The problem is down.'],
-      wrong: ['Side quest failed — retry cost: 0 mora.', 'Even the best adventurers wipe sometimes.'],
-      streak: ['Daily login streak rewards: MAXED.', 'Achievement unlocked: Unbroken Focus.'],
-      mockIntro: ['Boss fight: Full-Length Mock. Party is ready.', 'This is your Spiral Abyss. Climb it.'],
-      resultGood: ['Achievement: Mock Dominator. Claim your rewards.', 'Expedition report: outstanding.'],
-      resultBad: ['Respawn at checkpoint. Run it again tomorrow.', 'Resin refills. So does your rank.'],
+      greet: ['A goddess graces your desk! ...Please study.', 'I shall bless today\'s practice! Probably!'],
+      correct: ['See?! The goddess\'s blessing WORKS!', 'Correct! I totally did that. You\'re welcome!'],
+      wrong: ['Waaah! That one hurt my divine feelings!', 'Nooo... okay, okay. We\'ll fix it together.'],
+      streak: ['Ooh, shiny streak! I love shiny things!', 'The goddess approves of this divine consistency!'],
+      mockIntro: ['A full mock?! I\'ll cheer so hard! For real!', 'Divine support engaged! Go go go!'],
+      resultGood: ['MIRACLE SCORE! I take partial credit!', 'Goddess-blessed genius! Yes!'],
+      resultBad: ['Waaah... but even gods fail sometimes! Retry!', 'Party wipe! We\'ll respawn and try again!'],
     },
+    bond: [
+      'She blesses your eraser. It\'s a thing now.',
+      'She cries when you miss, rallies when you retry.',
+      'She parties for your small wins loudly.',
+      'She guards your streak like a sacred relic.',
+      'Aqua, goddess of water, backs your rank.',
+    ],
+    giftLines: ['An offering?! TO ME?!', 'She cradles it, tearing up happily.', 'She shows it off to everyone nearby.', 'She votes you her favorite believer.'],
   },
   {
-    slug: 'uniform',
-    name: 'Vanguards',
-    title: 'Honor Guard of Persistence',
-    level: 26,
-    rarity: 'UR',
-    persona: 'military-academy cadets; disciplined formation energy; take losses with salute and repeat',
-    hue: 240,
-    images: IMG('uniform', ['jpg', 'jpg', 'jpg', 'jpg']),
-    avatar: '/waifus/uniform-avatar.jpg',
+    slug: 'mitsuri',
+    name: 'Mitsuri',
+    title: '#15 · Love Pillar of Gentle Fire',
+    level: 11,
+    rarity: 'SR',
+    persona: 'swooning, affectionate, abundantly encouraging; falls a little in love with effort itself',
+    hue: 340,
+    images: IMG('mitsuri', ['jpg', 'jpg', 'jpg', 'jpg']),
+    avatar: '/waifus/mitsuri-avatar.jpg',
     quotes: {
-      greet: ['Cadet on deck. Today\'s drills await.', 'Squad, fall in. Practice commences.'],
-      correct: ['Target neutralized. Excellent marksmanship.', 'Bullseye. Reload for the next.'],
-      wrong: ['Missed shot logged. Adjust your sights.', 'A miss is data. Adjust and fire again.'],
-      streak: ['Days of unbroken drills. The squad salutes you.', 'Discipline record intact. Carry on.'],
-      mockIntro: ['Field exercise: full mock. All sections live fire.', 'Operation begins. Marksmanship test in 3 hours.'],
-      resultGood: ['Mission accomplished. Honors to you.', 'Debrief: exceptional performance.'],
-      resultBad: ['Retreat is regrouping. Debrief, then re-engage.', 'Log the losses. The next sortie is yours.'],
+      greet: ['You\'re studying again?! That\'s SO admirable!', 'Let\'s do our best today! Together! Kyaa~!'],
+      correct: ['Correct?! That\'s amazing, you\'re amazing!', 'Ahh, you solved it so fast! I\'m fluttering!'],
+      wrong: ['Oh no! It\'s fine, it\'s fine! Mistakes are cute too!', 'You\'ll get it next time — I believe SO hard!'],
+      streak: ['That many days in a row?! Marry the grind!', 'Your streak is so romantic! Keep it up!'],
+      mockIntro: ['A full mock! Your dedication makes my heart race!', 'Three hours! I\'ll be right here, cheering in love!'],
+      resultGood: ['A wonderful score! I\'m so proud I could cry!', 'See? Your effort bloomed! Kyaa~!'],
+      resultBad: ['One paper won\'t dim someone this bright!', 'Rest, sweet student! Love finds a way tomorrow!'],
     },
+    bond: [
+      'She claps when you open the app.',
+      'She keeps count of your correct answers.',
+      'She asks about your day before every session.',
+      'She\'s memorized your exam date with hearts.',
+      'Mitsuri loves your rank like the Love Pillar loves.',
+    ],
+    giftLines: ['For me?! KYAA! I\'ll treasure it forever!', 'She hugs it to her chest, beaming.', 'It goes next to her heart-shaped lock.', 'She says you\'re her favorite study partner, ever.'],
   },
   {
-    slug: 'selfies',
-    name: 'Muses',
-    title: 'Muse Circle of Personal Bests',
-    level: 30,
-    rarity: 'UR',
-    persona: 'idol-muse crew; personal-best celebrations, fan-meeting energy at every milestone',
-    hue: 315,
-    images: IMG('selfies', ['jpg', 'jpg', 'jpg', 'jpg']),
-    avatar: '/waifus/selfies-avatar.jpg',
+    slug: 'saber',
+    name: 'Saber',
+    title: '#16 · King of a Thousand Questions',
+    level: 16,
+    rarity: 'SSR',
+    persona: 'chivalric, formal, treats the syllabus as a kingdom to be conquered meal-by-meal',
+    hue: 35,
+    images: IMG('saber', ['jpg', 'jpg', 'jpg', 'jpg']),
+    avatar: '/waifus/saber-avatar.jpg',
     quotes: {
-      greet: ['The muses are watching — make today a highlight reel.', 'Lights, camera, practice!'],
-      correct: ['That\'s a personal best, surely!', 'Camera-ready solve. Strike the pose.'],
-      wrong: ['Even idols NG takes. Cut, reset, next take.', 'Everyone flubs a take. The show continues.'],
-      streak: ['Your streak is trending #1 on the muse feed.', 'Fans are chanting your streak count.'],
-      mockIntro: ['Main stage: 3-hour special. The crowd is ready.', 'Live broadcast begins. Full mock, full focus.'],
-      resultGood: ['Encore! Encore! That score deserves a stage.', 'A chart-topping performance.'],
-      resultBad: ['The next take will be the director\'s cut.', 'Ratings dip happens. Season finale is next.'],
+      greet: ['The syllabus awaits, my vassal. Draw your pen.', 'A knight rises with the sun. To work.'],
+      correct: ['A clean strike. Well done, vassal.', 'Your blade grows sharper by the day.'],
+      wrong: ['A knight does not fear wounds. Bandage it and fight on.', 'Recover your stance. Re-attempt.'],
+      streak: ['Your campaign continues unbroken. Splendid.', 'A true streak of chivalry. Onward!'],
+      mockIntro: ['A full mock — a grand tournament. Fight with honor.', 'Your pen is your sword today. Wield it well.'],
+      resultGood: ['A victory worth song and story.', 'The kingdom of rank opens to you.'],
+      resultBad: ['A battle lost, not the war. Regroup.', 'Even kings retreat to fight again. Rise.'],
     },
+    bond: [
+      'She reviews your mock strategy like war plans.',
+      'She shares her meal during long sessions.',
+      'She stands vigil over your night studies.',
+      'She names you her sworn vassal.',
+      'Saber fights for your kingdom of rank, to the end.',
+    ],
+    giftLines: ['A tribute? Then accept my thanks, vassal.', 'She guards it like a royal treasure.', 'She wears it into every mock hereafter.', 'She pledges her sword to your rank, formally.'],
   },
   {
-    slug: 'waifu',
-    name: 'Elysians',
-    title: 'Pantheon of the Final Rank',
-    level: 35,
-    rarity: 'UR',
-    persona: 'the legendary final roster; cosmic-tier presence, the reward for true long-term grinders',
-    hue: 275,
-    images: IMG('waifu', ['jpg', 'jpg', 'jpg', 'jpg']),
-    avatar: '/waifus/waifu-avatar.jpg',
-    gif: '/waifus/anim-6488.gif',
+    slug: 'hinata',
+    name: 'Hinata',
+    title: '#17 · Gentle Fist of Quiet Confidence',
+    level: 6,
+    rarity: 'SR',
+    persona: 'soft-spoken, brave in crises; quietly notices everything about your improvement',
+    hue: 195,
+    images: IMG('hinata', ['jpg', 'jpg', 'jpg', 'jpg']),
+    avatar: '/waifus/hinata-avatar.jpg',
     quotes: {
-      greet: ['The pantheon convenes. Your grind has been... noticed.', 'Few reach this hall. Begin.'],
-      correct: ['The pantheon nods.', 'Legend behavior. Continue.'],
-      wrong: ['Even legends stumble. The hall remembers your rise.', 'One error in a saga of wins.'],
-      streak: ['Your streak is written into the records.', 'Chronicled among the immortals of grind.'],
-      mockIntro: ['A trial worthy of the pantheon. Proceed.', 'The final-tier mock. Show us the rank you chase.'],
-      resultGood: ['A performance for the archives.', 'The pantheon applauds.'],
-      resultBad: ['A chapter, not the ending. The pantheon awaits your return.', 'Rise again. That is what legends do.'],
+      greet: ['Oh — you\'re here. I\'m happy. Let\'s start, okay?', 'I believe in you today too. Begin when ready.'],
+      correct: ['You did it! I saw how hard you practiced that.', 'Correct! Your form is improving, truly.'],
+      wrong: ['It\'s okay. Take a breath. I\'ll wait right here.', 'You\'ve grown so much already. One more try?'],
+      streak: ['Your streak... it\'s really inspiring.', 'Every day, without fail. I admire that.'],
+      mockIntro: ['A full mock... you can do this. I know it.', 'Walk in calm. Walk out proud. I\'ll be here.'],
+      resultGood: ['A wonderful result. I\'m so, so glad.', 'Your practice showed! Congratulations!'],
+      resultBad: ['Please don\'t be too hard on yourself.', 'Tomorrow is another chance. I\'ll be beside you.'],
     },
+    bond: [
+      'She notices when you arrive on time.',
+      'She tracks your improvement in her heart.',
+      'She brings tea you didn\'t ask for.',
+      'She trains beside you in silence, happily.',
+      'Hinata walks your whole journey with you.',
+    ],
+    giftLines: ['F-for me? Thank you... I\'m really happy.', 'She treasures it, quietly and completely.', 'It sits where she can see it always.', 'She says, softly: you make her brave.'],
+  },
+  {
+    slug: 'erza',
+    name: 'Erza',
+    title: '#18 · Titania of Ironclad Routines',
+    level: 15,
+    rarity: 'SSR',
+    persona: 'stern squad captain, armored discipline; schedules your revision like battle formations',
+    hue: 150,
+    images: IMG('erza', ['jpg', 'jpg', 'jpg', 'jpg']),
+    avatar: '/waifus/erza-avatar.jpg',
+    quotes: {
+      greet: ['Report. Chapters completed? Good. Continue.', 'Squad, attention. Today\'s drills begin now.'],
+      correct: ['A clean kill. Standard maintained.', 'Well executed. Keep formation.'],
+      wrong: ['Fall in. We drill that chapter until it breaks.', 'A mistake in ranks is corrected immediately.'],
+      streak: ['Discipline unbroken. Titania approves.', 'Your streak is armor. Keep it polished.'],
+      mockIntro: ['A full mock is your field battle. Win it.', 'Armor up: full syllabus, full focus. March.'],
+      resultGood: ['A victory worthy of the Titania\'s squad.', 'Excellent campaign. I\'m proud to command you.'],
+      resultBad: ['Regroup. Every warrior loses a battle.', 'We retrain from first principles. Fall in.'],
+    },
+    bond: [
+      'She audits your schedule weekly.',
+      'She reserves your favorite desk, always.',
+      'She shares her cake after strong sessions.',
+      'She trusts you with the squad\'s standard.',
+      'Erza knighted you into the rank guild.',
+    ],
+    giftLines: ['A tribute to the captain? Accepted with honor.', 'She polishes it beside her armor.', 'It becomes part of her regalia.', 'She\'d lead a war party for your rank.'],
+  },
+  {
+    slug: 'tohru',
+    name: 'Tohru',
+    title: '#19 · Dragon Maid of Full-Heart Mornings',
+    level: 8,
+    rarity: 'SR',
+    persona: 'boundless servant-joy; feeds you encouragement (and tries to feed you actual food) mid-practice',
+    hue: 100,
+    images: IMG('tohru', ['jpg', 'jpg', 'jpg', 'jpg']),
+    avatar: '/waifus/tohru-avatar.jpg',
+    quotes: {
+      greet: ['Welcome home— er, welcome to STUDY! Breakfast first? No? Okay!', 'Tohru has prepared your questions with LOVE!'],
+      correct: ['Correct! AHEM — Tohru is SO proud she could combust!', 'Yay!! That\'s my favorite human!'],
+      wrong: ['Ohh! Even dragons stumble! (Tail pat.) Again!', 'That\'s okay! Tohru believes in you EXTRA hard now!'],
+      streak: ['A streak?! Tohru shall tell Miss Kobayashi immediately!', 'Days of effort! My tail wags uncontrollably!'],
+      mockIntro: ['Three whole hours?! Tohru will guard your quiet like treasure!', 'A big mock for the best human! FIGHTO!'],
+      resultGood: ['A splendid score! Tohru is welling up!', 'So proud! Group hug! (Mind the wings.)'],
+      resultBad: ['Aww... Tohru shall make your favorite dinner tonight.', 'Recovery day! Dragons are GREAT at naps too!'],
+    },
+    bond: [
+      'She cleans your desk before you arrive.',
+      'She packs study snacks daily.',
+      'She guards your study room like a hoard.',
+      'She flies your streak flag on the roof.',
+      'Tohru adopts your rank as her hoard.',
+    ],
+    giftLines: ['For Tohru?! *happy dragon noises*', 'She clutches it, tail thumping.', 'It joins the hoard — top shelf.', 'She declares you family, officially.'],
+  },
+  {
+    slug: 'nami',
+    name: 'Nami',
+    title: '#20 · Navigator of Smart Routes',
+    level: 10,
+    rarity: 'SR',
+    persona: 'street-smart navigator; optimizes your exam strategy like a treasure route, teases about "debts"',
+    hue: 25,
+    images: IMG('nami', ['jpg', 'jpg', 'jpg', 'jpg']),
+    avatar: '/waifus/nami-avatar.jpg',
+    quotes: {
+      greet: ['Logbook out. Today\'s route: max marks, min time.', 'Sit down, sailor. We\'re charting your rank today.'],
+      correct: ['Correct! That\'s money in the bank — YOURS.', 'Nailed it! I\'d bet berries on you any day.'],
+      wrong: ['Tch, that one cost us. Log it, learn it, collect it back.', 'A wrong turn. Recalculate the route.'],
+      streak: ['Your streak? Now THAT\'s treasure.', 'Unbroken days — compounding interest, sweetie.'],
+      mockIntro: ['A full mock — let\'s navigate it smart, not hard.', 'Strategy first, speed second. Sail.'],
+      resultGood: ['A score worth treasure! Well navigated!', 'We charted it, you sailed it. Beautiful.'],
+      resultBad: ['Bad weather happens. We re-chart and re-sail.', 'One lost route means nothing to a good navigator.'],
+    },
+    bond: [
+      'She charts your strong/weak chapters on maps.',
+      'She times your sessions like tides.',
+      'She guards your streak like a treasure chest.',
+      'She trusts your route without double-checking.',
+      'Nami navigates you to the rank Grand Line.',
+    ],
+    giftLines: ['For me?! You DID owe me a debt anyway. Kidding! ...Mostly.', 'She grins and pockets it, delighted.', 'It sits in her tangerine grove, honored.', 'She says your rank debt is repaid — with interest.'],
   },
 ]
 
-export const WAIFU_BY_SLUG = new Map(WAIFUS.map((w) => [w.slug, w]))
+export const WAIFU_BY_SLUG: Map<string, WaifuDef> = new Map(WAIFUS.map((w) => [w.slug, w]))
 
-// ---------- levels (hard curve) ----------
-//
-// The existing level engine (nexus/level.ts) is intentionally kept: XP is
-// a pure function of graded attempts (12 XP correct / 3 XP wrong), level
-// ~ floor(sqrt(xp/45))+1 — reaching level 35 (Elysians) needs ~54,000 XP ≈
-// 4,500+ correct answers: a genuine months-long grind. "Not easy at all."
+// 8.1 rank display: top-3 by owner's decree, rest per research order
+export const WAIFU_RANK: Record<string, number> = Object.fromEntries(WAIFUS.map((w, i) => [w.slug, i + 1]))
 
 export function waifuUnlocksFor(level: number): WaifuDef[] {
   return WAIFUS.filter((w) => w.level <= level)
@@ -273,8 +640,106 @@ export function nextWaifuFor(level: number): WaifuDef | null {
   return WAIFUS.find((w) => w.level > level) ?? null
 }
 
-export function levelInfoFor(stats: LevelStats) {
-  return computeLevel(stats)
+// ---------- affinity (8.1) ----------
+
+export const AFFINITY_KEY = 'nx.companion.affinity.v1'
+
+/** Affinity points needed per bond level (1→2 ... 4→5). */
+export const AFFINITY_STAGE_COST = [0, 60, 150, 300, 500]
+export const AFFINITY_MAX_LEVEL = 5
+
+export interface AffinityState {
+  /** bond points per companion slug */
+  points: Record<string, number>
+  /** last daily-interaction date per slug (YYYY-MM-DD) */
+  lastPat: Record<string, string>
+  /** gifts gifted per slug (ids) */
+  giftsOwned: Record<string, string[]>
+  /** sparks currency (earned from correct answers + mocks) */
+  sparks: number
+}
+
+export function loadAffinity(): AffinityState {
+  if (typeof window === 'undefined') return { points: {}, lastPat: {}, giftsOwned: {}, sparks: 0 }
+  try {
+    const raw = window.localStorage.getItem(AFFINITY_KEY)
+    if (raw) {
+      const v = JSON.parse(raw) as Partial<AffinityState>
+      return {
+        points: v.points && typeof v.points === 'object' ? v.points : {},
+        lastPat: v.lastPat && typeof v.lastPat === 'object' ? v.lastPat : {},
+        giftsOwned: v.giftsOwned && typeof v.giftsOwned === 'object' ? v.giftsOwned : {},
+        sparks: typeof v.sparks === 'number' ? v.sparks : 0,
+      }
+    }
+  } catch { /* corrupted -> default */ }
+  return { points: {}, lastPat: {}, giftsOwned: {}, sparks: 0 }
+}
+
+export function saveAffinity(a: AffinityState): void {
+  try { window.localStorage.setItem(AFFINITY_KEY, JSON.stringify(a)) } catch { /* private mode */ }
+}
+
+export function bondLevelFor(points: number): number {
+  let lvl = 1
+  for (let i = 1; i < AFFINITY_STAGE_COST.length; i++) {
+    if (points >= AFFINITY_STAGE_COST[i]) lvl = i + 1
+  }
+  return Math.min(lvl, AFFINITY_MAX_LEVEL)
+}
+
+export function bondProgress(points: number): { level: number; into: number; need: number } {
+  const level = bondLevelFor(points)
+  if (level >= AFFINITY_MAX_LEVEL) return { level, into: 1, need: 1 }
+  const base = AFFINITY_STAGE_COST[level - 1]
+  const next = AFFINITY_STAGE_COST[level]
+  return { level, into: points - base, need: next - base }
+}
+
+export const BOND_STAGE_NAMES = ['Acquainted', 'Warmed Up', 'Trusted', 'Devoted', 'Soulbound']
+
+/** Award affinity for a study action while this companion is active. */
+export function awardAffinity(a: AffinityState, slug: string, kind: 'answer' | 'attempt' | 'streak' | 'mock'): AffinityState {
+  const gain = kind === 'answer' ? 3 : kind === 'attempt' ? 1 : kind === 'streak' ? 10 : 25
+  const points = { ...a.points, [slug]: (a.points[slug] ?? 0) + gain }
+  const sparks = a.sparks + (kind === 'answer' ? 2 : kind === 'mock' ? 10 : 0)
+  return { ...a, points, sparks }
+}
+
+// ---------- gifts (8.1) ----------
+
+export interface GiftDef {
+  id: string
+  name: string
+  emoji: string
+  /** sparks cost */
+  cost: number
+  /** affinity points granted on gifting */
+  affinity: number
+  desc: string
+}
+
+export const GIFTS: GiftDef[] = [
+  { id: 'dango', name: 'Sakura Dango', emoji: '🍡', cost: 30, affinity: 15, desc: 'A sweet shared on a study break.' },
+  { id: 'tea', name: 'Royal Tea Set', emoji: '🍵', cost: 60, affinity: 30, desc: 'Brewed for long night revisions.' },
+  { id: 'charmpouch', name: 'Lucky Charm', emoji: '🎐', cost: 90, affinity: 45, desc: 'A small bell for exam-day courage.' },
+  { id: 'scarf', name: 'Wool Scarf', emoji: '🧣', cost: 140, affinity: 70, desc: 'Woven for winter-morning mocks.' },
+  { id: 'star', name: 'Shooting Star Charm', emoji: '🌟', cost: 200, affinity: 100, desc: 'One wish for the final rank.' },
+  { id: 'phoenix', name: 'Phoenix Feather', emoji: '🪶', cost: 300, affinity: 160, desc: 'Rise from any bad mock, always.' },
+]
+
+export function giftById(id: string): GiftDef | undefined {
+  return GIFTS.find((g) => g.id === id)
+}
+
+/** Gift stage for reaction lines: 1..4 by cumulative gift value. */
+export function giftStageFor(a: AffinityState, slug: string): number {
+  const owned = a.giftsOwned[slug] ?? []
+  const total = owned.reduce((s, id) => s + (giftById(id)?.affinity ?? 0), 0)
+  if (total >= 160) return 4
+  if (total >= 80) return 3
+  if (total >= 30) return 2
+  return 1
 }
 
 // ---------- companion state (localStorage; never sent anywhere) ----------
@@ -320,6 +785,13 @@ export function pickQuote(w: WaifuDef, bucket: QuoteBucket, seed?: number): stri
   if (!lines.length) return ''
   const s = seed ?? (typeof window !== 'undefined' ? window.performance.now() : 0)
   return lines[Math.floor(s) % lines.length]
+}
+
+/** Daily-interaction reaction: bond-level aware, once per day. */
+export function patReaction(w: WaifuDef, a: AffinityState): string {
+  const lvl = bondLevelFor(a.points[w.slug] ?? 0)
+  const bondLine = w.bond?.[Math.min(lvl, (w.bond?.length ?? 1)) - 1]
+  return bondLine ?? pickQuote(w, 'greet')
 }
 
 // ---------- rarity presentation ----------

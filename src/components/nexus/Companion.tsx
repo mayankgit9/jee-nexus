@@ -18,6 +18,7 @@ import { Button } from '@/components/ui/button'
 import {
   WAIFUS, WAIFU_BY_SLUG, RARITY_META, pickQuote, resolveCompanion,
   waifuUnlocksFor, nextWaifuFor, loadCompanionPrefs, saveCompanionPrefs,
+  loadAffinity, saveAffinity, awardAffinity, bondProgress, BOND_STAGE_NAMES,
   type WaifuDef, type Rarity,
 } from '@/lib/waifu'
 import { computeLevel, type LevelInfo, type LevelStats } from '@/components/nexus/level'
@@ -75,12 +76,26 @@ export function dispatchCompanionEvent(ev: CompanionEvent) {
 export function CompanionDock({ waifu }: { waifu: WaifuDef | null }) {
   const [line, setLine] = useState<string | null>(null)
   const [open, setOpen] = useState(false)
+  const [bond, setBond] = useState<{ level: number; into: number; need: number } | null>(null)
   const timer = useRef<number | null>(null)
+
+  useEffect(() => {
+    if (waifu) setBond(bondProgress(loadAffinity().points[waifu.slug] ?? 0))
+  }, [waifu])
 
   useEffect(() => {
     const onEv = (e: Event) => {
       const ev = (e as CustomEvent<CompanionEvent>).detail
       if (!waifu) return
+      // 8.1: study actions while this companion is active build affinity
+      // (answer events fire from graded practice; result fires post-mock).
+      try {
+        const a = loadAffinity()
+        const kind = ev.kind === 'answer' ? 'answer' : ev.kind === 'result' ? 'mock' : ev.kind === 'streak' ? 'streak' : 'attempt'
+        const updated = awardAffinity(a, waifu.slug, kind)
+        saveAffinity(updated)
+        setBond(bondProgress(updated.points[waifu.slug] ?? 0))
+      } catch { /* storage blocked — affinity is optional flavor */ }
       let bucket: Parameters<typeof pickQuote>[1] = 'greet'
       if (ev.kind === 'answer') bucket = ev.correct ? 'correct' : 'wrong'
       else if (ev.kind === 'streak') bucket = 'streak'
@@ -99,6 +114,7 @@ export function CompanionDock({ waifu }: { waifu: WaifuDef | null }) {
   }, [waifu])
 
   if (!waifu) return null
+  const bondPct = bond ? Math.round((bond.into / bond.need) * 100) : 0
   return (
     <div className="companion-dock" aria-live="polite">
       <AnimatePresence>
@@ -112,6 +128,11 @@ export function CompanionDock({ waifu }: { waifu: WaifuDef | null }) {
             className="relative mb-2.5 max-w-[16rem] rounded-xl border border-border/70 bg-card/90 px-3.5 py-2.5 text-[13px] leading-snug text-card-foreground shadow-[var(--shadow-pop)] backdrop-blur"
           >
             <span className="bubble-pop block">{line}</span>
+            {bond && (
+              <span className="mt-1.5 block text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                Bond {BOND_STAGE_NAMES[bond.level - 1]} · {bond.into}/{bond.need}
+              </span>
+            )}
             <span className="absolute -bottom-1.5 right-8 h-3 w-3 rotate-45 border-b border-r border-border/70 bg-card/90" aria-hidden />
           </motion.div>
         )}
@@ -135,6 +156,13 @@ export function CompanionDock({ waifu }: { waifu: WaifuDef | null }) {
         <span className="absolute -bottom-1 -right-1 rounded-full bg-primary px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-primary-foreground shadow">
           {waifu.name}
         </span>
+        {bond && (
+          <span className="absolute -bottom-6 left-1/2 hidden w-20 -translate-x-1/2 md:block" aria-hidden>
+            <span className="xp-meter" role="progressbar" aria-label={`${waifu.name} bond`}>
+              <span className="xp-meter-fill block" style={{ width: `${Math.max(6, bondPct)}%` }} />
+            </span>
+          </span>
+        )}
       </button>
     </div>
   )

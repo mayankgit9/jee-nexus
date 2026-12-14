@@ -194,9 +194,24 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
   const randomSingle = async () => {
     setLoading(true)
     try {
-      const r = await api<{ questions: PublicQuestion[] }>('/api/questions/random', {
-        subject: 'all', count: 1, excludeQuestionIds: [...servedIds.current].slice(-400), includeAttempted: true,
-      })
+      // 2026-12-14 bug hunt: a transient 503 used to abort this silently
+      // (no toast, blank panel) because the catch was swallowed. The random
+      // draw is idempotent (exclude list prevents duplicates), so retry
+      // transient 5xx a couple of times before surfacing the error.
+      const draw = async (n: number): Promise<{ questions: PublicQuestion[] }> => {
+        try {
+          return await api<{ questions: PublicQuestion[] }>('/api/questions/random', {
+            subject: 'all', count: 1, excludeQuestionIds: [...servedIds.current].slice(-400), includeAttempted: true,
+          })
+        } catch (e) {
+          if (n < 2) {
+            await new Promise((r) => setTimeout(r, 700 * (n + 1)))
+            return draw(n + 1)
+          }
+          throw e
+        }
+      }
+      const r = await draw(0)
       if (r.questions.length) {
         r.questions.forEach((q) => servedIds.current.add(q.id))
         setSession(r.questions)
@@ -204,6 +219,8 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
         setResults([])
         setShowFilters(false)
       }
+    } catch (e) {
+      toast({ title: 'Failed to load question', description: 'The server hiccuped. Tap Surprise Me again.', variant: 'destructive' })
     } finally {
       setLoading(false)
     }
