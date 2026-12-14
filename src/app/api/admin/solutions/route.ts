@@ -1,5 +1,5 @@
 import { NextRequest } from 'next/server'
-import { db } from '@/lib/db'
+import { db, dbClient } from '@/lib/db'
 import { requireAdmin, jsonError, HttpError, rateLimit } from '@/lib/auth'
 import { enrichSolution, isThinSolution } from '@/lib/enrich'
 import type { Prisma } from '@prisma/client'
@@ -27,6 +27,13 @@ import type { Prisma } from '@prisma/client'
  *   { count?: 1..10, priority?: 'usage'|'oldest' }
  *   Runs synchronously, bounded (never thousands), prioritized by student
  *   usage + incorrect attempts + report frequency.
+ *
+ * POST /api/admin/solutions (body { create: true, questionId, fields }) —
+ * backfill a MISSING solution row for an existing question (2026-12-14 bug
+ * hunt: 50 bank questions had Solution:null and PATCH could only update
+ * existing rows). Idempotent: existing rows are returned unchanged
+ * (ok:true, existed:true). Content is ai_generated + independently_checked
+ * (admin-pushed), never expert_verified.
  */
 
 const STATUSES = ['ai_generated', 'independently_checked', 'expert_verified', 'reported_for_correction'] as const
@@ -222,6 +229,8 @@ export async function PATCH(req: NextRequest) {
 export async function POST(req: NextRequest) {
   try {
     const admin = await requireAdmin()
+    const peek = (await req.clone().json().catch(() => ({}))) as { create?: boolean }
+    if (peek?.create) return createMissing(req, admin)
     await rateLimit(`admin-gen:${admin.id}`, 6, 60_000)
     const body = await req.json().catch(() => ({}))
     const count = Math.min(Math.max(Number(body.count ?? 3), 1), 10)
@@ -251,6 +260,55 @@ export async function POST(req: NextRequest) {
       results.push({ questionId: c.question_id, ok: r.ok, ...(r.error ? { error: r.error } : {}) })
     }
     return Response.json({ requested: count, results })
+  } catch (err) {
+    return jsonError(err)
+  }
+}
+
+
+/** Backfill-create a missing solution row (dispatched from POST via body
+ * { create: true }). Idempotent; never expert_verified. */
+async function createMissing(req: NextRequest, admin: { username: string; id: string }): Promise<Response> {
+  try {
+    await rateLimit(`solutions-create:${admin.id}`, 60, 60_000, dbClient())
+    const body = (await req.json().catch(() => ({}))) as {
+      questionId?: string
+      fields?: Record<string, unknown>
+    }
+    const questionId = String(body.questionId ?? '')
+    if (!questionId) throw new HttpError(400, 'questionId is required')
+    const f = (body.fields ?? {}) as Record<string, unknown>
+    const bodyText = typeof f.body === 'string' ? f.body.trim() : ''
+    if (bodyText.length < 200) throw new HttpError(400, 'fields.body must be at least 200 chars')
+
+    const question = await db.question.findUnique({
+      where: { id: questionId },
+      include: { solution: { select: { id: true } } },
+    })
+    if (!question) throw new HttpError(404, 'Question not found')
+    if (question.solution) {
+      return Response.json({ ok: true, existed: true, solutionId: question.solution.id })
+    }
+
+    const created = await db.solution.create({
+      data: {
+        questionId: question.id,
+        keyConcept: typeof f.keyConcept === 'string' ? f.keyConcept.slice(0, 900) : null,
+        formulas: Array.isArray(f.formulas) ? (f.formulas.filter((x) => typeof x === 'string') as string[]).slice(0, 8) : [],
+        body: bodyText.slice(0, 12000),
+        commonMistakes: typeof f.commonMistakes === 'string' ? f.commonMistakes.slice(0, 900) : null,
+        alternativeMethod: typeof f.alternativeMethod === 'string' ? f.alternativeMethod.slice(0, 4000) : null,
+        verification: typeof f.verification === 'string' ? f.verification.slice(0, 900) : null,
+        sourceReferences: Array.isArray(f.sourceReferences) ? (f.sourceReferences.filter((x) => typeof x === 'string') as string[]).slice(0, 6) : [],
+        isAiGenerated: true,
+        reviewStatus: 'independently_checked',
+        reviewedBy: admin.username,
+        reviewedAt: new Date(),
+        reviewNote: 'backfilled via admin create (sandbox-generated, admin-pushed)',
+        version: 1,
+      },
+    })
+    return Response.json({ ok: true, existed: false, solutionId: created.id })
   } catch (err) {
     return jsonError(err)
   }
