@@ -102,7 +102,8 @@ export const WAIFUS: WaifuDef[] = [
     hue: 262,
     images: IMG('rem', ['jpg', 'jpg', 'jpg', 'jpg']),
     avatar: '/waifus/rem-avatar.jpg',
-    gif: '/waifus/anim-1389.gif',
+    // 2026-12-14: the previous gif (anim-1389) was NOT Rem (VLM-identified as
+    // Gray Wolf from Kemono Friends) — removed; falls back to images[0].
     quotes: {
       greet: ['Rem is here. Let us begin today\'s battle.', 'Another morning, another chance to improve. Rem believes in you.'],
       correct: ['Correct! Rem knew you could do it.', 'As expected of you. Onward!'],
