@@ -774,7 +774,11 @@ export function resolveCompanion(level: number, prefs: CompanionPrefs): WaifuDef
   const chosen = prefs.active ? WAIFU_BY_SLUG.get(prefs.active) : null
   if (chosen && chosen.level <= level) return chosen
   const unlocked = waifuUnlocksFor(level)
-  return unlocked.length ? unlocked[unlocked.length - 1] : null
+  // 2026-12-15 bug-hunt fix: the roster is rank-ordered, so taking the LAST
+  // unlocked entry handed the auto-companion to the lowest-rank (often
+  // lowest-level) waifu — e.g. at level 24 it picked Nami (Lv 10) instead of
+  // Power (Lv 24). Pick the HIGHEST-level unlocked waifu as documented.
+  return unlocked.length ? unlocked.reduce((best, w) => (w.level >= best.level ? w : best)) : null
 }
 
 // ---------- quote picker ----------

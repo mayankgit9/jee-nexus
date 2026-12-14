@@ -68,9 +68,16 @@ export async function POST(req: NextRequest) {
 
     const question = await db.question.findUnique({
       where: { id: questionId },
-      include: { solution: { include: { question: { include: { images: { where: { hidden: false } } } } } } },
+      include: { options: true, solution: { include: { question: { include: { images: { where: { hidden: false } } } } } } },
     })
     if (!question) throw new HttpError(404, 'Question not found')
+
+    // Bounds-check option indices against the question's actual options
+    // (out-of-range indices were graded with 200 instead of a 400).
+    if (Array.isArray(body.selectedOptions)) {
+      const bad = body.selectedOptions.map(Number).some((n) => isNaN(n) || n < 0 || n >= question.options.length)
+      if (bad) throw new HttpError(400, 'selectedOptions contains an out-of-range option index')
+    }
 
     let isCorrect: boolean | null = null
     let submittedSomething = false
@@ -167,13 +174,19 @@ export async function POST(req: NextRequest) {
       }
     }
 
+    // 2026-12-15 bug-hunt: guests may practice (graded, nothing recorded) but
+    // must NOT receive the answer key or worked solution — that was a full
+    // solution-bank leak to anonymous clients. Signed-in users get both.
+    const revealAnswers = !!user
     return Response.json({
       result: {
         isCorrect: submittedSomething ? isCorrect : null,
-        correctOptions: Array.isArray(question.correctOptions) ? (question.correctOptions as number[]) : undefined,
-        numericalAnswer: question.numericalAnswer ? Number(question.numericalAnswer) : undefined,
-        numericalTolerance: question.numericalTolerance ? Number(question.numericalTolerance) : undefined,
-        solution: question.solution ? toPublicSolution(question.solution) : null,
+        ...(revealAnswers ? {
+          correctOptions: Array.isArray(question.correctOptions) ? (question.correctOptions as number[]) : undefined,
+          numericalAnswer: question.numericalAnswer ? Number(question.numericalAnswer) : undefined,
+          numericalTolerance: question.numericalTolerance ? Number(question.numericalTolerance) : undefined,
+          solution: question.solution ? toPublicSolution(question.solution) : null,
+        } : { solution: null }),
       },
     })
   } catch (err) {

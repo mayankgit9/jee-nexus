@@ -90,7 +90,7 @@ interface HistoryTrends {
   chapterTrends: Record<string, { name: string; points: { attemptIndex: number; accuracy: number | null }[] }>
 }
 
-export function ResultScreen({ data, onBack }: { data: ResultView; onBack: () => void }) {
+export function ResultScreen({ data, onBack, fresh = false }: { data: ResultView; onBack: () => void; fresh?: boolean }) {
   const a = data.attempt
   const totalQ = data.review.length
   const attempted = data.review.filter((r) => r.yourAnswer.isCorrect !== null).length
@@ -105,12 +105,16 @@ export function ResultScreen({ data, onBack }: { data: ResultView; onBack: () =>
           : r.yourAnswer.isCorrect === true
   )
 
-  // 8.0: companion reacts to the mock result (dock speech bubble)
+  // 8.0: companion reacts to the mock result (dock speech bubble).
+  // 2026-12-15 bug-hunt fix: `fresh` only on a just-finished attempt —
+  // re-opening OLD results from history used to re-award +25 bond/+10
+  // sparks every time (unlimited farm).
   useEffect(() => {
+    if (!fresh) return
     const pct = (a.maxMarks ?? 0) > 0 ? (a.totalMarks ?? 0) / (a.maxMarks ?? 1) : 0
     dispatchCompanionEvent({ kind: 'result', good: pct >= 0.5 })
     // eslint-disable-next-line react-hooks/exhaustive-deps -- once per result screen
-  }, [])
+  }, [fresh])
 
   return (
     <div className="mx-auto max-w-4xl">

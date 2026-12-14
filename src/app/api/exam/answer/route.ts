@@ -44,7 +44,9 @@ export async function POST(req: NextRequest) {
         ...(numerical !== null && { numericalValue: numerical === '' ? null : numerical }),
         ...(markedForReview !== undefined && { markedForReview }),
         ...(timeDelta > 0 && { timeSpentSeconds: { increment: timeDelta } }),
-        visited,
+        // 2026-12-15 fix: autosaves omitting `visited` used to reset a
+        // previously-true flag to false on the upsert update branch.
+        ...(body.visited !== undefined && { visited: body.visited === true }),
       },
       create: {
         examAttemptId: attemptId,

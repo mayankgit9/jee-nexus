@@ -137,6 +137,27 @@ export default function App() {
       if (v === '1') setSidebarCollapsed(true)
     } catch { /* private mode */ }
   }, [])
+
+  // 2026-12-15 bug-hunt fix: the shell's /api/stats was fetched ONCE at boot,
+  // so XP/level (and the level-up ceremony + companion unlocks) never updated
+  // in-session even as the user answered questions. Reload stats whenever a
+  // companion event reports a graded answer or a mock result (debounced).
+  useEffect(() => {
+    let t: ReturnType<typeof setTimeout> | undefined
+    const onEv = (e: Event) => {
+      const ev = (e as CustomEvent<{ kind: string }>).detail
+      if (ev.kind !== 'answer' && ev.kind !== 'result') return
+      if (t) clearTimeout(t)
+      t = setTimeout(() => void statsApi.reload(), 1500)
+    }
+    window.addEventListener('companion-event', onEv)
+    return () => {
+      window.removeEventListener('companion-event', onEv)
+      if (t) clearTimeout(t)
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- statsApi.reload is stable
+  }, [])
+
   useEffect(() => {
     try { window.localStorage.setItem('nx.sidebar', sidebarCollapsed ? '1' : '0') } catch { /* noop */ }
   }, [sidebarCollapsed])

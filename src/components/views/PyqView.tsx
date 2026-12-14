@@ -64,11 +64,15 @@ export function PyqView({ yearParam, subjectParam, chapterParam, loggedIn, onReq
   // list filters (server-side: the API supports shift / type / chapter)
   const [shiftFilter, setShiftFilter] = useState('all')
   const [typeFilter, setTypeFilter] = useState('all')
-  const [chapterFilter, setChapterFilter] = useState('all')
+  // 2026-12-15 bug-hunt fix: a deep-link ?chapter= param used to be baked into
+  // listKey alongside the dropdown value — the server reads only the FIRST
+  // ?chapter=, so with a deep link active the chapter dropdown was dead.
+  // Initialize the dropdown FROM the param and let the dropdown be the single
+  // source of truth.
+  const [chapterFilter, setChapterFilter] = useState(chapterParam ?? 'all')
   const [page, setPage] = useState(1)
   const listKey = year != null && subjectParam
     ? `/api/pyq?year=${year}&subject=${subjectParam}` +
-      `${chapterParam ? `&chapter=${encodeURIComponent(chapterParam)}` : ''}` +
       `${shiftFilter !== 'all' ? `&shift=${shiftFilter}` : ''}` +
       `${typeFilter !== 'all' ? `&type=${typeFilter}` : ''}` +
       `${chapterFilter !== 'all' ? `&chapter=${encodeURIComponent(chapterFilter)}` : ''}`
@@ -349,7 +353,7 @@ export function PyqView({ yearParam, subjectParam, chapterParam, loggedIn, onReq
       <h1 className="text-2xl font-bold tracking-tight capitalize">
         JEE Main {year} · <span style={{ color: SUBJECT_COLORS[subjectParam] }}>{subjectParam}</span>
       </h1>
-      {chapterParam && <p className="mt-1 text-sm text-muted-foreground">Chapter filter: {chapterParam.split(':')[1]?.replace(/-/g, ' ')}</p>}
+      {chapterFilter !== 'all' && <p className="mt-1 text-sm text-muted-foreground">Chapter filter: {chapterFilter.split(':')[1]?.replace(/-/g, ' ')}</p>}
 
       <div className="mt-4 flex flex-wrap items-center gap-2">
         <Select value={shiftFilter} onValueChange={(v) => { setShiftFilter(v); setPage(1) }}>

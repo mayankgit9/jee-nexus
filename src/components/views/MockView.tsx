@@ -297,7 +297,16 @@ export function MockView({ loggedIn, onRequireAuth }: { loggedIn: boolean; onReq
   }
 
   if (viewingResult) {
-    return <ResultScreen data={viewingResult} onBack={() => setViewingResult(null)} />
+    // fresh=true only when this result screen follows a JUST-finished attempt
+    // (lastAttemptId still matches) — otherwise it's a history re-view and
+    // must not re-award companion bond/sparks (2026-12-15 bug-hunt fix).
+    return (
+      <ResultScreen
+        data={viewingResult}
+        onBack={() => { setViewingResult(null); setLastAttemptId(null) }}
+        fresh={!!lastAttemptId && viewingResult.attempt.id === lastAttemptId}
+      />
+    )
   }
 
   return (

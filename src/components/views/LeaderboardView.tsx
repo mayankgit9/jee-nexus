@@ -76,7 +76,7 @@ function accuracyBarClass(a: number) {
 export function LeaderboardView({ user, onRequireAuth }: { user: SessionUser | null; onRequireAuth: () => void }) {
   const [period, setPeriod] = useState<'week' | 'all'>('week')
   const [weekOffset, setWeekOffset] = useState(0)
-  const { data, loading, error } = useApi<LeaderboardData>(
+  const { data, loading, error, reload } = useApi<LeaderboardData>(
     period === 'week' ? `/api/leaderboard?period=week&weekOffset=${weekOffset}` : '/api/leaderboard?period=all'
   )
   // pinned champions of closed weeks (weekly cron snapshot) — independent of
@@ -171,7 +171,12 @@ export function LeaderboardView({ user, onRequireAuth }: { user: SessionUser | n
         </div>
       )}
 
-      {error && <p className="mt-6 text-sm text-rose-600 dark:text-rose-400">{error}</p>}
+      {error && (
+        <div className="mt-6 flex items-center gap-3">
+          <p className="text-sm text-rose-600 dark:text-rose-400">{error}</p>
+          <Button variant="outline" size="sm" onClick={reload}>Try again</Button>
+        </div>
+      )}
 
       {/* empty */}
       {!loading && !error && leaders.length === 0 && (

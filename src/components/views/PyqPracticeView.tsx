@@ -178,13 +178,30 @@ export function PyqPracticeView({ yearParam, subjectParam, chapterParam, loggedI
 
   // ============================== SUMMARY ==============================
   const stats = useMemo(() => {
-    const values = questions ? questions.map((q) => answers[q.id]).filter(Boolean) : []
+    const values = questions ? questions.map((q) => ({ q, a: answers[q.id] })).filter((x) => x.a) : []
     let correct = 0, wrong = 0, checked = 0, score = 0, time = 0
-    for (const a of values) {
+    for (const { q, a } of values) {
       if (!a?.checked) continue
       checked++
       time += a.timeSpent
-      if (a.result?.isCorrect) { correct++; score += 4 } else { score -= 1; wrong++ }
+      if (a.result?.isCorrect) { correct++; score += 4; continue }
+      // 2026-12-15 bug-hunt fix: multi-correct (mcq_multi) papers use JEE
+      // partial marking (+1/+2/+3, NO negative) — the summary used to charge
+      // −1 for a 3-of-4 answer worth +3. Single-correct and numerical keep
+      // the +4/−1 scheme. Guests (no correctOptions returned server-side)
+      // score 0 on a wrong multi — never negative.
+      if (q.type === 'mcq_multi') {
+        const co = a.result?.correctOptions
+        if (co) {
+          const selected = a.selected ?? []
+          const right = selected.filter((s) => co.includes(s))
+          if (right.length > 0 && right.length === selected.length) score += right.length === co.length ? 4 : right.length
+        }
+        wrong++
+      } else {
+        score -= 1
+        wrong++
+      }
     }
     return { correct, wrong, checked, score, time, total: questions?.length ?? 0 }
   }, [questions, answers])
@@ -202,7 +219,7 @@ export function PyqPracticeView({ yearParam, subjectParam, chapterParam, loggedI
         </div>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           {[
-            { label: 'Score', value: `${stats.score >= 0 ? '+' : ''}${stats.score}`, sub: '+4 correct · −1 wrong' },
+            { label: 'Score', value: `${stats.score >= 0 ? '+' : ''}${stats.score}`, sub: '+4 correct · −1 wrong · partial on multi' },
             { label: 'Accuracy', value: `${acc}%`, sub: `${stats.correct}/${stats.checked} checked` },
             { label: 'Attempted', value: `${stats.checked}/${stats.total}`, sub: `${stats.total - stats.checked} left unchecked` },
             { label: 'Time', value: `${Math.floor(stats.time / 60)}m ${stats.time % 60}s`, sub: `avg ${stats.checked ? Math.round(stats.time / stats.checked) : 0}s / Q` },

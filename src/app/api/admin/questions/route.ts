@@ -140,6 +140,8 @@ export async function PATCH(req: NextRequest) {
     if (!question) throw new HttpError(404, 'Question not found')
 
     const data: Prisma.QuestionUpdateInput = {}
+    // options swap is staged and applied atomically in the final update below
+    let pendingOptions: Prisma.QuestionUpdateInput['options'] | undefined
 
     if (body.verificationStatus !== undefined) {
       const s = String(body.verificationStatus)
@@ -177,15 +179,32 @@ export async function PATCH(req: NextRequest) {
     if (body.sourceReference !== undefined) data.sourceReference = body.sourceReference || null
 
     // Options replacement (full set, with isCorrect flags)
+    // 2026-12-15 bug-hunt fix: the old flow ran `deleteMany` here and then
+    // re-read options from the DB to validate `correctOptions` — a combined
+    // options+correctOptions PATCH left the question with ZERO options when
+    // validation threw (data loss). Now: validate against the INCOMING list,
+    // and swap delete/create inside the single final `question.update`.
     if (Array.isArray(body.options)) {
       const options = body.options as { text: string; isCorrect?: boolean }[]
       if (options.length < 2) throw new HttpError(400, 'Need at least 2 options')
-      await db.questionOption.deleteMany({ where: { questionId: id } })
-      data.options = {
+      pendingOptions = {
+        deleteMany: {},
         create: options.map((o, idx) => ({ idx, text: String(o.text), isCorrect: !!o.isCorrect })),
       }
-    }
-    if (body.correctOptions !== undefined && Array.isArray(body.correctOptions)) {
+      if (body.correctOptions !== undefined && Array.isArray(body.correctOptions)) {
+        // correctOptions must reference idx within the NEW options list
+        for (const c of body.correctOptions) {
+          if (!options.some((_, idx) => idx === c)) throw new HttpError(400, `correctOption ${c} out of range`)
+        }
+        const correct = [...new Set(body.correctOptions as number[])]
+        if (question.type === 'mcq_single' && correct.length !== 1) throw new HttpError(400, 'mcq_single needs exactly one correct option')
+        if (question.type === 'mcq_multi' && correct.length < 2) throw new HttpError(400, 'mcq_multi needs at least two correct options')
+        data.correctOptions = correct
+        // flags come from the new options themselves
+        pendingOptions.create = options.map((o, idx) => ({ idx, text: String(o.text), isCorrect: correct.includes(idx) || !!o.isCorrect }))
+      }
+    } else if (body.correctOptions !== undefined && Array.isArray(body.correctOptions)) {
+      // no options replacement: validate against the EXISTING options in DB
       const opts = await db.questionOption.findMany({ where: { questionId: id } })
       for (const c of body.correctOptions) {
         if (!opts.some((o) => o.idx === c)) throw new HttpError(400, `correctOption ${c} out of range`)
@@ -200,6 +219,7 @@ export async function PATCH(req: NextRequest) {
         await db.questionOption.updateMany({ where: { questionId: id, idx: c }, data: { isCorrect: true } })
       }
     }
+    if (pendingOptions) data.options = pendingOptions
     if (body.numericalAnswer !== undefined) {
       const v = String(body.numericalAnswer)
       if (v !== '' && isNaN(Number(v))) throw new HttpError(400, 'numericalAnswer must be numeric')

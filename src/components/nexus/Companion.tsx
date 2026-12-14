@@ -91,7 +91,11 @@ export function CompanionDock({ waifu }: { waifu: WaifuDef | null }) {
       // (answer events fire from graded practice; result fires post-mock).
       try {
         const a = loadAffinity()
-        const kind = ev.kind === 'answer' ? 'answer' : ev.kind === 'result' ? 'mock' : ev.kind === 'streak' ? 'streak' : 'attempt'
+        // 2026-12-15 bug-hunt fix: a WRONG answer used to fire the full
+        // 'answer' award (+3 bond +2 sparks) — sparks are "earned from correct
+        // answers" per the WaifuDex copy; wrong answers map to 'attempt'
+        // (+1 bond, no sparks), matching the XP engine's answer/attempt split.
+        const kind = ev.kind === 'answer' ? (ev.correct ? 'answer' : 'attempt') : ev.kind === 'result' ? 'mock' : ev.kind === 'streak' ? 'streak' : 'attempt'
         const updated = awardAffinity(a, waifu.slug, kind)
         saveAffinity(updated)
         setBond(bondProgress(updated.points[waifu.slug] ?? 0))

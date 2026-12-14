@@ -231,6 +231,9 @@ export function FormulasView({ taxonomy: taxonomyProp, loggedIn: loggedInProp, o
       return true
     } catch (e) {
       toast({ title: 'Could not save', description: (e as Error).message, variant: 'destructive' })
+      // 2026-12-15 bug-hunt fix: drop the optimistic override so the failed
+      // toggle (star/learned stuck ON) doesn't shadow the fresh reload data.
+      setOverride(null)
       reload()
       return false
     }

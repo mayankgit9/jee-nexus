@@ -9,23 +9,41 @@
  *    and never caches private/auth endpoints (chat, stats, admin, auth…)
  *  - bounded, trimmed caches so storage stays small
  */
-const VERSION = 'jee-nexus-v1'
+const VERSION = 'jee-nexus-v2'
 const SHELL_CACHE = `${VERSION}-shell`
 const STATIC_CACHE = `${VERSION}-static`
 const DATA_CACHE = `${VERSION}-data`
 
 const SHELL_ASSETS = ['/', '/offline.html', '/manifest.json', '/logo.svg', '/icon-192.png', '/icon-512.png']
 
+// 2026-12-15 bug-hunt fix: the worker 307-redirects /offline.html → /offline
+// (Next path normalization), and cache.add all() rejects redirects in some
+// browsers → install failed and offline fallback never precached. Precache
+// /offline separately with redirect-following, and serve BOTH names from the
+// /offline cache entry.
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    (async () => {
+      const shell = await caches.open(SHELL_CACHE)
+      await shell.addAll(SHELL_ASSETS).catch(() => {}) // best-effort; /offline handled below
+      // follow the 307 to /offline and cache the final response under both keys
+      try {
+        const res = await fetch('/offline.html', { redirect: 'follow' })
+        if (res.ok) {
+          await shell.put('/offline', res)
+          const clone = await fetch('/offline.html', { redirect: 'follow' })
+          if (clone.ok) await shell.put('/offline.html', clone)
+        }
+      } catch { /* offline fallback already best-effort via addAll */ }
+      await self.skipWaiting()
+    })()
+  )
+})
+
 // Only these public, non-sensitive GET endpoints may be cached offline.
 const CACHEABLE_API = [/^\/api\/taxonomy/, /^\/api\/questions\/detail/, /^\/api\/pyq/, /^\/api\/formulas/]
 
 const CACHE_LIMITS = { [STATIC_CACHE]: 300, [DATA_CACHE]: 250 }
-
-self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(SHELL_CACHE).then((c) => c.addAll(SHELL_ASSETS)).then(() => self.skipWaiting())
-  )
-})
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
@@ -62,7 +80,7 @@ self.addEventListener('fetch', (event) => {
           caches.open(SHELL_CACHE).then((c) => c.put('/', copy)).catch(() => {})
           return res
         })
-        .catch(() => caches.match('/').then((r) => r || caches.match('/offline.html')))
+        .catch(() => caches.match('/').then((r) => r || caches.match('/offline').then((o) => o || caches.match('/offline.html'))))
     )
     return
   }

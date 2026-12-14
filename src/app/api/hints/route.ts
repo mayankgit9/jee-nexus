@@ -17,7 +17,7 @@ export async function GET(req: NextRequest) {
   try {
     const user = await getSessionUser()
     if (user) await rateLimit(`hints:${user.id}`, 120, 60_000)
-    else await rateLimit(`hints-ip:${req.headers.get('x-forwarded-for') ?? 'local'}`, 60, 60_000)
+    else await rateLimit(`hints-ip:${req.headers.get('cf-connecting-ip') ?? req.headers.get('x-forwarded-for') ?? 'local'}`, 60, 60_000)
 
     const questionId = req.nextUrl.searchParams.get('questionId')
     if (!questionId) throw new HttpError(400, 'questionId is required')
