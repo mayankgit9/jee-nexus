@@ -21,6 +21,7 @@ import {
   loadAffinity, saveAffinity, awardAffinity, bondProgress, BOND_STAGE_NAMES,
   type WaifuDef, type Rarity,
 } from '@/lib/waifu'
+import { sparkMultiplierFor, missionTick } from '@/lib/waifuLife'
 import { computeLevel, type LevelInfo, type LevelStats } from '@/components/nexus/level'
 import { navigate } from '@/lib/client'
 import { cn } from '@/lib/utils'
@@ -96,9 +97,19 @@ export function CompanionDock({ waifu }: { waifu: WaifuDef | null }) {
         // answers" per the WaifuDex copy; wrong answers map to 'attempt'
         // (+1 bond, no sparks), matching the XP engine's answer/attempt split.
         const kind = ev.kind === 'answer' ? (ev.correct ? 'answer' : 'attempt') : ev.kind === 'result' ? 'mock' : ev.kind === 'streak' ? 'streak' : 'attempt'
-        const updated = awardAffinity(a, waifu.slug, kind)
+        // 9.0: spark multiplier — bond perk (stage 3+) × waifu-of-the-day,
+        // capped at 2× (see waifuLife.ts).
+        const mult = sparkMultiplierFor(a, waifu.slug)
+        const updated = awardAffinity(a, waifu.slug, kind, mult)
         saveAffinity(updated)
         setBond(bondProgress(updated.points[waifu.slug] ?? 0))
+        // 9.0: daily mission ticks — every graded answer/mock flows through
+        // here, so the dock is the single event hub.
+        try {
+          if (ev.kind === 'answer') missionTick('answer')
+          if (ev.kind === 'answer' && ev.correct) missionTick('correct')
+          if (ev.kind === 'result') missionTick('mock')
+        } catch { /* missions are optional flavor */ }
       } catch { /* storage blocked — affinity is optional flavor */ }
       let bucket: Parameters<typeof pickQuote>[1] = 'greet'
       if (ev.kind === 'answer') bucket = ev.correct ? 'correct' : 'wrong'

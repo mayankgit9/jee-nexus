@@ -658,6 +658,13 @@ export interface AffinityState {
   giftsOwned: Record<string, string[]>
   /** sparks currency (earned from correct answers + mocks) */
   sparks: number
+  // ---- 9.0 "Waifu Life" additions (optional; older saves default them) ----
+  /** 9.0: last study-date day per slug (one date per waifu per IST day) */
+  lastDate?: Record<string, string>
+  /** 9.0: lifetime dates taken per slug */
+  dateCount?: Record<string, number>
+  /** 9.0: lifetime dates across all companions */
+  datesTotal?: number
 }
 
 export function loadAffinity(): AffinityState {
@@ -671,6 +678,10 @@ export function loadAffinity(): AffinityState {
         lastPat: v.lastPat && typeof v.lastPat === 'object' ? v.lastPat : {},
         giftsOwned: v.giftsOwned && typeof v.giftsOwned === 'object' ? v.giftsOwned : {},
         sparks: typeof v.sparks === 'number' ? v.sparks : 0,
+        // 9.0 optional fields — missing in pre-9.0 saves
+        ...(v.lastDate && typeof v.lastDate === 'object' ? { lastDate: v.lastDate } : {}),
+        ...(v.dateCount && typeof v.dateCount === 'object' ? { dateCount: v.dateCount } : {}),
+        ...(typeof v.datesTotal === 'number' ? { datesTotal: v.datesTotal } : {}),
       }
     }
   } catch { /* corrupted -> default */ }
@@ -700,10 +711,17 @@ export function bondProgress(points: number): { level: number; into: number; nee
 export const BOND_STAGE_NAMES = ['Acquainted', 'Warmed Up', 'Trusted', 'Devoted', 'Soulbound']
 
 /** Award affinity for a study action while this companion is active. */
-export function awardAffinity(a: AffinityState, slug: string, kind: 'answer' | 'attempt' | 'streak' | 'mock'): AffinityState {
+export function awardAffinity(
+  a: AffinityState,
+  slug: string,
+  kind: 'answer' | 'attempt' | 'streak' | 'mock',
+  /** 9.0: optional spark multiplier (bond perk × waifu-of-the-day), capped 2×. */
+  sparkMult = 1,
+): AffinityState {
   const gain = kind === 'answer' ? 3 : kind === 'attempt' ? 1 : kind === 'streak' ? 10 : 25
   const points = { ...a.points, [slug]: (a.points[slug] ?? 0) + gain }
-  const sparks = a.sparks + (kind === 'answer' ? 2 : kind === 'mock' ? 10 : 0)
+  const base = kind === 'answer' ? 2 : kind === 'mock' ? 10 : 0
+  const sparks = a.sparks + Math.round(base * Math.min(sparkMult, 2))
   return { ...a, points, sparks }
 }
 
