@@ -8,7 +8,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import {
   Home, Dice5, Library, BarChart3, BookMarked, User, LogIn, LogOut, Moon, Sun, Menu, X,
   ClipboardList, ShieldCheck, MessageSquare, MoreHorizontal, Search, Trophy, ChevronDown,
-  RefreshCw, NotebookPen, Sigma, CalendarCheck, ChevronsLeft, ChevronsRight, MonitorPlay, Heart,
+  RefreshCw, NotebookPen, Sigma, CalendarCheck, ChevronsLeft, ChevronsRight, MonitorPlay, Heart, Gamepad2,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import {
@@ -37,6 +37,7 @@ import { StudyView } from '@/components/views/StudyView'
 import { CommandPalette } from '@/components/CommandPalette'
 import { CompanionDock, LevelUpCeremony, useLevelWatch, XPMeter } from '@/components/nexus/Companion'
 import { WaifuDexView } from '@/components/views/WaifuDexView'
+import { WaifuPracticeView } from '@/components/views/WaifuPracticeView'
 import type { SessionUser, SubjectKey } from '@/lib/types'
 import { useHashRoute, useApi, navigate, api } from '@/lib/client'
 import { installOfflineSync } from '@/lib/offline'
@@ -77,6 +78,7 @@ const NAV_GROUPS: { label: string; items: { view: string; label: string; icon: t
     label: 'Companions',
     items: [
       { view: 'waifudex', label: 'WaifuDex', icon: Heart },
+      { view: 'waifu-practice', label: 'Practice with Waifus', icon: Gamepad2 },
     ],
   },
   {
@@ -652,6 +654,13 @@ export default function App() {
                 {(view === 'login' || view === 'profile') && <ProfileView user={user} onUserChange={setUser} />}
                 {view === 'mock' && <MockView loggedIn={!!user} onRequireAuth={() => navigate('/login')} />}
                 {view === 'waifudex' && <WaifuDexView level={info?.level ?? 1} activeSlug={waifu?.slug ?? ''} />}
+                {view === 'waifu-practice' && (
+                  <WaifuPracticeView
+                    level={info?.level ?? 1}
+                    loggedIn={!!user}
+                    onRequireAuth={() => navigate('/login')}
+                  />
+                )}
                 {view === 'community' && <CommunityView user={user} loggedIn={!!user} onRequireAuth={() => navigate('/login')} />}
                 {view === 'leaderboard' && <LeaderboardView user={user} onRequireAuth={() => navigate('/login')} />}
                 {view === 'admin' && <AdminView isAdmin={user?.role === 'admin'} />}

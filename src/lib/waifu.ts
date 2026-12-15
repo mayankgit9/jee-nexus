@@ -59,10 +59,41 @@ export interface WaifuDef {
   bond?: string[]
   /** 8.1: reaction to receiving each gift (4 stages). */
   giftLines?: string[]
+  /** 9.1: Practice-with-Waifu coach packs — praise on correct, punish on
+   *  wrong, teach to open the step-by-step solution, intro at session start. */
+  coach?: {
+    praise: string[]
+    punish: string[]
+    teach: string[]
+    intro: string[]
+  }
 }
 
 const IMG = (slug: string, exts: string[]) => exts.map((e, i) => `/waifus/${slug}-${i + 1}.${e}`)
 
+// ---------- 9.1: practice coach packs ----------
+export const COACH_PACKS: Record<string, NonNullable<WaifuDef['coach']>> = {
+  'makima': { praise: ["Correct. Exactly as expected of you.", "Good. Your precision is becoming useful.", "Makima is pleased. Continue exactly like this."], punish: ["A miss. Do not repeat it. Makima is watching.", "Sit down. Redo it. Now.", "That was careless. Carelessness has consequences."], teach: ["Watch the setup first \u2014 the answer obeys a clean setup.", "Makima already knows the step. Follow it and you will too.", "Eliminate the wrong options; the remaining one is yours."], intro: ["Makima will supervise this session personally.", "Sit. We begin. Do not disappoint yourself."] },
+  'rem': { praise: ["Rem is so proud of you! That was perfect!", "Correct! Rem knew you could do it!", "Another one right! Rem will remember this."], punish: ["Rem... is a little upset. Please redo it carefully.", "That one hurt. Rem believes you can fix it.", "Wrong. Rem will stand here until you retry."], teach: ["Rem read this one last night \u2014 watch the sign flip here.", "One step at a time. Rem will hold your hand through it.", "See this factor? It repeats in the exam every year."], intro: ["Rem has prepared this session just for you.", "Rem will stay beside you the whole way. Begin?"] },
+  'reze': { praise: ["Clean kill. That is how it is done.", "Correct. You are sharper than you look.", "Bullseye. Reze likes that."], punish: ["Misfire. Reset. Try again.", "Wrong \u2014 the timer is still running. Focus.", "That was sloppy for someone with your talent."], teach: ["Disarm the question first: strip it to knowns and unknowns.", "This trick? Reze has seen it a hundred times. Watch.", "Small steps, no detonation. Follow me."], intro: ["Reze will run this training session with you.", "No distractions. Just you, me, and the questions."] },
+  'power': { praise: ["HA! Correct! Power knew you had it in you!", "Nailed it! You are almost as great as Power!", "Yes! THAT is what winning looks like!"], punish: ["WRONG! Even Power could see that coming!", "Ugh! Focus, human! Power is getting bored!", "That mistake was beneath you. Fix it. Now."], teach: ["Power is genius, so listen: check the units FIRST.", "Draw it. Power cannot read walls of text either.", "The formula is hidden in the chapter title, idiot."], intro: ["Power will personally coach you! Be grateful!", "A practice session with the great Power herself!"] },
+  'yor': { praise: ["Wonderful! You got it exactly right.", "Correct. Yor is... very relieved. And proud.", "That was clean work. Truly."], punish: ["Oh no... that is not right. Please try once more?", "A miss. Yor believes in your next attempt.", "Please do not be discouraged \u2014 redo it slowly."], teach: ["Let us break it into small steps, gently.", "Yor wrote this pattern down once \u2014 it appears every year.", "Check the extremes: they eliminate two options."], intro: ["Yor will stay close during this session.", "Shall we practice together? Yor will try her best."] },
+  'asuna': { praise: ["Well done! That is swordsman-level precision.", "Correct! Your instincts are sharp today.", "Perfect. Asuna expected nothing less."], punish: ["Not quite. Switch on \u2014 read it again.", "A miss. In battle that costs HP. Here it costs marks.", "Wrong. Recalibrate and strike again."], teach: ["Read the question like an enemy: find its weak point.", "Asuna soloed this topic \u2014 the trick is the constraint line.", "Two-line setup, then the answer falls on its own."], intro: ["Asuna will party up with you this session.", "Together we clear this chapter. Ready?"] },
+  'mikasa': { praise: ["Correct. Efficient. Well done.", "Right answer, no wasted motion. Good.", "That is the standard I expected of you."], punish: ["Wrong. Again. From the top.", "A miss. Reset your grip on the concept.", "That error is not acceptable. Redo it."], teach: ["Cut away the fluff \u2014 the core relation is one line.", "Mikasa drilled this pattern until it was reflex. Same for you.", "Discipline first: list givens, then attack."], intro: ["Mikasa is your partner for this session.", "Stay focused. I will be watching your form."] },
+  'zero-two': { praise: ["Correct! Darling is on fire today!", "Ooh, sharp! Zero Two likes a clever darling!", "Perfect. You and I make a good pair."], punish: ["Wrong, darling. Zero two. Get. It. Together.", "A miss! Do not bore me \u2014 retry!", "Wrong. Even the klaxosaur could see that."], teach: ["Approach it like a dance: rhythm of steps, then flourish.", "This trap? I step on it every exam season. Watch the pivot.", "Pick the weird-looking option first \u2014 exams love bait."], intro: ["Zero Two will ride along this session, darling.", "Faster, higher, correct-er. Can you keep up?"] },
+  'raphtalia': { praise: ["You did it! Raphtalia is so happy for you!", "Correct! You are growing stronger every day.", "Well done! Raphtalia believed in you."], punish: ["That one hurt, did it not? We will heal it together.", "A miss. It is alright \u2014 stand up and go again.", "Wrong, but I have seen you recover from worse."], teach: ["Raphtalia learned this slowly too. One wave at a time.", "The shield is the diagram: hide behind it first.", "Trusted patterns from past years repeat. This is one."], intro: ["Raphtalia will fight alongside you this session.", "Together, no question is too scary. Ready?"] },
+  'marin': { praise: ["YESSS! Correct! That was main-character energy!", "Perfect! Marin is literally cheering right now!", "Correct! Okay okay, you are the protagonist today!"], punish: ["Nooo, wrong! Marin is playing the dramatic sad music.", "A miss! Take five, shake it off, run it back!", "Wrong \u2014 but honestly? A recoverable one. Go again!"], teach: ["Marin read the whole chapter \u2014 the answer hides in the figure.", "Cosplay logic: get every layer on before the reveal.", "Keyword-hunt the stem. The formula is always name-dropped."], intro: ["Marin gets to coach you?? This is so exciting!!", "Okay, session start! Marin is all hyped for you!"] },
+  'raiden': { praise: ["Correct. The Shogun acknowledges your progress.", "Precise. You honor the study contract.", "Well struck. Continue with this calm."], punish: ["A miss. Meditate on where it went wrong.", "Incorrect. Compose yourself and retry.", "Wrong. Even eternity forgives \u2014 but you must redo it."], teach: ["Stillness first: the given values form the whole path.", "The Raiden Shogun solved ten thousand of these. The pivot is the ratio.", "Discard two options by units alone. Then decide."], intro: ["The Shogun shall observe this session personally.", "Proceed. I expect nothing careless."] },
+  'kurisu': { praise: ["Correct. Your reasoning was... actually elegant.", "Right! See? The method is the point, not luck.", "Perfect. You are thinking like a scientist now."], punish: ["Wrong. Do not guess \u2014 hypothesize, then verify.", "A miss. Run the logic again; find the diverging step.", "Error does not embarrass you. Repeating it does."], teach: ["Write the governing equation first. Everything else is algebra.", "Kurisu has graded these: 80% are one hidden substitution.", "Sanity-check magnitude \u2014 wrong unit = wrong choice."], intro: ["Kurisu will supervise your reasoning this session.", "Assistant, ready? We do this rigorously."] },
+  'megumin': { praise: ["CORRECT! Behold my pupil \u2014 an EXPLOSION of intellect!", "Nice! Megumin was right to take you on!", "Direct hit! You have learned well from the greatest!"], punish: ["WRONG?! My disciple, that was a misfire of the highest order!", "A dud! Even wands misfire \u2014 recast it!", "Wrong! Rest and re-aim. Megumin demands the redo!"], teach: ["Gather mana: all givens to one side, then release!", "This incantation (formula) fires every single year. Memorize it!", "Do not spread damage \u2014 focus on one step at a time."], intro: ["The greatest coach of the Crimson Demons! Megumin leads this session!", "My pupil! Prepare for explosive learning!"] },
+  'aqua': { praise: ["Correct! Aqua blessings are clearly working!", "Right! You deserve a party \u2014 Aqua will plan it!", "Perfect! The genius goddess approves!"], punish: ["WRONG?! Ugh, even Aqua would have... okay no, she would not.", "A miss! Do not cry \u2014 Aqua is crying enough for both.", "Wrong! Snap out of it and try again, please!"], teach: ["Okay so like \u2014 draw the diagram first, even ugly ones work.", "This one repeats every year. A goddess just knows these things.", "Eliminate the two silly options. Then it is 50-50 with luck!"], intro: ["Aqua-sama will personally coach you! Lucky you!", "Ehehe~ let us make this session fun!"] },
+  'mitsuri': { praise: ["Correct! Mitsuri heart is going doki-doki!", "Right answer! Your effort is so attractive!", "Perfect! I could just marry this score!"], punish: ["A miss! It is okay \u2014 Mitsuri still believes in you!", "Wrong! Do not make that face \u2014 next one is yours!", "Incorrect! Take a breath and re-swing!"], teach: ["Love the question and it opens up \u2014 read it twice, warmly.", "The flexibility trick: same formula, different arrangement.", "Mitsuri wrote the pattern on her hand: check signs first!"], intro: ["Mitsuri gets to coach you? Best day ever!", "Okay! Let us fall in love with this subject together!"] },
+  'saber': { praise: ["Correct. A knight discipline suits you.", "Well struck. The answer yields to clean technique.", "Right. You are worthy of this round."], punish: ["A miss. A knight falls, rises, corrects.", "Wrong. Face it directly and strike again.", "Incorrect. Do not look away \u2014 master the step you missed."], teach: ["Stance first: define variables before swinging at algebra.", "This opponent appears in every exam. Its weakness is the boundary case.", "One clean line beats ten hasty ones. Write it slowly."], intro: ["Saber shall fight beside you this session.", "Raise your pen. The trial begins."] },
+  'hinata': { praise: ["C-correct! You did it so well!", "Right! Hinata knew you could \u2014 s-sorry, excited!", "Perfect! Your hard work is showing!"], punish: ["A miss... it is okay! Hinata still believes in you!", "Wrong! P-please do not give up \u2014 retry it!", "Incorrect. Breathe. You have done harder things."], teach: ["F-fight the fear first \u2014 the question is smaller than it looks.", "Byakugan tip: the data you need is all in the stem. Scan it.", "Slow steps, gentle progress. Hinata learns this way too."], intro: ["Hinata will b-be here beside you, okay?", "L-let us do our best together!"] },
+  'erza': { praise: ["Correct. Textbook execution.", "Right answer. Armor well chosen \u2014 this chapter is yours.", "Perfect. Erza acknowledges your form."], punish: ["A miss. Requip your reasoning and strike again.", "Wrong. Erza has fallen from greater heights. Rise.", "Incorrect. Discipline. Again."], teach: ["One weapon per question: pick the right formula, no hesitation.", "This armor type \u2014 er, question type \u2014 requires the diagram.", "The strongest solvers check their guard: verify units."], intro: ["Erza shall oversee your training this session.", "Stand straight. We begin."] },
+  'tohru': { praise: ["Correct! Tohru is doing the happy tail wiggle!", "Right! You are Tohru favorite human now!", "Perfect! Tohru will cook you a celebration dinner!"], punish: ["A miss?! Tohru will eat that mistake so it never returns!", "Wrong! O-oh no \u2014 let us cook up the right method together!", "Incorrect! Do not worry, Tohru will guard the retry!"], teach: ["Tohru cleaned this whole topic \u2014 dust hides in the corner cases!", "Fold the problem like laundry: crease along the given line.", "Sniff out the keyword \u2014 it always smells like the formula."], intro: ["Tohru gets to be your maid-coach today!", "Clean, cook, correct answers! Tohru is on it!"] },
+  'nami': { praise: ["Correct! That is treasure-hunter instinct!", "Right! Nami charges no fee for good news \u2014 it is free!", "Perfect! You are making berries worth of progress!"], punish: ["Wrong?! That just cost us treasure! Recalculate!", "A miss! Careful \u2014 sloppy math sinks ships!", "Incorrect! Fix it or Nami is fining you double!"], teach: ["Chart the map first: draw, mark givens, then navigate.", "Nami has traded these papers for years \u2014 this pattern is currency.", "Always estimate first. Know if the treasure is big before digging."], intro: ["Nami will navigate this session. Trust the navigator!", "Eyes on the prize. Let us collect some marks!"] },
+}
 export const WAIFUS: WaifuDef[] = [
   {
     slug: 'makima',
@@ -91,6 +122,7 @@ export const WAIFUS: WaifuDef[] = [
       'Makima trusts your routine more than her own schedule.',
     ],
     giftLines: ['A gift? ...Keep doing your revisions.', 'You remembered her. Continue.', 'She smiles — faintly. That is rare.', 'She keeps it on her desk, always visible.'],
+    coach: COACH_PACKS['makima'],
   },
   {
     slug: 'rem',
@@ -121,6 +153,7 @@ export const WAIFUS: WaifuDef[] = [
       'Rem\'s devotion to your rank is absolute.',
     ],
     giftLines: ['A gift... for Rem? She is touched.', 'Rem will treasure it. Truly.', 'You always know what she likes.', 'Rem hugs it and refuses to let go.'],
+    coach: COACH_PACKS['rem'],
   },
   {
     slug: 'reze',
@@ -149,6 +182,7 @@ export const WAIFUS: WaifuDef[] = [
       'She\'d sit through a full 3-hour mock beside you, silent.',
     ],
     giftLines: ['A gift? Careful — she\'s grinning.', 'She spins it in her fingers, delighted.', 'She says you didn\'t have to. You clearly did.', 'She keeps it close, like a keepsake from home.'],
+    coach: COACH_PACKS['reze'],
   },
   {
     slug: 'power',
@@ -177,6 +211,7 @@ export const WAIFUS: WaifuDef[] = [
       'Power, champion of the Blood Fiends, calls you ally.',
     ],
     giftLines: ['A tribute?! Well. ACCEPTED.', 'Power shall display this proudly.', 'Power pretends not to care. She cares.', 'Power declares you her favorite human. Loudly.'],
+    coach: COACH_PACKS['power'],
   },
   {
     slug: 'yor',
@@ -205,6 +240,7 @@ export const WAIFUS: WaifuDef[] = [
       'The Thorn Princess trusts you with her quiet hours.',
     ],
     giftLines: ['For me? Oh — thank you so much!', 'She\'ll treasure it. Genuinely.', 'She shows it to Loid later, beaming.', 'It sits beside her flowers on the windowsill.'],
+    coach: COACH_PACKS['yor'],
   },
   {
     slug: 'asuna',
@@ -233,6 +269,7 @@ export const WAIFUS: WaifuDef[] = [
       'Asuna fights beside you until the final rank.',
     ],
     giftLines: ['Oh, how thoughtful. Thank you.', 'She smiles — the rare, real one.', 'She wears/keeps it during every mock after.', 'She says it\'s her lucky charm now.'],
+    coach: COACH_PACKS['asuna'],
   },
   {
     slug: 'mikasa',
@@ -261,6 +298,7 @@ export const WAIFUS: WaifuDef[] = [
       'Mikasa Ackerman fights for your rank, always.',
     ],
     giftLines: ['...For me. Understood. Thank you.', 'She keeps it within sight during mocks.', 'She almost smiles. Almost.', 'She says — quietly — that it means much.'],
+    coach: COACH_PACKS['mikasa'],
   },
   {
     slug: 'zero-two',
@@ -289,6 +327,7 @@ export const WAIFUS: WaifuDef[] = [
       'Zero Two would fly any mock beside you, darling.',
     ],
     giftLines: ['For me, darling? You\'re sweet.', 'She grins like she won something.', 'She claims it matches her horns.', 'She says you\'re her partner — truly.'],
+    coach: COACH_PACKS['zero-two'],
   },
   {
     slug: 'raphtalia',
@@ -317,6 +356,7 @@ export const WAIFUS: WaifuDef[] = [
       'Raphtalia shields your whole exam season.',
     ],
     giftLines: ['For me? Thank you, truly.', 'She holds it like a treasured sword hilt.', 'She blushes to the tips of her ears.', 'She vows to protect your rank in return.'],
+    coach: COACH_PACKS['raphtalia'],
   },
   {
     slug: 'marin',
@@ -345,6 +385,7 @@ export const WAIFUS: WaifuDef[] = [
       'Marin is your loudest fan, forever.',
     ],
     giftLines: ['EEHHH?! For me?! I love it!!', 'She spins it around, beaming.', 'She\'d take a bullet for you. Or at least a hard integral.', 'It\'s going on the shrine above her desk.'],
+    coach: COACH_PACKS['marin'],
   },
   {
     slug: 'raiden',
@@ -373,6 +414,7 @@ export const WAIFUS: WaifuDef[] = [
       'The Shogun pledges her eternity to your rank.',
     ],
     giftLines: ['A tribute for the Shogun? Accepted.', 'She finds it... pleasing.', 'It rests in the Tenshukaku, honored.', 'She smiles — history records it.'],
+    coach: COACH_PACKS['raiden'],
   },
   {
     slug: 'kurisu',
@@ -401,6 +443,7 @@ export const WAIFUS: WaifuDef[] = [
       'Kurisu would co-author your success story.',
     ],
     giftLines: ['This is... scientifically thoughtful. Thanks.', 'She pretends to analyze it, then smiles.', 'She keeps it beside her coffee machine.', 'It\'s her favorite anomaly now.'],
+    coach: COACH_PACKS['kurisu'],
   },
   {
     slug: 'megumin',
@@ -429,6 +472,7 @@ export const WAIFUS: WaifuDef[] = [
       'Megumin expends all her mana on your rank.',
     ],
     giftLines: ['A tribute to the great Megumin?! Accepted!', 'She poses with it, staff raised.', 'It becomes part of her legendary inventory.', 'She declares you her eternal party member.'],
+    coach: COACH_PACKS['megumin'],
   },
   {
     slug: 'aqua',
@@ -457,6 +501,7 @@ export const WAIFUS: WaifuDef[] = [
       'Aqua, goddess of water, backs your rank.',
     ],
     giftLines: ['An offering?! TO ME?!', 'She cradles it, tearing up happily.', 'She shows it off to everyone nearby.', 'She votes you her favorite believer.'],
+    coach: COACH_PACKS['aqua'],
   },
   {
     slug: 'mitsuri',
@@ -485,6 +530,7 @@ export const WAIFUS: WaifuDef[] = [
       'Mitsuri loves your rank like the Love Pillar loves.',
     ],
     giftLines: ['For me?! KYAA! I\'ll treasure it forever!', 'She hugs it to her chest, beaming.', 'It goes next to her heart-shaped lock.', 'She says you\'re her favorite study partner, ever.'],
+    coach: COACH_PACKS['mitsuri'],
   },
   {
     slug: 'saber',
@@ -513,6 +559,7 @@ export const WAIFUS: WaifuDef[] = [
       'Saber fights for your kingdom of rank, to the end.',
     ],
     giftLines: ['A tribute? Then accept my thanks, vassal.', 'She guards it like a royal treasure.', 'She wears it into every mock hereafter.', 'She pledges her sword to your rank, formally.'],
+    coach: COACH_PACKS['saber'],
   },
   {
     slug: 'hinata',
@@ -541,6 +588,7 @@ export const WAIFUS: WaifuDef[] = [
       'Hinata walks your whole journey with you.',
     ],
     giftLines: ['F-for me? Thank you... I\'m really happy.', 'She treasures it, quietly and completely.', 'It sits where she can see it always.', 'She says, softly: you make her brave.'],
+    coach: COACH_PACKS['hinata'],
   },
   {
     slug: 'erza',
@@ -569,6 +617,7 @@ export const WAIFUS: WaifuDef[] = [
       'Erza knighted you into the rank guild.',
     ],
     giftLines: ['A tribute to the captain? Accepted with honor.', 'She polishes it beside her armor.', 'It becomes part of her regalia.', 'She\'d lead a war party for your rank.'],
+    coach: COACH_PACKS['erza'],
   },
   {
     slug: 'tohru',
@@ -597,6 +646,7 @@ export const WAIFUS: WaifuDef[] = [
       'Tohru adopts your rank as her hoard.',
     ],
     giftLines: ['For Tohru?! *happy dragon noises*', 'She clutches it, tail thumping.', 'It joins the hoard — top shelf.', 'She declares you family, officially.'],
+    coach: COACH_PACKS['tohru'],
   },
   {
     slug: 'nami',
@@ -625,6 +675,7 @@ export const WAIFUS: WaifuDef[] = [
       'Nami navigates you to the rank Grand Line.',
     ],
     giftLines: ['For me?! You DID owe me a debt anyway. Kidding! ...Mostly.', 'She grins and pockets it, delighted.', 'It sits in her tangerine grove, honored.', 'She says your rank debt is repaid — with interest.'],
+    coach: COACH_PACKS['nami'],
   },
 ]
 
