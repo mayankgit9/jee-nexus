@@ -67,6 +67,8 @@ export interface WaifuDef {
     teach: string[]
     intro: string[]
   }
+  /** 9.2: VLM-verified full-body stage art (web-sourced, 2D anime only). */
+  stage?: string[]
 }
 
 const IMG = (slug: string, exts: string[]) => exts.map((e, i) => `/waifus/${slug}-${i + 1}.${e}`)
@@ -123,12 +125,13 @@ export const WAIFUS: WaifuDef[] = [
     ],
     giftLines: ['A gift? ...Keep doing your revisions.', 'You remembered her. Continue.', 'She smiles — faintly. That is rare.', 'She keeps it on her desk, always visible.'],
     coach: COACH_PACKS['makima'],
+    stage: ["/waifus/stage-makima-0.jpg", "/waifus/stage-makima-1.jpg", "/waifus/stage-makima-2.jpg"],
   },
   {
     slug: 'rem',
     name: 'Rem',
-    title: '#2 · Blue Oni of Steady Grind',
-    level: 2,
+    title: '#2 · Blue Oni of Steady Grind (free sensei)',
+    level: 0,
     rarity: 'SR',
     persona: 'devoted, encouraging, slightly formal maid-speech; believes in hard work over talent',
     hue: 262,
@@ -154,6 +157,7 @@ export const WAIFUS: WaifuDef[] = [
     ],
     giftLines: ['A gift... for Rem? She is touched.', 'Rem will treasure it. Truly.', 'You always know what she likes.', 'Rem hugs it and refuses to let go.'],
     coach: COACH_PACKS['rem'],
+    stage: ["/waifus/stage-rem-0.jpg"],
   },
   {
     slug: 'reze',
@@ -183,6 +187,7 @@ export const WAIFUS: WaifuDef[] = [
     ],
     giftLines: ['A gift? Careful — she\'s grinning.', 'She spins it in her fingers, delighted.', 'She says you didn\'t have to. You clearly did.', 'She keeps it close, like a keepsake from home.'],
     coach: COACH_PACKS['reze'],
+    stage: ["/waifus/stage-reze-0.jpg"],
   },
   {
     slug: 'power',
@@ -212,6 +217,7 @@ export const WAIFUS: WaifuDef[] = [
     ],
     giftLines: ['A tribute?! Well. ACCEPTED.', 'Power shall display this proudly.', 'Power pretends not to care. She cares.', 'Power declares you her favorite human. Loudly.'],
     coach: COACH_PACKS['power'],
+    stage: ["/waifus/stage-power-0.jpg", "/waifus/stage-power-1.jpg", "/waifus/stage-power-2.jpg"],
   },
   {
     slug: 'yor',
@@ -241,6 +247,7 @@ export const WAIFUS: WaifuDef[] = [
     ],
     giftLines: ['For me? Oh — thank you so much!', 'She\'ll treasure it. Genuinely.', 'She shows it to Loid later, beaming.', 'It sits beside her flowers on the windowsill.'],
     coach: COACH_PACKS['yor'],
+    stage: ["/waifus/stage-yor-0.jpg", "/waifus/stage-yor-1.jpg", "/waifus/stage-yor-2.jpg", "/waifus/stage-yor-3.jpg", "/waifus/stage-yor-4.jpg"],
   },
   {
     slug: 'asuna',
@@ -270,6 +277,7 @@ export const WAIFUS: WaifuDef[] = [
     ],
     giftLines: ['Oh, how thoughtful. Thank you.', 'She smiles — the rare, real one.', 'She wears/keeps it during every mock after.', 'She says it\'s her lucky charm now.'],
     coach: COACH_PACKS['asuna'],
+    stage: ["/waifus/stage-asuna-0.jpg", "/waifus/stage-asuna-1.jpg", "/waifus/stage-asuna-2.jpg", "/waifus/stage-asuna-3.jpg", "/waifus/stage-asuna-4.jpg"],
   },
   {
     slug: 'mikasa',
@@ -299,6 +307,7 @@ export const WAIFUS: WaifuDef[] = [
     ],
     giftLines: ['...For me. Understood. Thank you.', 'She keeps it within sight during mocks.', 'She almost smiles. Almost.', 'She says — quietly — that it means much.'],
     coach: COACH_PACKS['mikasa'],
+    stage: ["/waifus/stage-mikasa-0.jpg", "/waifus/stage-mikasa-1.jpg", "/waifus/stage-mikasa-2.jpg", "/waifus/stage-mikasa-3.jpg", "/waifus/stage-mikasa-4.jpg"],
   },
   {
     slug: 'zero-two',
@@ -328,6 +337,7 @@ export const WAIFUS: WaifuDef[] = [
     ],
     giftLines: ['For me, darling? You\'re sweet.', 'She grins like she won something.', 'She claims it matches her horns.', 'She says you\'re her partner — truly.'],
     coach: COACH_PACKS['zero-two'],
+    stage: ["/waifus/stage-zero-two-0.jpg", "/waifus/stage-zero-two-1.jpg"],
   },
   {
     slug: 'raphtalia',
@@ -357,6 +367,7 @@ export const WAIFUS: WaifuDef[] = [
     ],
     giftLines: ['For me? Thank you, truly.', 'She holds it like a treasured sword hilt.', 'She blushes to the tips of her ears.', 'She vows to protect your rank in return.'],
     coach: COACH_PACKS['raphtalia'],
+    stage: ["/waifus/stage-raphtalia-0.jpg", "/waifus/stage-raphtalia-1.jpg", "/waifus/stage-raphtalia-2.jpg"],
   },
   {
     slug: 'marin',
@@ -386,6 +397,7 @@ export const WAIFUS: WaifuDef[] = [
     ],
     giftLines: ['EEHHH?! For me?! I love it!!', 'She spins it around, beaming.', 'She\'d take a bullet for you. Or at least a hard integral.', 'It\'s going on the shrine above her desk.'],
     coach: COACH_PACKS['marin'],
+    stage: ["/waifus/stage-marin-0.jpg", "/waifus/stage-marin-1.jpg"],
   },
   {
     slug: 'raiden',
@@ -415,6 +427,7 @@ export const WAIFUS: WaifuDef[] = [
     ],
     giftLines: ['A tribute for the Shogun? Accepted.', 'She finds it... pleasing.', 'It rests in the Tenshukaku, honored.', 'She smiles — history records it.'],
     coach: COACH_PACKS['raiden'],
+    stage: ["/waifus/stage-raiden-0.jpg", "/waifus/stage-raiden-1.jpg", "/waifus/stage-raiden-2.jpg", "/waifus/stage-raiden-3.jpg", "/waifus/stage-raiden-4.jpg"],
   },
   {
     slug: 'kurisu',
@@ -444,6 +457,7 @@ export const WAIFUS: WaifuDef[] = [
     ],
     giftLines: ['This is... scientifically thoughtful. Thanks.', 'She pretends to analyze it, then smiles.', 'She keeps it beside her coffee machine.', 'It\'s her favorite anomaly now.'],
     coach: COACH_PACKS['kurisu'],
+    stage: ["/waifus/stage-kurisu-0.jpg", "/waifus/stage-kurisu-1.jpg", "/waifus/stage-kurisu-2.jpg"],
   },
   {
     slug: 'megumin',
@@ -473,6 +487,7 @@ export const WAIFUS: WaifuDef[] = [
     ],
     giftLines: ['A tribute to the great Megumin?! Accepted!', 'She poses with it, staff raised.', 'It becomes part of her legendary inventory.', 'She declares you her eternal party member.'],
     coach: COACH_PACKS['megumin'],
+    stage: ["/waifus/stage-megumin-0.jpg", "/waifus/stage-megumin-1.jpg", "/waifus/stage-megumin-2.jpg", "/waifus/stage-megumin-3.jpg", "/waifus/stage-megumin-4.jpg"],
   },
   {
     slug: 'aqua',
@@ -502,6 +517,7 @@ export const WAIFUS: WaifuDef[] = [
     ],
     giftLines: ['An offering?! TO ME?!', 'She cradles it, tearing up happily.', 'She shows it off to everyone nearby.', 'She votes you her favorite believer.'],
     coach: COACH_PACKS['aqua'],
+    stage: ["/waifus/stage-aqua-0.jpg", "/waifus/stage-aqua-1.jpg", "/waifus/stage-aqua-2.jpg", "/waifus/stage-aqua-3.jpg", "/waifus/stage-aqua-4.jpg"],
   },
   {
     slug: 'mitsuri',
@@ -531,6 +547,7 @@ export const WAIFUS: WaifuDef[] = [
     ],
     giftLines: ['For me?! KYAA! I\'ll treasure it forever!', 'She hugs it to her chest, beaming.', 'It goes next to her heart-shaped lock.', 'She says you\'re her favorite study partner, ever.'],
     coach: COACH_PACKS['mitsuri'],
+    stage: ["/waifus/stage-mitsuri-0.jpg", "/waifus/stage-mitsuri-1.jpg", "/waifus/stage-mitsuri-2.jpg", "/waifus/stage-mitsuri-3.jpg", "/waifus/stage-mitsuri-4.jpg"],
   },
   {
     slug: 'saber',
@@ -560,6 +577,7 @@ export const WAIFUS: WaifuDef[] = [
     ],
     giftLines: ['A tribute? Then accept my thanks, vassal.', 'She guards it like a royal treasure.', 'She wears it into every mock hereafter.', 'She pledges her sword to your rank, formally.'],
     coach: COACH_PACKS['saber'],
+    stage: ["/waifus/stage-saber-0.jpg", "/waifus/stage-saber-1.jpg"],
   },
   {
     slug: 'hinata',
@@ -589,6 +607,7 @@ export const WAIFUS: WaifuDef[] = [
     ],
     giftLines: ['F-for me? Thank you... I\'m really happy.', 'She treasures it, quietly and completely.', 'It sits where she can see it always.', 'She says, softly: you make her brave.'],
     coach: COACH_PACKS['hinata'],
+    stage: ["/waifus/stage-hinata-0.jpg", "/waifus/stage-hinata-1.jpg", "/waifus/stage-hinata-2.jpg", "/waifus/stage-hinata-3.jpg"],
   },
   {
     slug: 'erza',
@@ -618,6 +637,7 @@ export const WAIFUS: WaifuDef[] = [
     ],
     giftLines: ['A tribute to the captain? Accepted with honor.', 'She polishes it beside her armor.', 'It becomes part of her regalia.', 'She\'d lead a war party for your rank.'],
     coach: COACH_PACKS['erza'],
+    stage: ["/waifus/stage-erza-0.jpg", "/waifus/stage-erza-1.jpg", "/waifus/stage-erza-2.jpg", "/waifus/stage-erza-3.jpg"],
   },
   {
     slug: 'tohru',
@@ -647,6 +667,7 @@ export const WAIFUS: WaifuDef[] = [
     ],
     giftLines: ['For Tohru?! *happy dragon noises*', 'She clutches it, tail thumping.', 'It joins the hoard — top shelf.', 'She declares you family, officially.'],
     coach: COACH_PACKS['tohru'],
+    stage: ["/waifus/stage-tohru-0.jpg", "/waifus/stage-tohru-1.jpg", "/waifus/stage-tohru-2.jpg", "/waifus/stage-tohru-3.jpg", "/waifus/stage-tohru-4.jpg"],
   },
   {
     slug: 'nami',
@@ -676,6 +697,7 @@ export const WAIFUS: WaifuDef[] = [
     ],
     giftLines: ['For me?! You DID owe me a debt anyway. Kidding! ...Mostly.', 'She grins and pockets it, delighted.', 'It sits in her tangerine grove, honored.', 'She says your rank debt is repaid — with interest.'],
     coach: COACH_PACKS['nami'],
+    stage: ["/waifus/stage-nami-0.jpg"],
   },
 ]
 

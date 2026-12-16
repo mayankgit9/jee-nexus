@@ -1,23 +1,27 @@
 'use client'
 
 // 9.1 — PRACTICE WITH WAIFUS: a fullscreen coached practice session.
-// The chosen waifu stands full-screen (animated idle bob + breath + react
-// motions), speaks a coach line per event (praise on correct, punish on
-// wrong, teach over the step-by-step solution), and the question card rides
-// in a floating panel beside her. Uses the existing /api/questions/random +
-// /api/questions/submit pipeline — no new backend.
+// The chosen waifu stands full-screen (VLM-verified web art, animated idle bob
+// + breath + pose crossfade + reaction FX), speaks a coach line per event
+// (praise on correct, punish on wrong, teach over the step-by-step solution),
+// and the question card rides in a floating panel beside her. Uses the
+// existing /api/questions/random + /api/questions/submit pipeline.
+//
+// 9.2 upgrades: stage images with pose crossfade, hearts/anger reaction FX,
+// keyboard shortcuts (1-4 pick, Enter submit, N next, S solution, Esc exit),
+// in-session subject switcher, session summary, XP via companion events.
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { X, ChevronRight, Sparkles, Volume2, RefreshCw, Users, ArrowLeft } from 'lucide-react'
+import { X, ChevronRight, ChevronLeft, Sparkles, RefreshCw, Users, Heart, Flame, BookOpen, GraduationCap } from 'lucide-react'
 import { api, navigate } from '@/lib/client'
 import { WAIFUS, COACH_PACKS, type WaifuDef } from '@/lib/waifu'
-import { loadCompanionPrefs } from '@/lib/waifu'
 import type { PublicQuestion, QuestionSolution, SubjectKey } from '@/lib/types'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { SUBJECT_META } from '@/lib/types'
 import { toast } from '@/hooks/use-toast'
+import { dispatchCompanionEvent } from '@/components/nexus/Companion'
 
 interface SubmittedResult {
   isCorrect: boolean | null
@@ -27,7 +31,7 @@ interface SubmittedResult {
   solution: QuestionSolution | null
 }
 
-type Phase = 'pick' | 'question' | 'verdict' | 'solution'
+type Phase = 'pick' | 'question' | 'verdict' | 'solution' | 'summary'
 
 interface Props {
   level: number
@@ -37,7 +41,13 @@ interface Props {
 
 const SUBJECTS: SubjectKey[] = ['physics', 'chemistry', 'mathematics']
 
-/** pick a random line from a pack, not repeating the previous one */
+/** stage art: VLM-verified full-body web images installed by the pipeline;
+ *  falls back to the waifu's static portraits when absent. */
+function stageImages(w: WaifuDef): string[] {
+  const stage = (w as WaifuDef & { stage?: string[] }).stage
+  return stage?.length ? stage : w.images
+}
+
 function pickLine(pack: string[], last: string | null): string {
   if (!pack.length) return ''
   const options = pack.length > 1 && last ? pack.filter((l) => l !== last) : pack
@@ -54,18 +64,21 @@ export function WaifuPracticeView({ level, loggedIn, onRequireAuth }: Props) {
   const [result, setResult] = useState<SubmittedResult | null>(null)
   const [line, setLine] = useState('')
   const [lineMood, setLineMood] = useState<'neutral' | 'praise' | 'punish' | 'teach'>('neutral')
-  const [pose, setPose] = useState(0) // cycles the stage portrait
+  const [pose, setPose] = useState(0)
   const [score, setScore] = useState({ correct: 0, wrong: 0 })
   const [streak, setStreak] = useState(0)
+  const [bestStreak, setBestStreak] = useState(0)
   const [loading, setLoading] = useState(false)
   const [solutionStep, setSolutionStep] = useState(0)
   const [confirmExit, setConfirmExit] = useState(false)
+  const [fx, setFx] = useState<{ kind: 'hearts' | 'anger'; id: number } | null>(null)
+  const [askedIds, setAskedIds] = useState<string[]>([]) // ordered log for the summary
   const lastLine = useRef<string | null>(null)
   const served = useRef<Set<string>>(new Set())
 
   const coach = waifu ? (waifu.coach ?? COACH_PACKS[waifu.slug]) : null
+  const stages = waifu ? stageImages(waifu) : []
 
-  // ---------- waifu picking ----------
   const unlocked = useMemo(() => WAIFUS.filter((w) => w.level <= level), [level])
 
   const startWith = (w: WaifuDef) => {
@@ -77,28 +90,29 @@ export function WaifuPracticeView({ level, loggedIn, onRequireAuth }: Props) {
   }
 
   // ---------- question flow ----------
-  // initial draw when waifu selected
   const nextQuestion = useCallback(async () => {
     setLoading(true)
     setSelected([])
     setResult(null)
     setSolutionStep(0)
+    setNumerical('')
     try {
       const r = await api<{ questions: PublicQuestion[] }>('/api/questions/random', {
         subject, count: 1, excludeQuestionIds: [...served.current].slice(-400), includeAttempted: false,
       })
-      if (!r.questions?.length) {
-        // fall back: widen the net
+      let q = r.questions?.[0]
+      if (!q) {
         const r2 = await api<{ questions: PublicQuestion[] }>('/api/questions/random', { subject, count: 1, includeAttempted: true })
-        if (!r2.questions?.length) {
-          toast({ title: 'Pool exhausted', description: 'You have served every question here — switch subjects or exit.' })
-          return
-        }
-        setQuestion(r2.questions[0])
-      } else {
-        setQuestion(r.questions[0])
+        q = r2.questions?.[0]
       }
-      served.current.add(question?.id ?? '')
+      if (!q) {
+        toast({ title: 'Pool exhausted', description: 'Every question in this subject has been served — switch subject or end the session.' })
+        return
+      }
+      served.current.add(q.id)
+      setAskedIds((a) => [...a, q.id])
+      setQuestion(q)
+      setPose((p) => p + 1)
       setPhase('question')
       if (coach) { setLine(pickLine(coach.teach, lastLine.current)); setLineMood('teach') }
     } catch (e) {
@@ -106,10 +120,10 @@ export function WaifuPracticeView({ level, loggedIn, onRequireAuth }: Props) {
     } finally {
       setLoading(false)
     }
-  }, [subject, coach, question])
+  }, [subject, coach])
 
-  const submitAnswer = async () => {
-    if (!question || !waifu) return
+  const submitAnswer = useCallback(async () => {
+    if (!question || loading || phase !== 'question') return
     const isMcq = question.type !== 'numerical'
     if (isMcq && selected.length === 0) { toast({ title: 'Pick an option first' }); return }
     if (!isMcq && numerical.trim() === '') { toast({ title: 'Enter your answer first' }); return }
@@ -123,26 +137,39 @@ export function WaifuPracticeView({ level, loggedIn, onRequireAuth }: Props) {
       setPhase('verdict')
       const good = r.result.isCorrect === true
       setScore((s) => ({ correct: s.correct + (good ? 1 : 0), wrong: s.wrong + (good ? 0 : 1) }))
-      setStreak((st) => (good ? st + 1 : 0))
+      setStreak((st) => {
+        const next = good ? st + 1 : 0
+        setBestStreak((b) => Math.max(b, next))
+        return next
+      })
+      setFx({ kind: good ? 'hearts' : 'anger', id: Date.now() })
       if (coach) {
         setLine(pickLine(good ? coach.praise : coach.punish, lastLine.current))
         setLineMood(good ? 'praise' : 'punish')
       }
-      setPose((p) => p + 1)
+      // XP: companion dock + stats pipeline, same event normal practice fires
+      dispatchCompanionEvent({ kind: 'answer', correct: good })
     } catch (e) {
       toast({ title: 'Submission failed', description: (e as Error).message, variant: 'destructive' })
     } finally {
       setLoading(false)
     }
-  }
+  }, [question, selected, numerical, loading, phase, coach])
 
-  const openSolution = () => {
-    if (!coach || !result?.solution) return
+  const openSolution = useCallback(() => {
+    // guests get graded verdicts but no answer key / worked solution
+    // (answer-bank leak fix, bug-hunt 30) — gate the walkthrough instead.
+    if (!result) return
+    if (!loggedIn && !result.solution) {
+      setLine(`${waifu?.name ?? 'Your sensei'} will explain every step — but full walkthroughs are for signed-in aspirants. Sign in and she will teach you properly.`)
+      setLineMood('teach')
+      return
+    }
+    if (!result.solution) return
     setPhase('solution')
     setSolutionStep(0)
-    setLine(pickLine(coach.teach, lastLine.current))
-    setLineMood('teach')
-  }
+    if (coach) { setLine(pickLine(coach.teach, lastLine.current)); setLineMood('teach') }
+  }, [result, loggedIn, waifu, coach])
 
   // ---------- solution step breakdown ----------
   const steps = useMemo(() => {
@@ -152,9 +179,8 @@ export function WaifuPracticeView({ level, loggedIn, onRequireAuth }: Props) {
     if (s.keyConcept) out.push({ title: 'Concept', body: s.keyConcept })
     if (s.formulas?.length) out.push({ title: 'Formulas used', body: s.formulas.join('  ·  ') })
     if (s.body) {
-      // split the worked body into paragraphs → steps
-      const paras = s.body.split(/\n+|(?:\d+\.\s)/g).map((p) => p.trim()).filter((p) => p.length > 4)
-      paras.forEach((p, i) => out.push({ title: `Step`, body: p }))
+      const paras = s.body.split(/\n+/).map((p) => p.trim()).filter((p) => p.length > 4)
+      paras.forEach((p) => out.push({ title: 'Step', body: p }))
     }
     if (s.commonMistakes) out.push({ title: 'Common mistake', body: s.commonMistakes })
     if (s.alternativeMethod) out.push({ title: 'Alternative method', body: s.alternativeMethod })
@@ -162,14 +188,47 @@ export function WaifuPracticeView({ level, loggedIn, onRequireAuth }: Props) {
     return out
   }, [result])
 
-  // ---------- exit ----------
+  const advance = useCallback(() => {
+    if (phase === 'question') void submitAnswer()
+    else if (phase === 'verdict') void nextQuestion()
+    else if (phase === 'solution') {
+      if (solutionStep < steps.length - 1) setSolutionStep((s) => s + 1)
+      else void nextQuestion()
+    }
+  }, [phase, solutionStep, steps.length, submitAnswer, nextQuestion])
+
+  // ---------- keyboard shortcuts ----------
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setConfirmExit((c) => !c)
+      if (!waifu) return
+      if (e.key === 'Escape') { setConfirmExit((c) => !c); return }
+      if (phase === 'question') {
+        if (/^[1-4]$/.test(e.key) && question && question.type !== 'numerical') {
+          const idx = Number(e.key) - 1
+          if (idx < question.options.length) {
+            setSelected((sel) =>
+              question.type === 'mcq_multi'
+                ? (sel.includes(idx) ? sel.filter((x) => x !== idx) : [...sel, idx])
+                : [idx])
+          }
+        } else if (e.key === 'Enter') { e.preventDefault(); void submitAnswer() }
+      } else if (phase === 'verdict') {
+        if (e.key === 's' || e.key === 'S') openSolution()
+        else if (e.key === 'Enter') void nextQuestion()
+      } else if (phase === 'solution') {
+        if (e.key === 'ArrowRight' && solutionStep < steps.length - 1) setSolutionStep((s) => s + 1)
+        else if (e.key === 'ArrowLeft' && solutionStep > 0) setSolutionStep((s) => s - 1)
+        else if (e.key === 'Enter') advance()
+      }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [])
+  }, [waifu, phase, question, selected, numerical, solutionStep, steps.length, submitAnswer, nextQuestion, openSolution, advance])
+
+  const endSession = () => {
+    setPhase('summary')
+    setConfirmExit(false)
+  }
 
   // ================= PICK SCREEN =================
   if (!waifu) {
@@ -182,8 +241,13 @@ export function WaifuPracticeView({ level, loggedIn, onRequireAuth }: Props) {
           </h1>
           <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
             Choose your sensei. She stands full-screen beside your question — praising correct
-            answers, scolding wrong ones, and walking you through every solution step.
+            answers, scolding wrong ones, and walking you through every solution step by step.
           </p>
+          <div className="mt-4 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+            <span className="rounded-full border border-border px-2 py-1">Keys 1-4 pick option</span>
+            <span className="rounded-full border border-border px-2 py-1">Enter submit / next</span>
+            <span className="rounded-full border border-border px-2 py-1">S solution · Esc exit</span>
+          </div>
 
           <div className="mt-5 flex flex-wrap gap-2">
             {SUBJECTS.map((s) => (
@@ -222,7 +286,7 @@ export function WaifuPracticeView({ level, loggedIn, onRequireAuth }: Props) {
           </div>
           {unlocked.length === 0 && (
             <p className="mt-8 rounded-2xl border border-dashed border-border p-8 text-center text-sm text-muted-foreground">
-              No waifus unlocked yet — reach level 6 through normal practice and come back.
+              Level up through practice to unlock more senseis — Rem, the free starter sensei, should already be unlocked.
             </p>
           )}
         </div>
@@ -236,47 +300,96 @@ export function WaifuPracticeView({ level, loggedIn, onRequireAuth }: Props) {
       : lineMood === 'punish' ? 'shadow-[0_0_120px_30px_rgba(239,68,68,0.35)]'
         : 'shadow-[0_0_120px_30px_rgba(168,85,247,0.25)]'
 
+  const accuracy = score.correct + score.wrong > 0
+    ? Math.round((100 * score.correct) / (score.correct + score.wrong))
+    : 0
+
   return (
     <div className="fixed inset-0 z-50 overflow-hidden bg-[#0b0a12]">
-      {/* stage: waifu full-screen, animated idle */}
-      <AnimatePresence mode="wait">
+      {/* stage: waifu full-screen, pose crossfade */}
+      <AnimatePresence mode="popLayout">
         <motion.div
-          key={waifu.slug + (phase === 'verdict' ? `v${score.correct + score.wrong}` : '')}
+          key={`${waifu.slug}-${pose}`}
           className={cn('absolute inset-0 will-change-transform', moodGlow)}
-          initial={{ opacity: 0, scale: 1.04 }}
-          animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0, scale: 1.02 }}
-          transition={{ duration: 0.35 }}
+          initial={{ opacity: 0, scale: 1.05, x: 24 }}
+          animate={{ opacity: phase === 'verdict' ? 1 : 0.92, scale: 1, x: 0 }}
+          exit={{ opacity: 0, scale: 1.03, x: -16 }}
+          transition={{ duration: 0.5, ease: 'easeOut' }}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={waifu.images[pose % waifu.images.length]}
+            src={stages[pose % stages.length]}
             alt={waifu.name}
             className={cn(
               'absolute bottom-0 left-1/2 h-full max-h-full w-auto max-w-none -translate-x-1/2 object-contain sm:left-[38%] lg:left-[34%]',
-              phase === 'verdict' ? 'opacity-95' : 'opacity-80'
             )}
             style={{ filter: 'saturate(1.08)' }}
-          />
-          {/* idle bob overlay — continuous body motion */}
-          <motion.div
-            className="absolute bottom-0 left-1/2 h-full w-full -translate-x-1/2 sm:left-[38%] lg:left-[34%]"
-            animate={{ y: [0, -14, 0], rotate: [0, 0.6, 0] }}
-            transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
-            style={{ pointerEvents: 'none', mixBlendMode: 'overlay', background: 'radial-gradient(ellipse at 50% 70%, rgba(255,255,255,0.06), transparent 55%)' }}
           />
         </motion.div>
       </AnimatePresence>
 
+      {/* idle breath overlay */}
+      <motion.div
+        className="pointer-events-none absolute bottom-0 left-1/2 h-full w-full -translate-x-1/2 sm:left-[38%] lg:left-[34%]"
+        animate={{ y: [0, -12, 0] }}
+        transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
+        style={{ mixBlendMode: 'overlay', background: 'radial-gradient(ellipse at 50% 70%, rgba(255,255,255,0.05), transparent 55%)' }}
+      />
+
+      {/* reaction FX: hearts on correct, anger shake on wrong */}
+      <AnimatePresence>
+        {fx && phase === 'verdict' && (
+          <motion.div key={fx.id} className="pointer-events-none absolute inset-0 z-20" exit={{ opacity: 0 }}>
+            {fx.kind === 'hearts' ? (
+              <>
+                {[0, 1, 2, 3, 4].map((i) => (
+                  <motion.div
+                    key={i}
+                    className="absolute"
+                    style={{ left: `${38 + i * 7}%`, bottom: '55%' }}
+                    initial={{ y: 0, opacity: 0, scale: 0.6 }}
+                    animate={{ y: -180 - i * 30, opacity: [0, 1, 1, 0], scale: 1 + (i % 3) * 0.4, rotate: (i - 2) * 14 }}
+                    transition={{ duration: 1.6, delay: i * 0.12 }}
+                  >
+                    <Heart className="h-8 w-8 fill-pink-400 text-pink-300" />
+                  </motion.div>
+                ))}
+              </>
+            ) : (
+              <motion.div
+                className="absolute inset-0"
+                initial={{ x: 0 }}
+                animate={{ x: [0, -18, 16, -10, 6, 0] }}
+                transition={{ duration: 0.55 }}
+                style={{ boxShadow: 'inset 0 0 160px 40px rgba(239,68,68,0.45)' }}
+              />
+            )}
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       {/* vignette + top HUD */}
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/50" />
-      <div className="absolute top-0 right-0 left-0 z-10 flex items-center justify-between p-4">
-        <div className="flex items-center gap-2 rounded-full border border-white/15 bg-black/50 px-3 py-1.5 backdrop-blur">
-          <Sparkles className="h-3.5 w-3.5 text-amber-300" />
-          <span className="text-xs font-medium text-white/90">
-            {waifu.name} · {subject} · <span className="text-emerald-300">{score.correct}✓</span> / <span className="text-rose-300">{score.wrong}✗</span>
-            {streak >= 2 && <span className="ml-1 text-amber-300">🔥{streak}</span>}
-          </span>
+      <div className="absolute top-0 right-0 left-0 z-10 flex items-center justify-between gap-2 p-4">
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="flex items-center gap-2 rounded-full border border-white/15 bg-black/50 px-3 py-1.5 backdrop-blur">
+            <Sparkles className="h-3.5 w-3.5 text-amber-300" />
+            <span className="text-xs font-medium text-white/90">
+              {waifu.name} · <span className="text-emerald-300">{score.correct}✓</span> / <span className="text-rose-300">{score.wrong}✗</span> · {accuracy}%
+              {streak >= 2 && <span className="ml-1 inline-flex items-center gap-0.5 text-amber-300"><Flame className="h-3 w-3" />{streak}</span>}
+            </span>
+          </div>
+          {/* in-session subject switcher */}
+          <div className="flex items-center gap-1 rounded-full border border-white/15 bg-black/50 px-2 py-1 backdrop-blur">
+            {SUBJECTS.map((s) => (
+              <button
+                key={s}
+                className={cn('rounded-full px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider transition-colors',
+                  subject === s ? 'bg-violet-500/80 text-white' : 'text-white/60 hover:text-white')}
+                onClick={() => setSubject(s)}
+              >{s.slice(0, 4)}</button>
+            ))}
+          </div>
         </div>
         <Button variant="ghost" size="sm" className="text-white/70 hover:bg-white/10 hover:text-white" onClick={() => setConfirmExit(true)}>
           <X className="h-4 w-4" /> Exit
@@ -314,17 +427,16 @@ export function WaifuPracticeView({ level, loggedIn, onRequireAuth }: Props) {
               exit={{ opacity: 0, y: -12 }}
               className="max-h-[62vh] overflow-y-auto rounded-2xl border border-white/15 bg-black/70 p-4 backdrop-blur-xl sm:max-h-[80vh]"
             >
-              {/* meta */}
               <div className="flex flex-wrap items-center gap-1.5 text-[10px]">
                 <span className="rounded-full bg-white/10 px-2 py-0.5 uppercase tracking-wider text-white/70">{question.subject.name}</span>
                 <span className="rounded-full bg-white/10 px-2 py-0.5 text-white/70">{question.difficulty}</span>
                 {question.sourceYear && <span className="rounded-full bg-white/10 px-2 py-0.5 text-white/70">PYQ {question.sourceYear}</span>}
-                <span className="ml-auto text-white/40">#{served.current.size}</span>
+                {question.type === 'numerical' && <span className="rounded-full bg-white/10 px-2 py-0.5 text-white/70">numerical</span>}
+                <span className="ml-auto text-white/40">#{askedIds.length}</span>
               </div>
 
               <p className="mt-2.5 whitespace-pre-wrap text-sm leading-relaxed text-white/90">{question.text}</p>
 
-              {/* options / numerical input */}
               {question.type === 'numerical' ? (
                 phase === 'question' ? (
                   <input
@@ -367,6 +479,7 @@ export function WaifuPracticeView({ level, loggedIn, onRequireAuth }: Props) {
                         <span className={cn('mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border text-[10px] font-bold',
                           isRight ? 'border-emerald-400 text-emerald-300' : isPicked ? 'border-violet-400 text-violet-200' : 'border-white/30 text-white/60')}>
                           {String.fromCharCode(65 + o.idx)}
+                          <span className="sr-only">shortcut {o.idx + 1}</span>
                         </span>
                         <span className="text-white/90">{o.text}</span>
                       </button>
@@ -375,7 +488,6 @@ export function WaifuPracticeView({ level, loggedIn, onRequireAuth }: Props) {
                 </div>
               )}
 
-              {/* verdict banner */}
               {phase === 'verdict' && (
                 <motion.div initial={{ scale: 0.9 }} animate={{ scale: 1 }} className={cn('mt-3 rounded-xl border p-3 text-center',
                   result?.isCorrect === true ? 'border-emerald-400/50 bg-emerald-500/15' : 'border-rose-400/50 bg-rose-500/15')}>
@@ -390,11 +502,10 @@ export function WaifuPracticeView({ level, loggedIn, onRequireAuth }: Props) {
                 </motion.div>
               )}
 
-              {/* step-by-step solution */}
               {phase === 'solution' && steps.length > 0 && (
                 <div className="mt-3 space-y-2">
                   <p className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-violet-300">
-                    <Volume2 className="h-3 w-3" /> {waifu.name} explains — step {solutionStep + 1}/{steps.length}
+                    <BookOpen className="h-3 w-3" /> {waifu.name} explains — step {solutionStep + 1}/{steps.length}
                   </p>
                   <motion.div key={solutionStep} initial={{ opacity: 0, x: 12 }} animate={{ opacity: 1, x: 0 }}
                     className="rounded-xl border border-violet-400/30 bg-violet-500/10 p-3">
@@ -406,15 +517,14 @@ export function WaifuPracticeView({ level, loggedIn, onRequireAuth }: Props) {
                     <img key={im.url} src={im.url} alt={im.altText} className="mt-1 w-full rounded-xl border border-white/10 object-contain" />
                   ))}
                   <div className="flex gap-2">
-                    {solutionStep > 0 && <Button variant="outline" size="sm" className="flex-1" onClick={() => setSolutionStep((s) => s - 1)}>Back</Button>}
+                    {solutionStep > 0 && <Button variant="outline" size="sm" className="flex-1" onClick={() => setSolutionStep((s) => s - 1)}><ChevronLeft className="h-3.5 w-3.5" />Back</Button>}
                     {solutionStep < steps.length - 1
-                      ? <Button size="sm" className="flex-1" onClick={() => setSolutionStep((s) => s + 1)}>Next step <ChevronRight className="h-3.5 w-3.5" /></Button>
-                      : <Button size="sm" className="flex-1" onClick={() => void nextQuestion()}>Next question <ChevronRight className="h-3.5 w-3.5" /></Button>}
+                      ? <Button size="sm" className="flex-1" onClick={() => setSolutionStep((s) => s + 1)}>Next step<ChevronRight className="h-3.5 w-3.5" /></Button>
+                      : <Button size="sm" className="flex-1" onClick={() => void nextQuestion()}>Next question<ChevronRight className="h-3.5 w-3.5" /></Button>}
                   </div>
                 </div>
               )}
 
-              {/* actions */}
               {phase === 'question' && (
                 <Button className="mt-4 w-full" disabled={loading} onClick={() => void submitAnswer()}>
                   {loading ? <RefreshCw className="mr-2 h-4 w-4 animate-spin" /> : <Sparkles className="mr-2 h-4 w-4" />}
@@ -423,8 +533,15 @@ export function WaifuPracticeView({ level, loggedIn, onRequireAuth }: Props) {
               )}
               {phase === 'verdict' && (
                 <div className="mt-4 flex gap-2">
-                  <Button variant="outline" className="flex-1" onClick={openSolution}>Explain it</Button>
-                  <Button className="flex-1" onClick={() => void nextQuestion()}>Next question</Button>
+                  {!loggedIn && !result?.solution ? (
+                    <Button className="flex-1" onClick={onRequireAuth}>
+                      <GraduationCap className="mr-1.5 h-4 w-4" />
+                      Sign in for {waifu.name}'s walkthrough
+                    </Button>
+                  ) : (
+                    <Button variant="outline" className="flex-1" onClick={openSolution}>Explain it</Button>
+                  )}
+                  <Button variant={(!loggedIn && !result?.solution) ? 'outline' : 'default'} className="flex-1" onClick={() => void nextQuestion()}>Next question</Button>
                 </div>
               )}
               {!loggedIn && (
@@ -438,6 +555,46 @@ export function WaifuPracticeView({ level, loggedIn, onRequireAuth }: Props) {
         </AnimatePresence>
       </div>
 
+      {/* session summary */}
+      <AnimatePresence>
+        {phase === 'summary' && (
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+            className="absolute inset-0 z-30 flex items-center justify-center bg-black/80 backdrop-blur-md p-4">
+            <motion.div initial={{ scale: 0.9, y: 20 }} animate={{ scale: 1, y: 0 }}
+              className="w-[min(92vw,28rem)] rounded-3xl border border-white/15 bg-zinc-950 p-6 text-center">
+              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-violet-500/20">
+                <GraduationCap className="h-7 w-7 text-violet-300" />
+              </div>
+              <h2 className="mt-3 text-xl font-bold text-white">Session with {waifu.name}</h2>
+              <p className="mt-1 text-sm text-white/60">{askedIds.length} {askedIds.length === 1 ? 'question' : 'questions'} · {SUBJECT_META[subject].name}</p>
+              <div className="mt-5 grid grid-cols-4 gap-2 text-center">
+                <div className="rounded-xl border border-white/10 bg-white/5 p-3">
+                  <p className="text-2xl font-bold text-emerald-300">{score.correct}</p>
+                  <p className="text-[10px] uppercase tracking-wider text-white/50">Correct</p>
+                </div>
+                <div className="rounded-xl border border-white/10 bg-white/5 p-3">
+                  <p className="text-2xl font-bold text-rose-300">{score.wrong}</p>
+                  <p className="text-[10px] uppercase tracking-wider text-white/50">Wrong</p>
+                </div>
+                <div className="rounded-xl border border-white/10 bg-white/5 p-3">
+                  <p className="text-2xl font-bold text-amber-300">{accuracy}%</p>
+                  <p className="text-[10px] uppercase tracking-wider text-white/50">Accuracy</p>
+                </div>
+                <div className="rounded-xl border border-white/10 bg-white/5 p-3">
+                  <p className="text-2xl font-bold text-violet-300">{bestStreak}</p>
+                  <p className="text-[10px] uppercase tracking-wider text-white/50">Best run</p>
+                </div>
+              </div>
+              <p className="mt-4 text-xs text-white/50">{waifu.name} has logged this session. XP and streak events were counted like normal practice.</p>
+              <div className="mt-5 flex gap-2">
+                <Button variant="outline" className="flex-1" onClick={() => setPhase('question')}>Keep going</Button>
+                <Button className="flex-1" onClick={() => navigate('/home')}>Back to home</Button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       {/* exit confirm */}
       <AnimatePresence>
         {confirmExit && (
@@ -447,10 +604,10 @@ export function WaifuPracticeView({ level, loggedIn, onRequireAuth }: Props) {
             <motion.div initial={{ scale: 0.9 }} animate={{ scale: 1 }} className="w-[min(90vw,22rem)] rounded-2xl border border-white/15 bg-zinc-950 p-5 text-center"
               onClick={(e) => e.stopPropagation()}>
               <p className="text-sm text-white/90">End the session with {waifu.name}?</p>
-              <p className="mt-1 text-xs text-white/50">Score {score.correct} correct · {score.wrong} wrong · {served.current.size} served</p>
+              <p className="mt-1 text-xs text-white/50">Score {score.correct} correct · {score.wrong} wrong · {askedIds.length} served</p>
               <div className="mt-4 flex gap-2">
                 <Button variant="outline" className="flex-1" onClick={() => setConfirmExit(false)}>Keep going</Button>
-                <Button className="flex-1" onClick={() => navigate('/home')}>End session</Button>
+                <Button className="flex-1" onClick={endSession}>End session</Button>
               </div>
             </motion.div>
           </motion.div>
