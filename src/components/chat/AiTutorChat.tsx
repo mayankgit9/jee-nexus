@@ -18,8 +18,7 @@ import {
 } from '@/components/ui/select'
 import { useToast } from '@/hooks/use-toast'
 import { cn } from '@/lib/utils'
-import { loadCompanionPrefs, resolveCompanion, type WaifuDef } from '@/lib/waifu'
-import { computeLevel } from '@/components/nexus/level'
+import { MAKIMA } from '@/lib/makima'
 
 const HISTORY_KEY = 'jee_ai_tutor_history_v1'
 const MAX_HISTORY = 60
@@ -138,23 +137,8 @@ export function AiTutorChat({ onBack }: { onBack: () => void }) {
   const [modelDraft, setModelDraft] = useState('')
   const [baseUrlDraft, setBaseUrlDraft] = useState('')
   const byokRef = useRef<Byok>(byok)
-  // 8.0: the active companion "explains doubts" — its slug rides every
-  // tutor request and the server styles the tutor voice with its persona.
-  const [companion, setCompanion] = useState<WaifuDef | null>(null)
-  const companionRef = useRef<string>('')
-  useEffect(() => {
-    // level from live stats when signed in; anonymous visitors keep level 1
-    // (no companion) — the API keeps XP server-side truth.
-    fetch('/api/stats').then((r) => (r.ok ? r.json() : null)).then((d) => {
-      const st = d?.stats
-      if (st && typeof st.totalAttempts === 'number') {
-        const lvl = computeLevel({ totalAttempts: st.totalAttempts, correct: st.correct ?? 0 }).level
-        const w = resolveCompanion(lvl, loadCompanionPrefs())
-        setCompanion(w)
-        companionRef.current = w?.slug ?? ''
-      }
-    }).catch(() => {})
-  }, [])
+  // Makima explains doubts — slug rides every tutor request.
+  const companionRef = useRef<string>('makima')
 
   useEffect(() => {
     setTurns(loadHistory())
@@ -255,12 +239,12 @@ export function AiTutorChat({ onBack }: { onBack: () => void }) {
         >
           <Send className="h-5 w-5 rotate-180" />
         </button>
-        {companion ? (
+        {true ? (
           <span className="relative flex h-9 w-9 shrink-0 items-center justify-center">
             {/* eslint-disable-next-line @next/next/no-img-element -- static public asset */}
             <img
-              src={companion.avatar}
-              alt={`${companion.name} companion`}
+              src={MAKIMA.avatar}
+              alt="Makima"
               className="h-9 w-9 rounded-full object-cover"
               style={{ boxShadow: '0 0 0 2px color-mix(in srgb, var(--primary) 45%, transparent)' }}
             />
@@ -274,16 +258,14 @@ export function AiTutorChat({ onBack }: { onBack: () => void }) {
         )}
         <div className="min-w-0 flex-1">
           <p className="truncate text-sm font-semibold">
-            AI Doubt Solver{companion ? ` · ${companion.name}` : ''}
+            AI Doubt Solver · Makima
           </p>
           <p className="truncate text-xs text-muted-foreground">
             {byok.provider && byok.apiKey
               ? `Your ${PROVIDERS.find((p) => p.value === byok.provider)?.label ?? byok.provider} key${byok.model ? ` · ${byok.model}` : ''}`
               : available === false
                 ? 'Temporarily offline'
-                : companion
-                  ? `${companion.name} explains your doubts — physics, chemistry, maths`
-                  : 'Expert JEE Main tutor — physics, chemistry, maths'}
+                : 'Makima explains your doubts — physics, chemistry, maths'}
           </p>
         </div>
         <Button

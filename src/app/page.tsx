@@ -8,7 +8,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import {
   Home, Dice5, Library, BarChart3, BookMarked, User, LogIn, LogOut, Moon, Sun, Menu, X,
   ClipboardList, ShieldCheck, MessageSquare, MoreHorizontal, Search, Trophy, ChevronDown,
-  RefreshCw, NotebookPen, Sigma, CalendarCheck, ChevronsLeft, ChevronsRight, MonitorPlay, Heart, Gamepad2,
+  RefreshCw, NotebookPen, Sigma, CalendarCheck, ChevronsLeft, ChevronsRight, MonitorPlay, Gamepad2,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import {
@@ -36,8 +36,7 @@ import { FormulasView } from '@/components/views/FormulasView'
 import { StudyView } from '@/components/views/StudyView'
 import { CommandPalette } from '@/components/CommandPalette'
 import { CompanionDock, LevelUpCeremony, useLevelWatch, XPMeter } from '@/components/nexus/Companion'
-import { WaifuDexView } from '@/components/views/WaifuDexView'
-import { WaifuPracticeView } from '@/components/views/WaifuPracticeView'
+import { MakimaPracticeView } from '@/components/views/MakimaPracticeView'
 import type { SessionUser, SubjectKey } from '@/lib/types'
 import { useHashRoute, useApi, navigate, api } from '@/lib/client'
 import { installOfflineSync } from '@/lib/offline'
@@ -75,10 +74,9 @@ const NAV_GROUPS: { label: string; items: { view: string; label: string; icon: t
     ],
   },
   {
-    label: 'Companions',
+    label: 'Makima',
     items: [
-      { view: 'waifudex', label: 'WaifuDex', icon: Heart },
-      { view: 'waifu-practice', label: 'Practice with Waifus', icon: Gamepad2 },
+      { view: 'makima-practice', label: 'Practice with Makima', icon: Gamepad2 },
     ],
   },
   {
@@ -128,7 +126,7 @@ export default function App() {
   const statsApi = useApi<{ stats: { totalAttempts: number; correct: number } | null }>(
     user ? '/api/stats' : null
   )
-  const { info, waifu, ceremony, dismiss } = useLevelWatch(
+  const { info, ceremony, dismiss } = useLevelWatch(
     statsApi.data?.stats ? { totalAttempts: statsApi.data.stats.totalAttempts, correct: statsApi.data.stats.correct } : null
   )
 
@@ -653,10 +651,8 @@ export default function App() {
                 {view === 'study' && <StudyView />}
                 {(view === 'login' || view === 'profile') && <ProfileView user={user} onUserChange={setUser} />}
                 {view === 'mock' && <MockView loggedIn={!!user} onRequireAuth={() => navigate('/login')} />}
-                {view === 'waifudex' && <WaifuDexView level={info?.level ?? 1} activeSlug={waifu?.slug ?? ''} />}
-                {view === 'waifu-practice' && (
-                  <WaifuPracticeView
-                    level={info?.level ?? 1}
+                {(view === 'makima-practice' || view === 'waifu-practice') && (
+                  <MakimaPracticeView
                     loggedIn={!!user}
                     onRequireAuth={() => navigate('/login')}
                   />
@@ -664,7 +660,7 @@ export default function App() {
                 {view === 'community' && <CommunityView user={user} loggedIn={!!user} onRequireAuth={() => navigate('/login')} />}
                 {view === 'leaderboard' && <LeaderboardView user={user} onRequireAuth={() => navigate('/login')} />}
                 {view === 'admin' && <AdminView isAdmin={user?.role === 'admin'} />}
-                {view !== 'home' && view !== 'practice' && view !== 'pyq' && view !== 'pyq-practice' && view !== 'mock' && view !== 'performance' && view !== 'bookmarks' && view !== 'login' && view !== 'profile' && view !== 'admin' && view !== 'community' && view !== 'leaderboard' && view !== 'notebook' && view !== 'revision' && view !== 'formulas' && view !== 'study' && view !== 'waifudex' && view !== 'waifu-practice' && (
+                {view !== 'home' && view !== 'practice' && view !== 'pyq' && view !== 'pyq-practice' && view !== 'mock' && view !== 'performance' && view !== 'bookmarks' && view !== 'login' && view !== 'profile' && view !== 'admin' && view !== 'community' && view !== 'leaderboard' && view !== 'notebook' && view !== 'revision' && view !== 'formulas' && view !== 'study' && view !== 'makima-practice' && view !== 'waifu-practice' && (
                   <div className="mx-auto max-w-lg rounded-2xl border border-dashed border-border bg-card p-10 text-center shadow-sm">
                     <h2 className="text-lg font-semibold">Page not found</h2>
                     <Button variant="outline" className="mt-4" onClick={() => navigate('/home')}>Go home</Button>
@@ -715,10 +711,10 @@ export default function App() {
       />
 
       {/* 8.0 companion system: corner companion + level-up ceremony */}
-      <CompanionDock waifu={waifu} />
+      <CompanionDock />
       <AnimatePresence>
         {ceremony && (
-          <LevelUpCeremony level={ceremony.level} unlocked={ceremony.unlocked} onClose={dismiss} />
+          <LevelUpCeremony level={ceremony.level} onClose={dismiss} />
         )}
       </AnimatePresence>
 

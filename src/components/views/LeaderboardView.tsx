@@ -10,7 +10,6 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { cn } from '@/lib/utils'
 import { useApi, navigate, formatDuration } from '@/lib/client'
 import { computeLevel } from '@/components/nexus/level'
-import { waifuUnlocksFor, RARITY_META } from '@/lib/waifu'
 import type { SessionUser } from '@/lib/types'
 
 interface Leader {
@@ -201,8 +200,6 @@ export function LeaderboardView({ user, onRequireAuth }: { user: SessionUser | n
             // 8.0: XP level derived with the same shared engine as the player's
             // own level — leaderboard levels are truthful, not decorative
             const lvl = computeLevel({ totalAttempts: l.attempts, correct: Math.round(l.attempts * l.accuracy / 100) })
-            const comp = waifuUnlocksFor(lvl.level)
-            const waifu = comp.length ? comp[comp.length - 1] : null
             return (
               <motion.div
                 key={l.userId}
@@ -217,16 +214,9 @@ export function LeaderboardView({ user, onRequireAuth }: { user: SessionUser | n
                 )}
               >
                 {isFirst && <Crown className="absolute -top-3.5 left-1/2 h-7 w-7 -translate-x-1/2 text-amber-500 dark:text-amber-400" aria-hidden="true" />}
-                {waifu ? (
-                  <span className="relative flex h-12 w-12 items-center justify-center sm:h-14 sm:w-14" title={`${waifu.name} · level ${lvl.level}`}>
-                    {/* eslint-disable-next-line @next/next/no-img-element -- static public asset */}
-                    <img src={waifu.avatar} alt="" className="h-12 w-12 rounded-full object-cover sm:h-14 sm:w-14" style={{ boxShadow: `0 0 0 2px color-mix(in srgb, ${RARITY_META[waifu.rarity].ring} 55%, transparent)` }} />
-                  </span>
-                ) : (
-                  <div className={cn('flex h-12 w-12 items-center justify-center rounded-full border text-sm font-bold sm:h-14 sm:w-14', style.chip)}>
-                    {initials(l.displayName)}
-                  </div>
-                )}
+                <div className={cn('flex h-12 w-12 items-center justify-center rounded-full border text-sm font-bold sm:h-14 sm:w-14', style.chip)}>
+                  {initials(l.displayName)}
+                </div>
                 <div className="mt-2 line-clamp-1 max-w-full text-xs font-semibold sm:text-sm">
                   {l.displayName}
                 </div>
@@ -259,24 +249,12 @@ export function LeaderboardView({ user, onRequireAuth }: { user: SessionUser | n
               )}
             >
               <span className="w-7 shrink-0 text-center text-sm font-semibold text-muted-foreground">{l.rank}</span>
-              {(() => {
-                const lvl = computeLevel({ totalAttempts: l.attempts, correct: Math.round(l.attempts * l.accuracy / 100) })
-                const comp = waifuUnlocksFor(lvl.level)
-                const wf = comp.length ? comp[comp.length - 1] : null
-                return wf ? (
-                  <span className="relative flex h-8 w-8 shrink-0 items-center justify-center" title={`${wf.name} · level ${lvl.level}`}>
-                    {/* eslint-disable-next-line @next/next/no-img-element -- static public asset */}
-                    <img src={wf.avatar} alt="" className="h-8 w-8 rounded-full object-cover" style={{ boxShadow: '0 0 0 2px color-mix(in srgb, var(--primary) 40%, transparent)' }} />
-                  </span>
-                ) : (
-                  <span className={cn(
-                    'flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[11px] font-bold',
-                    l.isYou ? 'bg-primary/20 text-primary' : 'bg-muted text-muted-foreground'
-                  )}>
-                    {initials(l.displayName)}
-                  </span>
-                )
-              })()}
+              <span className={cn(
+                'flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[11px] font-bold',
+                l.isYou ? 'bg-primary/20 text-primary' : 'bg-muted text-muted-foreground'
+              )}>
+                {initials(l.displayName)}
+              </span>
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-1.5 text-sm font-medium">
                   <span className="truncate">{l.displayName}</span>

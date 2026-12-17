@@ -634,7 +634,7 @@ function ExamListView({ list, history, loggedIn, onStart, onOpenResult, onRequir
                         initial={{ opacity: 0, y: 10 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: Math.min(i * 0.03, 0.35), duration: 0.3, ease: [0.2, 0.8, 0.2, 1] }}
-                        className="waifu-shine group relative flex flex-col justify-between rounded-xl border border-border/60 bg-card p-3.5 transition-colors hover:border-primary/45"
+                        className="group relative flex flex-col justify-between rounded-xl border border-border/60 bg-card p-3.5 transition-colors hover:border-primary/45"
                       >
                         <div className="flex items-center justify-between gap-2">
                           <span className="font-mono text-xs font-bold text-muted-foreground">MOCK {String(i + 1).padStart(2, '0')}</span>

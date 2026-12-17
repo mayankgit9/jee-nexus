@@ -1,4 +1,4 @@
-// waifuAnimation — full-body 2D choreography engine for Practice with Waifus.
+// waifuAnimation — full-body 2D choreography engine for Practice with Makima.
 //
 // The art is flat illustration (no Live2D/skeletal assets), so the "rig" is a
 // warp-field: named control regions (head, hair, torso, hips, skirt/hem)
@@ -66,22 +66,23 @@ export const TRACKS: Record<string, AnimTrack> = {
   correct: { duration: 1.7, keys: [
     [0, {}],
     [0.14, { y: 0.035, scaleX: 1.1, scaleY: 0.86, torsoBend: 0.5, armLift: -0.4 }],
-    [0.34, { y: -0.17, scaleX: 0.88, scaleY: 1.14, rot: 0.16, headTilt: 0.7, armLift: 1, hairLag: 1.4, skirtFlare: 1 }],
-    [0.52, { y: -0.13, x: 0.035, scaleX: 0.6, scaleY: 1.1, rot: -0.2, armLift: 1, hairLag: 1.8, skirtFlare: 1.2 }],
+    [0.34, { y: -0.21, scaleX: 0.88, scaleY: 1.14, rot: 0.16, headTilt: 0.7, armLift: 1, hairLag: 1.4, skirtFlare: 1 }],
+    [0.52, { y: -0.16, x: 0.05, scaleX: 0.6, scaleY: 1.1, rot: -0.2, armLift: 1, hairLag: 1.8, skirtFlare: 1.2 }],
     [0.68, { y: 0.02, scaleX: 1.13, scaleY: 0.85, hairLag: 0.8, skirtFlare: 0.5 }],
-    [0.82, { y: -0.045, scaleX: 0.96, scaleY: 1.05, headTilt: 0.4, armLift: 0.5 }],
+    [0.82, { y: -0.065, scaleX: 0.96, scaleY: 1.05, headTilt: 0.4, armLift: 0.5 }],
     [0.93, { y: 0.008, scaleX: 1.04, scaleY: 0.96 }],
     [1, {}],
   ]},
   // Wrong: recoil, head/body shake, droop slump, slow recover.
   wrong: { duration: 1.9, keys: [
     [0, {}],
-    [0.1, { x: -0.045, y: 0.01, rot: -0.09, scaleX: 0.94, scaleY: 1.04, headTilt: -0.8 }],
-    [0.22, { x: 0.04, rot: 0.08, headTilt: 0.9, hairLag: 1.2 }],
-    [0.34, { x: -0.035, rot: -0.07, headTilt: -0.9, hairLag: 1.2 }],
-    [0.46, { x: 0.025, rot: 0.05, headTilt: 0.7 }],
-    [0.62, { y: 0.045, scaleX: 1.05, scaleY: 0.9, torsoBend: 0.9, headTilt: 0.5, armLift: -0.6 }],
-    [0.82, { y: 0.03, scaleY: 0.94, torsoBend: 0.55, headTilt: 0.3 }],
+    [0.08, { x: -0.095, y: -0.02, rot: -0.17, scaleX: 0.9, scaleY: 1.08, headTilt: -1.3, hairLag: 1.6 }],
+    [0.2, { x: 0.085, rot: 0.15, headTilt: 1.4, hairLag: 1.8 }],
+    [0.32, { x: -0.075, rot: -0.13, headTilt: -1.4, hairLag: 1.8 }],
+    [0.44, { x: 0.055, rot: 0.1, headTilt: 1.1, hairLag: 1.3 }],
+    [0.56, { x: -0.03, y: 0.03, rot: -0.06, headTilt: -0.7 }],
+    [0.72, { y: 0.075, scaleX: 1.09, scaleY: 0.84, torsoBend: 1.3, headTilt: 0.8, armLift: -0.9 }],
+    [0.88, { y: 0.045, scaleY: 0.92, torsoBend: 0.8, headTilt: 0.45 }],
     [1, {}],
   ]},
   // Teach/hint: lean in toward the question, nodding explanation, point illusion.
@@ -95,9 +96,9 @@ export const TRACKS: Record<string, AnimTrack> = {
   // Thinking: curious tilt, attentive bounce, look-around.
   thinking: { duration: 2.4, loop: true, keys: [
     [0, { headTilt: 0.55, rot: 0.035, hipSway: 0.4 }],
-    [0.3, { y: -0.018, headTilt: 0.8, rot: 0.05, hipSway: 0.7, hairLag: 0.5 }],
+    [0.3, { x: 0.022, y: -0.032, headTilt: 0.95, rot: 0.05, hipSway: 0.7, hairLag: 0.5 }],
     [0.55, { headTilt: -0.5, rot: -0.04, hipSway: -0.5 }],
-    [0.8, { y: -0.014, headTilt: -0.75, rot: -0.05, hipSway: -0.7, hairLag: 0.5 }],
+    [0.8, { x: -0.022, y: -0.028, headTilt: -0.9, rot: -0.05, hipSway: -0.7, hairLag: 0.5 }],
     [1, { headTilt: 0.55, rot: 0.035, hipSway: 0.4 }],
   ]},
   // Streak dance: side-step bounce + twirl, loops faster at higher tiers (stage scales time).
@@ -118,12 +119,34 @@ export const TRACKS: Record<string, AnimTrack> = {
     [0.85, { y: 0.05, torsoBend: 1, headTilt: 0.6, scaleY: 0.92, armLift: -0.3 }],
     [1, { y: 0.03, scaleX: 1.09, scaleY: 0.88 }],
   ]},
+  // Finale dance (session summary): original choreographed routine —
+  // side-steps, hip sway, twirl illusions, a big jump, bow finale. Loops.
+  finaleDance: { duration: 6.4, loop: true, keys: [
+    [0, { x: -0.07, y: 0.02, rot: -0.1, scaleX: 1.07, scaleY: 0.93, headTilt: -0.6, hipSway: -1, armLift: 0.4, skirtFlare: 0.7 }],
+    [0.1, { x: -0.02, y: -0.09, rot: -0.03, scaleX: 0.92, scaleY: 1.1, headTilt: 0.4, hipSway: -0.4, armLift: 1, hairLag: 1.3, skirtFlare: 1.1 }],
+    [0.2, { x: 0.07, y: 0.02, rot: 0.1, scaleX: 1.07, scaleY: 0.93, headTilt: 0.6, hipSway: 1, armLift: 0.4, skirtFlare: 0.7 }],
+    [0.3, { x: 0.02, y: -0.1, rot: 0.03, scaleX: 0.6, scaleY: 1.12, headTilt: -0.5, hipSway: 0.4, armLift: 1, hairLag: 1.7, skirtFlare: 1.3 }],
+    [0.4, { x: -0.06, y: 0.015, rot: -0.12, scaleX: 1.08, scaleY: 0.92, headTilt: -0.8, hipSway: -1, armLift: 0.5, skirtFlare: 0.8 }],
+    [0.5, { x: 0, y: -0.16, rot: 0, scaleX: 0.88, scaleY: 1.15, headTilt: 0.7, armLift: 1.2, hairLag: 1.8, skirtFlare: 1.2 }],
+    [0.6, { x: 0.06, y: 0.02, rot: 0.12, scaleX: 1.08, scaleY: 0.92, headTilt: 0.8, hipSway: 1, armLift: 0.5, skirtFlare: 0.8 }],
+    [0.7, { x: 0, y: -0.11, rot: -0.04, scaleX: 0.58, scaleY: 1.12, headTilt: -0.6, hipSway: -0.3, armLift: 1, hairLag: 1.7, skirtFlare: 1.3 }],
+    [0.8, { x: -0.04, y: 0.01, rot: -0.08, scaleX: 1.05, scaleY: 0.95, headTilt: -0.5, hipSway: -0.8, armLift: 0.6, skirtFlare: 0.7 }],
+    [0.9, { x: 0, y: 0.055, rot: 0.02, scaleX: 1.03, scaleY: 0.9, torsoBend: 1.2, headTilt: 0.9, armLift: -0.4 }],
+    [1, { x: -0.07, y: 0.02, rot: -0.1, scaleX: 1.07, scaleY: 0.93, headTilt: -0.6, hipSway: -1, armLift: 0.4, skirtFlare: 0.7 }],
+  ]},
+
+  // Grading: anticipation crouch + eager lean while server grades.
+  grading: { duration: 0.85, loop: true, keys: [
+    [0, { y: 0.028, scaleX: 1.08, scaleY: 0.9, torsoBend: 0.5, headTilt: 0.4 }],
+    [0.45, { x: 0.03, y: -0.035, rot: 0.07, scaleX: 0.95, scaleY: 1.06, headTilt: 0.75, armLift: 0.7, hairLag: 0.9 }],
+    [1, { y: 0.028, scaleX: 1.08, scaleY: 0.9, torsoBend: 0.5, headTilt: 0.4 }],
+  ]},
   // Poke: surprised hop + giggle shake.
   poke: { duration: 0.9, keys: [
     [0, {}],
-    [0.16, { y: -0.09, scaleX: 0.9, scaleY: 1.11, headTilt: 0.8, armLift: 0.9, hairLag: 1.3 }],
-    [0.36, { y: 0.015, x: -0.02, rot: -0.06, scaleX: 1.08, scaleY: 0.92 }],
-    [0.52, { x: 0.018, rot: 0.05, headTilt: -0.6 }],
+    [0.16, { y: -0.13, scaleX: 0.9, scaleY: 1.11, headTilt: 0.8, armLift: 0.9, hairLag: 1.3 }],
+    [0.36, { y: 0.02, x: -0.04, rot: -0.06, scaleX: 1.08, scaleY: 0.92 }],
+    [0.52, { x: 0.036, rot: 0.05, headTilt: -0.6 }],
     [0.68, { x: -0.014, rot: -0.04, headTilt: 0.45 }],
     [0.84, { y: -0.02, scaleY: 1.04 }],
     [1, {}],
