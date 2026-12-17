@@ -37,6 +37,7 @@ import { StudyView } from '@/components/views/StudyView'
 import { CommandPalette } from '@/components/CommandPalette'
 import { CompanionDock, LevelUpCeremony, useLevelWatch, XPMeter } from '@/components/nexus/Companion'
 import { MakimaPracticeView } from '@/components/views/MakimaPracticeView'
+import { MAKIMA_PRACTICE_ENABLED } from '@/lib/makima'
 import type { SessionUser, SubjectKey } from '@/lib/types'
 import { useHashRoute, useApi, navigate, api } from '@/lib/client'
 import { installOfflineSync } from '@/lib/offline'
@@ -73,12 +74,14 @@ const NAV_GROUPS: { label: string; items: { view: string; label: string; icon: t
       { view: 'study', label: 'Study Planner', icon: CalendarCheck },
     ],
   },
-  {
-    label: 'Makima',
-    items: [
-      { view: 'makima-practice', label: 'Practice with Makima', icon: Gamepad2 },
-    ],
-  },
+  ...(MAKIMA_PRACTICE_ENABLED
+    ? [{
+        label: 'Makima',
+        items: [
+          { view: 'makima-practice', label: 'Practice with Makima', icon: Gamepad2 },
+        ],
+      }]
+    : []),
   {
     label: 'Community',
     items: [
@@ -323,7 +326,9 @@ export default function App() {
 
   const taxonomy = taxonomyApi.data?.subjects ?? null
 
-  const view = route.view === 'login' ? 'login' : route.view
+  const view = !MAKIMA_PRACTICE_ENABLED && (route.view === 'makima-practice' || route.view === 'waifu-practice')
+    ? 'home'
+    : route.view === 'login' ? 'login' : route.view
   // param changes must still remount views that initialize state from params
   // (PracticeView daily/subject/chapters, PyqView year/subject/chapter) even
   // though the animated page wrapper is keyed on route.view only
@@ -711,7 +716,7 @@ export default function App() {
       />
 
       {/* 8.0 companion system: corner companion + level-up ceremony */}
-      <CompanionDock />
+      {MAKIMA_PRACTICE_ENABLED && <CompanionDock />}
       <AnimatePresence>
         {ceremony && (
           <LevelUpCeremony level={ceremony.level} onClose={dismiss} />

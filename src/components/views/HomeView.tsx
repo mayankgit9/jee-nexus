@@ -16,7 +16,7 @@ import { Badge } from '@/components/ui/badge'
 import { Skeleton } from '@/components/ui/skeleton'
 import type { SessionUser, SubjectKey, PublicQuestion, QuestionSolution } from '@/lib/types'
 import { useApi, navigate, SUBJECT_COLORS } from '@/lib/client'
-import { MAKIMA, MAKIMA_COACH, MAKIMA_STAGE_IMAGES } from '@/lib/makima'
+import { MAKIMA, MAKIMA_COACH, MAKIMA_PRACTICE_ENABLED, MAKIMA_STAGE_IMAGES } from '@/lib/makima'
 import { computeLevel } from '@/components/nexus/level'
 import { cn } from '@/lib/utils'
 
@@ -187,7 +187,7 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
         <div className="nexus-orb nexus-orb-2" aria-hidden="true" />
         <div className="nexus-orb nexus-orb-3" aria-hidden="true" />
         {/* 8.0 — companion presence in the hero */}
-        <CompanionHero />
+        {MAKIMA_PRACTICE_ENABLED && <CompanionHero />}
         <div className="relative">
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-primary">
             {greeting}{firstName ? `, ${firstName}` : ', aspirant'}

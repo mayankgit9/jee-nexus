@@ -5,6 +5,10 @@
 // filenames below (see public/makima/README.md). Replacing the files needs
 // no code change; add more poses by listing them here.
 
+/** Practice with Makima is parked for now (Mayank, 2026-12-17): nav, hero,
+ *  dock and route are hidden; code/assets kept for later re-enable. */
+export const MAKIMA_PRACTICE_ENABLED = false
+
 export const MAKIMA = {
   slug: 'makima',
   name: 'Makima',
