@@ -270,13 +270,13 @@ export function WaifuPracticeView({ level, loggedIn, onRequireAuth }: Props) {
               <button
                 key={w.slug}
                 onClick={() => startWith(w)}
-                className="group relative overflow-hidden rounded-2xl border border-border text-left transition-all hover:border-primary/60 hover:shadow-lg hover:shadow-primary/10"
+                className="group relative overflow-hidden rounded-2xl border border-border bg-gradient-to-b from-violet-950/80 via-[#17122b] to-black text-left transition-all hover:border-primary/60 hover:shadow-lg hover:shadow-primary/10"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={w.images[0]}
                   alt={w.name}
-                  className="aspect-[3/4] w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  className="aspect-[3/4] w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
                 />
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent p-2.5 pt-8">
                   <p className="text-sm font-semibold text-white">{w.name}</p>
@@ -365,7 +365,7 @@ export function WaifuPracticeView({ level, loggedIn, onRequireAuth }: Props) {
           animate={{ opacity: 1, y: 0, scale: 1, rotate: 0 }}
           transition={{ type: 'spring', stiffness: 340, damping: 19 }}
           className={cn(
-            'absolute top-16 left-1/2 z-10 w-[min(92vw,26rem)] -translate-x-1/2 rounded-2xl border p-4 backdrop-blur-md sm:left-[38%] lg:left-[34%]',
+            'absolute top-16 left-3 z-10 w-[min(56vw,19rem)] rounded-2xl border p-4 backdrop-blur-md sm:top-20 sm:left-4 sm:w-72',
             lineMood === 'praise' && 'border-emerald-400/40 bg-emerald-950/70',
             lineMood === 'punish' && 'border-rose-400/40 bg-rose-950/70',
             (lineMood === 'teach' || lineMood === 'neutral') && 'border-violet-400/40 bg-violet-950/60'

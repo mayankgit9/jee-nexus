@@ -51,6 +51,76 @@ const MOOD_RGB: Record<WaifuMood, [number, number, number]> = {
 }
 
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v))
+
+interface KeyedArt {
+  canvas: HTMLCanvasElement
+  sx: number; sy: number; sw: number; sh: number // alpha bounding box
+}
+
+/**
+ * Key out a flat light (or pure-black) background by flood-filling from the
+ * image edges, so interior whites (apron, highlights) enclosed by line art
+ * survive. Also trims to the alpha bounding box so framing is based on the
+ * character, not on empty margins in the source art.
+ */
+function keyArt(img: HTMLImageElement): KeyedArt {
+  const maxW = 880
+  const scale = Math.min(1, maxW / Math.max(1, img.naturalWidth))
+  const w = Math.max(1, Math.round(img.naturalWidth * scale))
+  const h = Math.max(1, Math.round(img.naturalHeight * scale))
+  const c = document.createElement('canvas')
+  c.width = w; c.height = h
+  const cx2 = c.getContext('2d', { willReadFrequently: true })
+  if (!cx2) return { canvas: c, sx: 0, sy: 0, sw: w, sh: h }
+  cx2.drawImage(img, 0, 0, w, h)
+  let data: ImageData
+  try { data = cx2.getImageData(0, 0, w, h) } catch { return { canvas: c, sx: 0, sy: 0, sw: w, sh: h } }
+  const px = data.data
+  const isBg = (i: number) => {
+    const r = px[i], g = px[i + 1], b = px[i + 2]
+    const mx = Math.max(r, g, b), mn = Math.min(r, g, b)
+    return (mn > 202 && mx - mn < 42) || mx < 30
+  }
+  const seen = new Uint8Array(w * h)
+  const stack: number[] = []
+  const push = (x: number, y: number) => {
+    if (x < 0 || y < 0 || x >= w || y >= h) return
+    const n = y * w + x
+    if (seen[n] || !isBg(n * 4)) return
+    seen[n] = 1; stack.push(n)
+  }
+  for (let x = 0; x < w; x++) { push(x, 0); push(x, h - 1) }
+  for (let y = 0; y < h; y++) { push(0, y); push(w - 1, y) }
+  while (stack.length) {
+    const n = stack.pop() as number
+    const x = n % w, y = (n / w) | 0
+    push(x + 1, y); push(x - 1, y); push(x, y + 1); push(x, y - 1)
+  }
+  let minX = w, minY = h, maxX = 0, maxY = 0, keyed = 0
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const n = y * w + x, i = n * 4
+    if (seen[n]) { px[i + 3] = 0; keyed++; continue }
+    // Feather bright low-saturation pixels touching keyed background.
+    const near = (x > 0 && seen[n - 1]) || (x < w - 1 && seen[n + 1]) || (y > 0 && seen[n - w]) || (y < h - 1 && seen[n + w])
+    if (near) {
+      const mn = Math.min(px[i], px[i + 1], px[i + 2])
+      if (mn > 170) px[i + 3] = Math.round(255 * clamp((245 - mn) / 75, 0.12, 1))
+    }
+    if (px[i + 3] > 24) {
+      if (x < minX) minX = x; if (x > maxX) maxX = x
+      if (y < minY) minY = y; if (y > maxY) maxY = y
+    }
+  }
+  // Only trust keying if it removed a plausible background share.
+  if (keyed < w * h * 0.04 || maxX <= minX || maxY <= minY) {
+    return { canvas: c, sx: 0, sy: 0, sw: w, sh: h }
+  }
+  cx2.putImageData(data, 0, 0)
+  const pad = 6
+  minX = Math.max(0, minX - pad); minY = Math.max(0, minY - pad)
+  maxX = Math.min(w - 1, maxX + pad); maxY = Math.min(h - 1, maxY + pad)
+  return { canvas: c, sx: minX, sy: minY, sw: maxX - minX + 1, sh: maxY - minY + 1 }
+}
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t
 
 function drawHeart(ctx: CanvasRenderingContext2D, s: number) {
@@ -88,8 +158,8 @@ export function WaifuStage({ src, name, mood, streak, reaction }: Props) {
   useEffect(() => { streakRef.current = streak }, [streak])
 
   const stateRef = useRef({
-    current: null as HTMLImageElement | null,
-    previous: null as HTMLImageElement | null,
+    current: null as KeyedArt | null,
+    previous: null as KeyedArt | null,
     fadeStart: 0,
     pointerTX: 0,
     pointerTY: 0,
@@ -115,7 +185,7 @@ export function WaifuStage({ src, name, mood, streak, reaction }: Props) {
       if (cancelled) return
       const s = stateRef.current
       s.previous = s.current
-      s.current = img
+      s.current = keyArt(img)
       s.fadeStart = performance.now()
       setFailed(false)
     }
@@ -136,7 +206,7 @@ export function WaifuStage({ src, name, mood, streak, reaction }: Props) {
     if (!wrap || s.reduced) return
     const w = wrap.clientWidth
     const h = wrap.clientHeight
-    const cx = w < 640 ? w * 0.5 : w * (w >= 1024 ? 0.34 : 0.38)
+    const cx = w < 640 ? w * 0.64 : Math.max(w * 0.3, (w - 448) / 2)
     const count = reaction.kind === 'hearts' ? 38 : 20
     for (let i = 0; i < count; i++) {
       const a = Math.random() * Math.PI * 2
@@ -212,10 +282,10 @@ export function WaifuStage({ src, name, mood, streak, reaction }: Props) {
 
     const drawWarped = (
       target: CanvasRenderingContext2D,
-      img: HTMLImageElement, cx: number, bottom: number, height: number,
+      art: KeyedArt, cx: number, bottom: number, height: number,
       t: number, alpha: number, jump: number, squash: number, shakeX: number,
     ) => {
-      const aspect = img.naturalWidth / Math.max(1, img.naturalHeight)
+      const aspect = art.sw / Math.max(1, art.sh)
       const width = height * aspect
       const top = bottom - height
       const strips = 56
@@ -224,23 +294,24 @@ export function WaifuStage({ src, name, mood, streak, reaction }: Props) {
       target.globalAlpha = alpha
       for (let i = 0; i < strips; i++) {
         const v = i / strips // 0 = head, 1 = feet
-        const sy = (img.naturalHeight * i) / strips
-        const sh = img.naturalHeight / strips + 1
+        const sy = art.sy + (art.sh * i) / strips
+        const sh = art.sh / strips + 1
         // Breathing: torso (upper-middle) expands, whole body bobs gently.
-        const breath = Math.sin(t * 1.7 - v * 1.6)
-        const bob = Math.sin(t * 1.7) * 5
-        const scaleY = (1 + breath * 0.004) * (1 + squash)
+        const breath = Math.sin(t * 1.9 - v * 1.6)
+        const bob = Math.sin(t * 1.9) * height * 0.016
+        const scaleY = (1 + breath * 0.013) * (1 + squash)
         const dy = bottom - (bottom - (top + (height * i) / strips)) * scaleY + bob - jump
         const dh = (height / strips) * scaleY + 1.5
         // Sway grows toward hair/hem ends; lean tilts head opposite feet.
         const sway =
-          (Math.sin(t * 1.35 + v * 4.4) * 3.4 + Math.sin(t * 2.25 + v * 9.0) * 1.3) *
-          (0.3 + 0.7 * Math.abs(v - 0.42) * 1.7) * energy
-        const tilt = (0.5 - v) * s.lean * 26 + (v - 0.5) * s.pointerX * 7
-        const widthScale = (1 + breath * 0.007 * (1 - v) - squash * 0.55) * s.scale
+          (Math.sin(t * 1.5 + v * 4.4) * height * 0.014 + Math.sin(t * 2.6 + v * 9.0) * height * 0.005) *
+          (0.35 + 0.65 * Math.abs(v - 0.42) * 1.7) * energy
+        const tilt = (0.5 - v) * (s.lean * height * 0.055 + Math.sin(t * 1.15) * height * 0.016) + (v - 0.5) * s.pointerX * height * 0.02
+        const widthScale = (1 + breath * 0.02 * (1 - v) - squash * 0.55) * s.scale
         const dw = width * widthScale
-        const dx = cx - dw / 2 + sway + tilt + shakeX + s.pointerX * 10
-        target.drawImage(img, 0, sy, img.naturalWidth, sh, dx, dy, dw, dh)
+        const drift = Math.sin(t * 0.95) * height * 0.012
+        const dx = cx - dw / 2 + sway + tilt + shakeX + drift + s.pointerX * height * 0.022
+        target.drawImage(art.canvas, art.sx, sy, art.sw, sh, dx, dy, dw, dh)
       }
       target.restore()
       return { width, top }
@@ -288,7 +359,7 @@ export function WaifuStage({ src, name, mood, streak, reaction }: Props) {
       ctx.fillStyle = bg
       ctx.fillRect(0, 0, W, H)
 
-      const cx = W < 640 ? W * 0.5 : W * (W >= 1024 ? 0.34 : 0.38)
+      const cx = W < 640 ? W * 0.64 : Math.max(W * 0.3, (W - 448) / 2)
       const glowR = Math.max(W, H) * (0.42 + combo * 0.16 + Math.sin(t * 1.7) * 0.012)
       const glow = ctx.createRadialGradient(cx - s.pointerX * 26, H * 0.52 - s.pointerY * 18, 0, cx, H * 0.52, glowR)
       glow.addColorStop(0, `rgba(${r},${g},${b},${0.34 + combo * 0.3})`)
@@ -343,10 +414,11 @@ export function WaifuStage({ src, name, mood, streak, reaction }: Props) {
         ctx.fill()
       }
 
+      const bottom = W < 640 ? H * 0.615 : H * 0.975
       // Floor: reactive shadow + glowing stage rings.
       const shadowScale = 1 - clamp(jump / 220, 0, 0.3)
       ctx.save()
-      ctx.translate(cx + shakeX * 0.4, H * 0.965)
+      ctx.translate(cx + shakeX * 0.4, bottom + 6)
       ctx.scale(1, 0.16)
       const sh = ctx.createRadialGradient(0, 0, 0, 0, 0, Math.min(W * 0.34, 330) * shadowScale)
       sh.addColorStop(0, `rgba(0,0,0,${0.62 - jump / 260})`)
@@ -359,7 +431,7 @@ export function WaifuStage({ src, name, mood, streak, reaction }: Props) {
       for (let i = 0; i < 3; i++) {
         const rr = (Math.min(W * 0.3, 300) * (0.55 + i * 0.24)) * (1 + Math.sin(t * 2 - i) * 0.012)
         ctx.save()
-        ctx.translate(cx, H * 0.965)
+        ctx.translate(cx, bottom + 6)
         ctx.scale(1, 0.16)
         ctx.strokeStyle = `rgba(${r},${g},${b},${0.34 - i * 0.09 + combo * 0.22})`
         ctx.lineWidth = 2
@@ -369,40 +441,24 @@ export function WaifuStage({ src, name, mood, streak, reaction }: Props) {
         ctx.restore()
       }
 
-      // --- character: warped pose crossfade ---
-      const height = H * 1.04
-      const bottom = H * 1.015
+      // --- character: warped pose crossfade, framed whole ---
+      // Desktop reserves the right ~448px for the question panel; mobile
+      // reserves the bottom for it. Head must stay below the HUD.
+      const art0 = s.current || s.previous
+      const aspect0 = art0 ? art0.sw / Math.max(1, art0.sh) : 0.66
+      const areaW = W < 640 ? W * 0.72 : Math.max(320, W - 448)
+      const maxH = W < 640 ? H * 0.52 : H * 0.86
+      const height = Math.min(maxH, (areaW * 0.86) / Math.max(0.3, aspect0))
       const fade = clamp((now - s.fadeStart) / 520, 0, 1)
       if (charCtx && (s.current || s.previous)) {
         charCtx.clearRect(0, 0, W, H)
-        let charWidth = Math.min(W * 0.72, 620)
         if (s.previous && fade < 1) {
-          charWidth = drawWarped(charCtx, s.previous, cx - (1 - fade) * 26, bottom, height, t, 1 - fade, jump, squash, shakeX).width
+          void drawWarped(charCtx, s.previous, cx - (1 - fade) * 26, bottom, height, t, 1 - fade, jump, squash, shakeX).width
         }
         if (s.current) {
           const enter = s.previous ? fade : 1
-          charWidth = drawWarped(charCtx, s.current, cx + (1 - enter) * 30, bottom, height, t, enter, jump, squash, shakeX).width
+          void drawWarped(charCtx, s.current, cx + (1 - enter) * 30, bottom, height, t, enter, jump, squash, shakeX).width
         }
-        // Feather the rectangular art into the stage (living-portrait portal)
-        // instead of showing hard image edges over the dark background.
-        charCtx.globalCompositeOperation = 'destination-in'
-        const mx0 = cx - charWidth * 0.58
-        const mx1 = cx + charWidth * 0.58
-        const maskX = charCtx.createLinearGradient(mx0, 0, mx1, 0)
-        maskX.addColorStop(0, 'rgba(0,0,0,0)')
-        maskX.addColorStop(0.14, 'rgba(0,0,0,1)')
-        maskX.addColorStop(0.86, 'rgba(0,0,0,1)')
-        maskX.addColorStop(1, 'rgba(0,0,0,0)')
-        charCtx.fillStyle = maskX
-        charCtx.fillRect(0, 0, W, H)
-        const maskY = charCtx.createLinearGradient(0, 0, 0, H)
-        maskY.addColorStop(0, 'rgba(0,0,0,0)')
-        maskY.addColorStop(0.08, 'rgba(0,0,0,1)')
-        maskY.addColorStop(0.94, 'rgba(0,0,0,1)')
-        maskY.addColorStop(1, 'rgba(0,0,0,0)')
-        charCtx.fillStyle = maskY
-        charCtx.fillRect(0, 0, W, H)
-        charCtx.globalCompositeOperation = 'source-over'
         ctx.save()
         ctx.shadowColor = `rgba(${r},${g},${b},${0.55 + combo * 0.35})`
         ctx.shadowBlur = 42 + combo * 46
@@ -495,7 +551,7 @@ export function WaifuStage({ src, name, mood, streak, reaction }: Props) {
         <img
           src={src}
           alt={name}
-          className="absolute bottom-0 left-1/2 h-full w-auto max-w-none -translate-x-1/2 object-contain sm:left-[38%] lg:left-[34%]"
+          className="absolute bottom-[3%] left-[64%] h-[52%] w-auto max-w-[72vw] -translate-x-1/2 rounded-3xl object-contain sm:left-[calc((100%-448px)/2)] sm:h-[86%]"
         />
       </div>
     )

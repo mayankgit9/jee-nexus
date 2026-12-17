@@ -157,7 +157,7 @@ export const WAIFUS: WaifuDef[] = [
     ],
     giftLines: ['A gift... for Rem? She is touched.', 'Rem will treasure it. Truly.', 'You always know what she likes.', 'Rem hugs it and refuses to let go.'],
     coach: COACH_PACKS['rem'],
-    stage: ["/waifus/stage-rem-0.jpg"],
+    stage: ["/waifus/rem-1.jpg"] // solo art; stage-rem-0 was a duo shot with Subaru on white,
   },
   {
     slug: 'reze',
