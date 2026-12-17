@@ -17,6 +17,7 @@
 // prefers-reduced-motion renders a single static frame.
 
 import { useEffect, useRef, useState } from 'react'
+import { TRACKS, sampleTrack, REST_POSE, type BodyPose } from './waifuAnimation'
 
 export type WaifuMood = 'neutral' | 'praise' | 'punish' | 'teach'
 export type WaifuReaction = { kind: 'hearts' | 'anger'; id: number } | null
@@ -27,6 +28,7 @@ interface Props {
   mood: WaifuMood
   streak: number
   reaction: WaifuReaction
+  phase?: string
 }
 
 interface Particle {
@@ -146,12 +148,14 @@ function drawSpark(ctx: CanvasRenderingContext2D, s: number) {
   ctx.fill()
 }
 
-export function WaifuStage({ src, name, mood, streak, reaction }: Props) {
+export function WaifuStage({ src, name, mood, streak, reaction, phase }: Props) {
   const wrapRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const [failed, setFailed] = useState(false)
 
   // Live props for the rAF loop (avoids restarting it on every render).
+  const phaseRef = useRef(phase)
+  useEffect(() => { phaseRef.current = phase }, [phase])
   const moodRef = useRef(mood)
   const streakRef = useRef(streak)
   useEffect(() => { moodRef.current = mood }, [mood])
@@ -175,6 +179,10 @@ export function WaifuStage({ src, name, mood, streak, reaction }: Props) {
     motes: [] as Particle[],
     lastT: 0,
     reduced: false,
+    anim: 'entrance',
+    animStart: 0,
+    lastPhase: '',
+    pokeAt: 0,
   })
 
   // Load / crossfade pose art.
@@ -200,6 +208,8 @@ export function WaifuStage({ src, name, mood, streak, reaction }: Props) {
     const s = stateRef.current
     s.reactionKind = reaction.kind
     s.reactionStart = performance.now()
+    s.anim = reaction.kind === 'hearts' ? 'correct' : 'wrong'
+    s.animStart = performance.now()
     s.leanV += reaction.kind === 'hearts' ? -0.9 : 1.4
     s.scaleV += reaction.kind === 'hearts' ? 1.6 : -1.1
     const wrap = wrapRef.current
@@ -272,6 +282,14 @@ export function WaifuStage({ src, name, mood, streak, reaction }: Props) {
       if (s.reduced) draw(performance.now())
     }
 
+    const onPoke = (e: PointerEvent) => {
+      const rect = wrap.getBoundingClientRect()
+      const x = e.clientX - rect.left, y = e.clientY - rect.top
+      const cxNow = W < 640 ? W * 0.64 : Math.max(W * 0.3, (W - 448) / 2)
+      if (Math.abs(x - cxNow) < W * 0.22 && y > H * 0.08 && y < H * 0.98 && !s.reduced) {
+        s.anim = 'poke'; s.animStart = performance.now(); s.pokeAt = performance.now()
+      }
+    }
     const onPointer = (e: PointerEvent) => {
       s.pointerTX = clamp((e.clientX / Math.max(1, window.innerWidth)) * 2 - 1, -1, 1)
       s.pointerTY = clamp((e.clientY / Math.max(1, window.innerHeight)) * 2 - 1, -1, 1)
@@ -283,7 +301,7 @@ export function WaifuStage({ src, name, mood, streak, reaction }: Props) {
     const drawWarped = (
       target: CanvasRenderingContext2D,
       art: KeyedArt, cx: number, bottom: number, height: number,
-      t: number, alpha: number, jump: number, squash: number, shakeX: number,
+      t: number, alpha: number, jump: number, squash: number, shakeX: number, pose: BodyPose,
     ) => {
       const aspect = art.sw / Math.max(1, art.sh)
       const width = height * aspect
@@ -300,16 +318,26 @@ export function WaifuStage({ src, name, mood, streak, reaction }: Props) {
         const breath = Math.sin(t * 1.9 - v * 1.6)
         const bob = Math.sin(t * 1.9) * height * 0.016
         const scaleY = (1 + breath * 0.013) * (1 + squash)
-        const dy = bottom - (bottom - (top + (height * i) / strips)) * scaleY + bob - jump
+        const dy = bottom - (bottom - (top + (height * i) / strips)) * scaleY * pose.scaleY + bob - jump + pose.y * height
         const dh = (height / strips) * scaleY + 1.5
         // Sway grows toward hair/hem ends; lean tilts head opposite feet.
+        const hairRegion = Math.exp(-Math.pow((v - 0.22) / 0.2, 2))
+        const armRegion = Math.exp(-Math.pow((v - 0.36) / 0.14, 2))
+        const skirtRegion = Math.exp(-Math.pow((v - 0.72) / 0.16, 2))
         const sway =
           (Math.sin(t * 1.5 + v * 4.4) * height * 0.014 + Math.sin(t * 2.6 + v * 9.0) * height * 0.005) *
           (0.35 + 0.65 * Math.abs(v - 0.42) * 1.7) * energy
-        const tilt = (0.5 - v) * (s.lean * height * 0.055 + Math.sin(t * 1.15) * height * 0.016) + (v - 0.5) * s.pointerX * height * 0.02
-        const widthScale = (1 + breath * 0.02 * (1 - v) - squash * 0.55) * s.scale
+          + Math.sin(t * 3.1 - v * 5.5) * height * 0.01 * pose.hairLag * hairRegion
+          + Math.sin(t * 2.7 - v * 4.0) * height * 0.008 * pose.skirtFlare * skirtRegion
+        const tilt = (0.5 - v) * (s.lean * height * 0.055 + Math.sin(t * 1.15) * height * 0.016 + pose.rot * height * 0.55)
+          + (v - 0.5) * s.pointerX * height * 0.02
+          + pose.headTilt * height * 0.028 * Math.exp(-Math.pow(v / 0.24, 2))
+          + pose.torsoBend * height * 0.02 * Math.exp(-Math.pow((v - 0.4) / 0.22, 2))
+          + pose.hipSway * height * 0.016 * Math.exp(-Math.pow((v - 0.62) / 0.18, 2))
+        const widthScale = (1 + breath * 0.02 * (1 - v) - squash * 0.55) * s.scale * pose.scaleX
+          * (1 + pose.armLift * 0.09 * armRegion + pose.skirtFlare * 0.07 * skirtRegion)
         const dw = width * widthScale
-        const drift = Math.sin(t * 0.95) * height * 0.012
+        const drift = Math.sin(t * 0.95) * height * 0.012 + pose.x * height
         const dx = cx - dw / 2 + sway + tilt + shakeX + drift + s.pointerX * height * 0.022
         target.drawImage(art.canvas, art.sx, sy, art.sw, sh, dx, dy, dw, dh)
       }
@@ -449,15 +477,32 @@ export function WaifuStage({ src, name, mood, streak, reaction }: Props) {
       const areaW = W < 640 ? W * 0.72 : Math.max(320, W - 448)
       const maxH = W < 640 ? H * 0.52 : H * 0.86
       const height = Math.min(maxH, (areaW * 0.86) / Math.max(0.3, aspect0))
+      // --- animation state machine ---
+      const phaseNow = phaseRef.current || ''
+      if (phaseNow !== s.lastPhase) {
+        s.lastPhase = phaseNow
+        if (phaseNow === 'question') { s.anim = 'entrance'; s.animStart = now }
+        if (phaseNow === 'summary') { s.anim = 'celebrate'; s.animStart = now }
+      }
+      const animElapsed = (now - s.animStart) / 1000
+      const oneShotDone = !TRACKS[s.anim]?.loop && animElapsed > (TRACKS[s.anim]?.duration || 0)
+      const desiredLoop = phaseNow === 'summary' ? 'celebrate'
+        : moodNow === 'teach' ? 'teach'
+        : streakNow >= 3 ? 'dance' : 'thinking'
+      if (oneShotDone || s.animStart === 0 || (TRACKS[s.anim]?.loop && s.anim !== desiredLoop)) {
+        if (desiredLoop !== s.anim || s.animStart === 0) { s.anim = desiredLoop; s.animStart = now }
+      }
+      const speed = s.anim === 'dance' ? 1 + Math.min(4, streakNow - 2) * 0.22 : 1
+      const pose: BodyPose = s.reduced ? REST_POSE : sampleTrack(TRACKS[s.anim] || TRACKS.thinking, animElapsed * speed)
       const fade = clamp((now - s.fadeStart) / 520, 0, 1)
       if (charCtx && (s.current || s.previous)) {
         charCtx.clearRect(0, 0, W, H)
         if (s.previous && fade < 1) {
-          void drawWarped(charCtx, s.previous, cx - (1 - fade) * 26, bottom, height, t, 1 - fade, jump, squash, shakeX).width
+          void drawWarped(charCtx, s.previous, cx - (1 - fade) * 26, bottom, height, t, 1 - fade, jump, squash, shakeX, pose).width
         }
         if (s.current) {
           const enter = s.previous ? fade : 1
-          void drawWarped(charCtx, s.current, cx + (1 - enter) * 30, bottom, height, t, enter, jump, squash, shakeX).width
+          void drawWarped(charCtx, s.current, cx + (1 - enter) * 30, bottom, height, t, enter, jump, squash, shakeX, pose).width
         }
         ctx.save()
         ctx.shadowColor = `rgba(${r},${g},${b},${0.55 + combo * 0.35})`
@@ -529,6 +574,7 @@ export function WaifuStage({ src, name, mood, streak, reaction }: Props) {
     ro.observe(wrap)
     resize()
     window.addEventListener('pointermove', onPointer, { passive: true })
+    wrap.addEventListener('pointerdown', onPoke)
     document.addEventListener('visibilitychange', onVisibility)
     mq.addEventListener('change', onMq)
     if (s.reduced) draw(performance.now())
@@ -539,6 +585,7 @@ export function WaifuStage({ src, name, mood, streak, reaction }: Props) {
       cancelAnimationFrame(raf)
       ro.disconnect()
       window.removeEventListener('pointermove', onPointer)
+      wrap.removeEventListener('pointerdown', onPoke)
       document.removeEventListener('visibilitychange', onVisibility)
       mq.removeEventListener('change', onMq)
     }

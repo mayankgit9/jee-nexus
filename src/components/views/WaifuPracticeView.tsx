@@ -312,6 +312,7 @@ export function WaifuPracticeView({ level, loggedIn, onRequireAuth }: Props) {
         mood={lineMood}
         streak={streak}
         reaction={phase === 'verdict' ? fx : null}
+        phase={phase}
       />
 
       {/* vignette + top HUD */}
