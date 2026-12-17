@@ -8,12 +8,14 @@
 // existing /api/questions/random + /api/questions/submit pipeline.
 //
 // 9.2 upgrades: stage images with pose crossfade, hearts/anger reaction FX,
+// 10.0: WaifuStage canvas 2D mesh-warp animation (breath/sway/tilt, spring
+// reactions, parallax, particles, streak aura) replacing the static stage,
 // keyboard shortcuts (1-4 pick, Enter submit, N next, S solution, Esc exit),
 // in-session subject switcher, session summary, XP via companion events.
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { X, ChevronRight, ChevronLeft, Sparkles, RefreshCw, Users, Heart, Flame, BookOpen, GraduationCap } from 'lucide-react'
+import { X, ChevronRight, ChevronLeft, Sparkles, RefreshCw, Users, Flame, BookOpen, GraduationCap } from 'lucide-react'
 import { api, navigate } from '@/lib/client'
 import { WAIFUS, COACH_PACKS, type WaifuDef } from '@/lib/waifu'
 import type { PublicQuestion, QuestionSolution, SubjectKey } from '@/lib/types'
@@ -22,6 +24,7 @@ import { cn } from '@/lib/utils'
 import { SUBJECT_META } from '@/lib/types'
 import { toast } from '@/hooks/use-toast'
 import { dispatchCompanionEvent } from '@/components/nexus/Companion'
+import { WaifuStage } from '@/components/nexus/WaifuStage'
 
 interface SubmittedResult {
   isCorrect: boolean | null
@@ -295,78 +298,21 @@ export function WaifuPracticeView({ level, loggedIn, onRequireAuth }: Props) {
   }
 
   // ================= FULLSCREEN SESSION =================
-  const moodGlow =
-    lineMood === 'praise' ? 'shadow-[0_0_120px_30px_rgba(34,197,94,0.35)]'
-      : lineMood === 'punish' ? 'shadow-[0_0_120px_30px_rgba(239,68,68,0.35)]'
-        : 'shadow-[0_0_120px_30px_rgba(168,85,247,0.25)]'
-
   const accuracy = score.correct + score.wrong > 0
     ? Math.round((100 * score.correct) / (score.correct + score.wrong))
     : 0
 
   return (
     <div className="fixed inset-0 z-50 overflow-hidden bg-[#0b0a12]">
-      {/* stage: waifu full-screen, pose crossfade */}
-      <AnimatePresence mode="popLayout">
-        <motion.div
-          key={`${waifu.slug}-${pose}`}
-          className={cn('absolute inset-0 will-change-transform', moodGlow)}
-          initial={{ opacity: 0, scale: 1.05, x: 24 }}
-          animate={{ opacity: phase === 'verdict' ? 1 : 0.92, scale: 1, x: 0 }}
-          exit={{ opacity: 0, scale: 1.03, x: -16 }}
-          transition={{ duration: 0.5, ease: 'easeOut' }}
-        >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={stages[pose % stages.length]}
-            alt={waifu.name}
-            className={cn(
-              'absolute bottom-0 left-1/2 h-full max-h-full w-auto max-w-none -translate-x-1/2 object-contain sm:left-[38%] lg:left-[34%]',
-            )}
-            style={{ filter: 'saturate(1.08)' }}
-          />
-        </motion.div>
-      </AnimatePresence>
-
-      {/* idle breath overlay */}
-      <motion.div
-        className="pointer-events-none absolute bottom-0 left-1/2 h-full w-full -translate-x-1/2 sm:left-[38%] lg:left-[34%]"
-        animate={{ y: [0, -12, 0] }}
-        transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
-        style={{ mixBlendMode: 'overlay', background: 'radial-gradient(ellipse at 50% 70%, rgba(255,255,255,0.05), transparent 55%)' }}
+      {/* stage: real 2D animated waifu (canvas mesh-warp, spring reactions,
+          parallax, particles, streak aura) — see WaifuStage */}
+      <WaifuStage
+        src={stages[pose % stages.length]}
+        name={waifu.name}
+        mood={lineMood}
+        streak={streak}
+        reaction={phase === 'verdict' ? fx : null}
       />
-
-      {/* reaction FX: hearts on correct, anger shake on wrong */}
-      <AnimatePresence>
-        {fx && phase === 'verdict' && (
-          <motion.div key={fx.id} className="pointer-events-none absolute inset-0 z-20" exit={{ opacity: 0 }}>
-            {fx.kind === 'hearts' ? (
-              <>
-                {[0, 1, 2, 3, 4].map((i) => (
-                  <motion.div
-                    key={i}
-                    className="absolute"
-                    style={{ left: `${38 + i * 7}%`, bottom: '55%' }}
-                    initial={{ y: 0, opacity: 0, scale: 0.6 }}
-                    animate={{ y: -180 - i * 30, opacity: [0, 1, 1, 0], scale: 1 + (i % 3) * 0.4, rotate: (i - 2) * 14 }}
-                    transition={{ duration: 1.6, delay: i * 0.12 }}
-                  >
-                    <Heart className="h-8 w-8 fill-pink-400 text-pink-300" />
-                  </motion.div>
-                ))}
-              </>
-            ) : (
-              <motion.div
-                className="absolute inset-0"
-                initial={{ x: 0 }}
-                animate={{ x: [0, -18, 16, -10, 6, 0] }}
-                transition={{ duration: 0.55 }}
-                style={{ boxShadow: 'inset 0 0 160px 40px rgba(239,68,68,0.45)' }}
-              />
-            )}
-          </motion.div>
-        )}
-      </AnimatePresence>
 
       {/* vignette + top HUD */}
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/50" />
@@ -391,6 +337,21 @@ export function WaifuPracticeView({ level, loggedIn, onRequireAuth }: Props) {
             ))}
           </div>
         </div>
+        <AnimatePresence>
+          {streak >= 3 && (
+            <motion.div
+              key={`combo-${streak}`}
+              initial={{ scale: 0.6, rotate: -6, opacity: 0 }}
+              animate={{ scale: 1, rotate: 0, opacity: 1 }}
+              exit={{ scale: 0.7, opacity: 0 }}
+              transition={{ type: 'spring', stiffness: 420, damping: 16 }}
+              className="flex items-center gap-1 rounded-full border border-amber-300/50 bg-amber-500/25 px-3 py-1.5 text-xs font-black tracking-wider text-amber-200 shadow-[0_0_28px_rgba(245,158,11,0.55)] backdrop-blur"
+              aria-label={`${streak} answer combo`}
+            >
+              <Flame className="h-3.5 w-3.5" /> x{streak} COMBO
+            </motion.div>
+          )}
+        </AnimatePresence>
         <Button variant="ghost" size="sm" className="text-white/70 hover:bg-white/10 hover:text-white" onClick={() => setConfirmExit(true)}>
           <X className="h-4 w-4" /> Exit
         </Button>
@@ -399,9 +360,10 @@ export function WaifuPracticeView({ level, loggedIn, onRequireAuth }: Props) {
       {/* coach speech bubble */}
       {line && (
         <motion.div
-          key={line}
-          initial={{ opacity: 0, y: 16, scale: 0.96 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
+          key={`${lineMood}-${line}`}
+          initial={{ opacity: 0, y: 22, scale: 0.88, rotate: -1.2 }}
+          animate={{ opacity: 1, y: 0, scale: 1, rotate: 0 }}
+          transition={{ type: 'spring', stiffness: 340, damping: 19 }}
           className={cn(
             'absolute top-16 left-1/2 z-10 w-[min(92vw,26rem)] -translate-x-1/2 rounded-2xl border p-4 backdrop-blur-md sm:left-[38%] lg:left-[34%]',
             lineMood === 'praise' && 'border-emerald-400/40 bg-emerald-950/70',
