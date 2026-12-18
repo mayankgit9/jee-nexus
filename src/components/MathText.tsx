@@ -174,12 +174,152 @@ function inLimitSubscript(s: string, offset: number): boolean {
   return g !== null && offset < g.end
 }
 
+/** Field-level prose context for Greek mis-map rules. The corpus extraction
+ *  turned λ into \mathit{l}, π into \mathit{p}, μ into \mathit{m} etc., but
+ *  those Latin letters are also genuine variables (length l, momentum p),
+ *  so conversion needs the surrounding prose, not just the segment. */
+type MathContext = {
+  /** prose immediately before this segment (same field) */
+  before: string
+  /** prose immediately after this segment (same field) */
+  after: string
+  /** whole field, for system/wavelength/etc. detection */
+  field: string
+}
+
+const UNI_SUB: Record<string, string> = {
+  '₀': '0', '₁': '1', '₂': '2', '₃': '3', '₄': '4', '₅': '5', '₆': '6',
+  '₇': '7', '₈': '8', '₉': '9', '₊': '+', '₋': '-', '₌': '=', '₍': '(', '₎': ')',
+  'ₐ': 'a', 'ₑ': 'e', 'ₕ': 'h', 'ᵢ': 'i', 'ⱼ': 'j', 'ₖ': 'k', 'ₗ': 'l',
+  'ₘ': 'm', 'ₙ': 'n', 'ₒ': 'o', 'ₚ': 'p', 'ᵣ': 'r', 'ₛ': 's', 'ₜ': 't',
+  'ᵤ': 'u', 'ᵥ': 'v', 'ₓ': 'x',
+}
+const UNI_SUP: Record<string, string> = {
+  '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6',
+  '⁷': '7', '⁸': '8', '⁹': '9', '⁺': '+', '⁻': '-', '⁼': '=', '⁽': '(', '⁾': ')',
+  'ᵃ': 'a', 'ᵇ': 'b', 'ᶜ': 'c', 'ᵈ': 'd', 'ᵉ': 'e', 'ᶠ': 'f', 'ᵍ': 'g',
+  'ʰ': 'h', 'ⁱ': 'i', 'ʲ': 'j', 'ᵏ': 'k', 'ˡ': 'l', 'ᵐ': 'm', 'ⁿ': 'n',
+  'ᵒ': 'o', 'ᵖ': 'p', 'ʳ': 'r', 'ˢ': 's', 'ᵗ': 't', 'ᵘ': 'u', 'ᵛ': 'v',
+  'ʷ': 'w', 'ˣ': 'x', 'ʸ': 'y', 'ᶻ': 'z',
+}
+const SUB_CHARS = Object.keys(UNI_SUB).join('')
+const SUP_CHARS = Object.keys(UNI_SUP).join('')
+
+/** Unicode sub/superscript runs inside \text{...} ("O₂" in
+ *  \text{rms, O₂}): close the text group, emit a real script, reopen.
+ *  KaTeX has no metrics for ₂/₀ inside math (tofu + console warnings). */
+function textGroupScripts(s: string): string {
+  return s.replace(/\\text\{([^{}]*)\}/g, (m, body: string) => {
+    if (!new RegExp(`[${SUB_CHARS}${SUP_CHARS}]`).test(body)) return m
+    let out = ''
+    let rest = body
+    const re = new RegExp(`([${SUB_CHARS}]+)|([${SUP_CHARS}]+)`)
+    let mm: RegExpExecArray | null
+    while ((mm = re.exec(rest))) {
+      const pre = rest.slice(0, mm.index)
+      if (pre) out += `\\text{${pre}}`
+      const map = mm[1] ? UNI_SUB : UNI_SUP
+      const inner = [...mm[0]].map(c => map[c]).join('')
+      out += `${mm[1] ? '_' : '^'}{${inner}}`
+      rest = rest.slice(mm.index + mm[0].length)
+    }
+    if (rest) out += `\\text{${rest}}`
+    return out
+  })
+}
+
+/** A math command inside \text{...} is an undefined-control-sequence hard
+ *  failure ("\text{Force \times distance}", "\text{pE\theta}"). Split the
+ *  group around the command: \text{Force }\times\text{ distance}. */
+function splitTextGroups(s: string): string {
+  return s.replace(/\\text\{([^{}]*)\}/g, (m, body: string) => {
+    if (!/\\[a-zA-Z]/.test(body)) return m
+    return body
+      .split(/(\\[a-zA-Z]+)/g)
+      .map(part => (!part ? '' : part.startsWith('\\') ? part : `\\text{${part}}`))
+      .join('')
+  })
+}
+
+/** \lim_{x\to0+}^{num}_{den} is the corpus raised/lowered fraction encoding
+ *  applied to a limit: it is \lim \frac{num}{den}, and as written it is a
+ *  double-subscript KaTeX hard failure. */
+function rewriteLimFraction(s: string): string {
+  let out = ''
+  let i = 0
+  while (i < s.length) {
+    if (s.startsWith('\\lim', i)) {
+      let j = i + 4
+      while (s[j] === ' ') j++
+      if (s[j] === '_' && s[j + 1] === '{') {
+        const sub = readGroup(s, j + 1)
+        if (sub && s[sub.end] === '^' && s[sub.end + 1] === '{') {
+          const num = readGroup(s, sub.end + 1)
+          if (num && s[num.end] === '_' && s[num.end + 1] === '{') {
+            const den = readGroup(s, num.end + 1)
+            if (den) {
+              out += `\\lim_{${sub.body}}\\frac{${num.body}}{${den.body}}`
+              i = den.end
+              continue
+            }
+          }
+        }
+      }
+    }
+    out += s[i]
+    i++
+  }
+  return out
+}
+
+/** Collapsed linear system with unambiguous equation boundaries:
+ *  "x+y+z=6x+2y+az=bx+2y+3z=14" style segments where an RHS letter/0 is
+ *  glued to the next LHS ("=\mathit{b}\mathit{x}+...", "=0\mathit{x}+...")
+ *  render as a false equality chain. Split those into aligned rows.
+ *  Digit-glued boundaries ("=62\mathit{x}" = 6|2x or 62|x) are ambiguous
+ *  and are NOT guessed here — those are data fixes. */
+function splitCollapsedSystem(s: string): string {
+  if ((s.match(/=/g) || []).length !== 3) return s
+  if (/[,;]|\\Rightarrow|\\therefore|\\implies|\\\\/.test(s)) return s
+  if (!s.includes('\\mathit{x}') || !s.includes('\\mathit{y}')) return s
+  const parts = s.split('=')
+  if (parts.length !== 4) return s
+  const lhs: string[] = [parts[0]]
+  const rhs: string[] = []
+  for (let k = 1; k <= 2; k++) {
+    const mid = parts[k]
+    // RHS is a single parameter letter, or 0, glued to the next LHS which
+    // starts with a coefficient/x term containing \mathit{x} before its +
+    const m = mid.match(/^(-?\s*(?:\\mathit\{[a-z]\}|0))((?:\d*\\mathit\{x\}|\\mathit\{x\}|[+-]?\s*\d*\\mathit\{x\})[\s\S]*)$/)
+    if (!m) return s
+    rhs.push(m[1].trim())
+    lhs.push(m[2])
+  }
+  rhs.push(parts[3])
+  if (!lhs.every(l => l.includes('\\mathit{x}') && l.includes('\\mathit{y}'))) return s
+  const rows = lhs.map((l, i) => `${l.trim()}&=${rhs[i].trim()}`).join('\\\\')
+  return `\\begin{aligned}${rows}\\end{aligned}`
+}
+
 /** Normalize Unicode characters that PDF imports leave inside math segments —
  *  KaTeX rejects them (en-dash superscripts, ×, −) and the whole formula then
  *  falls back to raw text. Mapping to LaTeX equivalents keeps the source
  *  data untouched while making rendering robust. */
-function normalizeMath(input: string): string {
-  const s = input
+function normalizeMath(input: string, ctx?: MathContext): string {
+  const pre = textGroupScripts(input)
+    // C1 control chars (U+0080–U+0094) are a shifted-letter encoding in the
+    // 2026 extraction: codepoint − 0x1A is the letter (x=U+0092, y=U+0093,
+    // z=U+0094, i=U+0083, j=U+0084, f=U+0080, g=U+0081, h=U+0082, t=U+008E,
+    // s=U+008D, r=U+008C, n=U+0088, v=U+0090 in "(v)/(vi)/(vii)" labels).
+    // KaTeX has no glyphs for them — they rendered as tofu.
+    .replace(/[\u0080-\u0094]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x1a))
+    // Unicode sub/superscript runs -> real scripts (₂, ₜ, ⁻⁴, ² …);
+    // KaTeX has no metrics for most of them inside math.
+    .replace(new RegExp(`[${SUB_CHARS}]+`, 'g'),
+      run => `_{${[...run].map(c => UNI_SUB[c]).join('')}}`)
+    .replace(new RegExp(`[${SUP_CHARS}]+`, 'g'),
+      run => `^{${[...run].map(c => UNI_SUP[c]).join('')}}`)
+  const s = pre
     // ---- upstream dataset artifacts (SVG→text restoration leftovers) ----
     // Vector notation: "\mathit{A}\mathit{B}\to ←" / "b\to ←" is
     // \overrightarrow{AB} / \vec{b} mangled by the corpus's MathJax-SVG
@@ -233,6 +373,67 @@ function normalizeMath(input: string): string {
     // the Planck-constant symbol ℎ, which is just an italic h here
     .replace(/[\u{1D434}-\u{1D467}\u{1D6A8}-\u{1D755}]/gu, mathAlphanumeric)
     .replace(/ℎ/g, 'h')
+    // ℓn is the natural log, not script-l times n
+    .replace(/\\mathit\{ℓ\}\\mathit\{n\}/g, '\\ln')
+    .replace(/ℓn/g, '\\ln')
+    // script l (length ℓ) and h-bar: \mathit{ℓ} has no KaTeX glyph
+    .replace(/\\mathit\{ℓ\}/g, '\\ell')
+    .replace(/ℓ/g, '\\ell ')
+    .replace(/ℏ/g, '\\hbar ')
+    .replace(/Å/g, 'Å')
+    // letter-by-letter script labels: _{\mathit{u}\mathit{r}\mathit{e}\mathit{a}}
+    // is the word label "urea", not a product of variables (247 occurrences)
+    .replace(/([_^])\{((?:\\mathit\{[a-z]\}){3,})\}/g,
+      (_, script: string, body: string) =>
+        `${script}{\\text{${[...body.matchAll(/\\mathit\{([a-z])\}/g)].map(m => m[1]).join('')}}}`)
+    // residual Unicode symbols KaTeX has no metrics for (unknownSymbol
+    // warnings / tofu): arrows, relations, brackets, accents
+    .replace(/⟶/g, '\\longrightarrow ')
+    .replace(/⟵/g, '\\longleftarrow ')
+    .replace(/⟷/g, '\\longleftrightarrow ')
+    .replace(/⟹/g, '\\Longrightarrow ')
+    .replace(/⟺/g, '\\Longleftrightarrow ')
+    .replace(/⇌|⇋|⇄|⇆/g, '\\rightleftharpoons ')
+    .replace(/⇉/g, '\\rightrightarrows ')
+    .replace(/⇓/g, '\\Downarrow ')
+    .replace(/⇔/g, '\\Leftrightarrow ')
+    .replace(/≃/g, '\\simeq ')
+    .replace(/⊖/g, '\\ominus ')
+    .replace(/↓/g, '\\downarrow ')
+    .replace(/↑/g, '\\uparrow ')
+    .replace(/⟂/g, '\\perp ')
+    .replace(/⩾/g, '\\geqslant ')
+    .replace(/⩽/g, '\\leqslant ')
+    .replace(/⋯/g, '\\cdots ')
+    .replace(/⋮/g, '\\vdots ')
+    .replace(/⌊/g, '\\lfloor ')
+    .replace(/⌋/g, '\\rfloor ')
+    .replace(/∙|·/g, '\\cdot ')
+    .replace(/⟨/g, '\\langle ')
+    .replace(/⟩/g, '\\rangle ')
+    .replace(/∥/g, '\\parallel ')
+    .replace(/⊊/g, '\\subsetneq ')
+    .replace(/≡/g, '\\equiv ')
+    .replace(/∖/g, '\\setminus ')
+    .replace(/∅/g, '\\emptyset ')
+    .replace(/⋆/g, '\\star ')
+    .replace(/⋘/g, '\\lll ')
+    .replace(/∡/g, '\\angle ')
+    .replace(/º/g, '^\\circ ')
+    .replace(/[‘’]/g, "'")
+    .replace(/î/g, '\\hat\\imath ')
+    .replace(/\\mathit\{([a-z])\}˙/g, '\\dot{\\mathit{$1}}')
+    // radical dot: ĊH3 methyl radical
+    .replace(/\\mathit\{([A-Z])\}˙/g, '\\mathit{$1}^\\bullet')
+    .replace(/([a-z])˙/g, '\\dot{$1}')
+    .replace(/˙/g, '^\\bullet')
+    .replace(/([A-Z])¨/g, '\\ddot{$1}')
+    // wavenumber ñ is \tilde{\nu}; other letter+tilde is a tilde accent
+    .replace(/\\mathit\{n\}˜/g, '\\tilde{\\nu}')
+    .replace(/([a-zA-Z])˜/g, '\\tilde{$1}')
+    // underbrace label: A⏟_{Reactant 1}
+    .replace(/(\\mathit\{[A-Za-z]\}|[A-Za-z])⏟/g, '\\underbrace{$1}')
+    .replace(/⏟/g, '')
     // "divides" bar kept as U+2223 by the corpus → plain | (magnitudes)
     .replace(/∣/g, '|')
     // Unicode symbols KaTeX has no metrics for (strict-mode warnings,
@@ -325,15 +526,180 @@ function normalizeMath(input: string): string {
     .replace(/ω/g, '\\omega ')
     .replace(/Ω/g, '\\Omega ')
     .replace(/ε/g, '\\varepsilon ')
-  // structural rewrites, then π: a p over a plain number is π in every
-  // corpus occurrence (\frac{{}^{3\mathit{p}}}{{}_{4}} is 3π/4, \mathit{p}/6
-  // in integral limits is π/6); a bare \mathit{p} is left alone because it
-  // is also momentum / pressure / the p orbital
-  return rewriteLimits(rewriteFracSqrt(s))
+  // structural rewrites, then Greek mis-maps. Extraction turned λ→l, π→p,
+  // μ→m, ω→w, ε→e, γ→g in \mathit{...}; each Latin letter is also a
+  // genuine variable, so every rule below is a context where the Greek
+  // reading is the only sensible one (verified against corpus samples).
+  let out = rewriteLimFraction(rewriteLimits(rewriteFracSqrt(s)))
+    // ---- π (was \mathit{p}); bare p stays (momentum/pressure/p orbital) ----
+    // p over a plain number: \frac{3p}{4} is 3π/4, p/6 in limits is π/6
     .replace(/\\frac\{(-?\s*(?:\d+|[a-z])?)\\mathit\{p\}(\d?)\}\{(\d+)\}/g,
       (_, coef: string, exp: string, den: string) =>
         `\\frac{${coef}\\pi${exp ? `^{${exp}}` : ''}}{${den}}`)
     .replace(/\\mathit\{p\}\s*\/\s*(\d+)(?!\d)/g, '\\pi/$1')
+    // 4π ε0: \mathit{p}\mathit{e}0 is π·ε₀ in every corpus occurrence
+    .replace(/\\mathit\{p\}\\mathit\{e\}0/g, '\\pi\\varepsilon_0')
+    .replace(/\\mathit\{p\}\\mathit\{e\}_\{0\}/g, '\\pi\\varepsilon_0')
+    // π bond vs 2p orbital: \mathit{p}2\mathit{p}_{x} is π2p_x
+    .replace(/\\mathit\{p\}2\\mathit\{p\}_/g, '\\pi 2\\mathit{p}_')
+    // area/circumference: pr^2, 2pr, 2pf (f = frequency)
+    .replace(/\\mathit\{p\}\\mathit\{r\}\^\{2\}/g, '\\pi\\mathit{r}^{2}')
+    .replace(/2\\mathit\{p\}\\mathit\{([rf])\}/g, '2\\pi\\mathit{$1}')
+    // trig/SHM coefficient: sin(100pt), cos(11p+…), cos 2px/… is π;
+    // a bare cos p is cos φ and stays
+    .replace(/(\\(?:sin|cos|tan)\s*\(?\s*(?:\d+(?:\.\d+)?))\\mathit\{p\}(?=\\mathit\{[tx]\}|[)+\-]|$)/g, '$1\\pi')
+    .replace(/(\d+)\\mathit\{p\}\\mathit\{t\}/g, '$1\\pi\\mathit{t}')
+    // angle range t ∈ (0, 4p) / [0, 2p] is (0, 4π) / [0, 2π]
+    .replace(/(\\in\s*[\[(]\s*0\s*,\s*\d+)\\mathit\{p\}(?=[\])])/g, '$1\\pi')
+    // ---- ω / δ in SHM: x = A sin(wt + d) is sin(ωt + δ) ----
+    .replace(/\\sin\s*\(\s*\\mathit\{w\}\\mathit\{t\}\s*\+\s*\\mathit\{d\}\)/g,
+      '\\sin(\\omega\\mathit{t}+\\delta)')
+    .replace(/(\\(?:sin|cos)\s*\(?\s*)\\mathit\{w\}\\mathit\{t\}/g, '$1\\omega\\mathit{t}')
+    // ---- coordinate/root triple (a, b, g[, d]) is (α, β, γ[, δ]) ----
+    .replace(/\(\\mathit\{a\},\s*\\mathit\{b\},\s*\\mathit\{g\}\)/g,
+      '(\\alpha,\\beta,\\gamma)')
+    .replace(/\\mathit\{a\},\s*\\mathit\{b\},\s*\\mathit\{g\},\s*\\mathit\{d\}/g,
+      '\\alpha,\\beta,\\gamma,\\delta')
+    .replace(/\\mathit\{a\},\s*\\mathit\{b\},\s*\\mathit\{g\}(?=\s*(?:\\in|∈|\\neq|are|be))/g,
+      '\\alpha,\\beta,\\gamma')
+    .replace(/\\mathit\{a\}\\mathit\{b\}\\mathit\{g\}/g, '\\alpha\\beta\\gamma')
+    // ---- λ with a word/unit label: l_max, l_{violet}, l^{absorbed} ----
+    .replace(/\\mathit\{l\}([_^]\{\\text\{(?:max|min|obs|violet|red|absorbed|emitted|shortest|longest|incident)\}\})/g,
+      '\\lambda$1')
+    .replace(/\\mathit\{l\}([_^]\{(?:max|min)\})/g, '\\lambda$1')
+    // λ = 5890 Å / λ₁ = 500 nm: a length in nm/Å/pm is a wavelength
+    .replace(/\\mathit\{l\}((?:_\{[^}]*\})?\s*=\s*[\d.]+\s*(?:\\text\{|\\mathrm\{)?(?:nm|Å|pm)\b)/g,
+      '\\lambda$1')
+    // E = hc/λ, E = 1240/λ(in nm), λ = h/(mv), 1/λ = R (Rydberg)
+    .replace(/\\frac\{\\mathit\{h\}\\mathit\{c\}\}\{\\mathit\{l\}\}/g,
+      '\\frac{\\mathit{h}\\mathit{c}}{\\lambda}')
+    .replace(/\\frac\{1240[^}]*\}\{\\mathit\{l\}/g, m => m.replace('\\mathit{l}', '\\lambda'))
+    .replace(/\\mathit\{l\}(?=\s*=\s*\\frac\{\\mathit\{h\}\})/g, '\\lambda')
+    .replace(/\\frac\{1\}\{\\mathit\{l\}\}(?=\s*=\s*\\mathit\{R\})/g,
+      '\\frac{1}{\\lambda}')
+    // Bragg/grating: nλ = 2d sinθ, 2d sinθ = nλ
+    .replace(/\\mathit\{n\}\\mathit\{l\}(?=\s*=\s*2\\mathit\{d\})/g,
+      '\\mathit{n}\\lambda')
+    .replace(/(2\\mathit\{d\}[^=]*=\s*\\mathit\{n\})\\mathit\{l\}/g, '$1\\lambda')
+    // eigenvalue: |A − λI| = 0
+    .replace(/\\mathit\{A\}-\s*\\mathit\{l\}\\mathit\{I\}/g,
+      '\\mathit{A}-\\lambda\\mathit{I}')
+    // line/vector parameter: r = a + λ(î − 2ĵ + 2k̂), λ·a⃗, λĵ component,
+    // (λ − 2)a⃗ scalar multiple, λ₁/λ₂/λ₃ vector components
+    .replace(/\\mathit\{l\}(?=\s*\(\s*(?:\d+\s*)?\\hat)/g, '\\lambda')
+    .replace(/\\mathit\{l\}(?=\\vec)/g, '\\lambda')
+    .replace(/\\mathit\{l\}(?=\\hat\{\\mathit\{[ijk]\}\})/g, '\\lambda')
+    .replace(/(\(\\mathit\{l\}[^)]*\)|\\mathit\{l\})(?=\\vec)/g, m =>
+      m.replace('\\mathit{l}', '\\lambda'))
+    .replace(/\\mathit\{l\}(?=_\{\d\})/g, (m, offset: number, str: string) =>
+      str.includes('\\hat') ? '\\lambda' : m)
+    // interval upper bound t ∈ (−π/2, p) is π
+    .replace(/(\\in\s*\([^)]*,\s*)\\mathit\{p\}(?=\))/g, '$1\\pi')
+    // decay constant: λ = ln2 / t_{1/2}
+    .replace(/\\mathit\{l\}(?=\s*=\s*\\ln\s*2)/g, '\\lambda')
+    // sum limits encoded inside one script: ∑{}_{n_{r=0}}^{n} and
+    // ∑{}^{n^{r=0}} are both ∑_{r=0}^{n} (as written: double script error)
+    .replace(/∑\{\}_\{\\mathit\{([a-z])\}_\{\\mathit\{([a-z])\}=0\}\}\^\{\\mathit\{\1\}\}(\^\{[^}]*\})?/g,
+      (_, top: string, bot: string, extra?: string) =>
+        `\\sum_{\\mathit{${bot}}=0}^{\\mathit{${top}}}${extra ? `{${extra}}` : ''}`)
+    .replace(/∑\{\}\^\{\\mathit\{([a-z])\}[\^_]\{\\mathit\{([a-z])\}=0\}\}(\^\{[^}]*\})?/g,
+      (_, top: string, bot: string, extra?: string) =>
+        `\\sum_{\\mathit{${bot}}=0}^{\\mathit{${top}}}${extra ? `{${extra}}` : ''}`)
+    // big-operator / composition glyphs left as Unicode
+    .replace(/∫/g, '\\int ')
+    .replace(/∮/g, '\\oint ')
+    .replace(/∑/g, '\\sum ')
+    .replace(/∏/g, '\\prod ')
+    .replace(/⋂/g, '\\bigcap ')
+    .replace(/∘/g, '\\circ ')
+    // leftover combining vector/hat marks with no base to attach to
+    .replace(/[⃗ˆ]/g, '')
+
+  // ---- context-dependent λ/μ (needs the surrounding prose) ----
+  const field = ctx?.field ?? ''
+  const before = ctx?.before ?? ''
+  const after = ctx?.after ?? ''
+  const hasL = out.includes('\\mathit{l}')
+  // Λ_m molar conductivity (not λ_m wavelength in optics)
+  if (/conductiv|conductance/i.test(field)) {
+    out = out
+      .replace(/\{?\\mathit\{l\}\}?_\{\\mathit\{m\}\}/g, '\\Lambda_{\\mathit{m}}')
+      .replace(/\{?\\mathit\{l\}\}?_\{m\}/g, '\\Lambda_{m}')
+  }
+  if (hasL || out.includes('\\mathit{m}')) {
+    const directionCosines =
+      /direction cosines/i.test(field) ||
+      /\\mathit\{l\}\s*[+-]\s*\\mathit\{m\}\s*[+-]\s*\\mathit\{n\}/.test(field) ||
+      /\\mathit\{l\}\^\{2\}\s*\+\s*\\mathit\{m\}/.test(field)
+    const systemField =
+      /system of (?:linear )?equations/i.test(field) ||
+      (/\\mathit\{l\}/.test(field) && /\\mathit\{m\}/.test(field) &&
+        (/\\Delta\s*(?:=|_\{|\\,_\{)/.test(field) ||
+          /\\mathit\{x\}\s*\+\s*(?:\d\s*)?\\mathit\{y\}/.test(field)))
+    const paramInR =
+      /\\mathit\{[lm]\}[^a-zA-Z]{0,16}(?:\\in|∈)\s*(?:\\mathbb\{R\}|R\b)/.test(field) &&
+      /\\vec|⃗|\\to|line|vector/i.test(field)
+    if (!directionCosines && (systemField || paramInR)) {
+      // λ, μ parameters of a linear system / line. Line names l_1, l_2
+      // (subscript digit) and the liquid-state (l) are not parameters.
+      out = out
+        .replace(/\\mathit\{l\}(?!_\{?\d)/g, '\\lambda')
+        .replace(/\\mathit\{m\}(?!_\{?\d)/g, '\\mu')
+    } else if (
+      /wavelength/i.test(before.slice(-140)) ||
+      /wavelength/i.test(after.slice(0, 60)) ||
+      // ($\mathit{l}$ = 632.8 nm): unit in the following prose
+      /^\s*=\s*[\d.]+\s*(?:nm|Å|pm)\b/.test(after) ||
+      (/wavelength|de\s*-?\s*broglie/i.test(field) &&
+        (/\\mathit\{l\}(?:_\{[^}]*\}|\^\{[^}]*\})?\s*(?:=|\\propto|\\approx)/.test(out) ||
+          // bare λ, λ₁, λ_Li, (λ₄), path difference λ/4, 7λ/4
+          /^\(?\\mathit\{l\}(?:_\{(?:[^{}]|\{[^{}]*\})*\})?\)?$/.test(out.trim()) ||
+          /^\\frac\{\\mathit\{l\}\}\{\d+\}$/.test(out.trim()) ||
+          /^\d+\\mathit\{l\}\/\d+$/.test(out.trim())))
+    ) {
+      out = out.replace(/\\mathit\{l\}/g, '\\lambda')
+    } else if (
+      /ratio/i.test(before.slice(-60)) &&
+      (/\\mathit\{l\}\s*:/.test(out) || /^\s*:/.test(after))
+    ) {
+      // divides AB in the ratio λ : 1
+      out = out.replace(/\\mathit\{l\}/g, '\\lambda')
+    }
+    // line equation r⃗ = a⃗ + λ(...) / μ(...) with no ∈R stated
+    if (/\\vec\{\\mathit\{r\}\}/.test(out)) {
+      out = out
+        .replace(/\\mathit\{l\}(?=\s*\()/g, '\\lambda')
+        .replace(/\\mathit\{m\}(?=\s*\()/g, '\\mu')
+    }
+  }
+  // Maxwell equations: μ₀/ε₀ written \mathit{m}_{0} / \mathit{e}0
+  if (out.includes('\\oint')) {
+    out = out
+      .replace(/\\mathit\{m\}_\{[0o]\}/g, '\\mu_0')
+      .replace(/\\mathit\{m\}\\\,_\{[0o]\}/g, '\\mu_0')
+      .replace(/\\mathit\{e\}0/g, '\\varepsilon_0')
+  }
+  // roots α, β, γ written \mathit{a}, \mathit{b}, \mathit{g} (bare segments
+  // in a roots field; coefficients inside equations stay Latin)
+  if (/roots?\b/i.test(field) && /^\\mathit\{[abg]\}$/.test(out.trim())) {
+    out = { '\\mathit{a}': '\\alpha', '\\mathit{b}': '\\beta', '\\mathit{g}': '\\gamma' }[out.trim()]!
+  }
+  // α-particle (segment is just \mathit{a}, prose continues "-particle")
+  if (out.trim() === '\\mathit{a}' && /^-particle/.test(after)) out = '\\alpha'
+  // refractive index μ written \mathit{m}
+  if (
+    out.includes('\\mathit{m}') &&
+    (/refractive index/i.test(before.slice(-120)) ||
+      (/refractive index/i.test(field) && /^\\mathit\{m\}(?:_\{[^}]*\})?$/.test(out.trim())))
+  ) {
+    out = out.replace(/\\mathit\{m\}/g, '\\mu')
+  }
+  // commands introduced above glued to a following letter are undefined
+  // ("\lambdae" from λ_e flattened, "\ellB" from ℓB, "\mut" from μt)
+  out = out.replace(
+    /\\(lambda|Lambda|mu|pi|omega|delta|alpha|beta|gamma|ell|varepsilon|ln|bullet|circ|cdot)(?=[A-Za-z])/g,
+    '\\$1{}')
+  return splitTextGroups(splitCollapsedSystem(out))
 }
 
 /** Split raw text into text / inline math / display math segments */
@@ -351,7 +717,11 @@ export function parseSegments(input: string): Segment[] {
       segments.push({ kind: 'text', value: '$' })
     } else {
       const kind = typeof m[1] === 'string' ? 'block' : 'inline'
-      const inner = normalizeMath(kind === 'block' ? m[1] : m[2])
+      const inner = normalizeMath(kind === 'block' ? m[1] : m[2], {
+        before: input.slice(Math.max(0, m.index - 200), m.index),
+        after: input.slice(re.lastIndex, re.lastIndex + 80),
+        field: input,
+      })
       // NTA blank placeholders ("$________ m$") are not math — typesetting
       // them yields subscript garbage. Render as plain text instead.
       if (/_{3,}/.test(inner)) {
@@ -368,6 +738,31 @@ export function parseSegments(input: string): Segment[] {
     last = re.lastIndex
   }
   if (last < input.length) segments.push({ kind: 'text', value: input.slice(last) })
+  // Letter sub/superscripts in plain prose (Δₜ, Φₑ, Iₓ) are tofu in fonts
+  // without U+2090-block glyphs; typeset base+script as inline math.
+  // Digit subscripts (H₂O) render fine as text and stay untouched.
+  const expanded: Segment[] = []
+  const letterScript = /([A-Za-zΔΦΩ])([ₐₑₕᵢⱼₖₗₘₙₒₚᵣₛₜᵤᵥₓ]+)|([A-Za-zΔΦΩ])([ᵃᵇᶜᵈᵉᶠᵍʰⁱʲᵏˡᵐⁿᵒᵖʳˢᵗᵘᵛʷˣʸᶻ]+)/g
+  for (const seg of segments) {
+    if (seg.kind !== 'text' || !letterScript.test(seg.value)) {
+      expanded.push(seg)
+      continue
+    }
+    letterScript.lastIndex = 0
+    let pos = 0
+    let mm: RegExpExecArray | null
+    while ((mm = letterScript.exec(seg.value))) {
+      if (mm.index > pos) expanded.push({ kind: 'text', value: seg.value.slice(pos, mm.index) })
+      const base = { 'Δ': '\\Delta', 'Φ': '\\Phi', 'Ω': '\\Omega' }[mm[1] || mm[3]] || `\\mathrm{${mm[1] || mm[3]}}`
+      const map = mm[2] ? UNI_SUB : UNI_SUP
+      const inner = [...(mm[2] || mm[4])].map(c => map[c]).join('')
+      expanded.push({ kind: 'inline', value: `${base}${mm[2] ? '_' : '^'}{${inner}}` })
+      pos = letterScript.lastIndex
+    }
+    if (pos < seg.value.length) expanded.push({ kind: 'text', value: seg.value.slice(pos) })
+  }
+  segments.length = 0
+  segments.push(...expanded)
   // Adjacent inline segments whose second half is a script belong to one
   // formula: "$\Delta$$_{0}$" is Δ₀, not Δ followed by a floating ₀.
   // Brace the first half so a script-ending formula cannot produce a
@@ -378,6 +773,12 @@ export function parseSegments(input: string): Segment[] {
     const prev = merged[merged.length - 1]
     if (prev?.kind === 'inline' && seg.kind === 'inline' && /^\s*[_^]/.test(seg.value)) {
       prev.value = `{${prev.value}}${seg.value}`
+      // "$\mathit{l}$$_{m}$" in a conductivity field is Λ_m
+      if (/conductiv|conductance/i.test(input)) {
+        prev.value = prev.value
+          .replace(/\{\\mathit\{l\}\}_\{\\mathit\{m\}\}/g, '\\Lambda_{\\mathit{m}}')
+          .replace(/\{\\mathit\{l\}\}_\{m\}/g, '\\Lambda_{m}')
+      }
     } else {
       merged.push({ ...seg })
     }
@@ -436,12 +837,23 @@ export function MathText({
 }) {
   const segments = useMemo(() => parseSegments(text), [text])
   return (
-    <span className={cn('math-text block', className)}>
+    // .math-text sets overflow-wrap:anywhere for prose; inherited into
+    // KaTeX's inline spans it lets a formula break mid-token, dropping
+    // exponents/subscripts onto the next line. Formulas must never wrap
+    // internally — the inline/block wrappers scroll horizontally instead.
+    <span
+      className={cn(
+        'math-text block',
+        '[&_.katex]:[overflow-wrap:normal] [&_.katex]:[word-break:normal] [&_.katex]:whitespace-nowrap',
+        '[&_.katex_*]:[overflow-wrap:normal] [&_.katex_*]:[word-break:normal]',
+        className,
+      )}
+    >
       {segments.map((s, i) => {
         if (s.kind === 'text') return <TextChunk key={i} value={s.value} />
         if (s.kind === 'inline')
           return (
-            <span key={i} className="inline-block max-w-full align-middle overflow-x-auto overflow-y-hidden katex-inline-scroll">
+            <span key={i} className="inline-block max-w-full align-middle overflow-x-auto overflow-y-hidden whitespace-nowrap katex-inline-scroll">
               <InlineMath
                 math={s.value}
                 renderError={(err) => <code title={err?.message ?? 'math error'}>${s.value}$</code>}
@@ -449,7 +861,7 @@ export function MathText({
             </span>
           )
         return (
-          <span key={i} className="block max-w-full">
+          <span key={i} className="block max-w-full overflow-x-auto overflow-y-hidden whitespace-nowrap">
             <BlockMath
               math={s.value}
               renderError={(err) => <code title={err?.message ?? 'math error'}>$${s.value}$$</code>}

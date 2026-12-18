@@ -2,8 +2,8 @@
 
 // JEE NEXUS — home view (dashboard: hero, stats, daily challenge, subjects,
 // continue-practicing launcher, PYQ spotlight)
-import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
-import { animate, motion, useReducedMotion } from 'framer-motion'
+import { useSyncExternalStore } from 'react'
+import { motion, useReducedMotion } from 'framer-motion'
 import type { Variants } from 'framer-motion'
 import {
   Atom, ArrowRight, BarChart3, BookOpen, CheckCircle2, ChevronRight, ClipboardList,
@@ -69,13 +69,17 @@ function CompanionHero() {
         <img
           src={MAKIMA_STAGE_IMAGES[0]}
           alt=""
-          className="h-64 w-auto object-contain object-bottom opacity-95 drop-shadow-[0_0_28px_rgba(236,72,153,0.35)] md:h-80"
+          className="block h-64 w-auto object-contain object-bottom opacity-95 drop-shadow-[0_0_28px_rgba(236,72,153,0.35)] md:h-80"
           style={{ filter: 'saturate(1.05)', maskImage: 'linear-gradient(to bottom, black 82%, transparent)', WebkitMaskImage: 'linear-gradient(to bottom, black 82%, transparent)' }}
         />
-        <span className="absolute -left-8 bottom-6 max-w-[12rem] rounded-xl border border-rose-400/30 bg-card/90 px-3 py-2 text-left text-[11px] leading-snug text-card-foreground shadow-[var(--shadow-pop)] backdrop-blur">
+        {/* Speech bubble sits fully left of the figure at an explicit width:
+            shrink-to-fit against the ~74px-wide stage art collapsed it into
+            a narrow column over her legs. Below xl the hero copy runs too
+            close to the figure, so the bubble only shows on wide screens. */}
+        <span className="absolute bottom-6 right-full mr-3 hidden w-44 rounded-xl border border-rose-400/30 bg-card/90 px-3 py-2 text-left text-[11px] leading-snug text-card-foreground shadow-[var(--shadow-pop)] backdrop-blur xl:block">
           <span className="bubble-pop block">{MAKIMA_COACH.intro[0]}</span>
         </span>
-        <span className="absolute right-2 top-2 rounded-full bg-black/45 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white/85 backdrop-blur">
+        <span className="absolute right-2 top-2 whitespace-nowrap rounded-full bg-black/45 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white/85 backdrop-blur">
           {MAKIMA.name} · Practice
         </span>
       </span>
@@ -96,22 +100,16 @@ const item: Variants = {
   show: { opacity: 1, y: 0, transition: { duration: 0.4, ease: EASE } },
 }
 
-/** Count-up number (font-mono usage handled by the parent); reduced-motion safe */
+/**
+ * Stat number (font-mono usage handled by the parent). Renders the real
+ * value immediately — the old count-up from 0 made first paint read as
+ * "0 questions / 0 years" and re-ran from zero when async data landed.
+ * Callers show skeletons while their data is still loading instead.
+ */
 function CountUp({ value, suffix = '' }: { value: number; suffix?: string }) {
-  const reduce = useReducedMotion()
-  const [display, setDisplay] = useState(0)
-  useEffect(() => {
-    if (reduce) return
-    const controls = animate(0, value, {
-      duration: 1,
-      ease: EASE,
-      onUpdate: (v) => setDisplay(v),
-    })
-    return () => controls.stop()
-  }, [value, reduce])
   return (
     <>
-      {(reduce ? value : Math.round(display)).toLocaleString('en-IN')}
+      {Math.round(value).toLocaleString('en-IN')}
       {suffix}
     </>
   )
@@ -154,6 +152,9 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
   const totalQuestions = taxonomy?.reduce((a, s) => a + s.questionCount, 0) ?? 0
   const yearsCount = pyq.data?.years.length ?? 0
   const chapterCount = taxonomy?.reduce((a, s) => a + s.chapters.length, 0) ?? 0
+  // question-bank numbers are async — until they land show skeletons /
+  // number-free copy instead of first-paint zeroes
+  const bankLoading = !taxonomy || (pyq.loading && !pyq.data)
   const latestYear = pyq.data?.years[0] ?? null
 
   // best mock score (%), derived from /api/stats mocks payload — no new API
@@ -175,9 +176,11 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
   const greeting = useSyncExternalStore(NOOP_SUBSCRIBE, istGreeting, SERVER_GREETING)
   const firstName = user ? (user.name ?? user.username).split(' ')[0] : null
 
-  const heroSub = user
-    ? `${totalQuestions.toLocaleString('en-IN')} previous-year questions · ${chapterCount} chapters · ${yearsCount} years of JEE Main. Pick up exactly where you left off.`
-    : `${totalQuestions.toLocaleString('en-IN')} previous-year questions with deeply detailed solutions, a true NTA-style CBT experience and a community of aspirants. No signup needed to practice.`
+  const heroSub = bankLoading
+    ? 'Previous-year questions with deeply detailed solutions, a true NTA-style CBT experience and a community of aspirants. No signup needed to practice.'
+    : user
+      ? `${totalQuestions.toLocaleString('en-IN')} previous-year questions · ${chapterCount} chapters · ${yearsCount} years of JEE Main. Pick up exactly where you left off.`
+      : `${totalQuestions.toLocaleString('en-IN')} previous-year questions with deeply detailed solutions, a true NTA-style CBT experience and a community of aspirants. No signup needed to practice.`
 
   return (
     <motion.div variants={stack} initial={reduceMotion ? false : 'hidden'} animate="show" className="mx-auto max-w-6xl">
@@ -214,7 +217,7 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
             </Button>
           </div>
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-muted-foreground">
-            <span className="flex items-center gap-1.5"><Library className="h-3.5 w-3.5 text-primary" /> {yearsCount} years · {chapterCount} chapters</span>
+            <span className="flex items-center gap-1.5"><Library className="h-3.5 w-3.5 text-primary" /> {bankLoading ? 'Loading question bank…' : `${yearsCount} years · ${chapterCount} chapters`}</span>
             <span className="flex items-center gap-1.5"><MessageSquare className="h-3.5 w-3.5 text-primary" /> Community &amp; study groups</span>
             <span className="flex items-center gap-1.5"><ClipboardList className="h-3.5 w-3.5 text-primary" /> True NTA-style CBT</span>
           </div>
@@ -341,7 +344,14 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
             </>
           ) : (
             <>
-              {[
+              {bankLoading && [0, 1, 2].map((i) => (
+                <div key={i} className="surface rounded-xl p-4" aria-hidden="true">
+                  <Skeleton className="h-3 w-20" />
+                  <Skeleton className="mt-3 h-6 w-24" />
+                  <Skeleton className="mt-2 h-3 w-28" />
+                </div>
+              ))}
+              {!bankLoading && [
                 { icon: Library, label: 'PYQ bank', value: <CountUp value={totalQuestions} />, sub: 'previous-year questions' },
                 { icon: CalendarRange, label: 'Years covered', value: <CountUp value={yearsCount} />, sub: 'JEE Main sessions' },
                 { icon: BookOpen, label: 'Chapters', value: <CountUp value={chapterCount} />, sub: 'full syllabus mapped' },
@@ -377,7 +387,26 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
 
       {/* ---------- daily challenge ---------- */}
       <div className="mt-6">
-        {daily.loading && !dq && <Skeleton className="h-[104px] w-full rounded-2xl" />}
+        {daily.loading && !dq && (
+          <div
+            className="surface flex w-full flex-col gap-4 rounded-2xl p-5 sm:flex-row sm:items-center sm:gap-5"
+            role="status"
+            aria-busy="true"
+            aria-label="Loading today's daily challenge"
+          >
+            <Skeleton className="h-12 w-12 shrink-0 rounded-xl" />
+            <div className="min-w-0 flex-1">
+              <div className="flex items-center gap-2">
+                <Skeleton className="h-4 w-36" />
+                <Skeleton className="h-4 w-12 rounded-full" />
+                <Skeleton className="hidden h-3 w-44 sm:block" />
+              </div>
+              <Skeleton className="mt-2.5 h-3 w-3/4 max-w-md" />
+            </div>
+            <Skeleton className="h-9 w-44 shrink-0 rounded-lg" />
+            <span className="sr-only">Loading today&apos;s question of the day…</span>
+          </div>
+        )}
         {dq && (
           <motion.div variants={item}>
             <button

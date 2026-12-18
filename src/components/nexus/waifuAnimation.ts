@@ -121,18 +121,21 @@ export const TRACKS: Record<string, AnimTrack> = {
   ]},
   // Finale dance (session summary): original choreographed routine —
   // side-steps, hip sway, twirl illusions, a big jump, bow finale. Loops.
+  // Squash/stretch kept gentle (scaleX 0.8–1.04, scaleY 0.96–1.07): the
+  // earlier 0.58 twirl / 1.15 stretch keys read as a distorted thin sliver,
+  // especially with sampleTrack's easeOutBack overshoot on top.
   finaleDance: { duration: 6.4, loop: true, keys: [
-    [0, { x: -0.07, y: 0.02, rot: -0.1, scaleX: 1.07, scaleY: 0.93, headTilt: -0.6, hipSway: -1, armLift: 0.4, skirtFlare: 0.7 }],
-    [0.1, { x: -0.02, y: -0.09, rot: -0.03, scaleX: 0.92, scaleY: 1.1, headTilt: 0.4, hipSway: -0.4, armLift: 1, hairLag: 1.3, skirtFlare: 1.1 }],
-    [0.2, { x: 0.07, y: 0.02, rot: 0.1, scaleX: 1.07, scaleY: 0.93, headTilt: 0.6, hipSway: 1, armLift: 0.4, skirtFlare: 0.7 }],
-    [0.3, { x: 0.02, y: -0.1, rot: 0.03, scaleX: 0.6, scaleY: 1.12, headTilt: -0.5, hipSway: 0.4, armLift: 1, hairLag: 1.7, skirtFlare: 1.3 }],
-    [0.4, { x: -0.06, y: 0.015, rot: -0.12, scaleX: 1.08, scaleY: 0.92, headTilt: -0.8, hipSway: -1, armLift: 0.5, skirtFlare: 0.8 }],
-    [0.5, { x: 0, y: -0.16, rot: 0, scaleX: 0.88, scaleY: 1.15, headTilt: 0.7, armLift: 1.2, hairLag: 1.8, skirtFlare: 1.2 }],
-    [0.6, { x: 0.06, y: 0.02, rot: 0.12, scaleX: 1.08, scaleY: 0.92, headTilt: 0.8, hipSway: 1, armLift: 0.5, skirtFlare: 0.8 }],
-    [0.7, { x: 0, y: -0.11, rot: -0.04, scaleX: 0.58, scaleY: 1.12, headTilt: -0.6, hipSway: -0.3, armLift: 1, hairLag: 1.7, skirtFlare: 1.3 }],
-    [0.8, { x: -0.04, y: 0.01, rot: -0.08, scaleX: 1.05, scaleY: 0.95, headTilt: -0.5, hipSway: -0.8, armLift: 0.6, skirtFlare: 0.7 }],
-    [0.9, { x: 0, y: 0.055, rot: 0.02, scaleX: 1.03, scaleY: 0.9, torsoBend: 1.2, headTilt: 0.9, armLift: -0.4 }],
-    [1, { x: -0.07, y: 0.02, rot: -0.1, scaleX: 1.07, scaleY: 0.93, headTilt: -0.6, hipSway: -1, armLift: 0.4, skirtFlare: 0.7 }],
+    [0, { x: -0.06, y: 0.014, rot: -0.07, scaleX: 1.04, scaleY: 0.96, headTilt: -0.45, hipSway: -0.8, armLift: 0.35, skirtFlare: 0.55 }],
+    [0.1, { x: -0.02, y: -0.06, rot: -0.02, scaleX: 0.95, scaleY: 1.05, headTilt: 0.3, hipSway: -0.3, armLift: 0.8, hairLag: 0.9, skirtFlare: 0.85 }],
+    [0.2, { x: 0.06, y: 0.014, rot: 0.07, scaleX: 1.04, scaleY: 0.96, headTilt: 0.45, hipSway: 0.8, armLift: 0.35, skirtFlare: 0.55 }],
+    [0.3, { x: 0.02, y: -0.07, rot: 0.02, scaleX: 0.8, scaleY: 1.06, headTilt: -0.4, hipSway: 0.3, armLift: 0.8, hairLag: 1.1, skirtFlare: 0.95 }],
+    [0.4, { x: -0.05, y: 0.01, rot: -0.08, scaleX: 1.04, scaleY: 0.96, headTilt: -0.55, hipSway: -0.8, armLift: 0.4, skirtFlare: 0.6 }],
+    [0.5, { x: 0, y: -0.11, rot: 0, scaleX: 0.93, scaleY: 1.07, headTilt: 0.5, armLift: 0.95, hairLag: 1.2, skirtFlare: 0.9 }],
+    [0.6, { x: 0.05, y: 0.014, rot: 0.08, scaleX: 1.04, scaleY: 0.96, headTilt: 0.55, hipSway: 0.8, armLift: 0.4, skirtFlare: 0.6 }],
+    [0.7, { x: 0, y: -0.075, rot: -0.03, scaleX: 0.8, scaleY: 1.06, headTilt: -0.45, hipSway: -0.25, armLift: 0.8, hairLag: 1.1, skirtFlare: 0.95 }],
+    [0.8, { x: -0.035, y: 0.008, rot: -0.06, scaleX: 1.03, scaleY: 0.97, headTilt: -0.4, hipSway: -0.65, armLift: 0.5, skirtFlare: 0.55 }],
+    [0.9, { x: 0, y: 0.04, rot: 0.015, scaleX: 1.02, scaleY: 0.95, torsoBend: 0.9, headTilt: 0.65, armLift: -0.3 }],
+    [1, { x: -0.06, y: 0.014, rot: -0.07, scaleX: 1.04, scaleY: 0.96, headTilt: -0.45, hipSway: -0.8, armLift: 0.35, skirtFlare: 0.55 }],
   ]},
 
   // Grading: anticipation crouch + eager lean while server grades.

@@ -72,7 +72,8 @@ export function MakimaPracticeView({ loggedIn, onRequireAuth }: Props) {
   const stages = MAKIMA_STAGE_IMAGES
 
   // ---------- question flow ----------
-  const nextQuestion = useCallback(async () => {
+  const nextQuestion = useCallback(async (subjectOverride?: SubjectKey) => {
+    const drawSubject = subjectOverride ?? subject
     setLoading(true)
     setHint(null)
     setSelected([])
@@ -81,11 +82,11 @@ export function MakimaPracticeView({ loggedIn, onRequireAuth }: Props) {
     setNumerical('')
     try {
       const r = await api<{ questions: PublicQuestion[] }>('/api/questions/random', {
-        subject, count: 1, excludeQuestionIds: [...served.current].slice(-400), includeAttempted: false,
+        subject: drawSubject, count: 1, excludeQuestionIds: [...served.current].slice(-400), includeAttempted: false,
       })
       let q = r.questions?.[0]
       if (!q) {
-        const r2 = await api<{ questions: PublicQuestion[] }>('/api/questions/random', { subject, count: 1, includeAttempted: true })
+        const r2 = await api<{ questions: PublicQuestion[] }>('/api/questions/random', { subject: drawSubject, count: 1, includeAttempted: true })
         q = r2.questions?.[0]
       }
       if (!q) {
@@ -93,7 +94,7 @@ export function MakimaPracticeView({ loggedIn, onRequireAuth }: Props) {
         return
       }
       served.current.add(q.id)
-      setSessionSubjects((prev) => new Set(prev).add(subject))
+      setSessionSubjects((prev) => new Set(prev).add(drawSubject))
       setAskedIds((a) => [...a, q.id])
       setQuestion(q)
       setPose((p) => p + 1)
@@ -234,6 +235,28 @@ export function MakimaPracticeView({ loggedIn, onRequireAuth }: Props) {
     return () => window.removeEventListener('keydown', onKey)
   }, [phase, question, selected, numerical, solutionStep, steps.length, submitAnswer, nextQuestion, openSolution, advance, showHint, skipQuestion])
 
+  // Subject tabs stay enabled: switching mid-question discards the current
+  // question and draws a fresh one in the new subject (never leaves the
+  // answered question resubmittable). With no question up, just retarget.
+  const switchSubject = useCallback((s: SubjectKey) => {
+    if (s === subject || loading) return
+    setSubject(s)
+    if (question && phase !== 'summary') {
+      setLine(pickLine(coach.teach, lastLine.current)); setLineMood('teach')
+      void nextQuestion(s)
+    }
+  }, [subject, loading, question, phase, coach, nextQuestion])
+
+  // "Keep going" from the summary must start a fresh question — flipping
+  // phase back to 'question' alone resurrected the already-answered
+  // question with Submit re-enabled and the summary line still up.
+  const keepGoing = useCallback(() => {
+    if (loading) return
+    setLine('Very well. Makima allows more — a fresh question, then.')
+    setLineMood('teach')
+    void nextQuestion()
+  }, [loading, nextQuestion])
+
   const endSession = () => {
     setLine((score.correct + score.wrong > 0 && score.correct / (score.correct + score.wrong) >= 0.7) ? 'Session complete. Makima dances for good work.' : 'Session complete. Makima will see you improve next time.')
     setLineMood('praise')
@@ -278,9 +301,9 @@ export function MakimaPracticeView({ loggedIn, onRequireAuth }: Props) {
                 key={s}
                 className={cn('rounded-full px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider transition-colors',
                   subject === s ? 'bg-violet-500/80 text-white' : 'text-white/60 hover:text-white disabled:opacity-40')}
-                disabled={phase === 'question' && !!question}
-                title={phase === 'question' && question ? 'Finish or skip this question to switch subject' : undefined}
-                onClick={() => setSubject(s)}
+                disabled={loading}
+                title={question && phase !== 'summary' ? 'Switch subject — draws a fresh question' : undefined}
+                onClick={() => switchSubject(s)}
               >{s.slice(0, 4)}</button>
             ))}
           </div>
@@ -293,7 +316,7 @@ export function MakimaPracticeView({ loggedIn, onRequireAuth }: Props) {
               animate={{ scale: 1, rotate: 0, opacity: 1 }}
               exit={{ scale: 0.7, opacity: 0 }}
               transition={{ type: 'spring', stiffness: 420, damping: 16 }}
-              className="absolute top-16 right-3 z-20 flex items-center gap-1 rounded-full border border-amber-300/50 bg-amber-500/25 px-3 py-1.5 text-xs font-black tracking-wider text-amber-200 shadow-[0_0_28px_rgba(245,158,11,0.55)] backdrop-blur"
+              className="absolute top-16 right-3 z-20 flex items-center gap-1 rounded-full border border-amber-300/50 bg-amber-500/25 px-3 py-1.5 text-xs font-black tracking-wider text-amber-200 shadow-[0_0_28px_rgba(245,158,11,0.55)] backdrop-blur sm:right-[27.5rem]"
               aria-label={`${streak} answer combo`}
             >
               <Flame className="h-3.5 w-3.5" /> x{streak} COMBO
@@ -313,7 +336,7 @@ export function MakimaPracticeView({ loggedIn, onRequireAuth }: Props) {
           animate={{ opacity: 1, y: 0, scale: 1, rotate: 0 }}
           transition={{ type: 'spring', stiffness: 340, damping: 19 }}
           className={cn(
-            'absolute top-14 left-3 z-10 w-[min(48vw,17rem)] rounded-2xl border p-3 backdrop-blur-md sm:top-20 sm:left-4 sm:w-64 sm:p-4',
+            'absolute top-[6.5rem] left-3 z-10 w-[min(48vw,17rem)] rounded-2xl border p-3 backdrop-blur-md sm:top-20 sm:left-4 sm:w-64 sm:p-4',
             lineMood === 'praise' && 'border-emerald-400/40 bg-emerald-950/70',
             lineMood === 'punish' && 'border-rose-400/40 bg-rose-950/70',
             (lineMood === 'teach' || lineMood === 'neutral') && 'border-violet-400/40 bg-violet-950/60'
@@ -327,7 +350,7 @@ export function MakimaPracticeView({ loggedIn, onRequireAuth }: Props) {
       )}
 
       {/* question card — floating right panel */}
-      <div className="absolute right-0 bottom-0 left-0 z-10 p-3 sm:left-auto sm:top-20 sm:w-[26rem] sm:p-4">
+      <div className="absolute inset-x-0 bottom-0 z-10 max-w-full p-3 sm:inset-x-auto sm:right-0 sm:top-20 sm:w-[min(26rem,calc(100vw-1rem))] sm:p-4">
         <AnimatePresence mode="wait">
           {question && (phase === 'question' || phase === 'verdict' || phase === 'solution') && (
             <motion.div
@@ -335,7 +358,7 @@ export function MakimaPracticeView({ loggedIn, onRequireAuth }: Props) {
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -12 }}
-              className="flex h-[46vh] flex-col overflow-hidden rounded-2xl border border-white/15 bg-black/70 p-4 backdrop-blur-xl sm:h-[78vh]"
+              className="flex h-[64dvh] w-full min-w-0 flex-col overflow-hidden rounded-2xl border border-white/15 bg-black/70 p-3 backdrop-blur-xl sm:h-full sm:p-4"
             >
               <div className="flex flex-wrap items-center gap-1.5 text-[10px]">
                 <span className="rounded-full bg-white/10 px-2 py-0.5 uppercase tracking-wider text-white/70">{question.subject.name}</span>
@@ -345,7 +368,7 @@ export function MakimaPracticeView({ loggedIn, onRequireAuth }: Props) {
                 <span className="ml-auto text-white/40">#{askedIds.length}</span>
               </div>
 
-              <div className="min-h-0 flex-1 overflow-y-auto pr-1">
+              <div className="min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto pr-1">
               <MathText text={question.text} className="mt-2.5 text-sm leading-relaxed text-white/90" />
               {question.images?.map((im) => (
                 // eslint-disable-next-line @next/next/no-img-element
@@ -386,7 +409,7 @@ export function MakimaPracticeView({ loggedIn, onRequireAuth }: Props) {
                             : [o.idx]
                         )}
                         className={cn(
-                          'flex w-full items-start gap-2.5 rounded-xl border p-2.5 text-left text-sm transition-colors',
+                          'flex w-full min-w-0 items-start gap-2.5 rounded-xl border p-2 text-left text-sm transition-colors sm:p-2.5',
                           phase === 'question' && 'border-white/15 hover:border-violet-400/50 hover:bg-white/5',
                           phase !== 'question' && isRight && 'border-emerald-400/60 bg-emerald-500/15',
                           phase !== 'question' && isPicked && !isRight && 'border-rose-400/60 bg-rose-500/15',
@@ -399,7 +422,7 @@ export function MakimaPracticeView({ loggedIn, onRequireAuth }: Props) {
                           {String.fromCharCode(65 + o.idx)}
                           <span className="sr-only">shortcut {o.idx + 1}</span>
                         </span>
-                        <MathText text={o.text} className="text-white/90" />
+                        <MathText text={o.text} className="min-w-0 flex-1 text-white/90 [overflow-wrap:anywhere]" />
                       </button>
                     )
                   })}
@@ -408,12 +431,12 @@ export function MakimaPracticeView({ loggedIn, onRequireAuth }: Props) {
 
               </div>
               {phase === 'verdict' && (
-                <motion.div initial={{ scale: 0.9 }} animate={{ scale: 1 }} className={cn('mt-3 rounded-xl border p-3 text-center',
+                <motion.div initial={{ scale: 0.9 }} animate={{ scale: 1 }} className={cn('mt-2.5 flex min-w-0 items-baseline justify-center gap-2 rounded-xl border px-3 py-2 text-center',
                   result?.isCorrect === true ? 'border-emerald-400/50 bg-emerald-500/15' : 'border-rose-400/50 bg-rose-500/15')}>
-                  <p className={cn('text-lg font-bold', result?.isCorrect === true ? 'text-emerald-300' : 'text-rose-300')}>
+                  <p className={cn('shrink-0 text-base font-bold', result?.isCorrect === true ? 'text-emerald-300' : 'text-rose-300')}>
                     {result?.isCorrect === true ? 'CORRECT' : 'WRONG'}
                   </p>
-                  <p className="text-xs text-white/60">
+                  <p className="min-w-0 truncate text-xs text-white/60">
                     {result?.isCorrect === true
                       ? `${waifu.name} is proud.`
                       : `Let ${waifu.name} walk you through it.`}
@@ -435,41 +458,41 @@ export function MakimaPracticeView({ loggedIn, onRequireAuth }: Props) {
                     // eslint-disable-next-line @next/next/no-img-element
                     <img key={im.url} src={im.url} alt={im.altText} className="mt-1 w-full rounded-xl border border-white/10 object-contain" />
                   ))}
-                  <div className="flex gap-2">
-                    <Button variant="ghost" size="sm" onClick={() => setPhase('verdict')}>Back to verdict</Button>
-                    {solutionStep > 0 && <Button variant="outline" size="sm" className="flex-1" onClick={() => setSolutionStep((s) => s - 1)}><ChevronLeft className="h-3.5 w-3.5" />Back</Button>}
+                  <div className="flex min-w-0 gap-2">
+                    <Button variant="ghost" size="sm" className="min-w-0 whitespace-normal" onClick={() => setPhase('verdict')}>Back to verdict</Button>
+                    {solutionStep > 0 && <Button variant="outline" size="sm" className="min-w-0 flex-1 whitespace-normal" onClick={() => setSolutionStep((s) => s - 1)}><ChevronLeft className="h-3.5 w-3.5" />Back</Button>}
                     {solutionStep < steps.length - 1
-                      ? <Button size="sm" className="flex-1" onClick={() => setSolutionStep((s) => s + 1)}>Next step<ChevronRight className="h-3.5 w-3.5" /></Button>
-                      : <Button size="sm" className="flex-1" onClick={() => void nextQuestion()}>Next question<ChevronRight className="h-3.5 w-3.5" /></Button>}
+                      ? <Button size="sm" className="min-w-0 flex-1 whitespace-normal" onClick={() => setSolutionStep((s) => s + 1)}>Next step<ChevronRight className="h-3.5 w-3.5" /></Button>
+                      : <Button size="sm" className="min-w-0 flex-1 whitespace-normal" onClick={() => void nextQuestion()}>Next question<ChevronRight className="h-3.5 w-3.5" /></Button>}
                   </div>
                 </div>
               )}
 
               {phase === 'question' && (
-                <div className="mt-4 flex gap-2">
-                  <Button variant="outline" disabled={loading} onClick={showHint}>Hint</Button>
-                  <Button variant="ghost" className="text-white/70" disabled={loading} onClick={skipQuestion}>Skip</Button>
-                  <Button className="flex-1" disabled={loading} onClick={() => void submitAnswer()}>
+                <div className="mt-3 flex min-w-0 gap-2">
+                  <Button variant="outline" className="shrink-0" disabled={loading} onClick={showHint}>Hint</Button>
+                  <Button variant="ghost" className="shrink-0 text-white/70" disabled={loading} onClick={skipQuestion}>Skip</Button>
+                  <Button className="h-auto min-h-9 min-w-0 flex-1 whitespace-normal leading-tight" disabled={loading} onClick={() => void submitAnswer()}>
                     {grading ? <RefreshCw className="mr-2 h-4 w-4 animate-spin" /> : <Sparkles className="mr-2 h-4 w-4" />}
                     {grading ? 'Makima is grading…' : `Submit to ${waifu.name}`}
                   </Button>
                 </div>
               )}
               {phase === 'verdict' && (
-                <div className="mt-4 flex gap-2">
+                <div className="mt-3 flex min-w-0 gap-2">
                   {!loggedIn && !result?.solution ? (
-                    <Button className="flex-1" onClick={onRequireAuth}>
-                      <GraduationCap className="mr-1.5 h-4 w-4" />
-                      Sign in for {waifu.name}'s walkthrough
+                    <Button className="h-auto min-h-9 min-w-0 flex-1 whitespace-normal leading-tight" onClick={onRequireAuth}>
+                      <GraduationCap className="mr-1.5 h-4 w-4 shrink-0" />
+                      Sign in for walkthrough
                     </Button>
                   ) : (
-                    <Button variant="outline" className="flex-1" onClick={openSolution}>Explain it</Button>
+                    <Button variant="outline" className="h-auto min-h-9 min-w-0 flex-1 whitespace-normal leading-tight" onClick={openSolution}>Explain it</Button>
                   )}
-                  <Button variant={(!loggedIn && !result?.solution) ? 'outline' : 'default'} className="flex-1" onClick={() => void nextQuestion()}>Next question</Button>
+                  <Button variant={(!loggedIn && !result?.solution) ? 'outline' : 'default'} className="h-auto min-h-9 min-w-0 flex-1 whitespace-normal leading-tight" disabled={loading} onClick={() => void nextQuestion()}>Next question</Button>
                 </div>
               )}
               {!loggedIn && (
-                <p className="mt-3 text-center text-[11px] text-white/50">
+                <p className="mt-2 text-center text-[11px] text-white/50">
                   Answers are graded but not recorded —{' '}
                   <button className="underline" onClick={onRequireAuth}>sign in</button> to save progress.
                 </p>
@@ -488,15 +511,17 @@ export function MakimaPracticeView({ loggedIn, onRequireAuth }: Props) {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={MAKIMA.manga} alt="" aria-hidden className="pointer-events-none absolute inset-y-0 right-0 h-full w-auto object-cover opacity-[0.13] [mask-image:linear-gradient(to_left,black,transparent)]" />
             <motion.div initial={{ scale: 0.92, y: 24 }} animate={{ scale: 1, y: 0 }} transition={{ type: 'spring', stiffness: 260, damping: 22 }}
-              className="relative max-h-[52vh] w-[min(94vw,27rem)] overflow-y-auto rounded-3xl border border-white/15 bg-zinc-950/85 text-center shadow-[0_0_60px_rgba(168,85,247,0.35)] backdrop-blur-xl sm:max-h-[88vh]">
+              className="relative max-h-[68dvh] w-[min(94vw,27rem)] overflow-y-auto rounded-3xl border border-white/15 bg-zinc-950/85 text-center shadow-[0_0_60px_rgba(168,85,247,0.35)] backdrop-blur-xl sm:max-h-[88vh]">
               {/* eyes banner */}
               <div className="relative">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={MAKIMA.eyesBanner} alt="Makima watching you" className="h-28 w-full object-cover sm:h-36" />
+                <img src={MAKIMA.eyesBanner} alt="Makima watching you" className="h-36 w-full object-cover sm:h-44" />
                 <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-transparent to-transparent" />
-                {/* animated dance PNG (APNG) — plays even if canvas is reduced-motion */}
+                {/* animated dance PNG (APNG) — plays even if canvas is reduced-motion.
+                    Sized to the banner height with its native 9:16 aspect kept
+                    (object-contain) so she reads as a figure, not a squeezed sliver. */}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={MAKIMA.dancePng} alt="Makima dancing" className="absolute right-3 -bottom-2 h-28 w-auto drop-shadow-[0_0_18px_rgba(236,72,153,0.65)] sm:h-36" />
+                <img src={MAKIMA.dancePng} alt="Makima dancing" className="pointer-events-none absolute right-3 bottom-0 aspect-[9/16] h-36 w-auto max-w-[6rem] object-contain drop-shadow-[0_0_18px_rgba(236,72,153,0.65)] sm:h-44 sm:max-w-[7.5rem]" />
               </div>
               <div className="p-5 pt-2 sm:p-6 sm:pt-2">
               <h2 className="text-xl font-bold text-white">Session with {waifu.name} complete</h2>
@@ -523,9 +548,11 @@ export function MakimaPracticeView({ loggedIn, onRequireAuth }: Props) {
               <p className="mt-4 text-xs text-white/50">{loggedIn
                   ? 'Makima has logged this session. XP and streak events were counted like normal practice.'
                   : 'Guest session — answers were graded but not recorded. Sign in to save XP and progress.'}</p>
-              <div className="mt-5 flex gap-2">
-                <Button variant="outline" className="flex-1" onClick={() => setPhase('question')}>Keep going</Button>
-                <Button className="flex-1" onClick={() => navigate('/home')}>Back to home</Button>
+              <div className="mt-5 flex min-w-0 gap-2">
+                <Button variant="outline" className="min-w-0 flex-1 whitespace-normal" disabled={loading} onClick={keepGoing}>
+                  {loading ? 'Drawing a question…' : 'Keep going'}
+                </Button>
+                <Button className="min-w-0 flex-1 whitespace-normal" onClick={() => navigate('/home')}>Back to home</Button>
               </div>
               </div>
             </motion.div>
