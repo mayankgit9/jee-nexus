@@ -307,7 +307,7 @@ export function ExamRunner({ data, onFinish }: { data: StartResponse; onFinish: 
                         className="mt-1 accent-[var(--primary)]"
                       />
                       <span className="font-semibold text-muted-foreground">{OPTION_LABELS[opt.idx]}.</span>
-                      <span className="min-w-0 flex-1 leading-relaxed"><MathText text={opt.text} /></span>
+                      <span className="min-w-0 flex-1 leading-relaxed"><MathText option text={opt.text} /></span>
                     </label>
                   )
                 })}
@@ -332,7 +332,7 @@ export function ExamRunner({ data, onFinish }: { data: StartResponse; onFinish: 
                         className="mt-1 accent-[var(--primary)]"
                       />
                       <span className="font-semibold text-muted-foreground">{OPTION_LABELS[opt.idx]}.</span>
-                      <span className="min-w-0 flex-1 leading-relaxed"><MathText text={opt.text} /></span>
+                      <span className="min-w-0 flex-1 leading-relaxed"><MathText option text={opt.text} /></span>
                     </label>
                   )
                 })}

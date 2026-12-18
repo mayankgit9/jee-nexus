@@ -812,7 +812,7 @@ function EntryCard({
                       {OPTION_LABELS[o.idx]}
                     </span>
                     <div className="min-w-0 flex-1 leading-relaxed">
-                      <MathText text={o.text} />
+                      <MathText option text={o.text} />
                     </div>
                     {isCorrect && <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />}
                     {!isCorrect && isPicked && <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600 dark:text-rose-400" />}

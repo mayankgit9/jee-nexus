@@ -706,7 +706,7 @@ export function QuestionCard({
                   <RadioGroupItem value={String(opt.idx)} id={`${question.id}-opt-${opt.idx}`}
                     className={cn('mt-0.5', result && isCorrectOpt && 'border-emerald-500 text-emerald-600 dark:text-emerald-400')} />
                   <span className="font-semibold text-muted-foreground">{OPTION_LABELS[opt.idx]}.</span>
-                  <span className="min-w-0 flex-1 leading-relaxed"><MathText text={opt.text} /></span>
+                  <span className="min-w-0 flex-1 leading-relaxed"><MathText option text={opt.text} /></span>
                   {result && isCorrectOpt && <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />}
                   {result && isSelected && !isCorrectOpt && <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600 dark:text-rose-400" />}
                 </label>
@@ -741,7 +741,7 @@ export function QuestionCard({
                     disabled={!!result}
                   />
                   <span className="font-semibold text-muted-foreground">{OPTION_LABELS[opt.idx]}.</span>
-                  <span className="min-w-0 flex-1 leading-relaxed"><MathText text={opt.text} /></span>
+                  <span className="min-w-0 flex-1 leading-relaxed"><MathText option text={opt.text} /></span>
                   {result && isCorrectOpt && <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />}
                   {result && isSelected && !isCorrectOpt && <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600 dark:text-rose-400" />}
                 </label>

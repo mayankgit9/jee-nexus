@@ -322,7 +322,7 @@ export function PyqPracticeView({ yearParam, subjectParam, chapterParam, loggedI
                         )}>
                           {OPTION_LABELS[opt.idx] ?? String(opt.idx + 1)}
                         </span>
-                        <span className="min-w-0 flex-1 text-sm leading-relaxed"><MathText text={opt.text} /></span>
+                        <span className="min-w-0 flex-1 text-sm leading-relaxed"><MathText option text={opt.text} /></span>
                       </button>
                     )
                   })}

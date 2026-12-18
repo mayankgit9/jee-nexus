@@ -425,7 +425,7 @@ export function MakimaPracticeView({ loggedIn, onRequireAuth }: Props) {
                           {String.fromCharCode(65 + o.idx)}
                           <span className="sr-only">shortcut {o.idx + 1}</span>
                         </span>
-                        <MathText text={o.text} className="min-w-0 flex-1 text-white/90 [overflow-wrap:anywhere]" />
+                        <MathText option text={o.text} className="min-w-0 flex-1 text-white/90 [overflow-wrap:anywhere]" />
                       </button>
                     )
                   })}

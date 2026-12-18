@@ -218,7 +218,7 @@ export function ResultScreen({ data, onBack, fresh = false }: { data: ResultView
                           chosen && !opt.isCorrect && 'border-rose-500/60 bg-rose-500/[0.08]',
                           !chosen && !opt.isCorrect && 'border-border/50 opacity-60')}>
                           <span className="font-semibold text-muted-foreground">{OPTION_LABELS[opt.idx]}.</span>
-                          <span className="min-w-0 flex-1"><MathText text={opt.text} /></span>
+                          <span className="min-w-0 flex-1"><MathText option text={opt.text} /></span>
                           {opt.isCorrect && <span className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">correct</span>}
                           {chosen && !opt.isCorrect && <span className="text-[11px] font-semibold text-rose-700 dark:text-rose-300">your answer</span>}
                         </div>

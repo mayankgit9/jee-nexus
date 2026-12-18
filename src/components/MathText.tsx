@@ -458,6 +458,51 @@ function splitCollapsedSystem(s: string): string {
   return `\\begin{aligned}${rows}\\end{aligned}`
 }
 
+/** Collapsed piecewise definition: the cases brace/rows were stripped by
+ *  extraction, gluing each row's condition to the next row's expression:
+ *  "f(x)=[x],x<0|1-x|,x\geq 0" is f(x) = cases([x] x<0, |1-x| x>=0)
+ *  (PYQ22-0628-E-M-27; 27 occ / 13 q with two comma conditions).
+ *  Rebuild \begin{cases} only when >=2 comma conditions follow an
+ *  f(x)= / g(x)= / f'(x)= head and the last condition ends the segment.
+ *  Bound/coefficient gluing ("x<02x+3" = x<0, 2x+3; "x<13x-2" = x<1,
+ *  3x-2): a digit run whose second digit is non-zero and is followed by
+ *  the variable is bound+coefficient, not a two-digit bound ("x<10x"
+ *  keeps bound 10, since a 0 coefficient is not an expression). */
+function rewritePiecewise(s: string): string {
+  if (!/\(\\mathit\{x\}\)=|\(x\)=/.test(s)) return s
+  if (s.includes('\\begin{cases}')) return s
+  const condRe = /,\s*(?:\\mathit\{x\}|x)\s*(<|>|\\leq|\\geq|\\le|\\ge)\s*(-?)(\d+(?:\.\d+)?)/g
+  type Cond = { start: number; end: number; rel: string; bound: string }
+  const conds: Cond[] = []
+  let m: RegExpExecArray | null
+  while ((m = condRe.exec(s))) {
+    let bound = m[2] + m[3]
+    let end = condRe.lastIndex
+    const digits = m[3]
+    const rest = s.slice(end)
+    if (/^\d+$/.test(digits) && digits.length > 1 && digits[1] !== '0' &&
+        /^(?:\\mathit\{x\}|x(?![a-zA-Z]))/.test(rest)) {
+      // last digit of the run is the next row's coefficient
+      bound = m[2] + digits.slice(0, -1)
+      end -= 1
+    }
+    conds.push({ start: m.index, end, rel: m[1], bound })
+  }
+  if (conds.length < 2) return s
+  const head = s.slice(0, conds[0].start)
+  const eq = head.lastIndexOf('=')
+  if (eq < 0) return s
+  const tail = s.slice(conds[conds.length - 1].end).trim()
+  if (tail && !/^[.,;:)]$/.test(tail)) return s
+  const rows: string[] = []
+  for (let i = 0; i < conds.length; i++) {
+    const expr = (i === 0 ? head.slice(eq + 1) : s.slice(conds[i - 1].end, conds[i].start)).trim()
+    if (!expr) return s
+    rows.push(`${expr}, & \\mathit{x}${conds[i].rel}${conds[i].bound}`)
+  }
+  return `${head.slice(0, eq + 1)}\\begin{cases}${rows.join('\\\\ ')}\\end{cases}${tail}`
+}
+
 /** Normalize Unicode characters that PDF imports leave inside math segments —
  *  KaTeX rejects them (en-dash superscripts, ×, −) and the whole formula then
  *  falls back to raw text. Mapping to LaTeX equivalents keeps the source
@@ -687,7 +732,7 @@ function normalizeMath(input: string, ctx?: MathContext): string {
   // μ→m, ω→w, ε→e, γ→g in \mathit{...}; each Latin letter is also a
   // genuine variable, so every rule below is a context where the Greek
   // reading is the only sensible one (verified against corpus samples).
-  let out = rewriteLimFraction(rewriteLimits(rewriteFracSqrt(s)))
+  let out = rewritePiecewise(rewriteLimFraction(rewriteLimits(rewriteFracSqrt(s))))
     // ---- π (was \mathit{p}); bare p stays (momentum/pressure/p orbital) ----
     // p over a plain number: \frac{3p}{4} is 3π/4, p/6 in limits is π/6
     .replace(/\\frac\{(-?\s*(?:\d+|[a-z])?)\\mathit\{p\}(\d?)\}\{(\d+)\}/g,
@@ -708,6 +753,35 @@ function normalizeMath(input: string, ctx?: MathContext): string {
     .replace(/(\d+)\\mathit\{p\}\\mathit\{t\}/g, '$1\\pi\\mathit{t}')
     // angle range t ∈ (0, 4p) / [0, 2p] is (0, 4π) / [0, 2π]
     .replace(/(\\in\s*[\[(]\s*0\s*,\s*\d+)\\mathit\{p\}(?=[\])])/g, '$1\\pi')
+    // 2πf / 2π×… / ×2π at segment end (2p orbital has a subscript, kept)
+    .replace(/2\\mathit\{p\}(?=\\mathit\{f\}|f(?![a-zA-Z])|\\times|\/)/g, '2\\pi')
+    .replace(/(\\times\s*2)\\mathit\{p\}(?![a-zA-Z}_])/g, '$1\\pi')
+    // ---- ω (was \mathit{o}); genuine o is a subscript label (Δ_o,
+    // E^o standard potential) or a letter in a spelled-out word
+    // (\mathit{T}\mathit{o}\mathit{t}al), never these contexts ----
+    // trig argument: cos o(t-z/c), sin(ot), cos o_1t (PYQ24-0404-M-P-75)
+    .replace(/(\\(?:sin|cos|tan)\s*\(?\s*)\\mathit\{o\}(?=\\mathit\{t\}|t(?![a-zA-Z])|\(|_\{?\d)/g, '$1\\omega')
+    // standalone ωt pair (not the "ot" inside a spelled word)
+    .replace(/(?<!\\mathit\{[a-zA-Z]\})\\mathit\{o\}\\mathit\{t\}(?!\\mathit\{[a-z]\})/g, '\\omega\\mathit{t}')
+    .replace(/(?<!\\mathit\{[a-zA-Z]\})\\mathit\{o\}t(?![a-zA-Z])/g, '\\omega t')
+    // ω_1/ω_2 angular velocities (also complex cube roots ω_1/ω_2)
+    .replace(/(?<!_\{)\\mathit\{o\}(\\,)?_\{(\d)\}/g, '\\omega_{$2}')
+    // ω^2 (SHM mω^2, cube-root 1+ω+ω^2); flattened ω^21 keeps its digits
+    .replace(/(?<!\\mathit\{[a-zA-Z]\})\\mathit\{o\}(\\,)?\^\{(\d+)\}/g, '\\omega^{$2}')
+    .replace(/1\+\\mathit\{o\}\+/g, '1+\\omega+')
+    // reactance ωL / ωC, wave number ω/k, amplitude Aω before trig
+    .replace(/\\mathit\{o\}(?=\\mathit\{[LC]\}|[LC](?![a-zA-Z]))/g, '\\omega')
+    .replace(/\\frac\{\\mathit\{o\}\}\{\\mathit\{k\}\}/g, '\\frac{\\omega}{\\mathit{k}}')
+    .replace(/\\mathit\{A\}\\mathit\{o\}(?=\\(?:cos|sin))/g, '\\mathit{A}\\omega')
+    // ---- θ (was \mathit{t}) in-segment contexts; bare t elsewhere is
+    // time / a substitution variable and stays ----
+    // θ = 30°, 0°<θ<90° (degree mark already normalized to ^\circ)
+    .replace(/\\mathit\{t\}(_\{\d\})?(\s*=\s*\d+(?:\.\d+)?\s*\^\{\\circ\})/g, '\\theta$1$2')
+    .replace(/(\d+\^\{\\circ\}<)\\mathit\{t\}(<\d+\^\{\\circ\})/g, '$1\\theta$2')
+    // sin θ_1 / cos θ_2 (subscripted angle; sin t with plain t stays)
+    .replace(/(\\(?:sin|cos|tan)\s*)\\mathit\{t\}(\\,)?_\{(\d)\}/g, '$1\\theta_{$3}')
+    // θ_0 = cos^-1(…) option form (PYQ19-0412-M-P-55)
+    .replace(/\\mathit\{t\}(_\{\d\})(\s*=\s*\\(?:cos|sin|tan)\s*\^\{-)/g, '\\theta$1$2')
     // ---- ω / δ in SHM: x = A sin(wt + d) is sin(ωt + δ) ----
     .replace(/\\sin\s*\(\s*\\mathit\{w\}\\mathit\{t\}\s*\+\s*\\mathit\{d\}\)/g,
       '\\sin(\\omega\\mathit{t}+\\delta)')
@@ -764,7 +838,10 @@ function normalizeMath(input: string, ctx?: MathContext): string {
       (_, a: string, c: string | undefined, b: string) => `${a}${c ?? ''}\\pi${b}`)
     // general solution 2np ± ... and integral limits int_0^{2p}
     .replace(/\\mathit\{n\}\\mathit\{p\}(?=\\pm)/g, '\\mathit{n}\\pi')
-    .replace(/(\\int\s*(?:_\{[^{}]*\}|\^\{[^{}]*\}){0,2})/g, (m: string) =>
+    // integral limits: ∫_0^p is ∫_0^π (PYQ19-0109-M-M-25). The corpus
+    // integral sign is Unicode ∫/∮ here — it only becomes \int below,
+    // which is why the \int-only form of this rule missed it.
+    .replace(/((?:\\int|\\oint|[∫∮])\s*(?:[_^]\{(?:[^{}]|\{[^{}]*\})*\}){0,2})/g, (m: string) =>
       m.replace(/\\mathit\{p\}/g, '\\pi'))
     // decay constant: λ = ln2 / t_{1/2}
     .replace(/\\mathit\{l\}(?=\s*=\s*\\ln\s*2)/g, '\\lambda')
@@ -865,6 +942,67 @@ function normalizeMath(input: string, ctx?: MathContext): string {
   ) {
     out = out.replace(/\\mathit\{m\}/g, '\\mu')
   }
+  // ---- β/γ as \mathit{b}/\mathit{g} next to a real α: "2α+b+g"
+  // after P(α,β,γ) (live draw; the repo fields with α+b/g are only 10,
+  // so this class lives in DB-only questions — renderer is the fix) ----
+  if (/\\alpha/.test(out) && /[+\-]/.test(out) &&
+      !/\\mathit\{[bg]\}_/.test(out)) {
+    out = out
+      .replace(/(?<!_\{)(?<!\\mathit\{[a-z]\})\\mathit\{b\}(?!\\mathit\{[a-z]\})/g, '\\beta')
+      .replace(/(?<!_\{)(?<!\\mathit\{[a-z]\})\\mathit\{g\}(?!\\mathit\{[a-z]\})/g, '\\gamma')
+  }
+  // α/β/γ triple spelled across segments ($a$, $b$, $g$ — g as third
+  // variable is the degradation tell; clean data writes a,b,c):
+  // bare a/b/g/d segments in such a field are the Greek letters
+  const greekTripleField =
+    /\$\\mathit\{a\}\$,\s*\$\\mathit\{b\}\$,\s*\$\\mathit\{g\}\$/.test(field) ||
+    /\\alpha\s*,\s*\\beta\s*,\s*\\gamma/.test(field)
+  if (greekTripleField && /^\\mathit\{[abgd]\}$/.test(out.trim())) {
+    out = { '\\mathit{a}': '\\alpha', '\\mathit{b}': '\\beta', '\\mathit{g}': '\\gamma', '\\mathit{d}': '\\delta' }[out.trim()]!
+  }
+  // β-pleated sheet / α-D-glucose / β-D-galactose / γ-hydrogen / α-1,4
+  if (out.trim() === '\\mathit{b}' && /^\s*-\s*Pleated/i.test(after)) out = '\\beta'
+  if (out.trim() === '\\mathit{a}' && /^-D-/.test(after)) out = '\\alpha'
+  if (out.trim() === '\\mathit{b}' && /^-D-/.test(after)) out = '\\beta'
+  if (out.trim() === '\\mathit{g}' && /^-\s*(?:hydrogen|carbon)/i.test(after)) out = '\\gamma'
+  if (out.trim() === '\\mathit{a}' && /^-1,4/.test(after)) out = '\\alpha'
+  // ---- θ from prose: "angle $t_0$", "angular amplitude $t_0$",
+  // "deflection … $t_0$", "angle $t$ = 15°" (144 occ / 117 q). Once a
+  // subscripted t_i is introduced as an angle in the field, later bare
+  // mentions of the same t_i in that field are the same angle; plain
+  // t_1/t_2 with no angle introduction (time, temperature) stay. ----
+  const angleBefore = /(?:angle|amplitude|deflection|inclination|displacement|deviation)[^$]{0,40}$/i.test(before)
+  if (angleBefore && out.includes('\\mathit{t}')) {
+    out = out.replace(/\\mathit\{t\}/g, '\\theta')
+  }
+  // angle $a$ = 30° is α (37 occ / 33 q), same degradation as θ→t
+  if (angleBefore && out.trim() === '\\mathit{a}') out = '\\alpha'
+  // 50 $p$ rad/sec, 25×2$p$ rad/s: bare p before rad prose is π
+  if (/^\s*rad\b/.test(after)) {
+    if (out.trim() === '\\mathit{p}') out = '\\pi'
+    out = out.replace(/2\\mathit\{p\}$/, '2\\pi')
+  }
+  {
+    const introduced = new Set<string>()
+    for (const mm of field.matchAll(/(?:angle|amplitude|deflection|inclination|displacement|deviation)[^$]{0,40}\$\\mathit\{t\}_\{(\d)\}/gi)) {
+      introduced.add(mm[1])
+    }
+    if (introduced.size) {
+      out = out.replace(/\\mathit\{t\}_\{(\d)\}/g, (mm, d: string) =>
+        introduced.has(d) ? `\\theta_{${d}}` : mm)
+    }
+  }
+  // restoring torque τ: "torque is $t$ = k$t$ for angular displacement"
+  if (/torque[^$]{0,24}$/i.test(before) && out.trim() === '\\mathit{t}') out = '\\tau'
+  // ---- ω from prose: angular velocity/speed/frequency fields, and a
+  // bare $o$ segment in such a field (109 prose occ / 83 q) ----
+  if (/angular (?:velocity|speed|frequency|acceleration)/i.test(field) &&
+      out.includes('\\mathit{o}')) {
+    out = out.replace(/(?<!_\{)(?<!\\mathit\{[a-zA-Z]\})\\mathit\{o\}(?!\\mathit\{[a-z]\})/g, '\\omega')
+  }
+  if (out.trim() === '\\mathit{o}' && /angular|frequency|rad\s*\/|cube root/i.test(field)) {
+    out = '\\omega'
+  }
   out = out
     // dotted i/j under a hat looks displaced (4,868 occ): use dotless
     .replace(/\\hat\{(?:\\mathit\{i\}|i)\}/g, '\\hat{\\imath}')
@@ -895,7 +1033,7 @@ function normalizeMath(input: string, ctx?: MathContext): string {
   // commands introduced above glued to a following letter are undefined
   // ("\lambdae" from λ_e flattened, "\ellB" from ℓB, "\mut" from μt)
   out = out.replace(
-    /\\(lambda|Lambda|mu|pi|omega|delta|alpha|beta|gamma|ell|varepsilon|ln|bullet|circ|cdot)(?=[A-Za-z])/g,
+    /\\(lambda|Lambda|mu|pi|omega|theta|tau|delta|alpha|beta|gamma|ell|varepsilon|ln|bullet|circ|cdot)(?=[A-Za-z])/g,
     '\\$1{}')
   return splitTextGroups(splitCollapsedSystem(out))
 }
@@ -1012,10 +1150,13 @@ export function parseSegments(rawInput: string): Segment[] {
       // the script sits on the baseline and cannot wrap away from it:
       // 10$^{-2}$ -> $10^{-2}$, ms$^{-1}$ -> $\mathrm{ms}^{-1}$,
       // SnCl$_{2}$ -> $\mathrm{SnCl}_{2}$, R$_{e}$ -> $\mathit{R}_{e}$
-      const tail = prev.value.match(/([A-Za-z]{1,5}|\d+(?:\.\d+)?)$/)
+      // trailing whitespace/newline between base and script ("10 ms\n
+      // $^{-2}$", PYQ19-0410-E-P-64) must not detach the exponent onto
+      // its own line — glue across at most a short gap
+      const tail = prev.value.match(/([A-Za-z]{1,5}|\d+(?:\.\d+)?)(\s{0,2})$/)
       if (tail && !/^(?:the|and|for|with|from|value|answer)$/i.test(tail[1])) {
         const tok = tail[1]
-        prev.value = prev.value.slice(0, prev.value.length - tok.length)
+        prev.value = prev.value.slice(0, prev.value.length - tok.length - tail[2].length)
         const base = /^\d/.test(tok) ? tok
           : tok.length === 1 ? `\\mathit{${tok}}` : `\\mathrm{${tok}}`
         merged.push({ kind: 'inline', value: `${base}${seg.value.trim()}` })
@@ -1104,19 +1245,36 @@ function hasOutsidePipe(line: string): boolean {
  *  previous row's last cell. Single-line cell notation stays prose. */
 function splitPipeTable(text: string): { before: string; rows: string[][]; after: string } | null {
   const lines = text.split('\n')
-  let start = -1
-  let end = -1
-  for (let i = 0; i < lines.length; i++) {
+  const firstPipe = lines.findIndex(l => hasOutsidePipe(l))
+  if (firstPipe < 0) return null
+  // extend while pipe lines keep resuming after blank/continuation gaps
+  let end = firstPipe
+  let pipeCount = 0
+  let gap = 0
+  for (let i = firstPipe; i < lines.length; i++) {
     if (hasOutsidePipe(lines[i])) {
-      if (start < 0) start = i
       end = i
-    } else if (start >= 0 && end - start >= 1) {
-      break
-    } else if (start >= 0 && lines[i].trim() !== '') {
-      start = -1; end = -1
+      pipeCount++
+      gap = 0
+    } else if (lines[i].trim() === '') {
+      gap++
+      if (gap > 2) break
+    } else {
+      // a prose line ends the table unless a pipe row resumes right
+      // after it (wrapped cell continuation) and it does not read as
+      // the following question prose
+      // resume may be a blank line away (wrapped cell, blank, next row:
+      // PYQ20-0904-E-P-43 row IV); only short non-prose lines qualify
+      const resumes = [1, 2, 3].some(k => i + k < lines.length && hasOutsidePipe(lines[i + k]) &&
+        lines.slice(i + 1, i + k).every(l => l.trim() === ''))
+      if (!resumes || lines[i].trim().length > 60 ||
+          /^(choose|the|where|then|which|if|in|on|for)\b/i.test(lines[i].trim())) break
+      gap++
+      if (gap > 1) break
     }
   }
-  if (start < 0 || end - start < 1) return null
+  if (pipeCount < 2) return null
+  const start = firstPipe
   const rows: string[][] = []
   for (const line of lines.slice(start, end + 1)) {
     if (!hasOutsidePipe(line)) {
@@ -1130,8 +1288,8 @@ function splitPipeTable(text: string): { before: string; rows: string[][]; after
     while (cells.length && cells[0] === '') cells.shift()
     while (cells.length && cells[cells.length - 1] === '') cells.pop()
     if (!cells.length) continue
-    const startsRow = /^\(?[a-dA-D]\)/.test(cells[0]) || /^\(i{1,3}v?\)/.test(cells[0]) ||
-      /list|column/i.test(cells.join(' '))
+    const startsRow = /^\(?[a-eA-E]\)/.test(cells[0]) || /^\(i{1,3}v?\)/.test(cells[0]) ||
+      /^[A-E][.)]/.test(cells[0]) || /list|column/i.test(cells.join(' '))
     if (!startsRow && rows.length && cells.length < Math.max(...rows.map(r => r.length))) {
       const last = rows[rows.length - 1]
       last[last.length - 1] = `${last[last.length - 1]} ${cells.join(' ')}`.trim()
@@ -1147,13 +1305,51 @@ function splitPipeTable(text: string): { before: string; rows: string[][]; after
   }
 }
 
+/** Leaked-answer guard for option text: extraction sometimes appends
+ *  the full "Answer: (a) …" explanation inside the last option (live
+ *  screw-gauge draw). Repo options contain zero such leaks, so this
+ *  class is DB-only; stripping at render covers it without a DB patch.
+ *  Applied only where the caller marks the text as an option. */
+export function stripLeakedAnswer(optionText: string): string {
+  const m = optionText.match(/\s*(?:\*\*)?(?:correct\s+)?answer\s*(?::|is)\s*\(?[a-dA-D]\)?\b/i)
+  if (!m || m.index === undefined || m.index === 0) return optionText
+  const stripped = optionText.slice(0, m.index).trim()
+  return stripped || optionText
+}
+
+/** Insert \allowbreak after top-level relations/operators so a long
+ *  formula can wrap between KaTeX .base blocks instead of clipping
+ *  inside the panel (KaTeX splits bases at \allowbreak). */
+function allowBreaks(math: string): string {
+  let out = ''
+  let depth = 0
+  for (let i = 0; i < math.length; i++) {
+    const c = math[i]
+    if (c === '{') depth++
+    else if (c === '}') depth--
+    out += c
+    if (depth !== 0) continue
+    if (c === '=' || c === '+' || c === ',') {
+      // not an exponent sign / script content (depth covers those)
+      if (math[i - 1] !== '^' && math[i - 1] !== '_') out += '\\allowbreak '
+    } else if (c === '-' && /[\w})]$/.test(math.slice(0, i))) {
+      out += '\\allowbreak '
+    }
+  }
+  return out
+}
+
 export function MathText({
-  text,
+  text: rawText,
   className,
+  option = false,
 }: {
   text: string
   className?: string
+  /** mark option text so a leaked "Answer: (a) …" suffix is stripped */
+  option?: boolean
 }) {
+  const text = option ? stripLeakedAnswer(rawText) : rawText
   const table = useMemo(() => splitPipeTable(text), [text])
   const segments = useMemo(() => (table ? [] : parseSegments(text)), [text, table])
   if (table) {
@@ -1162,8 +1358,8 @@ export function MathText({
       <span className={cn('math-text block', className)}>
         {table.before.trim() && <MathText text={table.before} />}
         <span
-          className="my-2 grid gap-x-3 gap-y-1.5 overflow-x-auto rounded-lg border border-white/10 p-2"
-          style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, auto))` }}
+          className="math-table-scroll my-2 grid gap-x-3 gap-y-1.5 overflow-x-auto rounded-lg border border-white/10 p-2"
+          style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}
         >
           {table.rows.map((row, ri) =>
             Array.from({ length: cols }, (_, ci) => (
@@ -1192,22 +1388,32 @@ export function MathText({
     >
       {segments.map((s, i) => {
         if (s.kind === 'text') return <TextChunk key={i} value={s.value} />
-        if (s.kind === 'inline')
+        if (s.kind === 'inline') {
+          const len = visibleLength(s.value)
+          const long = len > 32
+          // Only long formulas get the horizontal-scroll wrapper: putting
+          // every inline symbol in an overflow container painted a small
+          // white scrollbar pill (◀ ▶ arrows) under short symbols.
           return (
             <span key={i} className={cn(
-              'katex-inline-scroll',
-              visibleLength(s.value) > 70 ? 'math-xlong' : visibleLength(s.value) > 38 ? 'math-long' : 'whitespace-nowrap',
+              long && 'katex-inline-scroll',
+              len > 60 ? 'math-xlong' : long ? 'math-long' : 'whitespace-nowrap',
             )}>
               <InlineMath
-                math={s.value}
+                math={long ? allowBreaks(s.value) : s.value}
                 renderError={(err) => <code title={err?.message ?? 'math error'}>${s.value}$</code>}
               />
             </span>
           )
+        }
+        const blockLen = visibleLength(s.value)
         return (
-          <span key={i} className={cn('block max-w-full', visibleLength(s.value) > 38 && 'math-long')}>
+          <span key={i} className={cn(
+            'block max-w-full',
+            blockLen > 60 ? 'math-xlong' : blockLen > 32 && 'math-long',
+          )}>
             <BlockMath
-              math={s.value}
+              math={blockLen > 32 ? allowBreaks(s.value) : s.value}
               renderError={(err) => <code title={err?.message ?? 'math error'}>$${s.value}$$</code>}
             />
           </span>

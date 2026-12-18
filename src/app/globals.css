@@ -298,14 +298,16 @@
   white-space: nowrap;
 }
 /* Long formulas wrap between KaTeX .base blocks only (exponents stay
-   glued inside a base) instead of scrolling/clipping at the panel edge */
+   glued inside a base) instead of scrolling/clipping at the panel edge.
+   MathText inserts \allowbreak after top-level =/+/-/comma so bases
+   split at readable points. */
 .math-text .math-long .katex {
   white-space: normal;
-  font-size: 0.94em;
+  font-size: 0.92em;
 }
 .math-text .math-xlong .katex {
   white-space: normal;
-  font-size: 0.88em;
+  font-size: 0.85em;
 }
 .math-text .math-long .katex .base,
 .math-text .math-xlong .katex .base {
@@ -329,17 +331,32 @@
   width: auto;
   min-width: 0;
 }
-/* inline formula wrapper — scrolls only when the formula truly overflows */
+/* Inline formula wrapper — only long formulas get it (MathText), and
+   its scrollbar is hidden: a visible thin scrollbar painted a small
+   white ◀ ▶ pill under inline symbols. Still scrollable by touch /
+   shift-wheel when a single base is wider than the panel. */
 .katex-inline-scroll {
   display: inline-block;
   max-width: 100%;
   overflow-x: auto;
   overflow-y: hidden;
   vertical-align: middle;
-  scrollbar-width: thin;
+  scrollbar-width: none;
 }
-.katex-inline-scroll::-webkit-scrollbar {
-  height: 4px;
+.katex-inline-scroll::-webkit-scrollbar,
+.math-text .katex-display::-webkit-scrollbar,
+.math-table-scroll::-webkit-scrollbar {
+  display: none;
+}
+.math-text .katex-display,
+.math-table-scroll {
+  scrollbar-width: none;
+}
+.math-text .math-xlong .katex-display > .katex {
+  white-space: normal;
+  width: auto;
+  min-width: 0;
+  text-align: left;
 }
 
 /* Solution markdown-lite */
