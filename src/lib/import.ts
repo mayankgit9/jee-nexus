@@ -157,7 +157,15 @@ export async function importQuestions(
         continue
       }
 
-      const hash = computeContentHash(q.text!, q.subjectKey!)
+      // Canonical PYQ ids are the identity: generic diagram stems
+      // ("The major product obtained in the given reaction is :") collide
+      // on content hash across papers, which silently dropped ~70
+      // chemistry questions from the DB. Scope the hash by publicId so
+      // distinct paper questions never dedup against each other.
+      const canonicalId = q.publicId && /^PYQ\d{2}-\d{4}-[ME]-[PCM]-\d+$/.test(q.publicId.trim())
+      const hash = canonicalId
+        ? computeContentHash(`${q.publicId!.trim()}::${q.text!}`, q.subjectKey!)
+        : computeContentHash(q.text!, q.subjectKey!)
       if (existingHashes.has(hash) || batchHashes.has(hash)) {
         skippedDuplicate++
         errors.push({ row: i + 1, publicId: q.publicId, error: 'duplicate: normalized question content already exists' })
@@ -170,7 +178,11 @@ export async function importQuestions(
       if (publicId) {
         const taken = await prisma.question.findUnique({ where: { publicId } })
         if (taken) {
-          publicId = `${publicId}-${hash.slice(0, 6)}`
+          // Never suffix-rename a taken id: that minted hash-suffixed
+          // duplicates that inflated mock papers to 105-141 questions.
+          skippedDuplicate++
+          errors.push({ row: i + 1, publicId, error: 'duplicate: publicId already exists' })
+          continue
         }
       } else {
         publicId = `IMP-${Date.now().toString(36).toUpperCase()}-${hash.slice(0, 6).toUpperCase()}`
