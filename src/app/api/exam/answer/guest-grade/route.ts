@@ -62,6 +62,7 @@ export async function POST(req: NextRequest) {
         correctOptions: Array.isArray(eq.question.correctOptions) ? (eq.question.correctOptions as number[]) : null,
         numericalAnswer: eq.question.numericalAnswer ?? null,
         numericalTolerance: eq.question.numericalTolerance ?? 0.01,
+        tags: eq.question.tags,
       })),
       answers,
       pattern

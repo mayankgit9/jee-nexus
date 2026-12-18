@@ -2,7 +2,7 @@ import { NextRequest } from 'next/server'
 import { db } from '@/lib/db'
 import { requireUser, jsonError, HttpError, rateLimit } from '@/lib/auth'
 import { ensureDefaultPatterns } from '@/lib/examService'
-import { assessPaper, yearHasOptionalNumerical } from '@/lib/exam'
+import { assessPaper, isCanonicalPyqId, yearHasOptionalNumerical } from '@/lib/exam'
 import type { Prisma } from '@prisma/client'
 
 /**
@@ -55,27 +55,10 @@ export async function POST(req: NextRequest) {
       : `JEE Main ${dateLabel} · ${shift} — Full Paper (self-paced)`
     const examId = paperExamId(year, date, shift, mode)
 
-    // ---- fast path: the shared paper exam already exists ----
     const existing = await db.exam.findUnique({
       where: { id: examId },
       include: { _count: { select: { examQuestions: true } } },
     })
-    if (existing && existing.isPublished && existing._count.examQuestions > 0) {
-      const assessment = assessPaper(year, existing._count.examQuestions)
-      if (assessment.completeness === 'inflated' && existing._count.examQuestions > 90 && !allowInflated) {
-        throw new HttpError(
-          422,
-          `This shift has ${existing._count.examQuestions} questions in the bank — more than any real JEE Main paper (max 90). ` +
-            'Duplicates are included. Confirm to take it as-is, or pick another shift.'
-        )
-      }
-      return Response.json({
-        examId: existing.id,
-        questionCount: existing._count.examQuestions,
-        reused: true,
-        ...assessment,
-      })
-    }
 
     // ---- gather the real paper (this year+date+shift) ----
     const subjects = await db.subject.findMany({ select: { id: true, key: true } })
@@ -87,10 +70,14 @@ export async function POST(req: NextRequest) {
         sourceShift: shift,
         ...(date ? { OR: [{ sourceDate: { startsWith: date } }, { sourceDate: date }] } : {}),
         verificationStatus: { not: 'rejected' },
+        publicId: { startsWith: 'PYQ' },
       },
-      select: { id: true, subjectId: true, sourceQuestionNumber: true },
+      select: { id: true, publicId: true, subjectId: true, sourceQuestionNumber: true },
       take: 20_000,
     })
+    const canonical = all.filter((q) => isCanonicalPyqId(q.publicId))
+    all.length = 0
+    all.push(...canonical)
     if (all.length === 0) throw new HttpError(404, `No questions found for ${dateLabel} ${shift}`)
 
     const subjectCounts: Record<string, number> = {}
@@ -191,18 +178,35 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    // backfill questions if the row came without them (race loser / legacy)
+    // Rebuild question rows when the shared exam predates the canonical
+    // composition fix (inflated duplicate sets / missing questions).
+    // Attempts keep their answers via examQuestion cascade only when rows
+    // are replaced, so only rebuild when the set actually differs and no
+    // attempt has answers yet; otherwise serve the existing set.
     const current = existing ?? (await db.exam.findUnique({ where: { id: examId } }))
     if (!current) throw new HttpError(500, 'Paper exam could not be created')
-
-    try {
-      await db.examQuestion.createMany({ data: questionRows, skipDuplicates: false })
-    } catch (e) {
-      // rows may already exist (race backfill) — verify before failing hard
-      const have = await db.examQuestion.count({ where: { examId } })
-      if (have < questionRows.length) {
-        if (created) await db.exam.delete({ where: { id: examId } }).catch(() => {})
-        throw new HttpError(500, 'Paper question rows could not be written')
+    const haveRows = await db.examQuestion.findMany({
+      where: { examId },
+      select: { questionId: true },
+    })
+    const haveIds = new Set(haveRows.map((r) => r.questionId))
+    const wantIds = new Set(questionRows.map((r) => r.questionId))
+    const sameSet = haveIds.size === wantIds.size && [...wantIds].every((id) => haveIds.has(id))
+    if (!sameSet) {
+      const answered = await db.examAttemptAnswer.count({
+        where: { examQuestion: { examId } },
+      })
+      if (haveRows.length === 0 || answered === 0) {
+        await db.examQuestion.deleteMany({ where: { examId } })
+        await db.examQuestion.createMany({ data: questionRows, skipDuplicates: false })
+      } else {
+        return Response.json({
+          examId,
+          questionCount: haveRows.length,
+          reused: true,
+          mode,
+          ...assessPaper(year, haveRows.length),
+        })
       }
     }
 

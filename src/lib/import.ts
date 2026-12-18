@@ -72,8 +72,9 @@ export async function validateQuestion(q: ImportQuestionInput, subjects: Map<str
     if (isNaN(y) || y < 2000 || y > 2030) return `invalid sourceYear "${q.sourceYear}"`
   }
 
+  const ntaDropped = Array.isArray(q.tags) && q.tags.includes('nta-dropped')
   if (q.type === 'numerical') {
-    if (q.numericalAnswer === undefined || q.numericalAnswer === null || String(q.numericalAnswer).trim() === '') {
+    if (!ntaDropped && (q.numericalAnswer === undefined || q.numericalAnswer === null || String(q.numericalAnswer).trim() === '')) {
       return 'numerical question missing numericalAnswer'
     }
     if (isNaN(Number(q.numericalAnswer))) return `numericalAnswer "${q.numericalAnswer}" is not a number`
@@ -86,13 +87,14 @@ export async function validateQuestion(q: ImportQuestionInput, subjects: Map<str
     if (options.length < 2) return 'MCQ question needs at least 2 options'
     if (options.length > 6) return 'MCQ question has more than 6 options'
     if (options.some((o) => !o.text || !String(o.text).trim())) return 'an option has empty text'
-    if (!Array.isArray(q.correctOptions) || q.correctOptions.length === 0) return 'MCQ question missing correctOptions'
+    if (!ntaDropped && (!Array.isArray(q.correctOptions) || q.correctOptions.length === 0)) return 'MCQ question missing correctOptions'
+    if (ntaDropped && (!Array.isArray(q.correctOptions) || q.correctOptions.length === 0)) q.correctOptions = []
     const uniq = [...new Set(q.correctOptions)]
     if (uniq.length !== q.correctOptions.length) return 'correctOptions contains duplicates'
     for (const c of q.correctOptions) {
       if (!Number.isInteger(c) || c < 0 || c >= options.length) return `correctOption ${c} out of range (0-${options.length - 1})`
     }
-    if (q.type === 'mcq_single' && q.correctOptions.length !== 1) return 'mcq_single must have exactly one correct option'
+    if (!ntaDropped && q.type === 'mcq_single' && q.correctOptions.length !== 1) return 'mcq_single must have exactly one correct option'
     if (q.type === 'mcq_multi' && q.correctOptions.length < 2) return 'mcq_multi must have at least two correct options'
   }
 
@@ -185,7 +187,7 @@ export async function importQuestions(
           type: q.type! as QuestionType,
           text: q.text!,
           correctOptions: q.type === 'numerical' ? Prisma.DbNull : (q.correctOptions ?? []),
-          numericalAnswer: q.type === 'numerical' ? Number(q.numericalAnswer) : null,
+          numericalAnswer: q.type === 'numerical' && q.numericalAnswer != null && String(q.numericalAnswer) !== '' ? Number(q.numericalAnswer) : null,
           numericalTolerance: q.type === 'numerical' && q.numericalTolerance != null && String(q.numericalTolerance) !== '' ? Number(q.numericalTolerance) : null,
           difficulty: (q.difficulty ?? 'medium') as Difficulty,
           sourceExam: q.sourceExam ?? 'JEE Main',

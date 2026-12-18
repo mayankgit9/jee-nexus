@@ -175,7 +175,17 @@ export async function PATCH(req: NextRequest) {
       data.chapter = { connect: { id: chapter.id } }
     }
     if (body.sourceYear !== undefined) data.sourceYear = body.sourceYear ? Number(body.sourceYear) : null
+    if (body.sourceDate !== undefined) data.sourceDate = body.sourceDate || null
     if (body.sourceShift !== undefined) data.sourceShift = body.sourceShift || null
+    if (body.sourceQuestionNumber !== undefined) {
+      data.sourceQuestionNumber = body.sourceQuestionNumber ? Number(body.sourceQuestionNumber) : null
+    }
+    if (body.tags !== undefined) {
+      if (!Array.isArray(body.tags) || body.tags.some((t) => typeof t !== 'string')) {
+        throw new HttpError(400, 'tags must be an array of strings')
+      }
+      data.tags = body.tags.slice(0, 20)
+    }
     if (body.sourceReference !== undefined) data.sourceReference = body.sourceReference || null
 
     // Options replacement (full set, with isCorrect flags)

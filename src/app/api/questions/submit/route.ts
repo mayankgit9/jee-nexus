@@ -79,6 +79,7 @@ export async function POST(req: NextRequest) {
       if (bad) throw new HttpError(400, 'selectedOptions contains an out-of-range option index')
     }
 
+    const ntaDropped = Array.isArray(question.tags) && question.tags.includes('nta-dropped')
     let isCorrect: boolean | null = null
     let submittedSomething = false
     let selectedOptions: number[] | null = null
@@ -107,6 +108,7 @@ export async function POST(req: NextRequest) {
       }
     }
 
+    if (ntaDropped && submittedSomething) isCorrect = true // NTA bonus: full marks to all
     const answerSnapshot = {
       selectedOptions: selectedOptions ?? undefined,
       numericalValue: numericalValue ?? undefined,

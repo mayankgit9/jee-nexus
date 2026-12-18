@@ -17,6 +17,24 @@ export async function GET(req: NextRequest) {
     const pageSize = Math.min(500, Math.max(50, Number(sp.get('pageSize') ?? 500)))
     const year = sp.get('year') ? Number(sp.get('year')) : null
 
+    // ids=1: lightweight bank inventory (publicId + source coords + tags)
+    // for repo<->DB reconciliation without paging full question bodies.
+    if (sp.get('ids') === '1') {
+      const rows = await db.question.findMany({
+        select: {
+          id: true, publicId: true, sourceYear: true, sourceDate: true,
+          sourceShift: true, sourceQuestionNumber: true, tags: true,
+          verificationStatus: true, subject: { select: { key: true } },
+        },
+        orderBy: { publicId: 'asc' },
+        take: 30_000,
+      })
+      return Response.json({
+        total: rows.length,
+        questions: rows.map((q) => ({ ...q, subjectKey: q.subject.key, subject: undefined })),
+      })
+    }
+
     const where = year ? { sourceYear: year } : {}
     const [total, questions] = await Promise.all([
       db.question.count({ where }),

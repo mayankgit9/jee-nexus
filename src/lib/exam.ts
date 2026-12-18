@@ -167,6 +167,24 @@ export interface GradeableQuestion {
   correctOptions: number[] | null
   numericalAnswer: number | null
   numericalTolerance: number | null
+  tags?: unknown
+}
+
+/**
+ * Canonical PYQ publicId: PYQ<yy>-<mmdd>-<M|E>-<P|C|M>-<paper Q number>.
+ * The live bank also holds hash-suffixed import duplicates of these
+ * (PYQ21-0224-E-P-90-ba33be) and legacy seed questions sharing a paper's
+ * source coords — counting those inflated 2020/2021 papers to 105-141
+ * questions. Mock paper composition must use canonical ids only.
+ */
+export const CANONICAL_PYQ_ID = /^PYQ\d{2}-\d{4}-[ME]-[PCM]-\d+$/
+export function isCanonicalPyqId(publicId: string): boolean {
+  return CANONICAL_PYQ_ID.test(publicId)
+}
+
+/** NTA dropped/bonus question: full marks to everyone who appeared. */
+export function isNtaDropped(tags: unknown): boolean {
+  return Array.isArray(tags) && tags.includes('nta-dropped')
 }
 
 export interface GradeableAnswer {
@@ -268,7 +286,11 @@ export function gradeAttempt(
       q.numericalTolerance,
       pattern
     )
-    const counted = !rule || q.type !== 'numerical' || !raw.attempted || countedNumerical.has(q.examQuestionId)
+    const dropped = isNtaDropped(q.tags)
+    if (dropped) {
+      warnings.push('A dropped/bonus question in this paper awards full marks to everyone, as in the NTA final key.')
+    }
+    const counted = dropped || !rule || q.type !== 'numerical' || !raw.attempted || countedNumerical.has(q.examQuestionId)
 
     let qMax = 0
     if (q.type === 'numerical' && rule) {
@@ -286,14 +308,15 @@ export function gradeAttempt(
             : pattern.marking.numerical.correct
     }
 
-    const marks = counted ? raw.marks : 0
+    const marks = dropped ? qMax : counted ? raw.marks : 0
     totalMarks += marks
     maxMarks += qMax
 
     const sec = sectionTotals.get(q.section) ?? { marks: 0, max: 0, correct: 0, wrong: 0, unattempted: 0 }
     sec.marks += marks
     sec.max += qMax
-    if (!counted || !raw.attempted) sec.unattempted++
+    if (dropped) sec.correct++
+    else if (!counted || !raw.attempted) sec.unattempted++
     else if (raw.isCorrect) sec.correct++
     else sec.wrong++
     sectionTotals.set(q.section, sec)
@@ -302,7 +325,7 @@ export function gradeAttempt(
       examQuestionId: q.examQuestionId,
       section: q.section,
       type: q.type,
-      isCorrect: counted ? raw.isCorrect : null,
+      isCorrect: dropped ? true : counted ? raw.isCorrect : null,
       marks,
       attempted: raw.attempted,
       counted,

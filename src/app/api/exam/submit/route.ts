@@ -56,6 +56,7 @@ export async function POST(req: NextRequest) {
           ? (eq.question.correctOptions as number[]) : null,
         numericalAnswer: eq.question.numericalAnswer ?? null,
         numericalTolerance: eq.question.numericalTolerance ?? 0.01,
+        tags: eq.question.tags,
       })),
       new Map(attempt.answers.map((a) => [a.examQuestionId, {
         selectedOptions: Array.isArray(a.selectedOptions) ? (a.selectedOptions as number[]) : null,

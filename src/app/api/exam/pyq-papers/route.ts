@@ -1,6 +1,6 @@
 import { dbClient } from '@/lib/db'
 import { jsonError } from '@/lib/auth'
-import { assessPaper } from '@/lib/exam'
+import { assessPaper, isCanonicalPyqId } from '@/lib/exam'
 
 /**
  * GET /api/exam/pyq-papers — catalog of original JEE Main papers available as
@@ -16,15 +16,20 @@ export async function GET() {
   try {
     const prisma = dbClient()
 
-    const rows = await prisma.question.groupBy({
-      by: ['sourceYear', 'sourceDate', 'sourceShift', 'subjectId'],
+    // Canonical PYQ ids only: hash-suffixed import duplicates and legacy
+    // seed questions share paper coords and inflated some papers to
+    // 105-141 questions (2020/2021) while others looked short.
+    const all = await prisma.question.findMany({
       where: {
         verificationStatus: { not: 'rejected' },
         sourceYear: { not: null },
         sourceShift: { not: null },
+        publicId: { startsWith: 'PYQ' },
       },
-      _count: { _all: true },
+      select: { publicId: true, sourceYear: true, sourceDate: true, sourceShift: true, subjectId: true },
+      take: 30_000,
     })
+    const rows = all.filter((q) => isCanonicalPyqId(q.publicId))
     const subjects = await prisma.subject.findMany({ select: { id: true, key: true } })
     const subjKeyById = new Map(subjects.map((s) => [s.id, s.key]))
 
@@ -45,8 +50,8 @@ export async function GET() {
       const p = papers.get(key) ?? {
         year: r.sourceYear, date, shift: r.sourceShift, total: 0, subjects: {},
       }
-      p.subjects[sk] = (p.subjects[sk] ?? 0) + r._count._all
-      p.total += r._count._all
+      p.subjects[sk] = (p.subjects[sk] ?? 0) + 1
+      p.total += 1
       papers.set(key, p)
     }
 
