@@ -8,7 +8,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import {
   Home, Dice5, Library, BarChart3, BookMarked, User, LogIn, LogOut, Moon, Sun, Menu, X,
   ClipboardList, ShieldCheck, MessageSquare, MoreHorizontal, Search, Trophy, ChevronDown,
-  RefreshCw, NotebookPen, Sigma, CalendarCheck, ChevronsLeft, ChevronsRight, MonitorPlay, Gamepad2,
+  RefreshCw, NotebookPen, Sigma, CalendarCheck, ChevronsLeft, ChevronsRight, MonitorPlay,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import {
@@ -35,9 +35,7 @@ import { RevisionView } from '@/components/views/RevisionView'
 import { FormulasView } from '@/components/views/FormulasView'
 import { StudyView } from '@/components/views/StudyView'
 import { CommandPalette } from '@/components/CommandPalette'
-import { CompanionDock, LevelUpCeremony, useLevelWatch, XPMeter } from '@/components/nexus/Companion'
-import { MakimaPracticeView } from '@/components/views/MakimaPracticeView'
-import { MAKIMA_PRACTICE_ENABLED } from '@/lib/makima'
+import { LevelUpCeremony, useLevelWatch, XPMeter } from '@/components/nexus/Progress'
 import type { SessionUser, SubjectKey } from '@/lib/types'
 import { useHashRoute, useApi, navigate, api } from '@/lib/client'
 import { installOfflineSync } from '@/lib/offline'
@@ -74,14 +72,6 @@ const NAV_GROUPS: { label: string; items: { view: string; label: string; icon: t
       { view: 'study', label: 'Study Planner', icon: CalendarCheck },
     ],
   },
-  ...(MAKIMA_PRACTICE_ENABLED
-    ? [{
-        label: 'Makima',
-        items: [
-          { view: 'makima-practice', label: 'Practice with Makima', icon: Gamepad2 },
-        ],
-      }]
-    : []),
   {
     label: 'Community',
     items: [
@@ -124,8 +114,7 @@ export default function App() {
   const [chatUnread, setChatUnread] = useState(0)
   const taxonomyApi = useApi<{ subjects: TaxonomySubject[] }>('/api/taxonomy')
 
-  // 8.0 companion system: poll personal stats (XP source of truth), watch
-  // level transitions, and keep a companion resolved for the dock + ceremony
+  // Poll personal stats (XP source of truth) and watch level transitions.
   const statsApi = useApi<{ stats: { totalAttempts: number; correct: number } | null }>(
     user ? '/api/stats' : null
   )
@@ -141,10 +130,8 @@ export default function App() {
     } catch { /* private mode */ }
   }, [])
 
-  // 2026-12-15 bug-hunt fix: the shell's /api/stats was fetched ONCE at boot,
-  // so XP/level (and the level-up ceremony + companion unlocks) never updated
-  // in-session even as the user answered questions. Reload stats whenever a
-  // companion event reports a graded answer or a mock result (debounced).
+  // Reload stats whenever a graded answer or mock result is reported
+  // (debounced), so XP/level stay current in-session.
   useEffect(() => {
     let t: ReturnType<typeof setTimeout> | undefined
     const onEv = (e: Event) => {
@@ -153,9 +140,9 @@ export default function App() {
       if (t) clearTimeout(t)
       t = setTimeout(() => void statsApi.reload(), 1500)
     }
-    window.addEventListener('companion-event', onEv)
+    window.addEventListener('stats-event', onEv)
     return () => {
-      window.removeEventListener('companion-event', onEv)
+      window.removeEventListener('stats-event', onEv)
       if (t) clearTimeout(t)
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps -- statsApi.reload is stable
@@ -326,9 +313,7 @@ export default function App() {
 
   const taxonomy = taxonomyApi.data?.subjects ?? null
 
-  const view = !MAKIMA_PRACTICE_ENABLED && (route.view === 'makima-practice' || route.view === 'waifu-practice')
-    ? 'home'
-    : route.view === 'login' ? 'login' : route.view
+  const view = route.view === 'login' ? 'login' : route.view
   // param changes must still remount views that initialize state from params
   // (PracticeView daily/subject/chapters, PyqView year/subject/chapter) even
   // though the animated page wrapper is keyed on route.view only
@@ -656,16 +641,10 @@ export default function App() {
                 {view === 'study' && <StudyView />}
                 {(view === 'login' || view === 'profile') && <ProfileView user={user} onUserChange={setUser} />}
                 {view === 'mock' && <MockView loggedIn={!!user} onRequireAuth={() => navigate('/login')} />}
-                {(view === 'makima-practice' || view === 'waifu-practice') && (
-                  <MakimaPracticeView
-                    loggedIn={!!user}
-                    onRequireAuth={() => navigate('/login')}
-                  />
-                )}
                 {view === 'community' && <CommunityView user={user} loggedIn={!!user} onRequireAuth={() => navigate('/login')} />}
                 {view === 'leaderboard' && <LeaderboardView user={user} onRequireAuth={() => navigate('/login')} />}
                 {view === 'admin' && <AdminView isAdmin={user?.role === 'admin'} />}
-                {view !== 'home' && view !== 'practice' && view !== 'pyq' && view !== 'pyq-practice' && view !== 'mock' && view !== 'performance' && view !== 'bookmarks' && view !== 'login' && view !== 'profile' && view !== 'admin' && view !== 'community' && view !== 'leaderboard' && view !== 'notebook' && view !== 'revision' && view !== 'formulas' && view !== 'study' && view !== 'makima-practice' && view !== 'waifu-practice' && (
+                {view !== 'home' && view !== 'practice' && view !== 'pyq' && view !== 'pyq-practice' && view !== 'mock' && view !== 'performance' && view !== 'bookmarks' && view !== 'login' && view !== 'profile' && view !== 'admin' && view !== 'community' && view !== 'leaderboard' && view !== 'notebook' && view !== 'revision' && view !== 'formulas' && view !== 'study' && (
                   <div className="mx-auto max-w-lg rounded-2xl border border-dashed border-border bg-card p-10 text-center shadow-sm">
                     <h2 className="text-lg font-semibold">Page not found</h2>
                     <Button variant="outline" className="mt-4" onClick={() => navigate('/home')}>Go home</Button>
@@ -715,8 +694,7 @@ export default function App() {
         onToggleTheme={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
       />
 
-      {/* 8.0 companion system: corner companion + level-up ceremony */}
-      {MAKIMA_PRACTICE_ENABLED && <CompanionDock />}
+      {/* level-up ceremony */}
       <AnimatePresence>
         {ceremony && (
           <LevelUpCeremony level={ceremony.level} onClose={dismiss} />

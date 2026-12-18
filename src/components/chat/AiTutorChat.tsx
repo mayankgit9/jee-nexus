@@ -18,7 +18,6 @@ import {
 } from '@/components/ui/select'
 import { useToast } from '@/hooks/use-toast'
 import { cn } from '@/lib/utils'
-import { MAKIMA } from '@/lib/makima'
 
 const HISTORY_KEY = 'jee_ai_tutor_history_v1'
 const MAX_HISTORY = 60
@@ -63,7 +62,6 @@ function loadByok(): Byok {
 async function fetchTutorReply(
   history: TutorTurn[],
   byok: Byok,
-  companionSlug: string,
   onDelta: (partial: string) => void
 ): Promise<string> {
   const headers: Record<string, string> = { 'Content-Type': 'application/json' }
@@ -73,7 +71,6 @@ async function fetchTutorReply(
     if (byok.model.trim()) headers['x-ai-model'] = byok.model.trim()
     if (byok.baseUrl.trim()) headers['x-ai-base-url'] = byok.baseUrl.trim()
   }
-  if (companionSlug) headers['x-companion'] = companionSlug
   const res = await fetch('/api/ai-chat', {
     method: 'POST',
     headers,
@@ -137,8 +134,6 @@ export function AiTutorChat({ onBack }: { onBack: () => void }) {
   const [modelDraft, setModelDraft] = useState('')
   const [baseUrlDraft, setBaseUrlDraft] = useState('')
   const byokRef = useRef<Byok>(byok)
-  // Makima explains doubts — slug rides every tutor request.
-  const companionRef = useRef<string>('makima')
 
   useEffect(() => {
     setTurns(loadHistory())
@@ -176,7 +171,7 @@ export function AiTutorChat({ onBack }: { onBack: () => void }) {
     // live-updating assistant bubble while tokens stream in
     setStreamingReply('')
     try {
-      const reply = await fetchTutorReply(next, byokRef.current, companionRef.current, (partial) => setStreamingReply(partial))
+      const reply = await fetchTutorReply(next, byokRef.current, (partial) => setStreamingReply(partial))
       setStreamingReply(null)
       persist([...next, { role: 'assistant', content: reply }])
     } catch (e) {
@@ -239,33 +234,20 @@ export function AiTutorChat({ onBack }: { onBack: () => void }) {
         >
           <Send className="h-5 w-5 rotate-180" />
         </button>
-        {true ? (
-          <span className="relative flex h-9 w-9 shrink-0 items-center justify-center">
-            {/* eslint-disable-next-line @next/next/no-img-element -- static public asset */}
-            <img
-              src={MAKIMA.avatar}
-              alt="Makima"
-              className="h-9 w-9 rounded-full object-cover"
-              style={{ boxShadow: '0 0 0 2px color-mix(in srgb, var(--primary) 45%, transparent)' }}
-            />
-            <span className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full bg-emerald-400 ring-2 ring-card" title="AI tutor" />
-          </span>
-        ) : (
           <span className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-violet-400/90 to-fuchsia-500/90 text-foreground dark:from-violet-600/90 dark:to-fuchsia-700/90">
             <Bot className="h-4 w-4" />
             <span className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full bg-violet-500 ring-2 ring-card dark:bg-violet-400" title="AI tutor" />
           </span>
-        )}
         <div className="min-w-0 flex-1">
           <p className="truncate text-sm font-semibold">
-            AI Doubt Solver · Makima
+            AI Doubt Solver
           </p>
           <p className="truncate text-xs text-muted-foreground">
             {byok.provider && byok.apiKey
               ? `Your ${PROVIDERS.find((p) => p.value === byok.provider)?.label ?? byok.provider} key${byok.model ? ` · ${byok.model}` : ''}`
               : available === false
                 ? 'Temporarily offline'
-                : 'Makima explains your doubts — physics, chemistry, maths'}
+                : 'Ask doubts — physics, chemistry, maths'}
           </p>
         </div>
         <Button

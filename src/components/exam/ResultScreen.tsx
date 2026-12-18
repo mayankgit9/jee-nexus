@@ -18,7 +18,7 @@ import { MathText } from '@/components/MathText'
 import { SolutionView } from '@/components/QuestionCard'
 import type { QuestionSolution } from '@/lib/types'
 import { SUBJECT_COLORS, api, formatDuration } from '@/lib/client'
-import { dispatchCompanionEvent } from '@/components/nexus/Companion'
+import { dispatchStatsEvent } from '@/components/nexus/Progress'
 import { cn } from '@/lib/utils'
 
 const OPTION_LABELS = ['A', 'B', 'C', 'D', 'E', 'F']
@@ -105,14 +105,13 @@ export function ResultScreen({ data, onBack, fresh = false }: { data: ResultView
           : r.yourAnswer.isCorrect === true
   )
 
-  // 8.0: companion reacts to the mock result (dock speech bubble).
   // 2026-12-15 bug-hunt fix: `fresh` only on a just-finished attempt —
   // re-opening OLD results from history used to re-award +25 bond/+10
   // sparks every time (unlimited farm).
   useEffect(() => {
     if (!fresh) return
     const pct = (a.maxMarks ?? 0) > 0 ? (a.totalMarks ?? 0) / (a.maxMarks ?? 1) : 0
-    dispatchCompanionEvent({ kind: 'result', good: pct >= 0.5 })
+    dispatchStatsEvent({ kind: 'result', good: pct >= 0.5 })
     // eslint-disable-next-line react-hooks/exhaustive-deps -- once per result screen
   }, [fresh])
 

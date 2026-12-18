@@ -25,7 +25,7 @@ import type { PublicQuestion, QuestionSolution, SubmittedResult } from '@/lib/ty
 import { DIFFICULTY_META, TYPE_META, SUBJECT_META } from '@/lib/types'
 import { api, SUBJECT_COLORS } from '@/lib/client'
 import { offlineAttempt, isOffline, newClientKey } from '@/lib/offline'
-import { dispatchCompanionEvent } from '@/components/nexus/Companion'
+import { dispatchStatsEvent } from '@/components/nexus/Progress'
 import { cn } from '@/lib/utils'
 import { toast } from '@/hooks/use-toast'
 
@@ -410,8 +410,7 @@ export function QuestionCard({
         : { questionId: question.id, numericalValue: numerical, timeSpentSeconds, mode, hintsUsed: hintsUsedRef.current, clientKey }
       const r = await api<{ result: SubmittedResult }>('/api/questions/submit', body)
       setResult(r.result)
-      // 8.0: companion reacts to every graded answer (dock speech bubble)
-      if (r.result.isCorrect !== null) dispatchCompanionEvent({ kind: 'answer', correct: r.result.isCorrect })
+      if (r.result.isCorrect !== null) dispatchStatsEvent({ kind: 'answer', correct: r.result.isCorrect })
       onSubmit?.(r.result, timeSpentSeconds)
     } catch (e) {
       toast({ title: 'Submission failed', description: (e as Error).message, variant: 'destructive' })

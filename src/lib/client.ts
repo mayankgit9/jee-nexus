@@ -79,7 +79,7 @@ export function useApi<T>(path: string | null, deps: unknown[] = []) {
       setError(null)
       // 2026-12-14 bug hunt: the live worker flaps (503/500 resource
       // exhaustion) — a single transient failure used to leave stats null and
-      // silently blank the whole companion/level layer until manual reload.
+      // silently blank the whole XP/level layer until manual reload.
       // Retry transient 5xx with backoff; auth failures fail fast.
       const attempt = (n: number): Promise<T> =>
         api<T>(path).catch((e) => {

@@ -16,7 +16,6 @@ import { Badge } from '@/components/ui/badge'
 import { Skeleton } from '@/components/ui/skeleton'
 import type { SessionUser, SubjectKey, PublicQuestion, QuestionSolution } from '@/lib/types'
 import { useApi, navigate, SUBJECT_COLORS } from '@/lib/client'
-import { MAKIMA, MAKIMA_COACH, MAKIMA_PRACTICE_ENABLED, MAKIMA_STAGE_IMAGES } from '@/lib/makima'
 import { computeLevel } from '@/components/nexus/level'
 import { cn } from '@/lib/utils'
 
@@ -53,39 +52,6 @@ interface StatsData {
 }
 
 const SUBJECT_ICONS: Record<string, LucideIcon> = { Atom, FlaskConical, Sigma }
-
-// ---------- Makima hero ----------
-/** Makima portrait anchored in the hero band. No level required. */
-function CompanionHero() {
-  return (
-    <button
-      type="button"
-      onClick={() => navigate('/makima-practice')}
-      className="absolute bottom-0 right-0 z-[5] hidden select-none sm:block"
-      aria-label="Practice with Makima"
-    >
-      <span className="relative block">
-        {/* eslint-disable-next-line @next/next/no-img-element -- static public asset */}
-        <img
-          src={MAKIMA_STAGE_IMAGES[0]}
-          alt=""
-          className="block h-64 w-auto object-contain object-bottom opacity-95 drop-shadow-[0_0_28px_rgba(236,72,153,0.35)] md:h-80"
-          style={{ filter: 'saturate(1.05)', maskImage: 'linear-gradient(to bottom, black 82%, transparent)', WebkitMaskImage: 'linear-gradient(to bottom, black 82%, transparent)' }}
-        />
-        {/* Speech bubble sits fully left of the figure at an explicit width:
-            shrink-to-fit against the ~74px-wide stage art collapsed it into
-            a narrow column over her legs. Below xl the hero copy runs too
-            close to the figure, so the bubble only shows on wide screens. */}
-        <span className="absolute bottom-6 right-full mr-3 hidden w-44 rounded-xl border border-rose-400/30 bg-card/90 px-3 py-2 text-left text-[11px] leading-snug text-card-foreground shadow-[var(--shadow-pop)] backdrop-blur xl:block">
-          <span className="bubble-pop block">{MAKIMA_COACH.intro[0]}</span>
-        </span>
-        <span className="absolute right-2 top-2 whitespace-nowrap rounded-full bg-black/45 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white/85 backdrop-blur">
-          {MAKIMA.name} · Practice
-        </span>
-      </span>
-    </button>
-  )
-}
 
 // ---------- motion vocabulary ----------
 const EASE: [number, number, number, number] = [0.2, 0.8, 0.2, 1]
@@ -189,8 +155,6 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
         <div className="nexus-orb nexus-orb-1" aria-hidden="true" />
         <div className="nexus-orb nexus-orb-2" aria-hidden="true" />
         <div className="nexus-orb nexus-orb-3" aria-hidden="true" />
-        {/* 8.0 — companion presence in the hero */}
-        {MAKIMA_PRACTICE_ENABLED && <CompanionHero />}
         <div className="relative">
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-primary">
             {greeting}{firstName ? `, ${firstName}` : ', aspirant'}
