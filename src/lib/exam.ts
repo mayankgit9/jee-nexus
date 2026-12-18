@@ -170,17 +170,7 @@ export interface GradeableQuestion {
   tags?: unknown
 }
 
-/**
- * Canonical PYQ publicId: PYQ<yy>-<mmdd>-<M|E>-<P|C|M>-<paper Q number>.
- * The live bank also holds hash-suffixed import duplicates of these
- * (PYQ21-0224-E-P-90-ba33be) and legacy seed questions sharing a paper's
- * source coords — counting those inflated 2020/2021 papers to 105-141
- * questions. Mock paper composition must use canonical ids only.
- */
-export const CANONICAL_PYQ_ID = /^PYQ\d{2}-\d{4}-[ME]-[PCM]-\d+$/
-export function isCanonicalPyqId(publicId: string): boolean {
-  return CANONICAL_PYQ_ID.test(publicId)
-}
+export { isCanonicalPyqId } from '@/lib/canonicalPyq'
 
 /** NTA dropped/bonus question: full marks to everyone who appeared. */
 export function isNtaDropped(tags: unknown): boolean {
