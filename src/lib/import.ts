@@ -77,7 +77,7 @@ export async function validateQuestion(q: ImportQuestionInput, subjects: Map<str
     if (!ntaDropped && (q.numericalAnswer === undefined || q.numericalAnswer === null || String(q.numericalAnswer).trim() === '')) {
       return 'numerical question missing numericalAnswer'
     }
-    if (isNaN(Number(q.numericalAnswer))) return `numericalAnswer "${q.numericalAnswer}" is not a number`
+    if (q.numericalAnswer !== undefined && q.numericalAnswer !== null && String(q.numericalAnswer).trim() !== '' && isNaN(Number(q.numericalAnswer))) return `numericalAnswer "${q.numericalAnswer}" is not a number`
     if (q.numericalTolerance !== undefined && q.numericalTolerance !== null && String(q.numericalTolerance) !== '' && isNaN(Number(q.numericalTolerance))) {
       return `numericalTolerance "${q.numericalTolerance}" is not a number`
     }
