@@ -198,7 +198,7 @@ export function PyqView({ yearParam, subjectParam, chapterParam, loggedIn, onReq
                         </span>
                         <span>{q.sourceShift ?? ''} {q.sourceQuestionNumber != null ? `· Q${q.sourceQuestionNumber}` : ''}</span>
                       </div>
-                      <div className="mt-2 line-clamp-2 text-sm leading-relaxed opacity-90 [&_.katex]:text-[0.95em]">
+                      <div className="mt-2 line-clamp-3 pb-0.5 text-sm leading-relaxed opacity-90 [&_.katex]:text-[0.95em]">
                         {/* math renders properly — raw-stripped formulas ("frac{V}{I}") read as broken text */}
                         <MathText text={previewText(q.text)} />
                       </div>
@@ -425,7 +425,7 @@ export function PyqView({ yearParam, subjectParam, chapterParam, loggedIn, onReq
                   <span>{q.publicId} · {q.chapter.name}</span>
                   <span>{q.sourceShift ?? ''} {q.sourceQuestionNumber != null ? `· Q${q.sourceQuestionNumber}` : ''}</span>
                 </div>
-                <div className="mt-2 line-clamp-2 text-sm leading-relaxed opacity-90 [&_.katex]:text-[0.95em]">
+                <div className="mt-2 line-clamp-3 pb-0.5 text-sm leading-relaxed opacity-90 [&_.katex]:text-[0.95em]">
                   <MathText text={previewText(q.text)} />
                 </div>
                 <div className="mt-2 flex items-center gap-1.5">

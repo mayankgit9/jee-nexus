@@ -335,7 +335,7 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
                     <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">{tile.label}</span>
                     <tile.icon className={cn('h-4 w-4 shrink-0', tile.hot ? 'text-amber-600 dark:text-amber-400' : 'text-primary/70')} aria-hidden="true" />
                   </div>
-                  <div className="mt-2 truncate bg-gradient-to-r from-primary to-chart-2 bg-clip-text font-mono text-2xl font-bold leading-none text-transparent">
+                  <div className="mt-2 truncate bg-gradient-to-r from-primary to-chart-2 bg-clip-text text-2xl tabular-nums tracking-tight font-bold leading-none text-transparent">
                     {tile.value}
                   </div>
                   <div className="mt-1.5 truncate text-[11px] text-muted-foreground" title={tile.sub}>{tile.sub}</div>
@@ -361,7 +361,7 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
                     <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">{tile.label}</span>
                     <tile.icon className="h-4 w-4 shrink-0 text-primary/70" aria-hidden="true" />
                   </div>
-                  <div className="mt-2 truncate bg-gradient-to-r from-primary to-chart-2 bg-clip-text font-mono text-2xl font-bold leading-none text-transparent">
+                  <div className="mt-2 truncate bg-gradient-to-r from-primary to-chart-2 bg-clip-text text-2xl tabular-nums tracking-tight font-bold leading-none text-transparent">
                     {tile.value}
                   </div>
                   <div className="mt-1.5 truncate text-[11px] text-muted-foreground">{tile.sub}</div>

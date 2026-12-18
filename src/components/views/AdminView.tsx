@@ -408,7 +408,7 @@ function QuestionsTab() {
                     </span>
                   </div>
                   <button type="button" className="mt-2 block w-full text-left text-sm" onClick={() => setExpanded(expanded === q.id ? null : q.id)}>
-                    <span className="line-clamp-2"><MathText text={q.fullText} /></span>
+                    <span className="line-clamp-3 pb-0.5"><MathText text={q.fullText} /></span>
                   </button>
                   {expanded === q.id && (
                     <div className="mt-3 space-y-2 rounded-lg border border-border/60 p-3">
@@ -494,7 +494,7 @@ function ReportsTab() {
               </span>
               <span>{r.reporter} · {new Date(r.createdAt).toLocaleDateString()}</span>
             </div>
-            <p className="mt-2 line-clamp-2 text-sm text-muted-foreground">{r.question.text.slice(0, 200)}</p>
+            <p className="mt-2 line-clamp-3 pb-0.5 text-sm text-muted-foreground">{r.question.text.slice(0, 200)}</p>
             {r.details && <p className="mt-1.5 rounded-lg border border-border/60 p-2 text-xs">&ldquo;{r.details}&rdquo;</p>}
             <div className="mt-3 flex gap-2">
               <Button size="sm" variant="outline" className="border-emerald-500/40 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/10"

@@ -55,16 +55,48 @@ function stripScriptWrapper(arg: string): string {
   return arg
 }
 
-/** Rewrite \frac / \sqrt arguments (recursively): unwrap script-wrapped
- *  arguments above, and turn operator-numerator fractions back into the
- *  operator they encode: \frac{+}{y} is +y (e.g. \sqrt{\,}x\frac{+}{y} is
- *  sqrt(x+y)), \frac{-}{1} is -1, \frac{=}{X} is =X. Empty numerators are
- *  left alone: the missing value cannot be recovered in the renderer. */
+/** True when arg is exactly a script wrapper {}^{A} / {}_{B} (incl.
+ *  the {}\,{}^{A} variant); returns the script kind and inner body. */
+function scriptWrapper(arg: string): { kind: '^' | '_'; body: string } | null {
+  const m = arg.match(/^\{\}\\?,?([_^])/)
+  if (!m) return null
+  const g = readGroup(arg, m[0].length)
+  return g && g.end === arg.length ? { kind: m[1] as '^' | '_', body: g.body } : null
+}
+
+const EMPTY_RADICAND = /^(?:\\,)?\s*$/
+
+/** Radicand encoded as a plain fraction token-split: \frac{d}{d} is the
+ *  two-digit number dd, \frac{\mathit{a}}{\mathit{b}} is the product ab,
+ *  \frac{\mathit{a}}{{}_{n}} is a_n. Returns null when not that shape. */
+function fracTokenSplit(num: string, den: string): string | null {
+  const n = num.trim(), d = den.trim()
+  if (/^\d$/.test(n) && /^\d$/.test(d)) return n + d
+  const mn = n.match(/^\\mathit\{([a-zA-Z])\}$/)
+  const md = d.match(/^\\mathit\{([a-zA-Z])\}$/)
+  if (mn && md) return `\\mathit{${mn[1]}}\\mathit{${md[1]}}`
+  if (/^\d$/.test(n) && md) return `${n}\\mathit{${md[1]}}`
+  if (mn && /^\d$/.test(d)) return `\\mathit{${mn[1]}}${d}`
+  const sub = scriptWrapper(d)
+  if (mn && sub?.kind === '_') return `\\mathit{${mn[1]}}_{${rewriteFracSqrt(sub.body)}}`
+  if (/^[a-zA-Z]$/.test(n) && sub?.kind === '_') return `${n}_{${rewriteFracSqrt(sub.body)}}`
+  return null
+}
+
+/** Rewrite \frac / \sqrt arguments (recursively). Corpus radical
+ *  encodings (bank audit 2026-12-18, 16,628 \sqrt occurrences):
+ *  A \frac{\sqrt{\,}}{R} is \sqrt{R} (8,990) — radicand below vinculum
+ *  F \frac{R}{\sqrt{\,}} is \sqrt{R} (689) — mirror image
+ *  B \frac{\sqrt{{}^{A}}}{{}_{B}} is \sqrt{A/B} (1,384) — script wrappers
+ *    are the division signal; plain \frac{\sqrt{A}}{B} is NOT this
+ *  D \sqrt{\,}\frac{d}{d} is \sqrt{dd} (1,030) and sibling token splits
+ *  Operator-numerator fractions are operators: \frac{+}{y} is +y.
+ *  \dfrac is always clean typesetting and is never rewritten. */
 function rewriteFracSqrt(s: string): string {
   let out = ''
   let i = 0
   while (i < s.length) {
-    const isFrac = s.startsWith('\\frac', i)
+    const isFrac = s.startsWith('\\frac', i) && !s.startsWith('\\dfrac', i)
     const isSqrt = s.startsWith('\\sqrt', i)
     if (isFrac || isSqrt) {
       let j = i + 5
@@ -72,6 +104,90 @@ function rewriteFracSqrt(s: string): string {
       const a = readGroup(s, j)
       if (a) {
         if (isSqrt) {
+          if (EMPTY_RADICAND.test(a.body)) {
+            // D: empty radicand, radicand follows as a fraction token-split
+            let k = a.end
+            while (s[k] === ' ') k++
+            if (s.startsWith('\\frac', k) && !s.startsWith('\\dfrac', k)) {
+              let m = k + 5
+              while (s[m] === ' ') m++
+              const n1 = readGroup(s, m)
+              const d1 = n1 ? readGroup(s, n1.end) : null
+              if (n1 && d1) {
+                const split = fracTokenSplit(n1.body, d1.body)
+                if (split !== null) {
+                  out += `\\sqrt{${rewriteFracSqrt(split)}}`
+                  i = d1.end
+                  continue
+                }
+                // \sqrt{\,}\frac{\frac{d}{d}}{e} is \sqrt{dd}/e
+                const inner = n1.body.trim().match(/^\\frac\{(\d)\}\{(\d)\}$/)
+                if (inner && /^\d+$/.test(d1.body.trim())) {
+                  out += `\\frac{\\sqrt{${inner[1]}${inner[2]}}}{${d1.body.trim()}}`
+                  i = d1.end
+                  continue
+                }
+                // \sqrt{\,}\frac{-}{1} is \sqrt{-1}
+                if (/^[+\-]$/.test(n1.body.trim())) {
+                  out += `\\sqrt{${n1.body.trim()}${rewriteFracSqrt(stripScriptWrapper(d1.body))}}`
+                  i = d1.end
+                  continue
+                }
+              }
+            }
+            // D-linear: \sqrt{\,}1\frac{-}{\mathit{x}} is \sqrt{1-x},
+            // \sqrt{\,}\mathit{x}^{2}\frac{+}{1} is \sqrt{x^2+1}. Consume
+            // atoms joined by operator-fractions; stop at relations,
+            // commas, closing brackets or a second empty sqrt.
+            {
+              let k = a.end
+              let radicand = ''
+              let atoms = 0
+              while (k < s.length) {
+                while (s[k] === ' ') k++
+                const rest = s.slice(k)
+                const opFrac = rest.match(/^\\frac\{([+\-]|\\times|\\cdot)\}\{/)
+                if (opFrac && atoms > 0) {
+                  const g = readGroup(s, k + opFrac[0].length - 1)
+                  if (!g) break
+                  radicand += `${opFrac[1]}${rewriteFracSqrt(stripScriptWrapper(g.body))}`
+                  k = g.end
+                  atoms++
+                  continue
+                }
+                if (atoms > 0 && !/^(?:\^|_|\d|\\mathit\{|\\frac\{)/.test(rest)) break
+                const atom = rest.match(/^(?:\d+(?:\.\d+)?|\\mathit\{[a-zA-Z]\}|[a-zA-Z])(?:\^\{[^{}]*\}|_\{[^{}]*\}|\^\d|_\d)?/)
+                if (atom) {
+                  radicand += atom[0]
+                  k += atom[0].length
+                  atoms++
+                  continue
+                }
+                if (rest.startsWith('\\frac') && atoms > 0) {
+                  // plain frac after an atom is a token-split continuation
+                  let m = k + 5
+                  while (s[m] === ' ') m++
+                  const n1 = readGroup(s, m)
+                  const d1 = n1 ? readGroup(s, n1.end) : null
+                  const split = n1 && d1 ? fracTokenSplit(n1.body, d1.body) : null
+                  if (split === null || !d1) break
+                  radicand += split
+                  k = d1.end
+                  atoms++
+                  continue
+                }
+                break
+              }
+              if (atoms > 0 && radicand) {
+                out += `\\sqrt{${rewriteFracSqrt(radicand)}}`
+                i = k
+                continue
+              }
+            }
+            out += '\\sqrt{\\,}'
+            i = a.end
+            continue
+          }
           out += `\\sqrt{${rewriteFracSqrt(stripScriptWrapper(a.body))}}`
           i = a.end
           continue
@@ -80,6 +196,47 @@ function rewriteFracSqrt(s: string): string {
         while (s[k] === ' ') k++
         const b = readGroup(s, k)
         if (b) {
+          const numRaw = a.body.trim()
+          const denRaw = b.body.trim()
+          const numSqrt = numRaw.match(/^\\sqrt\{([\s\S]*)\}$/)
+          const denSqrt = denRaw.match(/^\\sqrt\{([\s\S]*)\}$/)
+          // A: \frac{\sqrt{\,}}{R} = \sqrt{R}
+          if (numSqrt && EMPTY_RADICAND.test(numSqrt[1])) {
+            const inner = denRaw.match(/^\\frac\{([\s\S]*)\}\{([\s\S]*)\}$/)
+            const split = inner ? fracTokenSplit(inner[1], inner[2]) : null
+            out += `\\sqrt{${rewriteFracSqrt(split ?? stripScriptWrapper(b.body))}}`
+            i = b.end
+            continue
+          }
+          // F: \frac{R}{\sqrt{\,}} = \sqrt{R}
+          if (denSqrt && EMPTY_RADICAND.test(denSqrt[1])) {
+            const inner = numRaw.match(/^\\frac\{([\s\S]*)\}\{([\s\S]*)\}$/)
+            const split = inner ? fracTokenSplit(inner[1], inner[2]) : null
+            out += `\\sqrt{${rewriteFracSqrt(split ?? stripScriptWrapper(a.body))}}`
+            i = b.end
+            continue
+          }
+          // B: \frac{\sqrt{{}^{A}}}{{}_{B}} = \sqrt{A/B}; a following
+          // operator fraction belongs inside the radicand (18 cases)
+          const denScript = scriptWrapper(b.body)
+          if (numSqrt && denScript?.kind === '_') {
+            const radScript = scriptWrapper(numSqrt[1])
+            if (radScript?.kind === '^') {
+              let radicand = `\\frac{${rewriteFracSqrt(radScript.body)}}{${rewriteFracSqrt(denScript.body)}}`
+              let end = b.end
+              const tail = s.slice(end).match(/^\s*\\frac\{([+\-])\}\{/)
+              if (tail) {
+                const g = readGroup(s, end + tail[0].length - 1)
+                if (g) {
+                  radicand += `${tail[1]}${rewriteFracSqrt(stripScriptWrapper(g.body))}`
+                  end = g.end
+                }
+              }
+              out += `\\sqrt{${radicand}}`
+              i = end
+              continue
+            }
+          }
           const num = rewriteFracSqrt(stripScriptWrapper(a.body))
           const den = rewriteFracSqrt(stripScriptWrapper(b.body))
           out += /^[+\-=]$/.test(num.trim()) ? `${num.trim()} ${den}` : `\\frac{${num}}{${den}}`
@@ -360,15 +517,15 @@ function normalizeMath(input: string, ctx?: MathContext): string {
     // unit-vector hat: "\mathit{i}ˆ" / "iˆ" means î — U+02C6 is not a KaTeX
     // glyph, restructure into \hat{...} (proper typesetting + kills the
     // per-formula console warning). Dotless ı/ȷ need \imath/\jmath.
-    .replace(/\\mathit\{ı\}ˆ/g, '\\hat{\\imath}')
-    .replace(/\\mathit\{ȷ\}ˆ/g, '\\hat{\\jmath}')
-    .replace(/ıˆ/g, '\\hat{\\imath}')
-    .replace(/ȷˆ/g, '\\hat{\\jmath}')
-    .replace(/\\mathit\{([a-zA-Z])\}ˆ/g, '\\hat{\\mathit{$1}}')
-    .replace(/\\(mathrm|mathbf)\{([a-zA-Z]*)([a-zA-Z])\}ˆ/g,
+    .replace(/\\mathit\{ı\}\u02C6/g, '\\hat{\\imath}')
+    .replace(/\\mathit\{ȷ\}\u02C6/g, '\\hat{\\jmath}')
+    .replace(/ı\u02C6/g, '\\hat{\\imath}')
+    .replace(/ȷ\u02C6/g, '\\hat{\\jmath}')
+    .replace(/\\mathit\{([a-zA-Z])\}\u02C6/g, '\\hat{\\mathit{$1}}')
+    .replace(/\\(mathrm|mathbf)\{([a-zA-Z]*)([a-zA-Z])\}\u02C6/g,
       (_, cmd: string, head: string, last: string) =>
         head ? `\\${cmd}{${head}}\\hat{${last}}` : `\\hat{\\${cmd}{${last}}}`)
-    .replace(/([a-zA-Z])ˆ/g, '\\hat{$1}')
+    .replace(/([a-zA-Z])\u02C6/g, '\\hat{$1}')
     // Mathematical Alphanumeric Symbols block (see mathAlphanumeric) and
     // the Planck-constant symbol ℎ, which is just an italic h here
     .replace(/[\u{1D434}-\u{1D467}\u{1D6A8}-\u{1D755}]/gu, mathAlphanumeric)
@@ -595,6 +752,20 @@ function normalizeMath(input: string, ctx?: MathContext): string {
       str.includes('\\hat') ? '\\lambda' : m)
     // interval upper bound t ∈ (−π/2, p) is π
     .replace(/(\\in\s*\([^)]*,\s*)\\mathit\{p\}(?=\))/g, '$1\\pi')
+    // interval endpoints: x in (p, 3pi/2) — partner endpoint already pi
+    // or 0 (135 conversions / 42 q, zero false positives in audit)
+    .replace(/([\[\(]\s*-?\s*)(\d+\s*)?\\mathit\{p\}(\s*,\s*(?:0|-?\s*(?:\d+\s*)?\\(?:pi|mathit\{p\})(?:\s*\/\s*\d+)?|-?\s*\\frac\{[^{}]*\\(?:pi|mathit\{p\})[^{}]*\}\{\d+\})\s*[\]\)])/g,
+      (_, a: string, c: string | undefined, b: string) => `${a}${c ?? ''}\\pi${b}`)
+    .replace(/([\[\(]\s*(?:0|-?\s*(?:\d+\s*)?\\(?:pi|mathit\{p\})(?:\s*\/\s*\d+)?|-?\s*\\frac\{[^{}]*\\(?:pi|mathit\{p\})[^{}]*\}\{\d+\})\s*,\s*-?\s*)(\d+\s*)?\\mathit\{p\}(\s*[\]\)])/g,
+      (_, a: string, c: string | undefined, b: string) => `${a}${c ?? ''}\\pi${b}`)
+    .replace(/([\[\(]\s*-?\s*)(\d+\s*)?\\mathit\{p\}(\s*,\s*(?:0|-?\s*(?:\d+\s*)?\\(?:pi|mathit\{p\})(?:\s*\/\s*\d+)?|-?\s*\\frac\{[^{}]*\\(?:pi|mathit\{p\})[^{}]*\}\{\d+\})\s*[\]\)])/g,
+      (_, a: string, c: string | undefined, b: string) => `${a}${c ?? ''}\\pi${b}`)
+    .replace(/([\[\(]\s*(?:0|-?\s*(?:\d+\s*)?\\(?:pi|mathit\{p\})(?:\s*\/\s*\d+)?|-?\s*\\frac\{[^{}]*\\(?:pi|mathit\{p\})[^{}]*\}\{\d+\})\s*,\s*-?\s*)(\d+\s*)?\\mathit\{p\}(\s*[\]\)])/g,
+      (_, a: string, c: string | undefined, b: string) => `${a}${c ?? ''}\\pi${b}`)
+    // general solution 2np ± ... and integral limits int_0^{2p}
+    .replace(/\\mathit\{n\}\\mathit\{p\}(?=\\pm)/g, '\\mathit{n}\\pi')
+    .replace(/(\\int\s*(?:_\{[^{}]*\}|\^\{[^{}]*\}){0,2})/g, (m: string) =>
+      m.replace(/\\mathit\{p\}/g, '\\pi'))
     // decay constant: λ = ln2 / t_{1/2}
     .replace(/\\mathit\{l\}(?=\s*=\s*\\ln\s*2)/g, '\\lambda')
     // sum limits encoded inside one script: ∑{}_{n_{r=0}}^{n} and
@@ -613,7 +784,7 @@ function normalizeMath(input: string, ctx?: MathContext): string {
     .replace(/⋂/g, '\\bigcap ')
     .replace(/∘/g, '\\circ ')
     // leftover combining vector/hat marks with no base to attach to
-    .replace(/[⃗ˆ]/g, '')
+    .replace(/[\u20D7\u02C6]/g, '')
 
   // ---- context-dependent λ/μ (needs the surrounding prose) ----
   const field = ctx?.field ?? ''
@@ -694,6 +865,33 @@ function normalizeMath(input: string, ctx?: MathContext): string {
   ) {
     out = out.replace(/\\mathit\{m\}/g, '\\mu')
   }
+  out = out
+    // dotted i/j under a hat looks displaced (4,868 occ): use dotless
+    .replace(/\\hat\{(?:\\mathit\{i\}|i)\}/g, '\\hat{\\imath}')
+    .replace(/\\hat\{(?:\\mathit\{j\}|j)\}/g, '\\hat{\\jmath}')
+    .replace(/\\vec\{(?:\\mathit\{i\}|i)\}/g, '\\vec{\\imath}')
+    .replace(/\\vec\{(?:\\mathit\{j\}|j)\}/g, '\\vec{\\jmath}')
+    // thin space before a script detaches it (R\,_{e}, 23k occ)
+    .replace(/(?<=[A-Za-z0-9})])\\,([_^]\{)/g, (m, script: string, offset: number, str: string) =>
+      /[_^]\{[\s\S]*\}$/.test(str.slice(Math.max(0, offset - 60), offset)) && str[offset - 1] === '}' ? m : script)
+    // script nested in superscript: R^{2_{e}} is R_e^2, t^{6_{2g}} is t_{2g}^6
+    .replace(/\\mathit\{([A-Za-z])\}\^\{(\d+|\\ast)_\{((?:[^{}]|\{[^{}]*\})+)\}\}/g,
+      '\\mathit{$1}_{$3}^{$2}')
+    // unescaped set braces are invisible grouping in KaTeX (527 occ):
+    // {1,2,3} / {x : ...} where prev char is not a command/script/letter
+    .replace(/(?<![\\^_A-Za-z}])\{([^{}]*[,:][^{}]*)\}/g, '\\{$1\\}')
+    // glued "and" between math tokens: R\mathrm{and}(... is R and (
+    .replace(/\\(?:mathrm|text)\{and\}(?=[\\(\[])/g, '\\ \\text{and}\\ ')
+    .replace(/(?<=[A-Za-z0-9})])\\(?:mathrm|text)\{and\}/g, '\\ \\text{and}')
+    // cramped glued units: kgm^-1, cms^-1, Nm^-1 (dictionary-scoped)
+    .replace(/\\mathit\{k\}\\mathit\{g\}\\mathit\{m\}/g, '\\mathrm{kg\\,m}')
+    .replace(/\\mathrm\{kgm\}/g, '\\mathrm{kg\\,m}')
+    .replace(/\\mathrm\{cms\}/g, '\\mathrm{cm\\,s}')
+    .replace(/\\mathrm\{Nm\}/g, '\\mathrm{N\\,m}')
+    .replace(/\\mathrm\{Wm\}/g, '\\mathrm{W\\,m}')
+    .replace(/\\mathrm\{ms\}(\^\{)/g, '\\mathrm{m\\,s}$1')
+    .replace(/\\mathrm\{Jkg\}/g, '\\mathrm{J\\,kg}')
+    .replace(/\\mathrm\{gmol\}/g, '\\mathrm{g\\,mol}')
   // commands introduced above glued to a following letter are undefined
   // ("\lambdae" from λ_e flattened, "\ellB" from ℓB, "\mut" from μt)
   out = out.replace(
@@ -703,7 +901,30 @@ function normalizeMath(input: string, ctx?: MathContext): string {
 }
 
 /** Split raw text into text / inline math / display math segments */
-export function parseSegments(input: string): Segment[] {
+export function parseSegments(rawInput: string): Segment[] {
+  // NBSP runs force overflow; bare \ce{...} in prose (1,461 occ) only
+  // parses inside math, so wrap it
+  const input = (() => {
+    const src = rawInput.replace(/\u00a0{2,}/g, ' ')
+    let out = ''
+    let inMath = false
+    for (let i = 0; i < src.length; i++) {
+      if (src[i] === '$' && src[i - 1] !== '\\') {
+        inMath = !inMath
+        if (src[i + 1] === '$') { out += '$$'; i++; continue }
+      }
+      if (!inMath && src.startsWith('\\ce{', i)) {
+        const g = readGroup(src, i + 3)
+        if (g && /^[A-Za-z0-9()+\- ]{1,40}$/.test(g.body)) {
+          out += `$\\ce{${g.body}}$`
+          i = g.end - 1
+          continue
+        }
+      }
+      out += src[i]
+    }
+    return out
+  })()
   const segments: Segment[] = []
   // $$...$$ first (display), then $...$ (inline); \$ escapes a literal
   // dollar, including inside math. Inline math may span a single newline
@@ -724,7 +945,10 @@ export function parseSegments(input: string): Segment[] {
       })
       // NTA blank placeholders ("$________ m$") are not math — typesetting
       // them yields subscript garbage. Render as plain text instead.
-      if (/_{3,}/.test(inner)) {
+      if (inner.trim() === '∣' || inner.trim() === '|') {
+        // stripped determinant/magnitude body (444 occ): honest blank
+        segments.push({ kind: 'text', value: '____' })
+      } else if (/_{3,}/.test(inner)) {
         segments.push({ kind: 'text', value: inner })
       } else if (inner.replace(/[{}\s]/g, '') === '') {
         // corpus artifact: "${}$" (399 occurrences) marks a lost inline
@@ -732,7 +956,7 @@ export function parseSegments(input: string): Segment[] {
         // of the invisible empty group KaTeX would produce
         segments.push({ kind: 'text', value: '____' })
       } else {
-        segments.push({ kind, value: inner })
+        segments.push({ kind, value: inner.replace(/=\s*\|\s*$/, '=\\underline{\\hspace{2.5em}}') })
       }
     }
     last = re.lastIndex
@@ -742,7 +966,7 @@ export function parseSegments(input: string): Segment[] {
   // without U+2090-block glyphs; typeset base+script as inline math.
   // Digit subscripts (H₂O) render fine as text and stay untouched.
   const expanded: Segment[] = []
-  const letterScript = /([A-Za-zΔΦΩ])([ₐₑₕᵢⱼₖₗₘₙₒₚᵣₛₜᵤᵥₓ]+)|([A-Za-zΔΦΩ])([ᵃᵇᶜᵈᵉᶠᵍʰⁱʲᵏˡᵐⁿᵒᵖʳˢᵗᵘᵛʷˣʸᶻ]+)/g
+  const letterScript = /([A-Za-z0-9ΔΦΩ])([₀₁₂₃₄₅₆₇₈₉₊₋ₐₑₕᵢⱼₖₗₘₙₒₚᵣₛₜᵤᵥₓ]+)|([A-Za-z0-9ΔΦΩ])([⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ᵃᵇᶜᵈᵉᶠᵍʰⁱʲᵏˡᵐⁿᵒᵖʳˢᵗᵘᵛʷˣʸᶻ]+)/g
   for (const seg of segments) {
     if (seg.kind !== 'text' || !letterScript.test(seg.value)) {
       expanded.push(seg)
@@ -753,7 +977,7 @@ export function parseSegments(input: string): Segment[] {
     let mm: RegExpExecArray | null
     while ((mm = letterScript.exec(seg.value))) {
       if (mm.index > pos) expanded.push({ kind: 'text', value: seg.value.slice(pos, mm.index) })
-      const base = { 'Δ': '\\Delta', 'Φ': '\\Phi', 'Ω': '\\Omega' }[mm[1] || mm[3]] || `\\mathrm{${mm[1] || mm[3]}}`
+      const base = { 'Δ': '\\Delta', 'Φ': '\\Phi', 'Ω': '\\Omega' }[mm[1] || mm[3]] || (/\d/.test(mm[1] || mm[3]) ? (mm[1] || mm[3]) : `\\mathrm{${mm[1] || mm[3]}}`)
       const map = mm[2] ? UNI_SUB : UNI_SUP
       const inner = [...(mm[2] || mm[4])].map(c => map[c]).join('')
       expanded.push({ kind: 'inline', value: `${base}${mm[2] ? '_' : '^'}{${inner}}` })
@@ -778,6 +1002,25 @@ export function parseSegments(input: string): Segment[] {
         prev.value = prev.value
           .replace(/\{\\mathit\{l\}\}_\{\\mathit\{m\}\}/g, '\\Lambda_{\\mathit{m}}')
           .replace(/\{\\mathit\{l\}\}_\{m\}/g, '\\Lambda_{m}')
+      }
+    } else if (
+      prev?.kind === 'text' && seg.kind === 'inline' &&
+      /^\s*[_^]\{[^{}]*\}$/.test(seg.value)
+    ) {
+      // Orphan script segment: prose base + $_{2}$ / $^{-1}$ (17,479
+      // segments). Glue the trailing prose token into the formula so
+      // the script sits on the baseline and cannot wrap away from it:
+      // 10$^{-2}$ -> $10^{-2}$, ms$^{-1}$ -> $\mathrm{ms}^{-1}$,
+      // SnCl$_{2}$ -> $\mathrm{SnCl}_{2}$, R$_{e}$ -> $\mathit{R}_{e}$
+      const tail = prev.value.match(/([A-Za-z]{1,5}|\d+(?:\.\d+)?)$/)
+      if (tail && !/^(?:the|and|for|with|from|value|answer)$/i.test(tail[1])) {
+        const tok = tail[1]
+        prev.value = prev.value.slice(0, prev.value.length - tok.length)
+        const base = /^\d/.test(tok) ? tok
+          : tok.length === 1 ? `\\mathit{${tok}}` : `\\mathrm{${tok}}`
+        merged.push({ kind: 'inline', value: `${base}${seg.value.trim()}` })
+      } else {
+        merged.push({ ...seg })
       }
     } else {
       merged.push({ ...seg })
@@ -828,6 +1071,82 @@ function TextChunk({ value }: { value: string }) {
   )
 }
 
+
+/** Visible-width proxy: strip commands/wrappers, count what remains. */
+function visibleLength(math: string): number {
+  return math
+    .replace(/\\(?:mathit|mathrm|mathbf|text|frac|dfrac|sqrt|left|right)\b/g, '')
+    .replace(/[{}\\]/g, '')
+    .replace(/\s+/g, '').length
+}
+
+/** Split a line into cells on pipes outside $...$ math. */
+function splitCells(line: string): string[] {
+  const cells: string[] = []
+  let cur = ''
+  let inMath = false
+  for (let i = 0; i < line.length; i++) {
+    if (line[i] === '$') inMath = !inMath
+    if (line[i] === '|' && !inMath) { cells.push(cur); cur = '' }
+    else cur += line[i]
+  }
+  cells.push(cur)
+  return cells.map(c => c.trim())
+}
+
+function hasOutsidePipe(line: string): boolean {
+  return splitCells(line).length > 1
+}
+
+/** Match-list / rate-table blocks: >=2 consecutive lines with pipes
+ *  outside math (312 match questions, 417 table-like stems). Returns
+ *  before/rows/after, merging wrapped continuation lines into the
+ *  previous row's last cell. Single-line cell notation stays prose. */
+function splitPipeTable(text: string): { before: string; rows: string[][]; after: string } | null {
+  const lines = text.split('\n')
+  let start = -1
+  let end = -1
+  for (let i = 0; i < lines.length; i++) {
+    if (hasOutsidePipe(lines[i])) {
+      if (start < 0) start = i
+      end = i
+    } else if (start >= 0 && end - start >= 1) {
+      break
+    } else if (start >= 0 && lines[i].trim() !== '') {
+      start = -1; end = -1
+    }
+  }
+  if (start < 0 || end - start < 1) return null
+  const rows: string[][] = []
+  for (const line of lines.slice(start, end + 1)) {
+    if (!hasOutsidePipe(line)) {
+      if (rows.length && line.trim()) {
+        const last = rows[rows.length - 1]
+        last[last.length - 1] = `${last[last.length - 1]} ${line.trim()}`.trim()
+      }
+      continue
+    }
+    let cells = splitCells(line)
+    while (cells.length && cells[0] === '') cells.shift()
+    while (cells.length && cells[cells.length - 1] === '') cells.pop()
+    if (!cells.length) continue
+    const startsRow = /^\(?[a-dA-D]\)/.test(cells[0]) || /^\(i{1,3}v?\)/.test(cells[0]) ||
+      /list|column/i.test(cells.join(' '))
+    if (!startsRow && rows.length && cells.length < Math.max(...rows.map(r => r.length))) {
+      const last = rows[rows.length - 1]
+      last[last.length - 1] = `${last[last.length - 1]} ${cells.join(' ')}`.trim()
+      continue
+    }
+    rows.push(cells)
+  }
+  if (rows.length < 2) return null
+  return {
+    before: lines.slice(0, start).join('\n'),
+    rows,
+    after: lines.slice(end + 1).join('\n'),
+  }
+}
+
 export function MathText({
   text,
   className,
@@ -835,7 +1154,29 @@ export function MathText({
   text: string
   className?: string
 }) {
-  const segments = useMemo(() => parseSegments(text), [text])
+  const table = useMemo(() => splitPipeTable(text), [text])
+  const segments = useMemo(() => (table ? [] : parseSegments(text)), [text, table])
+  if (table) {
+    const cols = Math.max(...table.rows.map(r => r.length))
+    return (
+      <span className={cn('math-text block', className)}>
+        {table.before.trim() && <MathText text={table.before} />}
+        <span
+          className="my-2 grid gap-x-3 gap-y-1.5 overflow-x-auto rounded-lg border border-white/10 p-2"
+          style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, auto))` }}
+        >
+          {table.rows.map((row, ri) =>
+            Array.from({ length: cols }, (_, ci) => (
+              <span key={`${ri}-${ci}`} className="min-w-0">
+                {row[ci] ? <MathText text={row[ci]} /> : null}
+              </span>
+            )),
+          )}
+        </span>
+        {table.after.trim() && <MathText text={table.after} />}
+      </span>
+    )
+  }
   return (
     // .math-text sets overflow-wrap:anywhere for prose; inherited into
     // KaTeX's inline spans it lets a formula break mid-token, dropping
@@ -844,7 +1185,7 @@ export function MathText({
     <span
       className={cn(
         'math-text block',
-        '[&_.katex]:[overflow-wrap:normal] [&_.katex]:[word-break:normal] [&_.katex]:whitespace-nowrap',
+        '[&_.katex]:[overflow-wrap:normal] [&_.katex]:[word-break:normal]',
         '[&_.katex_*]:[overflow-wrap:normal] [&_.katex_*]:[word-break:normal]',
         className,
       )}
@@ -853,7 +1194,10 @@ export function MathText({
         if (s.kind === 'text') return <TextChunk key={i} value={s.value} />
         if (s.kind === 'inline')
           return (
-            <span key={i} className="inline-block max-w-full align-middle overflow-x-auto overflow-y-hidden whitespace-nowrap katex-inline-scroll">
+            <span key={i} className={cn(
+              'katex-inline-scroll',
+              visibleLength(s.value) > 70 ? 'math-xlong' : visibleLength(s.value) > 38 ? 'math-long' : 'whitespace-nowrap',
+            )}>
               <InlineMath
                 math={s.value}
                 renderError={(err) => <code title={err?.message ?? 'math error'}>${s.value}$</code>}
@@ -861,7 +1205,7 @@ export function MathText({
             </span>
           )
         return (
-          <span key={i} className="block max-w-full overflow-x-auto overflow-y-hidden whitespace-nowrap">
+          <span key={i} className={cn('block max-w-full', visibleLength(s.value) > 38 && 'math-long')}>
             <BlockMath
               math={s.value}
               renderError={(err) => <code title={err?.message ?? 'math error'}>$${s.value}$$</code>}

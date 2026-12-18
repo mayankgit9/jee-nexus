@@ -75,11 +75,9 @@ export function MakimaPracticeView({ loggedIn, onRequireAuth }: Props) {
   const nextQuestion = useCallback(async (subjectOverride?: SubjectKey) => {
     const drawSubject = subjectOverride ?? subject
     setLoading(true)
-    setHint(null)
-    setSelected([])
-    setResult(null)
-    setSolutionStep(0)
-    setNumerical('')
+    // Do NOT clear result/selected yet: phase stays 'verdict' during the
+    // draw and a null result rendered as red WRONG. Clear atomically
+    // with the new question below; on fetch failure verdict stays intact.
     try {
       const r = await api<{ questions: PublicQuestion[] }>('/api/questions/random', {
         subject: drawSubject, count: 1, excludeQuestionIds: [...served.current].slice(-400), includeAttempted: false,
@@ -93,6 +91,11 @@ export function MakimaPracticeView({ loggedIn, onRequireAuth }: Props) {
         toast({ title: 'Pool exhausted', description: 'Every question in this subject has been served — switch subject or end the session.' })
         return
       }
+      setHint(null)
+      setSelected([])
+      setResult(null)
+      setSolutionStep(0)
+      setNumerical('')
       served.current.add(q.id)
       setSessionSubjects((prev) => new Set(prev).add(drawSubject))
       setAskedIds((a) => [...a, q.id])
@@ -430,11 +433,11 @@ export function MakimaPracticeView({ loggedIn, onRequireAuth }: Props) {
               )}
 
               </div>
-              {phase === 'verdict' && (
+              {phase === 'verdict' && result && (
                 <motion.div initial={{ scale: 0.9 }} animate={{ scale: 1 }} className={cn('mt-2.5 flex min-w-0 items-baseline justify-center gap-2 rounded-xl border px-3 py-2 text-center',
                   result?.isCorrect === true ? 'border-emerald-400/50 bg-emerald-500/15' : 'border-rose-400/50 bg-rose-500/15')}>
                   <p className={cn('shrink-0 text-base font-bold', result?.isCorrect === true ? 'text-emerald-300' : 'text-rose-300')}>
-                    {result?.isCorrect === true ? 'CORRECT' : 'WRONG'}
+                    {result.isCorrect === true ? 'CORRECT' : result.isCorrect === false ? 'WRONG' : 'REVEALED'}
                   </p>
                   <p className="min-w-0 truncate text-xs text-white/60">
                     {result?.isCorrect === true
@@ -478,7 +481,7 @@ export function MakimaPracticeView({ loggedIn, onRequireAuth }: Props) {
                   </Button>
                 </div>
               )}
-              {phase === 'verdict' && (
+              {phase === 'verdict' && result && (
                 <div className="mt-3 flex min-w-0 gap-2">
                   {!loggedIn && !result?.solution ? (
                     <Button className="h-auto min-h-9 min-w-0 flex-1 whitespace-normal leading-tight" onClick={onRequireAuth}>

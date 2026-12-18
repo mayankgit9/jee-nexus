@@ -284,14 +284,50 @@
    instead of overflowing their card; inline formulas that are genuinely
    wider than the card scroll horizontally instead of pushing the layout. */
 .math-text {
-  overflow-wrap: anywhere;
-  word-break: break-word;
+  overflow-wrap: break-word;
+  word-break: normal;
   max-width: 100%;
   min-width: 0;
 }
+.math-text .katex,
+.math-text .katex * {
+  overflow-wrap: normal;
+  word-break: normal;
+}
+.math-text .katex {
+  white-space: nowrap;
+}
+/* Long formulas wrap between KaTeX .base blocks only (exponents stay
+   glued inside a base) instead of scrolling/clipping at the panel edge */
+.math-text .math-long .katex {
+  white-space: normal;
+  font-size: 0.94em;
+}
+.math-text .math-xlong .katex {
+  white-space: normal;
+  font-size: 0.88em;
+}
+.math-text .math-long .katex .base,
+.math-text .math-xlong .katex .base {
+  white-space: nowrap;
+}
+.math-text .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0.15rem 0.4rem;
+}
 .math-text .katex-display > .katex {
-  display: inline-block;
-  max-width: 100%;
+  display: block;
+  width: max-content;
+  min-width: 100%;
+  max-width: none;
+  text-align: center;
+  white-space: nowrap;
+}
+.math-text .math-long .katex-display > .katex {
+  white-space: normal;
+  width: auto;
+  min-width: 0;
 }
 /* inline formula wrapper — scrolls only when the formula truly overflows */
 .katex-inline-scroll {
@@ -607,7 +643,9 @@ body::before {
   z-index: 30;
   display: none;
 }
-@media (min-width: 1024px) { .companion-dock { display: block; } }
+/* flex column + items-end keeps the avatar pinned to the corner when the
+   wider speech bubble opens (block layout shifted it left by bubble width) */
+@media (min-width: 1024px) { .companion-dock { display: flex; flex-direction: column; align-items: flex-end; } }
 .companion-dock-bubble {
   animation: companion-bob 5.2s ease-in-out infinite;
 }
