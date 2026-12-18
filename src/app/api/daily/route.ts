@@ -2,7 +2,10 @@ import { NextRequest } from 'next/server'
 import { dbClient } from '@/lib/db'
 import { clientIp, getSessionUser, jsonError, rateLimit } from '@/lib/auth'
 import { toPublicQuestion, toPublicSolution } from '@/lib/questions'
-import { getDailyQuestionId, istDateKey, istDayWindow } from '@/lib/daily'
+import {
+  getDailyQuestionId, getDailyQuestionIds, isValidDateKey, istDateKey, istDayWindow,
+  pointsForResult, recentIstDateKeys,
+} from '@/lib/daily'
 
 /**
  * Daily Challenge (Part I, personalized — 0019).
@@ -22,13 +25,42 @@ export async function GET(req: NextRequest) {
   try {
     await rateLimit(`daily:${clientIp(req)}`, 60, 60_000)
     const prisma = dbClient()
-    const date = istDateKey()
+    const today = istDateKey()
     const user = await getSessionUser()
+    const sp = req.nextUrl.searchParams
+
+    // ---- QOTD archive: GET /api/daily?archive=7 -> last N IST days ----
+    // Archive always shows the COMMUNITY pick for each day: a signed-in
+    // student's personalized pick depends on their data at the time and is
+    // not reproducible after the fact, so past days are labelled community.
+    if (sp.has('archive')) {
+      const raw = Number(sp.get('archive'))
+      const days = Number.isInteger(raw) && raw >= 1 && raw <= 30 ? raw : 7
+      return Response.json({ archive: await buildArchive(user?.id ?? null, recentIstDateKeys(days)) })
+    }
+
+    // ---- optional ?date=YYYY-MM-DD (today or a past day, max 30 back) ----
+    const dateParam = sp.get('date')
+    let date = today
+    if (dateParam) {
+      if (!isValidDateKey(dateParam)) {
+        return Response.json({ error: 'Invalid date — expected YYYY-MM-DD' }, { status: 400 })
+      }
+      if (dateParam > today) {
+        return Response.json({ error: 'That daily challenge has not happened yet' }, { status: 400 })
+      }
+      if (dateParam < recentIstDateKeys(31)[0]) {
+        return Response.json({ error: 'Daily archive only goes back 30 days' }, { status: 400 })
+      }
+      date = dateParam
+    }
+    const isToday = date === today
 
     let qid: string | null = null
     let personalized = false
 
-    if (user) {
+    // Personalization is a today-only feature (see archive note above).
+    if (user && isToday) {
       qid = await getPersonalizedDailyId(user.id, date)
       personalized = Boolean(qid)
     }
@@ -88,15 +120,22 @@ export async function GET(req: NextRequest) {
           submittedAt: a.createdAt.toISOString(),
         }
       }
-      personal = await buildPersonalContext(user.id, question.chapter.key, question.subject.key)
+      if (isToday) personal = await buildPersonalContext(user.id, question.chapter.key, question.subject.key)
     }
 
     const payload: Record<string, unknown> = {
       date,
+      isToday,
       question: toPublicQuestion(question),
       attemptedCount,
       answered,
       personalized,
+      // points on offer / already earned for this day's challenge
+      points: {
+        correct: pointsForResult(true),
+        incorrect: pointsForResult(false),
+        earned: answered ? pointsForResult(answered.isCorrect) : null,
+      },
     }
     // The solution ships ONLY to users who already completed today's challenge
     if (answered && question.solution) payload.solution = toPublicSolution(question.solution)
@@ -105,6 +144,68 @@ export async function GET(req: NextRequest) {
   } catch (err) {
     return jsonError(err)
   }
+}
+
+// ---------- QOTD archive ----------
+
+async function buildArchive(userId: string | null, dateKeys: string[]) {
+  const prisma = dbClient()
+  const today = istDateKey()
+  const qids = await getDailyQuestionIds(dateKeys)
+  const present = qids.filter((id): id is string => Boolean(id))
+
+  const [questions, attemptCounts, myAttempts] = await Promise.all([
+    prisma.question.findMany({
+      where: { id: { in: present } },
+      include: { subject: true, chapter: true, options: true, images: { where: { hidden: false } } },
+    }),
+    // attempts per archive question inside that question's IST day window
+    Promise.all(
+      dateKeys.map((d, i) => {
+        const qid = qids[i]
+        if (!qid) return Promise.resolve(0)
+        const w = istDayWindow(d)
+        return prisma.attempt.count({
+          where: { questionId: qid, createdAt: { gte: w.start, lt: w.end } },
+        })
+      })
+    ),
+    userId
+      ? prisma.attempt.findMany({
+          where: {
+            userId,
+            questionId: { in: present },
+            createdAt: { gte: istDayWindow(dateKeys[0]).start },
+          },
+          orderBy: { createdAt: 'desc' },
+          select: { questionId: true, isCorrect: true, createdAt: true },
+        })
+      : Promise.resolve([] as { questionId: string; isCorrect: boolean | null; createdAt: Date }[]),
+  ])
+
+  const byId = new Map(questions.map((q) => [q.id, q]))
+  // latest attempt per (question, IST day) — a question can repeat across days
+  const mine = new Map<string, boolean | null>()
+  for (const a of myAttempts) {
+    const key = `${a.questionId}:${istDay(a.createdAt)}`
+    if (!mine.has(key)) mine.set(key, a.isCorrect)
+  }
+
+  return dateKeys.map((date, i) => {
+    const qid = qids[i]
+    const q = qid ? byId.get(qid) : undefined
+    const answeredKey = qid ? `${qid}:${date}` : ''
+    const hasAnswered = mine.has(answeredKey)
+    return {
+      date,
+      isToday: date === today,
+      question: q && q.verificationStatus !== 'rejected' ? toPublicQuestion(q) : null,
+      attemptedCount: attemptCounts[i],
+      answered: hasAnswered
+        ? { isCorrect: mine.get(answeredKey) ?? null, pointsEarned: pointsForResult(mine.get(answeredKey) ?? null) }
+        : null,
+    }
+  })
 }
 
 // ---------- personalization (server-side only, deterministic per user+day) ----------

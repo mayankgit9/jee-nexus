@@ -25,10 +25,39 @@ interface TaxonomySubject {
 
 interface DailyPayload {
   date: string
+  isToday?: boolean
   question: PublicQuestion | null
   attemptedCount: number
   answered: { isCorrect: boolean | null; selectedOptions?: number[]; numericalValue?: string; submittedAt: string } | null
   solution?: QuestionSolution | null
+  points?: { correct: number; incorrect: number; earned: number | null }
+}
+
+/** IST date key (YYYY-MM-DD) — matches the server's daily-challenge day. */
+const istTodayKey = () => new Date(Date.now() + 5.5 * 3600 * 1000).toISOString().slice(0, 10)
+
+// Local (this-device) progress so guests get a daily goal + QOTD history too.
+// HomeView reads the same keys — keep them in sync.
+const LOCAL_ACTIVITY_KEY = 'jee-nexus:local-activity:v1' // { 'YYYY-MM-DD': count }
+const QOTD_LOCAL_KEY = 'jee-nexus:qotd-local:v1' // { 'YYYY-MM-DD': boolean | null }
+function bumpLocalActivity() {
+  try {
+    const raw = window.localStorage.getItem(LOCAL_ACTIVITY_KEY)
+    const map = raw ? (JSON.parse(raw) as Record<string, number>) : {}
+    const today = istTodayKey()
+    map[today] = (map[today] ?? 0) + 1
+    // keep only the last 31 days
+    for (const k of Object.keys(map)) if (k < new Date(Date.now() - 31 * 86400 * 1000).toISOString().slice(0, 10)) delete map[k]
+    window.localStorage.setItem(LOCAL_ACTIVITY_KEY, JSON.stringify(map))
+  } catch { /* storage unavailable — goal just won't tick up locally */ }
+}
+function recordLocalQotd(date: string, isCorrect: boolean | null) {
+  try {
+    const raw = window.localStorage.getItem(QOTD_LOCAL_KEY)
+    const map = raw ? (JSON.parse(raw) as Record<string, boolean | null>) : {}
+    map[date] = isCorrect
+    window.localStorage.setItem(QOTD_LOCAL_KEY, JSON.stringify(map))
+  } catch { /* ignore */ }
 }
 
 /** Questions fetched per background batch — sessions themselves are unlimited. */
@@ -76,14 +105,18 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
   const [chapters, setChapters] = useState<string[]>(initialChapters ?? [])
 
   // ---------- daily challenge mode ----------
-  const isDaily = dailyParam === '1'
+  // daily=1 -> today; daily=YYYY-MM-DD -> that day from the QOTD archive
+  const isDaily = Boolean(dailyParam)
+  const dailyDateParam =
+    dailyParam && /^\d{4}-\d{2}-\d{2}$/.test(dailyParam) ? dailyParam : null
+  const dailyUrl = dailyDateParam ? `/api/daily?date=${dailyDateParam}` : '/api/daily'
   const [daily, setDaily] = useState<DailyPayload | null>(null)
   const [dailyError, setDailyError] = useState(false)
   const dailyInit = useRef(false)
   useEffect(() => {
     if (!isDaily || dailyInit.current) return
     dailyInit.current = true
-    api<DailyPayload>('/api/daily')
+    api<DailyPayload>(dailyUrl)
       .then((d) => {
         setDaily(d)
         // not answered yet → jump straight into the question; answered → review card below
@@ -95,7 +128,7 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
         }
       })
       .catch(() => setDailyError(true))
-  }, [isDaily])
+  }, [isDaily, dailyUrl])
   const dailyInitialResult = useMemo<SubmittedResult | null>(
     () => (daily?.answered ? { isCorrect: daily.answered.isCorrect, solution: daily.solution ?? null } : null),
     [daily]
@@ -228,6 +261,9 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
 
   const recordResult = (result: SubmittedResult, time: number) => {
     setResults((r) => [...r, { result, time }])
+    // local daily-goal tick (guests included) + QOTD history for the archive
+    if (result.isCorrect !== null) bumpLocalActivity()
+    if (isDaily && daily) recordLocalQotd(daily.date, result.isCorrect)
   }
 
   // ---------- unlimited session flow ----------
@@ -278,14 +314,17 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
             ) : (
               <CalendarCheck className="mx-auto h-10 w-10 text-primary" />
             )}
-            <CardTitle className="text-2xl">Daily challenge complete</CardTitle>
+            <CardTitle className="text-2xl">
+              {daily.isToday === false ? 'Past daily challenge' : 'Daily challenge complete'}
+            </CardTitle>
             <p className="text-sm text-muted-foreground">
               {formatDailyDate(daily.date)} · {daily.attemptedCount.toLocaleString('en-IN')}{' '}
-              {daily.attemptedCount === 1 ? 'aspirant' : 'aspirants'} played today
+              {daily.attemptedCount === 1 ? 'aspirant' : 'aspirants'} played{' '}
+              {daily.isToday === false ? 'that day' : 'today'}
             </p>
           </CardHeader>
           <CardContent>
-            <div className="flex justify-center">
+            <div className="flex flex-wrap justify-center gap-2">
               <Badge
                 variant="outline"
                 className={cn(
@@ -297,6 +336,11 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
               >
                 {answered.isCorrect === true ? 'Correct answer' : answered.isCorrect === false ? 'Wrong answer' : 'Revealed without answering'}
               </Badge>
+              {daily.points?.earned != null && daily.points.earned > 0 && (
+                <Badge variant="outline" className="border-amber-500/40 bg-amber-500/10 px-3 py-1 text-xs font-semibold text-amber-700 dark:text-amber-300">
+                  +{daily.points.earned} points
+                </Badge>
+              )}
             </div>
             <QuestionCard
               question={daily.question}
@@ -346,7 +390,7 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
           onClick={() => {
             setDailyError(false)
             dailyInit.current = false
-            api<DailyPayload>('/api/daily')
+            api<DailyPayload>(dailyUrl)
               .then((d) => {
                 setDaily(d)
                 if (!d.answered && d.question) {
@@ -494,6 +538,10 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
             <p className="mt-4 flex items-center justify-center gap-1.5 text-sm text-muted-foreground">
               <Clock className="h-4 w-4" /> Total time: {Math.floor(totalTime / 60)}m {totalTime % 60}s
               {answered > 0 && <> · avg {Math.round(totalTime / answered)}s per question</>}
+            </p>
+            <p className="mt-1.5 text-center text-sm font-semibold text-primary">
+              +{correct * 12 + wrong * 3} points
+              <span className="ml-1.5 text-xs font-normal text-muted-foreground">(12 per correct · 3 per attempt)</span>
             </p>
             <div className="mt-6 flex flex-wrap justify-center gap-3">
               {isDaily ? (

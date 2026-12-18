@@ -8,7 +8,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import {
   Home, Dice5, Library, BarChart3, BookMarked, User, LogIn, LogOut, Moon, Sun, Menu, X,
   ClipboardList, ShieldCheck, MessageSquare, MoreHorizontal, Search, Trophy, ChevronDown,
-  RefreshCw, NotebookPen, Sigma, CalendarCheck, ChevronsLeft, ChevronsRight, MonitorPlay,
+  RefreshCw, NotebookPen, Sigma, CalendarCheck, ChevronsLeft, ChevronsRight, MonitorPlay, Settings,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import {
@@ -35,6 +35,8 @@ import { RevisionView } from '@/components/views/RevisionView'
 import { FormulasView } from '@/components/views/FormulasView'
 import { StudyView } from '@/components/views/StudyView'
 import { CommandPalette } from '@/components/CommandPalette'
+import { GeminiAssistant } from '@/components/ai/GeminiAssistant'
+import { setAiPage } from '@/lib/aiContext'
 import { LevelUpCeremony, useLevelWatch, XPMeter } from '@/components/nexus/Progress'
 import type { SessionUser, SubjectKey } from '@/lib/types'
 import { useHashRoute, useApi, navigate, api } from '@/lib/client'
@@ -203,6 +205,21 @@ export default function App() {
   useEffect(() => {
     setMobileNav(false)
   }, [route.view])
+
+  // Gemini assistant: publish the current page as context (question
+  // surfaces publish the question itself; a page change clears it).
+  useEffect(() => {
+    const label =
+      route.view === 'practice' && route.params.daily
+        ? 'Daily challenge'
+        : route.view === 'settings' || route.view === 'profile'
+          ? 'Settings'
+          : route.view === 'login'
+            ? 'Sign in'
+            : ALL_NAV.find((n) => n.view === route.view)?.label ??
+              (route.view === 'admin' ? 'Admin' : 'JEE NEXUS')
+    setAiPage(route.view, label)
+  }, [route.view, route.params.daily])
 
   // Global chat-unread badge + notification toasts: poll /api/chat/unread
   // every 15s while signed in (skips hidden tabs; resets on logout). The
@@ -450,7 +467,7 @@ export default function App() {
             {/* desktop: breadcrumb-lite page label (view name) */}
             <div className="hidden min-w-0 items-center gap-2 lg:flex">
               <span className="truncate text-sm font-medium text-muted-foreground">
-                {ALL_NAV.find((n) => n.view === view)?.label ?? (view === 'admin' ? 'Admin' : view === 'login' || view === 'profile' ? 'Account' : 'JEE NEXUS')}
+                {ALL_NAV.find((n) => n.view === view)?.label ?? (view === 'admin' ? 'Admin' : view === 'settings' ? 'Settings' : view === 'login' || view === 'profile' ? 'Account' : 'JEE NEXUS')}
               </span>
             </div>
 
@@ -500,6 +517,9 @@ export default function App() {
                       <DropdownMenuSeparator />
                       <DropdownMenuItem onClick={() => navigate('/profile')}>
                         <User className="h-4 w-4" /> Profile &amp; stats
+                      </DropdownMenuItem>
+                      <DropdownMenuItem onClick={() => navigate('/settings')}>
+                        <Settings className="h-4 w-4" /> Settings
                       </DropdownMenuItem>
                       <DropdownMenuItem onClick={() => navigate('/bookmarks')}>
                         <BookMarked className="h-4 w-4" /> Bookmarks
@@ -639,12 +659,12 @@ export default function App() {
                 {view === 'revision' && <RevisionView />}
                 {view === 'formulas' && <FormulasView taxonomy={taxonomy} />}
                 {view === 'study' && <StudyView />}
-                {(view === 'login' || view === 'profile') && <ProfileView user={user} onUserChange={setUser} />}
+                {(view === 'login' || view === 'profile' || view === 'settings') && <ProfileView user={user} onUserChange={setUser} />}
                 {view === 'mock' && <MockView loggedIn={!!user} onRequireAuth={() => navigate('/login')} />}
                 {view === 'community' && <CommunityView user={user} loggedIn={!!user} onRequireAuth={() => navigate('/login')} />}
                 {view === 'leaderboard' && <LeaderboardView user={user} onRequireAuth={() => navigate('/login')} />}
                 {view === 'admin' && <AdminView isAdmin={user?.role === 'admin'} />}
-                {view !== 'home' && view !== 'practice' && view !== 'pyq' && view !== 'pyq-practice' && view !== 'mock' && view !== 'performance' && view !== 'bookmarks' && view !== 'login' && view !== 'profile' && view !== 'admin' && view !== 'community' && view !== 'leaderboard' && view !== 'notebook' && view !== 'revision' && view !== 'formulas' && view !== 'study' && (
+                {view !== 'home' && view !== 'practice' && view !== 'pyq' && view !== 'pyq-practice' && view !== 'mock' && view !== 'performance' && view !== 'bookmarks' && view !== 'login' && view !== 'profile' && view !== 'settings' && view !== 'admin' && view !== 'community' && view !== 'leaderboard' && view !== 'notebook' && view !== 'revision' && view !== 'formulas' && view !== 'study' && (
                   <div className="mx-auto max-w-lg rounded-2xl border border-dashed border-border bg-card p-10 text-center shadow-sm">
                     <h2 className="text-lg font-semibold">Page not found</h2>
                     <Button variant="outline" className="mt-4" onClick={() => navigate('/home')}>Go home</Button>
@@ -683,6 +703,9 @@ export default function App() {
           </div>
         </footer>
       </div>
+
+      {/* Gemini AI assistant — floating, context-aware, off during tests */}
+      <GeminiAssistant />
 
       {/* command palette (Ctrl/Cmd+K) */}
       <CommandPalette

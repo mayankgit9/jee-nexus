@@ -39,8 +39,17 @@ interface YearBreakdown {
   year: number
   subjects: { key: string; name: string; chapters: { key: string; name: string; unit: string | null; questionCount: number; attempted: number; accuracy: number | null }[] }[]
 }
+type AttemptStatus = 'correct' | 'incorrect' | 'unattempted'
+type ListedQuestion = PublicQuestion & { attemptStatus?: AttemptStatus | null }
 interface QuestionList {
-  total: number; page: number; pageCount: number; questions: PublicQuestion[]
+  total: number; page: number; pageCount: number; questions: ListedQuestion[]
+  statusCounts?: { correct: number; incorrect: number; unattempted: number }
+}
+
+const STATUS_META: Record<AttemptStatus, { label: string; className: string }> = {
+  correct: { label: '✓ correct', className: 'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300' },
+  incorrect: { label: '✗ incorrect', className: 'border-rose-500/30 bg-rose-500/10 text-rose-700 dark:text-rose-300' },
+  unattempted: { label: 'unattempted', className: 'text-muted-foreground' },
 }
 
 export function PyqView({ yearParam, subjectParam, chapterParam, loggedIn, onRequireAuth }: {
@@ -64,6 +73,10 @@ export function PyqView({ yearParam, subjectParam, chapterParam, loggedIn, onReq
   // list filters (server-side: the API supports shift / type / chapter)
   const [shiftFilter, setShiftFilter] = useState('all')
   const [typeFilter, setTypeFilter] = useState('all')
+  const [difficultyFilter, setDifficultyFilter] = useState('all')
+  // correct / incorrect / unattempted by latest graded result (signed-in only;
+  // the API 401s guests, so the select is disabled with a hint for them)
+  const [statusFilter, setStatusFilter] = useState('all')
   // 2026-12-15 bug-hunt fix: a deep-link ?chapter= param used to be baked into
   // listKey alongside the dropdown value — the server reads only the FIRST
   // ?chapter=, so with a deep link active the chapter dropdown was dead.
@@ -75,6 +88,8 @@ export function PyqView({ yearParam, subjectParam, chapterParam, loggedIn, onReq
     ? `/api/pyq?year=${year}&subject=${subjectParam}` +
       `${shiftFilter !== 'all' ? `&shift=${shiftFilter}` : ''}` +
       `${typeFilter !== 'all' ? `&type=${typeFilter}` : ''}` +
+      `${difficultyFilter !== 'all' ? `&difficulty=${difficultyFilter}` : ''}` +
+      `${statusFilter !== 'all' && loggedIn ? `&status=${statusFilter}` : ''}` +
       `${chapterFilter !== 'all' ? `&chapter=${encodeURIComponent(chapterFilter)}` : ''}`
     : null
   const list = useApi<QuestionList>(listKey ? `${listKey}&page=${page}` : null, [page])
@@ -373,6 +388,36 @@ export function PyqView({ yearParam, subjectParam, chapterParam, loggedIn, onReq
             <SelectItem value="numerical">Numerical</SelectItem>
           </SelectContent>
         </Select>
+        <Select value={difficultyFilter} onValueChange={(v) => { setDifficultyFilter(v); setPage(1) }}>
+          <SelectTrigger className="h-9 w-[150px] text-xs" aria-label="Difficulty filter"><SelectValue placeholder="Difficulty" /></SelectTrigger>
+          <SelectContent>
+            <SelectItem value="all">All difficulties</SelectItem>
+            <SelectItem value="easy">Easy</SelectItem>
+            <SelectItem value="medium">Medium</SelectItem>
+            <SelectItem value="hard">Hard</SelectItem>
+          </SelectContent>
+        </Select>
+        <Select value={statusFilter} onValueChange={(v) => { setStatusFilter(v); setPage(1) }} disabled={!loggedIn}>
+          <SelectTrigger
+            className="h-9 w-[190px] text-xs"
+            aria-label="Attempt status filter"
+            title={loggedIn ? 'Filter by your latest result' : 'Sign in to filter by correct / incorrect / unattempted'}
+          >
+            <SelectValue placeholder="Attempt status" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="all">All questions</SelectItem>
+            <SelectItem value="correct">
+              ✓ Correct{list.data?.statusCounts ? ` (${list.data.statusCounts.correct})` : ''}
+            </SelectItem>
+            <SelectItem value="incorrect">
+              ✗ Incorrect{list.data?.statusCounts ? ` (${list.data.statusCounts.incorrect})` : ''}
+            </SelectItem>
+            <SelectItem value="unattempted">
+              Unattempted{list.data?.statusCounts ? ` (${list.data.statusCounts.unattempted})` : ''}
+            </SelectItem>
+          </SelectContent>
+        </Select>
         <Select value={chapterFilter} onValueChange={(v) => { setChapterFilter(v); setPage(1) }}>
           <SelectTrigger className="h-9 w-[220px] text-xs"><SelectValue placeholder="Chapter" /></SelectTrigger>
           <SelectContent className="max-h-72">
@@ -384,17 +429,27 @@ export function PyqView({ yearParam, subjectParam, chapterParam, loggedIn, onReq
               ))}
           </SelectContent>
         </Select>
-        {(shiftFilter !== 'all' || typeFilter !== 'all' || chapterFilter !== 'all') && (
+        {(shiftFilter !== 'all' || typeFilter !== 'all' || chapterFilter !== 'all' || difficultyFilter !== 'all' || statusFilter !== 'all') && (
           <Button
             variant="ghost"
             size="sm"
             className="h-9 text-xs"
-            onClick={() => { setShiftFilter('all'); setTypeFilter('all'); setChapterFilter('all'); setPage(1) }}
+            onClick={() => { setShiftFilter('all'); setTypeFilter('all'); setChapterFilter('all'); setDifficultyFilter('all'); setStatusFilter('all'); setPage(1) }}
           >
             <X className="mr-1 h-3.5 w-3.5" /> Clear
           </Button>
         )}
       </div>
+      {!loggedIn && (
+        <p className="mt-2 text-xs text-muted-foreground">
+          Sign in to filter this list by correct / incorrect / unattempted and see your result on each question.
+        </p>
+      )}
+      {loggedIn && statusFilter !== 'all' && (
+        <p className="mt-2 text-xs text-muted-foreground">
+          Showing questions whose latest graded result (practice or mock) is {statusFilter}.
+        </p>
+      )}
 
       {list.loading && <div className="mt-6 space-y-3"><Skeleton className="h-28" /><Skeleton className="h-28" /></div>}
       {list.error && (
@@ -407,7 +462,11 @@ export function PyqView({ yearParam, subjectParam, chapterParam, loggedIn, onReq
       )}
       {list.data && list.data.questions.length === 0 && (
         <div className="mt-8 rounded-xl border border-dashed border-border p-10 text-center text-sm text-muted-foreground">
-          No questions match this filter yet. This library grows as verified questions are imported.
+          {statusFilter === 'incorrect'
+            ? 'No incorrect questions here — nice. Try the unattempted filter for fresh ones.'
+            : statusFilter === 'correct'
+              ? 'Nothing marked correct under these filters yet — attempt a few first.'
+              : 'No questions match this filter yet. This library grows as verified questions are imported.'}
         </div>
       )}
       {list.data && list.data.questions.length > 0 && (
@@ -428,9 +487,14 @@ export function PyqView({ yearParam, subjectParam, chapterParam, loggedIn, onReq
                 <div className="mt-2 line-clamp-3 pb-0.5 text-sm leading-relaxed opacity-90 [&_.katex]:text-[0.95em]">
                   <MathText text={previewText(q.text)} />
                 </div>
-                <div className="mt-2 flex items-center gap-1.5">
+                <div className="mt-2 flex flex-wrap items-center gap-1.5">
                   <Badge variant="outline" className="text-[11px]">{q.type.replace('_', ' ')}</Badge>
                   <Badge variant="outline" className="text-[11px] capitalize">{q.difficulty}</Badge>
+                  {q.attemptStatus && (
+                    <Badge variant="outline" className={cn('text-[11px]', STATUS_META[q.attemptStatus].className)}>
+                      {STATUS_META[q.attemptStatus].label}
+                    </Badge>
+                  )}
                   {q.bookmarked && <Badge variant="outline" className="text-[11px] text-primary">bookmarked</Badge>}
                 </div>
               </button>

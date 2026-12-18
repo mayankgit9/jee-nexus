@@ -1,5 +1,6 @@
 import { dbClient } from '@/lib/db'
 import { jsonError } from '@/lib/auth'
+import { assessPaper } from '@/lib/exam'
 
 /**
  * GET /api/exam/pyq-papers — catalog of original JEE Main papers available as
@@ -50,9 +51,15 @@ export async function GET() {
     }
 
     return Response.json({
-      papers: [...papers.values()].sort(
-        (a, b) => (b.year - a.year) || a.date.localeCompare(b.date) || a.shift.localeCompare(b.shift)
-      ),
+      papers: [...papers.values()]
+        .sort((a, b) => (b.year - a.year) || a.date.localeCompare(b.date) || a.shift.localeCompare(b.shift))
+        .map((p) => {
+          // Honest paper-shape assessment: incomplete (<70 / below the
+          // year's real total), inflated (>90 / above it — duplicate
+          // leakage, seen in some 2021 shifts), optional-numerical rule.
+          const assessment = assessPaper(p.year, p.total, p.subjects)
+          return { ...p, ...assessment }
+        }),
     })
   } catch (err) {
     return jsonError(err)

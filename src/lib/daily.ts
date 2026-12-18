@@ -39,16 +39,57 @@ function fnv1a(s: string): number {
 
 /** The question id chosen for today (null when the bank is empty) */
 export async function getDailyQuestionId(dateKey: string = istDateKey()): Promise<string | null> {
+  const [id] = await getDailyQuestionIds([dateKey])
+  return id ?? null
+}
+
+/**
+ * Community picks for several IST days at once (QOTD archive). One count
+ * query total, then one indexed skip/take per day in parallel — the pick
+ * for each day is identical to getDailyQuestionId(day).
+ */
+export async function getDailyQuestionIds(dateKeys: string[]): Promise<(string | null)[]> {
   const prisma = dbClient()
   const total = await prisma.question.count({ where: ELIGIBLE_WHERE })
-  if (total === 0) return null
-  const idx = fnv1a(`jee-nexus-daily:${dateKey}`) % total
-  const rows = await prisma.question.findMany({
-    where: ELIGIBLE_WHERE,
-    select: { id: true },
-    orderBy: { id: 'asc' },
-    skip: idx,
-    take: 1,
-  })
-  return rows[0]?.id ?? null
+  if (total === 0) return dateKeys.map(() => null)
+  return Promise.all(
+    dateKeys.map(async (dateKey) => {
+      const idx = fnv1a(`jee-nexus-daily:${dateKey}`) % total
+      const rows = await prisma.question.findMany({
+        where: ELIGIBLE_WHERE,
+        select: { id: true },
+        orderBy: { id: 'asc' },
+        skip: idx,
+        take: 1,
+      })
+      return rows[0]?.id ?? null
+    })
+  )
+}
+
+/** Strict YYYY-MM-DD check (rejects 2026-02-30, 2026-1-1, junk) */
+export function isValidDateKey(s: string): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return false
+  const t = Date.parse(`${s}T00:00:00Z`)
+  return !Number.isNaN(t) && new Date(t).toISOString().slice(0, 10) === s
+}
+
+/** The last `days` IST date keys, oldest first, ending today (IST) */
+export function recentIstDateKeys(days: number, now: Date = new Date()): string[] {
+  const todayMs = Date.parse(`${istDateKey(now)}T00:00:00Z`)
+  return Array.from({ length: days }, (_, i) =>
+    new Date(todayMs - (days - 1 - i) * 24 * 3600 * 1000).toISOString().slice(0, 10)
+  )
+}
+
+/**
+ * Points for a graded answer — mirrors the client XP rates in
+ * components/nexus/level.ts (12 correct / 3 incorrect) so the daily
+ * challenge, session summaries and the level/points display all agree.
+ * Revealed-without-answering (isCorrect null) earns nothing.
+ */
+export const POINTS_PER_CORRECT = 12
+export const POINTS_PER_INCORRECT = 3
+export function pointsForResult(isCorrect: boolean | null): number {
+  return isCorrect === true ? POINTS_PER_CORRECT : isCorrect === false ? POINTS_PER_INCORRECT : 0
 }

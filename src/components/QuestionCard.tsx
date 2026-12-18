@@ -26,6 +26,7 @@ import { DIFFICULTY_META, TYPE_META, SUBJECT_META } from '@/lib/types'
 import { api, SUBJECT_COLORS } from '@/lib/client'
 import { offlineAttempt, isOffline, newClientKey } from '@/lib/offline'
 import { dispatchStatsEvent } from '@/components/nexus/Progress'
+import { buildQuestionContext, usePublishAiQuestion } from '@/lib/aiContext'
 import { cn } from '@/lib/utils'
 import { toast } from '@/hooks/use-toast'
 
@@ -379,6 +380,13 @@ export function QuestionCard({
 
   const isMcq = question.type === 'mcq_single' || question.type === 'mcq_multi'
   const answered = isMcq ? selected.length > 0 : numerical.trim() !== ''
+
+  // Gemini assistant context: publish the question on screen (selection
+  // live; correct answer/solution only once `result` exists post-submit).
+  usePublishAiQuestion(
+    `question-card:${question.id}`,
+    buildQuestionContext(question, { selected, numerical, result })
+  )
 
   const submit = async () => {
     if (!answered || submitting) return

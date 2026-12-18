@@ -1,8 +1,21 @@
 'use client'
 
 // JEE NEXUS — NTA-style CBT exam runner
+// Palette (5-state), server timer, queued autosave with retry, instructions /
+// declaration gate, scientific calculator, rough-work scratchpad, keyboard
+// shortcuts, font-size + fullscreen controls, tab-switch warnings, bookmark,
+// unmark-for-review, cross-section Save & Next, per-section position memory,
+// debounced numerical saving, Save & Exit (attempt stays resumable) and —
+// for self-paced/custom tests only (start payload `pausable`) — a real
+// server pause: POST /api/exam/start/pause freezes the clock server-side,
+// the overlay freezes the countdown, and Resume shifts the deadline by the
+// paused duration. Timed mocks/PYQ simulations get no Pause button.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Timer, ChevronLeft, BookmarkPlus, Eraser, Save, FileCheck } from 'lucide-react'
+import {
+  AlertTriangle, Bookmark, BookmarkCheck, Calculator, Check, ChevronLeft, Eraser,
+  FileCheck, Flag, Keyboard, Loader2, LogOut, Maximize, Minimize, NotebookPen,
+  Pause, Play, RefreshCw, Save, Timer,
+} from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { ScrollArea } from '@/components/ui/scroll-area'
@@ -16,8 +29,13 @@ import type { SubjectKey } from '@/lib/types'
 import { api, SUBJECT_COLORS } from '@/lib/client'
 import { toast } from '@/hooks/use-toast'
 import { cn } from '@/lib/utils'
+import { ExamCalculator } from './ExamCalculator'
+import { ExamScratchpad } from './ExamScratchpad'
+import { ExamInstructions, type ExamMarking } from './ExamInstructions'
 
 const OPTION_LABELS = ['A', 'B', 'C', 'D', 'E', 'F']
+const FONT_SCALES = [0.9, 1, 1.15, 1.3]
+const MAX_SAVE_ATTEMPTS = 6
 
 export interface ExamQuestionPayload {
   examQuestionId: string; order: number; section: SubjectKey
@@ -28,15 +46,55 @@ export interface ExamQuestionPayload {
     difficulty: string; chapterName: string; sourceYear: number | null; sourceShift: string | null
   }
 }
+export type { ExamMarking }
 export interface StartResponse {
   attemptId: string
   endsAt: string
   serverNow?: string
-  exam: { id: string; title: string; durationMinutes: number; pattern: { name: string } }
+  /** Self-paced/custom attempts may pause via POST /api/exam/start/pause. */
+  pausable?: boolean
+  optionalNumerical?: { printedPerSubject: number; attemptAny: number } | null
+  warnings?: string[]
+  /** Question ids the user had already bookmarked before this attempt. */
+  bookmarkedQuestionIds?: string[]
+  resumedFromPause?: boolean
+  pausedSeconds?: number
+  exam: {
+    id: string; title: string; durationMinutes: number
+    pattern: { name: string; marking?: ExamMarking }
+  }
   savedAnswers: Record<string, { selectedOptions?: number[]; numericalValue?: string; visited: boolean; markedForReview?: boolean }>
   questions: ExamQuestionPayload[]
 }
 export type AnswerState = { selectedOptions: number[]; numericalValue: string; visited: boolean; markedForReview: boolean }
+
+interface SaveJob { id: string; patch: Partial<AnswerState>; timeDeltaSeconds: number; attempts: number }
+type SaveStatus = { state: 'idle' | 'saving' | 'saved' | 'error'; lastSavedAt: number | null; pending: number; failed: number }
+
+function readLocal(key: string): string | null {
+  try { return typeof window === 'undefined' ? null : localStorage.getItem(key) } catch { return null }
+}
+function writeLocal(key: string, value: string) {
+  try { localStorage.setItem(key, value) } catch { /* best-effort */ }
+}
+function readSession(key: string): string | null {
+  try { return typeof window === 'undefined' ? null : sessionStorage.getItem(key) } catch { return null }
+}
+
+const DEFAULT_MARKING: ExamMarking = {
+  mcqSingle: { correct: 4, incorrect: -1, unattempted: 0 },
+  mcqMulti: { correct: 4, partial: true, incorrect: 0, unattempted: 0 },
+  numerical: { correct: 4, incorrect: -1, unattempted: 0 },
+}
+const fmtMarks = (n: number) => (n > 0 ? `+${n}` : `${n}`)
+function typeLabel(type: string, marking: ExamMarking): string {
+  switch (type) {
+    case 'mcq_single': return `Single correct · ${fmtMarks(marking.mcqSingle.correct)} / ${fmtMarks(marking.mcqSingle.incorrect)}`
+    case 'mcq_multi': return `Multiple correct · ${fmtMarks(marking.mcqMulti.correct)}${marking.mcqMulti.partial ? ', partial' : ''}${marking.mcqMulti.incorrect === 0 ? ', no negative' : ` / ${fmtMarks(marking.mcqMulti.incorrect)}`}`
+    case 'numerical': return `Numerical value · ${fmtMarks(marking.numerical.correct)} / ${fmtMarks(marking.numerical.incorrect)}`
+    default: return type
+  }
+}
 
 export function ExamRunner({ data, onFinish }: { data: StartResponse; onFinish: (attemptId?: string) => void }) {
   const questions = data.questions
@@ -49,6 +107,36 @@ export function ExamRunner({ data, onFinish }: { data: StartResponse; onFinish: 
     }
     return [...seen.values()]
   }, [questions])
+  const typeCounts = useMemo(() => ({
+    single: questions.filter((q) => q.question.type === 'mcq_single').length,
+    multi: questions.filter((q) => q.question.type === 'mcq_multi').length,
+    numerical: questions.filter((q) => q.question.type === 'numerical').length,
+  }), [questions])
+  const marking = data.exam.pattern.marking ?? DEFAULT_MARKING
+  const pausable = data.pausable === true
+  // Exact paper maximum: per-type correct marks, with the optional-numerical
+  // cap (only the first `attemptAny` numericals per subject count).
+  const { maxMarks, sectionMaxMarks } = useMemo(() => {
+    const perSection = new Map<string, number>()
+    const numericalSeen = new Map<string, number>()
+    let total = 0
+    for (const q of questions) {
+      let marks = 0
+      if (q.question.type === 'numerical') {
+        const seen = (numericalSeen.get(q.section) ?? 0) + 1
+        numericalSeen.set(q.section, seen)
+        if (!data.optionalNumerical || seen <= data.optionalNumerical.attemptAny) marks = marking.numerical.correct
+      } else if (q.question.type === 'mcq_multi') marks = marking.mcqMulti.correct
+      else marks = marking.mcqSingle.correct
+      total += marks
+      perSection.set(q.section, (perSection.get(q.section) ?? 0) + marks)
+    }
+    return { maxMarks: total, sectionMaxMarks: perSection }
+  }, [questions, marking, data.optionalNumerical])
+  const resumed = useMemo(
+    () => Object.values(data.savedAnswers).some((a) => a.visited || (a.selectedOptions?.length ?? 0) > 0 || (a.numericalValue ?? '') !== '' || a.markedForReview),
+    [data.savedAnswers]
+  )
 
   const [sectionIdx, setSectionIdx] = useState(0)
   const [currentId, setCurrentId] = useState(questions[0]?.examQuestionId ?? '')
@@ -74,55 +162,252 @@ export function ExamRunner({ data, onFinish }: { data: StartResponse; onFinish: 
     const skew = data.serverNow ? Date.now() - new Date(data.serverNow).getTime() : 0
     serverSkewRef.current = Math.abs(skew) > 2000 ? skew : 0
   }
+  // Deadline is state, not a prop constant: Resume returns a shifted endsAt.
+  const [endsAtMs, setEndsAtMs] = useState(() => new Date(data.endsAt).getTime())
   const [remainingMs, setRemainingMs] = useState(() => new Date(data.endsAt).getTime() - (Date.now() - (serverSkewRef.current ?? 0)))
+  const [paused, setPaused] = useState(false)
+  const [pauseBusy, setPauseBusy] = useState(false)
+  const pausedRef = useRef(false)
+  pausedRef.current = paused
   const [submitOpen, setSubmitOpen] = useState(false)
+  const [exitOpen, setExitOpen] = useState(false)
+  const [helpOpen, setHelpOpen] = useState(false)
   const [submitting, setSubmitting] = useState(false)
+  const [exiting, setExiting] = useState(false)
   const submittedRef = useRef(false)
-
-  useEffect(() => {
-  }, [])
   const questionStartRef = useRef(Date.now())
+
+  // instructions gate — acknowledged once per attempt per tab session, so a
+  // remount mid-exam does not eat timer behind the declaration again.
+  const ackKey = `jee-nexus:exam-ack:${data.attemptId}`
+  const [started, setStarted] = useState(() => readSession(ackKey) === '1')
+  const startedRef = useRef(started)
+  startedRef.current = started
+
+  const [calcOpen, setCalcOpen] = useState(false)
+  const [scratchOpen, setScratchOpen] = useState(false)
+  const [isFullscreen, setIsFullscreen] = useState(false)
+  const [fontScaleIdx, setFontScaleIdx] = useState(() => {
+    const saved = parseFloat(readLocal('jee-nexus:exam-font-scale') ?? '1')
+    const idx = FONT_SCALES.indexOf(saved)
+    return idx >= 0 ? idx : 1
+  })
+  const fontScale = FONT_SCALES[fontScaleIdx]
+  const tabWarnKey = `jee-nexus:tab-warnings:${data.attemptId}`
+  const [tabWarnings, setTabWarnings] = useState(() => parseInt(readLocal(tabWarnKey) ?? '0', 10) || 0)
+  const [bookmarks, setBookmarks] = useState<Record<string, boolean>>(() =>
+    Object.fromEntries((data.bookmarkedQuestionIds ?? []).map((id) => [id, true]))
+  )
+  const [bookmarkBusy, setBookmarkBusy] = useState(false)
+  const [saveStatus, setSaveStatus] = useState<SaveStatus>({ state: 'idle', lastSavedAt: null, pending: 0, failed: 0 })
 
   const currentIndex = questions.findIndex((q) => q.examQuestionId === currentId)
   const current = questions[currentIndex] ?? questions[0]
+  const currentIdRef = useRef(currentId)
+  currentIdRef.current = currentId
+  const answersRef = useRef(answers)
+  answersRef.current = answers
+  // last question viewed in each section, so switching back resumes there
+  const sectionPosRef = useRef<Record<string, string>>({})
 
-  // mark visited on view
-  useEffect(() => {
-    setAnswers((a) => (a[currentId]?.visited ? a : { ...a, [currentId]: { ...a[currentId], visited: true } }))
-    questionStartRef.current = Date.now()
-  }, [currentId])
+  // ---- autosave queue: sequential, coalescing, retrying with backoff ----
+  const queueRef = useRef<SaveJob[]>([])
+  const failedRef = useRef<SaveJob[]>([])
+  const inFlightRef = useRef<SaveJob | null>(null)
+  const processingRef = useRef(false)
+  const flushWaitersRef = useRef<(() => void)[]>([])
 
-  // countdown
-  useEffect(() => {
-    const t = setInterval(() => setRemainingMs(new Date(data.endsAt).getTime() - (Date.now() - (serverSkewRef.current ?? 0))), 1000)
-    return () => clearInterval(t)
-  }, [data.endsAt])
+  const syncSaveStatus = useCallback((state?: SaveStatus['state']) => {
+    setSaveStatus((s) => ({
+      state: state ?? (failedRef.current.length > 0 ? 'error' : processingRef.current || queueRef.current.length > 0 ? 'saving' : s.lastSavedAt ? 'saved' : 'idle'),
+      lastSavedAt: s.lastSavedAt,
+      pending: queueRef.current.length,
+      failed: failedRef.current.length,
+    }))
+  }, [])
 
-  const persist = useCallback(
-    async (examQuestionId: string, patch: Partial<AnswerState>) => {
-      const timeDeltaSeconds = Math.round((Date.now() - questionStartRef.current) / 1000)
-      questionStartRef.current = Date.now()
+  const processQueue = useCallback(async () => {
+    if (processingRef.current) return
+    processingRef.current = true
+    syncSaveStatus('saving')
+    while (queueRef.current.length > 0) {
+      const job = queueRef.current[0]
+      inFlightRef.current = job
       try {
         await api('/api/exam/answer', {
           attemptId: data.attemptId,
-          examQuestionId,
-          ...(patch.selectedOptions !== undefined && { selectedOptions: patch.selectedOptions }),
-          ...(patch.numericalValue !== undefined && { numericalValue: patch.numericalValue }),
-          ...(patch.markedForReview !== undefined && { markedForReview: patch.markedForReview }),
+          examQuestionId: job.id,
+          ...(job.patch.selectedOptions !== undefined && { selectedOptions: job.patch.selectedOptions }),
+          ...(job.patch.numericalValue !== undefined && { numericalValue: job.patch.numericalValue }),
+          ...(job.patch.markedForReview !== undefined && { markedForReview: job.patch.markedForReview }),
           visited: true,
-          timeDeltaSeconds,
+          timeDeltaSeconds: job.timeDeltaSeconds,
         })
+        queueRef.current.shift()
+        inFlightRef.current = null
+        setSaveStatus((s) => ({ ...s, lastSavedAt: Date.now(), pending: queueRef.current.length, failed: failedRef.current.length }))
       } catch {
-        // autosave failures are non-fatal; grading uses last saved state
+        job.attempts += 1
+        inFlightRef.current = null
+        if (job.attempts >= MAX_SAVE_ATTEMPTS) {
+          // park it — the header indicator offers a manual retry; grading
+          // uses whatever the server last received.
+          queueRef.current.shift()
+          failedRef.current.push(job)
+          syncSaveStatus('error')
+        } else {
+          syncSaveStatus('saving')
+          await new Promise((r) => setTimeout(r, Math.min(1000 * Math.pow(2, job.attempts - 1), 8000)))
+        }
       }
-    },
-    [data.attemptId]
-  )
+    }
+    processingRef.current = false
+    syncSaveStatus()
+    const waiters = flushWaitersRef.current
+    flushWaitersRef.current = []
+    waiters.forEach((w) => w())
+  }, [data.attemptId, syncSaveStatus])
+
+  const enqueueSave = useCallback((examQuestionId: string, patch: Partial<AnswerState>) => {
+    let timeDeltaSeconds = 0
+    if (examQuestionId === currentIdRef.current) {
+      timeDeltaSeconds = Math.min(Math.round((Date.now() - questionStartRef.current) / 1000), 600)
+      questionStartRef.current = Date.now()
+    }
+    // coalesce into a queued (not in-flight) job for the same question —
+    // latest field values win, time spent accumulates.
+    const existing = queueRef.current.find((j) => j.id === examQuestionId && j !== inFlightRef.current)
+    if (existing) {
+      existing.patch = { ...existing.patch, ...patch }
+      existing.timeDeltaSeconds = Math.min(existing.timeDeltaSeconds + timeDeltaSeconds, 600)
+    } else {
+      queueRef.current.push({ id: examQuestionId, patch, timeDeltaSeconds, attempts: 0 })
+    }
+    syncSaveStatus('saving')
+    void processQueue()
+  }, [processQueue, syncSaveStatus])
+
+  const retryFailedSaves = useCallback(() => {
+    const failed = failedRef.current
+    failedRef.current = []
+    for (const job of failed) queueRef.current.push({ ...job, attempts: 0 })
+    syncSaveStatus('saving')
+    void processQueue()
+  }, [processQueue, syncSaveStatus])
+
+  /** Wait (bounded) for the queue to drain — used before submit / exit. */
+  const flushSaves = useCallback((timeoutMs: number) => {
+    if (queueRef.current.length === 0 && !processingRef.current) return Promise.resolve()
+    return Promise.race([
+      new Promise<void>((resolve) => flushWaitersRef.current.push(resolve)),
+      new Promise<void>((resolve) => setTimeout(resolve, timeoutMs)),
+    ])
+  }, [])
+
+  // ---- numerical debounce: save while typing, not only on blur ----
+  const numTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const pendingNumRef = useRef<{ id: string; value: string } | null>(null)
+  const flushPendingNumerical = useCallback(() => {
+    if (numTimerRef.current) { clearTimeout(numTimerRef.current); numTimerRef.current = null }
+    const pending = pendingNumRef.current
+    pendingNumRef.current = null
+    if (pending) enqueueSave(pending.id, { numericalValue: pending.value })
+  }, [enqueueSave])
+  const scheduleNumericalSave = useCallback((id: string, value: string) => {
+    pendingNumRef.current = { id, value }
+    if (numTimerRef.current) clearTimeout(numTimerRef.current)
+    numTimerRef.current = setTimeout(() => {
+      numTimerRef.current = null
+      const pending = pendingNumRef.current
+      pendingNumRef.current = null
+      if (pending) enqueueSave(pending.id, { numericalValue: pending.value })
+    }, 800)
+  }, [enqueueSave])
+  useEffect(() => () => { if (numTimerRef.current) clearTimeout(numTimerRef.current) }, [])
+
+  // mark visited on view (only once the paper is actually open)
+  useEffect(() => {
+    if (!started) return
+    setAnswers((a) => (a[currentId]?.visited ? a : { ...a, [currentId]: { ...a[currentId], visited: true } }))
+    questionStartRef.current = Date.now()
+  }, [currentId, started])
+
+  // countdown — frozen while paused (server clock is frozen too; Resume
+  // shifts endsAtMs by the paused duration, so no client-side faking).
+  useEffect(() => {
+    if (paused) return
+    const tick = () => setRemainingMs(endsAtMs - (Date.now() - (serverSkewRef.current ?? 0)))
+    tick()
+    const t = setInterval(tick, 1000)
+    return () => clearInterval(t)
+  }, [endsAtMs, paused])
+
+  // low-time warnings at 5:00 and 1:00
+  const warnedRef = useRef({ five: false, one: false })
+  useEffect(() => {
+    if (!started || paused || remainingMs <= 0) return
+    if (remainingMs <= 60_000 && !warnedRef.current.one) {
+      warnedRef.current.one = true
+      toast({ title: '1 minute remaining', description: 'The paper will auto-submit at zero.', variant: 'destructive' })
+    } else if (remainingMs <= 5 * 60_000 && !warnedRef.current.five) {
+      warnedRef.current.five = true
+      toast({ title: '5 minutes remaining', description: 'Check your marked-for-review questions.' })
+    }
+  }, [remainingMs, started, paused])
+
+  // tab-switch / minimise warnings (timer keeps running regardless)
+  const tabWarnPendingRef = useRef(false)
+  useEffect(() => {
+    if (!started || paused) return
+    const onVisibility = () => {
+      if (document.visibilityState === 'hidden') {
+        tabWarnPendingRef.current = true
+        setTabWarnings((n) => {
+          const next = n + 1
+          writeLocal(tabWarnKey, String(next))
+          return next
+        })
+      } else if (tabWarnPendingRef.current) {
+        tabWarnPendingRef.current = false
+        toast({
+          title: 'Tab switch detected',
+          description: 'The exam timer kept running while you were away.',
+          variant: 'destructive',
+        })
+      }
+    }
+    document.addEventListener('visibilitychange', onVisibility)
+    return () => document.removeEventListener('visibilitychange', onVisibility)
+  }, [started, paused, tabWarnKey])
+
+  // fullscreen state tracking
+  useEffect(() => {
+    const onChange = () => setIsFullscreen(Boolean(document.fullscreenElement))
+    document.addEventListener('fullscreenchange', onChange)
+    return () => document.removeEventListener('fullscreenchange', onChange)
+  }, [])
+  const toggleFullscreen = useCallback(async () => {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen()
+      else await document.documentElement.requestFullscreen()
+    } catch {
+      toast({ title: 'Fullscreen unavailable', description: 'This browser/device does not allow fullscreen for the exam page.' })
+    }
+  }, [])
 
   const doSubmit = useCallback(async () => {
     if (submittedRef.current) return
     submittedRef.current = true
     setSubmitting(true)
+    flushPendingNumerical()
+    await flushSaves(6000)
+    if (failedRef.current.length > 0) {
+      toast({
+        title: `${failedRef.current.length} answer save(s) never reached the server`,
+        description: 'Submitting with the last state the server received.',
+        variant: 'destructive',
+      })
+    }
     try {
       const r = await api<{ totalMarks: number; maxMarks: number; status: string }>('/api/exam/submit', {
         attemptId: data.attemptId,
@@ -139,21 +424,21 @@ export function ExamRunner({ data, onFinish }: { data: StartResponse; onFinish: 
       submitRetryRef.current = Math.min((submitRetryRef.current ?? 0) + 1, 5)
       toast({ title: 'Submission failed', description: (e as Error).message, variant: 'destructive' })
     }
-  }, [data.attemptId, onFinish])
+  }, [data.attemptId, onFinish, flushPendingNumerical, flushSaves])
 
   // auto-submit at zero (client trigger; server remains authoritative on grading).
   // Backoff so a failing submit is retried a few seconds apart, not every tick.
   const retryRef = useRef(0)
   const submitRetryRef = useRef(0)
   useEffect(() => {
-    if (remainingMs > 0 || submittedRef.current) return
+    if (paused || remainingMs > 0 || submittedRef.current) return
     const delay = Math.min(1000 * Math.pow(2, retryRef.current), 8000)
     const t = setTimeout(() => {
       retryRef.current += 1
       doSubmit()
     }, delay)
     return () => clearTimeout(t)
-  }, [remainingMs, doSubmit])
+  }, [remainingMs, doSubmit, paused])
 
   const counts = useMemo(() => {
     let answered = 0, notAnswered = 0, marked = 0, answeredMarked = 0, notVisited = 0
@@ -169,6 +454,213 @@ export function ExamRunner({ data, onFinish }: { data: StartResponse; onFinish: 
     return { answered, notAnswered, marked, answeredMarked, notVisited }
   }, [answers, questions])
 
+  // ---- navigation / answer actions (plain functions over latest state) ----
+  const currentAnswer = current ? answers[current.examQuestionId] : undefined
+  const currentMarked = currentAnswer?.markedForReview ?? false
+
+  const answerPatchFor = (id: string): Partial<AnswerState> => {
+    const a = answersRef.current[id]
+    const q = questions.find((x) => x.examQuestionId === id)
+    if (!a || !q) return {}
+    return q.question.type === 'numerical'
+      ? { numericalValue: a.numericalValue }
+      : { selectedOptions: a.selectedOptions }
+  }
+
+  const goTo = (id: string) => {
+    if (!id || id === currentId) return
+    flushPendingNumerical()
+    // flush the outgoing question's time so palette-heavy users get honest
+    // time analytics (the answer API upserts; visited-only rows are fine)
+    enqueueSave(currentId, {})
+    const target = questions.find((q) => q.examQuestionId === id)
+    const outgoing = questions.find((q) => q.examQuestionId === currentId)
+    if (outgoing) sectionPosRef.current[outgoing.section] = currentId
+    if (target) {
+      sectionPosRef.current[target.section] = id
+      const idx = sections.findIndex((s) => s.key === target.section)
+      if (idx >= 0) setSectionIdx(idx)
+    }
+    setCurrentId(id)
+  }
+  const switchSection = (i: number) => {
+    const s = sections[i]
+    if (!s) return
+    const remembered = sectionPosRef.current[s.key]
+    goTo(remembered && s.ids.includes(remembered) ? remembered : s.ids[0])
+    setSectionIdx(i)
+  }
+  /** Advance in paper order, crossing into the next section at its boundary. */
+  const advance = () => {
+    const next = questions[currentIndex + 1]
+    if (next) goTo(next.examQuestionId)
+    else setSubmitOpen(true) // Save & Next on the last question = review & submit
+  }
+  const saveAndNext = () => {
+    flushPendingNumerical()
+    enqueueSave(currentId, answerPatchFor(currentId))
+    advance()
+  }
+  const markAndNext = () => {
+    flushPendingNumerical()
+    const nextMarked = !currentMarked
+    setAnswers((a) => ({ ...a, [currentId]: { ...a[currentId], markedForReview: nextMarked } }))
+    enqueueSave(currentId, { ...answerPatchFor(currentId), markedForReview: nextMarked })
+    advance()
+  }
+  const toggleMark = () => {
+    const nextMarked = !currentMarked
+    setAnswers((a) => ({ ...a, [currentId]: { ...a[currentId], markedForReview: nextMarked } }))
+    enqueueSave(currentId, { ...answerPatchFor(currentId), markedForReview: nextMarked })
+  }
+  const clearResponse = () => {
+    if (!current) return
+    // cancel any debounced numerical save so it cannot resurrect the value
+    if (numTimerRef.current) { clearTimeout(numTimerRef.current); numTimerRef.current = null }
+    pendingNumRef.current = null
+    const patch: Partial<AnswerState> = current.question.type === 'numerical' ? { numericalValue: '' } : { selectedOptions: [] }
+    setAnswers((a) => ({ ...a, [currentId]: { ...a[currentId], ...patch } }))
+    enqueueSave(currentId, patch)
+  }
+  const selectOption = (optIdx: number) => {
+    if (!current) return
+    const type = current.question.type
+    if (type === 'mcq_single') {
+      setAnswers((a) => ({ ...a, [currentId]: { ...a[currentId], selectedOptions: [optIdx] } }))
+      enqueueSave(currentId, { selectedOptions: [optIdx] })
+    } else if (type === 'mcq_multi') {
+      const cur = answersRef.current[currentId]?.selectedOptions ?? []
+      const next = cur.includes(optIdx) ? cur.filter((i) => i !== optIdx) : [...cur, optIdx].sort((a, b) => a - b)
+      setAnswers((a) => ({ ...a, [currentId]: { ...a[currentId], selectedOptions: next } }))
+      enqueueSave(currentId, { selectedOptions: next })
+    }
+  }
+
+  const toggleBookmark = async () => {
+    if (!current || bookmarkBusy) return
+    setBookmarkBusy(true)
+    try {
+      // same payload as QuestionCard: POST /api/bookmarks { questionId }
+      const r = await api<{ bookmarked: boolean }>('/api/bookmarks', { questionId: current.question.id })
+      setBookmarks((b) => ({ ...b, [current.question.id]: r.bookmarked }))
+      toast({ title: r.bookmarked ? 'Bookmarked' : 'Bookmark removed' })
+    } catch (e) {
+      const message = (e as Error).message
+      toast({
+        title: /sign|auth|unauthor|login/i.test(message) ? 'Sign in to bookmark questions' : 'Could not bookmark',
+        description: message,
+        variant: 'destructive',
+      })
+    } finally {
+      setBookmarkBusy(false)
+    }
+  }
+
+  const saveAndExit = async () => {
+    setExiting(true)
+    flushPendingNumerical()
+    enqueueSave(currentId, answerPatchFor(currentId))
+    await flushSaves(4000)
+    // No attemptId => MockView returns to the list without opening a result.
+    // The attempt stays in_progress server-side and resumes on re-entry
+    // (a paused attempt auto-resumes on Start, shifting its deadline);
+    // exiting unpaused leaves the timer running.
+    onFinish()
+  }
+
+  // ---- pause / resume (self-paced & custom tests only) ----
+  // Contract: POST /api/exam/start/pause { attemptId, action: 'pause'|'resume' }
+  // pause  -> { ok, paused: true, pausedAt, pauseCount?, remainingSeconds }
+  // resume -> { ok, paused: false, endsAt (shifted), shiftedSeconds, remainingSeconds }
+  // 403 for timed mocks, 409 if not in progress / not paused, 429 at 10 pauses.
+  const pauseExam = useCallback(async () => {
+    if (!pausable || pausedRef.current || pauseBusy) return
+    setPauseBusy(true)
+    try {
+      // Flush answers first so nothing is stranded client-side while paused.
+      flushPendingNumerical()
+      enqueueSave(currentIdRef.current, {})
+      await flushSaves(4000)
+      const r = await api<{ paused: boolean; remainingSeconds?: number }>('/api/exam/start/pause', {
+        attemptId: data.attemptId, action: 'pause',
+      })
+      if (typeof r.remainingSeconds === 'number') setRemainingMs(r.remainingSeconds * 1000)
+      setPaused(true)
+      toast({ title: 'Test paused', description: 'The clock is frozen — paused time does not count.' })
+    } catch (e) {
+      toast({ title: 'Could not pause', description: (e as Error).message, variant: 'destructive' })
+    } finally {
+      setPauseBusy(false)
+    }
+  }, [pausable, pauseBusy, data.attemptId, flushPendingNumerical, enqueueSave, flushSaves])
+
+  const resumeExam = useCallback(async () => {
+    if (pauseBusy) return
+    setPauseBusy(true)
+    try {
+      const r = await api<{ paused: boolean; endsAt?: string; remainingSeconds?: number; shiftedSeconds?: number }>(
+        '/api/exam/start/pause', { attemptId: data.attemptId, action: 'resume' }
+      )
+      // Adopt the server-shifted deadline; remainingSeconds is the fallback.
+      const shifted = r.endsAt ? new Date(r.endsAt).getTime() : NaN
+      if (Number.isFinite(shifted)) {
+        setEndsAtMs(shifted)
+        setRemainingMs(shifted - (Date.now() - (serverSkewRef.current ?? 0)))
+      } else if (typeof r.remainingSeconds === 'number') {
+        setEndsAtMs(Date.now() - (serverSkewRef.current ?? 0) + r.remainingSeconds * 1000)
+        setRemainingMs(r.remainingSeconds * 1000)
+      }
+      questionStartRef.current = Date.now()
+      setPaused(false)
+      toast({
+        title: 'Test resumed',
+        description: r.shiftedSeconds ? `Deadline shifted by ${Math.round(r.shiftedSeconds / 60)} min of paused time.` : 'Clock running again.',
+      })
+    } catch (e) {
+      toast({ title: 'Could not resume', description: (e as Error).message, variant: 'destructive' })
+    } finally {
+      setPauseBusy(false)
+    }
+  }, [pauseBusy, data.attemptId])
+
+  // ---- keyboard shortcuts ----
+  const keyActionsRef = useRef<(e: KeyboardEvent) => void>(() => {})
+  keyActionsRef.current = (e: KeyboardEvent) => {
+    if (!startedRef.current || pausedRef.current || submitOpen || exitOpen || helpOpen) return
+    if (e.metaKey || e.ctrlKey || e.altKey) return
+    const target = e.target as HTMLElement | null
+    if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT' || target.isContentEditable)) return
+    if (!current) return
+    const key = e.key
+    if (/^[1-6]$/.test(key)) {
+      const opt = current.question.options[parseInt(key, 10) - 1]
+      if (opt) { selectOption(opt.idx); e.preventDefault() }
+    } else if (key === 'ArrowRight') {
+      const next = questions[currentIndex + 1]
+      if (next) { goTo(next.examQuestionId); e.preventDefault() }
+    } else if (key === 'ArrowLeft') {
+      const prev = questions[currentIndex - 1]
+      if (prev) { goTo(prev.examQuestionId); e.preventDefault() }
+    } else if (key === 's' || key === 'S') { saveAndNext(); e.preventDefault() }
+    else if (key === 'm' || key === 'M') { toggleMark(); e.preventDefault() }
+    else if (key === 'c' || key === 'C') { clearResponse(); e.preventDefault() }
+    else if (key === 'b' || key === 'B') { void toggleBookmark(); e.preventDefault() }
+    else if ((key === 'p' || key === 'P') && pausable) { void pauseExam(); e.preventDefault() }
+    else if (key === '?') { setHelpOpen(true); e.preventDefault() }
+  }
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => keyActionsRef.current(e)
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
+
+  // NTA-style HH:MM:SS (180 minutes rendered as 2:59:58, not 179:58)
+  const hh = Math.max(0, Math.floor(remainingMs / 3600000))
+  const mm = Math.max(0, Math.floor((remainingMs % 3600000) / 60000))
+  const ss = Math.max(0, Math.floor((remainingMs % 60000) / 1000))
+  const timeLabel = `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')}`
+  const lowTime = !paused && remainingMs < 5 * 60 * 1000
+
   if (!current) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center gap-4 p-8 text-center">
@@ -178,55 +670,115 @@ export function ExamRunner({ data, onFinish }: { data: StartResponse; onFinish: 
     )
   }
 
-  const setAnswer = (patch: Partial<AnswerState>, persistPatch: Partial<AnswerState>) => {
-    setAnswers((a) => ({ ...a, [currentId]: { ...a[currentId], ...patch } }))
-    persist(currentId, persistPatch)
+  if (!started) {
+    return (
+      <ExamInstructions
+        title={data.exam.title}
+        patternName={data.exam.pattern.name}
+        durationMinutes={data.exam.durationMinutes}
+        totalQuestions={questions.length}
+        sections={sections.map((s) => ({ label: s.label, count: s.ids.length, maxMarks: sectionMaxMarks.get(s.key) }))}
+        pausable={pausable}
+        warnings={data.warnings}
+        optionalNumerical={data.optionalNumerical}
+        marking={marking}
+        maxMarks={maxMarks}
+        typeCounts={typeCounts}
+        timeLabel={timeLabel}
+        lowTime={lowTime}
+        resumed={resumed}
+        answeredCount={counts.answered + counts.answeredMarked}
+        onStart={() => {
+          try { sessionStorage.setItem(ackKey, '1') } catch { /* ignore */ }
+          questionStartRef.current = Date.now()
+          setStarted(true)
+        }}
+      />
+    )
   }
-
-  const goTo = (id: string) => {
-    // flush the outgoing question's time so palette-heavy users get honest
-    // time analytics (the answer API upserts; visited-only rows are fine)
-    const cur = questions.find((q) => q.examQuestionId === currentId)
-    const spent = Math.round((Date.now() - questionStartRef.current) / 1000)
-    questionStartRef.current = Date.now()
-    if (cur && spent >= 1) {
-      api('/api/exam/answer', {
-        attemptId: data.attemptId,
-        examQuestionId: cur.examQuestionId,
-        visited: true,
-        timeDeltaSeconds: Math.min(spent, 600),
-      }).catch(() => {})
-    }
-    setCurrentId(id)
-  }
-  const nextQ = () => {
-    const ids = sections[sectionIdx].ids
-    const pos = ids.indexOf(currentId)
-    if (pos < ids.length - 1) setCurrentId(ids[pos + 1])
-  }
-
-  // NTA-style HH:MM:SS (180 minutes rendered as 2:59:58, not 179:58)
-  const hh = Math.max(0, Math.floor(remainingMs / 3600000))
-  const mm = Math.max(0, Math.floor((remainingMs % 3600000) / 60000))
-  const ss = Math.max(0, Math.floor((remainingMs % 60000) / 1000))
-  const timeLabel = `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')}`
-  const lowTime = remainingMs < 5 * 60 * 1000
 
   const q = current.question
+  const bookmarked = bookmarks[q.id] ?? false
+  const headerBtn = 'flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border text-muted-foreground transition-colors hover:border-primary/50 hover:text-foreground'
 
   return (
     <div className="fixed inset-0 z-[60] flex flex-col bg-background">
       {/* exam header */}
       <header className="border-b border-border bg-card shadow-sm">
-        <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-3 px-4">
+        <div className="mx-auto flex min-h-14 max-w-7xl flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-2">
           <div className="flex min-w-0 items-center gap-3">
-            <span className="truncate text-sm font-semibold">{data.exam.title}</span>
-            <Badge variant="outline" className="hidden sm:inline-flex">{data.exam.pattern.name}</Badge>
+            <span className="max-w-[220px] truncate text-sm font-semibold sm:max-w-none">{data.exam.title}</span>
+            <Badge variant="outline" className="hidden md:inline-flex">{data.exam.pattern.name}</Badge>
+            {/* autosave status */}
+            {saveStatus.state === 'error' ? (
+              <button
+                type="button"
+                onClick={retryFailedSaves}
+                className="flex items-center gap-1.5 rounded-lg border border-rose-500/50 bg-rose-500/10 px-2.5 py-1.5 text-xs font-medium text-rose-700 dark:text-rose-300"
+                title="Some answers could not be saved — click to retry"
+              >
+                <RefreshCw className="h-3.5 w-3.5" />
+                <span className="hidden sm:inline">Save failed ({saveStatus.failed}) — retry</span>
+                <span className="sm:hidden">{saveStatus.failed}</span>
+              </button>
+            ) : (
+              <span className="flex items-center gap-1.5 text-xs text-muted-foreground" role="status" aria-live="polite">
+                {saveStatus.state === 'saving' ? (
+                  <><Loader2 className="h-3.5 w-3.5 animate-spin" /><span className="hidden sm:inline">Saving…</span></>
+                ) : saveStatus.state === 'saved' && saveStatus.lastSavedAt ? (
+                  <><Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                  <span className="hidden sm:inline">Saved {new Date(saveStatus.lastSavedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}</span></>
+                ) : (
+                  <span className="hidden sm:inline">Autosave on</span>
+                )}
+              </span>
+            )}
+            {tabWarnings > 0 && (
+              <span className="flex items-center gap-1 rounded-lg border border-amber-500/50 bg-amber-500/10 px-2 py-1 text-xs font-medium text-amber-700 dark:text-amber-300" title="Tab switches / minimises during this attempt">
+                <AlertTriangle className="h-3.5 w-3.5" /> {tabWarnings}
+              </span>
+            )}
           </div>
-          <div className={cn('flex items-center gap-2 rounded-lg border px-3 py-1.5 font-mono text-sm font-bold',
-            lowTime ? 'animate-pulse border-rose-500/50 bg-rose-500/10 text-rose-700 dark:text-rose-300' : 'border-primary/30 bg-primary/10 text-primary')}>
-            <Timer className="h-4 w-4" />
-            {timeLabel}
+          <div className="flex items-center gap-1.5">
+            <div className="flex items-center rounded-lg border border-border" role="group" aria-label="Question font size">
+              <button type="button" className="flex h-9 w-8 items-center justify-center text-xs font-bold text-muted-foreground hover:text-foreground disabled:opacity-40"
+                disabled={fontScaleIdx === 0} aria-label="Decrease font size"
+                onClick={() => { const i = Math.max(0, fontScaleIdx - 1); setFontScaleIdx(i); writeLocal('jee-nexus:exam-font-scale', String(FONT_SCALES[i])) }}>
+                A−
+              </button>
+              <button type="button" className="flex h-9 w-8 items-center justify-center text-sm font-bold text-muted-foreground hover:text-foreground disabled:opacity-40"
+                disabled={fontScaleIdx === FONT_SCALES.length - 1} aria-label="Increase font size"
+                onClick={() => { const i = Math.min(FONT_SCALES.length - 1, fontScaleIdx + 1); setFontScaleIdx(i); writeLocal('jee-nexus:exam-font-scale', String(FONT_SCALES[i])) }}>
+                A+
+              </button>
+            </div>
+            <button type="button" className={cn(headerBtn, calcOpen && 'border-primary bg-primary/10 text-primary')} onClick={() => setCalcOpen((o) => !o)} aria-label="Toggle calculator" title="Calculator">
+              <Calculator className="h-4 w-4" />
+            </button>
+            <button type="button" className={cn(headerBtn, scratchOpen && 'border-primary bg-primary/10 text-primary')} onClick={() => setScratchOpen((o) => !o)} aria-label="Toggle rough-work scratchpad" title="Rough work">
+              <NotebookPen className="h-4 w-4" />
+            </button>
+            <button type="button" className={headerBtn} onClick={() => setHelpOpen(true)} aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)">
+              <Keyboard className="h-4 w-4" />
+            </button>
+            <button type="button" className={headerBtn} onClick={toggleFullscreen} aria-label="Toggle fullscreen" title="Fullscreen">
+              {isFullscreen ? <Minimize className="h-4 w-4" /> : <Maximize className="h-4 w-4" />}
+            </button>
+            {pausable && (
+              <Button variant="outline" size="sm" className="h-9" onClick={() => void pauseExam()} disabled={pauseBusy || paused}
+                title="Pause this self-paced test — the server clock freezes (P)">
+                {pauseBusy ? <Loader2 className="mr-1.5 h-4 w-4 animate-spin" /> : <Pause className="mr-1.5 h-4 w-4" />} Pause
+              </Button>
+            )}
+            <Button variant="outline" size="sm" className="h-9" onClick={() => setExitOpen(true)}
+              title={pausable ? 'Save progress and leave — pause first to freeze the clock' : 'Save progress and leave — the timer keeps running'}>
+              <LogOut className="mr-1.5 h-4 w-4" /> Save &amp; Exit
+            </Button>
+            <div className={cn('flex items-center gap-2 rounded-lg border px-3 py-1.5 font-mono text-sm font-bold',
+              lowTime ? 'animate-pulse border-rose-500/50 bg-rose-500/10 text-rose-700 dark:text-rose-300' : 'border-primary/30 bg-primary/10 text-primary')}>
+              <Timer className="h-4 w-4" />
+              {timeLabel}
+            </div>
           </div>
         </div>
       </header>
@@ -240,7 +792,7 @@ export function ExamRunner({ data, onFinish }: { data: StartResponse; onFinish: 
               <button
                 key={s.key}
                 type="button"
-                onClick={() => { setSectionIdx(i); setCurrentId(s.ids[0]) }}
+                onClick={() => switchSection(i)}
                 className={cn('rounded-lg border px-4 py-2 text-sm font-medium transition-colors',
                   sectionIdx === i ? 'border-primary bg-primary/15 text-primary' : 'border-border hover:border-primary/40')}
                 style={sectionIdx === i ? { color: SUBJECT_COLORS[s.key], borderColor: SUBJECT_COLORS[s.key] } : undefined}
@@ -254,7 +806,33 @@ export function ExamRunner({ data, onFinish }: { data: StartResponse; onFinish: 
           <ScrollArea className="surface flex-1 rounded-2xl p-5">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
               <span className="font-medium text-foreground">Question {currentIndex + 1} of {questions.length}</span>
-              <span className="capitalize">{q.sourceShift ?? ''} {q.sourceYear ? `· ${q.sourceYear}` : ''} · {q.chapterName}</span>
+              {/* subject/section + type only — chapter/source stay hidden in exam mode */}
+              <span>{sections[sectionIdx]?.label} · {typeLabel(q.type, marking)}</span>
+              <span className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={toggleMark}
+                  aria-pressed={currentMarked}
+                  className={cn('flex h-8 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium transition-colors',
+                    currentMarked ? 'border-violet-600/50 bg-violet-500/15 text-violet-700 dark:border-violet-400/50 dark:text-violet-300' : 'border-border hover:border-violet-500/50')}
+                  title="Mark / unmark for review (M)"
+                >
+                  <Flag className={cn('h-3.5 w-3.5', currentMarked && 'fill-current')} />
+                  {currentMarked ? 'Marked' : 'Mark'}
+                </button>
+                <button
+                  type="button"
+                  onClick={toggleBookmark}
+                  disabled={bookmarkBusy}
+                  aria-pressed={bookmarked}
+                  className={cn('flex h-8 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium transition-colors disabled:opacity-50',
+                    bookmarked ? 'border-amber-600/50 bg-amber-500/15 text-amber-700 dark:border-amber-400/50 dark:text-amber-300' : 'border-border hover:border-amber-500/50')}
+                  title="Bookmark this question (B)"
+                >
+                  {bookmarked ? <BookmarkCheck className="h-3.5 w-3.5" /> : <Bookmark className="h-3.5 w-3.5" />}
+                  {bookmarked ? 'Bookmarked' : 'Bookmark'}
+                </button>
+              </span>
             </div>
             {/* original-paper scans are the authoritative rendering; plain
                 diagrams render alongside the text instead */}
@@ -280,52 +858,31 @@ export function ExamRunner({ data, onFinish }: { data: StartResponse; onFinish: 
                       <summary className="cursor-pointer select-none text-xs font-medium text-muted-foreground hover:text-foreground">
                         View extracted text (for copy / search)
                       </summary>
-                      <div className="mt-2 whitespace-pre-wrap break-words text-[14px] leading-relaxed text-muted-foreground"><MathText text={q.text} /></div>
+                      <div className="mt-2 whitespace-pre-wrap break-words leading-relaxed text-muted-foreground" style={{ fontSize: 14 * fontScale }}><MathText text={q.text} /></div>
                     </details>
                   ) : (
-                    <div className="min-w-0 break-words text-[15px] leading-relaxed"><MathText text={q.text} /></div>
+                    <div className="min-w-0 break-words leading-relaxed" style={{ fontSize: 15 * fontScale }}><MathText text={q.text} /></div>
                   )}
                 </>
               )
             })()}
 
-            {q.type === 'mcq_single' && (
+            {(q.type === 'mcq_single' || q.type === 'mcq_multi') && (
               <div className="mt-5 space-y-2.5">
+                {q.type === 'mcq_multi' && (
+                  <p className="text-xs text-muted-foreground">One or more options may be correct — {marking.mcqMulti.partial ? 'partial marking applies' : 'all correct options are required'}{marking.mcqMulti.incorrect === 0 ? ', no negative marking' : `, ${fmtMarks(marking.mcqMulti.incorrect)} if any wrong option is chosen`}.</p>
+                )}
                 {q.options.map((opt) => {
                   const sel = currentAnswerIncludes(answers, currentId, opt.idx)
                   return (
-                    <label key={opt.idx} className={cn('flex cursor-pointer items-start gap-3 rounded-xl border px-4 py-3 text-sm transition-colors',
-                      sel ? 'border-primary/60 bg-primary/[0.08]' : 'hover:border-primary/40')}>
+                    <label key={opt.idx} className={cn('flex cursor-pointer items-start gap-3 rounded-xl border px-4 py-3 transition-colors',
+                      sel ? 'border-primary/60 bg-primary/[0.08]' : 'hover:border-primary/40')}
+                      style={{ fontSize: 14 * fontScale }}>
                       <input
-                        type="radio"
+                        type={q.type === 'mcq_single' ? 'radio' : 'checkbox'}
                         name={`exam-${currentId}`}
                         checked={sel}
-                        onChange={() => setAnswer({ selectedOptions: [opt.idx] }, { selectedOptions: [opt.idx] })}
-                        className="mt-1 accent-[var(--primary)]"
-                      />
-                      <span className="font-semibold text-muted-foreground">{OPTION_LABELS[opt.idx]}.</span>
-                      <span className="min-w-0 flex-1 leading-relaxed"><MathText option text={opt.text} /></span>
-                    </label>
-                  )
-                })}
-              </div>
-            )}
-            {q.type === 'mcq_multi' && (
-              <div className="mt-5 space-y-2.5">
-                <p className="text-xs text-muted-foreground">One or more options may be correct — partial marking applies.</p>
-                {q.options.map((opt) => {
-                  const sel = currentAnswerIncludes(answers, currentId, opt.idx)
-                  return (
-                    <label key={opt.idx} className={cn('flex cursor-pointer items-start gap-3 rounded-xl border px-4 py-3 text-sm transition-colors',
-                      sel ? 'border-primary/60 bg-primary/[0.08]' : 'hover:border-primary/40')}>
-                      <input
-                        type="checkbox"
-                        checked={sel}
-                        onChange={() => {
-                          const cur = answers[currentId]?.selectedOptions ?? []
-                          const next = sel ? cur.filter((i) => i !== opt.idx) : [...cur, opt.idx].sort((a, b) => a - b)
-                          setAnswer({ selectedOptions: next }, { selectedOptions: next })
-                        }}
+                        onChange={() => selectOption(opt.idx)}
                         className="mt-1 accent-[var(--primary)]"
                       />
                       <span className="font-semibold text-muted-foreground">{OPTION_LABELS[opt.idx]}.</span>
@@ -343,35 +900,34 @@ export function ExamRunner({ data, onFinish }: { data: StartResponse; onFinish: 
                   inputMode="decimal"
                   placeholder="e.g. 12.5"
                   value={answers[currentId]?.numericalValue ?? ''}
-                  onChange={(e) => setAnswers((a) => ({ ...a, [currentId]: { ...a[currentId], numericalValue: e.target.value } }))}
-                  onBlur={() => persist(currentId, { numericalValue: answers[currentId]?.numericalValue ?? '' })}
+                  onChange={(e) => {
+                    const value = e.target.value
+                    setAnswers((a) => ({ ...a, [currentId]: { ...a[currentId], numericalValue: value } }))
+                    scheduleNumericalSave(currentId, value)
+                  }}
+                  onBlur={flushPendingNumerical}
                   className="mt-2 max-w-[220px] font-mono text-base"
                 />
+                <p className="mt-1.5 text-xs text-muted-foreground">Saves automatically as you type.</p>
               </div>
             )}
           </ScrollArea>
 
           {/* action bar (NTA layout) */}
           <div className="mt-3 flex flex-wrap items-center gap-2">
-            <Button variant="outline" className="min-h-11" onClick={() => setCurrentId(questions[Math.max(0, currentIndex - 1)].examQuestionId)} disabled={currentIndex === 0}>
+            <Button variant="outline" className="min-h-11" onClick={() => { const prev = questions[currentIndex - 1]; if (prev) goTo(prev.examQuestionId) }} disabled={currentIndex === 0}>
               <ChevronLeft className="mr-1 h-4 w-4" /> Previous
             </Button>
-            <Button variant="outline" className="min-h-11" onClick={() => { setAnswer({ markedForReview: true }, { markedForReview: true }); nextQ() }}>
-              <BookmarkPlus className="mr-1 h-4 w-4" /> Mark for Review &amp; Next
+            <Button variant="outline" className="min-h-11" onClick={markAndNext}>
+              <Flag className={cn('mr-1 h-4 w-4', currentMarked && 'fill-current')} />
+              {currentMarked ? 'Unmark & Next' : 'Mark for Review & Next'}
             </Button>
-            <Button
-              variant="outline"
-              className="min-h-11"
-              onClick={() => {
-                const patch = q.type === 'numerical' ? { numericalValue: '' } : { selectedOptions: [] }
-                setAnswer(patch, patch)
-              }}
-            >
+            <Button variant="outline" className="min-h-11" onClick={clearResponse}>
               <Eraser className="mr-1 h-4 w-4" /> Clear Response
             </Button>
             <div className="flex-1" />
-            <Button className="min-h-11" onClick={() => { persist(currentId, {}); nextQ() }}>
-              <Save className="mr-1 h-4 w-4" /> Save &amp; Next
+            <Button className="min-h-11" onClick={saveAndNext}>
+              <Save className="mr-1 h-4 w-4" /> {currentIndex === questions.length - 1 ? 'Save & Review Submit' : 'Save & Next'}
             </Button>
           </div>
         </div>
@@ -429,7 +985,9 @@ export function ExamRunner({ data, onFinish }: { data: StartResponse; onFinish: 
       {/* mobile palette */}
       <div className="border-t border-border p-3 lg:hidden">
         <details>
-          <summary className="flex min-h-11 cursor-pointer items-center justify-center text-center text-sm font-medium text-primary">Question palette</summary>
+          <summary className="flex min-h-11 cursor-pointer items-center justify-center text-center text-sm font-medium text-primary">
+            Question palette · {counts.answered + counts.answeredMarked} answered · {counts.marked + counts.answeredMarked} marked
+          </summary>
           <div className="mt-3 grid grid-cols-5 gap-2 sm:grid-cols-6">
             {questions.map((x, i) => {
               const a = answers[x.examQuestionId]
@@ -437,6 +995,7 @@ export function ExamRunner({ data, onFinish }: { data: StartResponse; onFinish: 
               return (
                 <button key={x.examQuestionId} type="button" onClick={() => goTo(x.examQuestionId)}
                   className={cn('flex min-h-11 items-center justify-center rounded-lg border text-xs font-semibold',
+                    x.examQuestionId === currentId && 'ring-2 ring-primary ring-offset-2 ring-offset-background',
                     a?.markedForReview && has && 'border-violet-600/50 bg-violet-500/20 text-violet-700 ring-2 ring-emerald-500 dark:border-violet-400/50 dark:text-violet-300 dark:ring-emerald-400',
                     a?.markedForReview && !has && 'border-violet-600/50 bg-violet-500/20 text-violet-700 dark:border-violet-400/50 dark:text-violet-300',
                     !a?.markedForReview && has && 'border-emerald-600/50 bg-emerald-500/20 text-emerald-700 dark:border-emerald-400/50 dark:text-emerald-300',
@@ -453,6 +1012,39 @@ export function ExamRunner({ data, onFinish }: { data: StartResponse; onFinish: 
         </details>
       </div>
 
+      {calcOpen && <ExamCalculator onClose={() => setCalcOpen(false)} />}
+      {scratchOpen && <ExamScratchpad attemptId={data.attemptId} onClose={() => setScratchOpen(false)} />}
+
+      {/* paused overlay — paper hidden, countdown frozen, server clock frozen */}
+      {paused && (
+        <div className="fixed inset-0 z-[70] flex items-center justify-center bg-background/95 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="Test paused">
+          <div className="surface w-full max-w-md rounded-2xl p-6 text-center shadow-lg">
+            <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full border border-primary/30 bg-primary/10 text-primary">
+              <Pause className="h-7 w-7" />
+            </div>
+            <h2 className="text-xl font-bold">Test paused</h2>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+              The server clock is frozen — paused time does not count against you.
+              Resume shifts your deadline by the time you were away.
+            </p>
+            <div className="mx-auto mt-4 flex w-fit items-center gap-2 rounded-lg border border-primary/30 bg-primary/10 px-4 py-2 font-mono text-lg font-bold text-primary">
+              <Timer className="h-5 w-5" /> {timeLabel}
+              <span className="font-sans text-xs font-medium">remaining</span>
+            </div>
+            <p className="mt-3 text-xs text-muted-foreground">
+              {counts.answered + counts.answeredMarked} of {questions.length} answered · answers autosaved
+            </p>
+            <Button className="mt-5 h-12 w-full text-base" onClick={() => void resumeExam()} disabled={pauseBusy}>
+              {pauseBusy ? <Loader2 className="mr-2 h-5 w-5 animate-spin" /> : <Play className="mr-2 h-5 w-5" />}
+              {pauseBusy ? 'Resuming…' : 'Resume test'}
+            </Button>
+            <Button variant="ghost" className="mt-2 w-full" onClick={saveAndExit} disabled={exiting || pauseBusy}>
+              <LogOut className="mr-1.5 h-4 w-4" /> {exiting ? 'Saving…' : 'Save & exit (stays paused)'}
+            </Button>
+          </div>
+        </div>
+      )}
+
       {/* submit confirmation (NTA-style) */}
       <Dialog open={submitOpen} onOpenChange={setSubmitOpen}>
         <DialogContent>
@@ -467,12 +1059,77 @@ export function ExamRunner({ data, onFinish }: { data: StartResponse; onFinish: 
             <SummaryRow label="Answered + marked" value={counts.answeredMarked} className="text-violet-700 dark:text-violet-300" />
             <SummaryRow label="Not visited" value={counts.notVisited} className="text-muted-foreground" />
             <SummaryRow label="Time remaining" value={timeLabel} className="text-primary" />
+            {tabWarnings > 0 && <SummaryRow label="Tab-switch warnings" value={tabWarnings} className="text-amber-700 dark:text-amber-300" />}
+            {(saveStatus.pending > 0 || saveStatus.failed > 0) && (
+              <SummaryRow label="Answers still saving" value={saveStatus.pending + saveStatus.failed} className="text-amber-700 dark:text-amber-300" />
+            )}
           </div>
           <DialogFooter>
             <Button variant="ghost" onClick={() => setSubmitOpen(false)}>Continue exam</Button>
             <Button variant="destructive" onClick={doSubmit} disabled={submitting}>
               {submitting ? 'Submitting…' : 'Yes, submit'}
             </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      {/* save & exit confirmation — resumable; timer runs unless paused first */}
+      <Dialog open={exitOpen} onOpenChange={setExitOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Save &amp; exit?</DialogTitle>
+            <DialogDescription>
+              Your answers are autosaved and this attempt stays resumable from the mock list.
+              {pausable
+                ? ' Exiting without pausing leaves the timer running — use Pause first if you want the clock frozen while you are away.'
+                : ' The exam timer keeps running on the server while you are away — timed mocks cannot be paused, and the paper auto-submits at zero even if you never come back.'}
+            </DialogDescription>
+          </DialogHeader>
+          <div className="grid grid-cols-2 gap-2 text-sm">
+            <SummaryRow label="Answered" value={counts.answered + counts.answeredMarked} className="text-emerald-700 dark:text-emerald-300" />
+            <SummaryRow label="Time remaining" value={timeLabel} className="text-primary" />
+          </div>
+          <DialogFooter>
+            <Button variant="ghost" onClick={() => setExitOpen(false)}>Stay in exam</Button>
+            {pausable && (
+              <Button variant="outline" disabled={pauseBusy} onClick={() => { setExitOpen(false); void pauseExam() }}>
+                <Pause className="mr-1.5 h-4 w-4" /> Pause instead
+              </Button>
+            )}
+            <Button onClick={saveAndExit} disabled={exiting}>
+              {exiting ? 'Saving…' : 'Save & Exit'}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      {/* keyboard shortcuts help */}
+      <Dialog open={helpOpen} onOpenChange={setHelpOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Keyboard shortcuts</DialogTitle>
+            <DialogDescription>Shortcuts pause while you type in the numerical answer box or rough-work notes.</DialogDescription>
+          </DialogHeader>
+          <div className="space-y-1.5 text-sm">
+            {[
+              ['1 – 4', 'Select / toggle option A–D'],
+              ['→', 'Next question (crosses sections)'],
+              ['←', 'Previous question'],
+              ['S', 'Save & Next'],
+              ['M', 'Mark / unmark for review'],
+              ['C', 'Clear response'],
+              ['B', 'Bookmark question'],
+              ...(pausable ? [['P', 'Pause test (clock freezes)']] : []),
+              ['?', 'This help'],
+            ].map(([key, label]) => (
+              <div key={key} className="flex items-center justify-between rounded-lg border border-border px-3 py-2">
+                <span className="text-muted-foreground">{label}</span>
+                <kbd className="rounded border border-border bg-muted px-2 py-0.5 font-mono text-xs font-semibold">{key}</kbd>
+              </div>
+            ))}
+          </div>
+          <DialogFooter>
+            <Button onClick={() => setHelpOpen(false)}>Done</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>

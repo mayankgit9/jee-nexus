@@ -2,6 +2,7 @@ import { NextRequest } from 'next/server'
 import { db } from '@/lib/db'
 import { requireUser, jsonError, HttpError, rateLimit } from '@/lib/auth'
 import { ensureDefaultPatterns } from '@/lib/examService'
+import { assessPaper, yearHasOptionalNumerical } from '@/lib/exam'
 import type { Prisma } from '@prisma/client'
 
 /**
@@ -41,6 +42,10 @@ export async function POST(req: NextRequest) {
     const date = String(body.date ?? '').trim().slice(0, 10)
     const shift = String(body.shift ?? '').trim()
     const mode: 'simulated' | 'full' = body.mode === 'full' ? 'full' : 'simulated'
+    // Inflated papers (>90 questions — duplicates leaked into the shift,
+    // notably some 2021 papers) are blocked unless the student explicitly
+    // confirms they want the as-is set. Incomplete papers (<70) warn only.
+    const allowInflated = body.allowInflated === true
     if (!Number.isInteger(year) || year < 2015 || year > 2100) throw new HttpError(400, 'Valid year is required')
     if (!shift || shift.length > 40) throw new HttpError(400, 'Valid shift is required')
 
@@ -56,7 +61,20 @@ export async function POST(req: NextRequest) {
       include: { _count: { select: { examQuestions: true } } },
     })
     if (existing && existing.isPublished && existing._count.examQuestions > 0) {
-      return Response.json({ examId: existing.id, questionCount: existing._count.examQuestions, reused: true })
+      const assessment = assessPaper(year, existing._count.examQuestions)
+      if (assessment.completeness === 'inflated' && existing._count.examQuestions > 90 && !allowInflated) {
+        throw new HttpError(
+          422,
+          `This shift has ${existing._count.examQuestions} questions in the bank — more than any real JEE Main paper (max 90). ` +
+            'Duplicates are included. Confirm to take it as-is, or pick another shift.'
+        )
+      }
+      return Response.json({
+        examId: existing.id,
+        questionCount: existing._count.examQuestions,
+        reused: true,
+        ...assessment,
+      })
     }
 
     // ---- gather the real paper (this year+date+shift) ----
@@ -74,6 +92,20 @@ export async function POST(req: NextRequest) {
       take: 20_000,
     })
     if (all.length === 0) throw new HttpError(404, `No questions found for ${dateLabel} ${shift}`)
+
+    const subjectCounts: Record<string, number> = {}
+    for (const q of all) {
+      const sk = keyById.get(q.subjectId) ?? 'other'
+      subjectCounts[sk] = (subjectCounts[sk] ?? 0) + 1
+    }
+    const assessment = assessPaper(year, all.length, subjectCounts)
+    if (all.length > 90 && !allowInflated) {
+      throw new HttpError(
+        422,
+        `This shift has ${all.length} questions in the bank — more than any real JEE Main paper (max 90). ` +
+          'Duplicates are included. Confirm to take it as-is, or pick another shift.'
+      )
+    }
 
     // Authentic order: continuous papers are globally numbered (1-90 / 1-75),
     // so the question number IS the paper order. Per-subject papers number each
@@ -103,7 +135,12 @@ export async function POST(req: NextRequest) {
       return a.id.localeCompare(b.id)
     })
 
-    const pattern = await db.examPattern.findUnique({ where: { key: 'jee-main-2025' } })
+    // 2021–2024 papers carry the optional-numerical rule in their pattern
+    // (attempt any 5 of 10 numericals per subject, max 300).
+    const patternKey = yearHasOptionalNumerical(year) ? 'jee-main-pre2025' : 'jee-main-2025'
+    const pattern =
+      (await db.examPattern.findUnique({ where: { key: patternKey } })) ??
+      (await db.examPattern.findUnique({ where: { key: 'jee-main-2025' } }))
     if (!pattern) throw new HttpError(500, 'Exam pattern missing')
 
     const durationMinutes = mode === 'simulated' ? SIM_DURATION : FULL_DURATION
@@ -136,6 +173,10 @@ export async function POST(req: NextRequest) {
               mode,
               durationMinutes,
               authentic: true,
+              completeness: assessment.completeness,
+              expectedTotal: assessment.expectedTotal,
+              optionalNumerical: assessment.optionalNumerical,
+              selfPaced: mode === 'full',
             } as unknown as Prisma.InputJsonValue,
             isPublished: true,
             createdById: user.id,
@@ -170,6 +211,7 @@ export async function POST(req: NextRequest) {
       questionCount: questionRows.length,
       reused: !created,
       mode,
+      ...assessment,
     })
   } catch (err) {
     return jsonError(err)

@@ -2,6 +2,8 @@ import { NextRequest } from 'next/server'
 import { db } from '@/lib/db'
 import { requireUser, jsonError, HttpError } from '@/lib/auth'
 import { toPublicSolution } from '@/lib/questions'
+import { resolveOptionalNumerical } from '@/lib/exam'
+import type { ExamPatternConfig } from '@/lib/types'
 
 /**
  * GET /api/exam/result?attemptId=... — full result + question-wise review with solutions.
@@ -69,17 +71,83 @@ export async function GET(req: NextRequest) {
     }
 
     const byExamQuestionId = new Map(attempt.answers.map((a) => [a.examQuestionId, a]))
-    const sectionTotals = new Map<string, { marks: number; max: number; correct: number; wrong: number; unattempted: number }>()
+    const questionIds = attempt.exam.examQuestions.map((eq) => eq.question.id)
+    const examQuestionIds = attempt.exam.examQuestions.map((eq) => eq.id)
+
+    // Review extras in three batched queries: the student's bookmarks and
+    // mistake tags for these questions, plus peer performance on the same
+    // exam questions (other submitted attempts of this exam; own attempt
+    // excluded). Peer stats are only surfaced with >= 3 graded peer
+    // answers — below that the payload says so instead of inventing a %.
+    const [bookmarks, mistakeEntries, peerAnswers] = await Promise.all([
+      db.bookmark.findMany({
+        where: { userId: user.id, questionId: { in: questionIds } },
+        select: { questionId: true },
+      }),
+      db.mistakeEntry.findMany({
+        where: { userId: user.id, questionId: { in: questionIds } },
+        select: { questionId: true, category: true },
+      }),
+      db.examAttemptAnswer.findMany({
+        where: {
+          examQuestionId: { in: examQuestionIds },
+          examAttemptId: { not: attempt.id },
+          isCorrect: { not: null },
+          // peers = other students; own retakes of the same exam excluded
+          examAttempt: { status: { in: ['submitted', 'expired'] }, userId: { not: user.id } },
+        },
+        select: { examQuestionId: true, isCorrect: true, marksAwarded: true, timeSpentSeconds: true },
+        orderBy: { updatedAt: 'desc' },
+        take: 10000,
+      }),
+    ])
+    const bookmarkedIds = new Set(bookmarks.map((b) => b.questionId))
+    const mistakeCategoryByQuestionId = new Map(mistakeEntries.map((m) => [m.questionId, m.category]))
+    const peerByExamQuestionId = new Map<string, { graded: number; correct: number; partial: number; timeSum: number; timeN: number }>()
+    for (const p of peerAnswers) {
+      const e = peerByExamQuestionId.get(p.examQuestionId) ??
+        { graded: 0, correct: 0, partial: 0, timeSum: 0, timeN: 0 }
+      e.graded++
+      if (p.isCorrect === true) e.correct++
+      else if ((p.marksAwarded ?? 0) > 0) e.partial++
+      if (p.timeSpentSeconds > 0) { e.timeSum += p.timeSpentSeconds; e.timeN++ }
+      peerByExamQuestionId.set(p.examQuestionId, e)
+    }
+
+    const sectionTotals = new Map<string, { marks: number; max: number; correct: number; partial: number; wrong: number; unattempted: number }>()
+    // Section max honours the optional-numerical cap (2021–2024 papers:
+    // only attemptAny numericals per subject count toward the max, so a
+    // 30-question subject maxes at 100, not 120) — same rule submit uses.
+    const patternConfig = attempt.exam.pattern.config as unknown as ExamPatternConfig
+    const optionalRule = resolveOptionalNumerical(patternConfig, attempt.exam.year)
+    const numericalSlotsUsed = new Map<string, number>()
 
     const review = attempt.exam.examQuestions.map((eq) => {
       const q = eq.question
       const ans = byExamQuestionId.get(eq.id)
-      const sec = sectionTotals.get(eq.section) ?? { marks: 0, max: 0, correct: 0, wrong: 0, unattempted: 0 }
+      const sec = sectionTotals.get(eq.section) ?? { marks: 0, max: 0, correct: 0, partial: 0, wrong: 0, unattempted: 0 }
       sec.marks += ans?.marksAwarded ?? 0
       const graded = ans != null && ans.isCorrect !== null
-      sec.max += 4
-      if (graded && (ans.isCorrect === true || (ans.marksAwarded ?? 0) > 0)) {
+      const qCorrectMarks =
+        q.type === 'mcq_single' ? patternConfig.marking.mcqSingle.correct
+          : q.type === 'mcq_multi' ? patternConfig.marking.mcqMulti.correct
+            : patternConfig.marking.numerical.correct
+      if (q.type === 'numerical' && optionalRule) {
+        const used = numericalSlotsUsed.get(eq.section) ?? 0
+        if (used < optionalRule.attemptAny) {
+          sec.max += qCorrectMarks
+          numericalSlotsUsed.set(eq.section, used + 1)
+        }
+      } else {
+        sec.max += qCorrectMarks
+      }
+      // Partial credit (mcq_multi, marks > 0, not fully correct) is its own
+      // bucket — it used to count as "correct" here but "incorrect" in
+      // analytics and the result header.
+      if (graded && ans.isCorrect === true) {
         sec.correct++
+      } else if (graded && (ans.marksAwarded ?? 0) > 0) {
+        sec.partial++
       } else if (graded) {
         sec.wrong++
       } else {
@@ -89,17 +157,23 @@ export async function GET(req: NextRequest) {
       }
       sectionTotals.set(eq.section, sec)
 
+      const peer = peerByExamQuestionId.get(eq.id)
+      const peerGraded = peer?.graded ?? 0
+      const peerSufficient = peerGraded >= 3
+
       return {
         examQuestionId: eq.id,
         order: eq.order,
         section: eq.section,
         question: {
+          id: q.id,
           publicId: q.publicId,
           type: q.type,
           text: q.text,
           options: [...q.options].sort((a, b) => a.idx - b.idx).map((o) => ({ idx: o.idx, text: o.text, isCorrect: o.isCorrect })),
           images: q.images.filter((i) => i.kind === 'question').map((i) => ({ url: i.url, altText: i.altText })),
           chapterName: q.chapter.name,
+          subtopic: q.subtopic,
           difficulty: q.difficulty,
           sourceYear: q.sourceYear,
           numericalAnswer: q.numericalAnswer,
@@ -111,6 +185,18 @@ export async function GET(req: NextRequest) {
           isCorrect: ans?.isCorrect ?? null,
           marksAwarded: ans?.marksAwarded ?? 0,
           timeSpentSeconds: ans?.timeSpentSeconds ?? 0,
+          visited: ans?.visited ?? false,
+          markedForReview: ans?.markedForReview ?? false,
+        },
+        bookmarked: bookmarkedIds.has(q.id),
+        mistakeCategory: mistakeCategoryByQuestionId.get(q.id) ?? null,
+        peer: {
+          attempts: peerGraded,
+          sufficient: peerSufficient,
+          percentCorrect: peerSufficient ? Math.round((100 * (peer?.correct ?? 0)) / peerGraded) : null,
+          percentPartial: peerSufficient ? Math.round((100 * (peer?.partial ?? 0)) / peerGraded) : null,
+          avgTimeSeconds:
+            peerSufficient && peer && peer.timeN > 0 ? Math.round(peer.timeSum / peer.timeN) : null,
         },
         solution: q.solution ? toPublicSolution(q.solution) : null,
       }

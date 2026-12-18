@@ -1,6 +1,7 @@
 import { NextRequest } from 'next/server'
 import { db } from '@/lib/db'
 import { requireUser, jsonError, HttpError, rateLimit } from '@/lib/auth'
+import { PAUSE_CONFIG_PREFIX } from '@/lib/examService'
 import type { Prisma } from '@prisma/client'
 
 /**
@@ -15,7 +16,8 @@ export async function GET() {
   try {
     const user = await requireUser()
     const rows = await db.savedTestConfig.findMany({
-      where: { userId: user.id },
+      // pause-state sentinels share this table (see examService) — never list them
+      where: { userId: user.id, NOT: { name: { startsWith: PAUSE_CONFIG_PREFIX } } },
       orderBy: { updatedAt: 'desc' },
       take: 50,
     })
@@ -32,6 +34,7 @@ export async function POST(req: NextRequest) {
     const body = await req.json()
     const name = String(body.name ?? '').trim().slice(0, 80)
     if (!name) throw new HttpError(400, 'name is required')
+    if (name.startsWith(PAUSE_CONFIG_PREFIX)) throw new HttpError(400, 'That name is reserved')
     if (typeof body.config !== 'object' || body.config === null) throw new HttpError(400, 'config is required')
     const row = await db.savedTestConfig.create({
       data: { userId: user.id, name, config: body.config },
@@ -51,7 +54,7 @@ export async function PATCH(req: NextRequest) {
     const data: { name?: string; config?: Prisma.InputJsonValue; updatedAt: Date } = { updatedAt: new Date() }
     if (typeof body.name === 'string' && body.name.trim()) data.name = body.name.trim().slice(0, 80)
     if (typeof body.config === 'object' && body.config !== null) data.config = body.config as Prisma.InputJsonValue
-    const r = await db.savedTestConfig.updateMany({ where: { id, userId: user.id }, data })
+    const r = await db.savedTestConfig.updateMany({ where: { id, userId: user.id, NOT: { name: { startsWith: PAUSE_CONFIG_PREFIX } } }, data })
     if (r.count === 0) throw new HttpError(404, 'Config not found')
     return Response.json({ ok: true })
   } catch (err) {
@@ -64,7 +67,7 @@ export async function DELETE(req: NextRequest) {
     const user = await requireUser()
     const id = req.nextUrl.searchParams.get('id')
     if (!id) throw new HttpError(400, 'id is required')
-    const r = await db.savedTestConfig.deleteMany({ where: { id, userId: user.id } })
+    const r = await db.savedTestConfig.deleteMany({ where: { id, userId: user.id, NOT: { name: { startsWith: PAUSE_CONFIG_PREFIX } } } })
     if (r.count === 0) throw new HttpError(404, 'Config not found')
     return Response.json({ ok: true })
   } catch (err) {

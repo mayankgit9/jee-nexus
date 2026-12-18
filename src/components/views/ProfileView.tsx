@@ -34,6 +34,7 @@ import { Separator } from '@/components/ui/separator'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import type { SessionUser } from '@/lib/types'
 import { api } from '@/lib/client'
+import { GeminiSettings } from '@/components/ai/GeminiSettings'
 import { toast } from '@/hooks/use-toast'
 import { cn } from '@/lib/utils'
 
@@ -288,7 +289,10 @@ export function ProfileView({ user, onUserChange }: { user: SessionUser | null; 
                   )}
                 </motion.div>
               )}
-              <motion.div {...reveal(4)} whileTap={{ scale: 0.97 }} whileHover={reduce ? undefined : { y: -1 }}>
+              <motion.div {...reveal(4)}>
+                <GeminiSettings />
+              </motion.div>
+              <motion.div {...reveal(5)} whileTap={{ scale: 0.97 }} whileHover={reduce ? undefined : { y: -1 }}>
                 <Button variant="outline" className="h-11 w-full" onClick={logout}>
                   <LogOut className="mr-2 h-4 w-4" /> Sign out
                 </Button>
@@ -914,6 +918,10 @@ export function ProfileView({ user, onUserChange }: { user: SessionUser | null; 
           </motion.div>
         </motion.div>
       </AnimatePresence>
+      {/* Settings work signed-out too: the Gemini key is per-device. */}
+      <div className="mt-4">
+        <GeminiSettings />
+      </div>
       <p className="mt-4 px-4 text-center text-xs text-muted-foreground/70">
         By continuing you agree to honest practice — this platform never shares or sells your data.
       </p>

@@ -3,11 +3,12 @@
 // Custom Test Builder (Part F, 0019): rich mixed-subject/chapter/topic/year/shift/
 // difficulty/type/attempt-state filters. Questions are drawn ONLY from the verified
 // bank — never fabricated — and never duplicated within one exam.
-import { db } from '@/lib/db'
-import { JEE_MAIN_2025_PATTERN } from '@/lib/exam'
+import { db, dbClient } from '@/lib/db'
+import { JEE_MAIN_2025_PATTERN, JEE_MAIN_PRE2025_PATTERN, gradeAttempt, type ExtendedExamPatternConfig } from '@/lib/exam'
 import type { ExamPatternConfig, SubjectKey } from '@/lib/types'
-import { createHash } from 'crypto'
+import { createHash, randomBytes, timingSafeEqual } from 'crypto'
 import type { Prisma } from '@prisma/client'
+import { isOutOfSyllabusQuestion } from '@/lib/syllabus'
 
 function mulberry32(seed: number) {
   return function () {
@@ -35,6 +36,20 @@ export async function ensureDefaultPatterns(): Promise<void> {
       config: JEE_MAIN_2025_PATTERN as unknown as Prisma.InputJsonValue,
     },
   })
+  // 2021–2024 papers: 90 printed, attempt any 5 of 10 numericals per
+  // subject, max 300. Existing paper exams created under the 2025 pattern
+  // still grade correctly — gradeAttempt derives the rule from exam year.
+  await db.examPattern.upsert({
+    where: { key: 'jee-main-pre2025' },
+    update: {},
+    create: {
+      key: 'jee-main-pre2025',
+      name: 'JEE Main 2021–2024 pattern',
+      description: '90 printed · 180 minutes · attempt any 5 of 10 numericals per subject · max 300 · +4/-1',
+      durationMinutes: 180,
+      config: JEE_MAIN_PRE2025_PATTERN as unknown as Prisma.InputJsonValue,
+    },
+  })
 }
 
 /** Custom Test Builder filters (0019). All optional; combined with AND. */
@@ -45,6 +60,12 @@ export interface BuilderFilters {
   difficulties?: string[]
   types?: string[]
   year?: number
+  /** Explicit year list (custom year chips) — intersected with yearRanges. */
+  years?: number[]
+  /** Inclusive year ranges, e.g. [{ from: 2024, to: 2026 }] for "last 3 years". */
+  yearRanges?: { from: number; to: number }[]
+  /** Exclude questions from dropped JEE Main chapters/topics (see lib/syllabus). */
+  excludeOutOfSyllabus?: boolean
   shift?: string
   /** 'unattempted' / 'incorrect' / 'bookmarked' need a user id (server-side only) */
   attemptState?: 'all' | 'unattempted' | 'incorrect' | 'bookmarked'
@@ -59,6 +80,8 @@ export interface GenerateExamInput {
   year?: number
   durationMinutes?: number
   questionsPerSubject?: number
+  /** Uniform questions per selected subject (wizard stepper); wins over questionsPerSubject/totalQuestions. */
+  perSubjectCount?: number
   seed?: number
   /** Custom Test Builder (0019) */
   filters?: BuilderFilters
@@ -67,6 +90,121 @@ export interface GenerateExamInput {
   /** Explicit per-subject question counts, e.g. { physics: 10, chemistry: 20 } */
   subjectCounts?: Partial<Record<SubjectKey, number>>
   userId?: string
+  /**
+   * 'nta' = NTA composition per subject (20 MCQ + 5 numerical at 25/subject,
+   * scaled proportionally for other counts) with a difficulty mix and
+   * chapter spread. Implied for kind 'full_length'.
+   */
+  composition?: 'nta' | 'any'
+  /** Extra fields merged into Exam.config (e.g. guest-mock token hash). */
+  extraConfig?: Record<string, unknown>
+}
+
+/** Difficulty mix target for generated mocks (share of each type bucket). */
+export const NTA_DIFFICULTY_MIX: Record<string, number> = { easy: 0.3, medium: 0.5, hard: 0.2 }
+
+interface PoolQuestion {
+  id: string
+  type: string
+  difficulty: string
+  chapterId: string
+}
+
+/**
+ * Pick `want` questions from a bucket honouring (in priority order):
+ * chapter spread (fewest already-picked from a chapter first), difficulty
+ * mix target, then seeded randomness. Best-effort: if the bucket cannot
+ * meet the mix, it fills with whatever exists — never fabricates.
+ */
+function pickWithSpread(
+  bucket: PoolQuestion[],
+  want: number,
+  rand: () => number,
+  chapterCounts: Map<string, number>
+): PoolQuestion[] {
+  if (want <= 0 || bucket.length === 0) return []
+  const difficultyTarget = new Map<string, number>()
+  let assigned = 0
+  for (const [d, share] of Object.entries(NTA_DIFFICULTY_MIX)) {
+    const n = Math.round(want * share)
+    difficultyTarget.set(d, n)
+    assigned += n
+  }
+  // rounding drift goes to medium (the largest bucket)
+  difficultyTarget.set('medium', (difficultyTarget.get('medium') ?? 0) + (want - assigned))
+
+  const difficultyPicked = new Map<string, number>()
+  const remaining = bucket.map((q) => ({ q, r: rand() }))
+  const picked: PoolQuestion[] = []
+  while (picked.length < want && remaining.length > 0) {
+    remaining.sort((a, b) => {
+      const ca = chapterCounts.get(a.q.chapterId) ?? 0
+      const cb = chapterCounts.get(b.q.chapterId) ?? 0
+      if (ca !== cb) return ca - cb
+      const needA = (difficultyTarget.get(a.q.difficulty) ?? 0) - (difficultyPicked.get(a.q.difficulty) ?? 0)
+      const needB = (difficultyTarget.get(b.q.difficulty) ?? 0) - (difficultyPicked.get(b.q.difficulty) ?? 0)
+      if (needA !== needB) return needB - needA
+      return a.r - b.r
+    })
+    const { q } = remaining.shift()!
+    picked.push(q)
+    chapterCounts.set(q.chapterId, (chapterCounts.get(q.chapterId) ?? 0) + 1)
+    difficultyPicked.set(q.difficulty, (difficultyPicked.get(q.difficulty) ?? 0) + 1)
+  }
+  return picked
+}
+
+/**
+ * NTA-composition selection for one subject: MCQ bucket first (single-correct
+ * preferred, multi-correct only as backfill), then numerical — paper order.
+ * Returns chosen ids plus honest shortfall notes.
+ */
+function selectNtaComposition(
+  pool: PoolQuestion[],
+  want: number,
+  rand: () => number,
+  subjectKey: string,
+  warnings: string[]
+): string[] {
+  const numericalTarget = Math.max(0, Math.round(want / 5)) // 5 of 25
+  const mcqTarget = want - numericalTarget
+  const chapterCounts = new Map<string, number>()
+
+  const singles = pool.filter((q) => q.type === 'mcq_single')
+  const multis = pool.filter((q) => q.type === 'mcq_multi')
+  const numericals = pool.filter((q) => q.type === 'numerical')
+
+  let mcqs = pickWithSpread(singles, mcqTarget, rand, chapterCounts)
+  if (mcqs.length < mcqTarget) {
+    const backfill = pickWithSpread(multis, mcqTarget - mcqs.length, rand, chapterCounts)
+    if (backfill.length) {
+      warnings.push(`${subjectKey}: only ${mcqs.length} single-correct MCQs available — backfilled with ${backfill.length} multiple-correct.`)
+    }
+    mcqs = [...mcqs, ...backfill]
+  }
+  let nums = pickWithSpread(numericals, numericalTarget, rand, chapterCounts)
+  if (nums.length < numericalTarget) {
+    warnings.push(`${subjectKey}: only ${nums.length} numerical questions available (NTA composition wants ${numericalTarget}) — backfilled with MCQ.`)
+    const used = new Set([...mcqs, ...nums].map((q) => q.id))
+    const extra = pickWithSpread(
+      pool.filter((q) => !used.has(q.id)),
+      want - mcqs.length - nums.length,
+      rand,
+      chapterCounts
+    )
+    nums = [...nums, ...extra]
+  }
+  if (mcqs.length < mcqTarget) {
+    const used = new Set([...mcqs, ...nums].map((q) => q.id))
+    const extra = pickWithSpread(
+      pool.filter((q) => !used.has(q.id)),
+      want - mcqs.length - nums.length,
+      rand,
+      chapterCounts
+    )
+    mcqs = [...mcqs, ...extra]
+  }
+  return [...mcqs, ...nums].map((q) => q.id)
 }
 
 const VALID_SUBJECTS: SubjectKey[] = ['physics', 'chemistry', 'mathematics']
@@ -98,6 +236,17 @@ function poolWhere(subjectKey: SubjectKey, f: BuilderFilters | undefined, legacy
       if (ts.length) where.type = { in: ts as ('mcq_single' | 'mcq_multi' | 'numerical')[] }
     }
     if (f.year) where.sourceYear = f.year
+    const years = (f.years ?? []).filter((y) => Number.isInteger(y) && y >= 2000 && y <= 2100)
+    if (years.length) where.sourceYear = { in: years }
+    const ranges = (f.yearRanges ?? [])
+      .map((r) => ({ from: Math.min(r.from, r.to), to: Math.max(r.from, r.to) }))
+      .filter((r) => Number.isInteger(r.from) && Number.isInteger(r.to) && r.from >= 2000 && r.to <= 2100)
+    if (ranges.length) {
+      where.AND = [
+        ...((where.AND as Prisma.QuestionWhereInput[] | undefined) ?? []),
+        { OR: ranges.map((r) => ({ sourceYear: { gte: r.from, lte: r.to } })) },
+      ]
+    }
     if (f.shift) where.sourceShift = f.shift
   }
   return where
@@ -124,8 +273,8 @@ export async function generateExam(input: GenerateExamInput): Promise<{ examId: 
       : config.sections.map((s) => s.key as SubjectKey)
 
   // ---- per-subject question counts ----
-  let perSubject = input.questionsPerSubject ?? config.sections[0]?.questionCount ?? 25
-  if (input.totalQuestions) {
+  let perSubject = input.perSubjectCount ?? input.questionsPerSubject ?? config.sections[0]?.questionCount ?? 25
+  if (input.totalQuestions && input.perSubjectCount == null) {
     const total = Math.min(Math.max(input.totalQuestions, 1), 90)
     perSubject = Math.max(1, Math.ceil(total / sectionKeys.length))
   }
@@ -147,52 +296,26 @@ export async function generateExam(input: GenerateExamInput): Promise<{ examId: 
       patternId: pattern.id,
       subjectKey: input.subjectKey ?? (sectionKeys.length === 1 ? sectionKeys[0] : null),
       year: input.year ?? input.filters?.year ?? null,
-      config: { ...input, seed, perSubject, subjectCounts: input.subjectCounts ?? null, durationMinutes } as unknown as Prisma.InputJsonValue,
+      config: {
+        ...input,
+        seed,
+        perSubject,
+        subjectCounts: input.subjectCounts ?? null,
+        durationMinutes,
+        composition: input.composition ?? (input.kind === 'full_length' ? 'nta' : 'any'),
+        ...(input.extraConfig ?? {}),
+      } as unknown as Prisma.InputJsonValue,
       createdById: input.userId ?? null,
       isPublished: true,
     },
   })
 
   // ---- attempt-state exclusion lists (needs the server-side user id) ----
-  let excludeIds: string[] = []
-  let includeIds: string[] | null = null
-  const state = input.filters?.attemptState ?? 'all'
-  if (state !== 'all' && input.userId) {
-    if (state === 'unattempted') {
-      const attempted = await db.attempt.findMany({
-        where: { userId: input.userId },
-        select: { questionId: true },
-        take: 5000,
-      })
-      const viaExam = await db.examAttemptAnswer.findMany({
-        where: { examAttempt: { userId: input.userId } },
-        select: { examQuestion: { select: { questionId: true } } },
-        take: 8000,
-      })
-      excludeIds = [...new Set([...attempted.map((a) => a.questionId), ...viaExam.map((v) => v.examQuestion.questionId)])]
-    } else if (state === 'incorrect') {
-      const wrongPractice = await db.attempt.findMany({
-        where: { userId: input.userId, isCorrect: false },
-        select: { questionId: true },
-        take: 5000,
-      })
-      const wrongExam = await db.examAttemptAnswer.findMany({
-        where: { examAttempt: { userId: input.userId }, isCorrect: false },
-        select: { examQuestion: { select: { questionId: true } } },
-        take: 8000,
-      })
-      includeIds = [...new Set([...wrongPractice.map((a) => a.questionId), ...wrongExam.map((v) => v.examQuestion.questionId)])]
-      if (includeIds.length === 0) warnings.push('No incorrect questions found for this account yet — test would be empty.')
-    } else if (state === 'bookmarked') {
-      const marks = await db.bookmark.findMany({
-        where: { userId: input.userId },
-        select: { questionId: true },
-        take: 5000,
-      })
-      includeIds = marks.map((m) => m.questionId)
-      if (includeIds.length === 0) warnings.push('No bookmarked questions yet — bookmark some questions first.')
-    }
-  }
+  const { excludeIds, includeIds, warnings: stateWarnings } = await resolveAttemptStateIds(
+    input.userId,
+    input.filters?.attemptState ?? 'all'
+  )
+  warnings.push(...stateWarnings)
 
   const examId = exam.id
   let order = 0
@@ -213,17 +336,36 @@ export async function generateExam(input: GenerateExamInput): Promise<{ examId: 
       where = { ...where, id: { in: inSubject } }
     }
 
-    const pool = await db.question.findMany({
+    const rawPool = await db.question.findMany({
       where,
-      select: { id: true },
+      select: {
+        id: true, type: true, difficulty: true, chapterId: true,
+        subtopic: true, tags: true, chapter: { select: { key: true, name: true } },
+      },
       take: 20_000,
     })
+    const pool = input.filters?.excludeOutOfSyllabus
+      ? rawPool.filter((q) => !isOutOfSyllabusQuestion({
+          chapterKey: q.chapter.key, chapterName: q.chapter.name, subtopic: q.subtopic, tags: q.tags,
+        }))
+      : rawPool
+    if (input.filters?.excludeOutOfSyllabus && pool.length < rawPool.length) {
+      warnings.push(`${sk}: excluded ${rawPool.length - pool.length} out-of-syllabus questions (best-effort chapter/subtopic/tag match).`)
+    }
     // pool must cover the WHOLE matching bank: a small `take` without ORDER BY
     // returns rows in physical (insertion) order — with year-clustered imports
     // every mock would silently draw from the same oldest year.
     const want = countFor(sk)
-    const shuffled = pool.map((q) => ({ q, r: rand() })).sort((a, b) => a.r - b.r)
-    const chosen = shuffled.slice(0, want).map((x) => x.q.id)
+    const useNta = input.composition === 'nta' || (input.composition !== 'any' && input.kind === 'full_length')
+    let chosen: string[]
+    if (useNta) {
+      // NTA composition: 20 MCQ + 5 numerical per subject at full length
+      // (scaled for other counts), difficulty mix, chapter spread.
+      chosen = selectNtaComposition(pool, want, rand, sk, warnings)
+    } else {
+      const shuffled = pool.map((q) => ({ q, r: rand() })).sort((a, b) => a.r - b.r)
+      chosen = shuffled.slice(0, want).map((x) => x.q.id)
+    }
     if (chosen.length < want) {
       warnings.push(
         `${sk}: only ${chosen.length} questions available (wanted ${want}) — exam shortened honestly.`
@@ -249,7 +391,366 @@ export async function generateExam(input: GenerateExamInput): Promise<{ examId: 
   return { examId, warnings }
 }
 
+
+/** Attempt-state id lists shared by generation and pool estimation. */
+export async function resolveAttemptStateIds(
+  userId: string | undefined,
+  state: 'all' | 'unattempted' | 'incorrect' | 'bookmarked'
+): Promise<{ excludeIds: string[]; includeIds: string[] | null; warnings: string[] }> {
+  const warnings: string[] = []
+  let excludeIds: string[] = []
+  let includeIds: string[] | null = null
+  if (state === 'all' || !userId) return { excludeIds, includeIds, warnings }
+  if (state === 'unattempted') {
+    const attempted = await db.attempt.findMany({
+      where: { userId },
+      select: { questionId: true },
+      take: 5000,
+    })
+    const viaExam = await db.examAttemptAnswer.findMany({
+      where: { examAttempt: { userId } },
+      select: { examQuestion: { select: { questionId: true } } },
+      take: 8000,
+    })
+    excludeIds = [...new Set([...attempted.map((a) => a.questionId), ...viaExam.map((v) => v.examQuestion.questionId)])]
+  } else if (state === 'incorrect') {
+    const wrongPractice = await db.attempt.findMany({
+      where: { userId, isCorrect: false },
+      select: { questionId: true },
+      take: 5000,
+    })
+    const wrongExam = await db.examAttemptAnswer.findMany({
+      where: { examAttempt: { userId }, isCorrect: false },
+      select: { examQuestion: { select: { questionId: true } } },
+      take: 8000,
+    })
+    includeIds = [...new Set([...wrongPractice.map((a) => a.questionId), ...wrongExam.map((v) => v.examQuestion.questionId)])]
+    if (includeIds.length === 0) warnings.push('No incorrect questions found for this account yet — test would be empty.')
+  } else if (state === 'bookmarked') {
+    const marks = await db.bookmark.findMany({
+      where: { userId },
+      select: { questionId: true },
+      take: 5000,
+    })
+    includeIds = marks.map((m) => m.questionId)
+    if (includeIds.length === 0) warnings.push('No bookmarked questions yet — bookmark some questions first.')
+  }
+  return { excludeIds, includeIds, warnings }
+}
+
+export interface PoolEstimate {
+  /** Matching questions available per subject (after every filter). */
+  poolBySubject: Partial<Record<SubjectKey, number>>
+  poolTotal: number
+  /** Questions the generated test would actually carry (pool-capped). */
+  requestedBySubject: Partial<Record<SubjectKey, number>>
+  requestedTotal: number
+  warnings: string[]
+}
+
+/**
+ * Dry-run pool estimate for the custom-test wizard preview: counts the
+ * matching bank per subject without creating an exam. Uses the exact same
+ * where-clause, attempt-state lists and out-of-syllabus filter as
+ * generateExam, so the preview cannot promise questions generation lacks.
+ */
+export async function estimateExamPool(input: {
+  filters?: BuilderFilters
+  perSubjectCount?: number
+  subjectCounts?: Partial<Record<SubjectKey, number>>
+  totalQuestions?: number
+  userId?: string
+}): Promise<PoolEstimate> {
+  const warnings: string[] = []
+  const builderSubjects = input.filters?.subjectKeys?.filter((s) => VALID_SUBJECTS.includes(s)) ?? []
+  const sectionKeys: SubjectKey[] = builderSubjects.length ? builderSubjects : [...VALID_SUBJECTS]
+  const clampCount = (n: number) => Math.min(Math.max(Math.round(n), 1), 90)
+  let perSubject = input.perSubjectCount ?? 25
+  if (input.totalQuestions && input.perSubjectCount == null) {
+    perSubject = Math.max(1, Math.ceil(Math.min(Math.max(input.totalQuestions, 1), 90) / sectionKeys.length))
+  }
+  const { excludeIds, includeIds, warnings: stateWarnings } = await resolveAttemptStateIds(
+    input.userId,
+    input.filters?.attemptState ?? 'all'
+  )
+  warnings.push(...stateWarnings)
+
+  const poolBySubject: Partial<Record<SubjectKey, number>> = {}
+  const requestedBySubject: Partial<Record<SubjectKey, number>> = {}
+  for (const sk of sectionKeys) {
+    let where = poolWhere(sk, input.filters, {})
+    if (excludeIds.length) where.id = { notIn: excludeIds }
+    if (includeIds) where = { ...where, id: { in: includeIds } }
+    let count: number
+    if (input.filters?.excludeOutOfSyllabus) {
+      const rows = await db.question.findMany({
+        where,
+        select: { subtopic: true, tags: true, chapter: { select: { key: true, name: true } } },
+        take: 20_000,
+      })
+      count = rows.filter((q) => !isOutOfSyllabusQuestion({
+        chapterKey: q.chapter.key, chapterName: q.chapter.name, subtopic: q.subtopic, tags: q.tags,
+      })).length
+    } else {
+      count = await db.question.count({ where })
+    }
+    poolBySubject[sk] = count
+    const want = clampCount(input.subjectCounts?.[sk] ?? perSubject)
+    requestedBySubject[sk] = Math.min(want, count)
+    if (count < want) {
+      warnings.push(`${sk}: only ${count} questions match (wanted ${want}) — the test will be shortened.`)
+    }
+  }
+  return {
+    poolBySubject,
+    poolTotal: Object.values(poolBySubject).reduce((a, b) => a + (b ?? 0), 0),
+    requestedBySubject,
+    requestedTotal: Object.values(requestedBySubject).reduce((a, b) => a + (b ?? 0), 0),
+    warnings,
+  }
+}
+
 /** Compute a stable key so "default" exams aren't regenerated on every request */
 export function stableExamKey(input: GenerateExamInput): string {
   return createHash('sha1').update(JSON.stringify(input)).digest('hex').slice(0, 12)
+}
+
+// ---------- Pause / resume (self-paced & custom tests) ----------
+//
+// SCHEMA NOTE: ExamAttempt has no pausedAt/Json column and its status string
+// cannot safely encode "paused" — the result route's anti-cheat check only
+// blocks status === 'in_progress', so a paused status would leak correct
+// answers mid-attempt. Until the schema gains `pausedAt DateTime?` +
+// `totalPausedSeconds Int @default(0)` (recommended), pause state lives in
+// a sentinel SavedTestConfig row named `__exam_pause__:<attemptId>`, filtered
+// out of the configs API. Status stays 'in_progress' throughout; resume
+// shifts the server-authoritative endsAt by the paused duration.
+export const PAUSE_CONFIG_PREFIX = '__exam_pause__:'
+
+export interface PauseState {
+  attemptId: string
+  pausedAt: string
+  pauseCount: number
+  totalPausedSeconds: number
+}
+
+export function pauseConfigName(attemptId: string): string {
+  return `${PAUSE_CONFIG_PREFIX}${attemptId}`
+}
+
+/** Pausable = self-paced/custom work, never a timed full mock or PYQ simulation. */
+export function isPausableExam(exam: { kind: string; config: unknown }): boolean {
+  const cfg = (exam.config ?? {}) as { mode?: string; selfPaced?: boolean }
+  if (cfg.selfPaced === true || cfg.mode === 'full') return true
+  return ['custom', 'chapter', 'subject'].includes(exam.kind)
+}
+
+export async function getPauseState(userId: string, attemptId: string): Promise<PauseState | null> {
+  const row = await db.savedTestConfig.findFirst({
+    where: { userId, name: pauseConfigName(attemptId) },
+    select: { config: true },
+  })
+  if (!row) return null
+  const c = row.config as Partial<PauseState>
+  if (!c.pausedAt) return null
+  return {
+    attemptId,
+    pausedAt: c.pausedAt,
+    pauseCount: c.pauseCount ?? 1,
+    totalPausedSeconds: c.totalPausedSeconds ?? 0,
+  }
+}
+
+export async function listPauseStates(userId: string): Promise<PauseState[]> {
+  const rows = await db.savedTestConfig.findMany({
+    where: { userId, name: { startsWith: PAUSE_CONFIG_PREFIX } },
+    select: { name: true, config: true },
+    take: 50,
+  })
+  return rows.flatMap((r) => {
+    const c = r.config as Partial<PauseState>
+    if (!c.pausedAt) return []
+    return [{
+      attemptId: r.name.slice(PAUSE_CONFIG_PREFIX.length),
+      pausedAt: c.pausedAt,
+      pauseCount: c.pauseCount ?? 1,
+      totalPausedSeconds: c.totalPausedSeconds ?? 0,
+    }]
+  })
+}
+
+/**
+ * Resume a paused attempt: shift endsAt by the paused duration (capped at
+ * 7 days per pause so a forgotten attempt cannot gain unbounded time) and
+ * clear the sentinel. Returns seconds shifted, or null if not paused.
+ */
+export async function resumePausedAttempt(
+  userId: string,
+  attempt: { id: string; endsAt: Date }
+): Promise<{ shiftedSeconds: number; endsAt: Date } | null> {
+  const pause = await getPauseState(userId, attempt.id)
+  if (!pause) return null
+  const pausedMs = Date.now() - new Date(pause.pausedAt).getTime()
+  const shiftedSeconds = Math.max(0, Math.min(Math.round(pausedMs / 1000), 7 * 24 * 3600))
+  const endsAt = new Date(attempt.endsAt.getTime() + shiftedSeconds * 1000)
+  const prisma = dbClient()
+  await prisma.examAttempt.update({ where: { id: attempt.id }, data: { endsAt } })
+  // Keep a tombstone (pausedAt: null) so pauseCount/totalPausedSeconds
+  // survive across pauses and the per-attempt pause limit stays enforceable.
+  await prisma.savedTestConfig.updateMany({
+    where: { userId, name: pauseConfigName(attempt.id) },
+    data: {
+      config: {
+        attemptId: attempt.id,
+        pausedAt: null,
+        pauseCount: pause.pauseCount,
+        totalPausedSeconds: pause.totalPausedSeconds + shiftedSeconds,
+      } as unknown as Prisma.InputJsonValue,
+    },
+  })
+  return { shiftedSeconds, endsAt }
+}
+
+// ---------- Expired-attempt auto-grading ----------
+
+/**
+ * Grade the user's in-progress attempts whose deadline (+30s grace) has
+ * passed, marking them 'expired'. Paused attempts are skipped (their clock
+ * is frozen). Called opportunistically from exam list/start so abandoned
+ * attempts stop showing as "in progress" forever and their scores land in
+ * history. Bounded per call; best-effort — callers catch.
+ */
+export async function autoGradeExpiredAttempts(userId: string, limit = 5): Promise<string[]> {
+  const cutoff = new Date(Date.now() - 30_000)
+  const stale = await db.examAttempt.findMany({
+    where: { userId, status: 'in_progress', endsAt: { lt: cutoff } },
+    orderBy: { endsAt: 'asc' },
+    take: limit,
+    select: { id: true },
+  })
+  if (stale.length === 0) return []
+  const pausedIds = new Set((await listPauseStates(userId)).map((p) => p.attemptId))
+
+  const gradedIds: string[] = []
+  for (const { id } of stale) {
+    if (pausedIds.has(id)) continue
+    const attempt = await db.examAttempt.findUnique({
+      where: { id },
+      include: {
+        exam: {
+          include: {
+            pattern: true,
+            examQuestions: { orderBy: { order: 'asc' }, include: { question: true } },
+          },
+        },
+        answers: true,
+      },
+    })
+    if (!attempt || attempt.status !== 'in_progress' || attempt.endsAt.getTime() + 30_000 >= Date.now()) continue
+
+    const pattern = attempt.exam.pattern.config as unknown as ExtendedExamPatternConfig
+    const examCfg = (attempt.exam.config ?? {}) as { year?: number }
+    const answers = new Map(
+      attempt.answers.map((a) => [
+        a.examQuestionId,
+        {
+          selectedOptions: Array.isArray(a.selectedOptions) ? (a.selectedOptions as number[]) : null,
+          numericalValue: a.numericalValue,
+        },
+      ])
+    )
+    const graded = gradeAttempt(
+      attempt.exam.examQuestions.map((eq) => ({
+        examQuestionId: eq.id,
+        section: eq.section,
+        type: eq.question.type,
+        correctOptions: Array.isArray(eq.question.correctOptions) ? (eq.question.correctOptions as number[]) : null,
+        numericalAnswer: eq.question.numericalAnswer ?? null,
+        numericalTolerance: eq.question.numericalTolerance ?? 0.01,
+      })),
+      answers,
+      pattern,
+      { examYear: attempt.exam.year ?? examCfg.year ?? null }
+    )
+
+    const answerIdByEq = new Map(attempt.answers.map((a) => [a.examQuestionId, a.id]))
+    const updates = graded.questions.flatMap((g) => {
+      const answerId = answerIdByEq.get(g.examQuestionId)
+      return answerId ? [{ id: answerId, isCorrect: g.isCorrect, marks: g.marks }] : []
+    })
+
+    // Same batched-write pattern as the submit route (Workers subrequest cap).
+    const prisma = dbClient()
+    if (updates.length > 0) {
+      const tuples: string[] = []
+      const params: unknown[] = []
+      updates.forEach((g, i) => {
+        const b = i * 3
+        tuples.push(`($${b + 1}::text, $${b + 2}::boolean, $${b + 3}::float8)`)
+        params.push(g.id, g.isCorrect, g.marks)
+      })
+      await prisma.$executeRawUnsafe(
+        `UPDATE exam_attempt_answers AS a
+         SET is_correct = v.ic, marks_awarded = v.m
+         FROM (VALUES ${tuples.join(', ')}) AS v(id, ic, m)
+         WHERE a.id = v.id`,
+        ...params
+      )
+    }
+    // Guarded update: only expire if still in_progress (a submit may have raced us).
+    const r = await prisma.examAttempt.updateMany({
+      where: { id: attempt.id, status: 'in_progress' },
+      data: {
+        status: 'expired',
+        submittedAt: attempt.endsAt,
+        totalMarks: graded.totalMarks,
+        maxMarks: graded.maxMarks,
+        timeSpentSeconds: Math.max(
+          0,
+          Math.min(attempt.exam.pattern.durationMinutes * 60, Math.round((attempt.endsAt.getTime() - attempt.startedAt.getTime()) / 1000))
+        ),
+      },
+    })
+    if (r.count > 0) gradedIds.push(attempt.id)
+  }
+  return gradedIds
+}
+
+// ---------- Guest mock (no account) ----------
+//
+// SCHEMA NOTE: ExamAttempt.userId is a required FK, so a guest cannot own
+// an attempt row. Instead each guest start generates its own Exam row
+// (kind 'custom', createdById null — hidden from the catalog list) whose
+// config carries a SHA-256 hash of a random guest token plus the deadline.
+// Questions are served without answer keys; grading is one-shot and
+// server-side via POST /api/exam/answer/guest-grade. If guest attempts
+// should persist in history, the schema change is: make
+// ExamAttempt.userId nullable + add guestTokenHash String? — then guests
+// get real attempt rows. Until then nothing guest-side is saved.
+
+export interface GuestExamConfig {
+  guest: true
+  guestTokenHash: string
+  guestEndsAt: string
+  guestDurationMinutes: number
+  guestGradedAt?: string
+}
+
+export function newGuestToken(): { token: string; tokenHash: string } {
+  const token = randomBytes(32).toString('hex')
+  return { token, tokenHash: createHash('sha256').update(token).digest('hex') }
+}
+
+export function verifyGuestToken(token: string, tokenHash: string): boolean {
+  if (!token || !tokenHash) return false
+  const candidate = createHash('sha256').update(token).digest()
+  const expected = Buffer.from(tokenHash, 'hex')
+  return candidate.length === expected.length && timingSafeEqual(candidate, expected)
+}
+
+export function guestConfigOf(exam: { config: unknown }): GuestExamConfig | null {
+  const cfg = (exam.config ?? {}) as Partial<GuestExamConfig>
+  return cfg.guest === true && typeof cfg.guestTokenHash === 'string'
+    ? (cfg as GuestExamConfig)
+    : null
 }

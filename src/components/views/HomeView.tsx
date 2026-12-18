@@ -2,7 +2,7 @@
 
 // JEE NEXUS — home view (dashboard: hero, stats, daily challenge, subjects,
 // continue-practicing launcher, PYQ spotlight)
-import { useSyncExternalStore } from 'react'
+import { useEffect, useState, useSyncExternalStore } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import type { Variants } from 'framer-motion'
 import {
@@ -31,6 +31,46 @@ interface DailyOverview {
   attemptedCount: number
   answered: { isCorrect: boolean | null } | null
   solution?: QuestionSolution | null
+  points?: { correct: number; incorrect: number; earned: number | null }
+}
+
+interface QotdArchiveDay {
+  date: string
+  isToday: boolean
+  question: PublicQuestion | null
+  attemptedCount: number
+  answered: { isCorrect: boolean | null; pointsEarned: number } | null
+}
+
+// Local (this-device) progress keys — PracticeView writes activity/QOTD,
+// this view owns the goal. Keep key names in sync across both files.
+const DAILY_GOAL_KEY = 'jee-nexus:daily-goal:v1' // { goal: number }
+const LOCAL_ACTIVITY_KEY = 'jee-nexus:local-activity:v1' // { 'YYYY-MM-DD': count }
+const QOTD_LOCAL_KEY = 'jee-nexus:qotd-local:v1' // { 'YYYY-MM-DD': boolean | null }
+const GOAL_PRESETS = [5, 10, 20, 30, 50]
+const istTodayKey = () => new Date(Date.now() + 5.5 * 3600 * 1000).toISOString().slice(0, 10)
+
+function loadLocal<T>(key: string, fallback: T): T {
+  try {
+    const raw = window.localStorage.getItem(key)
+    return raw ? (JSON.parse(raw) as T) : fallback
+  } catch {
+    return fallback
+  }
+}
+
+/** Consecutive active IST days ending today/yesterday, from local activity. */
+function localStreak(activity: Record<string, number>): number {
+  const dayMs = 86400 * 1000
+  let cursor = Date.parse(`${istTodayKey()}T00:00:00Z`)
+  const key = (t: number) => new Date(t).toISOString().slice(0, 10)
+  if (!activity[key(cursor)]) cursor -= dayMs
+  let streak = 0
+  while (activity[key(cursor)] > 0) {
+    streak++
+    cursor -= dayMs
+  }
+  return streak
 }
 
 /** "26 Nov 2026" — pinned to IST noon so the label matches the challenge day */
@@ -110,6 +150,31 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
   // Part N focus areas: today's revision + mistake notebook summaries (signed-in only)
   const revisionDash = useApi<{ dueToday: number; overdue: number }>(user ? '/api/revision' : null)
   const notebook = useApi<{ total: number }>(user ? '/api/mistakes' : null)
+  // QOTD archive (last 7 IST days, community picks) — guests included
+  const archive = useApi<{ archive: QotdArchiveDay[] }>('/api/daily?archive=7')
+
+  // daily goal + local progress (guest-friendly: everything below works
+  // signed-out; signed-in counts merge server stats with this device)
+  const [goal, setGoal] = useState(20)
+  const [customGoal, setCustomGoal] = useState('')
+  const [localActivity, setLocalActivity] = useState<Record<string, number>>({})
+  const [qotdLocal, setQotdLocal] = useState<Record<string, boolean | null>>({})
+  useEffect(() => {
+    const t = setTimeout(() => {
+      const saved = loadLocal<{ goal?: number }>(DAILY_GOAL_KEY, {})
+      if (saved.goal && saved.goal >= 1 && saved.goal <= 500) setGoal(Math.round(saved.goal))
+      setLocalActivity(loadLocal(LOCAL_ACTIVITY_KEY, {}))
+      setQotdLocal(loadLocal(QOTD_LOCAL_KEY, {}))
+    }, 0)
+    return () => clearTimeout(t)
+  }, [])
+  const saveGoal = (g: number) => {
+    const next = Math.min(500, Math.max(1, Math.round(g)))
+    setGoal(next)
+    try {
+      window.localStorage.setItem(DAILY_GOAL_KEY, JSON.stringify({ goal: next }))
+    } catch { /* goal applies for this session only */ }
+  }
   const reduceMotion = useReducedMotion()
   const st = stats.data?.stats ?? null
   const dq = daily.data?.question ?? null
@@ -133,6 +198,20 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
     return best
   })()
   const mockCount = st?.mocks?.length ?? 0
+
+  // today's progress toward the daily goal: server count (signed-in) merged
+  // with this device's local count, whichever is higher — local covers
+  // guests and just-finished sessions before stats refresh
+  const todayKey = istTodayKey()
+  const serverToday = st?.daily.find((d) => d.date === todayKey)?.count ?? 0
+  const todayCount = Math.max(serverToday, localActivity[todayKey] ?? 0)
+  const goalPct = Math.min(100, Math.round((todayCount / goal) * 100))
+  const streakNow = st?.streak?.current ?? localStreak(localActivity)
+  // points: signed-in = XP from real stats; guest = QOTD points on this device
+  const level = st ? computeLevel({ totalAttempts: st.totalAttempts, correct: st.correct }) : null
+  const guestPoints = Object.values(qotdLocal).reduce(
+    (a, v) => a + (v === true ? 12 : v === false ? 3 : 0), 0
+  )
 
   // weak-chapter launcher — /api/stats returns chapters weakest-first
   const focusChapters = (st?.chapters ?? []).filter((c) => c.attempted > 0).slice(0, 3)
@@ -445,6 +524,168 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
           </motion.div>
         )}
       </div>
+
+      {/* ---------- daily goal, streak & points + QOTD archive ---------- */}
+      <motion.section variants={item} aria-label="Daily goal and question of the day archive" className="mt-6 grid gap-4 lg:grid-cols-5">
+        <div className="surface rounded-2xl p-5 lg:col-span-2">
+          <div className="flex items-center gap-4">
+            {/* progress ring */}
+            <div className="relative h-20 w-20 shrink-0" role="img" aria-label={`Daily goal: ${todayCount} of ${goal} questions done`}>
+              <svg viewBox="0 0 80 80" className="h-20 w-20 -rotate-90">
+                <circle cx="40" cy="40" r="34" fill="none" strokeWidth="8" className="stroke-muted" />
+                <circle
+                  cx="40" cy="40" r="34" fill="none" strokeWidth="8" strokeLinecap="round"
+                  className="stroke-primary transition-all duration-500"
+                  strokeDasharray={2 * Math.PI * 34}
+                  strokeDashoffset={2 * Math.PI * 34 * (1 - goalPct / 100)}
+                />
+              </svg>
+              <div className="absolute inset-0 flex flex-col items-center justify-center">
+                <span className="font-mono text-lg font-bold leading-none">{todayCount}</span>
+                <span className="text-[10px] text-muted-foreground">/ {goal} today</span>
+              </div>
+            </div>
+            <div className="min-w-0">
+              <h2 className="flex items-center gap-1.5 text-sm font-semibold">
+                <Target className="h-4 w-4 text-primary" /> Daily goal
+              </h2>
+              <p className="mt-1 text-xs text-muted-foreground">
+                {todayCount >= goal
+                  ? 'Goal smashed — anything more is bonus.'
+                  : `${goal - todayCount} more question${goal - todayCount === 1 ? '' : 's'} to hit today's goal.`}
+              </p>
+              <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs">
+                <span className="flex items-center gap-1">
+                  <Flame className={cn('h-3.5 w-3.5', streakNow > 0 ? 'text-amber-500' : 'text-muted-foreground')} />
+                  <strong>{streakNow}</strong>&nbsp;day streak
+                </span>
+                <span className="flex items-center gap-1">
+                  <Sparkles className="h-3.5 w-3.5 text-primary" />
+                  <strong>{(level ? level.xp : guestPoints).toLocaleString('en-IN')}</strong>&nbsp;points
+                  {level && <span className="text-muted-foreground">· Lv {level.level} {level.title}</span>}
+                </span>
+              </div>
+            </div>
+          </div>
+          <div className="mt-4 flex flex-wrap items-center gap-1.5">
+            <span className="text-xs text-muted-foreground">Goal:</span>
+            {GOAL_PRESETS.map((g) => (
+              <button
+                key={g}
+                type="button"
+                onClick={() => saveGoal(g)}
+                aria-pressed={goal === g}
+                className={cn(
+                  'rounded-full border px-2.5 py-1 text-xs transition-colors',
+                  goal === g
+                    ? 'border-primary bg-primary/15 font-semibold text-primary'
+                    : 'border-border text-muted-foreground hover:border-primary/40'
+                )}
+              >
+                {g}/day
+              </button>
+            ))}
+            <span className="inline-flex items-center gap-1">
+              <input
+                type="number"
+                min={1}
+                max={500}
+                value={customGoal}
+                onChange={(e) => setCustomGoal(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' && customGoal) { saveGoal(Number(customGoal)); setCustomGoal('') }
+                }}
+                placeholder="Custom"
+                aria-label="Custom daily goal"
+                className="h-7 w-20 rounded-full border border-border bg-background px-2.5 text-xs outline-none focus:border-primary/60"
+              />
+              <Button
+                variant="ghost" size="sm" className="h-7 px-2 text-xs"
+                disabled={!customGoal || Number(customGoal) < 1}
+                onClick={() => { saveGoal(Number(customGoal)); setCustomGoal('') }}
+              >
+                Set
+              </Button>
+            </span>
+          </div>
+          {!user && (
+            <p className="mt-3 text-[11px] text-muted-foreground">
+              Tracked on this device as a guest — sign in to sync streaks and points everywhere.
+            </p>
+          )}
+        </div>
+
+        <div className="surface rounded-2xl p-5 lg:col-span-3">
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="flex items-center gap-1.5 text-sm font-semibold">
+              <CalendarRange className="h-4 w-4 text-primary" /> Question of the day — last 7 days
+            </h2>
+            <span className="text-[11px] text-muted-foreground">+12 pts correct · +3 attempt</span>
+          </div>
+          {archive.loading && !archive.data && (
+            <div className="mt-3 grid grid-cols-7 gap-2">{[0, 1, 2, 3, 4, 5, 6].map((i) => <Skeleton key={i} className="h-24" />)}</div>
+          )}
+          {archive.error && !archive.data && (
+            <p className="mt-3 text-xs text-muted-foreground">
+              Could not load the archive.{' '}
+              <button type="button" className="underline underline-offset-2" onClick={() => archive.reload()}>Retry</button>
+            </p>
+          )}
+          {archive.data && (
+            <div className="mt-3 grid grid-cols-4 gap-2 sm:grid-cols-7">
+              {archive.data.archive.map((d) => {
+                // server record wins; local record covers guests / other days
+                const local = d.date in qotdLocal ? qotdLocal[d.date] : undefined
+                const status = d.answered ? d.answered.isCorrect : local
+                const done = status !== undefined
+                return (
+                  <button
+                    key={d.date}
+                    type="button"
+                    disabled={!d.question}
+                    onClick={() => navigate(d.isToday ? '/practice?daily=1' : `/practice?daily=${d.date}`)}
+                    aria-label={`${d.isToday ? "Today's" : formatDailyDate(d.date)} question of the day${done ? (status === true ? ', answered correctly' : status === false ? ', answered incorrectly' : ', revealed') : ', not attempted'}`}
+                    className={cn(
+                      'flex flex-col items-start gap-1 rounded-xl border p-2.5 text-left transition-colors',
+                      d.isToday ? 'border-amber-500/50 bg-amber-500/[0.07]' : 'border-border/70 bg-background/40',
+                      d.question ? 'hover:border-primary/50' : 'opacity-50'
+                    )}
+                  >
+                    <span className="flex w-full items-center justify-between">
+                      <span className="text-[11px] font-semibold">
+                        {d.isToday ? 'Today' : new Date(`${d.date}T12:00:00+05:30`).toLocaleDateString('en-IN', { weekday: 'short' })}
+                      </span>
+                      {status === true ? (
+                        <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                      ) : status === false ? (
+                        <XCircle className="h-3.5 w-3.5 text-rose-600 dark:text-rose-400" />
+                      ) : done ? (
+                        <BookOpen className="h-3.5 w-3.5 text-muted-foreground" />
+                      ) : (
+                        <span className="h-3.5 w-3.5 rounded-full border border-dashed border-muted-foreground/50" aria-hidden="true" />
+                      )}
+                    </span>
+                    <span className="text-[10px] text-muted-foreground">
+                      {new Date(`${d.date}T12:00:00+05:30`).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}
+                    </span>
+                    <span className="line-clamp-2 text-[10px] leading-tight text-muted-foreground">
+                      {d.question ? `${d.question.subject.name} · ${d.question.chapter.name}` : 'No question'}
+                    </span>
+                    {done && status !== null && (
+                      <span className="text-[10px] font-semibold text-amber-700 dark:text-amber-300">
+                        +{status === true ? 12 : 3} pts
+                      </span>
+                    )}
+                  </button>
+                )
+              })}
+            </div>
+          )}
+          <p className="mt-3 text-[11px] text-muted-foreground">
+            Missed a day? Tap any past question to attempt it now — it still counts toward today&apos;s goal.
+          </p>
+        </div>
+      </motion.section>
 
       {/* ---------- subject cards ---------- */}
       <motion.section variants={groupItem} aria-labelledby="choose-subject" className="mt-8">

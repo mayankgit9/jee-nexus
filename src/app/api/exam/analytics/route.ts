@@ -6,8 +6,12 @@ import { computeExamAnalytics, computeHistoryTrends } from '@/lib/analysis'
  * Advanced mock analytics (Part E) — extends the existing CBT result data.
  *
  * GET /api/exam/analytics?attemptId=… → per-mock deep report:
- *   score analysis · time analysis · chapter analysis · question-selection
- *   observations (all computed from the student's OWN attempt data).
+ *   score analysis (partial credit counted separately) · time analysis ·
+ *   chapter analysis (incl. never-visited chapters) · difficulty and
+ *   topic/subtopic breakdowns · question-selection observations (slow and
+ *   fast-and-wrong, from the student's OWN attempt data) · site-cohort
+ *   comparison for the same exam (percentile/average/top, only when at
+ *   least 5 submitted attempts exist, otherwise insufficient-data).
  * GET /api/exam/analytics → cross-mock history + trends.
  */
 export async function GET(req: NextRequest) {

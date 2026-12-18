@@ -1,6 +1,8 @@
 import { NextRequest } from 'next/server'
 import { db } from '@/lib/db'
 import { requireUser, jsonError, HttpError } from '@/lib/auth'
+import { autoGradeExpiredAttempts, resumePausedAttempt, isPausableExam } from '@/lib/examService'
+import { assessPaper, resolveOptionalNumerical, JEE_MAIN_2025_PATTERN, type ExtendedExamPatternConfig } from '@/lib/exam'
 
 /**
  * POST /api/exam/start — create an ExamAttempt for the user.
@@ -15,16 +17,38 @@ export async function POST(req: NextRequest) {
     const exam = await loadExam(String(examId))
     if (!exam || !exam.isPublished) throw new HttpError(404, 'Exam not found')
 
-    // Resume an in-progress attempt if still within time
+    // Which of this paper's questions the user already bookmarked, so the
+    // runner can render correct initial bookmark state (not all-unbookmarked).
+    const bookmarkRows = await db.bookmark.findMany({
+      where: { userId: user.id, questionId: { in: exam.examQuestions.map((eq) => eq.question.id) } },
+      select: { questionId: true },
+    })
+    const bookmarkedQuestionIds = bookmarkRows.map((b) => b.questionId)
+
+    // Grade any expired attempts first (including a stale attempt on THIS
+    // exam, which previously stayed 'in_progress' forever next to the new one).
+    await autoGradeExpiredAttempts(user.id).catch(() => [])
+
+    // Resume an in-progress attempt if still within time. A paused attempt
+    // auto-resumes here: endsAt shifts by the paused duration first.
     const existing = await db.examAttempt.findFirst({
       where: { userId: user.id, examId: exam.id, status: 'in_progress' },
       include: { answers: true },
     })
-    if (existing && existing.endsAt.getTime() > Date.now()) {
-      const resumed = formatAttempt(exam, existing)
-      const cfgDur = ((exam.config ?? {}) as { durationMinutes?: number }).durationMinutes
-      resumed.exam.durationMinutes = Math.min(240, Math.max(5, cfgDur ?? exam.pattern.durationMinutes))
-      return Response.json(resumed)
+    if (existing) {
+      const unpaused = await resumePausedAttempt(user.id, existing).catch(() => null)
+      if (unpaused) existing.endsAt = unpaused.endsAt
+      if (existing.endsAt.getTime() > Date.now()) {
+        const resumed = formatAttempt(exam, existing, bookmarkedQuestionIds)
+        const cfgDur = ((exam.config ?? {}) as { durationMinutes?: number }).durationMinutes
+        resumed.exam.durationMinutes = Math.min(240, Math.max(5, cfgDur ?? exam.pattern.durationMinutes))
+        return Response.json({
+          ...resumed,
+          ...(unpaused ? { resumedFromPause: true, pausedSeconds: unpaused.shiftedSeconds } : {}),
+        })
+      }
+      // Still expired after unpausing (deadline passed before the pause):
+      // it was auto-graded above or will be on the next list/start call.
     }
 
     // Custom tests may override duration via their config; pattern duration is the fallback
@@ -35,7 +59,7 @@ export async function POST(req: NextRequest) {
       data: { userId: user.id, examId: exam.id, endsAt, status: 'in_progress' },
       include: { answers: true },
     })
-    const payload = formatAttempt(exam, attempt)
+    const payload = formatAttempt(exam, attempt, bookmarkedQuestionIds)
     // report the EFFECTIVE duration (config override wins), not the pattern default —
     // the timer itself is server-authoritative via endsAt/serverNow
     payload.exam.durationMinutes = durationMinutes
@@ -66,7 +90,8 @@ function formatAttempt(
     id: string
     endsAt: Date
     answers: { examQuestionId: string; selectedOptions: unknown; numericalValue: string | null; visited: boolean; markedForReview: boolean }[]
-  }
+  },
+  bookmarkedQuestionIds: string[] = []
 ) {
   const pattern = exam.pattern.config as Record<string, unknown>
   const savedAnswers: Record<string, { selectedOptions?: number[]; numericalValue?: string; visited: boolean; markedForReview?: boolean }> = {}
@@ -78,13 +103,41 @@ function formatAttempt(
       markedForReview: a.markedForReview,
     }
   }
+  const examCfg = (exam.config ?? {}) as { year?: number; mode?: string }
+  const examYear = exam.year ?? examCfg.year ?? null
+  const optionalNumerical = resolveOptionalNumerical(
+    pattern as unknown as ExtendedExamPatternConfig,
+    examYear
+  )
+  const warnings =
+    exam.kind === 'pyq_year' && examYear
+      ? assessPaper(examYear, exam.examQuestions.length).warnings
+      : optionalNumerical
+        ? [
+            `Optional numerical rule: attempt any ${optionalNumerical.attemptAny} of ${optionalNumerical.printedPerSubject} numerical questions per subject — only the first ${optionalNumerical.attemptAny} attempted per subject count.`,
+          ]
+        : []
+  // Exact marking from the pattern config, with JEE defaults filling any
+  // gaps in legacy pattern rows — the client must not hard-code +4/-1.
+  const rawMarking = (pattern.marking ?? {}) as Partial<typeof JEE_MAIN_2025_PATTERN.marking>
+  const marking = {
+    mcqSingle: { ...JEE_MAIN_2025_PATTERN.marking.mcqSingle, ...rawMarking.mcqSingle },
+    mcqMulti: { ...JEE_MAIN_2025_PATTERN.marking.mcqMulti, ...rawMarking.mcqMulti },
+    numerical: { ...JEE_MAIN_2025_PATTERN.marking.numerical, ...rawMarking.numerical },
+  }
   return {
     attemptId: attempt.id,
+    bookmarkedQuestionIds,
+    // Self-paced/custom attempts may pause (POST /api/exam/start/pause);
+    // timed full mocks and PYQ simulations may not.
+    pausable: isPausableExam(exam),
+    optionalNumerical,
+    warnings,
     exam: {
       id: exam.id,
       title: exam.title,
       durationMinutes: exam.pattern.durationMinutes,
-      pattern: { name: exam.pattern.name, ...pattern },
+      pattern: { name: exam.pattern.name, ...pattern, marking },
     },
     endsAt: attempt.endsAt.toISOString(),
     serverNow: new Date().toISOString(),

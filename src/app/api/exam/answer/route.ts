@@ -1,6 +1,7 @@
 import { NextRequest } from 'next/server'
 import { db } from '@/lib/db'
 import { requireUser, jsonError, HttpError, rateLimit } from '@/lib/auth'
+import { getPauseState } from '@/lib/examService'
 
 /**
  * POST /api/exam/answer — autosave one answer (selection / numerical / visit / mark-for-review).
@@ -20,6 +21,10 @@ export async function POST(req: NextRequest) {
     })
     if (!attempt || attempt.userId !== user.id) throw new HttpError(404, 'Attempt not found')
     if (attempt.status !== 'in_progress') throw new HttpError(409, 'Attempt already submitted')
+    // Paused self-paced/custom attempt: clock is frozen, answers are too.
+    if (await getPauseState(user.id, attemptId).catch(() => null)) {
+      throw new HttpError(409, 'Attempt is paused — resume it to continue answering.')
+    }
     if (!attempt.exam.examQuestions.some((eq) => eq.id === examQuestionId)) {
       throw new HttpError(400, 'Question is not part of this exam')
     }

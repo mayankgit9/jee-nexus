@@ -20,6 +20,7 @@ import { Input } from '@/components/ui/input'
 import { MathText } from '@/components/MathText'
 import { SolutionView, SourceBadges } from '@/components/QuestionCard'
 import { useApi, api, navigate, SUBJECT_COLORS } from '@/lib/client'
+import { buildQuestionContext, usePublishAiQuestion } from '@/lib/aiContext'
 import type { PublicQuestion, QuestionSolution, SubmittedResult } from '@/lib/types'
 import { toast } from '@/hooks/use-toast'
 import { cn } from '@/lib/utils'
@@ -130,6 +131,20 @@ export function PyqPracticeView({ yearParam, subjectParam, chapterParam, loggedI
 
   const current = questions?.[idx] ?? null
   const currentAnswer: AnswerState = (current && answers[current.id]) || { selected: [], numerical: '', checked: false, result: null, timeSpent: 0 }
+
+  // Gemini assistant context (PYQ CBT *practice* — instant feedback, not a
+  // mock test, so the assistant stays available; answer/solution context
+  // is only attached after the student checks the question).
+  usePublishAiQuestion(
+    'pyq-practice',
+    current && !finished
+      ? buildQuestionContext(current, {
+          selected: currentAnswer.selected,
+          numerical: currentAnswer.numerical,
+          result: currentAnswer.checked ? currentAnswer.result : null,
+        })
+      : null
+  )
 
   const setAnswer = (patch: Partial<AnswerState>) => {
     if (!current) return

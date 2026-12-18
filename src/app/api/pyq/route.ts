@@ -11,6 +11,10 @@ import type { Difficulty, QuestionType } from '@prisma/client'
  *  GET /api/pyq?q=term[&page=1]          -> full-text search across the bank (flat list)
  *  GET /api/pyq?year=2023                -> subject->chapter breakdown for the year (+ user progress)
  *  GET /api/pyq?year=2023&subject=physics [&chapter=...&shift=...&difficulty=...&type=...&page=1] -> question list
+ *    &status=correct|incorrect|unattempted (signed-in only) filters by the
+ *    student's latest graded result on each question (practice attempts +
+ *    graded mock answers); list rows also carry attemptStatus, and the
+ *    response carries statusCounts over the other filters.
  */
 export async function GET(req: NextRequest) {
   try {
@@ -174,6 +178,79 @@ export async function GET(req: NextRequest) {
     const page = pageRaw
     const pageSize = 10
 
+    // ---- attempt-status filter (Marks-style correct / incorrect / fresh) ----
+    const status = sp.get('status')
+    if (status && !['correct', 'incorrect', 'unattempted'].includes(status)) {
+      return Response.json({ error: 'Invalid status filter' }, { status: 400 })
+    }
+    if (status && !user) {
+      return Response.json(
+        { error: 'Sign in to filter by correct / incorrect / unattempted' },
+        { status: 401 }
+      )
+    }
+
+    // Latest graded result per question in scope (practice + graded mocks).
+    // Scope is one year+subject (≤ ~700 questions), so this stays small.
+    let latestByQuestion: Map<string, boolean> | null = null
+    let statusCounts: { correct: number; incorrect: number; unattempted: number } | null = null
+    if (user) {
+      const [practice, examAnswers, baseTotal] = await Promise.all([
+        prisma.attempt.findMany({
+          where: { userId: user.id, isCorrect: { not: null }, question: where },
+          orderBy: { createdAt: 'desc' },
+          select: { questionId: true, isCorrect: true, createdAt: true },
+        }),
+        prisma.examAttemptAnswer.findMany({
+          where: {
+            examAttempt: { userId: user.id, status: { in: ['submitted', 'expired'] } },
+            isCorrect: { not: null },
+            examQuestion: { question: where },
+          },
+          orderBy: { updatedAt: 'desc' },
+          select: {
+            isCorrect: true,
+            updatedAt: true,
+            examQuestion: { select: { questionId: true } },
+          },
+        }),
+        prisma.question.count({ where }),
+      ])
+      const latestAt = new Map<string, number>()
+      latestByQuestion = new Map()
+      const consider = (qid: string, isCorrect: boolean | null, at: Date) => {
+        if (isCorrect === null) return
+        const t = at.getTime()
+        if (t >= (latestAt.get(qid) ?? -1)) {
+          latestAt.set(qid, t)
+          latestByQuestion!.set(qid, isCorrect)
+        }
+      }
+      for (const a of practice) consider(a.questionId, a.isCorrect, a.createdAt)
+      for (const a of examAnswers) consider(a.examQuestion.questionId, a.isCorrect, a.updatedAt)
+
+      let correct = 0
+      let incorrect = 0
+      for (const v of latestByQuestion.values()) {
+        if (v) correct++
+        else incorrect++
+      }
+      statusCounts = {
+        correct,
+        incorrect,
+        unattempted: Math.max(0, baseTotal - correct - incorrect),
+      }
+
+      if (status === 'correct' || status === 'incorrect') {
+        const want = status === 'correct'
+        where.id = {
+          in: [...latestByQuestion.entries()].filter(([, v]) => v === want).map(([id]) => id),
+        }
+      } else if (status === 'unattempted') {
+        where.id = { notIn: [...latestByQuestion.keys()] }
+      }
+    }
+
     const [total, questions] = await Promise.all([
       prisma.question.count({ where }),
       prisma.question.findMany({
@@ -197,7 +274,18 @@ export async function GET(req: NextRequest) {
       total,
       page,
       pageCount: Math.max(1, Math.ceil(total / pageSize)),
-      questions: questions.map(toPublicQuestion),
+      ...(statusCounts ? { statusCounts } : {}),
+      questions: questions.map((q) => ({
+        ...toPublicQuestion(q),
+        // null for guests / never graded — UI shows correct/incorrect/fresh
+        attemptStatus: latestByQuestion
+          ? latestByQuestion.has(q.id)
+            ? latestByQuestion.get(q.id)
+              ? 'correct'
+              : 'incorrect'
+            : 'unattempted'
+          : null,
+      })),
     })
   } catch (err) {
     return jsonError(err)
