@@ -29,7 +29,7 @@ export interface ImportQuestionInput {
     keyConcept?: string
     formulas?: string[]
     body?: string
-    commonMistakes?: string
+    commonMistakes?: string | string[]
     alternativeMethod?: string
     verification?: string
     sourceReferences?: string[]
@@ -139,8 +139,23 @@ export async function importQuestions(
   const subjects = new Map(subjectRows.map((s) => [s.key, s.id]))
   const chapters = new Map(chapterRows.map((c) => [c.key, c.id]))
 
-  // pre-load existing hashes for duplicate detection
-  const existingHashes = new Set((await prisma.question.findMany({ select: { contentHash: true } })).map((q) => q.contentHash))
+  // Duplicate detection: only this batch's hashes can collide, so query
+  // just those instead of pre-loading every hash in the bank (14k+ rows
+  // per import request was flapping the DB with 503s).
+  const batchHashList = input
+    .filter((q) => q.text && q.subjectKey)
+    .map((q) => {
+      const canonicalId = q.publicId && /^PYQ\d{2}-\d{4}-[ME]-[PCM]-\d+$/.test(q.publicId.trim())
+      return canonicalId
+        ? computeContentHash(`${q.publicId!.trim()}::${q.text!}`, q.subjectKey!)
+        : computeContentHash(q.text!, q.subjectKey!)
+    })
+  const existingHashes = new Set(
+    (await prisma.question.findMany({
+      where: { contentHash: { in: batchHashList } },
+      select: { contentHash: true },
+    })).map((q) => q.contentHash)
+  )
   const batchHashes = new Set<string>()
 
   const job = await prisma.importJob.create({
@@ -225,7 +240,7 @@ export async function importQuestions(
                     keyConcept: q.solution.keyConcept ?? null,
                     formulas: q.solution.formulas ?? [],
                     body: q.solution.body!,
-                    commonMistakes: q.solution.commonMistakes ?? null,
+                    commonMistakes: Array.isArray(q.solution.commonMistakes) ? q.solution.commonMistakes.join(' ') : q.solution.commonMistakes ?? null,
                     alternativeMethod: q.solution.alternativeMethod ?? null,
                     verification: q.solution.verification ?? null,
                     isAiGenerated: q.solution.isAiGenerated ?? true,
