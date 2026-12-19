@@ -8,7 +8,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import {
   Home, Dice5, Library, BarChart3, BookMarked, User, LogIn, LogOut, Moon, Sun, Menu, X,
   ClipboardList, ShieldCheck, MessageSquare, MoreHorizontal, Search, Trophy, ChevronDown,
-  RefreshCw, NotebookPen, Sigma, CalendarCheck, ChevronsLeft, ChevronsRight, MonitorPlay, Settings,
+  RefreshCw, NotebookPen, Sigma, CalendarCheck, ChevronsLeft, ChevronsRight, MonitorPlay, Settings, Info,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import {
@@ -34,6 +34,7 @@ import { NotebookView } from '@/components/views/NotebookView'
 import { RevisionView } from '@/components/views/RevisionView'
 import { FormulasView } from '@/components/views/FormulasView'
 import { StudyView } from '@/components/views/StudyView'
+import { AboutView } from '@/components/views/AboutView'
 import { CommandPalette } from '@/components/CommandPalette'
 import { GeminiAssistant } from '@/components/ai/GeminiAssistant'
 import { setAiPage } from '@/lib/aiContext'
@@ -79,6 +80,12 @@ const NAV_GROUPS: { label: string; items: { view: string; label: string; icon: t
     items: [
       { view: 'community', label: 'Chat Rooms', icon: MessageSquare },
       { view: 'leaderboard', label: 'Leaderboard', icon: Trophy },
+    ],
+  },
+  {
+    label: 'About',
+    items: [
+      { view: 'about', label: 'About', icon: Info },
     ],
   },
   {
@@ -714,7 +721,8 @@ export default function App() {
                 {view === 'community' && <CommunityView user={user} loggedIn={!!user} onRequireAuth={() => navigate('/login')} />}
                 {view === 'leaderboard' && <LeaderboardView user={user} onRequireAuth={() => navigate('/login')} />}
                 {view === 'admin' && <AdminView isAdmin={user?.role === 'admin'} />}
-                {view !== 'home' && view !== 'practice' && view !== 'pyq' && view !== 'pyq-practice' && view !== 'mock' && view !== 'performance' && view !== 'bookmarks' && view !== 'login' && view !== 'profile' && view !== 'settings' && view !== 'admin' && view !== 'community' && view !== 'leaderboard' && view !== 'notebook' && view !== 'revision' && view !== 'formulas' && view !== 'study' && (
+                {view === 'about' && <AboutView />}
+                {view !== 'home' && view !== 'practice' && view !== 'pyq' && view !== 'pyq-practice' && view !== 'mock' && view !== 'performance' && view !== 'bookmarks' && view !== 'login' && view !== 'profile' && view !== 'settings' && view !== 'admin' && view !== 'community' && view !== 'leaderboard' && view !== 'notebook' && view !== 'revision' && view !== 'formulas' && view !== 'study' && view !== 'about' && (
                   <div className="surface relative mx-auto max-w-lg overflow-hidden rounded-[1.6rem] border-dashed p-10 text-center sm:p-14">
                     <div aria-hidden="true" className="pointer-events-none absolute -top-20 left-1/2 h-44 w-72 -translate-x-1/2 rounded-full bg-primary/15 blur-3xl" />
                     <h2 className="relative font-display text-2xl font-bold tracking-tight">Page not found</h2>
