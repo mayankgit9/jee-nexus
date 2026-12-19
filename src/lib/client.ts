@@ -52,14 +52,59 @@ export async function api<T = unknown>(
   body?: unknown,
   method?: 'POST' | 'PATCH' | 'PUT' | 'DELETE'
 ): Promise<T> {
+  const isGet = (method ?? (body !== undefined ? 'POST' : 'GET')) === 'GET'
   const res = await fetch(path, {
     method: method ?? (body !== undefined ? 'POST' : 'GET'),
+    // count-bearing / personalised GETs must never come from HTTP cache:
+    // a stale taxonomy copy is how the hero showed 14,673 vs footer 13,950
+    ...(isGet && /^\/api\/(taxonomy|pyq|formulas|exam\/pyq-papers)(\?|$)/.test(path)
+      ? { cache: 'no-store' as const }
+      : {}),
     headers: body !== undefined ? { 'Content-Type': 'application/json' } : undefined,
     body: body !== undefined ? JSON.stringify(body) : undefined,
   })
   const data = await res.json().catch(() => ({}))
-  if (!res.ok) throw new Error((data as { error?: string }).error ?? `Request failed (${res.status})`)
+  if (!res.ok) {
+    // carry the HTTP status so retry logic doesn't have to pattern-match
+    // the message (a JSON 503 body previously defeated the 5xx retry regex)
+    const err = new Error(
+      (data as { error?: string }).error ?? `Request failed (${res.status})`
+    ) as Error & { status?: number }
+    err.status = res.status
+    throw err
+  }
   return data as T
+}
+
+/** Transient = worker resource flap (5xx, incl. Cloudflare 503 HTML) or a
+ *  dropped connection (fetch TypeError, no status). 4xx — including 429 —
+ *  is never transient for retry purposes. */
+function isTransientApiError(e: unknown): boolean {
+  const status = (e as { status?: number } | null)?.status
+  return status === undefined || status >= 500
+}
+
+/**
+ * api() with bounded retry for IDEMPOTENT calls only (GETs, solution
+ * reveal, answer submit carrying a stable clientKey). Never use for
+ * writes that would double-apply on a second attempt.
+ */
+export async function apiWithRetry<T = unknown>(
+  path: string,
+  body?: unknown,
+  method?: 'POST' | 'PATCH' | 'PUT' | 'DELETE'
+): Promise<T> {
+  let lastError: unknown
+  for (let n = 0; n < 3; n++) {
+    try {
+      return await api<T>(path, body, method)
+    } catch (e) {
+      lastError = e
+      if (!isTransientApiError(e) || n === 2) throw e
+      await new Promise((res) => setTimeout(res, 700 * (n + 1)))
+    }
+  }
+  throw lastError
 }
 
 export function useApi<T>(path: string | null, deps: unknown[] = []) {
@@ -83,8 +128,7 @@ export function useApi<T>(path: string | null, deps: unknown[] = []) {
       // Retry transient 5xx with backoff; auth failures fail fast.
       const attempt = (n: number): Promise<T> =>
         api<T>(path).catch((e) => {
-          const transient = /Request failed \((?:5\d\d)\)/.test(e.message ?? '')
-          if (transient && n < 2 && alive) {
+          if (isTransientApiError(e) && n < 2 && alive) {
             return new Promise<T>((res, rej) => {
               setTimeout(() => attempt(n + 1).then(res, rej), 700 * (n + 1))
             })

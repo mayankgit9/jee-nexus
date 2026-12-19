@@ -1,7 +1,8 @@
 import { NextRequest } from 'next/server'
-import { db } from '@/lib/db'
+import { dbClient } from '@/lib/db'
 import { clientIp, getSessionUser, jsonError, HttpError, rateLimit } from '@/lib/auth'
 import { toPublicSolution } from '@/lib/questions'
+import { dualAnswerTag } from '@/lib/exam'
 import { autoScheduleOnMistake, recordReview } from '@/lib/revision'
 import { Prisma } from '@prisma/client'
 
@@ -23,13 +24,53 @@ const MISTAKE_CATEGORIES = [
   'conceptual', 'calculation', 'formula_forgotten', 'misread', 'time_management', 'incorrect_guess', 'other',
 ] as const
 
+/**
+ * Slim grading select. The old include fetched the full question row, all
+ * option rows, the full solution, then the question AGAIN nested under
+ * solution.question with every image row (audit columns included) — on
+ * every submit and every library "Just show solution" reveal. Only the
+ * fields grading + toPublicSolution read are selected now; option rows
+ * collapse to a count (bounds check), images to visible solution figures.
+ */
+const gradingSelect = {
+  id: true,
+  type: true,
+  correctOptions: true,
+  numericalAnswer: true,
+  numericalTolerance: true,
+  tags: true,
+  _count: { select: { options: true } },
+  solution: {
+    select: {
+      keyConcept: true,
+      formulas: true,
+      body: true,
+      commonMistakes: true,
+      alternativeMethod: true,
+      verification: true,
+      isAiGenerated: true,
+      reviewStatus: true,
+      sourceReferences: true,
+      question: {
+        select: {
+          images: {
+            where: { hidden: false, kind: 'solution' },
+            select: { kind: true, url: true, altText: true, caption: true },
+          },
+        },
+      },
+    },
+  },
+} satisfies Prisma.QuestionSelect
+
 /** Submit an answer for a practice question: grade it server-side, record attempt, return solution.
  *  0019 additions: hintsUsed tracking, offline sync idempotency (clientKey),
  *  mistake-notebook auto-save, spaced-repetition hooks (revision mode). */
 export async function POST(req: NextRequest) {
   try {
+    const prisma = dbClient()
     const ip = clientIp(req)
-    await rateLimit(`submit:${ip}`, 60, 60_000)
+    await rateLimit(`submit:${ip}`, 60, 60_000, prisma)
 
     const body = await req.json()
     const questionId = String(body.questionId ?? '')
@@ -45,11 +86,11 @@ export async function POST(req: NextRequest) {
     // submission was synced before — return the graded result WITHOUT writing
     // a duplicate attempt (never lose nor double-record an offline attempt).
     if (user && clientKey) {
-      const existing = await db.attempt.findFirst({ where: { clientKey }, select: { id: true, isCorrect: true } })
+      const existing = await prisma.attempt.findFirst({ where: { clientKey }, select: { id: true, isCorrect: true } })
       if (existing) {
-        const question = await db.question.findUnique({
+        const question = await prisma.question.findUnique({
           where: { id: questionId },
-          include: { solution: { include: { question: { include: { images: { where: { hidden: false } } } } } } },
+          select: gradingSelect,
         })
         if (question) {
           return Response.json({
@@ -66,16 +107,16 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    const question = await db.question.findUnique({
+    const question = await prisma.question.findUnique({
       where: { id: questionId },
-      include: { options: true, solution: { include: { question: { include: { images: { where: { hidden: false } } } } } } },
+      select: gradingSelect,
     })
     if (!question) throw new HttpError(404, 'Question not found')
 
     // Bounds-check option indices against the question's actual options
     // (out-of-range indices were graded with 200 instead of a 400).
     if (Array.isArray(body.selectedOptions)) {
-      const bad = body.selectedOptions.map(Number).some((n) => isNaN(n) || n < 0 || n >= question.options.length)
+      const bad = body.selectedOptions.map(Number).some((n) => isNaN(n) || n < 0 || n >= question._count.options)
       if (bad) throw new HttpError(400, 'selectedOptions contains an out-of-range option index')
     }
 
@@ -94,7 +135,13 @@ export async function POST(req: NextRequest) {
         if (!isNaN(value) && question.numericalAnswer !== null) {
           const expected = Number(question.numericalAnswer)
           const tol = question.numericalTolerance !== null ? Number(question.numericalTolerance) : 0.01
-          if (!isNaN(expected)) isCorrect = Math.abs(value - expected) <= Math.max(tol, 1e-9)
+          const dual = dualAnswerTag(question.tags)
+          if (dual?.startsWith('dual-answer:')) {
+            const spec = dual.slice('dual-answer:'.length)
+            isCorrect = spec === 'any-non-negative-integer'
+              ? Number.isInteger(value) && value >= 0
+              : spec.split(',').some((a) => Math.abs(value - Number(a)) <= Math.max(tol, 1e-9))
+          } else if (!isNaN(expected)) isCorrect = Math.abs(value - expected) <= Math.max(tol, 1e-9)
         }
       }
     } else {
@@ -103,8 +150,10 @@ export async function POST(req: NextRequest) {
         submittedSomething = true
         selectedOptions = selected
         const correct = Array.isArray(question.correctOptions) ? (question.correctOptions as number[]) : []
-        isCorrect =
-          question.type === 'mcq_single' ? isCorrectMcqSingle(selected, correct) : isCorrectMcqMulti(selected, correct)
+        const dual = dualAnswerTag(question.tags)
+        isCorrect = dual?.startsWith('dual-answer-options:')
+          ? selected.length === 1 && dual.slice('dual-answer-options:'.length).split(',').map(Number).includes(selected[0])
+          : question.type === 'mcq_single' ? isCorrectMcqSingle(selected, correct) : isCorrectMcqMulti(selected, correct)
       }
     }
 
@@ -118,7 +167,7 @@ export async function POST(req: NextRequest) {
     // Record attempt for logged-in users ONLY when an actual answer was submitted
     // (browse-mode solution reveals pass no answer and must not pollute history)
     if (user && submittedSomething) {
-      await db.attempt.create({
+      await prisma.attempt.create({
         data: {
           userId: user.id,
           questionId: question.id,
@@ -146,7 +195,7 @@ export async function POST(req: NextRequest) {
         // (category editable later by the student). Not removed on later
         // correct answers — only mistakeCount/correctedAt are updated.
         const manualCategory = MISTAKE_CATEGORIES.includes(body.mistakeCategory) ? body.mistakeCategory : null
-        await db.mistakeEntry.upsert({
+        await prisma.mistakeEntry.upsert({
           where: { userId_questionId: { userId: user.id, questionId: question.id } },
           update: {
             mistakeCount: { increment: 1 },
@@ -165,7 +214,7 @@ export async function POST(req: NextRequest) {
       } else if (mode === 'notebook_retry' && isCorrect === true) {
         // Successful retry: mark the correction WITHOUT removing the entry
         // (the notebook keeps it for spaced repetition and history).
-        await db.mistakeEntry.updateMany({
+        await prisma.mistakeEntry.updateMany({
           where: { userId: user.id, questionId: question.id },
           data: { correctedAt: new Date() },
         }).catch(() => {})
@@ -176,10 +225,10 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    // 2026-12-15 bug-hunt: guests may practice (graded, nothing recorded) but
-    // must NOT receive the answer key or worked solution — that was a full
-    // solution-bank leak to anonymous clients. Signed-in users get both.
-    const revealAnswers = !!user
+    // Guests get the answer + solution AFTER submitting an answer (or an
+    // explicit library "Just show solution" reveal) — never before, so the
+    // question payload itself stays leak-free. Rate limit above caps scraping.
+    const revealAnswers = submittedSomething || body.revealSolution === true
     return Response.json({
       result: {
         isCorrect: submittedSomething ? isCorrect : null,

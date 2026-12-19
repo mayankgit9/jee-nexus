@@ -2,14 +2,17 @@
  * Offline-first PWA tuned for low-RAM Android devices:
  *  - preCACHED shell (/, /offline.html, icons) → app opens offline
  *  - cache-first for static assets (/_next/static, /pyq exam diagrams)
- *  - stale-while-revalidate for PUBLIC question data (taxonomy, PYQ,
- *    question detail, formula cards) — "previously downloaded questions and
- *    solutions" stay readable offline
+ *  - NETWORK-FIRST for count-bearing / personalised data (taxonomy, PYQ,
+ *    formula cards, paper catalog): v3 stale-while-revalidate served the
+ *    pre-canonical taxonomy, so the hero showed 14,673 while the footer /
+ *    library showed 13,950. Online, counts now always come from the
+ *    network; the cache copy is only an offline fallback.
+ *  - stale-while-revalidate for question detail only (no counts in it)
  *  - NEVER caches POSTs (answers go through the localStorage sync queue),
  *    and never caches private/auth endpoints (chat, stats, admin, auth…)
  *  - bounded, trimmed caches so storage stays small
  */
-const VERSION = 'jee-nexus-v2'
+const VERSION = 'jee-nexus-v4'
 const SHELL_CACHE = `${VERSION}-shell`
 const STATIC_CACHE = `${VERSION}-static`
 const DATA_CACHE = `${VERSION}-data`
@@ -40,8 +43,13 @@ self.addEventListener('install', (event) => {
   )
 })
 
-// Only these public, non-sensitive GET endpoints may be cached offline.
-const CACHEABLE_API = [/^\/api\/taxonomy/, /^\/api\/questions\/detail/, /^\/api\/pyq/, /^\/api\/formulas/]
+// Count-bearing or personalised GETs: network-first, cache = offline
+// fallback only. /api/pyq and /api/formulas also carry per-user progress /
+// bookmarks, so serving a cached copy online could show another session's
+// state as well as stale totals.
+const NETWORK_FIRST_API = [/^\/api\/taxonomy\/?$/, /^\/api\/pyq\/?$/, /^\/api\/formulas\/?$/, /^\/api\/exam\/pyq-papers\/?$/]
+// Only these public, non-sensitive GET endpoints may be SWR-cached offline.
+const CACHEABLE_API = [/^\/api\/questions\/detail/]
 
 const CACHE_LIMITS = { [STATIC_CACHE]: 300, [DATA_CACHE]: 250 }
 
@@ -100,6 +108,29 @@ self.addEventListener('fetch', (event) => {
             return res
           })
       )
+    )
+    return
+  }
+
+  // count-bearing / personalised data: network-first (no-store so the
+  // HTTP/edge cache cannot resurrect a stale total either), falling back
+  // to the last good copy only when the network request itself fails.
+  if (NETWORK_FIRST_API.some((re) => re.test(path))) {
+    event.respondWith(
+      caches.open(DATA_CACHE).then(async (cache) => {
+        try {
+          const res = await fetch(req, { cache: 'no-store' })
+          if (res.ok) {
+            cache.put(req, res.clone())
+            trimCache(DATA_CACHE, CACHE_LIMITS[DATA_CACHE])
+          }
+          return res
+        } catch (err) {
+          const cached = await cache.match(req)
+          if (cached) return cached
+          throw err
+        }
+      })
     )
     return
   }

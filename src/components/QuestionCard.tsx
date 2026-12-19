@@ -23,7 +23,7 @@ import { Textarea } from '@/components/ui/textarea'
 import { MathText } from '@/components/MathText'
 import type { PublicQuestion, QuestionSolution, SubmittedResult } from '@/lib/types'
 import { DIFFICULTY_META, TYPE_META, SUBJECT_META } from '@/lib/types'
-import { api, SUBJECT_COLORS } from '@/lib/client'
+import { api, apiWithRetry, SUBJECT_COLORS } from '@/lib/client'
 import { offlineAttempt, isOffline, newClientKey } from '@/lib/offline'
 import { dispatchStatsEvent } from '@/components/nexus/Progress'
 import { buildQuestionContext, usePublishAiQuestion } from '@/lib/aiContext'
@@ -416,7 +416,10 @@ export function QuestionCard({
       const body = isMcq
         ? { questionId: question.id, selectedOptions: selected, timeSpentSeconds, mode, hintsUsed: hintsUsedRef.current, clientKey }
         : { questionId: question.id, numericalValue: numerical, timeSpentSeconds, mode, hintsUsed: hintsUsedRef.current, clientKey }
-      const r = await api<{ result: SubmittedResult }>('/api/questions/submit', body)
+      // Retry-safe: the SAME body (stable clientKey) is resent, so a 503
+      // after the server recorded the attempt returns alreadySynced
+      // instead of double-recording; guests write nothing server-side.
+      const r = await apiWithRetry<{ result: SubmittedResult }>('/api/questions/submit', body)
       setResult(r.result)
       if (r.result.isCorrect !== null) dispatchStatsEvent({ kind: 'answer', correct: r.result.isCorrect })
       onSubmit?.(r.result, timeSpentSeconds)
@@ -433,7 +436,9 @@ export function QuestionCard({
     if (submitting) return
     setSubmitting(true)
     try {
-      const r = await api<{ result: SubmittedResult }>('/api/questions/submit', { questionId: question.id })
+      // Reveal records no attempt — safe to retry through a transient 503
+      // instead of dead-ending on "Could not load solution".
+      const r = await apiWithRetry<{ result: SubmittedResult }>('/api/questions/submit', { questionId: question.id, revealSolution: true })
       setResult(r.result)
     } catch (e) {
       toast({ title: 'Could not load solution', description: (e as Error).message, variant: 'destructive' })
@@ -617,7 +622,7 @@ export function QuestionCard({
       <div className="min-w-0 px-5 py-5">
         <SourceBadges q={question} />
         {/* original-paper scan first — the authoritative rendering */}
-        {question.images.map((img, i) => (
+        {question.images.filter((img) => !/^option\s*[a-d]$/i.test(img.caption ?? '')).map((img, i) => (
           <ZoomableImage key={i} src={img.url} alt={img.altText} caption={img.caption} attribution={img.attribution} tall={img.isOriginalExamImage} />
         ))}
         {question.images.some((img) => img.isOriginalExamImage) ? (
@@ -697,7 +702,7 @@ export function QuestionCard({
           >
             {question.options.map((opt) => {
               const isSelected = selected.includes(opt.idx)
-              const isCorrectOpt = result?.correctOptions?.includes(opt.idx)
+              const isCorrectOpt = result?.correctOptions ? result.correctOptions.includes(opt.idx) : !!(result?.isCorrect && isSelected)
               return (
                 <label
                   key={opt.idx}
@@ -705,7 +710,7 @@ export function QuestionCard({
                     'flex cursor-pointer items-start gap-3 rounded-xl border px-4 py-3 text-sm transition-colors',
                     !result && 'hover:border-primary/50 hover:bg-primary/[0.04]',
                     result && isCorrectOpt && 'border-emerald-500/60 bg-emerald-500/[0.08]',
-                    result && isSelected && !isCorrectOpt && 'border-rose-500/60 bg-rose-500/[0.08]',
+                    result && isSelected && !isCorrectOpt && result.isCorrect === false && 'border-rose-500/60 bg-rose-500/[0.08]',
                     !result && isSelected && 'border-primary/60 bg-primary/[0.07]',
                     result && !isSelected && !isCorrectOpt && 'opacity-60'
                   )}
@@ -713,9 +718,13 @@ export function QuestionCard({
                   <RadioGroupItem value={String(opt.idx)} id={`${question.id}-opt-${opt.idx}`}
                     className={cn('mt-0.5', result && isCorrectOpt && 'border-emerald-500 text-emerald-600 dark:text-emerald-400')} />
                   <span className="font-semibold text-muted-foreground">{OPTION_LABELS[opt.idx]}.</span>
-                  <span className="min-w-0 flex-1 leading-relaxed"><MathText option text={opt.text} /></span>
+                  <span className="min-w-0 flex-1 leading-relaxed">
+                    {/see diagram/i.test(opt.text)
+                      ? (() => { const img = question.images.find((im) => new RegExp(`^option\\s*${OPTION_LABELS[opt.idx]}$`, 'i').test(im.caption ?? '')); return img ? <img src={img.url} alt={img.altText} loading="lazy" className="max-h-40 w-auto max-w-full rounded-md border border-border bg-white object-contain" /> : <MathText option text={opt.text} /> })()
+                      : <MathText option text={opt.text} />}
+                  </span>
                   {result && isCorrectOpt && <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />}
-                  {result && isSelected && !isCorrectOpt && <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600 dark:text-rose-400" />}
+                  {result && isSelected && !isCorrectOpt && result.isCorrect === false && <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600 dark:text-rose-400" />}
                 </label>
               )
             })}
@@ -727,7 +736,7 @@ export function QuestionCard({
             <p className="text-xs text-muted-foreground">{TYPE_META.mcq_multi.hint} — select all that apply</p>
             {question.options.map((opt) => {
               const isSelected = selected.includes(opt.idx)
-              const isCorrectOpt = result?.correctOptions?.includes(opt.idx)
+              const isCorrectOpt = result?.correctOptions ? result.correctOptions.includes(opt.idx) : !!(result?.isCorrect && isSelected)
               return (
                 <label
                   key={opt.idx}
@@ -735,7 +744,7 @@ export function QuestionCard({
                     'flex cursor-pointer items-start gap-3 rounded-xl border px-4 py-3 text-sm transition-colors',
                     !result && 'hover:border-primary/50 hover:bg-primary/[0.04]',
                     result && isCorrectOpt && 'border-emerald-500/60 bg-emerald-500/[0.08]',
-                    result && isSelected && !isCorrectOpt && 'border-rose-500/60 bg-rose-500/[0.08]',
+                    result && isSelected && !isCorrectOpt && result.isCorrect === false && 'border-rose-500/60 bg-rose-500/[0.08]',
                     !result && isSelected && 'border-primary/60 bg-primary/[0.07]',
                     result && !isSelected && !isCorrectOpt && 'opacity-60'
                   )}
@@ -748,9 +757,13 @@ export function QuestionCard({
                     disabled={!!result}
                   />
                   <span className="font-semibold text-muted-foreground">{OPTION_LABELS[opt.idx]}.</span>
-                  <span className="min-w-0 flex-1 leading-relaxed"><MathText option text={opt.text} /></span>
+                  <span className="min-w-0 flex-1 leading-relaxed">
+                    {/see diagram/i.test(opt.text)
+                      ? (() => { const img = question.images.find((im) => new RegExp(`^option\\s*${OPTION_LABELS[opt.idx]}$`, 'i').test(im.caption ?? '')); return img ? <img src={img.url} alt={img.altText} loading="lazy" className="max-h-40 w-auto max-w-full rounded-md border border-border bg-white object-contain" /> : <MathText option text={opt.text} /> })()
+                      : <MathText option text={opt.text} />}
+                  </span>
                   {result && isCorrectOpt && <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />}
-                  {result && isSelected && !isCorrectOpt && <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600 dark:text-rose-400" />}
+                  {result && isSelected && !isCorrectOpt && result.isCorrect === false && <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600 dark:text-rose-400" />}
                 </label>
               )
             })}
@@ -822,10 +835,15 @@ export function QuestionCard({
           )}>
             {result.isCorrect === true && <><CheckCircle2 className="h-4 w-4" /> Correct!</>}
             {result.isCorrect === false && <><XCircle className="h-4 w-4" /> Incorrect</>}
-            {result.isCorrect === null && <>Skipped</>}
+            {result.isCorrect === null && <>{result.solution ? 'Solution revealed' : 'Skipped'}</>}
           </div>
         )}
 
+        {result && !result.solution && (
+          <p className="mt-4 rounded-lg border border-dashed border-border p-3 text-sm text-muted-foreground">
+            Worked solution not available for this question yet{result.correctOptions ? <> — correct answer: <span className="font-semibold text-foreground">{result.correctOptions.map((i) => OPTION_LABELS[i]).join(', ')}</span></> : result.numericalAnswer !== undefined ? <> — correct answer: <span className="font-semibold text-foreground">{result.numericalAnswer}</span></> : ''}.
+          </p>
+        )}
         {/* solution */}
         {result?.solution && (
           <SolutionView

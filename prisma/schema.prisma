@@ -248,6 +248,11 @@ model QuestionImage {
   reconstructed       Boolean   @default(false)
 
   @@index([status])
+  // Every question read (library list/search, detail, solution reveal)
+  // loads images by questionId; without this the FK lookup seq-scans
+  // question_images. NOT yet applied to the live DB — apply with
+  // CREATE INDEX CONCURRENTLY (see report), never `prisma db push`.
+  @@index([questionId, hidden, kind, order], map: "question_images_question_hidden_kind_order_idx")
   @@map("question_images")
 }
 

@@ -74,7 +74,9 @@ export async function GET(req: NextRequest) {
     }))
     if (unlearnedOnly) out = out.filter((c) => !c.learned)
 
-    return Response.json({ cards: out })
+    // no-store: payload carries per-user progress and the card count the
+    // view renders — a cached copy shows stale counts / another session
+    return Response.json({ cards: out }, { headers: { 'Cache-Control': 'no-store' } })
   } catch (err) {
     return jsonError(err)
   }

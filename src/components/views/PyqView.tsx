@@ -11,26 +11,13 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { QuestionCard } from '@/components/QuestionCard'
-import { MathText } from '@/components/MathText'
+import { MathText, previewText } from '@/components/MathText'
 import { useApi, navigate, SUBJECT_COLORS } from '@/lib/client'
 import type { PublicQuestion } from '@/lib/types'
 import { toast } from '@/hooks/use-toast'
 import { cn } from '@/lib/utils'
 
 
-/** Safe text truncation for previews: never leave a $...$ segment unbalanced
- *  (a half-sliced formula would render as a KaTeX error chip). */
-function previewText(raw: string, max = 260): string {
-  if (raw.length <= max) return raw
-  let cut = raw.slice(0, max)
-  // drop a trailing unbalanced $-run so delimiters stay paired
-  const dollars = (cut.match(/\$/g) ?? []).length
-  if (dollars % 2 !== 0) {
-    const lastDollar = cut.lastIndexOf('$')
-    cut = cut.slice(0, Math.max(lastDollar, 0)).trimEnd()
-  }
-  return cut.trimEnd() + '…'
-}
 
 const ALL_YEARS = [2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019]
 
@@ -239,7 +226,14 @@ export function PyqView({ yearParam, subjectParam, chapterParam, loggedIn, onReq
         {!searchQuery && (
           <>
         {yearsData.loading && <div className="grid gap-4 sm:grid-cols-2"><Skeleton className="h-28" /><Skeleton className="h-28" /><Skeleton className="h-28" /><Skeleton className="h-28" /></div>}
-        {yearsData.error && <p className="text-sm text-rose-700 dark:text-rose-300">{yearsData.error}</p>}
+        {yearsData.error && (
+          <p className="text-sm text-rose-700 dark:text-rose-300">
+            {yearsData.error}{' '}
+            <button type="button" className="underline underline-offset-2" onClick={() => yearsData.reload()}>
+              Retry
+            </button>
+          </p>
+        )}
         {yearsData.data && (
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {ALL_YEARS.map((y) => {
@@ -309,6 +303,14 @@ export function PyqView({ yearParam, subjectParam, chapterParam, loggedIn, onReq
         <h1 className="text-2xl font-bold tracking-tight">JEE Main {year}</h1>
         <p className="mt-1 text-sm text-muted-foreground">Pick a subject to see its chapter-wise breakdown and analysis.</p>
         {breakdown.loading && <div className="mt-6 space-y-3"><Skeleton className="h-24" /><Skeleton className="h-24" /></div>}
+        {breakdown.error && !breakdown.loading && (
+          <p className="mt-6 text-sm text-rose-700 dark:text-rose-300">
+            {breakdown.error}{' '}
+            <button type="button" className="underline underline-offset-2" onClick={() => breakdown.reload()}>
+              Retry
+            </button>
+          </p>
+        )}
         {breakdown.data && (
           <div className="mt-6 space-y-5">
             {breakdown.data.subjects.map((s) => {

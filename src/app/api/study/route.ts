@@ -2,6 +2,7 @@ import { NextRequest } from 'next/server'
 import { db } from '@/lib/db'
 import { requireUser, jsonError, HttpError, rateLimit } from '@/lib/auth'
 import { Prisma } from '@prisma/client'
+import { CANONICAL_CHAPTER_COUNTS } from '@/lib/canonicalChapterCounts'
 
 /**
  * Study dashboard — syllabus tracker & calendar (Part J, migration 0019).
@@ -47,7 +48,6 @@ export async function GET() {
           select: {
             id: true, key: true, name: true, unit: true,
             subject: { select: { key: true, name: true } },
-            _count: { select: { questions: true } },
           },
           orderBy: { order: 'asc' },
         }),
@@ -103,7 +103,10 @@ export async function GET() {
       subjects[sk].chapters.push({
         id: c.id, key: c.key, name: c.name, unit: c.unit, status,
         updatedAt: statusById.get(c.id)?.updatedAt?.toISOString() ?? null,
-        questionCount: c._count.questions,
+        // static canonical count (same map as /api/taxonomy) — the old
+        // 13,950-id IN count query was a Workers CPU hotspot and could drift
+        // from the taxonomy chapter counts students see elsewhere
+        questionCount: CANONICAL_CHAPTER_COUNTS[c.key] ?? 0,
       })
     }
 

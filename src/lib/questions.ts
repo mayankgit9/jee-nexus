@@ -4,6 +4,7 @@ import { db, dbClient } from '@/lib/db'
 import { Prisma } from '@prisma/client'
 import type { Difficulty, QuestionType } from '@prisma/client'
 import type { PublicQuestion, QuestionSolution } from '@/lib/types'
+import { canonicalPyqIdsFiltered } from '@/lib/canonicalPyq'
 
 /** Json columns (jsonb) already arrive parsed — coerce safely to string[] */
 function asStringArray(v: Prisma.JsonValue | null | undefined): string[] {
@@ -20,28 +21,95 @@ function asStringArray(v: Prisma.JsonValue | null | undefined): string[] {
  */
 export function cleanDisplayText(raw: string): string {
   return raw
+    // leaked answer appended to stem by extraction ("Answer: (a) ...")
+    .replace(/\s*(?:\*\*)?(?:correct\s+)?answer\s*(?::|is)\s*\(?[a-dA-D]\)?[\s\S]*$/i, (m, offset) => offset > 20 ? '' : m)
+    .replace(/\\begin\{tabular\}\{[^}]*\}/g, '')
+    .replace(/\\end\{tabular\}/g, '')
+    .replace(/\\multicolumn\{\d+\}\{[^}]*\}\{([^{}]*)\}/g, '$1')
+    .replace(/\\par\b/g, '\n')
+    .replace(/^[pml]\{[^}]*\}[|lcr>\\a-z{} ]*\}\s*$/gim, '')
     .replace(/\[IMG\]/gi, '')
     .replace(/[ \t]+\n/g, '\n')
     .replace(/\n{3,}/g, '\n\n')
     .trim()
 }
 
-type QuestionWithRelations = Prisma.QuestionGetPayload<{
-  include: {
-    subject: true
-    chapter: true
-    options: true
-    images: { where: { hidden: false } }
-    bookmarks?: boolean
-  }
-}>
-
-/** Loose input shape: any superset of these fields is accepted (extra
- *  includes like solution/revisionSchedules ride along harmlessly; bookmark
- *  rows may be partial since call sites select id-only). */
-export type PublicQuestionInput = Omit<QuestionWithRelations, 'bookmarks'> & {
+/** Structural minimum toPublicQuestion actually reads, so callers can use
+ *  the slim publicQuestionSelect below instead of fetching full rows
+ *  (answer columns, option isCorrect, image audit fields) through the
+ *  Worker on every library/search/detail request. Full-include payloads
+ *  from older call sites remain assignable. */
+export type PublicQuestionInput = {
+  id: string
+  publicId: string
+  subject: { key: string; name: string }
+  chapter: { key: string; name: string; unit: string | null }
+  subtopic: string | null
+  type: string
+  text: string
+  difficulty: string
+  sourceExam: string
+  sourceYear: number | null
+  sourceDate: string | null
+  sourceShift: string | null
+  sourceQuestionNumber: number | null
+  verificationStatus: string
+  tags: Prisma.JsonValue
+  options: { idx: number; text: string }[]
+  images: {
+    kind: string
+    url: string
+    altText: string
+    caption: string | null
+    attribution: string | null
+    isOriginalExamImage: boolean
+    order: number
+  }[]
   bookmarks?: unknown
   [k: string]: unknown
+}
+
+/**
+ * Slim select matching PublicQuestionInput exactly. Deliberately excludes
+ * correctOptions/numericalAnswer and option isCorrect (answers must not
+ * even transit the Worker on read paths), solution-kind images (the card
+ * only renders question figures pre-submit), and image audit columns.
+ */
+export function publicQuestionSelect(userId?: string): Prisma.QuestionSelect {
+  return {
+    id: true,
+    publicId: true,
+    subtopic: true,
+    type: true,
+    text: true,
+    difficulty: true,
+    sourceExam: true,
+    sourceYear: true,
+    sourceDate: true,
+    sourceShift: true,
+    sourceQuestionNumber: true,
+    verificationStatus: true,
+    tags: true,
+    subject: { select: { key: true, name: true } },
+    chapter: { select: { key: true, name: true, unit: true } },
+    options: { select: { idx: true, text: true }, orderBy: { idx: 'asc' } },
+    images: {
+      where: { hidden: false, kind: 'question' },
+      select: {
+        kind: true,
+        url: true,
+        altText: true,
+        caption: true,
+        attribution: true,
+        isOriginalExamImage: true,
+        order: true,
+      },
+      orderBy: { order: 'asc' },
+    },
+    ...(userId
+      ? { bookmarks: { where: { userId }, select: { id: true } } }
+      : {}),
+  }
 }
 
 export function toPublicQuestion(q: PublicQuestionInput): PublicQuestion {
@@ -80,9 +148,22 @@ export function toPublicQuestion(q: PublicQuestionInput): PublicQuestion {
   }
 }
 
-type SolutionWithImages = Prisma.SolutionGetPayload<{
-  include: { question: { include: { images: { where: { hidden: false } } } } }
-}>
+// Structural minimum toPublicSolution actually reads, so callers can use
+// slim Prisma selects instead of fetching the full solution+question rows.
+type SolutionWithImages = {
+  keyConcept: string | null
+  formulas: Prisma.JsonValue
+  body: string
+  commonMistakes: string | null
+  alternativeMethod: string | null
+  verification: string | null
+  isAiGenerated: boolean
+  reviewStatus: string
+  sourceReferences: Prisma.JsonValue
+  question: {
+    images: { kind: string; url: string; altText: string; caption: string | null }[]
+  }
+}
 
 export function toPublicSolution(s: SolutionWithImages): QuestionSolution {
   return {
@@ -194,7 +275,13 @@ export async function selectRandomQuestions(f: RandomFilters): Promise<PublicQue
   const subjectKey = where.subject?.key
   const notIn = ((where.id ?? {}) as { notIn?: string[] }).notIn
 
-  const conditions: Prisma.Sql[] = [Prisma.sql`q.verification_status != 'rejected'`]
+  // Canonical pool only: legacy DB duplicates carried placeholder options,
+  // leaked answers and wrong chapters into practice (2025 SHM draw).
+  const canonicalIds = canonicalPyqIdsFiltered(yearIn, subjectKey)
+  const conditions: Prisma.Sql[] = [
+    Prisma.sql`q.verification_status != 'rejected'`,
+    Prisma.sql`q.public_id IN (${Prisma.join(canonicalIds)})`,
+  ]
   if (subjectKey) conditions.push(Prisma.sql`s.key = ${subjectKey}`)
   if (chapterIn?.length) conditions.push(Prisma.sql`q.chapter_id IN (SELECT id FROM chapters WHERE key IN (${Prisma.join(chapterIn)}))`)
   if (yearIn?.length) conditions.push(Prisma.sql`q.source_year IN (${Prisma.join(yearIn)})`)

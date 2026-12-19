@@ -734,10 +734,26 @@ function normalizeMath(input: string, ctx?: MathContext): string {
   // reading is the only sensible one (verified against corpus samples).
   let out = rewritePiecewise(rewriteLimFraction(rewriteLimits(rewriteFracSqrt(s))))
     // ---- π (was \mathit{p}); bare p stays (momentum/pressure/p orbital) ----
+    // collapsed evaluation/integral limits: ^{\mathit{p}/40} is
+    // ^{\pi/4}_{0} (53 occ, 2nd digit always 0; e^{\mathit{p}/12} is a
+    // genuine exponent and does not match), ∫{}^{\mathit{p}0} and
+    // ]^{\mathit{p}0} are ∫_0^π / ]_0^π (28 occ)
+    .replace(/(?<!e)(?<!\\mathit\{e\})\^\{\\mathit\{p\}\/([234])0\}/g, '^{\\pi/$1}_{0}')
+    .replace(/((?:∫|∮|\\int|\\oint)(?:\{\})?(?:\\,)?)\^\{\\mathit\{p\}0\}/g, '$1^{\\pi}_{0}')
+    .replace(/\]\^\{\\mathit\{p\}0\}/g, ']^{\\pi}_{0}')
+    // 4π ε0 with ε mis-mapped to \in: \mathit{p}\in 0 (19 occ)
+    .replace(/\\mathit\{p\}\\in\s*0/g, '\\pi\\varepsilon_0')
+    // letter coefficient over a number: \frac{\mathit{n}\mathit{p}}{2}
+    // is nπ/2, \frac{2\mathit{n}\mathit{p}}{9}, \frac{\mathit{i}\mathit{p}}{4}
+    // (PYQ24-0127-E-M-43 interval [0,np/2]; dp/dt has a letter denominator)
+    .replace(/\\frac\{(-?\s*\d*\\mathit\{[nmkri]\})\\mathit\{p\}\}\{(\d+)\}/g,
+      '\\frac{$1\\pi}{$2}')
     // p over a plain number: \frac{3p}{4} is 3π/4, p/6 in limits is π/6
     .replace(/\\frac\{(-?\s*(?:\d+|[a-z])?)\\mathit\{p\}(\d?)\}\{(\d+)\}/g,
       (_, coef: string, exp: string, den: string) =>
         `\\frac{${coef}\\pi${exp ? `^{${exp}}` : ''}}{${den}}`)
+    .replace(/\\mathit\{p\}(\s*=\s*22\s*\/\s*7)/g, '\\pi$1')
+    .replace(/\\mathrm\{take\}(?=\\pi)/g, '\\mathrm{take}\\ ')
     .replace(/\\mathit\{p\}\s*\/\s*(\d+)(?!\d)/g, '\\pi/$1')
     // 4π ε0: \mathit{p}\mathit{e}0 is π·ε₀ in every corpus occurrence
     .replace(/\\mathit\{p\}\\mathit\{e\}0/g, '\\pi\\varepsilon_0')
@@ -756,6 +772,88 @@ function normalizeMath(input: string, ctx?: MathContext): string {
     // 2πf / 2π×… / ×2π at segment end (2p orbital has a subscript, kept)
     .replace(/2\\mathit\{p\}(?=\\mathit\{f\}|f(?![a-zA-Z])|\\times|\/)/g, '2\\pi')
     .replace(/(\\times\s*2)\\mathit\{p\}(?![a-zA-Z}_])/g, '$1\\pi')
+    // denominator digit-π: \frac{5}{6p}, \frac{h}{2p} (ħ), \frac{m_0}{4p},
+    // \frac{2p}{100p} (272 occ; \int\frac{dy}{2p} with a d-numerator is
+    // the one genuine-variable counterexample and is kept)
+    .replace(/\}\{(\d+)\\mathit\{p\}\}/g, (m, coef: string, offset: number, str: string) =>
+      /\\frac\{\\mathit\{d\}[^{}]*$/.test(str.slice(Math.max(0, offset - 25), offset))
+        ? m : `}{${coef}\\pi}`)
+    .replace(/\\frac\{(\d+)\\mathit\{p\}\}\{(\d+)\\pi\}/g, '\\frac{$1\\pi}{$2\\pi}')
+    .replace(/\\frac\{(\d+)\\mathit\{p\}\}\{\\mathit\{p\}\}/g, '\\frac{$1\\pi}{\\pi}')
+    // numeric numerator over bare π: \frac{2}{p}, \frac{315}{p},
+    // \sqrt{\frac{2}{p}} (142 occ; kept: \log 0.\frac{6}{p} pressure and
+    // V\frac{2}{p} = V²/power, and \frac{1}{p} which is usually a parameter)
+    .replace(/\\frac\{([2-9]\d*)\}\{\\mathit\{p\}\}/g,
+      (m, num: string, offset: number, str: string) =>
+        /(?:0\.|\\mathit\{V\})$/.test(str.slice(Math.max(0, offset - 12), offset))
+          ? m : `\\frac{${num}}{\\pi}`)
+    // pendulum/SHM numerator over a radical: 2\frac{p}{\sqrt{L/g}} and
+    // \frac{p}{\sqrt{2}} are π (176 occ, no momentum counterexample)
+    .replace(/\\frac\{(\d*)\\mathit\{p\}\}\{\\sqrt/g, '\\frac{$1\\pi}{\\sqrt')
+    // \frac{2p}{T} / \frac{2p}{l} / \frac{2p}{o} is 2π/T, 2π/λ, 2π/ω
+    // (2p/m momentum and 6p/a parameter are excluded by the letter set);
+    // 2\frac{p}{o} is the same collapsed form, \frac{p}{o} is π/ω
+    .replace(/\\frac\{2\\mathit\{p\}\}\{(\\mathit\{[nkwolTb]\})\}/g, '\\frac{2\\pi}{$1}')
+    .replace(/(?<![\d}])2\\frac\{\\mathit\{p\}\}\{(\\mathit\{[oklTbr]\})\}/g, '2\\frac{\\pi}{$1}')
+    .replace(/\\frac\{\\mathit\{p\}\}\{\\mathit\{o\}\}/g, '\\frac{\\pi}{\\mathit{o}}')
+    // B-field denominator collapsed into the numerator fraction:
+    // \mathit{m}_{0}\mathit{I}4\frac{p}{r} is μ₀I/(4πr) (m₀-gated, so
+    // dipole \frac{p}{a} options stay)
+    .replace(/\\frac\{\\mathit\{p\}\}\{(\\mathit\{[rRad]\})\}/g,
+      (m, den: string, offset: number, str: string) =>
+        /\\mathit\{m\}(?:_\{0\}|0)/.test(str.slice(Math.max(0, offset - 32), offset))
+          ? `\\frac{\\pi}{${den}}` : m)
+    // area/volume with thin-space or flattened exponents: pr\,^{2},
+    // pR^{3}, pR2, pa^{2} (existing rule only had pr^{2})
+    .replace(/\\mathit\{p\}(\\mathit\{[rRa]\}(?:\\,)?(?:\^\{[23]\}|[23](?!\d)))/g, '\\pi$1')
+    // digit-π-letter: 4πr, 2πx, 4πa², 6πη (pe), 2πm/qB, 4πG
+    // (538 occ; pq probability, 2py circle parameter and 2pz orbital
+    // are excluded by the letter set, _{2px} orbital by the subscript guard)
+    .replace(/(\d+(?:\.\d+)?)\\mathit\{p\}(\\mathit\{[a-xA-Z]\})/g,
+      (m, coef: string, letter: string, offset: number, str: string) =>
+        /[qyz]\}$/.test(letter) || /_\{\d*$/.test(str.slice(Math.max(0, offset - 6), offset)) ||
+        // x²−4px+q²… is a parameter pair (p,q), not 4πx (PYQ23-0129-M-M-40)
+        (letter === '\\mathit{x}' && str.includes('\\mathit{q}'))
+          ? m : `${coef}\\pi${letter}`)
+    .replace(/(\d+)\\mathit\{p\}([rRf])(?![a-zA-Z])/g, '$1\\pi$2')
+    // digit-π before a radical or a unit: 2π√(l/g), 100π rad s⁻¹,
+    // 0.02π s, 2π C (48 unit occ, all π; p\text{-}Br para- stays)
+    .replace(/(\d+(?:\.\d+)?)\\mathit\{p\}(?=\\sqrt|\\frac\{\\sqrt|\\text\{(?:rad|s|cm|m\/s|C|Wb|V|Nm))/g,
+      '$1\\pi')
+    .replace(/\\mathit\{p\}(?=\\text\{rad)/g, '\\pi')
+    // trig πx: sin px / cos px / sin2(px) (67 occ; bare sin p is an
+    // angle variable, sin p = 1/√5, and stays)
+    .replace(/(\\(?:sin|cos|tan)(?:\s*\d)?\s*\(?\s*(?:\d+)?)\\mathit\{p\}(?=\\mathit\{x\})/g, '$1\\pi')
+    // π − inverse trig: p − sin⁻¹(63/65) options (18 occ)
+    .replace(/\\mathit\{p\}(\s*-\s*\\(?:sin|cos|tan)(?:\\,)?\^\{-)/g, '\\pi$1')
+    // collapsed π-fraction: sin p\frac{2}{2} is sin(π/2), cos2p\frac{3}{3},
+    // Area = p\frac{1}{6} + … — glyph only, structure is a data fix;
+    // gated on trig/π/area in the segment so parameter p\frac{2}{4} stays
+    .replace(/(\d*)\\mathit\{p\}(\\frac\{\d+\}\{\d+\})/g,
+      (m, coef: string, frac: string, _offset: number, str: string) =>
+        /\\(?:sin|cos|tan|pi)\b|\\text\{Area\}/.test(str) ? `${coef}\\pi${frac}` : m)
+    // 4π²l/g pendulum, 4π²r³ Kepler, 8π²m Schrödinger (4p²+q² parameter
+    // and 18p² options are excluded by the following-token guard)
+    .replace(/([48])\\mathit\{p\}(?:\\,)?\^\{2\}(?=\\frac\{\\mathit\{[lL]\}|\\mathit\{[lLmr]\}|\\ell|\\varepsilon)/g,
+      '$1\\pi^{2}')
+    // digit-π as a term in a segment that already contains π
+    // (8p − π/2 = 15π/2, = 7p after 2π, 6p + a ≤ np/2) or √3
+    // (12p − 3√3 area options); π*2p orbital is star-guarded
+    .replace(/(\d+(?:\.\d+)?)\\mathit\{p\}(?=\s*(?:[-+=),;\]]|$))/g,
+      (m, coef: string, offset: number, str: string) =>
+        (str.includes('\\pi') || str.includes('\\sqrt{3}')) &&
+        !/\\ast\}?\s*$/.test(str.slice(Math.max(0, offset - 14), offset))
+          ? `${coef}\\pi` : m)
+    // whole-segment digit-π with a large coefficient: 18p / 100p / 256p
+    // answers (chemistry orbital/electron segments top out at 14p)
+    .replace(/^(\s*)(\d+)\\mathit\{p\}(\s*)$/,
+      (m, pre: string, coef: string, post: string) =>
+        Number(coef) >= 15 ? `${pre}${coef}\\pi${post}` : m)
+    // interval (0, p√2); solenoid nπR²
+    .replace(/([\[\(]0,)\\mathit\{p\}(?=\\sqrt)/g, '$1\\pi')
+    .replace(/\\mathit\{n\}\\mathit\{p\}(?=\\mathit\{R\}\^\{2\})/g, '\\mathit{n}\\pi')
+    // \frac{p2}{4√3} options are π² (p²/2m momentum has no radical)
+    .replace(/\\frac\{\\mathit\{p\}2\}\{(\d*\\sqrt)/g, '\\frac{\\pi^{2}}{$1')
     // ---- ω (was \mathit{o}); genuine o is a subscript label (Δ_o,
     // E^o standard potential) or a letter in a spelled-out word
     // (\mathit{T}\mathit{o}\mathit{t}al), never these contexts ----
@@ -980,7 +1078,23 @@ function normalizeMath(input: string, ctx?: MathContext): string {
   // 50 $p$ rad/sec, 25×2$p$ rad/s: bare p before rad prose is π
   if (/^\s*rad\b/.test(after)) {
     if (out.trim() === '\\mathit{p}') out = '\\pi'
-    out = out.replace(/2\\mathit\{p\}$/, '2\\pi')
+    out = out.replace(/(\d+(?:\.\d+)?)\\mathit\{p\}$/, '$1\\pi')
+  }
+  // nπ / mπ general-solution and interval endpoints: x ≠ np,
+  // ωt = np, [2mp, 2(m+1)p], 2mp ± a (PYQ24-0127-E-M-43). Gated on a
+  // trig/angle field or π already in the segment, so s = np (parallel
+  // resistance), bare np (power) and ns²np³ (electron config, also
+  // script-guarded) stay. The mathit-before guard keeps "Ampere" intact.
+  if (out.includes('\\mathit{p}') &&
+      (/\\(?:sin|cos|tan|omega)\b|trigonometr|interval|angle|general solution/i.test(field) ||
+       out.includes('\\pi'))) {
+    out = out
+      .replace(/(?<!\\mathit\{[a-z]\})(\\mathit\{[nm]\})\\mathit\{p\}(?![a-zA-Z0-9_^}]|\\mathit\{|\\,[_^])/g,
+        '$1\\pi')
+      .replace(/(\(\\mathit\{[nm]\}\+1\))\\mathit\{p\}/g, '$1\\pi')
+      // solution list a, 2p−a, 2p+a, 4p−a, … and 6p+a / 8p−a in the
+      // same trig field (segment alone carries no π to gate on)
+      .replace(/(\d+)\\mathit\{p\}(?=\s*[-+]\s*\\mathit\{a\}(?:\s*[,)\]]|$))/g, '$1\\pi')
   }
   {
     const introduced = new Set<string>()
@@ -1043,7 +1157,7 @@ export function parseSegments(rawInput: string): Segment[] {
   // NBSP runs force overflow; bare \ce{...} in prose (1,461 occ) only
   // parses inside math, so wrap it
   const input = (() => {
-    const src = rawInput.replace(/\u00a0{2,}/g, ' ')
+    const src = rawInput.replace(/\u00a0{2,}/g, ' ').replace(/(?<![A-Za-z$])p\s*=\s*22\/7/g, '$\\pi = 22/7$')
     let out = ''
     let inMath = false
     for (let i = 0; i < src.length; i++) {
@@ -1053,7 +1167,7 @@ export function parseSegments(rawInput: string): Segment[] {
       }
       if (!inMath && src.startsWith('\\ce{', i)) {
         const g = readGroup(src, i + 3)
-        if (g && /^[A-Za-z0-9()+\- ]{1,40}$/.test(g.body)) {
+        if (g && /^[A-Za-z0-9()+\- ^_{}\[\]<>=.*]{1,80}$/.test(g.body)) {
           out += `$\\ce{${g.body}}$`
           i = g.end - 1
           continue
@@ -1130,6 +1244,27 @@ export function parseSegments(rawInput: string): Segment[] {
   // Brace the first half so a script-ending formula cannot produce a
   // double-superscript error. Non-script neighbours stay separate
   // (truth-table cells "$1101$$1301$" must not fuse into one number).
+  // Prose exponents/subscripts (x^2, 10^-2, v_0 outside $...$) typeset
+  // instead of rendering flat with a literal caret. Snake_case words
+  // (file_name) are excluded: subscript must be digits or braced.
+  const proseScript = /([A-Za-z0-9)\]])(\^|_)(\{-?[^{}]+\}|-?\d+(?:\.\d+)?)/g
+  const expanded2: Segment[] = []
+  for (const seg of segments) {
+    if (seg.kind !== 'text' || !proseScript.test(seg.value)) { expanded2.push(seg); continue }
+    proseScript.lastIndex = 0
+    let pos = 0
+    let pm: RegExpExecArray | null
+    while ((pm = proseScript.exec(seg.value))) {
+      if (pm.index > pos) expanded2.push({ kind: 'text', value: seg.value.slice(pos, pm.index) })
+      const base = /^[\d)\]]/.test(pm[1]) ? pm[1] : `\\mathit{${pm[1]}}`
+      const script = pm[3].startsWith('{') ? pm[3] : `{${pm[3]}}`
+      expanded2.push({ kind: 'inline', value: `${base}${pm[2]}${script}` })
+      pos = proseScript.lastIndex
+    }
+    if (pos < seg.value.length) expanded2.push({ kind: 'text', value: seg.value.slice(pos) })
+  }
+  segments.length = 0
+  segments.push(...expanded2)
   const merged: Segment[] = []
   for (const seg of segments) {
     const prev = merged[merged.length - 1]
@@ -1153,11 +1288,11 @@ export function parseSegments(rawInput: string): Segment[] {
       // trailing whitespace/newline between base and script ("10 ms\n
       // $^{-2}$", PYQ19-0410-E-P-64) must not detach the exponent onto
       // its own line — glue across at most a short gap
-      const tail = prev.value.match(/([A-Za-z]{1,5}|\d+(?:\.\d+)?)(\s{0,2})$/)
+      const tail = prev.value.match(/([A-Za-z]+|\d+(?:\.\d+)?|[)\]])(\s{0,2})$/)
       if (tail && !/^(?:the|and|for|with|from|value|answer)$/i.test(tail[1])) {
         const tok = tail[1]
         prev.value = prev.value.slice(0, prev.value.length - tok.length - tail[2].length)
-        const base = /^\d/.test(tok) ? tok
+        const base = /^[\d)\]]/.test(tok) ? tok
           : tok.length === 1 ? `\\mathit{${tok}}` : `\\mathrm{${tok}}`
         merged.push({ kind: 'inline', value: `${base}${seg.value.trim()}` })
       } else {
@@ -1221,6 +1356,38 @@ function visibleLength(math: string): number {
     .replace(/\s+/g, '').length
 }
 
+/** Preview truncation that never leaves raw LaTeX / half a match table:
+ *  cuts only at segment boundaries; a cut inside display math or a pipe
+ *  table drops that whole block and appends an ellipsis. */
+export function previewText(raw: string, max = 260): string {
+  // drop pipe-table blocks and display math from previews entirely —
+  // line-clamp over a grid/display clips rows and reads as truncated
+  const lines = raw.split('\n')
+  const kept: string[] = []
+  let inDisplay = false
+  for (const line of lines) {
+    if (line.includes('$$')) { inDisplay = !inDisplay && (line.match(/\$\$/g) ?? []).length % 2 === 1; continue }
+    if (inDisplay) continue
+    if (splitCells(line).length > 1) continue
+    kept.push(line)
+  }
+  let text = kept.join('\n').trim()
+  const hadBlock = text.length !== raw.trim().length
+  if (text.length <= max) return hadBlock && text ? `${text} …` : text
+  let cut = text.slice(0, max)
+  const dollars = (cut.match(/(?<!\\)\$/g) ?? []).length
+  if (dollars % 2 !== 0) cut = cut.slice(0, Math.max(cut.lastIndexOf('$'), 0))
+  // unbalanced braces (cut inside \frac{...}) -> back off to last space before '{'
+  let depth = 0
+  for (const ch of cut) { if (ch === '{') depth++; else if (ch === '}') depth-- }
+  if (depth > 0) {
+    const brace = cut.indexOf('{')
+    const sp = cut.lastIndexOf(' ', brace)
+    if (sp > 40) cut = cut.slice(0, sp)
+  }
+  return `${cut.trimEnd()}…`
+}
+
 /** Split a line into cells on pipes outside $...$ math. */
 function splitCells(line: string): string[] {
   const cells: string[] = []
@@ -1274,6 +1441,14 @@ function splitPipeTable(text: string): { before: string; rows: string[][]; after
     }
   }
   if (pipeCount < 2) return null
+  // trailing wrapped cell (e.g. "Ceric ammonium\nnitrate"): absorb short
+  // non-prose continuation lines into the table instead of orphaning them
+  while (end + 1 < lines.length) {
+    const nxt = lines[end + 1].trim()
+    if (!nxt || nxt.length > 40 || hasOutsidePipe(lines[end + 1]) ||
+        /^(choose|the|where|then|which|if|in|on|for|answer)\b/i.test(nxt)) break
+    end++
+  }
   const start = firstPipe
   const rows: string[][] = []
   for (const line of lines.slice(start, end + 1)) {
@@ -1288,7 +1463,9 @@ function splitPipeTable(text: string): { before: string; rows: string[][]; after
     while (cells.length && cells[0] === '') cells.shift()
     while (cells.length && cells[cells.length - 1] === '') cells.pop()
     if (!cells.length) continue
-    const startsRow = /^\(?[a-eA-E]\)/.test(cells[0]) || /^\(i{1,3}v?\)/.test(cells[0]) ||
+    // markdown separator row |---|---| is not data
+    if (cells.every(c => /^:?-{2,}:?$/.test(c))) continue
+    const startsRow = /^\(?[a-zA-Z]\)/.test(cells[0]) || /^\((?:i{1,3}v?|vi{0,3}|ix|x)\)/i.test(cells[0]) || /^\d+[.)]/.test(cells[0]) ||
       /^[A-E][.)]/.test(cells[0]) || /list|column/i.test(cells.join(' '))
     if (!startsRow && rows.length && cells.length < Math.max(...rows.map(r => r.length))) {
       const last = rows[rows.length - 1]
@@ -1401,7 +1578,7 @@ export function MathText({
             )}>
               <InlineMath
                 math={long ? allowBreaks(s.value) : s.value}
-                renderError={(err) => <code title={err?.message ?? 'math error'}>${s.value}$</code>}
+                renderError={() => <span>{s.value.replace(/\\[a-zA-Z]+/g, ' ').replace(/[{}$\\]/g, '').trim() || '____'}</span>}
               />
             </span>
           )
@@ -1414,7 +1591,7 @@ export function MathText({
           )}>
             <BlockMath
               math={blockLen > 32 ? allowBreaks(s.value) : s.value}
-              renderError={(err) => <code title={err?.message ?? 'math error'}>$${s.value}$$</code>}
+              renderError={() => <span className="block">{s.value.replace(/\\[a-zA-Z]+/g, ' ').replace(/[{}$\\]/g, '').trim() || '____'}</span>}
             />
           </span>
         )

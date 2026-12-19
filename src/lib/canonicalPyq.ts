@@ -1409,3 +1409,152 @@ const CANONICAL_PYQ_IDS = new Set(CANONICAL_PYQ_ID_LIST.split(/\s+/).filter(Bool
 export function isCanonicalPyqId(publicId: string): boolean {
   return CANONICAL_PYQ_IDS.has(publicId)
 }
+
+export const CANONICAL_PYQ_ID_ARRAY: string[] = [...CANONICAL_PYQ_IDS]
+export const CANONICAL_PYQ_TOTAL = CANONICAL_PYQ_IDS.size
+
+const SUBJECT_BY_LETTER: Record<string, string> = { P: 'physics', C: 'chemistry', M: 'mathematics' }
+
+/** Canonical counts derived from the manifest itself — the single source
+ *  every user-visible bank total must agree with (hero, library, spotlight).
+ *  The live DB also holds legacy duplicates; counting rows inflates totals. */
+export function canonicalPyqCounts(): {
+  total: number
+  bySubject: Record<string, number>
+  byYear: { year: number; total: number; subjects: Record<string, number> }[]
+} {
+  const bySubject: Record<string, number> = {}
+  const years = new Map<number, { year: number; total: number; subjects: Record<string, number> }>()
+  for (const id of CANONICAL_PYQ_IDS) {
+    const m = id.match(/^PYQ(\d{2})-\d{4}-[ME]-([PCM])-(\d+)$/)
+    if (!m) continue
+    const year = 2000 + Number(m[1])
+    const subject = SUBJECT_BY_LETTER[m[2]]
+    bySubject[subject] = (bySubject[subject] ?? 0) + 1
+    const y = years.get(year) ?? { year, total: 0, subjects: {} }
+    y.total++
+    y.subjects[subject] = (y.subjects[subject] ?? 0) + 1
+    years.set(year, y)
+  }
+  return { total: CANONICAL_PYQ_IDS.size, bySubject, byYear: [...years.values()].sort((a, b) => b.year - a.year) }
+}
+
+export function canonicalPyqIdsForYear(year: number): string[] {
+  const prefix = `PYQ${String(year).slice(2)}-`
+  return CANONICAL_PYQ_ID_ARRAY.filter((id) => id.startsWith(prefix))
+}
+
+const LETTER_BY_SUBJECT: Record<string, string> = { physics: 'P', chemistry: 'C', mathematics: 'M' }
+export function canonicalPyqIdsFiltered(years?: number[], subject?: string): string[] {
+  const prefixes = years?.length ? years.map((y) => `PYQ${String(y).slice(2)}-`) : null
+  const letter = subject ? LETTER_BY_SUBJECT[subject] : undefined
+  return CANONICAL_PYQ_ID_ARRAY.filter((id) =>
+    (!prefixes || prefixes.some((pre) => id.startsWith(pre))) &&
+    (!letter || id.split('-')[3] === letter))
+}
+
+/**
+ * Compact exact encoding of the canonical set for SQL-side filtering.
+ *
+ * Every manifest id is `PYQyy-MMDD-[ME]-[PCM]-NN` (17 chars: 14-char paper+
+ * subject prefix, '-', 2-digit number), and the numbers per prefix form a
+ * few contiguous ranges — so the whole 13,950-id set encodes as
+ * `prefix:lo-hi,lo-hi;prefix:...` in ~12 KB (492 prefixes, 831 ranges),
+ * vs ~280 KB of parameters for `public_id IN (<13,950 ids>)`. Sending that
+ * IN list through the Prisma query compiler (twice: count + findMany) was
+ * the library-search Workers CPU hotspot behind the intermittent 503s.
+ * The DB expands the spec with unnest/string_to_array and joins on
+ * (left(public_id,14), trailing number) — exact manifest membership, so
+ * alternate-numbering legacy duplicates (same shape, non-manifest numbers)
+ * and hash-suffixed imports stay excluded, unlike a bare pattern check.
+ *
+ * Returns null if any manifest id ever breaks the 17-char shape; callers
+ * must then fall back to JS-side isCanonicalPyqId filtering rather than
+ * silently dropping those questions from search.
+ */
+let canonicalGroupsCache: Map<string, number[]> | null | undefined
+const rangeSpecCache = new Map<string, string | null>()
+
+function canonicalGroups(): Map<string, number[]> | null {
+  if (canonicalGroupsCache !== undefined) return canonicalGroupsCache
+  const groups = new Map<string, number[]>()
+  for (const id of CANONICAL_PYQ_IDS) {
+    const num = Number(id.slice(15))
+    if (id.length !== 17 || id[14] !== '-' || !Number.isInteger(num) || num < 0 || num > 99) {
+      canonicalGroupsCache = null
+      return null
+    }
+    const prefix = id.slice(0, 14)
+    const nums = groups.get(prefix)
+    if (nums) nums.push(num)
+    else groups.set(prefix, [num])
+  }
+  for (const nums of groups.values()) nums.sort((a, b) => a - b)
+  canonicalGroupsCache = groups
+  return groups
+}
+
+export function canonicalPyqRangeSpec(year?: number, subject?: string): string | null {
+  const cacheKey = `${year ?? ''}|${subject ?? ''}`
+  const cached = rangeSpecCache.get(cacheKey)
+  if (cached !== undefined) return cached
+  const groups = canonicalGroups()
+  if (!groups) {
+    rangeSpecCache.set(cacheKey, null)
+    return null
+  }
+  const yearPrefix = year ? `PYQ${String(year).slice(2)}-` : null
+  const letter = subject ? LETTER_BY_SUBJECT[subject] : undefined
+  const parts: string[] = []
+  for (const [prefix, nums] of groups) {
+    if (yearPrefix && !prefix.startsWith(yearPrefix)) continue
+    if (letter && prefix[13] !== letter) continue
+    const ranges: string[] = []
+    let lo = nums[0]
+    let hi = nums[0]
+    for (let i = 1; i < nums.length; i++) {
+      if (nums[i] === hi + 1) {
+        hi = nums[i]
+      } else {
+        ranges.push(lo === hi ? `${lo}` : `${lo}-${hi}`)
+        lo = hi = nums[i]
+      }
+    }
+    ranges.push(lo === hi ? `${lo}` : `${lo}-${hi}`)
+    parts.push(`${prefix}:${ranges.join(',')}`)
+  }
+  const spec = parts.join(';')
+  rangeSpecCache.set(cacheKey, spec)
+  return spec
+}
+
+/** Canonical paper catalog derived from the manifest itself: publicId
+ *  encodes year, date (MMDD), shift (M/E) and subject letter, so per-paper
+ *  totals need no DB scan (the old catalog query scanned the whole bank,
+ *  was edge/SW-cached stale, and could disagree with the 13,950 total).
+ *  Paper totals therefore always sum to CANONICAL_PYQ_TOTAL. */
+export function canonicalPyqPapers(): {
+  year: number
+  date: string
+  shift: string
+  total: number
+  subjects: Record<string, number>
+}[] {
+  const papers = new Map<string, { year: number; date: string; shift: string; total: number; subjects: Record<string, number> }>()
+  for (const id of CANONICAL_PYQ_IDS) {
+    const m = id.match(/^PYQ(\d{2})-(\d{2})(\d{2})-([ME])-([PCM])-\d+$/)
+    if (!m) continue
+    const year = 2000 + Number(m[1])
+    const date = `${year}-${m[2]}-${m[3]}`
+    const shift = m[4] === 'M' ? 'Morning' : 'Evening'
+    const subject = SUBJECT_BY_LETTER[m[5]]
+    const key = `${year}::${date}::${shift}`
+    const p = papers.get(key) ?? { year, date, shift, total: 0, subjects: {} }
+    p.subjects[subject] = (p.subjects[subject] ?? 0) + 1
+    p.total += 1
+    papers.set(key, p)
+  }
+  return [...papers.values()].sort(
+    (a, b) => b.year - a.year || a.date.localeCompare(b.date) || a.shift.localeCompare(b.shift)
+  )
+}

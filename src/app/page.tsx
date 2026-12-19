@@ -195,7 +195,12 @@ export default function App() {
   // PWA (Part H): service worker + offline attempt sync (idempotent)
   useEffect(() => {
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('/sw.js').catch(() => {})
+      // updateViaCache:'none' + explicit update(): a cached sw.js must never
+      // delay a cache-busting worker (v3 SWR served stale taxonomy counts)
+      navigator.serviceWorker
+        .register('/sw.js', { updateViaCache: 'none' })
+        .then((reg) => reg.update())
+        .catch(() => {})
     }
     installOfflineSync((n) => {
       toast({ title: 'Offline answers synced', description: `${n} attempt${n === 1 ? '' : 's'} saved to your account.` })
@@ -680,7 +685,7 @@ export default function App() {
           <div className="mx-auto flex max-w-6xl flex-wrap items-start justify-between gap-x-8 gap-y-4 px-4 md:px-6 text-xs text-muted-foreground">
             <div className="max-w-xs space-y-1.5">
               <div className="font-display text-sm font-bold tracking-[0.14em] text-foreground">JEE NEXUS</div>
-              <p>Free JEE Main practice · 12,000+ previous-year questions (2019–2026) with detailed solutions and true NTA-style CBT.</p>
+              <p>Free JEE Main practice · {taxonomy ? `${taxonomy.reduce((a, s) => a + s.questionCount, 0).toLocaleString('en-IN')} ` : ''}previous-year questions (2019–2026) with detailed solutions and true NTA-style CBT.</p>
               <a href="https://github.com/mayankgit9/jee-nexus" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-primary hover:underline">
                 GitHub
               </a>

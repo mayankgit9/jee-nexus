@@ -18,7 +18,7 @@ import { Textarea } from '@/components/ui/textarea'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Checkbox } from '@/components/ui/checkbox'
-import { MathText } from '@/components/MathText'
+import { MathText, previewText } from '@/components/MathText'
 import { api, useApi, SUBJECT_COLORS } from '@/lib/client'
 import { toast } from '@/hooks/use-toast'
 import { cn } from '@/lib/utils'
@@ -28,7 +28,7 @@ interface AdminStats {
   subjects: { key: string; count: number }[]
   years: { year: number | null; count: number }[]
   totals: {
-    questions: number; solutions: number; images: number; users: number
+    questions: number; rawQuestions?: number; solutions: number; images: number; users: number
     practiceAttempts: number; examAttempts: number; openReports: number; bookmarks: number
   }
   importJobs: { id: string; fileName: string; total: number; inserted: number; duplicates: number; rejected: number; status: string; createdAt: string }[]
@@ -112,7 +112,7 @@ function OverviewTab() {
     <div className="space-y-4">
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         {[
-          { label: 'Questions', value: data.totals.questions },
+          { label: 'Questions (canonical)', value: data.totals.questions },
           { label: 'Solutions', value: data.totals.solutions },
           { label: 'Users', value: data.totals.users },
           { label: 'Open reports', value: data.totals.openReports },
@@ -146,7 +146,7 @@ function OverviewTab() {
       </Card>
 
       <Card>
-        <CardHeader className="pb-2"><CardTitle className="text-sm">Verification pipeline</CardTitle></CardHeader>
+        <CardHeader className="pb-2"><CardTitle className="text-sm">Verification pipeline (raw DB rows{data.totals.rawQuestions != null ? ` · ${data.totals.rawQuestions.toLocaleString('en-IN')} incl. legacy duplicates` : ''})</CardTitle></CardHeader>
         <CardContent>
           <div className="flex flex-wrap gap-2">
             {['imported', 'needs_review', 'verified', 'rejected'].map((s) => (
@@ -387,7 +387,7 @@ function QuestionsTab() {
 
       {data && (
         <>
-          <p className="text-xs text-muted-foreground">{data.total} questions · page {data.page}/{data.pageCount}</p>
+          <p className="text-xs text-muted-foreground">{data.total} rows (incl. duplicates) · page {data.page}/{data.pageCount}</p>
           <div className="space-y-2">
             {data.questions.map((q) => (
               <Card key={q.id}>
@@ -408,7 +408,7 @@ function QuestionsTab() {
                     </span>
                   </div>
                   <button type="button" className="mt-2 block w-full text-left text-sm" onClick={() => setExpanded(expanded === q.id ? null : q.id)}>
-                    <span className="line-clamp-3 pb-0.5"><MathText text={q.fullText} /></span>
+                    <span className="line-clamp-3 pb-0.5"><MathText text={previewText(q.fullText)} /></span>
                   </button>
                   {expanded === q.id && (
                     <div className="mt-3 space-y-2 rounded-lg border border-border/60 p-3">
@@ -494,7 +494,7 @@ function ReportsTab() {
               </span>
               <span>{r.reporter} · {new Date(r.createdAt).toLocaleDateString()}</span>
             </div>
-            <p className="mt-2 line-clamp-3 pb-0.5 text-sm text-muted-foreground">{r.question.text.slice(0, 200)}</p>
+            <div className="mt-2 line-clamp-3 pb-0.5 text-sm text-muted-foreground"><MathText text={previewText(r.question.text, 200)} /></div>
             {r.details && <p className="mt-1.5 rounded-lg border border-border/60 p-2 text-xs">&ldquo;{r.details}&rdquo;</p>}
             <div className="mt-3 flex gap-2">
               <Button size="sm" variant="outline" className="border-emerald-500/40 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/10"
