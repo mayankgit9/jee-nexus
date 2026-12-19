@@ -19,7 +19,23 @@ function mulberry32(seed: number) {
   }
 }
 
-export async function ensureDefaultPatterns(): Promise<void> {
+// Per-isolate singleton: patterns are immutable bootstrap rows, so the two
+// upserts only need to run once per isolate, not on every exam-list load
+// (was two DB writes before every read, guest included). Reset on failure
+// so a transient DB error doesn't wedge the isolate.
+let patternsReady: Promise<void> | null = null
+
+export function ensureDefaultPatterns(): Promise<void> {
+  if (!patternsReady) {
+    patternsReady = ensureDefaultPatternsOnce().catch((err) => {
+      patternsReady = null
+      throw err
+    })
+  }
+  return patternsReady
+}
+
+async function ensureDefaultPatternsOnce(): Promise<void> {
   // Idempotent bootstrap. A plain findFirst→create pair is NOT safe here:
   // with Hyperdrive's (now disabled) query cache, a stale cached SELECT made
   // every post-create request re-attempt the INSERT and die on P2002 for the

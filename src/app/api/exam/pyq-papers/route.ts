@@ -12,8 +12,19 @@ import { assessPaper, isCanonicalPyqId } from '@/lib/exam'
  * sourceShift) with per-subject counts. Public (no auth) so the section
  * renders before login; starting a paper still requires an account.
  */
+// Paper catalog changes only on question-bank imports. Cache the computed
+// catalog in-isolate for 5 minutes: the uncached query scans the whole
+// PYQ bank (up to 30k rows) and was a Workers CPU-limit hotspot.
+let catalogCache: { at: number; body: unknown } | null = null
+const CATALOG_TTL_MS = 5 * 60 * 1000
+
 export async function GET() {
   try {
+    if (catalogCache && Date.now() - catalogCache.at < CATALOG_TTL_MS) {
+      return Response.json(catalogCache.body, {
+        headers: { 'Cache-Control': 's-maxage=300, stale-while-revalidate=600' },
+      })
+    }
     const prisma = dbClient()
 
     // Canonical PYQ ids only: hash-suffixed import duplicates and legacy
@@ -55,7 +66,7 @@ export async function GET() {
       papers.set(key, p)
     }
 
-    return Response.json({
+    const body = {
       papers: [...papers.values()]
         .sort((a, b) => (b.year - a.year) || a.date.localeCompare(b.date) || a.shift.localeCompare(b.shift))
         .map((p) => {
@@ -65,6 +76,10 @@ export async function GET() {
           const assessment = assessPaper(p.year, p.total, p.subjects)
           return { ...p, ...assessment }
         }),
+    }
+    catalogCache = { at: Date.now(), body }
+    return Response.json(body, {
+      headers: { 'Cache-Control': 's-maxage=300, stale-while-revalidate=600' },
     })
   } catch (err) {
     return jsonError(err)

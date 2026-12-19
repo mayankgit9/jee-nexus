@@ -4,8 +4,18 @@ import { jsonError } from '@/lib/auth'
 /** Subjects + chapters with live question counts (taxonomy for filters & browsing).
  * Also returns distinct subtopics per chapter — powers the custom test
  * builder's topic filter (chapter-level "concepts" like "Acid and Base Strength"). */
+// In-isolate memo (120s, matching the Cache-Control intent below — the
+// header alone is inert on workers.dev with no zone cache in front).
+// Taxonomy is fetched on every app load; counts move only during imports.
+let taxonomyCache: { at: number; body: unknown } | null = null
+
 export async function GET() {
   try {
+    if (taxonomyCache && Date.now() - taxonomyCache.at < 120_000) {
+      return Response.json(taxonomyCache.body, {
+        headers: { 'Cache-Control': 's-maxage=120, stale-while-revalidate=300' },
+      })
+    }
     // one groupBy across the whole bank: [chapter, subtopic] -> count
     const subtopicRows = await db.question.groupBy({
       by: ['chapterId', 'subtopic'],
@@ -30,8 +40,7 @@ export async function GET() {
         _count: { select: { questions: true } },
       },
     })
-    return Response.json(
-      { subjects: subjects.map((s) => ({
+    const body = { subjects: subjects.map((s) => ({
         key: s.key,
         name: s.name,
         icon: s.icon,
@@ -46,13 +55,11 @@ export async function GET() {
             (a, b) => b.questionCount - a.questionCount || a.name.localeCompare(b.name)
           ),
         })),
-      })) },
-      {
-        // taxonomy is read-mostly (counts move only during imports); a short
-        // CDN cache keeps the homepage/filters fast without stale risk
-        headers: { 'Cache-Control': 's-maxage=120, stale-while-revalidate=300' },
-      }
-    )
+      })) }
+    taxonomyCache = { at: Date.now(), body }
+    return Response.json(body, {
+      headers: { 'Cache-Control': 's-maxage=120, stale-while-revalidate=300' },
+    })
   } catch (err) {
     return jsonError(err)
   }
