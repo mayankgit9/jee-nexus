@@ -17,6 +17,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 import type { SessionUser, SubjectKey, PublicQuestion, QuestionSolution } from '@/lib/types'
 import { useApi, navigate, SUBJECT_COLORS } from '@/lib/client'
 import { computeLevel } from '@/components/nexus/level'
+import { HyperGeometry } from '@/components/nexus/HyperGeometry'
 import { cn } from '@/lib/utils'
 
 interface TaxonomySubject { key: SubjectKey; name: string; icon: string; questionCount: number; chapters: { questionCount: number }[] }
@@ -135,8 +136,8 @@ const NOOP_SUBSCRIBE = () => () => {}
 const SERVER_GREETING = () => 'Welcome'
 function istGreeting(): string {
   try {
-    const h = Number(new Intl.DateTimeFormat('en-GB', { hour: 'numeric', hour12: false, timeZone: 'Asia/Kolkata' }).format(new Date()))
-    return h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening'
+    const h = Number(new Intl.DateTimeFormat('en-GB', { hour: 'numeric', hour12: false, timeZone: 'Asia/Kolkata' }).format(new Date())) % 24
+    return h < 5 ? 'Good night' : h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening'
   } catch {
     // Intl timezone data unavailable — neutral greeting
     return 'Welcome'
@@ -228,7 +229,7 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
       : `${totalQuestions.toLocaleString('en-IN')} previous-year questions with deeply detailed solutions, a true NTA-style CBT experience and a community of aspirants. No signup needed to practice.`
 
   return (
-    <motion.div variants={stack} initial={reduceMotion ? false : 'hidden'} animate="show" className="mx-auto w-full max-w-6xl">
+    <motion.div variants={stack} initial={false} animate="show" className="mx-auto w-full max-w-6xl">
       {/* ---------- hero band ---------- */}
       <motion.section variants={item} className="nexus-grid-bg surface relative overflow-hidden rounded-[2rem] px-5 py-10 shadow-[0_32px_90px_-40px_var(--primary)] ring-1 ring-inset ring-foreground/[0.05] sm:px-10 sm:py-14 lg:px-12 lg:py-16">
         <div className="nexus-orb nexus-orb-1" aria-hidden="true" />
@@ -237,20 +238,23 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
         {/* gradient mesh + top hairline (decorative) */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(38rem_22rem_at_12%_-10%,color-mix(in_oklab,var(--primary)_22%,transparent),transparent_64%),radial-gradient(34rem_20rem_at_92%_0%,color-mix(in_oklab,var(--chart-2)_16%,transparent),transparent_64%),radial-gradient(26rem_16rem_at_70%_115%,color-mix(in_oklab,var(--subj-mathematics)_12%,transparent),transparent_66%)]" />
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-primary/60 to-transparent" />
+        {/* 4D tesseract — decorative, right side, fades behind text on mobile */}
+        <HyperGeometry className="absolute -right-24 -top-16 h-[26rem] w-[26rem] opacity-45 [mask-image:radial-gradient(closest-side,black_55%,transparent_98%)] sm:-right-10 sm:top-1/2 sm:h-[34rem] sm:w-[34rem] sm:-translate-y-1/2 sm:opacity-90 lg:right-2" />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-r from-white/40 via-transparent to-transparent dark:from-black/25" />
         <div className="relative">
           <p className="inline-flex max-w-full items-center gap-2 rounded-full border border-primary/25 bg-primary/[0.08] px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-primary shadow-[inset_0_1px_0_rgb(255_255_255/0.08)] backdrop-blur">
             <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-gradient-to-br from-primary to-chart-2 shadow-[0_0_10px_1px_var(--primary)]" />
             <span className="truncate">{greeting}{firstName ? `, ${firstName}` : ', aspirant'}</span>
           </p>
-          <h1 className="mt-6 max-w-3xl font-display text-[2.55rem] font-bold leading-[1.02] tracking-[-0.035em] text-balance sm:text-6xl lg:text-[4.35rem]">
-            Practice like it&apos;s <span className="bg-gradient-to-r from-primary via-primary to-chart-2 bg-clip-text text-transparent">the real exam</span>
+          <h1 className="mt-6 max-w-3xl font-display text-slate-950 dark:text-white text-[2.55rem] font-bold leading-[1.02] tracking-[-0.035em] text-balance sm:text-6xl lg:text-[4.35rem]">
+            Practice like it&apos;s <span className="bg-gradient-to-r from-indigo-700 via-violet-700 to-cyan-700 bg-clip-text text-transparent dark:from-indigo-300 dark:via-violet-300 dark:to-cyan-300">the real exam</span>
           </h1>
-          <p className="mt-5 max-w-xl break-words text-[15px] leading-7 text-muted-foreground sm:text-[17px] sm:leading-8">{heroSub}</p>
+          <p className="mt-5 max-w-xl break-words text-[15px] font-medium leading-7 text-slate-700 dark:text-slate-200 sm:text-[17px] sm:leading-8">{heroSub}</p>
           <div className="mt-9 flex flex-wrap items-center gap-3">
             <Button
               size="lg"
               onClick={() => navigate('/practice')}
-              className="group glow-primary h-12 min-w-[190px] gap-2 rounded-full bg-gradient-to-r from-primary to-chart-2 px-6 text-[15px] font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_20px_44px_-14px_var(--primary)] active:translate-y-0 active:scale-[0.98] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+              className="group glow-primary h-12 min-w-[190px] gap-2 rounded-full bg-gradient-to-r from-indigo-700 via-indigo-600 to-cyan-700 px-6 text-[15px] font-bold text-white ring-1 ring-white/25 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_20px_44px_-14px_var(--primary)] active:translate-y-0 active:scale-[0.98] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
             >
               <Dice5 className="h-4 w-4 transition-transform duration-300 motion-safe:group-hover:rotate-[20deg]" /> Start Practice
               <ArrowRight className="h-4 w-4 transition-transform duration-200 motion-safe:group-hover:translate-x-1" aria-hidden="true" />
@@ -259,15 +263,15 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
               size="lg"
               variant="outline"
               onClick={() => navigate('/practice?daily=1')}
-              className="group h-12 gap-2 rounded-full border-amber-500/35 bg-amber-500/[0.07] px-6 text-[15px] font-semibold text-amber-700 backdrop-blur transition-all duration-200 hover:-translate-y-0.5 hover:border-amber-500/55 hover:bg-amber-500/[0.13] hover:text-amber-700 hover:shadow-[0_18px_40px_-18px_rgb(245_158_11/0.65)] active:translate-y-0 active:scale-[0.98] dark:text-amber-300 dark:hover:text-amber-200 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+              className="group h-12 gap-2 rounded-full border-amber-500/60 bg-amber-500/[0.16] px-6 text-[15px] font-bold text-amber-800 backdrop-blur transition-all duration-200 hover:-translate-y-0.5 hover:border-amber-500/55 hover:bg-amber-500/[0.13] hover:text-amber-700 hover:shadow-[0_18px_40px_-18px_rgb(245_158_11/0.65)] active:translate-y-0 active:scale-[0.98] dark:text-amber-200 dark:hover:text-amber-100 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
             >
               <Flame className="h-4 w-4 transition-transform duration-300 motion-safe:group-hover:scale-125" /> Daily Challenge
             </Button>
           </div>
           <div className="mt-10 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-border/50 pt-6 text-xs font-medium text-muted-foreground">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-border/60 bg-background/35 px-3 py-1.5 backdrop-blur transition-colors duration-200 hover:border-primary/35 hover:text-foreground"><Library className="h-3.5 w-3.5 text-primary" /> {bankLoading ? 'Loading question bank…' : `${yearsCount} years · ${chapterCount} chapters`}</span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-border/60 bg-background/35 px-3 py-1.5 backdrop-blur transition-colors duration-200 hover:border-primary/35 hover:text-foreground"><MessageSquare className="h-3.5 w-3.5 text-primary" /> Community &amp; study groups</span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-border/60 bg-background/35 px-3 py-1.5 backdrop-blur transition-colors duration-200 hover:border-primary/35 hover:text-foreground"><ClipboardList className="h-3.5 w-3.5 text-primary" /> True NTA-style CBT</span>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card/80 px-3 py-1.5 font-semibold text-slate-800 shadow-sm backdrop-blur dark:text-slate-100 transition-colors duration-200 hover:border-primary/50 hover:text-foreground"><Library className="h-3.5 w-3.5 text-primary" /> {bankLoading ? 'Loading question bank…' : `${yearsCount} years · ${chapterCount} chapters`}</span>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card/80 px-3 py-1.5 font-semibold text-slate-800 shadow-sm backdrop-blur dark:text-slate-100 transition-colors duration-200 hover:border-primary/50 hover:text-foreground"><MessageSquare className="h-3.5 w-3.5 text-primary" /> Community &amp; study groups</span>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card/80 px-3 py-1.5 font-semibold text-slate-800 shadow-sm backdrop-blur dark:text-slate-100 transition-colors duration-200 hover:border-primary/50 hover:text-foreground"><ClipboardList className="h-3.5 w-3.5 text-primary" /> True NTA-style CBT</span>
           </div>
         </div>
       </motion.section>

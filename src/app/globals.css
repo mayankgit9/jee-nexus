@@ -657,7 +657,8 @@ body::before{
     radial-gradient(44rem 30rem at 96% 4%, color-mix(in oklab,var(--subj-physics) 10%,transparent), transparent 62%),
     radial-gradient(50rem 36rem at 55% 116%, color-mix(in oklab,var(--subj-mathematics) 7%,transparent), transparent 64%);
 }
-.nexus-grid-bg{ background-size:38px 38px; mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,black 30%,transparent 78%); }
+/* grid texture only — NEVER mask this class: it sits on the hero section itself and a mask fades hero text/buttons to invisible */
+.nexus-grid-bg{ background-size:38px 38px; }
 
 /* gradient text & primary surfaces */
 .text-gradient-nexus{ background:linear-gradient(115deg,var(--foreground) 5%,color-mix(in oklab,var(--primary) 85%,white) 52%,var(--subj-physics) 88%); -webkit-background-clip:text; background-clip:text; color:transparent; }

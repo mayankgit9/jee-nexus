@@ -21,6 +21,7 @@ import type { SubjectKey } from '@/lib/types'
 import { toast } from '@/hooks/use-toast'
 import { cn } from '@/lib/utils'
 import { isOutOfSyllabusChapter, OUT_OF_SYLLABUS_NOTE } from '@/lib/syllabus'
+import { HyperGeometry } from '@/components/nexus/HyperGeometry'
 
 interface ExamListItem {
   id: string; title: string; description: string | null; kind: string
@@ -822,7 +823,7 @@ function PresetSection({ loggedIn, onStart, onRequireAuth, onGenerated }: {
           </div>
         </div>
       </div>
-      {!loggedIn && <p className="mt-3 text-xs text-muted-foreground">Sign in to start preset tests — or try the guest sample mock below, no account needed.</p>}
+      {!loggedIn && <p className="mt-3 text-xs text-muted-foreground">Sign in to start preset tests — or try the guest sample mock above, no account needed.</p>}
     </section>
   )
 }
@@ -1732,13 +1733,16 @@ function CustomTestsScreen({ exams, loading, configs, configsLoading, onBack, on
       {loading && <div className="space-y-3"><Skeleton className="rounded-[1.5rem] h-24" /><Skeleton className="rounded-[1.5rem] h-24" /></div>}
 
       {!loading && exams.length === 0 && (
-        <div className="rounded-[1.75rem] border border-dashed border-indigo-400/35 bg-indigo-500/[0.04] backdrop-blur p-10 text-center">
+        <div className="relative overflow-hidden rounded-[1.75rem] border border-dashed border-indigo-400/35 bg-indigo-500/[0.04] backdrop-blur p-10 text-center">
+          <HyperGeometry intensity={0.55} className="absolute left-1/2 top-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 opacity-50 [mask-image:radial-gradient(closest-side,black_50%,transparent_98%)]" />
+          <div className="relative">
           <Layers className="mx-auto h-10 w-10 text-muted-foreground/60" />
           <h2 className="mt-3 font-semibold">No custom tests yet</h2>
           <p className="mx-auto mt-1 max-w-sm text-sm text-muted-foreground">
             Build a test around exactly what you want to practise — subjects, chapters, years, even just the questions you got wrong.
           </p>
           <Button className="mt-5 h-auto min-h-11 whitespace-normal rounded-full border-0 bg-gradient-to-r from-indigo-600 via-indigo-500 to-cyan-500 font-semibold text-white shadow-lg shadow-indigo-500/25 hover:from-indigo-500 hover:to-cyan-400 focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background" onClick={onCreate}><Plus className="mr-2 h-4 w-4" /> Create new test</Button>
+          </div>
         </div>
       )}
 

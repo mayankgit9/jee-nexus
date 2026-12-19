@@ -8,6 +8,7 @@ import {
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { navigate } from '@/lib/client'
+import { HyperGeometry } from '@/components/nexus/HyperGeometry'
 
 const FEATURES = [
   { icon: Library, title: '13,950 PYQs', detail: 'Every JEE Main paper 2019–2026, all 164 shifts complete — 4,650 questions per subject with detailed solutions.' },
@@ -30,6 +31,7 @@ export function AboutView() {
       >
         <div className="nexus-orb nexus-orb-1" aria-hidden />
         <div className="nexus-orb nexus-orb-2" aria-hidden />
+        <HyperGeometry intensity={0.6} className="absolute left-1/2 top-0 h-[24rem] w-[24rem] -translate-x-1/2 -translate-y-1/3 opacity-60 [mask-image:radial-gradient(closest-side,black_50%,transparent_98%)]" />
         <div className="relative z-10 text-center">
           <span className="inline-flex items-center gap-2 rounded-full border border-indigo-400/30 bg-indigo-500/10 px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-indigo-600 backdrop-blur dark:text-cyan-300">
             About JEE Nexus
