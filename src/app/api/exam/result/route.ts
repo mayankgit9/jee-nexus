@@ -1,5 +1,5 @@
 import { NextRequest } from 'next/server'
-import { db } from '@/lib/db'
+import { db, dbClient } from '@/lib/db'
 import { requireUser, jsonError, HttpError } from '@/lib/auth'
 import { toPublicSolution } from '@/lib/questions'
 import { resolveOptionalNumerical } from '@/lib/exam'
@@ -17,7 +17,11 @@ export async function GET(req: NextRequest) {
     if (!attemptId) {
       const attempts = await db.examAttempt.findMany({
         where: { userId: user.id },
-        include: { exam: { select: { title: true, kind: true } } },
+        select: {
+          id: true, status: true, totalMarks: true, maxMarks: true,
+          timeSpentSeconds: true, startedAt: true, submittedAt: true,
+          exam: { select: { title: true, kind: true } },
+        },
         orderBy: { startedAt: 'desc' },
         take: 50,
       })
@@ -36,29 +40,61 @@ export async function GET(req: NextRequest) {
       })
     }
 
+    // Slim select: only fields the review payload reads (full question/
+    // solution/option/image rows for 75–90 questions before).
     const attempt = await db.examAttempt.findUnique({
       where: { id: attemptId },
-      include: {
+      select: {
+        id: true, userId: true, status: true, startedAt: true, submittedAt: true,
+        endsAt: true, totalMarks: true, maxMarks: true, timeSpentSeconds: true,
         exam: {
-          include: {
-            pattern: true,
+          select: {
+            title: true, year: true, kind: true, durationMinutes: true,
+            pattern: { select: { name: true, config: true } },
             examQuestions: {
               orderBy: { order: 'asc' },
-              include: {
+              select: {
+                id: true, order: true, section: true,
                 question: {
-                  include: {
-                    options: true,
-                    images: { where: { hidden: false } },
-                    subject: true,
-                    chapter: true,
-                    solution: { include: { question: { include: { images: { where: { hidden: false } } } } } },
+                  select: {
+                    id: true, publicId: true, type: true, text: true,
+                    subtopic: true, difficulty: true, sourceYear: true,
+                    numericalAnswer: true, numericalTolerance: true,
+                    options: { select: { idx: true, text: true, isCorrect: true } },
+                    images: {
+                      where: { hidden: false },
+                      select: { url: true, altText: true, kind: true },
+                    },
+                    chapter: { select: { name: true } },
+                    solution: {
+                      select: {
+                        keyConcept: true, formulas: true, body: true,
+                        commonMistakes: true, alternativeMethod: true,
+                        verification: true, isAiGenerated: true,
+                        reviewStatus: true, sourceReferences: true,
+                        question: {
+                          select: {
+                            images: {
+                              where: { hidden: false },
+                              select: { kind: true, url: true, altText: true, caption: true },
+                            },
+                          },
+                        },
+                      },
+                    },
                   },
                 },
               },
             },
           },
         },
-        answers: true,
+        answers: {
+          select: {
+            examQuestionId: true, selectedOptions: true, numericalValue: true,
+            isCorrect: true, marksAwarded: true, timeSpentSeconds: true,
+            visited: true, markedForReview: true,
+          },
+        },
       },
     })
     if (!attempt || attempt.userId !== user.id) throw new HttpError(404, 'Attempt not found')
@@ -79,7 +115,7 @@ export async function GET(req: NextRequest) {
     // exam questions (other submitted attempts of this exam; own attempt
     // excluded). Peer stats are only surfaced with >= 3 graded peer
     // answers — below that the payload says so instead of inventing a %.
-    const [bookmarks, mistakeEntries, peerAnswers] = await Promise.all([
+    const [bookmarks, mistakeEntries, peerRows] = await Promise.all([
       db.bookmark.findMany({
         where: { userId: user.id, questionId: { in: questionIds } },
         select: { questionId: true },
@@ -88,31 +124,36 @@ export async function GET(req: NextRequest) {
         where: { userId: user.id, questionId: { in: questionIds } },
         select: { questionId: true, category: true },
       }),
-      db.examAttemptAnswer.findMany({
-        where: {
-          examQuestionId: { in: examQuestionIds },
-          examAttemptId: { not: attempt.id },
-          isCorrect: { not: null },
-          // peers = other students; own retakes of the same exam excluded
-          examAttempt: { status: { in: ['submitted', 'expired'] }, userId: { not: user.id } },
-        },
-        select: { examQuestionId: true, isCorrect: true, marksAwarded: true, timeSpentSeconds: true },
-        orderBy: { updatedAt: 'desc' },
-        take: 10000,
-      }),
+      // Peer aggregates in SQL: one row per exam question. Was up to
+      // 10,000 raw peer answers folded in JS (and truncated past that).
+      dbClient().$queryRawUnsafe(
+        `select a.exam_question_id as "examQuestionId",
+                count(*)::int as graded,
+                count(*) filter (where a.is_correct = true)::int as correct,
+                count(*) filter (where a.is_correct is distinct from true
+                                   and coalesce(a.marks_awarded, 0) > 0)::int as partial,
+                coalesce(sum(a.time_spent_seconds) filter (where a.time_spent_seconds > 0), 0)::int
+                  as "timeSum",
+                count(*) filter (where a.time_spent_seconds > 0)::int as "timeN"
+           from exam_attempt_answers a
+           join exam_attempts ea on ea.id = a.exam_attempt_id
+          where a.exam_question_id = any($1::text[])
+            and a.exam_attempt_id <> $2
+            and a.is_correct is not null
+            and ea.status in ('submitted', 'expired')
+            and ea.user_id <> $3
+          group by a.exam_question_id`,
+        examQuestionIds,
+        attempt.id,
+        user.id
+      ) as Promise<{
+        examQuestionId: string; graded: number; correct: number
+        partial: number; timeSum: number; timeN: number
+      }[]>,
     ])
     const bookmarkedIds = new Set(bookmarks.map((b) => b.questionId))
     const mistakeCategoryByQuestionId = new Map(mistakeEntries.map((m) => [m.questionId, m.category]))
-    const peerByExamQuestionId = new Map<string, { graded: number; correct: number; partial: number; timeSum: number; timeN: number }>()
-    for (const p of peerAnswers) {
-      const e = peerByExamQuestionId.get(p.examQuestionId) ??
-        { graded: 0, correct: 0, partial: 0, timeSum: 0, timeN: 0 }
-      e.graded++
-      if (p.isCorrect === true) e.correct++
-      else if ((p.marksAwarded ?? 0) > 0) e.partial++
-      if (p.timeSpentSeconds > 0) { e.timeSum += p.timeSpentSeconds; e.timeN++ }
-      peerByExamQuestionId.set(p.examQuestionId, e)
-    }
+    const peerByExamQuestionId = new Map(peerRows.map((p) => [p.examQuestionId, p]))
 
     const sectionTotals = new Map<string, { marks: number; max: number; correct: number; partial: number; wrong: number; unattempted: number }>()
     // Section max honours the optional-numerical cap (2021–2024 papers:
@@ -207,6 +248,8 @@ export async function GET(req: NextRequest) {
         id: attempt.id,
         examTitle: attempt.exam.title,
         patternName: attempt.exam.pattern.name,
+        examKind: attempt.exam.kind,
+        durationMinutes: attempt.exam.durationMinutes,
         status: attempt.status,
         startedAt: attempt.startedAt,
         submittedAt: attempt.submittedAt,

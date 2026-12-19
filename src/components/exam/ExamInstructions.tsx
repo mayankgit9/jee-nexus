@@ -63,15 +63,15 @@ export function ExamInstructions(props: ExamInstructionsProps) {
   const maxMarks = props.maxMarks ?? props.totalQuestions * marking.mcqSingle.correct
 
   return (
-    <div className="fixed inset-0 z-[60] flex flex-col bg-background">
-      <header className="border-b border-border bg-card shadow-sm">
-        <div className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-3 px-4">
+    <div className="fixed inset-0 z-[60] flex flex-col overflow-hidden bg-background bg-[radial-gradient(70rem_34rem_at_15%_-10%,rgba(99,102,241,0.16),transparent_60%),radial-gradient(55rem_28rem_at_95%_0%,rgba(34,211,238,0.10),transparent_60%)]">
+      <header className="z-20 border-b border-border/70 bg-card/80 shadow-[0_14px_40px_-26px_rgba(15,23,42,0.55)] backdrop-blur-xl">
+        <div className="mx-auto flex min-h-16 w-full max-w-5xl items-center justify-between gap-3 px-3 py-2.5 sm:px-4">
           <div className="flex min-w-0 items-center gap-3">
-            <span className="truncate text-sm font-semibold">{props.title}</span>
-            <Badge variant="outline" className="hidden sm:inline-flex">{props.patternName}</Badge>
+            <span className="max-w-[55vw] truncate font-display text-base font-bold tracking-tight sm:max-w-none">{props.title}</span>
+            <Badge variant="outline" className="hidden shrink-0 rounded-full border-amber-400/40 bg-amber-400/10 font-semibold text-amber-700 dark:text-amber-300 sm:inline-flex">{props.patternName}</Badge>
           </div>
-          <div className={cn('flex items-center gap-2 rounded-lg border px-3 py-1.5 font-mono text-sm font-bold',
-            props.lowTime ? 'animate-pulse border-rose-500/50 bg-rose-500/10 text-rose-700 dark:text-rose-300' : 'border-primary/30 bg-primary/10 text-primary')}>
+          <div role="timer" aria-label={`Time remaining ${props.timeLabel}`} className={cn('flex min-h-11 shrink-0 items-center gap-2 rounded-full border px-4 py-2 font-mono text-base font-bold tabular-nums shadow-md',
+            props.lowTime ? 'motion-safe:animate-pulse border-rose-500/60 bg-rose-500/15 text-rose-700 shadow-rose-500/15 dark:text-rose-300' : 'border-transparent bg-gradient-to-r from-indigo-600 to-cyan-500 text-white shadow-indigo-500/25')}>
             <Timer className="h-4 w-4" />
             {props.timeLabel}
           </div>
@@ -79,9 +79,9 @@ export function ExamInstructions(props: ExamInstructionsProps) {
       </header>
 
       <ScrollArea className="flex-1">
-        <div className="mx-auto max-w-5xl space-y-5 p-4 pb-10 sm:p-6">
+        <div className="mx-auto w-full min-w-0 max-w-5xl space-y-5 p-3 pb-10 sm:p-6">
           <div>
-            <h1 className="text-xl font-bold sm:text-2xl">{props.resumed ? 'Resume examination' : 'Instructions'}</h1>
+            <h1 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">{props.resumed ? 'Resume examination' : 'Instructions'}</h1>
             <p className="mt-1 flex items-start gap-1.5 text-sm text-amber-700 dark:text-amber-300">
               <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
               <span>
@@ -95,7 +95,7 @@ export function ExamInstructions(props: ExamInstructionsProps) {
               </p>
             )}
             {props.warnings && props.warnings.length > 0 && (
-              <div className="mt-3 space-y-1.5 rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 text-sm text-amber-800 dark:text-amber-200" role="alert">
+              <div className="mt-4 space-y-2 rounded-[1.5rem] border border-amber-400/40 bg-amber-400/10 p-4 text-sm leading-relaxed text-amber-800 backdrop-blur dark:text-amber-200" role="alert">
                 {props.warnings.map((w) => (
                   <p key={w} className="flex items-start gap-1.5">
                     <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" /> <span>{w}</span>
@@ -106,9 +106,9 @@ export function ExamInstructions(props: ExamInstructionsProps) {
           </div>
 
           {/* pattern */}
-          <section className="surface rounded-2xl p-5">
-            <h2 className="mb-3 flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-muted-foreground">
-              <Clock3 className="h-4 w-4" /> Paper pattern
+          <section className="rounded-[1.75rem] border border-border/70 bg-card/70 bg-gradient-to-br from-indigo-500/[0.07] via-transparent to-cyan-500/[0.05] shadow-[0_20px_55px_-28px_rgba(15,23,42,0.55)] backdrop-blur-xl p-5 sm:p-7">
+            <h2 className="mb-4 flex items-center gap-2.5 text-sm font-bold uppercase tracking-[0.14em] text-indigo-700 dark:text-cyan-300">
+              <Clock3 className="h-8 w-8 rounded-xl bg-gradient-to-br from-indigo-600 to-cyan-500 p-1.5 text-white shadow-md shadow-indigo-500/25" /> Paper pattern
             </h2>
             <div className="grid grid-cols-2 gap-2 text-sm sm:grid-cols-4">
               <Stat label="Total questions" value={props.totalQuestions} />
@@ -118,7 +118,7 @@ export function ExamInstructions(props: ExamInstructionsProps) {
             </div>
             <div className="mt-3 grid gap-2 text-sm sm:grid-cols-3">
               {sections.map((s) => (
-                <div key={s.label} className="flex items-center justify-between rounded-lg border border-border px-3 py-2">
+                <div key={s.label} className="flex items-center justify-between rounded-2xl border border-border/70 bg-background/40 px-3.5 py-2.5 backdrop-blur">
                   <span className="font-medium">{s.label}</span>
                   <span className="text-muted-foreground">{s.count} questions · {s.maxMarks ?? s.count * marking.mcqSingle.correct} marks</span>
                 </div>
@@ -131,7 +131,7 @@ export function ExamInstructions(props: ExamInstructionsProps) {
               You may move freely between sections and questions at any time.
             </p>
             {props.optionalNumerical && (
-              <p className="mt-2 rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-sm text-amber-800 dark:text-amber-200">
+              <p className="mt-2 rounded-2xl border border-amber-400/40 bg-amber-400/10 px-4 py-3 text-sm text-amber-800 dark:text-amber-200">
                 Optional numerical rule: attempt any {props.optionalNumerical.attemptAny} of the{' '}
                 {props.optionalNumerical.printedPerSubject} numerical questions per subject — only the first{' '}
                 {props.optionalNumerical.attemptAny} attempted per subject count toward your score.
@@ -140,39 +140,39 @@ export function ExamInstructions(props: ExamInstructionsProps) {
           </section>
 
           {/* marking */}
-          <section className="surface rounded-2xl p-5">
-            <h2 className="mb-3 text-sm font-semibold uppercase tracking-wider text-muted-foreground">Marking scheme</h2>
-            <div className="overflow-x-auto">
+          <section className="rounded-[1.75rem] border border-border/70 bg-card/70 bg-gradient-to-br from-indigo-500/[0.07] via-transparent to-cyan-500/[0.05] shadow-[0_20px_55px_-28px_rgba(15,23,42,0.55)] backdrop-blur-xl p-5 sm:p-7">
+            <h2 className="mb-4 text-sm font-bold uppercase tracking-[0.14em] text-indigo-700 dark:text-cyan-300">Marking scheme</h2>
+            <div className="overflow-x-auto rounded-[1.25rem] border border-border/70 bg-background/30 backdrop-blur">
               <table className="w-full min-w-[420px] text-left text-sm">
                 <thead>
-                  <tr className="border-b border-border text-muted-foreground">
-                    <th className="py-2 pr-3 font-medium">Question type</th>
-                    <th className="py-2 pr-3 font-medium">Correct</th>
-                    <th className="py-2 pr-3 font-medium">Incorrect</th>
-                    <th className="py-2 font-medium">Unattempted</th>
+                  <tr className="border-b border-border/70 bg-muted/40 text-muted-foreground">
+                    <th className="px-3 py-3 font-bold">Question type</th>
+                    <th className="px-3 py-3 font-bold">Correct</th>
+                    <th className="px-3 py-3 font-bold">Incorrect</th>
+                    <th className="px-3 py-3 font-bold">Unattempted</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr className="border-b border-border/60">
-                    <td className="py-2 pr-3">Single-correct MCQ</td>
-                    <td className="py-2 pr-3 font-semibold text-emerald-700 dark:text-emerald-300">{fmtMarks(marking.mcqSingle.correct)}</td>
-                    <td className="py-2 pr-3 font-semibold text-rose-700 dark:text-rose-300">{fmtMarks(marking.mcqSingle.incorrect)}</td>
-                    <td className="py-2">{marking.mcqSingle.unattempted}</td>
+                    <td className="px-3 py-3">Single-correct MCQ</td>
+                    <td className="px-3 py-3 font-mono font-bold text-emerald-700 dark:text-emerald-300">{fmtMarks(marking.mcqSingle.correct)}</td>
+                    <td className="px-3 py-3 font-mono font-bold text-rose-700 dark:text-rose-300">{fmtMarks(marking.mcqSingle.incorrect)}</td>
+                    <td className="px-3 py-3 font-mono">{marking.mcqSingle.unattempted}</td>
                   </tr>
                   {typeCounts.multi > 0 && (
                     <tr className="border-b border-border/60">
-                      <td className="py-2 pr-3">Multiple-correct MCQ</td>
-                      <td className="py-2 pr-3 font-semibold text-emerald-700 dark:text-emerald-300">{fmtMarks(marking.mcqMulti.correct)}{marking.mcqMulti.partial ? ' (partial credit per correct option)' : ' (all correct options required)'}</td>
-                      <td className="py-2 pr-3 font-semibold text-rose-700 dark:text-rose-300">{marking.mcqMulti.incorrect === 0 ? '0 if any wrong option is chosen (no negative)' : fmtMarks(marking.mcqMulti.incorrect)}</td>
-                      <td className="py-2">{marking.mcqMulti.unattempted}</td>
+                      <td className="px-3 py-3">Multiple-correct MCQ</td>
+                      <td className="px-3 py-3 font-mono font-bold text-emerald-700 dark:text-emerald-300">{fmtMarks(marking.mcqMulti.correct)}{marking.mcqMulti.partial ? ' (partial credit per correct option)' : ' (all correct options required)'}</td>
+                      <td className="px-3 py-3 font-mono font-bold text-rose-700 dark:text-rose-300">{marking.mcqMulti.incorrect === 0 ? '0 if any wrong option is chosen (no negative)' : fmtMarks(marking.mcqMulti.incorrect)}</td>
+                      <td className="px-3 py-3 font-mono">{marking.mcqMulti.unattempted}</td>
                     </tr>
                   )}
                   {typeCounts.numerical > 0 && (
                     <tr>
-                      <td className="py-2 pr-3">Numerical value</td>
-                      <td className="py-2 pr-3 font-semibold text-emerald-700 dark:text-emerald-300">{fmtMarks(marking.numerical.correct)}</td>
-                      <td className="py-2 pr-3 font-semibold text-rose-700 dark:text-rose-300">{fmtMarks(marking.numerical.incorrect)}</td>
-                      <td className="py-2">{marking.numerical.unattempted}</td>
+                      <td className="px-3 py-3">Numerical value</td>
+                      <td className="px-3 py-3 font-mono font-bold text-emerald-700 dark:text-emerald-300">{fmtMarks(marking.numerical.correct)}</td>
+                      <td className="px-3 py-3 font-mono font-bold text-rose-700 dark:text-rose-300">{fmtMarks(marking.numerical.incorrect)}</td>
+                      <td className="px-3 py-3 font-mono">{marking.numerical.unattempted}</td>
                     </tr>
                   )}
                 </tbody>
@@ -181,12 +181,12 @@ export function ExamInstructions(props: ExamInstructionsProps) {
           </section>
 
           {/* palette legend */}
-          <section className="surface rounded-2xl p-5">
-            <h2 className="mb-3 text-sm font-semibold uppercase tracking-wider text-muted-foreground">Question palette</h2>
+          <section className="rounded-[1.75rem] border border-border/70 bg-card/70 bg-gradient-to-br from-indigo-500/[0.07] via-transparent to-cyan-500/[0.05] shadow-[0_20px_55px_-28px_rgba(15,23,42,0.55)] backdrop-blur-xl p-5 sm:p-7">
+            <h2 className="mb-4 text-sm font-bold uppercase tracking-[0.14em] text-indigo-700 dark:text-cyan-300">Question palette</h2>
             <ul className="space-y-2.5 text-sm">
               {PALETTE_LEGEND.map((item) => (
                 <li key={item.label} className="flex items-start gap-3">
-                  <span className={cn('mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border text-[11px] font-semibold', item.swatch)}>1</span>
+                  <span className={cn('mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border text-xs font-bold tabular-nums shadow-sm', item.swatch)}>1</span>
                   <span><span className="font-medium">{item.label}.</span> <span className="text-muted-foreground">{item.meaning}</span></span>
                 </li>
               ))}
@@ -194,9 +194,9 @@ export function ExamInstructions(props: ExamInstructionsProps) {
           </section>
 
           {/* how it works */}
-          <section className="surface rounded-2xl p-5">
-            <h2 className="mb-3 text-sm font-semibold uppercase tracking-wider text-muted-foreground">How the exam works</h2>
-            <ul className="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-muted-foreground">
+          <section className="rounded-[1.75rem] border border-border/70 bg-card/70 bg-gradient-to-br from-indigo-500/[0.07] via-transparent to-cyan-500/[0.05] shadow-[0_20px_55px_-28px_rgba(15,23,42,0.55)] backdrop-blur-xl p-5 sm:p-7">
+            <h2 className="mb-4 text-sm font-bold uppercase tracking-[0.14em] text-indigo-700 dark:text-cyan-300">How the exam works</h2>
+            <ul className="list-disc space-y-2.5 pl-5 text-sm leading-relaxed text-muted-foreground marker:text-indigo-400">
               <li>Selecting an option (or typing a numerical answer) <span className="text-foreground">autosaves immediately</span> — watch the save indicator in the header. <span className="text-foreground">Save &amp; Next</span> moves on, including into the next section.</li>
               <li><span className="text-foreground">Mark for Review</span> flags a question to revisit; marking again unmarks it. An answered + marked question is still graded.</li>
               <li><span className="text-foreground">Clear Response</span> removes the saved answer for the current question.</li>
@@ -213,13 +213,13 @@ export function ExamInstructions(props: ExamInstructionsProps) {
           </section>
 
           {/* declaration */}
-          <section className="surface rounded-2xl p-5">
-            <label className="flex cursor-pointer items-start gap-3 text-sm leading-relaxed">
+          <section className="rounded-[1.75rem] border border-border/70 bg-card/70 bg-gradient-to-br from-indigo-500/[0.07] via-transparent to-cyan-500/[0.05] shadow-[0_20px_55px_-28px_rgba(15,23,42,0.55)] backdrop-blur-xl p-5 sm:p-7">
+            <label className="flex cursor-pointer items-start gap-3 rounded-[1.25rem] border border-border/60 bg-background/30 p-4 text-sm leading-relaxed transition-[color,background-color,border-color,box-shadow,transform] duration-200 motion-reduce:transition-none focus-within:ring-2 focus-within:ring-cyan-400/70 hover:border-indigo-400/40">
               <input
                 type="checkbox"
                 checked={declared}
                 onChange={(e) => setDeclared(e.target.checked)}
-                className="mt-1 h-4 w-4 shrink-0 accent-[var(--primary)]"
+                className="mt-0.5 h-5 w-5 shrink-0 accent-indigo-600"
               />
               <span>
                 I have read and understood the instructions. I understand the marking scheme, that the timer
@@ -227,7 +227,7 @@ export function ExamInstructions(props: ExamInstructionsProps) {
                 and that tab switches are counted. I am ready to begin.
               </span>
             </label>
-            <Button className="mt-4 h-12 w-full text-base sm:w-auto sm:px-10" disabled={!declared} onClick={props.onStart}>
+            <Button className="mt-5 h-auto min-h-12 w-full whitespace-normal px-6 py-3 text-base sm:w-auto sm:px-10 rounded-full border-0 bg-gradient-to-r from-indigo-600 via-indigo-500 to-cyan-500 font-semibold text-white shadow-lg shadow-indigo-500/25 hover:from-indigo-500 hover:to-cyan-400 focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background" disabled={!declared} onClick={props.onStart}>
               <FileCheck className="mr-2 h-5 w-5" /> {props.resumed ? 'Resume exam' : 'Start exam'}
             </Button>
             {!declared && <p className="mt-2 text-xs text-muted-foreground">Tick the declaration to enable the start button.</p>}
@@ -240,7 +240,7 @@ export function ExamInstructions(props: ExamInstructionsProps) {
 
 function Stat({ label, value }: { label: string; value: string | number }) {
   return (
-    <div className="rounded-lg border border-border px-3 py-2">
+    <div className="rounded-2xl border border-border/70 bg-background/40 px-3.5 py-2.5 backdrop-blur">
       <div className="text-[11px] uppercase tracking-wider text-muted-foreground">{label}</div>
       <div className="text-lg font-bold">{value}</div>
     </div>
@@ -248,5 +248,5 @@ function Stat({ label, value }: { label: string; value: string | number }) {
 }
 
 function Kbd({ children }: { children: React.ReactNode }) {
-  return <kbd className="rounded border border-border bg-muted px-1.5 py-0.5 font-mono text-[11px] text-foreground">{children}</kbd>
+  return <kbd className="rounded-lg border border-border/80 bg-muted/80 px-2 py-0.5 font-mono text-[11px] font-bold text-foreground shadow-sm">{children}</kbd>
 }

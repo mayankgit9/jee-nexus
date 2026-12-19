@@ -228,80 +228,85 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
       : `${totalQuestions.toLocaleString('en-IN')} previous-year questions with deeply detailed solutions, a true NTA-style CBT experience and a community of aspirants. No signup needed to practice.`
 
   return (
-    <motion.div variants={stack} initial={reduceMotion ? false : 'hidden'} animate="show" className="mx-auto max-w-6xl">
+    <motion.div variants={stack} initial={reduceMotion ? false : 'hidden'} animate="show" className="mx-auto w-full max-w-6xl">
       {/* ---------- hero band ---------- */}
-      <motion.section variants={item} className="nexus-grid-bg surface relative overflow-hidden rounded-3xl px-6 py-10 sm:px-10 sm:py-14">
+      <motion.section variants={item} className="nexus-grid-bg surface relative overflow-hidden rounded-[2rem] px-5 py-10 shadow-[0_32px_90px_-40px_var(--primary)] ring-1 ring-inset ring-foreground/[0.05] sm:px-10 sm:py-14 lg:px-12 lg:py-16">
         <div className="nexus-orb nexus-orb-1" aria-hidden="true" />
         <div className="nexus-orb nexus-orb-2" aria-hidden="true" />
         <div className="nexus-orb nexus-orb-3" aria-hidden="true" />
+        {/* gradient mesh + top hairline (decorative) */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(38rem_22rem_at_12%_-10%,color-mix(in_oklab,var(--primary)_22%,transparent),transparent_64%),radial-gradient(34rem_20rem_at_92%_0%,color-mix(in_oklab,var(--chart-2)_16%,transparent),transparent_64%),radial-gradient(26rem_16rem_at_70%_115%,color-mix(in_oklab,var(--subj-mathematics)_12%,transparent),transparent_66%)]" />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-primary/60 to-transparent" />
         <div className="relative">
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-primary">
-            {greeting}{firstName ? `, ${firstName}` : ', aspirant'}
+          <p className="inline-flex max-w-full items-center gap-2 rounded-full border border-primary/25 bg-primary/[0.08] px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-primary shadow-[inset_0_1px_0_rgb(255_255_255/0.08)] backdrop-blur">
+            <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-gradient-to-br from-primary to-chart-2 shadow-[0_0_10px_1px_var(--primary)]" />
+            <span className="truncate">{greeting}{firstName ? `, ${firstName}` : ', aspirant'}</span>
           </p>
-          <h1 className="mt-3 max-w-3xl text-3xl font-bold leading-tight tracking-tight sm:text-5xl sm:leading-[1.1]">
-            Practice like it&apos;s <span className="text-gradient-nexus">the real exam</span>
+          <h1 className="mt-6 max-w-3xl font-display text-[2.55rem] font-bold leading-[1.02] tracking-[-0.035em] text-balance sm:text-6xl lg:text-[4.35rem]">
+            Practice like it&apos;s <span className="bg-gradient-to-r from-primary via-primary to-chart-2 bg-clip-text text-transparent">the real exam</span>
           </h1>
-          <p className="mt-4 max-w-2xl break-words text-sm leading-relaxed text-muted-foreground sm:text-base">{heroSub}</p>
-          <div className="mt-8 flex flex-wrap items-center gap-3">
+          <p className="mt-5 max-w-xl break-words text-[15px] leading-7 text-muted-foreground sm:text-[17px] sm:leading-8">{heroSub}</p>
+          <div className="mt-9 flex flex-wrap items-center gap-3">
             <Button
               size="lg"
               onClick={() => navigate('/practice')}
-              className="glow-primary min-w-[190px] gap-2 active:scale-[0.98]"
+              className="group glow-primary h-12 min-w-[190px] gap-2 rounded-full bg-gradient-to-r from-primary to-chart-2 px-6 text-[15px] font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_20px_44px_-14px_var(--primary)] active:translate-y-0 active:scale-[0.98] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
             >
-              <Dice5 className="h-4 w-4" /> Start Practice
+              <Dice5 className="h-4 w-4 transition-transform duration-300 motion-safe:group-hover:rotate-[20deg]" /> Start Practice
+              <ArrowRight className="h-4 w-4 transition-transform duration-200 motion-safe:group-hover:translate-x-1" aria-hidden="true" />
             </Button>
             <Button
               size="lg"
               variant="outline"
               onClick={() => navigate('/practice?daily=1')}
-              className="gap-2 border-primary/40 bg-primary/[0.06] text-primary hover:bg-primary/15 hover:text-primary active:scale-[0.98]"
+              className="group h-12 gap-2 rounded-full border-amber-500/35 bg-amber-500/[0.07] px-6 text-[15px] font-semibold text-amber-700 backdrop-blur transition-all duration-200 hover:-translate-y-0.5 hover:border-amber-500/55 hover:bg-amber-500/[0.13] hover:text-amber-700 hover:shadow-[0_18px_40px_-18px_rgb(245_158_11/0.65)] active:translate-y-0 active:scale-[0.98] dark:text-amber-300 dark:hover:text-amber-200 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
             >
-              <Flame className="h-4 w-4" /> Daily Challenge
+              <Flame className="h-4 w-4 transition-transform duration-300 motion-safe:group-hover:scale-125" /> Daily Challenge
             </Button>
           </div>
-          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-muted-foreground">
-            <span className="flex items-center gap-1.5"><Library className="h-3.5 w-3.5 text-primary" /> {bankLoading ? 'Loading question bank…' : `${yearsCount} years · ${chapterCount} chapters`}</span>
-            <span className="flex items-center gap-1.5"><MessageSquare className="h-3.5 w-3.5 text-primary" /> Community &amp; study groups</span>
-            <span className="flex items-center gap-1.5"><ClipboardList className="h-3.5 w-3.5 text-primary" /> True NTA-style CBT</span>
+          <div className="mt-10 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-border/50 pt-6 text-xs font-medium text-muted-foreground">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-border/60 bg-background/35 px-3 py-1.5 backdrop-blur transition-colors duration-200 hover:border-primary/35 hover:text-foreground"><Library className="h-3.5 w-3.5 text-primary" /> {bankLoading ? 'Loading question bank…' : `${yearsCount} years · ${chapterCount} chapters`}</span>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-border/60 bg-background/35 px-3 py-1.5 backdrop-blur transition-colors duration-200 hover:border-primary/35 hover:text-foreground"><MessageSquare className="h-3.5 w-3.5 text-primary" /> Community &amp; study groups</span>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-border/60 bg-background/35 px-3 py-1.5 backdrop-blur transition-colors duration-200 hover:border-primary/35 hover:text-foreground"><ClipboardList className="h-3.5 w-3.5 text-primary" /> True NTA-style CBT</span>
           </div>
         </div>
       </motion.section>
 
       {/* ---------- today's focus (Part N: the five most important actions) ---------- */}
-      <motion.section variants={item} aria-label="Today's focus" className="mt-6">
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-5">
+      <motion.section variants={item} aria-label="Today's focus" className="mt-5 sm:mt-6">
+        <div className="grid grid-cols-2 gap-3 sm:gap-3.5 md:grid-cols-3 xl:grid-cols-5">
           <button
             type="button"
             onClick={() => navigate('/practice')}
-            className="surface surface-hover group flex flex-col items-start gap-2 rounded-xl p-4 text-left"
+            className="surface surface-hover group relative flex min-h-[7.5rem] flex-col items-start gap-2 overflow-hidden rounded-[1.25rem] p-4 text-left ring-1 ring-inset ring-foreground/[0.03] transition-all duration-300 before:pointer-events-none before:absolute before:inset-x-5 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-primary/45 before:to-transparent before:opacity-0 before:transition-opacity before:duration-300 hover:before:opacity-100 active:scale-[0.98] outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none"
           >
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/15">
-              <Dice5 className="h-4.5 w-4.5 text-primary" />
+            <span className="flex h-10 w-10 items-center justify-center rounded-[0.85rem] bg-gradient-to-br from-primary/[0.18] to-chart-2/[0.1] shadow-[inset_0_1px_0_rgb(255_255_255/0.1)] ring-1 ring-inset ring-primary/20 transition-all duration-300 group-hover:from-primary group-hover:via-primary group-hover:to-chart-2 group-hover:shadow-[0_10px_24px_-10px_var(--primary)] group-hover:ring-white/25 motion-reduce:transition-none">
+              <Dice5 className="h-[18px] w-[18px] text-primary transition-all duration-300 group-hover:scale-110 group-hover:text-white motion-reduce:transition-none" />
             </span>
-            <span className="text-sm font-semibold">Continue practicing</span>
-            <span className="text-xs text-muted-foreground">Pick up your session</span>
+            <span className="mt-1 font-display text-[15px] font-semibold leading-snug tracking-tight">Continue practicing</span>
+            <span className="text-xs leading-relaxed text-muted-foreground">Pick up your session</span>
           </button>
           <button
             type="button"
             onClick={() => navigate('/mock')}
-            className="surface surface-hover group flex flex-col items-start gap-2 rounded-xl p-4 text-left"
+            className="surface surface-hover group relative flex min-h-[7.5rem] flex-col items-start gap-2 overflow-hidden rounded-[1.25rem] p-4 text-left ring-1 ring-inset ring-foreground/[0.03] transition-all duration-300 before:pointer-events-none before:absolute before:inset-x-5 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-primary/45 before:to-transparent before:opacity-0 before:transition-opacity before:duration-300 hover:before:opacity-100 active:scale-[0.98] outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none"
           >
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/15">
-              <ClipboardList className="h-4.5 w-4.5 text-primary" />
+            <span className="flex h-10 w-10 items-center justify-center rounded-[0.85rem] bg-gradient-to-br from-primary/[0.18] to-chart-2/[0.1] shadow-[inset_0_1px_0_rgb(255_255_255/0.1)] ring-1 ring-inset ring-primary/20 transition-all duration-300 group-hover:from-primary group-hover:via-primary group-hover:to-chart-2 group-hover:shadow-[0_10px_24px_-10px_var(--primary)] group-hover:ring-white/25 motion-reduce:transition-none">
+              <ClipboardList className="h-[18px] w-[18px] text-primary transition-all duration-300 group-hover:scale-110 group-hover:text-white motion-reduce:transition-none" />
             </span>
-            <span className="text-sm font-semibold">Start a test</span>
-            <span className="text-xs text-muted-foreground">NTA-style CBT mock</span>
+            <span className="mt-1 font-display text-[15px] font-semibold leading-snug tracking-tight">Start a test</span>
+            <span className="text-xs leading-relaxed text-muted-foreground">NTA-style CBT mock</span>
           </button>
           <button
             type="button"
             onClick={() => navigate('/revision')}
-            className="surface surface-hover group flex flex-col items-start gap-2 rounded-xl p-4 text-left"
+            className="surface surface-hover group relative flex min-h-[7.5rem] flex-col items-start gap-2 overflow-hidden rounded-[1.25rem] p-4 text-left ring-1 ring-inset ring-foreground/[0.03] transition-all duration-300 before:pointer-events-none before:absolute before:inset-x-5 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-primary/45 before:to-transparent before:opacity-0 before:transition-opacity before:duration-300 hover:before:opacity-100 active:scale-[0.98] outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none"
           >
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/15">
-              <CalendarCheck className="h-4.5 w-4.5 text-primary" />
+            <span className="flex h-10 w-10 items-center justify-center rounded-[0.85rem] bg-gradient-to-br from-primary/[0.18] to-chart-2/[0.1] shadow-[inset_0_1px_0_rgb(255_255_255/0.1)] ring-1 ring-inset ring-primary/20 transition-all duration-300 group-hover:from-primary group-hover:via-primary group-hover:to-chart-2 group-hover:shadow-[0_10px_24px_-10px_var(--primary)] group-hover:ring-white/25 motion-reduce:transition-none">
+              <CalendarCheck className="h-[18px] w-[18px] text-primary transition-all duration-300 group-hover:scale-110 group-hover:text-white motion-reduce:transition-none" />
             </span>
-            <span className="text-sm font-semibold">Today&apos;s Revision</span>
-            <span className="text-xs text-muted-foreground">
+            <span className="mt-1 font-display text-[15px] font-semibold leading-snug tracking-tight">Today&apos;s Revision</span>
+            <span className="text-xs leading-relaxed text-muted-foreground">
               {user
                 ? revisionDash.data
                   ? `${revisionDash.data.dueToday + revisionDash.data.overdue} due now`
@@ -313,26 +318,26 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
           <button
             type="button"
             onClick={() => navigate('/notebook')}
-            className="surface surface-hover group flex flex-col items-start gap-2 rounded-xl p-4 text-left"
+            className="surface surface-hover group relative flex min-h-[7.5rem] flex-col items-start gap-2 overflow-hidden rounded-[1.25rem] p-4 text-left ring-1 ring-inset ring-foreground/[0.03] transition-all duration-300 before:pointer-events-none before:absolute before:inset-x-5 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-primary/45 before:to-transparent before:opacity-0 before:transition-opacity before:duration-300 hover:before:opacity-100 active:scale-[0.98] outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none"
           >
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/15">
-              <NotebookPen className="h-4.5 w-4.5 text-primary" />
+            <span className="flex h-10 w-10 items-center justify-center rounded-[0.85rem] bg-gradient-to-br from-primary/[0.18] to-chart-2/[0.1] shadow-[inset_0_1px_0_rgb(255_255_255/0.1)] ring-1 ring-inset ring-primary/20 transition-all duration-300 group-hover:from-primary group-hover:via-primary group-hover:to-chart-2 group-hover:shadow-[0_10px_24px_-10px_var(--primary)] group-hover:ring-white/25 motion-reduce:transition-none">
+              <NotebookPen className="h-[18px] w-[18px] text-primary transition-all duration-300 group-hover:scale-110 group-hover:text-white motion-reduce:transition-none" />
             </span>
-            <span className="text-sm font-semibold">Mistake Notebook</span>
-            <span className="text-xs text-muted-foreground">
+            <span className="mt-1 font-display text-[15px] font-semibold leading-snug tracking-tight">Mistake Notebook</span>
+            <span className="text-xs leading-relaxed text-muted-foreground">
               {user ? (notebook.data ? `${notebook.data.total} saved mistake${notebook.data.total === 1 ? '' : 's'}` : 'Loading…') : 'Your error log'}
             </span>
           </button>
           <button
             type="button"
             onClick={() => navigate(user ? '/performance' : '/profile')}
-            className="surface surface-hover group flex col-span-2 flex-col items-start gap-2 rounded-xl p-4 text-left md:col-span-1"
+            className="surface surface-hover group relative col-span-2 flex min-h-[7.5rem] flex-col items-start gap-2 overflow-hidden rounded-[1.25rem] p-4 text-left ring-1 ring-inset ring-foreground/[0.03] transition-all duration-300 before:pointer-events-none before:absolute before:inset-x-5 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-primary/45 before:to-transparent before:opacity-0 before:transition-opacity before:duration-300 hover:before:opacity-100 active:scale-[0.98] outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none md:col-span-1"
           >
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/15">
-              <BarChart3 className="h-4.5 w-4.5 text-primary" />
+            <span className="flex h-10 w-10 items-center justify-center rounded-[0.85rem] bg-gradient-to-br from-primary/[0.18] to-chart-2/[0.1] shadow-[inset_0_1px_0_rgb(255_255_255/0.1)] ring-1 ring-inset ring-primary/20 transition-all duration-300 group-hover:from-primary group-hover:via-primary group-hover:to-chart-2 group-hover:shadow-[0_10px_24px_-10px_var(--primary)] group-hover:ring-white/25 motion-reduce:transition-none">
+              <BarChart3 className="h-[18px] w-[18px] text-primary transition-all duration-300 group-hover:scale-110 group-hover:text-white motion-reduce:transition-none" />
             </span>
-            <span className="text-sm font-semibold">Recent performance</span>
-            <span className="text-xs text-muted-foreground">
+            <span className="mt-1 font-display text-[15px] font-semibold leading-snug tracking-tight">Recent performance</span>
+            <span className="text-xs leading-relaxed text-muted-foreground">
               {user ? (st ? `${st.accuracy}% accuracy · ${st.totalAttempts} attempts` : 'Loading…') : 'Sign in to see trends'}
             </span>
           </button>
@@ -340,10 +345,10 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
       </motion.section>
 
       {/* ---------- stat strip ---------- */}
-      <motion.section variants={item} aria-label="Stat strip" className="mt-6">
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <motion.section variants={item} aria-label="Stat strip" className="mt-5 sm:mt-6">
+        <div className="grid grid-cols-2 gap-3 sm:gap-3.5 lg:grid-cols-4">
           {user && stats.loading && !st ? (
-            [0, 1, 2, 3].map((i) => <Skeleton key={i} className="h-[96px] rounded-xl" />)
+            [0, 1, 2, 3].map((i) => <Skeleton key={i} className="nexus-shimmer h-[7.25rem] rounded-[1.25rem]" />)
           ) : user ? (
             <>
               {[
@@ -373,22 +378,22 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
                   sub: mockCount > 0 ? `${mockCount} mock${mockCount === 1 ? '' : 's'} attempted` : 'No mock attempts yet',
                 },
               ].map((tile) => (
-                <div key={tile.label} className="surface surface-hover rounded-xl p-4">
+                <div key={tile.label} className="surface surface-hover group relative overflow-hidden rounded-[1.25rem] p-4 ring-1 ring-inset ring-foreground/[0.03] transition-all duration-300 before:pointer-events-none before:absolute before:inset-x-5 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-chart-2/50 before:to-transparent before:opacity-0 before:transition-opacity hover:before:opacity-100 motion-reduce:transition-none sm:p-5">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">{tile.label}</span>
+                    <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-muted-foreground">{tile.label}</span>
                     <tile.icon className={cn('h-4 w-4 shrink-0', tile.hot ? 'text-amber-600 dark:text-amber-400' : 'text-primary/70')} aria-hidden="true" />
                   </div>
-                  <div className="mt-2 truncate bg-gradient-to-r from-primary to-chart-2 bg-clip-text text-2xl tabular-nums tracking-tight font-bold leading-none text-transparent">
+                  <div className="mt-3 truncate bg-gradient-to-r from-primary to-chart-2 bg-clip-text font-display text-[2rem] font-bold leading-none tracking-tight tabular-nums text-transparent">
                     {tile.value}
                   </div>
-                  <div className="mt-1.5 truncate text-[11px] text-muted-foreground" title={tile.sub}>{tile.sub}</div>
+                  <div className="mt-2 truncate text-[11px] leading-relaxed text-muted-foreground" title={tile.sub}>{tile.sub}</div>
                 </div>
               ))}
             </>
           ) : (
             <>
               {bankLoading && [0, 1, 2].map((i) => (
-                <div key={i} className="surface rounded-xl p-4" aria-hidden="true">
+                <div key={i} className="surface rounded-[1.25rem] p-5" aria-hidden="true">
                   <Skeleton className="h-3 w-20" />
                   <Skeleton className="mt-3 h-6 w-24" />
                   <Skeleton className="mt-2 h-3 w-28" />
@@ -399,29 +404,29 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
                 { icon: CalendarRange, label: 'Years covered', value: <CountUp value={yearsCount} />, sub: 'JEE Main sessions' },
                 { icon: BookOpen, label: 'Chapters', value: <CountUp value={chapterCount} />, sub: 'full syllabus mapped' },
               ].map((tile) => (
-                <div key={tile.label} className="surface surface-hover rounded-xl p-4">
+                <div key={tile.label} className="surface surface-hover group relative overflow-hidden rounded-[1.25rem] p-4 ring-1 ring-inset ring-foreground/[0.03] transition-all duration-300 before:pointer-events-none before:absolute before:inset-x-5 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-chart-2/50 before:to-transparent before:opacity-0 before:transition-opacity hover:before:opacity-100 motion-reduce:transition-none sm:p-5">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">{tile.label}</span>
+                    <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-muted-foreground">{tile.label}</span>
                     <tile.icon className="h-4 w-4 shrink-0 text-primary/70" aria-hidden="true" />
                   </div>
-                  <div className="mt-2 truncate bg-gradient-to-r from-primary to-chart-2 bg-clip-text text-2xl tabular-nums tracking-tight font-bold leading-none text-transparent">
+                  <div className="mt-3 truncate bg-gradient-to-r from-primary to-chart-2 bg-clip-text font-display text-[2rem] font-bold leading-none tracking-tight tabular-nums text-transparent">
                     {tile.value}
                   </div>
-                  <div className="mt-1.5 truncate text-[11px] text-muted-foreground">{tile.sub}</div>
+                  <div className="mt-2 truncate text-[11px] leading-relaxed text-muted-foreground">{tile.sub}</div>
                 </div>
               ))}
               <motion.button
                 type="button"
                 onClick={() => navigate('/login')}
                 whileTap={{ scale: 0.97 }}
-                className="surface surface-hover group rounded-xl p-4 text-left"
+                className="surface surface-hover group relative overflow-hidden rounded-[1.25rem] p-4 text-left ring-1 ring-inset ring-primary/15 transition-all duration-300 before:pointer-events-none before:absolute before:inset-x-5 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-primary/60 before:to-transparent active:scale-[0.98] outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none sm:p-5"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">Your stats</span>
+                  <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-muted-foreground">Your stats</span>
                   <LogIn className="h-4 w-4 shrink-0 text-primary/70" aria-hidden="true" />
                 </div>
-                <div className="mt-2 text-lg font-bold leading-tight text-primary">Sign in free</div>
-                <div className="mt-1.5 truncate text-[11px] text-muted-foreground">Track accuracy, streaks &amp; mock scores</div>
+                <div className="mt-3 flex items-center gap-1.5 font-display text-xl font-bold leading-tight tracking-tight text-primary">Sign in free <ArrowRight className="h-4 w-4 transition-transform duration-200 motion-safe:group-hover:translate-x-1" aria-hidden="true" /></div>
+                <div className="mt-2 truncate text-[11px] leading-relaxed text-muted-foreground">Track accuracy, streaks &amp; mock scores</div>
               </motion.button>
             </>
           )}
@@ -429,15 +434,15 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
       </motion.section>
 
       {/* ---------- daily challenge ---------- */}
-      <div className="mt-6">
+      <div className="mt-5 sm:mt-6">
         {daily.loading && !dq && (
           <div
-            className="surface flex w-full flex-col gap-4 rounded-2xl p-5 sm:flex-row sm:items-center sm:gap-5"
+            className="surface flex w-full flex-col gap-4 rounded-[1.5rem] p-5 ring-1 ring-inset ring-foreground/[0.03] sm:flex-row sm:items-center sm:gap-5 sm:p-6"
             role="status"
             aria-busy="true"
             aria-label="Loading today's daily challenge"
           >
-            <Skeleton className="h-12 w-12 shrink-0 rounded-xl" />
+            <Skeleton className="nexus-shimmer h-14 w-14 shrink-0 rounded-2xl" />
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2">
                 <Skeleton className="h-4 w-36" />
@@ -456,7 +461,7 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
               type="button"
               onClick={() => navigate('/practice?daily=1')}
               aria-label="Open today's daily challenge"
-              className="surface surface-hover group relative flex w-full flex-col gap-4 overflow-hidden rounded-2xl p-5 text-left active:scale-[0.99] sm:flex-row sm:items-center sm:gap-5"
+              className="surface surface-hover group relative flex w-full flex-col gap-4 overflow-hidden rounded-[1.5rem] p-5 text-left ring-1 ring-inset ring-amber-500/15 transition-all duration-300 active:scale-[0.99] outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none sm:flex-row sm:items-center sm:gap-5 sm:p-6"
             >
               <div
                 className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full opacity-60 blur-3xl transition-opacity duration-300 group-hover:opacity-100"
@@ -466,7 +471,7 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
               <div className="relative shrink-0">
                 <div
                   className={cn(
-                    'flex h-12 w-12 items-center justify-center rounded-xl ring-1',
+                    'flex h-14 w-14 items-center justify-center rounded-2xl shadow-[inset_0_1px_0_rgb(255_255_255/0.1)] ring-1 transition-transform duration-300 motion-safe:group-hover:scale-105 motion-safe:group-hover:-rotate-3 motion-reduce:transition-none',
                     dailyDone?.isCorrect === true && 'bg-emerald-400/10 ring-emerald-400/30',
                     dailyDone?.isCorrect === false && 'bg-rose-400/10 ring-rose-400/30',
                     !dailyDone && 'bg-gradient-to-br from-amber-400/25 to-amber-400/5 ring-amber-400/40'
@@ -489,7 +494,7 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
               </div>
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                  <span className="flex items-center gap-2 text-sm font-semibold">
+                  <span className="flex items-center gap-2 font-display text-base font-semibold tracking-tight">
                     {dailyDone
                       ? dailyDone.isCorrect === true
                         ? 'Daily challenge conquered'
@@ -497,7 +502,7 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
                           ? 'Daily challenge — reviewed'
                           : 'Daily challenge — revealed'
                       : 'Daily Challenge'}
-                    <Badge variant="outline" className="border-amber-500/40 bg-amber-500/10 px-1.5 py-0 text-[10px] font-semibold text-amber-700 dark:text-amber-300">QOTD</Badge>
+                    <Badge variant="outline" className="rounded-full border-amber-500/40 bg-amber-500/10 px-2 py-0.5 text-[10px] font-bold tracking-wider text-amber-700 dark:text-amber-300">QOTD</Badge>
                   </span>
                   <span className="truncate text-xs text-muted-foreground">
                     {formatDailyDate(daily.data!.date)} · {dq.subject.name} · {dq.chapter.name}
@@ -511,14 +516,14 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
               </div>
               <span
                 className={cn(
-                  'relative inline-flex h-9 shrink-0 items-center gap-1.5 self-start rounded-lg px-4 text-sm font-semibold transition-all duration-200 sm:self-auto',
+                  'relative inline-flex h-11 shrink-0 items-center gap-1.5 self-start rounded-full px-5 text-sm font-semibold transition-all duration-200 sm:self-auto',
                   dailyDone
-                    ? 'border border-border text-muted-foreground group-hover:text-foreground'
-                    : 'bg-primary text-primary-foreground group-hover:shadow-[0_0_24px_-6px_var(--primary)]'
+                    ? 'border border-border bg-background/40 text-muted-foreground group-hover:border-primary/40 group-hover:text-foreground'
+                    : 'bg-gradient-to-r from-primary via-primary to-chart-2 text-white shadow-[0_14px_34px_-14px_var(--primary)] group-hover:-translate-y-px group-hover:shadow-[0_18px_40px_-14px_var(--primary)] motion-reduce:group-hover:translate-y-0'
                 )}
               >
                 {dailyDone ? 'Review attempt' : "Attempt today's QOTD"}
-                <ChevronRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+                <ChevronRight className="h-4 w-4 transition-transform duration-200 motion-safe:group-hover:translate-x-1" />
               </span>
             </button>
           </motion.div>
@@ -526,27 +531,27 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
       </div>
 
       {/* ---------- daily goal, streak & points + QOTD archive ---------- */}
-      <motion.section variants={item} aria-label="Daily goal and question of the day archive" className="mt-6 grid gap-4 lg:grid-cols-5">
-        <div className="surface rounded-2xl p-5 lg:col-span-2">
+      <motion.section variants={item} aria-label="Daily goal and question of the day archive" className="mt-5 grid gap-3.5 sm:mt-6 sm:gap-4 lg:grid-cols-5">
+        <div className="surface relative overflow-hidden rounded-[1.5rem] p-5 ring-1 ring-inset ring-foreground/[0.03] sm:p-6 lg:col-span-2">
           <div className="flex items-center gap-4">
             {/* progress ring */}
-            <div className="relative h-20 w-20 shrink-0" role="img" aria-label={`Daily goal: ${todayCount} of ${goal} questions done`}>
-              <svg viewBox="0 0 80 80" className="h-20 w-20 -rotate-90">
+            <div className="relative h-24 w-24 shrink-0 drop-shadow-[0_10px_24px_color-mix(in_oklab,var(--primary)_35%,transparent)]" role="img" aria-label={`Daily goal: ${todayCount} of ${goal} questions done`}>
+              <svg viewBox="0 0 80 80" className="h-24 w-24 -rotate-90">
                 <circle cx="40" cy="40" r="34" fill="none" strokeWidth="8" className="stroke-muted" />
                 <circle
                   cx="40" cy="40" r="34" fill="none" strokeWidth="8" strokeLinecap="round"
-                  className="stroke-primary transition-all duration-500"
+                  className="stroke-primary transition-all duration-700 ease-[cubic-bezier(0.2,0.8,0.2,1)] motion-reduce:transition-none"
                   strokeDasharray={2 * Math.PI * 34}
                   strokeDashoffset={2 * Math.PI * 34 * (1 - goalPct / 100)}
                 />
               </svg>
               <div className="absolute inset-0 flex flex-col items-center justify-center">
-                <span className="font-mono text-lg font-bold leading-none">{todayCount}</span>
+                <span className="font-display text-2xl font-bold leading-none tabular-nums">{todayCount}</span>
                 <span className="text-[10px] text-muted-foreground">/ {goal} today</span>
               </div>
             </div>
             <div className="min-w-0">
-              <h2 className="flex items-center gap-1.5 text-sm font-semibold">
+              <h2 className="flex items-center gap-2 font-display text-[15px] font-semibold tracking-tight">
                 <Target className="h-4 w-4 text-primary" /> Daily goal
               </h2>
               <p className="mt-1 text-xs text-muted-foreground">
@@ -568,7 +573,7 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
             </div>
           </div>
           <div className="mt-4 flex flex-wrap items-center gap-1.5">
-            <span className="text-xs text-muted-foreground">Goal:</span>
+            <span className="text-xs leading-relaxed text-muted-foreground">Goal:</span>
             {GOAL_PRESETS.map((g) => (
               <button
                 key={g}
@@ -576,10 +581,10 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
                 onClick={() => saveGoal(g)}
                 aria-pressed={goal === g}
                 className={cn(
-                  'rounded-full border px-2.5 py-1 text-xs transition-colors',
+                  'min-h-8 rounded-full border px-3 py-1 text-xs font-medium tabular-nums outline-none transition-all duration-200 focus-visible:ring-2 focus-visible:ring-ring active:scale-95 motion-reduce:transition-none',
                   goal === g
-                    ? 'border-primary bg-primary/15 font-semibold text-primary'
-                    : 'border-border text-muted-foreground hover:border-primary/40'
+                    ? 'border-primary/50 bg-gradient-to-r from-primary/[0.18] to-chart-2/[0.1] font-semibold text-primary shadow-[0_8px_22px_-12px_var(--primary)]'
+                    : 'border-border bg-background/40 text-muted-foreground hover:-translate-y-px hover:border-primary/40 hover:text-foreground motion-reduce:hover:translate-y-0'
                 )}
               >
                 {g}/day
@@ -597,10 +602,10 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
                 }}
                 placeholder="Custom"
                 aria-label="Custom daily goal"
-                className="h-7 w-20 rounded-full border border-border bg-background px-2.5 text-xs outline-none focus:border-primary/60"
+                className="h-8 w-20 rounded-full border border-border bg-background/60 px-3 text-xs tabular-nums outline-none transition-all duration-200 placeholder:text-muted-foreground/70 focus:border-primary/60 focus:ring-2 focus:ring-ring/40"
               />
               <Button
-                variant="ghost" size="sm" className="h-7 px-2 text-xs"
+                variant="ghost" size="sm" className="h-8 rounded-full px-3 text-xs font-semibold text-primary hover:bg-primary/10 hover:text-primary"
                 disabled={!customGoal || Number(customGoal) < 1}
                 onClick={() => { saveGoal(Number(customGoal)); setCustomGoal('') }}
               >
@@ -615,24 +620,24 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
           )}
         </div>
 
-        <div className="surface rounded-2xl p-5 lg:col-span-3">
+        <div className="surface relative overflow-hidden rounded-[1.5rem] p-5 ring-1 ring-inset ring-foreground/[0.03] sm:p-6 lg:col-span-3">
           <div className="flex items-center justify-between gap-2">
-            <h2 className="flex items-center gap-1.5 text-sm font-semibold">
+            <h2 className="flex items-center gap-2 font-display text-[15px] font-semibold tracking-tight">
               <CalendarRange className="h-4 w-4 text-primary" /> Question of the day — last 7 days
             </h2>
             <span className="text-[11px] text-muted-foreground">+12 pts correct · +3 attempt</span>
           </div>
           {archive.loading && !archive.data && (
-            <div className="mt-3 grid grid-cols-7 gap-2">{[0, 1, 2, 3, 4, 5, 6].map((i) => <Skeleton key={i} className="h-24" />)}</div>
+            <div className="mt-4 grid grid-cols-7 gap-2">{[0, 1, 2, 3, 4, 5, 6].map((i) => <Skeleton key={i} className="nexus-shimmer h-[5.5rem] rounded-[1rem]" />)}</div>
           )}
           {archive.error && !archive.data && (
             <p className="mt-3 text-xs text-muted-foreground">
               Could not load the archive.{' '}
-              <button type="button" className="underline underline-offset-2" onClick={() => archive.reload()}>Retry</button>
+              <button type="button" className="font-semibold text-primary underline underline-offset-4 outline-none transition-colors hover:text-chart-2 focus-visible:ring-2 focus-visible:ring-ring" onClick={() => archive.reload()}>Retry</button>
             </p>
           )}
           {archive.data && (
-            <div className="mt-3 grid grid-cols-4 gap-2 sm:grid-cols-7">
+            <div className="mt-4 grid grid-cols-4 gap-2 sm:grid-cols-7">
               {archive.data.archive.map((d) => {
                 // server record wins; local record covers guests / other days
                 const local = d.date in qotdLocal ? qotdLocal[d.date] : undefined
@@ -646,9 +651,9 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
                     onClick={() => navigate(d.isToday ? '/practice?daily=1' : `/practice?daily=${d.date}`)}
                     aria-label={`${d.isToday ? "Today's" : formatDailyDate(d.date)} question of the day${done ? (status === true ? ', answered correctly' : status === false ? ', answered incorrectly' : ', revealed') : ', not attempted'}`}
                     className={cn(
-                      'flex flex-col items-start gap-1 rounded-xl border p-2.5 text-left transition-colors',
-                      d.isToday ? 'border-amber-500/50 bg-amber-500/[0.07]' : 'border-border/70 bg-background/40',
-                      d.question ? 'hover:border-primary/50' : 'opacity-50'
+                      'group/day flex min-h-[5.5rem] flex-col items-start gap-1 rounded-[1rem] border p-2.5 text-left outline-none transition-all duration-200 focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.97] motion-reduce:transition-none',
+                      d.isToday ? 'border-amber-500/50 bg-gradient-to-b from-amber-500/[0.12] to-amber-500/[0.04] shadow-[0_12px_30px_-18px_rgb(245_158_11/0.7)]' : 'border-border/60 bg-background/40',
+                      d.question ? 'hover:-translate-y-0.5 hover:border-primary/50 hover:bg-primary/[0.05] hover:shadow-[0_14px_32px_-20px_var(--primary)] motion-reduce:hover:translate-y-0' : 'cursor-not-allowed opacity-50'
                     )}
                   >
                     <span className="flex w-full items-center justify-between">
@@ -688,18 +693,18 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
       </motion.section>
 
       {/* ---------- subject cards ---------- */}
-      <motion.section variants={groupItem} aria-labelledby="choose-subject" className="mt-8">
+      <motion.section variants={groupItem} aria-labelledby="choose-subject" className="mt-10 sm:mt-12">
         <motion.div variants={item} className="flex items-end justify-between gap-3">
-          <h2 id="choose-subject" className="text-lg font-semibold tracking-tight">Choose your subject</h2>
+          <h2 id="choose-subject" className="flex items-center gap-3 font-display text-xl font-bold tracking-tight sm:text-2xl"><span aria-hidden="true" className="h-6 w-1 rounded-full bg-gradient-to-b from-primary to-chart-2" />Choose your subject</h2>
           <button
             type="button"
             onClick={() => navigate('/practice')}
-            className="flex items-center gap-1 text-xs font-medium text-primary underline-offset-2 hover:underline"
+            className="group flex shrink-0 items-center gap-1 rounded-full border border-primary/25 bg-primary/[0.07] px-3.5 py-2 text-xs font-semibold text-primary outline-none transition-all duration-200 hover:-translate-y-px hover:border-primary/45 hover:bg-primary/[0.13] focus-visible:ring-2 focus-visible:ring-ring active:translate-y-0 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
           >
-            Mixed practice <ArrowRight className="h-3.5 w-3.5" />
+            Mixed practice <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 motion-safe:group-hover:translate-x-0.5" />
           </button>
         </motion.div>
-        <div className="mt-3 grid gap-4 md:grid-cols-3">
+        <div className="mt-5 grid gap-3.5 sm:gap-4 md:grid-cols-3">
           {(taxonomy ?? []).map((s) => {
             const Icon = SUBJECT_ICONS[s.icon] ?? Atom
             const share = totalQuestions > 0 ? Math.round((s.questionCount / totalQuestions) * 100) : 0
@@ -708,27 +713,27 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
                 <button
                   type="button"
                   onClick={() => navigate(`/practice?subject=${s.key}`)}
-                  className="group surface surface-hover relative h-full w-full overflow-hidden rounded-2xl p-5 text-left active:scale-[0.98]"
+                  className="group surface surface-hover relative h-full w-full overflow-hidden rounded-[1.5rem] p-5 text-left ring-1 ring-inset ring-foreground/[0.03] transition-all duration-300 before:pointer-events-none before:absolute before:inset-x-6 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-primary/50 before:to-transparent before:opacity-0 before:transition-opacity before:duration-300 hover:before:opacity-100 active:scale-[0.98] outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none sm:p-6"
                 >
                   <div
-                    className="pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full opacity-0 blur-2xl transition-opacity duration-300 group-hover:opacity-100"
+                    className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full opacity-40 blur-3xl transition-opacity duration-500 group-hover:opacity-100 motion-reduce:transition-none"
                     style={{ background: `color-mix(in oklab, ${SUBJECT_COLORS[s.key]} 22%, transparent)` }}
                     aria-hidden="true"
                   />
                   <div className="flex items-start justify-between gap-2">
                     <span
-                      className="inline-flex rounded-xl p-2.5"
+                      className="inline-flex rounded-2xl p-3 shadow-[inset_0_1px_0_rgb(255_255_255/0.1)] ring-1 ring-inset ring-foreground/[0.06] transition-transform duration-300 motion-safe:group-hover:scale-110 motion-safe:group-hover:-rotate-3 motion-reduce:transition-none"
                       style={{ background: `color-mix(in oklab, ${SUBJECT_COLORS[s.key]} 14%, transparent)` }}
                     >
-                      <Icon className="h-5 w-5" style={{ color: SUBJECT_COLORS[s.key] }} />
+                      <Icon className="h-6 w-6" style={{ color: SUBJECT_COLORS[s.key] }} />
                     </span>
-                    <span className="font-mono text-xs text-muted-foreground">{s.questionCount.toLocaleString('en-IN')} Qs</span>
+                    <span className="rounded-full border border-border/60 bg-background/40 px-2.5 py-1 font-mono text-[11px] font-medium tabular-nums text-muted-foreground">{s.questionCount.toLocaleString('en-IN')} Qs</span>
                   </div>
-                  <div className="mt-3 font-semibold" style={{ color: SUBJECT_COLORS[s.key] }}>{s.name}</div>
-                  <div className="mt-0.5 text-xs text-muted-foreground">
+                  <div className="mt-4 font-display text-xl font-bold tracking-tight" style={{ color: SUBJECT_COLORS[s.key] }}>{s.name}</div>
+                  <div className="mt-1 text-[13px] text-muted-foreground">
                     {s.chapters.length} chapters · {share}% of bank
                   </div>
-                  <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-muted" role="presentation">
+                  <div className="mt-4 h-2 overflow-hidden rounded-full bg-muted/80 shadow-[inset_0_1px_2px_rgb(0_0_0/0.18)]" role="presentation">
                     <motion.div
                       initial={reduceMotion ? false : { width: 0 }}
                       animate={{ width: `${share}%` }}
@@ -737,40 +742,40 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
                       style={{ background: `linear-gradient(90deg, color-mix(in oklab, ${SUBJECT_COLORS[s.key]} 55%, transparent), ${SUBJECT_COLORS[s.key]})` }}
                     />
                   </div>
-                  <div className="mt-3 flex items-center gap-1 text-xs font-medium" style={{ color: SUBJECT_COLORS[s.key] }}>
-                    Practice now <ChevronRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+                  <div className="mt-4 flex items-center gap-1 text-[13px] font-semibold" style={{ color: SUBJECT_COLORS[s.key] }}>
+                    Practice now <ChevronRight className="h-4 w-4 transition-transform duration-200 motion-safe:group-hover:translate-x-1" />
                   </div>
                 </button>
               </motion.div>
             )
           })}
-          {!taxonomy && [0, 1, 2].map((i) => <Skeleton key={i} className="h-44" />)}
+          {!taxonomy && [0, 1, 2].map((i) => <Skeleton key={i} className="nexus-shimmer h-52 rounded-[1.5rem]" />)}
         </div>
       </motion.section>
 
       {/* ---------- continue practicing + recent activity ---------- */}
-      <motion.section variants={item} aria-label="Continue practicing" className="mt-8 grid gap-4 lg:grid-cols-2">
+      <motion.section variants={item} aria-label="Continue practicing" className="mt-5 grid gap-3.5 sm:mt-6 sm:gap-4 lg:grid-cols-2">
         {/* weak-chapter launcher */}
-        <div className="surface rounded-2xl p-5">
+        <div className="surface relative overflow-hidden rounded-[1.5rem] p-5 ring-1 ring-inset ring-foreground/[0.03] sm:p-6">
           <div className="flex items-center justify-between gap-2">
-            <h3 className="flex items-center gap-2 text-sm font-semibold">
+            <h3 className="flex items-center gap-2 font-display text-[15px] font-semibold tracking-tight">
               <Target className="h-4 w-4 text-primary" /> Continue practicing
             </h3>
-            {user && <Button variant="ghost" size="sm" onClick={() => navigate('/performance')}>All analytics</Button>}
+            {user && <Button variant="ghost" size="sm" className="h-8 shrink-0 rounded-full px-3 text-xs font-semibold text-primary transition-colors hover:bg-primary/10 hover:text-primary" onClick={() => navigate('/performance')}>All analytics</Button>}
           </div>
           {!user && (
             <div className="mt-4">
               <p className="text-sm text-muted-foreground">
-                <button className="text-primary underline-offset-2 hover:underline" onClick={() => navigate('/login')}>Sign in</button>{' '}
+                <button className="rounded font-semibold text-primary underline-offset-4 outline-none transition-colors hover:text-chart-2 hover:underline focus-visible:ring-2 focus-visible:ring-ring" onClick={() => navigate('/login')}>Sign in</button>{' '}
                 to unlock weak-chapter drills, accuracy trends and your personal practice map.
               </p>
-              <Button className="mt-4 w-full gap-2 active:scale-[0.98]" onClick={() => navigate('/practice')}>
+              <Button className="group mt-5 h-11 w-full gap-2 rounded-full bg-gradient-to-r from-primary to-chart-2 font-semibold text-white shadow-[0_14px_34px_-14px_var(--primary)] transition-all duration-200 hover:-translate-y-px hover:shadow-[0_18px_40px_-14px_var(--primary)] active:translate-y-0 active:scale-[0.98] motion-reduce:transition-none motion-reduce:hover:translate-y-0" onClick={() => navigate('/practice')}>
                 <Dice5 className="h-4 w-4" /> Start mixed practice
               </Button>
             </div>
           )}
           {user && stats.loading && !st && (
-            <div className="mt-4 space-y-2"><Skeleton className="h-12" /><Skeleton className="h-12" /><Skeleton className="h-12" /></div>
+            <div className="mt-4 space-y-2" role="status" aria-busy="true" aria-label="Loading"><Skeleton className="nexus-shimmer h-14 rounded-[1rem]" /><Skeleton className="nexus-shimmer h-14 rounded-[1rem]" /><Skeleton className="nexus-shimmer h-14 rounded-[1rem]" /></div>
           )}
           {user && st && focusChapters.length > 0 && (
             <div className="mt-4 space-y-2">
@@ -782,29 +787,30 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
                   key={c.key}
                   type="button"
                   onClick={() => navigate(`/practice?chapters=${encodeURIComponent(c.key)}`)}
-                  className="group flex min-h-11 w-full items-center justify-between gap-2 rounded-xl border border-border/70 bg-background/40 px-3 py-2 text-left transition-colors hover:border-primary/40 hover:bg-primary/[0.06]"
+                  className="group flex min-h-12 w-full items-center justify-between gap-2.5 rounded-[1rem] border border-border/60 bg-background/40 px-3.5 py-2.5 text-left transition-all duration-200 hover:-translate-y-px hover:border-primary/40 hover:bg-primary/[0.06] hover:shadow-[0_14px_32px_-20px_var(--primary)] active:scale-[0.99] outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                 >
                   <div className="min-w-0">
-                    <div className="truncate text-sm font-medium" title={c.name}>{c.name}</div>
+                    <div className="truncate text-sm font-semibold" title={c.name}>{c.name}</div>
                     <div className="truncate text-[11px] text-muted-foreground">{c.subject} · {c.attempted} attempted</div>
                   </div>
-                  <Badge variant="outline" className={cn('shrink-0 text-[11px]', accuracyTone(c.accuracy))}>{c.accuracy}%</Badge>
+                  <Badge variant="outline" className={cn('shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-bold tabular-nums', accuracyTone(c.accuracy))}>{c.accuracy}%</Badge>
                   <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200 group-hover:translate-x-0.5" />
                 </button>
               ))}
-              <Button className="mt-1 w-full gap-2 active:scale-[0.98]" onClick={() => navigate(`/practice?chapters=${encodeURIComponent(focusChapters.map((c) => c.key).join(','))}`)}>
+              <Button className="group mt-2 h-11 w-full gap-2 rounded-full bg-gradient-to-r from-primary to-chart-2 font-semibold text-white shadow-[0_14px_34px_-14px_var(--primary)] transition-all duration-200 hover:-translate-y-px hover:shadow-[0_18px_40px_-14px_var(--primary)] active:translate-y-0 active:scale-[0.98] motion-reduce:transition-none motion-reduce:hover:translate-y-0" onClick={() => navigate(`/practice?chapters=${encodeURIComponent(focusChapters.map((c) => c.key).join(','))}`)}>
                 <Dice5 className="h-4 w-4" /> Drill these {focusChapters.length} chapters
               </Button>
             </div>
           )}
           {user && st && focusChapters.length === 0 && (
-            <div className="mt-4 rounded-xl border border-dashed border-border p-4 text-center">
-              <p className="text-sm text-muted-foreground">
+            <div className="relative mt-4 overflow-hidden rounded-[1.25rem] border border-dashed border-border bg-background/30 p-5 text-center">
+              <div aria-hidden="true" className="pointer-events-none absolute -top-14 left-1/2 h-28 w-56 -translate-x-1/2 rounded-full bg-primary/10 blur-3xl" />
+              <p className="relative text-sm leading-relaxed text-muted-foreground">
                 {st.totalAttempts > 0
                   ? 'No weak chapters detected — solid coverage. Keep the streak alive.'
                   : 'No attempts yet — your first session builds your weak-spot map.'}
               </p>
-              <Button className="mt-3 w-full gap-2 active:scale-[0.98]" onClick={() => navigate('/practice')}>
+              <Button className="group mt-4 h-11 w-full gap-2 rounded-full bg-gradient-to-r from-primary to-chart-2 font-semibold text-white shadow-[0_14px_34px_-14px_var(--primary)] transition-all duration-200 hover:-translate-y-px hover:shadow-[0_18px_40px_-14px_var(--primary)] active:translate-y-0 active:scale-[0.98] motion-reduce:transition-none motion-reduce:hover:translate-y-0" onClick={() => navigate('/practice')}>
                 <Dice5 className="h-4 w-4" /> Start mixed practice
               </Button>
             </div>
@@ -812,29 +818,29 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
         </div>
 
         {/* recent activity */}
-        <div className="surface rounded-2xl p-5">
+        <div className="surface relative overflow-hidden rounded-[1.5rem] p-5 ring-1 ring-inset ring-foreground/[0.03] sm:p-6">
           <div className="flex items-center justify-between">
-            <h3 className="flex items-center gap-2 text-sm font-semibold"><Activity className="h-4 w-4 text-primary" /> Recent activity</h3>
-            {user && <Button variant="ghost" size="sm" onClick={() => navigate('/performance')}>View all</Button>}
+            <h3 className="flex items-center gap-2 font-display text-[15px] font-semibold tracking-tight"><Activity className="h-4 w-4 text-primary" /> Recent activity</h3>
+            {user && <Button variant="ghost" size="sm" className="h-8 shrink-0 rounded-full px-3 text-xs font-semibold text-primary transition-colors hover:bg-primary/10 hover:text-primary" onClick={() => navigate('/performance')}>View all</Button>}
           </div>
           {!user && (
             <p className="mt-4 text-sm text-muted-foreground">
-              <button className="text-primary underline-offset-2 hover:underline" onClick={() => navigate('/login')}>Sign in</button>{' '}
+              <button className="rounded font-semibold text-primary underline-offset-4 outline-none transition-colors hover:text-chart-2 hover:underline focus-visible:ring-2 focus-visible:ring-ring" onClick={() => navigate('/login')}>Sign in</button>{' '}
               to track your attempts, accuracy and progress over time.
             </p>
           )}
-          {user && stats.loading && !st && <div className="mt-4 space-y-2"><Skeleton className="h-10" /><Skeleton className="h-10" /><Skeleton className="h-10" /></div>}
+          {user && stats.loading && !st && <div className="mt-4 space-y-2" role="status" aria-busy="true" aria-label="Loading"><Skeleton className="nexus-shimmer h-12 rounded-[1rem]" /><Skeleton className="nexus-shimmer h-12 rounded-[1rem]" /><Skeleton className="nexus-shimmer h-12 rounded-[1rem]" /></div>}
           {user && st && st.recent.length === 0 && (
-            <p className="mt-4 text-sm text-muted-foreground">No attempts yet — your history will appear here after your first question.</p>
+            <p className="mt-4 rounded-[1.25rem] border border-dashed border-border bg-background/30 p-5 text-center text-sm leading-relaxed text-muted-foreground">No attempts yet — your history will appear here after your first question.</p>
           )}
           {user && st && st.recent.slice(0, 6).map((a) => (
-            <div key={a.id} className="mt-2 flex items-center justify-between gap-2 rounded-lg border border-border/60 bg-background/40 px-3 py-2 text-sm">
+            <div key={a.id} className="mt-2 flex min-h-12 items-center justify-between gap-2.5 rounded-[1rem] border border-border/50 bg-background/40 px-3.5 py-2.5 text-sm transition-all duration-200 hover:border-primary/30 hover:bg-primary/[0.04] motion-reduce:transition-none">
               <div className="min-w-0">
-                <div className="truncate" title={a.chapter}>{a.chapter}</div>
+                <div className="truncate font-medium" title={a.chapter}>{a.chapter}</div>
                 <div className="text-[11px] text-muted-foreground">{a.subject} · {new Date(a.createdAt).toLocaleDateString()}</div>
               </div>
               <Badge variant="outline" className={cn(
-                'shrink-0 text-[11px]',
+                'shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-semibold',
                 a.isCorrect === true && 'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300',
                 a.isCorrect === false && 'border-rose-500/30 bg-rose-500/10 text-rose-700 dark:text-rose-300',
                 a.isCorrect === null && 'text-muted-foreground'
@@ -847,7 +853,9 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
       </motion.section>
 
       {/* ---------- PYQ spotlight ---------- */}
-      <motion.section variants={item} aria-labelledby="pyq-spotlight" className="surface relative mt-8 overflow-hidden rounded-2xl p-5 sm:p-6">
+      <motion.section variants={item} aria-labelledby="pyq-spotlight" className="surface relative mt-10 overflow-hidden rounded-[1.75rem] p-5 ring-1 ring-inset ring-foreground/[0.04] sm:mt-12 sm:p-7 lg:p-8">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(34rem_20rem_at_88%_-10%,color-mix(in_oklab,var(--primary)_16%,transparent),transparent_64%),radial-gradient(28rem_18rem_at_8%_112%,color-mix(in_oklab,var(--chart-2)_12%,transparent),transparent_66%)]" />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-primary/55 to-transparent" />
         <div
           className="pointer-events-none absolute -left-20 -top-24 h-56 w-56 rounded-full opacity-50 blur-3xl"
           style={{ background: 'radial-gradient(circle, oklch(0.82 0.16 166 / 16%), transparent 70%)' }}
@@ -855,19 +863,19 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
         />
         <div className="relative flex flex-col gap-5 lg:flex-row lg:items-center">
           <div className="min-w-0 flex-1">
-            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+            <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-muted-foreground">
               <Library className="h-3.5 w-3.5 text-primary" /> PYQ Spotlight
               {latestYear && (
-                <Badge variant="outline" className="border-primary/40 bg-primary/10 text-[10px] font-semibold normal-case tracking-normal text-primary">Latest</Badge>
+                <Badge variant="outline" className="rounded-full border-primary/40 bg-primary/10 px-2.5 py-0.5 text-[10px] font-bold normal-case tracking-normal text-primary">Latest</Badge>
               )}
             </div>
             {latestYear ? (
               <>
                 <div className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                  <span className="bg-gradient-to-r from-primary to-chart-2 bg-clip-text font-mono text-5xl font-bold leading-none text-transparent">
+                  <span className="bg-gradient-to-r from-primary to-chart-2 bg-clip-text font-display text-6xl font-bold leading-none tracking-tight tabular-nums text-transparent sm:text-7xl">
                     {latestYear.year}
                   </span>
-                  <span className="text-sm text-muted-foreground">
+                  <span className="pb-1.5 text-sm font-medium text-muted-foreground">
                     {latestYear.total.toLocaleString('en-IN')} questions · {latestYear.year} session
                   </span>
                 </div>
@@ -877,8 +885,8 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
                       const n = latestYear.subjects?.[sk]
                       if (!n) return null
                       return (
-                        <span key={sk} className="flex items-center gap-1.5 rounded-full border border-border/70 bg-background/40 px-2.5 py-1 text-[11px] text-muted-foreground">
-                          <span className="h-1.5 w-1.5 rounded-full" style={{ background: SUBJECT_COLORS[sk] }} aria-hidden="true" />
+                        <span key={sk} className="flex items-center gap-1.5 rounded-full border border-border/60 bg-background/45 px-3 py-1.5 text-[11px] font-medium tabular-nums text-muted-foreground backdrop-blur transition-colors duration-200 hover:border-primary/35 hover:text-foreground">
+                          <span className="h-2 w-2 rounded-full shadow-[0_0_8px_0_currentColor]" style={{ background: SUBJECT_COLORS[sk], color: SUBJECT_COLORS[sk] }} aria-hidden="true" />
                           {n.toLocaleString('en-IN')} {sk === 'mathematics' ? 'maths' : sk}
                         </span>
                       )
@@ -887,44 +895,44 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
                 )}
               </>
             ) : (
-              pyq.loading && <Skeleton className="mt-2 h-12 w-56" />
+              pyq.loading && <Skeleton className="nexus-shimmer mt-3 h-16 w-64 rounded-2xl" />
             )}
           </div>
           <div className="flex shrink-0 flex-col gap-2 sm:flex-row lg:flex-col">
-            <Button onClick={() => navigate('/pyq')} className="gap-2 transition-shadow hover:shadow-[0_0_24px_-6px_var(--primary)] active:scale-[0.98]">
+            <Button onClick={() => navigate('/pyq')} className="group h-11 gap-2 rounded-full bg-gradient-to-r from-primary to-chart-2 px-5 font-semibold text-white shadow-[0_14px_34px_-14px_var(--primary)] transition-all duration-200 hover:-translate-y-px hover:shadow-[0_18px_40px_-14px_var(--primary)] active:translate-y-0 active:scale-[0.98] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
               <Library className="h-4 w-4" /> Browse PYQ Library
             </Button>
             {latestYear && (
-              <Button variant="outline" onClick={() => navigate(`/pyq/${latestYear.year}`)} className="active:scale-[0.98]">
+              <Button variant="outline" onClick={() => navigate(`/pyq/${latestYear.year}`)} className="h-11 rounded-full border-border/80 bg-background/40 px-5 font-semibold backdrop-blur transition-all duration-200 hover:-translate-y-px hover:border-primary/45 hover:bg-primary/[0.07] hover:text-primary active:translate-y-0 active:scale-[0.98] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
                 Practice {latestYear.year} paper
               </Button>
             )}
           </div>
         </div>
-        <div className="relative mt-5 flex flex-wrap gap-2">
+        <div className="relative mt-6 flex flex-wrap gap-2 border-t border-border/50 pt-5">
           {(pyq.data?.years ?? []).slice(0, 8).map((y) => (
             <button
               key={y.year}
               type="button"
               onClick={() => navigate(`/pyq/${y.year}`)}
               className={cn(
-                'rounded-lg border px-2.5 py-1.5 font-mono text-xs transition-colors hover:border-primary/50 hover:bg-primary/[0.06]',
-                y.year === latestYear?.year ? 'border-primary/40 bg-primary/10 text-primary' : 'border-border text-muted-foreground'
+                'min-h-9 rounded-full border px-3.5 py-1.5 font-mono text-xs font-medium tabular-nums outline-none transition-all duration-200 hover:-translate-y-px hover:border-primary/50 hover:bg-primary/[0.08] hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring active:translate-y-0 active:scale-95 motion-reduce:transition-none motion-reduce:hover:translate-y-0',
+                y.year === latestYear?.year ? 'border-primary/45 bg-gradient-to-r from-primary/[0.16] to-chart-2/[0.08] font-bold text-primary shadow-[0_10px_26px_-14px_var(--primary)]' : 'border-border/70 bg-background/35 text-muted-foreground'
               )}
             >
               {y.year}
             </button>
           ))}
-          {pyq.loading && [0, 1, 2, 3, 4].map((i) => <Skeleton key={i} className="h-8 w-16" />)}
+          {pyq.loading && [0, 1, 2, 3, 4].map((i) => <Skeleton key={i} className="nexus-shimmer h-9 w-[4.5rem] rounded-full" />)}
         </div>
-        <p className="relative mt-4 flex items-start gap-1.5 text-xs text-muted-foreground">
+        <p className="relative mt-5 flex items-start gap-2 text-xs leading-relaxed text-muted-foreground">
           <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" />
           Every year listed has real imported questions — no fabricated counts, no placeholder years.
         </p>
       </motion.section>
 
       {/* ---------- feature strip ---------- */}
-      <motion.section variants={groupItem} aria-label="Explore the arena" className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <motion.section variants={groupItem} aria-label="Explore the arena" className="mb-2 mt-5 grid gap-3.5 sm:mt-6 sm:gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {[
           {
             icon: MessageSquare,
@@ -959,15 +967,15 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
             <button
               type="button"
               onClick={f.onClick}
-              className="group surface surface-hover flex h-full w-full flex-col rounded-2xl p-5 text-left active:scale-[0.98]"
+              className="group surface surface-hover relative flex h-full w-full flex-col overflow-hidden rounded-[1.5rem] p-5 text-left ring-1 ring-inset ring-foreground/[0.03] transition-all duration-300 before:pointer-events-none before:absolute before:inset-x-6 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-chart-2/55 before:to-transparent before:opacity-0 before:transition-opacity before:duration-300 hover:before:opacity-100 active:scale-[0.98] outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none sm:p-6"
             >
-              <div className="mb-3 inline-flex w-fit rounded-xl bg-primary/10 p-2.5">
-                <f.icon className="h-5 w-5 text-primary" />
+              <div className="mb-4 inline-flex w-fit rounded-2xl bg-gradient-to-br from-primary/[0.18] to-chart-2/[0.1] p-3 shadow-[inset_0_1px_0_rgb(255_255_255/0.1)] ring-1 ring-inset ring-primary/20 transition-all duration-300 group-hover:from-primary group-hover:via-primary group-hover:to-chart-2 group-hover:shadow-[0_12px_28px_-12px_var(--primary)] group-hover:ring-white/25 motion-reduce:transition-none">
+                <f.icon className="h-5 w-5 text-primary transition-all duration-300 group-hover:scale-110 group-hover:text-white motion-reduce:transition-none" />
               </div>
-              <div className="font-semibold">{f.title}</div>
-              <p className="mt-1 flex-1 text-xs leading-relaxed text-muted-foreground">{f.body}</p>
-              <span className="mt-3 flex items-center gap-1 text-xs font-medium text-primary">
-                {f.cta} <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+              <div className="font-display text-base font-semibold tracking-tight">{f.title}</div>
+              <p className="mt-1.5 flex-1 text-[13px] leading-relaxed text-muted-foreground">{f.body}</p>
+              <span className="mt-4 flex items-center gap-1 text-[13px] font-semibold text-primary">
+                {f.cta} <ArrowRight className="h-4 w-4 transition-transform duration-200 motion-safe:group-hover:translate-x-1" />
               </span>
             </button>
           </motion.div>

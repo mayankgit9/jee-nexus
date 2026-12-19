@@ -47,13 +47,13 @@ function FigureImage({ src, alt, caption }: { src: string; alt: string; caption?
   const [zoom, setZoom] = useState(false)
   return (
     <figure className="mt-3">
-      <button type="button" onClick={() => setZoom(!zoom)} className="block w-full text-left" aria-label="Toggle figure size">
+      <button type="button" onClick={() => setZoom(!zoom)} className="block w-full rounded-[1.5rem] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60" aria-label="Toggle figure size">
         <img
           src={src}
           alt={alt}
           loading="lazy"
           className={cn(
-            'rounded-lg border border-border bg-white object-contain transition-all',
+            'rounded-[1.5rem] border border-border/80 bg-white object-contain p-2 shadow-[var(--shadow-card)] ring-1 ring-inset ring-black/5 transition-all',
             zoom ? 'max-h-[80vh] w-auto' : 'max-h-72 w-auto max-w-full',
           )}
         />
@@ -228,9 +228,11 @@ export function PyqPracticeView({ yearParam, subjectParam, chapterParam, loggedI
     const acc = stats.checked ? Math.round((stats.correct / stats.checked) * 100) : 0
     return (
       <div className="mx-auto max-w-3xl">
-        <div className="mb-5 flex items-center gap-2.5">
-          <ListChecks className="h-6 w-6 text-primary" />
-          <h1 className="text-2xl font-bold tracking-tight">Session summary</h1>
+        <div className="mb-7">
+          <span className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/[0.08] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-primary backdrop-blur">
+            <ListChecks className="size-3.5" /> CBT practice
+          </span>
+          <h1 className="mt-4 font-display text-4xl font-bold tracking-tight sm:text-5xl">Session <span className="text-gradient-nexus">summary</span></h1>
         </div>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           {[
@@ -239,14 +241,14 @@ export function PyqPracticeView({ yearParam, subjectParam, chapterParam, loggedI
             { label: 'Attempted', value: `${stats.checked}/${stats.total}`, sub: `${stats.total - stats.checked} left unchecked` },
             { label: 'Time', value: `${Math.floor(stats.time / 60)}m ${stats.time % 60}s`, sub: `avg ${stats.checked ? Math.round(stats.time / stats.checked) : 0}s / Q` },
           ].map((s) => (
-            <div key={s.label} className="surface rounded-2xl p-4">
-              <p className="text-xs uppercase tracking-wider text-muted-foreground">{s.label}</p>
-              <p className="mt-1 font-mono text-xl font-bold">{s.value}</p>
-              <p className="mt-0.5 text-[11px] text-muted-foreground">{s.sub}</p>
+            <div key={s.label} className="surface surface-hover relative overflow-hidden rounded-[1.75rem] p-5 backdrop-blur-xl before:absolute before:inset-x-6 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-primary/55 before:to-transparent before:content-['']">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">{s.label}</p>
+              <p className="mt-2.5 font-display text-[1.9rem] font-bold leading-none tracking-tight tabular-nums">{s.value}</p>
+              <p className="mt-2 text-[11px] leading-relaxed text-muted-foreground">{s.sub}</p>
             </div>
           ))}
         </div>
-        <div className="mt-6 flex flex-wrap gap-3">
+        <div className="mt-7 flex flex-wrap gap-3 [&>*]:h-12 [&>*]:rounded-full [&>*]:px-6">
           <Button onClick={() => { setFinished(false); setIdx(0); qStartRef.current = Date.now() }} variant="secondary">
             <RotateCcw className="mr-2 h-4 w-4" /> Review solutions
           </Button>
@@ -275,44 +277,47 @@ export function PyqPracticeView({ yearParam, subjectParam, chapterParam, loggedI
     return (
       <div className="mx-auto max-w-6xl">
         {/* CBT-style exam header band */}
-        <div className="sticky top-0 z-20 -mx-4 mb-4 border-b border-border bg-background/95 px-4 py-2.5 backdrop-blur supports-[backdrop-filter]:bg-background/75 md:-mx-6 md:px-6">
+        <div className="sticky top-0 z-20 -mx-4 mb-6 border-b border-border/70 bg-background/80 px-4 py-3 shadow-[0_18px_40px_-28px] shadow-black/60 backdrop-blur-2xl supports-[backdrop-filter]:bg-background/70 md:-mx-6 md:px-6">
           <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-4 gap-y-2">
             <div className="flex min-w-0 items-center gap-2">
-              <MonitorPlay className="h-4 w-4 shrink-0 text-primary" />
-              <span className="truncate text-sm font-semibold">
+              <span aria-hidden className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[image:var(--nx-grad)] text-white shadow-[0_10px_24px_-10px] shadow-primary/70"><MonitorPlay className="h-4 w-4" /></span>
+              <span className="truncate font-display text-[15px] font-semibold tracking-tight">
                 JEE Main {current.sourceYear ?? year} · <span style={{ color: SUBJECT_COLORS[current.subject.key] }}>{current.subject.name}</span>
               </span>
               <Badge variant="outline" className="hidden shrink-0 sm:inline-flex">CBT Practice</Badge>
             </div>
             <div className="ml-auto flex items-center gap-4 text-sm">
-              <span className="font-mono"><Timer className="mr-1 inline h-3.5 w-3.5 align-[-2px]" />{Math.floor(elapsed / 60)}:{String(elapsed % 60).padStart(2, '0')}</span>
-              <span className="font-mono font-semibold text-primary">{stats.score >= 0 ? '+' : ''}{stats.score}</span>
-              <Button size="sm" variant="outline" onClick={() => setFinished(true)}>End session</Button>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-card/70 px-3 py-1.5 font-mono text-[13px] tabular-nums backdrop-blur"><Timer className="h-3.5 w-3.5 text-primary" />{Math.floor(elapsed / 60)}:{String(elapsed % 60).padStart(2, '0')}</span>
+              <span className="inline-flex items-center rounded-full border border-amber-500/40 bg-amber-500/[0.12] px-3 py-1.5 font-mono text-[13px] font-bold tabular-nums text-amber-700 dark:text-amber-200">{stats.score >= 0 ? '+' : ''}{stats.score}</span>
+              <Button size="sm" variant="outline" className="h-9 rounded-full px-4" onClick={() => setFinished(true)}>End session</Button>
             </div>
           </div>
         </div>
 
-        <div className="flex flex-col gap-6 lg:flex-row">
+        <div className="flex flex-col gap-5 lg:flex-row lg:gap-6">
           {/* main question panel */}
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
-              <span className="font-mono">Question {idx + 1} of {questions.length}</span>
+              <span className="rounded-full border border-border/70 bg-card/70 px-3 py-1 font-mono text-[11px] font-semibold tabular-nums backdrop-blur">Question {idx + 1} of {questions.length}</span>
               <SourceBadges q={current} />
             </div>
 
-            <div className="surface mt-3 rounded-2xl p-5 md:p-6">
-              <MathText text={current.text} />
+            <div aria-hidden className="mt-3 h-1.5 overflow-hidden rounded-full bg-muted/80">
+              <div className="h-full rounded-full bg-[image:var(--nx-grad)] transition-[width] duration-500 motion-reduce:transition-none" style={{ width: `${((idx + 1) / questions.length) * 100}%` }} />
+            </div>
+            <div className="surface relative mt-4 overflow-hidden rounded-[2rem] p-5 backdrop-blur-xl before:absolute before:inset-x-10 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-subj-physics/70 before:to-transparent before:content-[''] sm:p-7 md:p-8">
+              <div className="text-base leading-[1.85] sm:text-[1.05rem]"><MathText text={current.text} /></div>
               {current.images.map((img, i) => (
                 <FigureImage key={i} src={img.url} alt={img.altText} caption={img.caption ?? undefined} />
               ))}
 
               {/* options / input */}
               {isMcq ? (
-                <div className="mt-5 space-y-2.5">
+                <div className="mt-7 space-y-3">
                   {current.options.map((opt) => {
                     const active = currentAnswer.selected.includes(opt.idx)
-                    const isRight = checked && (currentAnswer.result?.correctOptions ?? []).includes(opt.idx)
-                    const isWrongPick = checked && active && !isRight
+                    const isRight = checked && (currentAnswer.result?.correctOptions ? currentAnswer.result.correctOptions.includes(opt.idx) : !!(correct && active))
+                    const isWrongPick = checked && active && !isRight && correct === false
                     return (
                       <button
                         key={opt.idx}
@@ -323,30 +328,30 @@ export function PyqPracticeView({ yearParam, subjectParam, chapterParam, loggedI
                           else setAnswer({ selected: active ? currentAnswer.selected.filter((x) => x !== opt.idx) : [...currentAnswer.selected, opt.idx] })
                         }}
                         className={cn(
-                          'flex w-full items-start gap-3 rounded-xl border p-3.5 text-left transition-colors',
-                          active ? 'border-primary bg-primary/[0.07]' : 'border-border hover:border-primary/40',
-                          isRight && 'border-emerald-500 bg-emerald-500/[0.08]',
-                          isWrongPick && 'border-rose-500 bg-rose-500/[0.08]',
+                          'group flex w-full items-start gap-3.5 rounded-[1.35rem] border border-border/80 bg-background/45 p-4 text-left shadow-sm backdrop-blur transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 disabled:cursor-default',
+                          active ? 'border-primary/70 bg-gradient-to-r from-primary/[0.14] to-subj-physics/[0.09] shadow-[0_16px_36px_-20px] shadow-primary/80' : 'motion-safe:hover:-translate-y-px hover:border-primary/50 hover:bg-primary/[0.05] hover:shadow-[var(--shadow-card)]',
+                          isRight && 'border-emerald-500/60 bg-emerald-500/[0.09] shadow-[0_14px_34px_-20px] shadow-emerald-500/70',
+                          isWrongPick && 'border-rose-500/60 bg-rose-500/[0.09] shadow-[0_14px_34px_-20px] shadow-rose-500/70',
                         )}
                       >
                         <span className={cn(
-                          'flex h-6 w-6 shrink-0 items-center justify-center rounded-full border font-mono text-xs font-bold',
-                          active ? 'border-primary bg-primary text-primary-foreground' : 'border-border text-muted-foreground',
+                          'flex size-8 shrink-0 items-center justify-center rounded-full border font-display text-[13px] font-bold transition-colors',
+                          active ? 'border-transparent bg-[image:var(--nx-grad)] text-white shadow-[0_8px_18px_-8px] shadow-primary/80' : 'border-border bg-background/70 text-muted-foreground group-hover:border-primary/40 group-hover:text-primary',
                           isRight && 'border-emerald-600 bg-emerald-600 text-white',
                           isWrongPick && 'border-rose-600 bg-rose-600 text-white',
                         )}>
                           {OPTION_LABELS[opt.idx] ?? String(opt.idx + 1)}
                         </span>
-                        <span className="min-w-0 flex-1 text-sm leading-relaxed"><MathText option text={opt.text} /></span>
+                        <span className="min-w-0 flex-1 pt-1 text-[15px] leading-relaxed"><MathText option text={opt.text} /></span>
                       </button>
                     )
                   })}
                 </div>
               ) : (
                 <div className="mt-5">
-                  <label className="text-xs font-medium text-muted-foreground">Your answer (numeric)</label>
+                  <label className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">Your answer (numeric)</label>
                   <Input
-                    className="mt-1.5 max-w-xs font-mono"
+                    className="mt-2.5 h-12 max-w-xs rounded-2xl border-border/80 bg-background/60 px-4 font-mono text-lg tabular-nums backdrop-blur"
                     placeholder="e.g. 12.50"
                     inputMode="decimal"
                     disabled={checked}
@@ -362,9 +367,9 @@ export function PyqPracticeView({ yearParam, subjectParam, chapterParam, loggedI
                 <motion.div
                   initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}
                   className={cn(
-                    'mt-5 flex items-center gap-2.5 rounded-xl border p-3.5 text-sm font-medium',
-                    correct ? 'border-emerald-500/40 bg-emerald-500/[0.08] text-emerald-700 dark:text-emerald-300'
-                      : 'border-rose-500/40 bg-rose-500/[0.08] text-rose-700 dark:text-rose-300',
+                    'mt-6 flex flex-wrap items-center gap-2.5 rounded-[1.35rem] border px-5 py-4 font-display text-base font-semibold backdrop-blur',
+                    correct ? 'border-emerald-500/50 bg-gradient-to-r from-emerald-500/[0.14] to-emerald-400/[0.05] text-emerald-700 shadow-[0_18px_40px_-24px] shadow-emerald-500/80 dark:text-emerald-200'
+                      : 'border-rose-500/50 bg-gradient-to-r from-rose-500/[0.14] to-rose-400/[0.05] text-rose-700 shadow-[0_18px_40px_-24px] shadow-rose-500/80 dark:text-rose-200',
                   )}
                 >
                   {correct ? <CheckCircle2 className="h-5 w-5" /> : <XCircle className="h-5 w-5" />}
@@ -382,16 +387,16 @@ export function PyqPracticeView({ yearParam, subjectParam, chapterParam, loggedI
             </div>
 
             {/* nav row */}
-            <div className="mt-4 flex flex-wrap items-center gap-2.5">
+            <div className="mt-5 flex flex-wrap items-center gap-2.5 [&>button]:h-12 [&>button]:rounded-full [&>button]:px-6">
               <Button variant="outline" size="sm" disabled={idx === 0} onClick={() => goto(idx - 1)}>
                 <ChevronLeft className="h-4 w-4" /> Previous
               </Button>
               {!checked ? (
-                <Button onClick={check} disabled={checking} className="gap-1.5">
+                <Button onClick={check} disabled={checking} className="min-w-[180px] gap-1.5 text-[15px] bg-[image:var(--nx-grad)] text-white shadow-[0_12px_30px_-12px] shadow-primary/60 hover:brightness-110">
                   {checking ? 'Checking…' : <>Check answer <ChevronRight className="h-4 w-4" /></>}
                 </Button>
               ) : (
-                <Button onClick={next} className="gap-1.5">
+                <Button onClick={next} className="min-w-[180px] gap-1.5 text-[15px] bg-[image:var(--nx-grad)] text-white shadow-[0_12px_30px_-12px] shadow-primary/60 hover:brightness-110">
                   {idx >= questions.length - 1 ? 'Finish session' : 'Next question'} <ArrowRight className="h-4 w-4" />
                 </Button>
               )}
@@ -402,11 +407,12 @@ export function PyqPracticeView({ yearParam, subjectParam, chapterParam, loggedI
             </div>
 
             {/* solution after check */}
+            {checked && !currentAnswer.result?.solution && (
+              <p className="mt-5 rounded-[1.75rem] border border-dashed border-border bg-card/60 p-6 text-sm leading-relaxed text-muted-foreground backdrop-blur-xl">Worked solution not available for this question yet.</p>
+            )}
             {checked && currentAnswer.result?.solution && (
-              <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="surface mt-4 rounded-2xl p-5 md:p-6">
-                <h3 className="mb-3 flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-muted-foreground">
-                  Detailed solution
-                </h3>
+              <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
+                <h3 className="sr-only">Detailed solution</h3>
                 <SolutionView
                   solution={currentAnswer.result.solution}
                   result={currentAnswer.result}
@@ -420,9 +426,9 @@ export function PyqPracticeView({ yearParam, subjectParam, chapterParam, loggedI
 
           {/* palette */}
           <aside className="lg:w-56 lg:shrink-0">
-            <div className="surface rounded-2xl p-4 lg:sticky lg:top-20">
-              <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Question palette</p>
-              <div className="grid grid-cols-8 gap-1.5 sm:grid-cols-10 lg:grid-cols-5">
+            <div className="surface rounded-[1.75rem] p-5 backdrop-blur-xl lg:sticky lg:top-24">
+              <p className="mb-3.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">Question palette</p>
+              <div className="grid grid-cols-8 gap-2 sm:grid-cols-10 lg:grid-cols-5">
                 {questions.map((q, i) => {
                   const st = paletteState(q, i)
                   return (
@@ -431,13 +437,13 @@ export function PyqPracticeView({ yearParam, subjectParam, chapterParam, loggedI
                       type="button"
                       onClick={() => goto(i)}
                       className={cn(
-                        'flex h-8 items-center justify-center rounded-md border font-mono text-xs transition-colors',
+                        'flex h-10 items-center justify-center rounded-xl border font-mono text-xs tabular-nums transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 motion-safe:hover:-translate-y-px',
                         st === 'untouched' && 'border-border bg-transparent text-muted-foreground hover:border-primary/50',
                         st === 'seen' && 'border-border bg-muted text-foreground',
                         st === 'answered' && 'border-primary/60 bg-primary/15 font-semibold text-primary',
                         st === 'correct' && 'border-emerald-600/60 bg-emerald-500/20 font-semibold text-emerald-700 dark:text-emerald-300',
                         st === 'wrong' && 'border-rose-600/60 bg-rose-500/20 font-semibold text-rose-700 dark:text-rose-300',
-                        st === 'current' && 'ring-2 ring-primary ring-offset-2 ring-offset-background',
+                        st === 'current' && 'border-primary/70 bg-gradient-to-br from-primary/25 to-subj-physics/15 font-bold text-primary ring-2 ring-primary/60 ring-offset-2 ring-offset-background',
                       )}
                       aria-label={`Question ${i + 1}`}
                     >
@@ -446,7 +452,7 @@ export function PyqPracticeView({ yearParam, subjectParam, chapterParam, loggedI
                   )
                 })}
               </div>
-              <div className="mt-3 space-y-1.5 text-[11px] text-muted-foreground">
+              <div className="mt-4 space-y-2 border-t border-border/60 pt-3.5 text-[11px] text-muted-foreground [&_span]:rounded-full">
                 <p className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-sm bg-primary/25 ring-1 ring-primary/50" /> answered — not checked yet</p>
                 <p className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-sm bg-emerald-500/30 ring-1 ring-emerald-600/50" /> correct (+4)</p>
                 <p className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-sm bg-rose-500/30 ring-1 ring-rose-600/50" /> wrong (−1)</p>
@@ -464,14 +470,22 @@ export function PyqPracticeView({ yearParam, subjectParam, chapterParam, loggedI
   if (year == null) {
     return (
       <div className="mx-auto max-w-4xl">
-        <div className="mb-6">
-          <h1 className="flex items-center gap-2.5 text-2xl font-bold tracking-tight">
-            <MonitorPlay className="h-6 w-6 text-primary" /> PYQ Practice — CBT mode
-          </h1>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Real exam questions in an NTA-style computer-based practice runner: pick a year and subject, answer one question at a time, and get instant feedback with a full detailed solution after every check.
-          </p>
+        <div className="relative overflow-hidden rounded-[2rem] border border-border/70 bg-gradient-to-br from-primary/[0.12] via-card/80 to-subj-physics/[0.08] p-6 shadow-[var(--shadow-pop)] backdrop-blur-xl sm:p-8">
+          <div aria-hidden className="pointer-events-none absolute -right-16 -top-20 size-56 rounded-full bg-subj-physics/15 blur-3xl" />
+          <div aria-hidden className="pointer-events-none absolute -bottom-24 left-1/3 size-48 rounded-full bg-amber-400/10 blur-3xl" />
+          <div className="relative">
+            <span className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-background/50 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-primary backdrop-blur">
+              <MonitorPlay className="size-3.5" /> CBT mode · instant feedback
+            </span>
+            <h1 className="mt-4 font-display text-4xl font-bold tracking-tight sm:text-5xl">
+              PYQ <span className="text-gradient-nexus">Practice</span>
+            </h1>
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-[15px]">
+              Real exam questions in an NTA-style computer-based practice runner: pick a year and subject, answer one question at a time, and get instant feedback with a full detailed solution after every check.
+            </p>
+          </div>
         </div>
+        <div className="h-6" aria-hidden />
         {yearsData.loading && <div className="grid gap-4 sm:grid-cols-2"><Skeleton className="h-24" /><Skeleton className="h-24" /><Skeleton className="h-24" /><Skeleton className="h-24" /></div>}
         {yearsData.error && <p className="text-sm text-rose-700 dark:text-rose-300">{yearsData.error}</p>}
         {yearsData.data && (
@@ -486,22 +500,22 @@ export function PyqPracticeView({ yearParam, subjectParam, chapterParam, loggedI
                     disabled={total === 0}
                     onClick={() => navigate(`/pyq-practice/${y}`)}
                     className={cn(
-                      'w-full rounded-2xl p-5 text-left transition-colors',
-                      total > 0 ? 'surface surface-hover' : 'border border-dashed border-border/60 opacity-70',
+                      'group relative w-full overflow-hidden rounded-[1.75rem] p-6 text-left backdrop-blur-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60',
+                      total > 0 ? 'surface surface-hover' : 'border border-dashed border-border/60 bg-card/40 opacity-70',
                     )}
                   >
                     <div className="flex items-center justify-between">
-                      <Library className="h-5 w-5 text-primary" />
-                      {total > 0 && <ChevronRight className="h-4 w-4 text-muted-foreground" />}
+                      <span aria-hidden className="flex size-10 items-center justify-center rounded-2xl bg-gradient-to-br from-primary/25 to-subj-physics/15 text-primary ring-1 ring-inset ring-primary/30"><Library className="h-5 w-5" /></span>
+                      {total > 0 && <span aria-hidden className="flex size-8 items-center justify-center rounded-full border border-border/70 bg-background/60 text-muted-foreground transition group-hover:border-primary/40 group-hover:text-primary"><ChevronRight className="h-4 w-4" /></span>}
                     </div>
-                    <div className="mt-3 font-mono text-xl font-bold">{y}</div>
-                    <div className="mt-0.5 text-xs text-muted-foreground">
+                    <div className="mt-5 font-display text-4xl font-bold tracking-tight tabular-nums">{y}</div>
+                    <div className="mt-1 text-xs font-medium text-muted-foreground">
                       {total > 0 ? `${total.toLocaleString('en-IN')} questions` : 'coming soon'}
                     </div>
                     {d && (
-                      <div className="mt-3 flex flex-wrap gap-1.5">
+                      <div className="mt-4 flex flex-wrap gap-1.5">
                         {Object.entries(d.subjects).map(([k, v]) => (
-                          <span key={k} className="rounded-md px-1.5 py-0.5 text-[11px] font-medium"
+                          <span key={k} className="rounded-full px-2.5 py-1 text-[11px] font-semibold tabular-nums ring-1 ring-inset ring-current/20"
                             style={{ color: SUBJECT_COLORS[k], background: `color-mix(in oklab, ${SUBJECT_COLORS[k]} 12%, transparent)` }}>
                             {k[0].toUpperCase()} {v.toLocaleString('en-IN')}
                           </span>
@@ -521,11 +535,11 @@ export function PyqPracticeView({ yearParam, subjectParam, chapterParam, loggedI
   // subject + chapter selection
   return (
     <div className="mx-auto max-w-4xl">
-      <Button variant="ghost" size="sm" onClick={() => navigate('/pyq-practice')} className="mb-4">
+      <Button variant="ghost" size="sm" onClick={() => navigate('/pyq-practice')} className="mb-5 rounded-full border border-border/70 bg-card/70 px-4 backdrop-blur hover:bg-primary/[0.08] hover:text-primary">
         <ArrowLeft className="mr-2 h-4 w-4" /> All years
       </Button>
-      <h1 className="text-2xl font-bold tracking-tight">JEE Main {year}</h1>
-      <p className="mt-1 text-sm text-muted-foreground">Pick a subject, optionally filter chapters, and start your CBT practice session.</p>
+      <h1 className="font-display text-4xl font-bold tracking-tight sm:text-5xl">JEE Main <span className="text-gradient-nexus">{year}</span></h1>
+      <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-[15px]">Pick a subject, optionally filter chapters, and start your CBT practice session.</p>
 
       {breakdown.loading && <div className="mt-6 space-y-3"><Skeleton className="h-20" /><Skeleton className="h-20" /></div>}
       {breakdown.data && !subject && (
@@ -539,12 +553,13 @@ export function PyqPracticeView({ yearParam, subjectParam, chapterParam, loggedI
                 disabled={totalQ === 0}
                 onClick={() => { setSubject(s.key); setChapters([]) }}
                 className={cn(
-                  'surface surface-hover rounded-2xl p-5 text-left',
+                  'surface surface-hover group relative overflow-hidden rounded-[1.75rem] p-6 text-left backdrop-blur-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60',
                   totalQ === 0 && 'pointer-events-none border-dashed opacity-60',
                 )}
               >
-                <div className="text-lg font-bold" style={{ color: SUBJECT_COLORS[s.key] }}>{s.name}</div>
-                <div className="mt-1 text-xs text-muted-foreground">{totalQ.toLocaleString('en-IN')} questions · {s.chapters.filter((c) => c.questionCount > 0).length} chapters</div>
+                <div aria-hidden className="absolute inset-x-6 top-0 h-px opacity-70" style={{ background: `linear-gradient(90deg, transparent, ${SUBJECT_COLORS[s.key]}, transparent)` }} />
+                <div className="font-display text-2xl font-bold tracking-tight" style={{ color: SUBJECT_COLORS[s.key] }}>{s.name}</div>
+                <div className="mt-2 text-xs font-medium tabular-nums text-muted-foreground">{totalQ.toLocaleString('en-IN')} questions · {s.chapters.filter((c) => c.questionCount > 0).length} chapters</div>
               </button>
             )
           })}
@@ -554,20 +569,20 @@ export function PyqPracticeView({ yearParam, subjectParam, chapterParam, loggedI
       {subject && (
         <div className="mt-6">
           <div className="flex items-center gap-2.5">
-            <h2 className="text-lg font-semibold" style={{ color: SUBJECT_COLORS[subject] }}>
+            <h2 className="font-display text-2xl font-bold tracking-tight" style={{ color: SUBJECT_COLORS[subject] }}>
               {breakdown.data?.subjects.find((s) => s.key === subject)?.name ?? subject}
             </h2>
             {chapters.length > 0 && (
               <Badge variant="secondary">{chapters.length} chapter{chapters.length > 1 ? 's' : ''} selected</Badge>
             )}
-            <Button variant="ghost" size="sm" className="ml-auto" onClick={() => { setSubject(null); setChapters([]) }}>
+            <Button variant="ghost" size="sm" className="ml-auto rounded-full border border-border/70 bg-card/70 px-4 backdrop-blur" onClick={() => { setSubject(null); setChapters([]) }}>
               <Flag className="mr-1.5 h-3.5 w-3.5" /> change subject
             </Button>
           </div>
 
-          <div className="surface mt-4 rounded-2xl p-5">
-            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Chapters (optional — leave empty for all)</p>
-            <div className="mt-3 flex flex-wrap gap-1.5">
+          <div className="surface mt-5 rounded-[2rem] p-5 backdrop-blur-xl sm:p-7">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">Chapters (optional — leave empty for all)</p>
+            <div className="mt-4 flex flex-wrap gap-1.5">
               {(breakdown.data?.subjects.find((s) => s.key === subject)?.chapters ?? [])
                 .filter((c) => c.questionCount > 0)
                 .map((c) => {
@@ -578,8 +593,8 @@ export function PyqPracticeView({ yearParam, subjectParam, chapterParam, loggedI
                       type="button"
                       onClick={() => setChapters(active ? chapters.filter((k) => k !== c.key) : [...chapters, c.key])}
                       className={cn(
-                        'rounded-lg border px-2.5 py-1 text-xs transition-colors',
-                        active ? 'border-primary bg-primary/10 font-medium text-primary' : 'border-border text-muted-foreground hover:border-primary/40',
+                        'min-h-10 rounded-full border px-3.5 py-2 text-xs backdrop-blur transition-all duration-200 motion-safe:hover:-translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60',
+                        active ? 'border-primary/60 bg-gradient-to-r from-primary/20 to-subj-physics/15 font-semibold text-primary shadow-[0_10px_26px_-14px] shadow-primary/70 dark:text-cyan-100' : 'border-border/80 bg-background/50 text-muted-foreground hover:border-primary/45 hover:text-foreground',
                       )}
                     >
                       {c.name} <span className="opacity-60">({c.questionCount})</span>
@@ -588,7 +603,7 @@ export function PyqPracticeView({ yearParam, subjectParam, chapterParam, loggedI
                 })}
             </div>
 
-            <p className="mt-5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Session size</p>
+            <p className="mt-7 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">Session size</p>
             <div className="mt-2 flex flex-wrap gap-2">
               {SESSION_SIZES.map((n) => (
                 <button
@@ -596,8 +611,8 @@ export function PyqPracticeView({ yearParam, subjectParam, chapterParam, loggedI
                   type="button"
                   onClick={() => setSize(n)}
                   className={cn(
-                    'h-9 w-14 rounded-lg border font-mono text-sm transition-colors',
-                    size === n ? 'border-primary bg-primary/10 font-bold text-primary' : 'border-border text-muted-foreground hover:border-primary/40',
+                    'h-12 w-16 rounded-2xl border font-display text-base tabular-nums backdrop-blur transition-all duration-200 motion-safe:hover:-translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60',
+                    size === n ? 'border-transparent bg-[image:var(--nx-grad)] font-bold text-white shadow-[0_14px_30px_-14px] shadow-primary/80' : 'border-border/80 bg-background/50 text-muted-foreground hover:border-primary/45 hover:text-foreground',
                   )}
                 >
                   {n}
@@ -605,7 +620,7 @@ export function PyqPracticeView({ yearParam, subjectParam, chapterParam, loggedI
               ))}
             </div>
 
-            <Button className="mt-6 w-full gap-1.5 sm:w-auto" onClick={() => startSession()}>
+            <Button className="mt-8 h-13 w-full gap-2 rounded-full px-8 text-base sm:w-auto bg-[image:var(--nx-grad)] text-white shadow-[0_12px_30px_-12px] shadow-primary/60 hover:brightness-110" onClick={() => startSession()}>
               <MonitorPlay className="h-4 w-4" /> Start CBT practice
             </Button>
             <p className="mt-2 text-xs text-muted-foreground">

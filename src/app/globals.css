@@ -115,39 +115,39 @@
   --font-geist-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
   --font-geist-mono: "Geist Mono", ui-monospace, monospace;
   --font-display: "Space Grotesk", "Geist", ui-sans-serif, sans-serif;
-  --radius: 0.8rem;
+  --radius: 1.05rem;
   /* light theme tokens */
-  --background: oklch(0.976 0.006 95);
-  --foreground: oklch(0.24 0.019 250);
+  --background: oklch(0.972 0.008 265);
+  --foreground: oklch(0.21 0.03 265);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.24 0.019 250);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.24 0.019 250);
-  --primary: oklch(0.56 0.128 173);
+  --primary: oklch(0.52 0.19 272);
   --primary-foreground: oklch(0.99 0.005 170);
   --secondary: oklch(0.955 0.008 110);
   --secondary-foreground: oklch(0.3 0.019 250);
   --muted: oklch(0.952 0.008 110);
   --muted-foreground: oklch(0.5 0.02 250);
-  --accent: oklch(0.945 0.028 173);
-  --accent-foreground: oklch(0.34 0.07 173);
+  --accent: oklch(0.94 0.03 272);
+  --accent-foreground: oklch(0.36 0.12 272);
   --destructive: oklch(0.555 0.21 27);
   --border: oklch(0.9 0.01 110);
   --input: oklch(0.88 0.012 110);
-  --ring: oklch(0.56 0.128 173);
-  --chart-1: oklch(0.56 0.128 173);
+  --ring: oklch(0.55 0.18 272);
+  --chart-1: oklch(0.55 0.19 272);
   --chart-2: oklch(0.62 0.13 75);
   --chart-3: oklch(0.55 0.16 305);
   --chart-4: oklch(0.58 0.12 230);
   --chart-5: oklch(0.62 0.18 30);
   --sidebar: oklch(0.992 0.004 110);
   --sidebar-foreground: oklch(0.28 0.019 250);
-  --sidebar-primary: oklch(0.56 0.128 173);
+  --sidebar-primary: oklch(0.52 0.19 272);
   --sidebar-primary-foreground: oklch(0.99 0.005 170);
-  --sidebar-accent: oklch(0.945 0.02 173);
-  --sidebar-accent-foreground: oklch(0.32 0.06 173);
+  --sidebar-accent: oklch(0.94 0.025 272);
+  --sidebar-accent-foreground: oklch(0.36 0.12 272);
   --sidebar-border: oklch(0.905 0.01 110);
-  --sidebar-ring: oklch(0.56 0.128 173);
+  --sidebar-ring: oklch(0.55 0.18 272);
   --subj-physics: oklch(0.55 0.12 235);
   --subj-chemistry: oklch(0.53 0.16 305);
   --subj-mathematics: oklch(0.6 0.13 70);
@@ -157,44 +157,44 @@
 }
 
 .dark {
-  /* dark theme tokens — 8.0 "Neo-Akatsuki Dojo": deep violet-space canvas,
-     violet primary #6D4AFF, cyan data glow, amber streak/math accents */
-  --background: oklch(0.152 0.021 288.2);
-  --foreground: oklch(0.965 0.011 297.6);
-  --card: oklch(0.184 0.03 289.2);
-  --card-foreground: oklch(0.965 0.011 297.6);
-  --popover: oklch(0.19 0.03 289.2);
-  --popover-foreground: oklch(0.965 0.011 297.6);
-  --primary: oklch(0.606 0.219 283.7);
-  --primary-foreground: oklch(0.99 0.005 283.7);
-  --secondary: oklch(0.225 0.046 285.9);
-  --secondary-foreground: oklch(0.965 0.011 297.6);
-  --muted: oklch(0.24 0.04 288);
-  --muted-foreground: oklch(0.766 0.028 292.6);
-  --accent: oklch(0.28 0.06 285.9);
-  --accent-foreground: oklch(0.9 0.05 283.7);
-  --destructive: oklch(0.64 0.2 25);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 14%);
-  --ring: oklch(0.606 0.219 283.7);
-  --chart-1: oklch(0.606 0.219 283.7);
-  --chart-2: oklch(0.844 0.146 209.3);
-  --chart-3: oklch(0.784 0.159 73);
-  --chart-4: oklch(0.627 0.233 303.9);
+  /* JEE NEXUS 9.0 "Midnight Atelier": graphite canvas, indigo→cyan
+     energy, warm amber counterpoint. Layered glass, hairline borders. */
+  --background: oklch(0.135 0.018 265);
+  --foreground: oklch(0.96 0.012 260);
+  --card: oklch(0.175 0.022 265);
+  --card-foreground: oklch(0.96 0.012 260);
+  --popover: oklch(0.19 0.024 265);
+  --popover-foreground: oklch(0.96 0.012 260);
+  --primary: oklch(0.68 0.17 272);
+  --primary-foreground: oklch(0.99 0.005 260);
+  --secondary: oklch(0.22 0.03 265);
+  --secondary-foreground: oklch(0.96 0.012 260);
+  --muted: oklch(0.21 0.026 265);
+  --muted-foreground: oklch(0.74 0.028 260);
+  --accent: oklch(0.26 0.05 272);
+  --accent-foreground: oklch(0.9 0.04 272);
+  --destructive: oklch(0.66 0.2 25);
+  --border: oklch(1 0 0 / 9%);
+  --input: oklch(1 0 0 / 13%);
+  --ring: oklch(0.72 0.15 250);
+  --chart-1: oklch(0.7 0.17 272);
+  --chart-2: oklch(0.82 0.13 205);
+  --chart-3: oklch(0.8 0.15 75);
+  --chart-4: oklch(0.72 0.17 320);
   --chart-5: oklch(0.72 0.16 30);
-  --sidebar: oklch(0.17 0.025 288.2);
-  --sidebar-foreground: oklch(0.965 0.011 297.6);
-  --sidebar-primary: oklch(0.606 0.219 283.7);
-  --sidebar-primary-foreground: oklch(0.99 0.005 283.7);
-  --sidebar-accent: oklch(0.24 0.04 288);
-  --sidebar-accent-foreground: oklch(0.9 0.05 283.7);
-  --sidebar-border: oklch(1 0 0 / 9%);
-  --sidebar-ring: oklch(0.606 0.219 283.7);
-  --subj-physics: oklch(0.844 0.146 209.3);
-  --subj-chemistry: oklch(0.627 0.233 303.9);
-  --subj-mathematics: oklch(0.784 0.159 73);
-  --shadow-card: 0 1px 2px oklch(0 0 0 / 24%), 0 6px 20px -8px oklch(0 0 0 / 34%);
-  --shadow-pop: 0 6px 16px -6px oklch(0 0 0 / 38%), 0 20px 50px -18px oklch(0 0 0 / 5%);
+  --sidebar: oklch(0.15 0.02 265);
+  --sidebar-foreground: oklch(0.96 0.012 260);
+  --sidebar-primary: oklch(0.68 0.17 272);
+  --sidebar-primary-foreground: oklch(0.99 0.005 260);
+  --sidebar-accent: oklch(0.23 0.045 272);
+  --sidebar-accent-foreground: oklch(0.9 0.04 272);
+  --sidebar-border: oklch(1 0 0 / 8%);
+  --sidebar-ring: oklch(0.72 0.15 250);
+  --subj-physics: oklch(0.82 0.13 205);
+  --subj-chemistry: oklch(0.74 0.17 320);
+  --subj-mathematics: oklch(0.82 0.15 75);
+  --shadow-card: inset 0 1px 0 oklch(1 0 0 / 5%), 0 1px 2px oklch(0 0 0 / 30%), 0 12px 32px -16px oklch(0 0 0 / 55%);
+  --shadow-pop: inset 0 1px 0 oklch(1 0 0 / 7%), 0 8px 24px -8px oklch(0 0 0 / 55%), 0 28px 64px -24px oklch(0 0 0 / 70%);
 }
 
 @layer base {
@@ -624,4 +624,113 @@ body::before {
   .streak-flame[data-active="true"], .levelup-ring {
     animation: none !important;
   }
+}
+
+/* =====================================================================
+   JEE NEXUS 9.0 — "Midnight Atelier" design layer (2026-12-19)
+   Extremely aesthetic overhaul: layered glass, gradient energy,
+   refined type rhythm, pill controls, tactile micro-interactions.
+   Applied through tokens + primitives so every view inherits it.
+   ===================================================================== */
+:root{
+  --nx-grad: linear-gradient(120deg, oklch(0.58 0.2 272), oklch(0.68 0.16 235) 55%, oklch(0.78 0.13 200));
+  --nx-grad-warm: linear-gradient(120deg, oklch(0.78 0.15 75), oklch(0.72 0.17 45));
+  --nx-ease: cubic-bezier(.22,.9,.24,1);
+}
+.dark{ --nx-grad: linear-gradient(120deg, oklch(0.66 0.19 272), oklch(0.72 0.15 240) 55%, oklch(0.82 0.12 200)); }
+body{ letter-spacing:-0.011em; text-rendering:optimizeLegibility; -webkit-font-smoothing:antialiased; }
+h1{ letter-spacing:-0.032em; line-height:1.04; }
+h2{ letter-spacing:-0.024em; line-height:1.12; }
+h3{ letter-spacing:-0.018em; }
+::selection{ background:color-mix(in oklab,var(--primary) 38%,transparent); color:var(--foreground); }
+
+/* ambient canvas: fine grain grid + aurora, quieter & richer */
+body::before{
+  background:
+    radial-gradient(52rem 34rem at 8% -8%, color-mix(in oklab,var(--primary) 11%,transparent), transparent 62%),
+    radial-gradient(44rem 30rem at 96% 4%, color-mix(in oklab,var(--subj-physics) 8%,transparent), transparent 62%),
+    radial-gradient(50rem 36rem at 55% 116%, color-mix(in oklab,var(--subj-mathematics) 6%,transparent), transparent 64%);
+}
+.dark body::before{
+  background:
+    radial-gradient(52rem 34rem at 8% -8%, color-mix(in oklab,var(--primary) 15%,transparent), transparent 62%),
+    radial-gradient(44rem 30rem at 96% 4%, color-mix(in oklab,var(--subj-physics) 10%,transparent), transparent 62%),
+    radial-gradient(50rem 36rem at 55% 116%, color-mix(in oklab,var(--subj-mathematics) 7%,transparent), transparent 64%);
+}
+.nexus-grid-bg{ background-size:38px 38px; mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,black 30%,transparent 78%); }
+
+/* gradient text & primary surfaces */
+.text-gradient-nexus{ background:linear-gradient(115deg,var(--foreground) 5%,color-mix(in oklab,var(--primary) 85%,white) 52%,var(--subj-physics) 88%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.glow-primary{ box-shadow:0 10px 32px -10px color-mix(in oklab,var(--primary) 75%,transparent), inset 0 1px 0 oklch(1 0 0/25%); }
+.surface{ background:linear-gradient(165deg,color-mix(in oklab,var(--card) 92%,white 3%),var(--card) 55%); border:1px solid var(--border); border-radius:calc(var(--radius) + 6px); box-shadow:var(--shadow-card); }
+.dark .surface{ background:linear-gradient(165deg,oklch(1 0 0/4.5%),transparent 42%),var(--card); }
+.surface-hover{ transition:transform .35s var(--nx-ease),border-color .25s,box-shadow .35s var(--nx-ease); }
+.surface-hover:hover{ transform:translateY(-3px); border-color:color-mix(in oklab,var(--primary) 42%,var(--border)); box-shadow:var(--shadow-pop),0 18px 44px -22px color-mix(in oklab,var(--primary) 55%,transparent); }
+.surface-hover:active{ transform:translateY(-1px) scale(.995); }
+
+/* primitives via data-slot: cards, buttons, badges, inputs, dialogs */
+[data-slot="card"]{ border-radius:calc(var(--radius) + 6px); box-shadow:var(--shadow-card); background:linear-gradient(165deg,oklch(1 0 0/3.5%),transparent 45%),var(--card); }
+[data-slot="button"]{ border-radius:9999px; font-weight:600; letter-spacing:-0.01em; transition:transform .22s var(--nx-ease),box-shadow .25s,background-color .2s,border-color .2s,color .2s,opacity .2s; }
+[data-slot="button"]:active{ transform:scale(.97); }
+[data-slot="button"].bg-primary,button.bg-primary{ background-image:var(--nx-grad); box-shadow:0 10px 28px -12px color-mix(in oklab,var(--primary) 80%,transparent),inset 0 1px 0 oklch(1 0 0/28%); }
+[data-slot="button"].bg-primary:hover,button.bg-primary:hover{ filter:brightness(1.07); box-shadow:0 14px 36px -12px color-mix(in oklab,var(--primary) 85%,transparent),inset 0 1px 0 oklch(1 0 0/30%); }
+[data-slot="badge"]{ border-radius:9999px; font-weight:600; letter-spacing:.01em; padding:.16rem .55rem; }
+[data-slot="input"],[data-slot="textarea"],input[type="text"],input[type="email"],input[type="password"],input[type="number"],input[type="search"],textarea,select{
+  border-radius:14px; transition:border-color .2s,box-shadow .25s,background-color .2s;
+}
+[data-slot="input"]:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{
+  border-color:color-mix(in oklab,var(--primary) 65%,transparent);
+  box-shadow:0 0 0 4px color-mix(in oklab,var(--primary) 18%,transparent);
+  outline:none;
+}
+[data-slot="dialog-content"],[data-slot="alert-dialog-content"],[data-slot="popover-content"],[data-slot="dropdown-menu-content"],[data-slot="select-content"]{
+  border-radius:calc(var(--radius) + 8px); box-shadow:var(--shadow-pop); backdrop-filter:blur(18px) saturate(1.3);
+}
+[data-slot="tabs-list"]{ border-radius:9999px; padding:4px; background:color-mix(in oklab,var(--muted) 82%,transparent); border:1px solid var(--border); }
+[data-slot="tabs-trigger"]{ border-radius:9999px; font-weight:600; transition:all .25s var(--nx-ease); }
+[data-slot="tabs-trigger"][data-state="active"]{ background:var(--card); box-shadow:var(--shadow-card); color:var(--foreground); }
+[data-slot="skeleton"]{ border-radius:14px; background:linear-gradient(100deg,var(--muted) 40%,color-mix(in oklab,var(--foreground) 9%,var(--muted)) 50%,var(--muted) 60%); background-size:200% 100%; animation:nx-skeleton 1.6s ease-in-out infinite; }
+@keyframes nx-skeleton{ 0%{background-position:120% 0} 100%{background-position:-80% 0} }
+[data-slot="progress"]{ border-radius:9999px; overflow:hidden; }
+[data-slot="progress-indicator"]{ background-image:var(--nx-grad); border-radius:9999px; transition:transform .6s var(--nx-ease); }
+[data-slot="switch"]{ border-radius:9999px; }
+[data-slot="switch"][data-state="checked"]{ background-image:var(--nx-grad); }
+
+/* sidebar nav: pill active state with icon energy */
+.nx-sidebar-item{ border-radius:14px; padding:.58rem .7rem; font-weight:500; transition:all .25s var(--nx-ease); }
+.nx-sidebar-item:hover{ transform:translateX(2px); background:color-mix(in oklab,var(--foreground) 5.5%,transparent); }
+.nx-sidebar-item[data-active="true"]{ color:var(--foreground); font-weight:650; background:linear-gradient(120deg,color-mix(in oklab,var(--primary) 20%,transparent),color-mix(in oklab,var(--subj-physics) 12%,transparent)); box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--primary) 30%,transparent),0 8px 22px -14px color-mix(in oklab,var(--primary) 80%,transparent); }
+.nx-sidebar-item[data-active="true"]::before{ display:none; }
+.nx-sidebar-item[data-active="true"] svg{ color:var(--primary); filter:drop-shadow(0 0 6px color-mix(in oklab,var(--primary) 65%,transparent)); }
+.nx-sidebar-label{ letter-spacing:.14em; font-size:.64rem; opacity:.85; }
+
+/* generic interactive polish */
+a{ transition:color .2s; }
+button{ -webkit-tap-highlight-color:transparent; }
+:focus-visible{ outline:2px solid color-mix(in oklab,var(--ring) 85%,transparent); outline-offset:3px; border-radius:8px; }
+::-webkit-scrollbar{ width:9px;height:9px; }
+::-webkit-scrollbar-thumb{ background:color-mix(in oklab,var(--foreground) 22%,transparent); border-radius:99px; border:2px solid transparent; background-clip:content-box; }
+
+/* question / option tactile states (class hooks used across views) */
+.nx-option{ transition:transform .22s var(--nx-ease),border-color .2s,background-color .2s,box-shadow .25s; }
+.nx-option:hover{ transform:translateY(-1px); }
+.nx-option:active{ transform:scale(.99); }
+
+/* entrance rhythm for page sections */
+@keyframes nx-rise{ from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:none} }
+.nx-rise{ animation:nx-rise .55s var(--nx-ease) both; }
+.nx-rise-1{animation-delay:.05s}.nx-rise-2{animation-delay:.11s}.nx-rise-3{animation-delay:.17s}.nx-rise-4{animation-delay:.23s}
+
+/* hero orbs richer */
+.nexus-orb{ filter:blur(84px); opacity:.65; }
+
+/* mobile: larger touch, tighter rhythm */
+@media (max-width:767px){
+  h1{ letter-spacing:-0.026em; }
+  [data-slot="card"]{ border-radius:calc(var(--radius) + 2px); }
+  [data-slot="button"]{ min-height:2.5rem; }
+}
+@media (prefers-reduced-motion:reduce){
+  .nx-rise,[data-slot="skeleton"]{ animation:none !important; }
+  .surface-hover:hover,.nx-sidebar-item:hover,.nx-option:hover{ transform:none; }
 }

@@ -149,25 +149,25 @@ export function GeminiSettings() {
     <div
       ref={rootRef}
       id="gemini-settings"
-      className="rounded-lg border border-border/60 px-4 py-3 text-sm"
+      className="relative overflow-hidden rounded-[1.75rem] border border-border/70 bg-gradient-to-br from-primary/[0.08] via-card/85 to-subj-physics/[0.06] p-5 text-sm shadow-[var(--shadow-card)] backdrop-blur-xl before:absolute before:inset-x-8 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-primary/60 before:to-transparent before:content-[''] sm:p-6"
     >
-      <div className="flex items-center gap-2">
-        <Sparkles className="h-4 w-4 text-primary" />
-        <span className="font-semibold">Settings · Gemini AI Assistant</span>
+      <div className="flex flex-wrap items-center gap-2.5">
+        <span aria-hidden className="flex size-10 items-center justify-center rounded-2xl bg-[image:var(--nx-grad)] text-white shadow-[0_10px_24px_-10px] shadow-primary/70"><Sparkles className="h-4.5 w-4.5" /></span>
+        <span className="font-display text-base font-semibold tracking-tight">Settings · Gemini AI Assistant</span>
         {info?.hasKey && !editing && (
-          <span className="ml-auto inline-flex items-center gap-1 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-2 py-0.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-300">
+          <span className="ml-auto inline-flex items-center gap-1.5 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-3 py-1 text-[11px] font-semibold text-emerald-700 dark:text-emerald-200">
             <CheckCircle2 className="h-3 w-3" /> Key saved
           </span>
         )}
       </div>
-      <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
+      <p className="mt-3 text-xs leading-[1.75] text-muted-foreground">
         Powers the floating AI assistant (available everywhere except during a test). Get a free
         key from{' '}
         <a
           href="https://aistudio.google.com/apikey"
           target="_blank"
           rel="noopener noreferrer"
-          className="text-primary hover:underline"
+          className="font-medium text-primary underline decoration-primary/40 underline-offset-2 transition hover:decoration-primary"
         >
           Google AI Studio
         </a>
@@ -181,9 +181,9 @@ export function GeminiSettings() {
           <Loader2 className="h-3.5 w-3.5 animate-spin" /> Loading…
         </p>
       ) : editing || !info.hasKey ? (
-        <div className="mt-3 space-y-3">
+        <div className="mt-5 space-y-4">
           <div className="space-y-1.5">
-            <Label htmlFor="gemini-api-key" className="flex items-center gap-1.5 text-xs">
+            <Label htmlFor="gemini-api-key" className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.13em] text-muted-foreground">
               <KeyRound className="h-3.5 w-3.5 text-primary" /> Gemini API key
             </Label>
             <div className="relative">
@@ -196,12 +196,12 @@ export function GeminiSettings() {
                 autoComplete="off"
                 autoCapitalize="off"
                 spellCheck={false}
-                className="pr-10 font-mono text-xs"
+                className="h-12 rounded-2xl border-border/80 bg-background/65 pl-4 pr-12 font-mono text-[13px] backdrop-blur placeholder:text-muted-foreground/70"
               />
               <button
                 type="button"
                 onClick={() => setShowDraft((s) => !s)}
-                className="absolute right-1 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground"
+                className="absolute right-1.5 top-1/2 flex size-9 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground transition hover:bg-primary/10 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
                 aria-label={showDraft ? 'Hide API key' : 'Show API key'}
               >
                 {showDraft ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -209,7 +209,7 @@ export function GeminiSettings() {
             </div>
           </div>
           <div className="space-y-1.5">
-            <Label htmlFor="gemini-model" className="text-xs">Model (optional)</Label>
+            <Label htmlFor="gemini-model" className="text-[11px] font-semibold uppercase tracking-[0.13em] text-muted-foreground">Model (optional)</Label>
             <Input
               id="gemini-model"
               value={draftModel}
@@ -218,15 +218,15 @@ export function GeminiSettings() {
               autoComplete="off"
               autoCapitalize="off"
               spellCheck={false}
-              className="font-mono text-xs"
+              className="h-12 rounded-2xl border-border/80 bg-background/65 px-4 font-mono text-[13px] backdrop-blur placeholder:text-muted-foreground/70"
             />
           </div>
-          <div className="flex flex-wrap gap-2">
-            <Button size="sm" disabled={busy || !draftKey.trim()} onClick={() => void save(false)}>
+          <div className="flex flex-wrap gap-2.5 [&>button]:h-11 [&>button]:rounded-full [&>button]:px-5">
+            <Button size="sm" disabled={busy || !draftKey.trim()} onClick={() => void save(false)} className="bg-[image:var(--nx-grad)] text-white shadow-[0_12px_30px_-12px] shadow-primary/60 hover:brightness-110">
               {busy ? <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" /> : null}
               Save key
             </Button>
-            <Button size="sm" variant="outline" disabled={busy || !draftKey.trim()} onClick={() => void save(true)}>
+            <Button size="sm" variant="outline" disabled={busy || !draftKey.trim()} onClick={() => void save(true)} className="border-primary/40 bg-background/60 text-primary backdrop-blur hover:bg-primary/[0.09] hover:text-primary">
               <PlugZap className="mr-1.5 h-3.5 w-3.5" /> Save &amp; test connection
             </Button>
             {info.hasKey && (
@@ -237,22 +237,22 @@ export function GeminiSettings() {
           </div>
         </div>
       ) : (
-        <div className="mt-3 space-y-3">
-          <div className="flex min-w-0 items-center gap-2 rounded-md border border-border/60 bg-muted/30 px-3 py-2">
+        <div className="mt-5 space-y-4">
+          <div className="flex min-w-0 items-center gap-2.5 rounded-2xl border border-border/70 bg-background/60 py-2 pl-4 pr-2 backdrop-blur">
             <KeyRound className="h-3.5 w-3.5 shrink-0 text-primary" />
-            <span className="min-w-0 flex-1 truncate font-mono text-xs" title={revealed ?? undefined}>
+            <span className="min-w-0 flex-1 truncate font-mono text-[13px] tracking-wide" title={revealed ?? undefined}>
               {revealed ?? `••••••••••••${info.last4 ?? ''}`}
             </span>
             <button
               type="button"
               onClick={() => void toggleReveal()}
-              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground"
+              className="flex size-9 shrink-0 items-center justify-center rounded-full text-muted-foreground transition hover:bg-primary/10 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
               aria-label={revealed ? 'Hide API key' : 'Show API key'}
             >
               {revealed ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
             </button>
           </div>
-          <p className="text-xs text-muted-foreground">
+          <p className="inline-flex flex-wrap items-center gap-1.5 rounded-full border border-border/70 bg-background/50 px-3 py-1.5 text-xs text-muted-foreground backdrop-blur">
             Model: <span className="font-mono text-foreground">{info.model}</span>
             {!info.encrypted && (
               <span className="text-amber-700 dark:text-amber-400">
@@ -260,7 +260,7 @@ export function GeminiSettings() {
               </span>
             )}
           </p>
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-2.5 [&>button]:h-11 [&>button]:rounded-full [&>button]:px-5">
             <Button size="sm" variant="outline" disabled={busy || test.status === 'testing'} onClick={() => void testSaved()}>
               {test.status === 'testing'
                 ? <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" />
@@ -275,7 +275,7 @@ export function GeminiSettings() {
               variant="ghost"
               disabled={busy}
               onClick={remove}
-              className="text-destructive hover:bg-destructive/10 hover:text-destructive"
+              className="text-rose-600 hover:bg-rose-500/10 hover:text-rose-700 dark:text-rose-300 dark:hover:text-rose-200"
             >
               <Trash2 className="mr-1.5 h-3.5 w-3.5" /> Remove
             </Button>
@@ -284,12 +284,12 @@ export function GeminiSettings() {
       )}
 
       {test.status === 'ok' && (
-        <p className="mt-3 flex items-start gap-1.5 text-xs text-emerald-700 dark:text-emerald-300" role="status">
+        <p className="mt-4 flex items-start gap-2 rounded-2xl border border-emerald-500/30 bg-emerald-500/[0.09] px-4 py-3 text-xs font-medium leading-relaxed text-emerald-700 dark:text-emerald-200" role="status">
           <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0" /> {test.message}
         </p>
       )}
       {test.status === 'error' && (
-        <p className={cn('mt-3 flex items-start gap-1.5 text-xs text-destructive')} role="alert">
+        <p className={cn('mt-4 flex items-start gap-2 rounded-2xl border border-rose-500/30 bg-rose-500/[0.09] px-4 py-3 text-xs font-medium leading-relaxed text-rose-700 dark:text-rose-200')} role="alert">
           <XCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" /> {test.message}
         </p>
       )}

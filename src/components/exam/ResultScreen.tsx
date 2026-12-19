@@ -2,10 +2,10 @@
 
 // JEE NEXUS — exam result screen with question-wise review + analytics (Part E)
 import { useEffect, useState } from 'react'
-import { motion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 import {
   Trophy, Clock, ChevronLeft, BarChart3, Timer, BookOpen, Crosshair, TrendingUp, TrendingDown,
-  AlertTriangle, RefreshCw, Target, ChevronRight, Bookmark, Download, RotateCcw, Users, Layers,
+  AlertTriangle, RefreshCw, Gauge, Target, ChevronRight, Bookmark, Download, RotateCcw, Users, Layers,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
@@ -22,12 +22,13 @@ import { dispatchStatsEvent } from '@/components/nexus/Progress'
 import { ExamRunner, type StartResponse } from '@/components/exam/ExamRunner'
 import { toast } from '@/hooks/use-toast'
 import { cn } from '@/lib/utils'
+import { estimateForCustom, estimateForPaper, identifyPaper, type DifficultyMix } from '@/lib/percentile'
 
 const OPTION_LABELS = ['A', 'B', 'C', 'D', 'E', 'F']
 
 export interface ResultView {
   attempt: {
-    id: string; examTitle: string; patternName: string; status: string
+    id: string; examTitle: string; patternName: string; status: string; examKind?: string; durationMinutes?: number | null
     totalMarks: number | null; maxMarks: number | null; timeSpentSeconds: number | null
   }
   sections: { key: string; marks: number; max: number; correct: number; partial?: number; wrong: number; unattempted: number }[]
@@ -197,6 +198,68 @@ interface HistoryTrends {
   chapterTrends: Record<string, { name: string; points: { attemptIndex: number; accuracy: number | null }[] }>
 }
 
+
+// ---------- per-mock percentile (attempted mock analysis only) ----------
+function PercentilePanel({ data }: { data: ResultView }) {
+  const a = data.attempt
+  const mix: DifficultyMix = { easy: 0, medium: 0, tough: 0, unknown: 0 }
+  for (const r of data.review) {
+    const d = (r.question.difficulty || '').toLowerCase()
+    if (d.includes('easy')) mix.easy++
+    else if (d.includes('hard') || d.includes('tough') || d.includes('difficult')) mix.tough++
+    else if (d.includes('med')) mix.medium++
+    else mix.unknown++
+  }
+  const paper = identifyPaper(data.review.map((r) => r.question.publicId))
+  const attempted = data.review.filter((r) => outcomeOf(r) !== 'skipped').length
+  const correct = data.review.filter((r) => outcomeOf(r) === 'correct').length
+  const est = paper
+    ? estimateForPaper({ paper, marks: a.totalMarks ?? 0, maxMarks: a.maxMarks ?? 300, mix })
+    : estimateForCustom({
+        marks: a.totalMarks ?? 0, maxMarks: a.maxMarks ?? 300, mix,
+        subjects: Math.max(1, data.sections.length), questions: data.review.length,
+        durationMinutes: a.durationMinutes ?? null,
+        accuracy: attempted > 0 ? (correct / attempted) * 100 : 0,
+      })
+  return (
+    <section aria-label="Percentile estimate for this mock" className="mt-6 overflow-hidden rounded-[1.75rem] border border-indigo-400/25 bg-card/70 bg-gradient-to-br from-indigo-500/[0.10] via-card/60 to-cyan-500/[0.07] p-5 shadow-[0_24px_60px_-32px_rgba(15,23,42,0.6)] backdrop-blur-xl sm:p-7">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 className="flex items-center gap-2.5 font-display text-xl font-bold tracking-tight">
+          <Gauge className="h-9 w-9 shrink-0 rounded-2xl bg-gradient-to-br from-indigo-600 to-cyan-500 p-2 text-white shadow-lg shadow-indigo-500/25" />
+          Percentile for this mock
+        </h2>
+        <Badge variant="secondary" className="rounded-full bg-amber-400/15 font-semibold text-amber-700 ring-1 ring-amber-400/30 dark:text-amber-300">estimate</Badge>
+      </div>
+      <p className="mt-1 text-sm text-muted-foreground">{est.basisLabel} — computed only from this attempt, not a general calculator.</p>
+      <div className="mt-5 grid gap-3 sm:grid-cols-3">
+        <div className="rounded-2xl border border-border/70 bg-background/40 px-4 py-3 backdrop-blur">
+          <p className="text-xs font-medium text-muted-foreground">Approx. percentile</p>
+          <p className="mt-1 bg-gradient-to-r from-indigo-600 to-cyan-500 bg-clip-text font-mono text-4xl font-bold tabular-nums text-transparent dark:from-indigo-300 dark:to-cyan-300">{est.percentile.toFixed(2)}</p>
+          <p className="mt-0.5 text-[11px] text-muted-foreground">likely {est.percentileBand[0].toFixed(2)}–{est.percentileBand[1].toFixed(2)}</p>
+        </div>
+        <div className="rounded-2xl border border-border/70 bg-background/40 px-4 py-3 backdrop-blur">
+          <p className="text-xs font-medium text-muted-foreground">Approx. rank band</p>
+          <p className="mt-1 bg-gradient-to-r from-indigo-600 to-cyan-500 bg-clip-text font-mono text-3xl font-bold tabular-nums text-transparent dark:from-indigo-300 dark:to-cyan-300">{est.rankRange[0].toLocaleString('en-IN')}–{est.rankRange[1].toLocaleString('en-IN')}</p>
+          <p className="mt-0.5 text-[11px] text-muted-foreground">of ~{(est.candidateBase/100000).toFixed(1)} lakh candidates</p>
+        </div>
+        <div className="rounded-2xl border border-border/70 bg-background/40 px-4 py-3 backdrop-blur">
+          <p className="text-xs font-medium text-muted-foreground">99 percentile on this {paper ? 'paper' : 'test model'}</p>
+          <p className="mt-1 bg-gradient-to-r from-amber-500 to-orange-500 bg-clip-text font-mono text-4xl font-bold tabular-nums text-transparent">~{est.marksFor99}</p>
+          <p className="mt-0.5 text-[11px] text-muted-foreground">marks out of 300</p>
+        </div>
+      </div>
+      <div className="mt-4 grid gap-2 sm:grid-cols-2">
+        {est.factors.map((f) => (
+          <div key={f.label} className="rounded-2xl border border-border/60 bg-background/30 px-3.5 py-2.5 text-xs backdrop-blur">
+            <span className="font-bold">{f.label}: </span><span className="text-muted-foreground">{f.detail}</span>
+          </div>
+        ))}
+      </div>
+      <p className="mt-3 text-[11px] leading-snug text-muted-foreground">{est.sourceNote}</p>
+    </section>
+  )
+}
+
 export function ResultScreen({ data: initialData, onBack, fresh = false }: { data: ResultView; onBack: () => void; fresh?: boolean }) {
   // After a reattempt finishes, its result replaces this screen in place.
   const [overrideData, setOverrideData] = useState<ResultView | null>(null)
@@ -212,6 +275,7 @@ export function ResultScreen({ data: initialData, onBack, fresh = false }: { dat
   const attempted = correct + partial + wrong
   const accuracy = attempted > 0 ? Math.round((correct / attempted) * 100) : 0
   const [openSolutions, setOpenSolutions] = useState<Record<string, boolean>>({})
+  const reduceMotion = useReducedMotion()
   const [filter, setFilter] = useState<'all' | 'wrong' | 'partial' | 'unattempted' | 'correct' | 'marked'>('all')
   const [bookmarkState, setBookmarkState] = useState<Record<string, boolean>>({})
   const [tagState, setTagState] = useState<Record<string, string>>({})
@@ -336,21 +400,21 @@ export function ResultScreen({ data: initialData, onBack, fresh = false }: { dat
   }
 
   return (
-    <div className="mx-auto max-w-4xl">
-      <Button variant="ghost" size="sm" onClick={onBack} className="mb-4">
+    <div className="mx-auto w-full min-w-0 max-w-5xl">
+      <Button variant="ghost" size="sm" onClick={onBack} className="mb-4 min-h-11 rounded-full px-4 font-semibold hover:bg-indigo-500/[0.07]">
         <ChevronLeft className="mr-2 h-4 w-4" /> Back to mock tests
       </Button>
 
-      <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
-        <Card className="nexus-glow">
-          <CardHeader className="text-center">
-            <Trophy className="mx-auto h-10 w-10 text-primary" />
-            <CardTitle className="text-2xl">{a.examTitle}</CardTitle>
+      <motion.div initial={reduceMotion ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={reduceMotion ? { duration: 0 } : { duration: 0.35, ease: [0.2, 0.8, 0.2, 1] }}>
+        <Card className="rounded-[1.5rem] border border-border/70 bg-card/60 bg-gradient-to-br from-indigo-500/[0.05] via-transparent to-cyan-500/[0.04] shadow-[0_14px_40px_-24px_rgba(15,23,42,0.5)] backdrop-blur-xl py-0 nexus-glow">
+          <CardHeader className="px-5 pt-7 text-center sm:px-8">
+            <Trophy className="mx-auto h-16 w-16 rounded-[1.4rem] bg-gradient-to-br from-amber-400 to-amber-500 p-3.5 text-white shadow-lg shadow-amber-500/30" />
+            <CardTitle className="break-words font-display text-3xl font-bold leading-tight tracking-tight">{a.examTitle}</CardTitle>
             <p className="text-sm text-muted-foreground">{a.patternName}{a.status === 'expired' && ' · auto-submitted at time limit'}</p>
           </CardHeader>
-          <CardContent>
+          <CardContent className="px-5 pb-7 sm:px-8 sm:pb-8">
             <div className="text-center">
-              <div className="font-mono text-5xl font-bold text-primary">
+              <div className="bg-gradient-to-r from-indigo-600 via-indigo-500 to-cyan-500 bg-clip-text font-mono text-6xl font-bold tabular-nums text-transparent dark:from-indigo-300 dark:via-indigo-300 dark:to-cyan-300 sm:text-7xl">
                 {a.totalMarks ?? 0}<span className="text-xl text-muted-foreground"> / {a.maxMarks ?? 0}</span>
               </div>
               <p className="mt-1 text-sm text-muted-foreground">
@@ -360,11 +424,11 @@ export function ResultScreen({ data: initialData, onBack, fresh = false }: { dat
                 <Clock className="h-4 w-4" /> Time spent: {formatDuration(a.timeSpentSeconds ?? 0)}
               </p>
             </div>
-            <div className="mt-6 grid gap-3 sm:grid-cols-3">
+            <div className="mt-7 grid gap-3 sm:grid-cols-3">
               {data.sections.map((s) => (
-                <div key={s.key} className="rounded-xl border border-border bg-muted/40 p-4 text-center">
+                <div key={s.key} className="rounded-[1.5rem] border border-border/70 bg-card/60 bg-gradient-to-br from-indigo-500/[0.05] via-transparent to-cyan-500/[0.04] shadow-[0_14px_40px_-24px_rgba(15,23,42,0.5)] backdrop-blur-xl p-4 sm:p-5 text-center">
                   <div className="text-sm font-semibold capitalize" style={{ color: SUBJECT_COLORS[s.key] }}>{s.key}</div>
-                  <div className="mt-1 font-mono text-xl font-bold">{s.marks} / {s.max}</div>
+                  <div className="mt-1.5 font-mono text-2xl font-bold tabular-nums">{s.marks} / {s.max}</div>
                   <div className="mt-0.5 text-[11px] text-muted-foreground">
                     {s.correct} ✓{(s.partial ?? 0) > 0 && ` · ${s.partial} partial`} · {s.wrong} ✗ · {s.unattempted} —
                   </div>
@@ -375,30 +439,32 @@ export function ResultScreen({ data: initialData, onBack, fresh = false }: { dat
         </Card>
       </motion.div>
 
+      <PercentilePanel data={data} />
+
       {/* ---------- reattempt + response sheet ---------- */}
-      <div className="mt-6 rounded-xl border border-border p-4">
+      <div className="mt-6 rounded-[1.5rem] border border-border/70 bg-card/60 bg-gradient-to-br from-indigo-500/[0.05] via-transparent to-cyan-500/[0.04] shadow-[0_14px_40px_-24px_rgba(15,23,42,0.5)] backdrop-blur-xl p-4 sm:p-5">
         <div className="flex flex-wrap gap-2">
-          <Button size="sm" disabled={wrong === 0 || !!busyKey} onClick={() => reattempt('wrong')}>
+          <Button size="sm" className="h-auto min-h-11 whitespace-normal break-words px-4 py-2 leading-tight rounded-full border-0 bg-gradient-to-r from-indigo-600 via-indigo-500 to-cyan-500 font-semibold text-white shadow-lg shadow-indigo-500/25 hover:from-indigo-500 hover:to-cyan-400 focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background" disabled={wrong === 0 || !!busyKey} onClick={() => reattempt('wrong')}>
             <RotateCcw className="mr-1.5 h-3.5 w-3.5" />
             {busyKey === 'reattempt-wrong' ? 'Creating…' : `Reattempt incorrect (${wrong})`}
           </Button>
-          <Button size="sm" variant="outline" disabled={skipped === 0 || !!busyKey} onClick={() => reattempt('skipped')}>
+          <Button size="sm" variant="outline" className="h-auto min-h-11 whitespace-normal break-words px-4 py-2 leading-tight rounded-full border-border/80 bg-background/40 backdrop-blur hover:border-indigo-400/50 hover:bg-indigo-500/[0.06] focus-visible:ring-2 focus-visible:ring-cyan-400/70" disabled={skipped === 0 || !!busyKey} onClick={() => reattempt('skipped')}>
             <RotateCcw className="mr-1.5 h-3.5 w-3.5" />
             {busyKey === 'reattempt-skipped' ? 'Creating…' : `Reattempt skipped (${skipped})`}
           </Button>
-          <Button size="sm" variant="outline" disabled={marked === 0 || !!busyKey} onClick={() => reattempt('marked')}>
+          <Button size="sm" variant="outline" className="h-auto min-h-11 whitespace-normal break-words px-4 py-2 leading-tight rounded-full border-border/80 bg-background/40 backdrop-blur hover:border-indigo-400/50 hover:bg-indigo-500/[0.06] focus-visible:ring-2 focus-visible:ring-cyan-400/70" disabled={marked === 0 || !!busyKey} onClick={() => reattempt('marked')}>
             <Bookmark className="mr-1.5 h-3.5 w-3.5" />
             {busyKey === 'reattempt-marked' ? 'Creating…' : `Reattempt marked (${marked})`}
           </Button>
           <span className="flex-1" />
           <Button
-            size="sm" variant="outline"
+            size="sm" variant="outline" className="h-auto min-h-11 whitespace-normal break-words px-4 py-2 leading-tight rounded-full border-border/80 bg-background/40 backdrop-blur hover:border-indigo-400/50 hover:bg-indigo-500/[0.06] focus-visible:ring-2 focus-visible:ring-cyan-400/70"
             onClick={() => downloadBlob(buildResponseSheetHtml(data), `response-sheet-${a.id}.html`, 'text/html')}
           >
             <Download className="mr-1.5 h-3.5 w-3.5" /> Response sheet (HTML)
           </Button>
           <Button
-            size="sm" variant="outline"
+            size="sm" variant="outline" className="h-auto min-h-11 whitespace-normal break-words px-4 py-2 leading-tight rounded-full border-border/80 bg-background/40 backdrop-blur hover:border-indigo-400/50 hover:bg-indigo-500/[0.06] focus-visible:ring-2 focus-visible:ring-cyan-400/70"
             onClick={() => downloadBlob(buildResponseSheetCsv(data), `response-sheet-${a.id}.csv`, 'text/csv')}
           >
             <Download className="mr-1.5 h-3.5 w-3.5" /> CSV
@@ -414,8 +480,8 @@ export function ResultScreen({ data: initialData, onBack, fresh = false }: { dat
       </div>
 
       <div className="mt-8">
-        <h2 className="flex items-center gap-2 text-lg font-semibold">
-          <BarChart3 className="h-5 w-5 text-primary" /> Analytics
+        <h2 className="flex items-center gap-3 font-display text-2xl font-bold tracking-tight">
+          <BarChart3 className="h-10 w-10 shrink-0 rounded-2xl bg-gradient-to-br from-indigo-600 to-cyan-500 p-2 text-white shadow-lg shadow-indigo-500/25" /> Analytics
         </h2>
         <p className="mt-1 text-sm text-muted-foreground">
           Time, chapter and question-selection insights from this attempt, plus your mock-to-mock trend.
@@ -426,8 +492,8 @@ export function ResultScreen({ data: initialData, onBack, fresh = false }: { dat
       </div>
 
       <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-lg font-semibold">Question-wise review</h2>
-        <div className="flex flex-wrap gap-1.5">
+        <h2 className="font-display text-2xl font-bold tracking-tight">Question-wise review</h2>
+        <div className="flex max-w-full flex-wrap gap-1.5 rounded-[1.5rem] border border-border/60 bg-muted/25 p-1.5 backdrop-blur sm:rounded-full">
           {([
             ['all', `All ${totalQ}`],
             ['wrong', `Incorrect ${wrong}`],
@@ -440,10 +506,11 @@ export function ResultScreen({ data: initialData, onBack, fresh = false }: { dat
               key={key}
               type="button"
               onClick={() => setFilter(key)}
-              className={cn('rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors',
+              aria-pressed={filter === key}
+              className={cn('min-h-10 rounded-full border px-3.5 py-1.5 text-xs font-bold transition-[color,background-color,border-color,box-shadow,transform] duration-200 motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/80 focus-visible:ring-offset-2 focus-visible:ring-offset-background',
                 filter === key
-                  ? 'border-primary bg-primary/15 text-primary'
-                  : 'border-border text-muted-foreground hover:border-primary/40')}
+                  ? 'border-transparent bg-gradient-to-r from-indigo-600 to-cyan-500 text-white shadow-md shadow-indigo-500/25'
+                  : 'border-transparent text-muted-foreground hover:bg-background/70 hover:text-foreground')}
             >
               {label}
             </button>
@@ -452,7 +519,7 @@ export function ResultScreen({ data: initialData, onBack, fresh = false }: { dat
       </div>
       <div className="mt-3 space-y-3">
         {filteredReview.length === 0 && (
-          <p className="rounded-xl border border-dashed border-border p-6 text-center text-sm text-muted-foreground">
+          <p className="rounded-[1.5rem] border border-dashed border-indigo-400/35 bg-indigo-500/[0.04] backdrop-blur p-6 text-center text-sm text-muted-foreground">
             Nothing in this category — nice work.
           </p>
         )}
@@ -462,8 +529,8 @@ export function ResultScreen({ data: initialData, onBack, fresh = false }: { dat
           const bookmarked = isBookmarked(r)
           const tag = r.question.id ? (tagState[r.question.id] ?? r.mistakeCategory ?? null) : null
           return (
-            <Card key={r.examQuestionId}>
-              <CardContent className="p-5">
+            <Card key={r.examQuestionId} className="rounded-[1.5rem] border border-border/70 bg-card/60 bg-gradient-to-br from-indigo-500/[0.05] via-transparent to-cyan-500/[0.04] shadow-[0_14px_40px_-24px_rgba(15,23,42,0.5)] backdrop-blur-xl py-0">
+              <CardContent className="p-5 sm:p-6">
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
                   <span className="flex flex-wrap items-center gap-1.5">
                     <span>Q{r.order + 1} · {r.question.publicId} · {r.question.chapterName}
@@ -472,7 +539,7 @@ export function ResultScreen({ data: initialData, onBack, fresh = false }: { dat
                       <Badge variant="outline" className="border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-300">partial credit</Badge>
                     )}
                     {r.yourAnswer.markedForReview && (
-                      <Badge variant="outline" className="border-primary/30 bg-primary/10 text-primary">marked</Badge>
+                      <Badge variant="outline" className="rounded-full border-violet-400/50 bg-violet-500/15 font-bold text-violet-700 dark:text-violet-300">marked</Badge>
                     )}
                     {outcome === 'skipped' && r.yourAnswer.visited === false && (
                       <Badge variant="outline" className="text-muted-foreground">never visited</Badge>
@@ -486,10 +553,10 @@ export function ResultScreen({ data: initialData, onBack, fresh = false }: { dat
                         title={bookmarked ? 'Remove bookmark' : 'Bookmark question'}
                         disabled={!!busyKey}
                         onClick={() => toggleBookmark(r)}
-                        className={cn('rounded-md border p-1.5 transition-colors disabled:opacity-50',
+                        className={cn('flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-[color,background-color,border-color,box-shadow,transform] duration-200 motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/80 focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:opacity-50',
                           bookmarked
-                            ? 'border-primary bg-primary/15 text-primary'
-                            : 'border-border text-muted-foreground hover:border-primary/40')}
+                            ? 'border-amber-400/60 bg-amber-400/15 text-amber-600 dark:text-amber-300'
+                            : 'border-border/80 bg-background/40 text-muted-foreground hover:border-amber-400/50')}
                       >
                         <Bookmark className="h-3.5 w-3.5" fill={bookmarked ? 'currentColor' : 'none'} />
                       </button>
@@ -520,11 +587,11 @@ export function ResultScreen({ data: initialData, onBack, fresh = false }: { dat
                     {r.question.options.map((opt) => {
                       const chosen = r.yourAnswer.selectedOptions.includes(opt.idx)
                       return (
-                        <div key={opt.idx} className={cn('flex items-start gap-2.5 rounded-lg border px-3 py-2 text-sm',
+                        <div key={opt.idx} className={cn('flex min-h-12 items-start gap-3 rounded-[1.25rem] border px-4 py-3 text-sm leading-relaxed',
                           opt.isCorrect && 'border-emerald-500/60 bg-emerald-500/[0.08]',
                           chosen && !opt.isCorrect && 'border-rose-500/60 bg-rose-500/[0.08]',
                           !chosen && !opt.isCorrect && 'border-border/50 opacity-60')}>
-                          <span className="font-semibold text-muted-foreground">{OPTION_LABELS[opt.idx]}.</span>
+                          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-border/80 bg-background/60 font-mono text-xs font-bold text-muted-foreground">{OPTION_LABELS[opt.idx]}</span>
                           <span className="min-w-0 flex-1"><MathText option text={opt.text} /></span>
                           {opt.isCorrect && <span className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">correct</span>}
                           {chosen && !opt.isCorrect && <span className="text-[11px] font-semibold text-rose-700 dark:text-rose-300">your answer</span>}
@@ -540,11 +607,11 @@ export function ResultScreen({ data: initialData, onBack, fresh = false }: { dat
                       {r.yourAnswer.numericalValue ?? '—'}
                     </span>
                     <span className="text-muted-foreground"> · Correct: </span>
-                    <span className="font-mono font-semibold text-primary">{r.question.numericalAnswer}</span>
+                    <span className="font-mono font-bold text-indigo-600 dark:text-cyan-300">{r.question.numericalAnswer}</span>
                   </p>
                 )}
                 {outcome === 'wrong' && r.question.id && (
-                  <div className="mt-3 rounded-lg border border-border/60 bg-muted/30 p-3">
+                  <div className="mt-4 rounded-[1.25rem] border border-amber-400/25 bg-amber-400/[0.05] p-4 backdrop-blur">
                     <p className="text-xs font-medium text-muted-foreground">
                       Why did this go wrong?{tag ? ' Tagged in your Mistake Notebook:' : ' Tag it for your Mistake Notebook:'}
                     </p>
@@ -555,7 +622,7 @@ export function ResultScreen({ data: initialData, onBack, fresh = false }: { dat
                           type="button"
                           disabled={!!busyKey}
                           onClick={() => tagMistake(r, c.key)}
-                          className={cn('rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors disabled:opacity-50',
+                          className={cn('rounded-full border px-2.5 py-1 text-[11px] font-medium transition-[color,background-color,border-color,box-shadow,transform] duration-200 motion-reduce:transition-none disabled:opacity-50',
                             tag === c.key
                               ? 'border-rose-500/50 bg-rose-500/15 text-rose-700 dark:text-rose-300'
                               : 'border-border text-muted-foreground hover:border-rose-500/40')}
@@ -567,7 +634,7 @@ export function ResultScreen({ data: initialData, onBack, fresh = false }: { dat
                   </div>
                 )}
                 {r.solution && (
-                  <Button variant="ghost" size="sm" className="mt-2 text-primary" onClick={() => setOpenSolutions((s) => ({ ...s, [r.examQuestionId]: !s[r.examQuestionId] }))}>
+                  <Button variant="ghost" size="sm" className="mt-3 h-auto min-h-11 whitespace-normal rounded-full px-4 font-bold text-indigo-600 hover:bg-indigo-500/[0.07] dark:text-cyan-300" onClick={() => setOpenSolutions((s) => ({ ...s, [r.examQuestionId]: !s[r.examQuestionId] }))}>
                     {open ? 'Hide solution' : 'Show detailed solution'}
                   </Button>
                 )}
@@ -674,20 +741,20 @@ function AnalyticsSection({ attemptId }: { attemptId: string }) {
   if (loading) {
     return (
       <div className="space-y-3">
-        <Skeleton className="h-10 w-full max-w-md" />
-        <Skeleton className="h-56 w-full" />
+        <Skeleton className="rounded-[1.5rem] h-10 w-full max-w-md" />
+        <Skeleton className="rounded-[1.5rem] h-56 w-full" />
       </div>
     )
   }
 
   if (error || !report) {
     return (
-      <div className="rounded-xl border border-dashed border-border p-5">
+      <div className="rounded-[1.5rem] border border-dashed border-indigo-400/35 bg-indigo-500/[0.04] backdrop-blur p-5">
         <p className="flex items-center gap-2 text-sm text-muted-foreground">
           <AlertTriangle className="h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
           {error ?? 'Analytics are unavailable for this attempt.'}
         </p>
-        <Button variant="outline" size="sm" className="mt-3" onClick={() => setReloadNonce((n) => n + 1)}>
+        <Button variant="outline" size="sm" className="mt-3 h-auto min-h-11 whitespace-normal rounded-full border-border/80 bg-background/40 backdrop-blur hover:border-indigo-400/50 hover:bg-indigo-500/[0.06] focus-visible:ring-2 focus-visible:ring-cyan-400/70" onClick={() => setReloadNonce((n) => n + 1)}>
           <RefreshCw className="mr-2 h-3.5 w-3.5" /> Retry
         </Button>
       </div>
@@ -710,7 +777,7 @@ function AnalyticsSection({ attemptId }: { attemptId: string }) {
       }}
     >
       {/* ---------- site-cohort comparison (same exam) ---------- */}
-      <div className="mb-3 rounded-xl border border-border p-4">
+      <div className="mb-3 rounded-[1.5rem] border border-border/70 bg-card/60 bg-gradient-to-br from-indigo-500/[0.05] via-transparent to-cyan-500/[0.04] shadow-[0_14px_40px_-24px_rgba(15,23,42,0.5)] backdrop-blur-xl p-4 sm:p-5">
         <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
           <Users className="h-3.5 w-3.5" /> Site cohort — this exam
         </p>
@@ -718,19 +785,19 @@ function AnalyticsSection({ attemptId }: { attemptId: string }) {
           <>
             <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
               <div className="text-center">
-                <div className="text-xl font-bold">{report.cohort.percentile}</div>
+                <div className="font-mono text-2xl font-bold tabular-nums">{report.cohort.percentile}</div>
                 <div className="text-xs text-muted-foreground">Percentile (% of attempts below you)</div>
               </div>
               <div className="text-center">
-                <div className="text-xl font-bold">{report.cohort.yourScore}</div>
+                <div className="font-mono text-2xl font-bold tabular-nums">{report.cohort.yourScore}</div>
                 <div className="text-xs text-muted-foreground">Your score</div>
               </div>
               <div className="text-center">
-                <div className="text-xl font-bold">{report.cohort.averageScore}</div>
+                <div className="font-mono text-2xl font-bold tabular-nums">{report.cohort.averageScore}</div>
                 <div className="text-xs text-muted-foreground">Cohort average</div>
               </div>
               <div className="text-center">
-                <div className="text-xl font-bold">{report.cohort.topScore}</div>
+                <div className="font-mono text-2xl font-bold tabular-nums">{report.cohort.topScore}</div>
                 <div className="text-xs text-muted-foreground">Top score</div>
               </div>
             </div>
@@ -747,36 +814,36 @@ function AnalyticsSection({ attemptId }: { attemptId: string }) {
         )}
       </div>
 
-      <TabsList className="w-full justify-start overflow-x-auto">
-        <TabsTrigger value="time"><Timer className="h-3.5 w-3.5" /> Time</TabsTrigger>
-        <TabsTrigger value="chapters"><BookOpen className="h-3.5 w-3.5" /> Chapters</TabsTrigger>
-        <TabsTrigger value="breakdown"><Layers className="h-3.5 w-3.5" /> Breakdown</TabsTrigger>
-        <TabsTrigger value="selection"><Crosshair className="h-3.5 w-3.5" /> Selection</TabsTrigger>
-        <TabsTrigger value="compare"><TrendingUp className="h-3.5 w-3.5" /> Compare</TabsTrigger>
+      <TabsList className="flex h-auto w-full max-w-full justify-start gap-1 overflow-x-auto rounded-[1.5rem] border border-border/60 bg-muted/30 p-1.5 backdrop-blur sm:rounded-full">
+        <TabsTrigger value="time" className="min-h-10 shrink-0 gap-1.5 rounded-full px-4 font-semibold data-[state=active]:bg-gradient-to-r data-[state=active]:from-indigo-600 data-[state=active]:to-cyan-500 data-[state=active]:text-white data-[state=active]:shadow-md data-[state=active]:shadow-indigo-500/25"><Timer className="h-3.5 w-3.5" /> Time</TabsTrigger>
+        <TabsTrigger value="chapters" className="min-h-10 shrink-0 gap-1.5 rounded-full px-4 font-semibold data-[state=active]:bg-gradient-to-r data-[state=active]:from-indigo-600 data-[state=active]:to-cyan-500 data-[state=active]:text-white data-[state=active]:shadow-md data-[state=active]:shadow-indigo-500/25"><BookOpen className="h-3.5 w-3.5" /> Chapters</TabsTrigger>
+        <TabsTrigger value="breakdown" className="min-h-10 shrink-0 gap-1.5 rounded-full px-4 font-semibold data-[state=active]:bg-gradient-to-r data-[state=active]:from-indigo-600 data-[state=active]:to-cyan-500 data-[state=active]:text-white data-[state=active]:shadow-md data-[state=active]:shadow-indigo-500/25"><Layers className="h-3.5 w-3.5" /> Breakdown</TabsTrigger>
+        <TabsTrigger value="selection" className="min-h-10 shrink-0 gap-1.5 rounded-full px-4 font-semibold data-[state=active]:bg-gradient-to-r data-[state=active]:from-indigo-600 data-[state=active]:to-cyan-500 data-[state=active]:text-white data-[state=active]:shadow-md data-[state=active]:shadow-indigo-500/25"><Crosshair className="h-3.5 w-3.5" /> Selection</TabsTrigger>
+        <TabsTrigger value="compare" className="min-h-10 shrink-0 gap-1.5 rounded-full px-4 font-semibold data-[state=active]:bg-gradient-to-r data-[state=active]:from-indigo-600 data-[state=active]:to-cyan-500 data-[state=active]:text-white data-[state=active]:shadow-md data-[state=active]:shadow-indigo-500/25"><TrendingUp className="h-3.5 w-3.5" /> Compare</TabsTrigger>
       </TabsList>
 
       {/* ---------- Time ---------- */}
       <TabsContent value="time" className="mt-3 space-y-4">
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-          <div className="rounded-xl border border-border p-4 text-center">
-            <Clock className="mx-auto mb-1.5 h-4 w-4 text-primary" />
-            <div className="text-xl font-bold">{formatDuration(report.time.total)}</div>
+          <div className="rounded-[1.5rem] border border-border/70 bg-card/60 bg-gradient-to-br from-indigo-500/[0.05] via-transparent to-cyan-500/[0.04] shadow-[0_14px_40px_-24px_rgba(15,23,42,0.5)] backdrop-blur-xl p-4 sm:p-5 text-center">
+            <Clock className="mx-auto mb-2 h-9 w-9 rounded-xl bg-gradient-to-br from-indigo-500/20 to-cyan-500/15 p-2 text-indigo-600 ring-1 ring-indigo-400/25 dark:text-cyan-300" />
+            <div className="font-mono text-2xl font-bold tabular-nums">{formatDuration(report.time.total)}</div>
             <div className="text-xs text-muted-foreground">Time on questions</div>
           </div>
-          <div className="rounded-xl border border-border p-4 text-center">
-            <Timer className="mx-auto mb-1.5 h-4 w-4 text-primary" />
-            <div className="text-xl font-bold">{report.time.averagePerQuestion}s</div>
+          <div className="rounded-[1.5rem] border border-border/70 bg-card/60 bg-gradient-to-br from-indigo-500/[0.05] via-transparent to-cyan-500/[0.04] shadow-[0_14px_40px_-24px_rgba(15,23,42,0.5)] backdrop-blur-xl p-4 sm:p-5 text-center">
+            <Timer className="mx-auto mb-2 h-9 w-9 rounded-xl bg-gradient-to-br from-indigo-500/20 to-cyan-500/15 p-2 text-indigo-600 ring-1 ring-indigo-400/25 dark:text-cyan-300" />
+            <div className="font-mono text-2xl font-bold tabular-nums">{report.time.averagePerQuestion}s</div>
             <div className="text-xs text-muted-foreground">Average per question</div>
           </div>
-          <div className="rounded-xl border border-border p-4 text-center">
-            <Target className="mx-auto mb-1.5 h-4 w-4 text-primary" />
-            <div className="text-xl font-bold">{report.score.accuracy}%</div>
+          <div className="rounded-[1.5rem] border border-border/70 bg-card/60 bg-gradient-to-br from-indigo-500/[0.05] via-transparent to-cyan-500/[0.04] shadow-[0_14px_40px_-24px_rgba(15,23,42,0.5)] backdrop-blur-xl p-4 sm:p-5 text-center">
+            <Target className="mx-auto mb-2 h-9 w-9 rounded-xl bg-gradient-to-br from-indigo-500/20 to-cyan-500/15 p-2 text-indigo-600 ring-1 ring-indigo-400/25 dark:text-cyan-300" />
+            <div className="font-mono text-2xl font-bold tabular-nums">{report.score.accuracy}%</div>
             <div className="text-xs text-muted-foreground">Accuracy on attempted</div>
           </div>
         </div>
 
         {report.score.subjects.length > 0 && (
-          <div className="rounded-xl border border-border p-4">
+          <div className="rounded-[1.5rem] border border-border/70 bg-card/60 bg-gradient-to-br from-indigo-500/[0.05] via-transparent to-cyan-500/[0.04] shadow-[0_14px_40px_-24px_rgba(15,23,42,0.5)] backdrop-blur-xl p-4 sm:p-5">
             <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Time by subject</p>
             <div className="space-y-3">
               {report.score.subjects.map((s) => (
@@ -788,7 +855,7 @@ function AnalyticsSection({ attemptId }: { attemptId: string }) {
                       {report.time.total > 0 && ` · ${Math.round((s.time / report.time.total) * 100)}%`}
                     </span>
                   </div>
-                  <div className="h-2 overflow-hidden rounded-full bg-muted">
+                  <div className="h-2.5 overflow-hidden rounded-full bg-muted/80 shadow-inner">
                     <div
                       className="h-full rounded-full"
                       style={{ width: `${Math.max(2, Math.round((s.time / maxSubjectTime) * 100))}%`, background: SUBJECT_COLORS[s.key] }}
@@ -800,7 +867,7 @@ function AnalyticsSection({ attemptId }: { attemptId: string }) {
           </div>
         )}
 
-        <div className="rounded-xl border border-border p-4">
+        <div className="rounded-[1.5rem] border border-border/70 bg-card/60 bg-gradient-to-br from-indigo-500/[0.05] via-transparent to-cyan-500/[0.04] shadow-[0_14px_40px_-24px_rgba(15,23,42,0.5)] backdrop-blur-xl p-4 sm:p-5">
           <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">5 slowest questions</p>
           {report.time.slowest.length === 0 ? (
             <p className="text-sm text-muted-foreground">No timing data recorded for this test.</p>
@@ -826,7 +893,7 @@ function AnalyticsSection({ attemptId }: { attemptId: string }) {
       {/* ---------- Chapters ---------- */}
       <TabsContent value="chapters" className="mt-3 space-y-4">
         {report.chapters.needsRevision.length > 0 && (
-          <div className="rounded-xl border border-rose-500/25 bg-rose-500/[0.06] p-4">
+          <div className="rounded-[1.5rem] border border-rose-500/25 bg-rose-500/[0.06] p-4 backdrop-blur sm:p-5">
             <p className="flex items-center gap-2 text-sm font-semibold text-rose-700 dark:text-rose-300">
               <Target className="h-4 w-4" /> Needs revision
             </p>
@@ -841,11 +908,11 @@ function AnalyticsSection({ attemptId }: { attemptId: string }) {
         )}
 
         {report.chapters.all.length === 0 ? (
-          <p className="rounded-xl border border-dashed border-border p-6 text-center text-sm text-muted-foreground">
+          <p className="rounded-[1.5rem] border border-dashed border-indigo-400/35 bg-indigo-500/[0.04] backdrop-blur p-6 text-center text-sm text-muted-foreground">
             No chapter data for this test.
           </p>
         ) : (
-          <div className="overflow-x-auto rounded-xl border border-border">
+          <div className="overflow-x-auto rounded-[1.5rem] border border-border/70 bg-card/50 shadow-[0_14px_40px_-26px_rgba(15,23,42,0.5)] backdrop-blur-xl">
             <p className="border-b border-border px-3 py-2 text-[11px] text-muted-foreground">
               Every chapter in this exam is listed — including chapters you never visited (Unvisited &gt; 0).
               Partial = partial credit, counted separately from correct/incorrect.
@@ -886,7 +953,7 @@ function AnalyticsSection({ attemptId }: { attemptId: string }) {
                           <span className="text-xs text-muted-foreground">—</span>
                         ) : (
                           <div className="flex items-center gap-2">
-                            <div className="h-1.5 w-12 shrink-0 overflow-hidden rounded-full bg-muted">
+                            <div className="h-2 w-12 shrink-0 overflow-hidden rounded-full bg-muted/80 shadow-inner">
                               <div
                                 className={cn('h-full rounded-full',
                                   c.accuracy >= 60 ? 'bg-emerald-500 dark:bg-emerald-400' : c.accuracy >= 40 ? 'bg-amber-500 dark:bg-amber-400' : 'bg-rose-500 dark:bg-rose-400')}
@@ -911,7 +978,7 @@ function AnalyticsSection({ attemptId }: { attemptId: string }) {
 
       {/* ---------- Difficulty + topic/subtopic breakdown ---------- */}
       <TabsContent value="breakdown" className="mt-3 space-y-4">
-        <div className="overflow-x-auto rounded-xl border border-border">
+        <div className="overflow-x-auto rounded-[1.5rem] border border-border/70 bg-card/50 shadow-[0_14px_40px_-26px_rgba(15,23,42,0.5)] backdrop-blur-xl">
           <p className="border-b border-border px-3 py-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
             By difficulty
           </p>
@@ -947,7 +1014,7 @@ function AnalyticsSection({ attemptId }: { attemptId: string }) {
           </Table>
         </div>
 
-        <div className="overflow-x-auto rounded-xl border border-border">
+        <div className="overflow-x-auto rounded-[1.5rem] border border-border/70 bg-card/50 shadow-[0_14px_40px_-26px_rgba(15,23,42,0.5)] backdrop-blur-xl">
           <p className="border-b border-border px-3 py-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
             By topic / subtopic — weakest first{report.breakdowns.topics.length > 15 && ` (showing 15 of ${report.breakdowns.topics.length})`}
           </p>
@@ -1002,12 +1069,12 @@ function AnalyticsSection({ attemptId }: { attemptId: string }) {
       {/* ---------- Selection insights ---------- */}
       <TabsContent value="selection" className="mt-3 space-y-3">
         {report.selection.observations.length === 0 ? (
-          <p className="rounded-xl border border-dashed border-border p-6 text-center text-sm text-muted-foreground">
+          <p className="rounded-[1.5rem] border border-dashed border-indigo-400/35 bg-indigo-500/[0.04] backdrop-blur p-6 text-center text-sm text-muted-foreground">
             No inefficient question selection detected in this test.
           </p>
         ) : (
           report.selection.observations.map((o) => (
-            <Card key={o.questionId}>
+            <Card key={o.questionId} className="rounded-[1.5rem] border border-border/70 bg-card/60 bg-gradient-to-br from-indigo-500/[0.05] via-transparent to-cyan-500/[0.04] shadow-[0_14px_40px_-24px_rgba(15,23,42,0.5)] backdrop-blur-xl py-0">
               <CardContent className="p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
                   <span className="min-w-0 truncate">Q{o.order + 1} · {o.publicId} · {o.chapterName}</span>
@@ -1033,31 +1100,31 @@ function AnalyticsSection({ attemptId }: { attemptId: string }) {
       <TabsContent value="compare" className="mt-3 space-y-4">
         {historyLoading && (
           <div className="space-y-3">
-            <Skeleton className="h-52 w-full" />
-            <Skeleton className="h-24 w-full" />
+            <Skeleton className="rounded-[1.5rem] h-52 w-full" />
+            <Skeleton className="rounded-[1.5rem] h-24 w-full" />
           </div>
         )}
 
         {!historyLoading && historyError && (
-          <div className="rounded-xl border border-dashed border-border p-5">
+          <div className="rounded-[1.5rem] border border-dashed border-indigo-400/35 bg-indigo-500/[0.04] backdrop-blur p-5">
             <p className="flex items-center gap-2 text-sm text-muted-foreground">
               <AlertTriangle className="h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" /> {historyError}
             </p>
-            <Button variant="outline" size="sm" className="mt-3" onClick={() => setHistoryNonce((n) => n + 1)}>
+            <Button variant="outline" size="sm" className="mt-3 h-auto min-h-11 whitespace-normal rounded-full border-border/80 bg-background/40 backdrop-blur hover:border-indigo-400/50 hover:bg-indigo-500/[0.06] focus-visible:ring-2 focus-visible:ring-cyan-400/70" onClick={() => setHistoryNonce((n) => n + 1)}>
               <RefreshCw className="mr-2 h-3.5 w-3.5" /> Retry
             </Button>
           </div>
         )}
 
         {!historyLoading && !historyError && timeline.length < 2 && (
-          <p className="rounded-xl border border-dashed border-border p-6 text-center text-sm text-muted-foreground">
+          <p className="rounded-[1.5rem] border border-dashed border-indigo-400/35 bg-indigo-500/[0.04] backdrop-blur p-6 text-center text-sm text-muted-foreground">
             Take more mocks to unlock comparisons.
           </p>
         )}
 
         {!historyLoading && !historyError && latest && previous && (
           <>
-            <div className="rounded-xl border border-border p-4">
+            <div className="rounded-[1.5rem] border border-border/70 bg-card/60 bg-gradient-to-br from-indigo-500/[0.05] via-transparent to-cyan-500/[0.04] shadow-[0_14px_40px_-24px_rgba(15,23,42,0.5)] backdrop-blur-xl p-4 sm:p-5">
               <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Accuracy across mocks</p>
               <div className="h-52">
                 <ResponsiveContainer width="100%" height="100%">
@@ -1085,9 +1152,9 @@ function AnalyticsSection({ attemptId }: { attemptId: string }) {
                       type="monotone"
                       dataKey="accuracy"
                       name="Accuracy"
-                      stroke="var(--primary)"
+                      stroke="#6366f1"
                       strokeWidth={2.5}
-                      dot={{ r: 3, fill: 'var(--primary)' }}
+                      dot={{ r: 3.5, fill: '#22d3ee', stroke: '#6366f1', strokeWidth: 2 }}
                       connectNulls
                     />
                   </LineChart>
@@ -1095,7 +1162,7 @@ function AnalyticsSection({ attemptId }: { attemptId: string }) {
               </div>
             </div>
 
-            <div className="rounded-xl border border-border p-4">
+            <div className="rounded-[1.5rem] border border-border/70 bg-card/60 bg-gradient-to-br from-indigo-500/[0.05] via-transparent to-cyan-500/[0.04] shadow-[0_14px_40px_-24px_rgba(15,23,42,0.5)] backdrop-blur-xl p-4 sm:p-5">
               <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                 {latest.attemptId === attemptId ? 'This mock vs previous mock' : 'Latest two attempts'}
               </p>

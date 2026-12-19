@@ -93,7 +93,7 @@ export function PyqView({ yearParam, subjectParam, chapterParam, loggedIn, onReq
   if (openedQuestion) {
     return (
       <div className="mx-auto max-w-3xl">
-        <Button variant="ghost" size="sm" onClick={() => setOpenedQuestion(null)} className="mb-4">
+        <Button variant="ghost" size="sm" onClick={() => setOpenedQuestion(null)} className="mb-5 rounded-full border border-border/70 bg-card/70 px-4 backdrop-blur hover:bg-primary/[0.08] hover:text-primary">
           <ArrowLeft className="mr-2 h-4 w-4" /> Back to list
         </Button>
         <QuestionCard
@@ -110,15 +110,22 @@ export function PyqView({ yearParam, subjectParam, chapterParam, loggedIn, onReq
   if (year == null) {
     return (
       <div className="mx-auto max-w-4xl">
-        <div className="mb-6">
-          <h1 className="flex items-center gap-2.5 text-2xl font-bold tracking-tight">
-            <Library className="h-6 w-6 text-primary" /> PYQ Library
-          </h1>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Browse previous year questions: year → subject → chapter → shift. Every question carries its original exam metadata.
-          </p>
+        <div className="relative overflow-hidden rounded-[2rem] border border-border/70 bg-gradient-to-br from-primary/[0.12] via-card/80 to-subj-physics/[0.08] p-6 shadow-[var(--shadow-pop)] backdrop-blur-xl sm:p-8">
+          <div aria-hidden className="pointer-events-none absolute -right-16 -top-20 size-56 rounded-full bg-subj-physics/15 blur-3xl" />
+          <div aria-hidden className="pointer-events-none absolute -bottom-24 left-1/3 size-48 rounded-full bg-amber-400/10 blur-3xl" />
+          <div className="relative">
+            <span className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-background/50 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-primary backdrop-blur">
+              <Library className="size-3.5" /> Previous year questions
+            </span>
+            <h1 className="mt-4 font-display text-4xl font-bold tracking-tight sm:text-5xl">
+              PYQ <span className="text-gradient-nexus">Library</span>
+            </h1>
+            <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-[15px]">
+              Browse previous year questions: year → subject → chapter → shift. Every question carries its original exam metadata.
+            </p>
+          </div>
           <form
-            className="mt-4 flex gap-2"
+            className="relative mt-6 flex items-center gap-1.5 rounded-full border border-border/80 bg-background/70 p-1.5 shadow-[var(--shadow-card)] backdrop-blur-xl transition focus-within:border-primary/50 focus-within:ring-4 focus-within:ring-primary/15"
             onSubmit={(e) => {
               e.preventDefault()
               const t = searchInput.trim()
@@ -131,22 +138,22 @@ export function PyqView({ yearParam, subjectParam, chapterParam, loggedIn, onReq
             }}
           >
             <div className="relative flex-1">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+              <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-primary" />
               <Input
                 value={searchInput}
                 onChange={(e) => setSearchInput(e.target.value)}
                 placeholder="Search questions — e.g. projectile, adiabatic, determinant…"
-                className="pl-9"
+                className="h-11 border-0 bg-transparent pl-11 text-[15px] shadow-none focus-visible:ring-0"
                 aria-label="Search question text"
               />
             </div>
-            <Button type="submit" variant="secondary">Search</Button>
+            <Button type="submit" className="h-11 shrink-0 rounded-full px-6 bg-[image:var(--nx-grad)] text-white shadow-[0_12px_30px_-12px] shadow-primary/60 hover:brightness-110">Search</Button>
           </form>
         </div>
 
         {searchQuery && (
-          <div className="mt-2">
-            <div className="flex items-center justify-between">
+          <div className="mt-7">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="text-sm text-muted-foreground">
                 Results for <span className="font-medium text-foreground">“{searchQuery}”</span>
                 {searchResults.data && ` · ${searchResults.data.total} found`}
@@ -159,7 +166,7 @@ export function PyqView({ yearParam, subjectParam, chapterParam, loggedIn, onReq
                 <X className="mr-1.5 h-3.5 w-3.5" /> Clear
               </Button>
             </div>
-            {searchResults.loading && <div className="mt-4 space-y-3"><Skeleton className="h-28" /><Skeleton className="h-28" /><Skeleton className="h-28" /></div>}
+            {searchResults.loading && <div className="mt-4 space-y-3.5"><Skeleton className="h-28" /><Skeleton className="h-28" /><Skeleton className="h-28" /></div>}
             {searchResults.error && (
               <p className="mt-4 text-sm text-rose-700 dark:text-rose-300">
                 {searchResults.error}{' '}
@@ -176,31 +183,31 @@ export function PyqView({ yearParam, subjectParam, chapterParam, loggedIn, onReq
               </p>
             )}
             {searchResults.data && searchResults.data.questions.length === 0 && (
-              <div className="mt-6 rounded-xl border border-dashed border-border p-10 text-center text-sm text-muted-foreground">
+              <div className="mt-6 rounded-[2rem] border border-dashed border-border bg-card/60 p-12 text-center text-sm leading-relaxed text-muted-foreground backdrop-blur-xl">
                 No question mentions “{searchQuery}” yet. Try a shorter or more common keyword.
               </div>
             )}
             {searchResults.data && searchResults.data.questions.length > 0 && (
               <>
                 <p className="mt-2 text-xs text-muted-foreground">page {searchResults.data.page}/{searchResults.data.pageCount}</p>
-                <div className="mt-4 space-y-3">
+                <div className="mt-4 space-y-3.5">
                   {searchResults.data.questions.map((q) => (
                     <button
                       key={q.id}
                       type="button"
                       onClick={() => setOpenedQuestion(q)}
-                      className="surface surface-hover w-full rounded-xl p-4 text-left"
+                      className="surface surface-hover group relative w-full overflow-hidden rounded-[1.75rem] p-5 text-left backdrop-blur-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 sm:p-6"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
                         <span className="flex items-center gap-2">
-                          <span className="rounded-md px-1.5 py-0.5 font-medium" style={{ color: SUBJECT_COLORS[q.subject.key], background: `color-mix(in oklab, ${SUBJECT_COLORS[q.subject.key]} 12%, transparent)` }}>
+                          <span className="rounded-full px-2.5 py-1 font-semibold ring-1 ring-inset ring-current/20" style={{ color: SUBJECT_COLORS[q.subject.key], background: `color-mix(in oklab, ${SUBJECT_COLORS[q.subject.key]} 12%, transparent)` }}>
                             {q.sourceYear ?? ''} · {q.subject.name}
                           </span>
                           {q.chapter.name}
                         </span>
                         <span>{q.sourceShift ?? ''} {q.sourceQuestionNumber != null ? `· Q${q.sourceQuestionNumber}` : ''}</span>
                       </div>
-                      <div className="mt-2 line-clamp-3 pb-0.5 text-sm leading-relaxed opacity-90 [&_.katex]:text-[0.95em]">
+                      <div className="mt-3 line-clamp-3 pb-0.5 text-[15px] leading-[1.75] opacity-95 [&_.katex]:text-[0.95em]">
                         {/* math renders properly — raw-stripped formulas ("frac{V}{I}") read as broken text */}
                         <MathText text={previewText(q.text)} />
                       </div>
@@ -208,11 +215,11 @@ export function PyqView({ yearParam, subjectParam, chapterParam, loggedIn, onReq
                   ))}
                 </div>
                 {searchResults.data.pageCount > 1 && (
-                  <div className="mt-6 flex items-center justify-center gap-3">
+                  <div className="mt-7 flex items-center justify-center gap-3 [&>button]:h-11 [&>button]:rounded-full [&>button]:px-5">
                     <Button variant="outline" size="sm" disabled={searchPage <= 1} onClick={() => setSearchPage(searchPage - 1)}>
                       <ChevronLeft className="h-4 w-4" /> Prev
                     </Button>
-                    <span className="text-sm text-muted-foreground">{searchPage} / {searchResults.data.pageCount}</span>
+                    <span className="rounded-full border border-border/70 bg-card/70 px-3.5 py-1.5 font-mono text-sm tabular-nums backdrop-blur">{searchPage} / {searchResults.data.pageCount}</span>
                     <Button variant="outline" size="sm" disabled={searchPage >= searchResults.data.pageCount} onClick={() => setSearchPage(searchPage + 1)}>
                       Next <ChevronRight className="h-4 w-4" />
                     </Button>
@@ -225,7 +232,7 @@ export function PyqView({ yearParam, subjectParam, chapterParam, loggedIn, onReq
 
         {!searchQuery && (
           <>
-        {yearsData.loading && <div className="grid gap-4 sm:grid-cols-2"><Skeleton className="h-28" /><Skeleton className="h-28" /><Skeleton className="h-28" /><Skeleton className="h-28" /></div>}
+        {yearsData.loading && <div className="mt-6 grid gap-4 sm:grid-cols-2 [&>*]:rounded-[1.75rem]"><Skeleton className="h-28" /><Skeleton className="h-28" /><Skeleton className="h-28" /><Skeleton className="h-28" /></div>}
         {yearsData.error && (
           <p className="text-sm text-rose-700 dark:text-rose-300">
             {yearsData.error}{' '}
@@ -235,7 +242,7 @@ export function PyqView({ yearParam, subjectParam, chapterParam, loggedIn, onReq
           </p>
         )}
         {yearsData.data && (
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {ALL_YEARS.map((y) => {
               const d = yearsData.data?.years.find((x) => x.year === y)
               const total = d?.total ?? 0
@@ -246,23 +253,23 @@ export function PyqView({ yearParam, subjectParam, chapterParam, loggedIn, onReq
                     disabled={total === 0}
                     onClick={() => navigate(`/pyq/${y}`)}
                     className={cn(
-                      'w-full rounded-2xl p-5 text-left transition-colors',
-                      total > 0 ? 'surface surface-hover' : 'border border-dashed border-border/60 opacity-70'
+                      'group relative w-full overflow-hidden rounded-[1.75rem] p-6 text-left backdrop-blur-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60',
+                      total > 0 ? 'surface surface-hover' : 'border border-dashed border-border/60 bg-card/40 opacity-70'
                     )}
                   >
                     <div className="flex items-center justify-between">
-                      <Calendar className="h-5 w-5 text-primary" />
+                      <span aria-hidden className="flex size-10 items-center justify-center rounded-2xl bg-gradient-to-br from-primary/25 to-subj-physics/15 text-primary ring-1 ring-inset ring-primary/30"><Calendar className="h-5 w-5" /></span>
                       {/* no chevron on disabled cards — they imply interactivity */}
-                      {total > 0 && <ChevronRight className="h-4 w-4 text-muted-foreground" />}
+                      {total > 0 && <span aria-hidden className="flex size-8 items-center justify-center rounded-full border border-border/70 bg-background/60 text-muted-foreground transition group-hover:border-primary/40 group-hover:text-primary"><ChevronRight className="h-4 w-4" /></span>}
                     </div>
-                    <div className="mt-3 font-mono text-xl font-bold">{y}</div>
-                    <div className="mt-0.5 text-xs text-muted-foreground">
+                    <div className="mt-5 font-display text-4xl font-bold tracking-tight tabular-nums">{y}</div>
+                    <div className="mt-1 text-xs font-medium text-muted-foreground">
                       {total > 0 ? `${total.toLocaleString('en-IN')} questions` : 'coming soon'}
                     </div>
                     {d && (
-                      <div className="mt-3 flex flex-wrap gap-1.5">
+                      <div className="mt-4 flex flex-wrap gap-1.5">
                         {Object.entries(d.subjects).map(([k, v]) => (
-                          <span key={k} className="rounded-md px-1.5 py-0.5 text-[11px] font-medium"
+                          <span key={k} className="rounded-full px-2.5 py-1 text-[11px] font-semibold tabular-nums ring-1 ring-inset ring-current/20"
                             style={{ color: SUBJECT_COLORS[k], background: `color-mix(in oklab, ${SUBJECT_COLORS[k]} 12%, transparent)` }}>
                             {/* letter label: color-only chips fail WCAG 1.4.1 */}
                             {k === 'physics' ? 'P' : k === 'chemistry' ? 'C' : k === 'mathematics' ? 'M' : k[0].toUpperCase()} {v.toLocaleString('en-IN')}
@@ -276,10 +283,10 @@ export function PyqView({ yearParam, subjectParam, chapterParam, loggedIn, onReq
             })}
             {/* 8 year cards in a 3-col grid leave a hole — complete the row with
                 a non-interactive provenance tile instead of empty space */}
-            <div className="flex flex-col justify-between rounded-2xl border border-dashed border-border/60 p-5 opacity-80">
-              <FileStack className="h-5 w-5 text-muted-foreground" />
+            <div className="relative flex flex-col justify-between overflow-hidden rounded-[1.75rem] border border-dashed border-amber-500/35 bg-gradient-to-br from-amber-500/[0.09] via-card/60 to-primary/[0.07] p-6 backdrop-blur-xl">
+              <span aria-hidden className="flex size-10 items-center justify-center rounded-2xl bg-amber-500/15 text-amber-600 ring-1 ring-inset ring-amber-500/35 dark:text-amber-300"><FileStack className="h-5 w-5" /></span>
               <div className="mt-3">
-                <div className="text-sm font-semibold">Every paper. Every shift.</div>
+                <div className="font-display text-lg font-semibold tracking-tight">Every paper. Every shift.</div>
                 <div className="mt-1 text-xs leading-relaxed text-muted-foreground">
                   Original NTA questions with exam figures — morning and evening shifts for all listed years.
                 </div>
@@ -297,11 +304,11 @@ export function PyqView({ yearParam, subjectParam, chapterParam, loggedIn, onReq
   if (!subjectParam) {
     return (
       <div className="mx-auto max-w-4xl">
-        <Button variant="ghost" size="sm" onClick={() => navigate('/pyq')} className="mb-4">
+        <Button variant="ghost" size="sm" onClick={() => navigate('/pyq')} className="mb-5 rounded-full border border-border/70 bg-card/70 px-4 backdrop-blur hover:bg-primary/[0.08] hover:text-primary">
           <ArrowLeft className="mr-2 h-4 w-4" /> All years
         </Button>
-        <h1 className="text-2xl font-bold tracking-tight">JEE Main {year}</h1>
-        <p className="mt-1 text-sm text-muted-foreground">Pick a subject to see its chapter-wise breakdown and analysis.</p>
+        <h1 className="font-display text-4xl font-bold tracking-tight sm:text-5xl">JEE Main <span className="text-gradient-nexus">{year}</span></h1>
+        <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-[15px]">Pick a subject to see its chapter-wise breakdown and analysis.</p>
         {breakdown.loading && <div className="mt-6 space-y-3"><Skeleton className="h-24" /><Skeleton className="h-24" /></div>}
         {breakdown.error && !breakdown.loading && (
           <p className="mt-6 text-sm text-rose-700 dark:text-rose-300">
@@ -317,27 +324,27 @@ export function PyqView({ yearParam, subjectParam, chapterParam, loggedIn, onReq
               const totalQ = s.chapters.reduce((a, c) => a + c.questionCount, 0)
               const attempted = s.chapters.reduce((a, c) => a + c.attempted, 0)
               return (
-                <Card key={s.key}>
-                  <CardContent className="p-5">
-                    <button type="button" className="flex w-full items-center justify-between text-left"
+                <Card key={s.key} className="overflow-hidden rounded-[2rem] border-border/70 bg-card/85 shadow-[var(--shadow-pop)] backdrop-blur-xl">
+                  <CardContent className="p-5 sm:p-7">
+                    <button type="button" className="group flex w-full items-center justify-between gap-3 rounded-2xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
                       onClick={() => navigate(`/pyq/${year}/${s.key}`)}>
                       <div>
                         <div className="flex items-center gap-2">
-                          <span className="text-lg font-bold" style={{ color: SUBJECT_COLORS[s.key] }}>{s.name}</span>
+                          <span className="font-display text-2xl font-bold tracking-tight" style={{ color: SUBJECT_COLORS[s.key] }}>{s.name}</span>
                           <Badge variant="secondary">{totalQ} questions</Badge>
                           {attempted > 0 && <Badge variant="outline" className="border-primary/30 text-primary">{attempted} attempted</Badge>}
                         </div>
                         <p className="mt-1 text-sm text-muted-foreground">{s.chapters.length} chapters</p>
                       </div>
-                      <ChevronRight className="h-5 w-5 text-muted-foreground" />
+                      <span aria-hidden className="flex size-10 shrink-0 items-center justify-center rounded-full border border-border/70 bg-background/60 text-muted-foreground transition group-hover:border-primary/40 group-hover:text-primary"><ChevronRight className="h-5 w-5" /></span>
                     </button>
-                    <div className="mt-4 grid gap-1.5 sm:grid-cols-2">
+                    <div className="mt-5 grid gap-2 sm:grid-cols-2">
                       {s.chapters.map((c) => (
                         <button
                           key={c.key}
                           type="button"
                           onClick={() => navigate(`/pyq/${year}/${s.key}?chapter=${encodeURIComponent(c.key)}`)}
-                          className="flex items-center justify-between gap-2 rounded-lg border border-border/60 px-3 py-2 text-left text-sm transition-colors hover:border-primary/40 hover:bg-primary/[0.04]"
+                          className="flex min-h-12 items-center justify-between gap-2 rounded-2xl border border-border/60 bg-background/45 px-4 py-2.5 text-left text-sm backdrop-blur transition motion-safe:hover:-translate-y-px hover:border-primary/45 hover:bg-primary/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
                         >
                           <span className="truncate">{c.name}</span>
                           <span className="flex shrink-0 items-center gap-2 text-xs text-muted-foreground">
@@ -346,7 +353,7 @@ export function PyqView({ yearParam, subjectParam, chapterParam, loggedIn, onReq
                                 {c.accuracy}%
                               </span>
                             )}
-                            <span>{c.questionCount} Q</span>
+                            <span className="rounded-full bg-muted px-2 py-0.5 font-medium tabular-nums">{c.questionCount} Q</span>
                           </span>
                         </button>
                       ))}
@@ -364,15 +371,15 @@ export function PyqView({ yearParam, subjectParam, chapterParam, loggedIn, onReq
   // ---------- question list ----------
   return (
     <div className="mx-auto max-w-3xl">
-      <Button variant="ghost" size="sm" onClick={() => navigate(`/pyq/${year}`)} className="mb-4">
+      <Button variant="ghost" size="sm" onClick={() => navigate(`/pyq/${year}`)} className="mb-5 rounded-full border border-border/70 bg-card/70 px-4 backdrop-blur hover:bg-primary/[0.08] hover:text-primary">
         <ArrowLeft className="mr-2 h-4 w-4" /> {year} breakdown
       </Button>
-      <h1 className="text-2xl font-bold tracking-tight capitalize">
+      <h1 className="font-display text-4xl font-bold tracking-tight capitalize sm:text-[2.6rem]">
         JEE Main {year} · <span style={{ color: SUBJECT_COLORS[subjectParam] }}>{subjectParam}</span>
       </h1>
       {chapterFilter !== 'all' && <p className="mt-1 text-sm text-muted-foreground">Chapter filter: {chapterFilter.split(':')[1]?.replace(/-/g, ' ')}</p>}
 
-      <div className="mt-4 flex flex-wrap items-center gap-2">
+      <div className="mt-6 flex flex-wrap items-center gap-2 rounded-[1.75rem] border border-border/70 bg-card/70 p-3 shadow-[var(--shadow-card)] backdrop-blur-xl [&_[data-slot=select-trigger]]:h-11 [&_[data-slot=select-trigger]]:rounded-full [&_[data-slot=select-trigger]]:border-border/80 [&_[data-slot=select-trigger]]:bg-background/60 [&_[data-slot=select-trigger]]:px-4">
         <Select value={shiftFilter} onValueChange={(v) => { setShiftFilter(v); setPage(1) }}>
           <SelectTrigger className="h-9 w-[150px] text-xs"><SelectValue placeholder="Shift" /></SelectTrigger>
           <SelectContent>
@@ -435,7 +442,7 @@ export function PyqView({ yearParam, subjectParam, chapterParam, loggedIn, onReq
           <Button
             variant="ghost"
             size="sm"
-            className="h-9 text-xs"
+            className="h-11 rounded-full px-4 text-xs text-muted-foreground hover:bg-rose-500/10 hover:text-rose-600 dark:hover:text-rose-300"
             onClick={() => { setShiftFilter('all'); setTypeFilter('all'); setChapterFilter('all'); setDifficultyFilter('all'); setStatusFilter('all'); setPage(1) }}
           >
             <X className="mr-1 h-3.5 w-3.5" /> Clear
@@ -463,7 +470,7 @@ export function PyqView({ yearParam, subjectParam, chapterParam, loggedIn, onReq
         </p>
       )}
       {list.data && list.data.questions.length === 0 && (
-        <div className="mt-8 rounded-xl border border-dashed border-border p-10 text-center text-sm text-muted-foreground">
+        <div className="mt-8 rounded-[2rem] border border-dashed border-border bg-card/60 p-12 text-center text-sm leading-relaxed text-muted-foreground backdrop-blur-xl">
           {statusFilter === 'incorrect'
             ? 'No incorrect questions here — nice. Try the unattempted filter for fresh ones.'
             : statusFilter === 'correct'
@@ -474,22 +481,22 @@ export function PyqView({ yearParam, subjectParam, chapterParam, loggedIn, onReq
       {list.data && list.data.questions.length > 0 && (
         <>
           <p className="mt-2 text-xs text-muted-foreground">{list.data.total} questions · page {list.data.page}/{list.data.pageCount}</p>
-          <div className="mt-4 space-y-3">
+          <div className="mt-4 space-y-3.5">
             {list.data.questions.map((q) => (
               <button
                 key={q.id}
                 type="button"
                 onClick={() => openQuestion(q)}
-                className="surface surface-hover w-full rounded-xl p-4 text-left"
+                className="surface surface-hover group relative w-full overflow-hidden rounded-[1.75rem] p-5 text-left backdrop-blur-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 sm:p-6"
               >
                 <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
                   <span>{q.publicId} · {q.chapter.name}</span>
                   <span>{q.sourceShift ?? ''} {q.sourceQuestionNumber != null ? `· Q${q.sourceQuestionNumber}` : ''}</span>
                 </div>
-                <div className="mt-2 line-clamp-3 pb-0.5 text-sm leading-relaxed opacity-90 [&_.katex]:text-[0.95em]">
+                <div className="mt-3 line-clamp-3 pb-0.5 text-[15px] leading-[1.75] opacity-95 [&_.katex]:text-[0.95em]">
                   <MathText text={previewText(q.text)} />
                 </div>
-                <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                <div className="mt-3.5 flex flex-wrap items-center gap-1.5 [&>*]:rounded-full [&>*]:px-2.5">
                   <Badge variant="outline" className="text-[11px]">{q.type.replace('_', ' ')}</Badge>
                   <Badge variant="outline" className="text-[11px] capitalize">{q.difficulty}</Badge>
                   {q.attemptStatus && (
@@ -503,11 +510,11 @@ export function PyqView({ yearParam, subjectParam, chapterParam, loggedIn, onReq
             ))}
           </div>
           {list.data.pageCount > 1 && (
-            <div className="mt-6 flex items-center justify-center gap-3">
+            <div className="mt-7 flex items-center justify-center gap-3 [&>button]:h-11 [&>button]:rounded-full [&>button]:px-5">
               <Button variant="outline" size="sm" disabled={page <= 1} onClick={() => setPage(page - 1)}>
                 <ChevronLeft className="h-4 w-4" /> Prev
               </Button>
-              <span className="text-sm text-muted-foreground">{page} / {list.data.pageCount}</span>
+              <span className="rounded-full border border-border/70 bg-card/70 px-3.5 py-1.5 font-mono text-sm tabular-nums backdrop-blur">{page} / {list.data.pageCount}</span>
               <Button variant="outline" size="sm" disabled={page >= list.data.pageCount} onClick={() => setPage(page + 1)}>
                 Next <ChevronRight className="h-4 w-4" />
               </Button>

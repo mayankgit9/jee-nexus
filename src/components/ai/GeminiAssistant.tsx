@@ -246,19 +246,19 @@ export function GeminiAssistant() {
   ]
 
   return (
-    <div className="fixed bottom-[5.5rem] right-4 z-50 flex flex-col items-end gap-3 lg:bottom-6">
+    <div className="fixed bottom-[5.5rem] right-4 z-50 flex flex-col items-end gap-3 lg:bottom-6 lg:right-6">
       {open && (
         <section
           aria-label="Gemini AI assistant"
-          className="flex h-[min(620px,calc(100dvh-10rem))] w-[min(400px,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-2xl"
+          className="flex h-[min(640px,calc(100dvh-10rem))] w-[min(410px,calc(100vw-2rem))] flex-col overflow-hidden rounded-[1.9rem] border border-border/80 bg-card/90 shadow-[0_36px_90px_-28px] shadow-black/70 ring-1 ring-inset ring-white/10 backdrop-blur-2xl"
         >
           {/* header */}
-          <header className="flex items-center gap-2 border-b border-border px-4 py-3">
-            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary/15 text-primary ring-1 ring-primary/30">
-              <Sparkles className="h-4 w-4" />
+          <header className="relative flex items-center gap-2.5 border-b border-border/70 bg-gradient-to-r from-primary/[0.13] via-transparent to-subj-physics/[0.1] px-4 py-3.5">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-[image:var(--nx-grad)] text-white shadow-[0_10px_24px_-10px] shadow-primary/80">
+              <Sparkles className="h-4.5 w-4.5" />
             </span>
             <div className="min-w-0 flex-1">
-              <p className="text-sm font-semibold leading-tight">Gemini Assistant</p>
+              <p className="font-display text-[15px] font-semibold leading-tight tracking-tight">Gemini Assistant</p>
               <p className="truncate text-[11px] text-muted-foreground" title={q ? `${q.subject} · ${q.chapter}` : ctx.pageLabel}>
                 {q
                   ? `Seeing this question · ${q.subject}${q.chapter ? ` · ${q.chapter}` : ''}${q.submitted ? ' · submitted' : ''}`
@@ -269,7 +269,7 @@ export function GeminiAssistant() {
               <button
                 type="button"
                 onClick={() => { persist([]); setError(null) }}
-                className="flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground"
+                className="flex size-9 shrink-0 items-center justify-center rounded-full text-muted-foreground transition hover:bg-primary/10 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
                 aria-label="Clear chat history"
                 title="Clear chat"
               >
@@ -279,7 +279,7 @@ export function GeminiAssistant() {
             <button
               type="button"
               onClick={() => { setOpen(false); navigate('/settings') }}
-              className="flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground"
+              className="flex size-9 shrink-0 items-center justify-center rounded-full text-muted-foreground transition hover:bg-primary/10 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
               aria-label="AI assistant settings"
               title="Settings"
             >
@@ -288,7 +288,7 @@ export function GeminiAssistant() {
             <button
               type="button"
               onClick={() => setOpen(false)}
-              className="flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground"
+              className="flex size-9 shrink-0 items-center justify-center rounded-full text-muted-foreground transition hover:bg-primary/10 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
               aria-label="Close AI assistant"
             >
               <X className="h-4 w-4" />
@@ -297,18 +297,20 @@ export function GeminiAssistant() {
 
           {hasKey === false ? (
             /* setup CTA */
-            <div className="flex flex-1 flex-col items-center justify-center gap-3 px-6 text-center">
-              <span className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary ring-1 ring-primary/30">
-                <KeyRound className="h-5 w-5" />
+            <div className="relative flex flex-1 flex-col items-center justify-center gap-3 overflow-hidden px-7 text-center">
+              <div aria-hidden className="pointer-events-none absolute left-1/2 top-10 h-32 w-56 -translate-x-1/2 rounded-full bg-primary/15 blur-3xl" />
+              <span className="relative flex size-16 items-center justify-center rounded-[1.4rem] bg-gradient-to-br from-primary/25 to-subj-physics/15 text-primary ring-1 ring-inset ring-primary/35">
+                <KeyRound className="h-6 w-6" />
               </span>
-              <p className="text-sm font-semibold">Add your Gemini API key</p>
-              <p className="text-xs leading-relaxed text-muted-foreground">
+              <p className="relative font-display text-lg font-semibold tracking-tight">Add your Gemini API key</p>
+              <p className="relative text-xs leading-[1.75] text-muted-foreground">
                 The assistant runs on your own free Gemini key and can see the question
                 you&apos;re on. It stays stored only in this browser — and it switches
                 itself off while you&apos;re giving a test.
               </p>
               <Button
                 size="sm"
+                className="relative mt-2 h-11 rounded-full px-6 bg-[image:var(--nx-grad)] text-white shadow-[0_12px_30px_-12px] shadow-primary/60 hover:brightness-110"
                 onClick={() => { setOpen(false); navigate('/settings') }}
               >
                 Open Settings
@@ -317,13 +319,13 @@ export function GeminiAssistant() {
           ) : (
             <>
               {/* messages */}
-              <div ref={listRef} className="flex-1 space-y-3 overflow-y-auto px-4 py-3">
+              <div ref={listRef} className="flex-1 space-y-3.5 overflow-y-auto bg-gradient-to-b from-primary/[0.045] via-transparent to-subj-physics/[0.04] px-4 py-4">
                 {turns.length === 0 && !streaming && (
-                  <div className="space-y-2 pt-2 text-center">
-                    <p className="text-sm font-medium">
+                  <div className="mx-auto max-w-[290px] space-y-2.5 rounded-[1.5rem] border border-dashed border-border/80 bg-background/45 px-5 py-6 text-center backdrop-blur">
+                    <p className="font-display text-base font-semibold tracking-tight">
                       {q ? 'Stuck on this question?' : 'Ask any JEE doubt'}
                     </p>
-                    <p className="text-xs leading-relaxed text-muted-foreground">
+                    <p className="relative text-xs leading-[1.75] text-muted-foreground">
                       {q
                         ? 'I can see the question on your screen. Ask for a hint, the formula, or a full explanation.'
                         : 'Open a practice or PYQ question and I’ll see it automatically — or just ask a concept doubt.'}
@@ -333,16 +335,16 @@ export function GeminiAssistant() {
                 {turns.map((t, i) => (
                   <div key={i} className={cn('flex w-full gap-2', t.role === 'user' ? 'justify-end' : 'justify-start')}>
                     {t.role === 'assistant' && (
-                      <span className="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/15 text-primary">
+                      <span className="mt-1 flex size-7 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primary/25 to-subj-physics/15 text-primary ring-1 ring-inset ring-primary/30">
                         <Bot className="h-3.5 w-3.5" />
                       </span>
                     )}
                     <div
                       className={cn(
-                        'max-w-[85%] rounded-2xl px-3 py-2 text-sm leading-relaxed',
+                        'max-w-[85%] rounded-[1.3rem] px-3.5 py-2.5 text-sm leading-[1.7]',
                         t.role === 'user'
-                          ? 'rounded-br-md bg-primary text-primary-foreground'
-                          : 'rounded-bl-md border border-border bg-background'
+                          ? 'rounded-br-md bg-[image:var(--nx-grad)] text-white shadow-[0_14px_30px_-16px] shadow-primary/80'
+                          : 'rounded-bl-md border border-border/80 bg-background/70 shadow-sm backdrop-blur'
                       )}
                     >
                       {t.role === 'user' ? (
@@ -352,7 +354,7 @@ export function GeminiAssistant() {
                       )}
                     </div>
                     {t.role === 'user' && (
-                      <span className="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground">
+                      <span className="mt-1 flex size-7 shrink-0 items-center justify-center rounded-xl bg-amber-500/15 text-amber-600 ring-1 ring-inset ring-amber-500/30 dark:text-amber-300">
                         <User className="h-3.5 w-3.5" />
                       </span>
                     )}
@@ -360,17 +362,17 @@ export function GeminiAssistant() {
                 ))}
                 {sending && (
                   <div className="flex gap-2">
-                    <span className="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/15 text-primary">
+                    <span className="mt-1 flex size-7 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primary/25 to-subj-physics/15 text-primary ring-1 ring-inset ring-primary/30">
                       <Bot className="h-3.5 w-3.5" />
                     </span>
-                    <div className="max-w-[85%] rounded-2xl rounded-bl-md border border-border bg-background px-3 py-2 text-sm leading-relaxed">
+                    <div className="max-w-[85%] rounded-[1.3rem] rounded-bl-md border border-border/80 bg-background/70 px-3.5 py-2.5 text-sm leading-[1.7] shadow-sm backdrop-blur">
                       {streaming?.trim() ? (
                         <MathText text={streaming} className="[&>*:first-child]:mt-0 [&>*:last-child]:mb-0" />
                       ) : (
                         <span className="flex items-center gap-1 py-1" aria-label="Gemini is thinking">
-                          <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-muted-foreground/60 [animation-delay:0ms]" />
-                          <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-muted-foreground/60 [animation-delay:150ms]" />
-                          <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-muted-foreground/60 [animation-delay:300ms]" />
+                          <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-primary [animation-delay:0ms] motion-reduce:animate-none" />
+                          <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-subj-physics [animation-delay:150ms] motion-reduce:animate-none" />
+                          <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-amber-400 [animation-delay:300ms] motion-reduce:animate-none" />
                         </span>
                       )}
                     </div>
@@ -379,13 +381,13 @@ export function GeminiAssistant() {
               </div>
 
               {error && (
-                <p className="border-t border-destructive/30 bg-destructive/10 px-4 py-2 text-xs text-destructive" role="alert">
+                <p className="mx-3 mb-1 rounded-2xl border border-rose-500/30 bg-rose-500/[0.1] px-4 py-2.5 text-xs font-medium leading-relaxed text-rose-700 dark:text-rose-200" role="alert">
                   {error}
                 </p>
               )}
 
               {/* quick actions */}
-              <div className="flex flex-wrap gap-1.5 border-t border-border px-3 pt-2.5">
+              <div className="flex flex-wrap gap-1.5 border-t border-border/60 px-3.5 pt-3">
                 {quickActions.map((a) => (
                   <button
                     key={a.action}
@@ -393,7 +395,7 @@ export function GeminiAssistant() {
                     disabled={a.disabled || sending || hasKey === null}
                     title={a.title}
                     onClick={() => void send(a.prompt, a.action)}
-                    className="inline-flex items-center gap-1 rounded-full border border-border px-2.5 py-1 text-[11px] font-medium text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground disabled:cursor-not-allowed disabled:opacity-40"
+                    className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-border/80 bg-background/55 px-3 py-1.5 text-[11px] font-semibold text-muted-foreground backdrop-blur transition-all duration-200 motion-safe:hover:-translate-y-px hover:border-primary/50 hover:bg-primary/[0.09] hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0"
                   >
                     <a.icon className="h-3 w-3" /> {a.label}
                   </button>
@@ -401,8 +403,8 @@ export function GeminiAssistant() {
               </div>
 
               {/* composer */}
-              <div className="p-3">
-                <div className="flex items-end gap-2">
+              <div className="p-3.5 pt-2.5">
+                <div className="flex items-end gap-1.5 rounded-[1.6rem] border border-border/80 bg-background/65 p-1.5 shadow-[var(--shadow-card)] backdrop-blur-xl transition focus-within:border-primary/55 focus-within:ring-4 focus-within:ring-primary/15">
                   <textarea
                     value={draft}
                     onChange={(e) => setDraft(e.target.value)}
@@ -414,7 +416,7 @@ export function GeminiAssistant() {
                     }}
                     rows={Math.min(4, draft.split('\n').length)}
                     placeholder={q ? 'Ask about this question…' : 'Ask a doubt…'}
-                    className="max-h-28 min-h-[42px] flex-1 resize-none rounded-xl border border-border bg-background px-3 py-2.5 text-sm outline-none transition-colors placeholder:text-muted-foreground/70 focus:border-primary/50"
+                    className="max-h-28 min-h-[44px] flex-1 resize-none rounded-[1.3rem] border-0 bg-transparent px-3.5 py-3 text-sm leading-relaxed outline-none placeholder:text-muted-foreground/70 focus:ring-0"
                     aria-label="Message the Gemini assistant"
                   />
                   {sending ? (
@@ -422,7 +424,7 @@ export function GeminiAssistant() {
                       size="icon"
                       variant="outline"
                       onClick={() => abortRef.current?.abort()}
-                      className="h-[42px] w-[42px] shrink-0 rounded-xl"
+                      className="size-11 shrink-0 rounded-full border-rose-500/40 bg-rose-500/[0.08] text-rose-600 hover:bg-rose-500/[0.15] hover:text-rose-700 dark:text-rose-300"
                       aria-label="Stop generating"
                     >
                       <Square className="h-4 w-4" />
@@ -432,14 +434,14 @@ export function GeminiAssistant() {
                       size="icon"
                       onClick={() => void send(draft)}
                       disabled={!draft.trim() || hasKey === null}
-                      className="h-[42px] w-[42px] shrink-0 rounded-xl"
+                      className="size-11 shrink-0 rounded-full bg-[image:var(--nx-grad)] text-white shadow-[0_12px_30px_-12px] shadow-primary/60 hover:brightness-110"
                       aria-label="Send message"
                     >
                       {hasKey === null ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
                     </Button>
                   )}
                 </div>
-                <p className="mt-1.5 text-center text-[10px] text-muted-foreground">
+                <p className="mt-2 text-center text-[10px] tracking-wide text-muted-foreground">
                   Powered by your Gemini key · off during tests · verify AI answers
                 </p>
               </div>
@@ -454,9 +456,10 @@ export function GeminiAssistant() {
         onClick={() => setOpen((o) => !o)}
         aria-label={open ? 'Close Gemini AI assistant' : 'Open Gemini AI assistant'}
         aria-expanded={open}
-        className="flex h-12 w-12 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg shadow-primary/25 transition-transform hover:scale-105 active:scale-95"
+        className="group relative flex size-14 items-center justify-center rounded-full bg-[image:var(--nx-grad)] text-white shadow-[0_18px_40px_-14px] shadow-primary/80 ring-1 ring-inset ring-white/25 transition-transform duration-200 motion-safe:hover:scale-105 motion-safe:active:scale-95 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/40"
       >
-        {open ? <X className="h-5 w-5" /> : <Sparkles className="h-5 w-5" />}
+        {open ? <X className="h-5.5 w-5.5" /> : <Sparkles className="h-5.5 w-5.5 transition-transform duration-300 motion-safe:group-hover:rotate-12" />}
+        {!open && hasKey && <span aria-hidden className="absolute right-0.5 top-0.5 size-3 rounded-full border-2 border-background bg-amber-400 shadow-[0_0_10px_2px] shadow-amber-400/60" />}
       </button>
     </div>
   )

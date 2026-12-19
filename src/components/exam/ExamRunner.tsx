@@ -663,9 +663,9 @@ export function ExamRunner({ data, onFinish }: { data: StartResponse; onFinish: 
 
   if (!current) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center gap-4 p-8 text-center">
+      <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-background bg-[radial-gradient(60rem_30rem_at_50%_-10%,rgba(99,102,241,0.18),transparent_65%)] p-6 text-center">
         <p className="text-lg font-medium">This test has no questions.</p>
-        <button className="underline text-sm" onClick={() => onFinish()}>Back to mock tests</button>
+        <button className="min-h-11 rounded-full px-4 text-sm font-semibold text-indigo-600 underline-offset-4 hover:underline dark:text-cyan-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/80 focus-visible:ring-offset-2 focus-visible:ring-offset-background" onClick={() => onFinish()}>Back to mock tests</button>
       </div>
     )
   }
@@ -699,22 +699,22 @@ export function ExamRunner({ data, onFinish }: { data: StartResponse; onFinish: 
 
   const q = current.question
   const bookmarked = bookmarks[q.id] ?? false
-  const headerBtn = 'flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border text-muted-foreground transition-colors hover:border-primary/50 hover:text-foreground'
+  const headerBtn = 'flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-border/80 bg-background/40 text-muted-foreground backdrop-blur transition-[color,background-color,border-color,box-shadow,transform] duration-200 motion-reduce:transition-none hover:-translate-y-px hover:border-indigo-400/50 hover:text-foreground motion-reduce:hover:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/80 focus-visible:ring-offset-2 focus-visible:ring-offset-background'
 
   return (
-    <div className="fixed inset-0 z-[60] flex flex-col bg-background">
+    <div className="fixed inset-0 z-[60] flex flex-col overflow-hidden bg-background bg-[radial-gradient(70rem_34rem_at_15%_-10%,rgba(99,102,241,0.16),transparent_60%),radial-gradient(55rem_28rem_at_95%_0%,rgba(34,211,238,0.10),transparent_60%)]">
       {/* exam header */}
-      <header className="border-b border-border bg-card shadow-sm">
-        <div className="mx-auto flex min-h-14 max-w-7xl flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-2">
+      <header className="z-20 border-b border-border/70 bg-card/80 shadow-[0_14px_40px_-26px_rgba(15,23,42,0.55)] backdrop-blur-xl">
+        <div className="mx-auto flex min-h-16 w-full max-w-7xl flex-wrap items-center justify-between gap-x-3 gap-y-2 px-3 py-2.5 sm:px-4">
           <div className="flex min-w-0 items-center gap-3">
-            <span className="max-w-[220px] truncate text-sm font-semibold sm:max-w-none">{data.exam.title}</span>
-            <Badge variant="outline" className="hidden md:inline-flex">{data.exam.pattern.name}</Badge>
+            <span className="max-w-[180px] truncate font-display text-base font-bold tracking-tight min-[420px]:max-w-[260px] sm:max-w-none">{data.exam.title}</span>
+            <Badge variant="outline" className="hidden rounded-full border-amber-400/40 bg-amber-400/10 font-semibold text-amber-700 dark:text-amber-300 md:inline-flex">{data.exam.pattern.name}</Badge>
             {/* autosave status */}
             {saveStatus.state === 'error' ? (
               <button
                 type="button"
                 onClick={retryFailedSaves}
-                className="flex items-center gap-1.5 rounded-lg border border-rose-500/50 bg-rose-500/10 px-2.5 py-1.5 text-xs font-medium text-rose-700 dark:text-rose-300"
+                className="flex min-h-10 items-center gap-1.5 rounded-full border border-rose-500/50 bg-rose-500/10 px-3 py-1.5 text-xs font-semibold text-rose-700 dark:text-rose-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/80 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                 title="Some answers could not be saved — click to retry"
               >
                 <RefreshCw className="h-3.5 w-3.5" />
@@ -724,7 +724,7 @@ export function ExamRunner({ data, onFinish }: { data: StartResponse; onFinish: 
             ) : (
               <span className="flex items-center gap-1.5 text-xs text-muted-foreground" role="status" aria-live="polite">
                 {saveStatus.state === 'saving' ? (
-                  <><Loader2 className="h-3.5 w-3.5 animate-spin" /><span className="hidden sm:inline">Saving…</span></>
+                  <><Loader2 className="h-3.5 w-3.5 motion-safe:animate-spin" /><span className="hidden sm:inline">Saving…</span></>
                 ) : saveStatus.state === 'saved' && saveStatus.lastSavedAt ? (
                   <><Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
                   <span className="hidden sm:inline">Saved {new Date(saveStatus.lastSavedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}</span></>
@@ -734,28 +734,28 @@ export function ExamRunner({ data, onFinish }: { data: StartResponse; onFinish: 
               </span>
             )}
             {tabWarnings > 0 && (
-              <span className="flex items-center gap-1 rounded-lg border border-amber-500/50 bg-amber-500/10 px-2 py-1 text-xs font-medium text-amber-700 dark:text-amber-300" title="Tab switches / minimises during this attempt">
+              <span className="flex min-h-9 items-center gap-1 rounded-full border border-amber-500/50 bg-amber-500/10 px-2.5 py-1 text-xs font-bold text-amber-700 dark:text-amber-300" title="Tab switches / minimises during this attempt">
                 <AlertTriangle className="h-3.5 w-3.5" /> {tabWarnings}
               </span>
             )}
           </div>
           <div className="flex items-center gap-1.5">
-            <div className="flex items-center rounded-lg border border-border" role="group" aria-label="Question font size">
-              <button type="button" className="flex h-9 w-8 items-center justify-center text-xs font-bold text-muted-foreground hover:text-foreground disabled:opacity-40"
+            <div className="flex items-center rounded-full border border-border/80 bg-background/40 p-0.5 backdrop-blur" role="group" aria-label="Question font size">
+              <button type="button" className="flex h-9 w-9 items-center justify-center rounded-full text-xs font-bold text-muted-foreground hover:bg-indigo-500/10 hover:text-foreground disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/80 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                 disabled={fontScaleIdx === 0} aria-label="Decrease font size"
                 onClick={() => { const i = Math.max(0, fontScaleIdx - 1); setFontScaleIdx(i); writeLocal('jee-nexus:exam-font-scale', String(FONT_SCALES[i])) }}>
                 A−
               </button>
-              <button type="button" className="flex h-9 w-8 items-center justify-center text-sm font-bold text-muted-foreground hover:text-foreground disabled:opacity-40"
+              <button type="button" className="flex h-9 w-9 items-center justify-center rounded-full text-sm font-bold text-muted-foreground hover:bg-indigo-500/10 hover:text-foreground disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/80 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                 disabled={fontScaleIdx === FONT_SCALES.length - 1} aria-label="Increase font size"
                 onClick={() => { const i = Math.min(FONT_SCALES.length - 1, fontScaleIdx + 1); setFontScaleIdx(i); writeLocal('jee-nexus:exam-font-scale', String(FONT_SCALES[i])) }}>
                 A+
               </button>
             </div>
-            <button type="button" className={cn(headerBtn, calcOpen && 'border-primary bg-primary/10 text-primary')} onClick={() => setCalcOpen((o) => !o)} aria-label="Toggle calculator" title="Calculator">
+            <button type="button" className={cn(headerBtn, calcOpen && 'border-transparent bg-gradient-to-r from-indigo-600 to-cyan-500 text-white shadow-md shadow-indigo-500/25')} onClick={() => setCalcOpen((o) => !o)} aria-label="Toggle calculator" title="Calculator">
               <Calculator className="h-4 w-4" />
             </button>
-            <button type="button" className={cn(headerBtn, scratchOpen && 'border-primary bg-primary/10 text-primary')} onClick={() => setScratchOpen((o) => !o)} aria-label="Toggle rough-work scratchpad" title="Rough work">
+            <button type="button" className={cn(headerBtn, scratchOpen && 'border-transparent bg-gradient-to-r from-indigo-600 to-cyan-500 text-white shadow-md shadow-indigo-500/25')} onClick={() => setScratchOpen((o) => !o)} aria-label="Toggle rough-work scratchpad" title="Rough work">
               <NotebookPen className="h-4 w-4" />
             </button>
             <button type="button" className={headerBtn} onClick={() => setHelpOpen(true)} aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)">
@@ -765,17 +765,17 @@ export function ExamRunner({ data, onFinish }: { data: StartResponse; onFinish: 
               {isFullscreen ? <Minimize className="h-4 w-4" /> : <Maximize className="h-4 w-4" />}
             </button>
             {pausable && (
-              <Button variant="outline" size="sm" className="h-9" onClick={() => void pauseExam()} disabled={pauseBusy || paused}
+              <Button variant="outline" size="sm" className="h-10 whitespace-normal rounded-full border-border/80 bg-background/40 backdrop-blur hover:border-indigo-400/50 hover:bg-indigo-500/[0.06] focus-visible:ring-2 focus-visible:ring-cyan-400/70" onClick={() => void pauseExam()} disabled={pauseBusy || paused}
                 title="Pause this self-paced test — the server clock freezes (P)">
-                {pauseBusy ? <Loader2 className="mr-1.5 h-4 w-4 animate-spin" /> : <Pause className="mr-1.5 h-4 w-4" />} Pause
+                {pauseBusy ? <Loader2 className="mr-1.5 h-4 w-4 motion-safe:animate-spin" /> : <Pause className="mr-1.5 h-4 w-4" />} Pause
               </Button>
             )}
-            <Button variant="outline" size="sm" className="h-9" onClick={() => setExitOpen(true)}
+            <Button variant="outline" size="sm" className="h-10 whitespace-normal rounded-full border-border/80 bg-background/40 backdrop-blur hover:border-indigo-400/50 hover:bg-indigo-500/[0.06] focus-visible:ring-2 focus-visible:ring-cyan-400/70" onClick={() => setExitOpen(true)}
               title={pausable ? 'Save progress and leave — pause first to freeze the clock' : 'Save progress and leave — the timer keeps running'}>
               <LogOut className="mr-1.5 h-4 w-4" /> Save &amp; Exit
             </Button>
-            <div className={cn('flex items-center gap-2 rounded-lg border px-3 py-1.5 font-mono text-sm font-bold',
-              lowTime ? 'animate-pulse border-rose-500/50 bg-rose-500/10 text-rose-700 dark:text-rose-300' : 'border-primary/30 bg-primary/10 text-primary')}>
+            <div role="timer" aria-label={`Time remaining ${timeLabel}`} className={cn('flex min-h-11 items-center gap-2 rounded-full border px-4 py-2 font-mono text-base font-bold tabular-nums shadow-md',
+              lowTime ? 'motion-safe:animate-pulse border-rose-500/60 bg-rose-500/15 text-rose-700 shadow-rose-500/15 dark:text-rose-300' : 'border-transparent bg-gradient-to-r from-indigo-600 to-cyan-500 text-white shadow-indigo-500/25')}>
               <Timer className="h-4 w-4" />
               {timeLabel}
             </div>
@@ -783,18 +783,19 @@ export function ExamRunner({ data, onFinish }: { data: StartResponse; onFinish: 
         </div>
       </header>
 
-      <div className="mx-auto flex w-full max-w-7xl flex-1 gap-4 overflow-hidden p-4">
+      <div className="mx-auto flex w-full max-w-7xl min-h-0 flex-1 gap-4 overflow-hidden p-3 sm:p-4">
         {/* question column */}
         <div className="flex min-w-0 flex-1 flex-col">
           {/* section tabs */}
-          <div className="mb-3 flex flex-wrap gap-2">
+          <div className="mb-3 flex flex-wrap gap-1.5 rounded-[1.5rem] border border-border/60 bg-card/50 p-1.5 backdrop-blur sm:rounded-full">
             {sections.map((s, i) => (
               <button
                 key={s.key}
                 type="button"
                 onClick={() => switchSection(i)}
-                className={cn('rounded-lg border px-4 py-2 text-sm font-medium transition-colors',
-                  sectionIdx === i ? 'border-primary bg-primary/15 text-primary' : 'border-border hover:border-primary/40')}
+                aria-pressed={sectionIdx === i}
+                className={cn('min-h-11 flex-1 whitespace-normal break-words rounded-full border px-4 py-2 text-sm font-bold sm:flex-none transition-[color,background-color,border-color,box-shadow,transform] duration-200 motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/80 focus-visible:ring-offset-2 focus-visible:ring-offset-background',
+                  sectionIdx === i ? 'border-indigo-400/60 bg-gradient-to-r from-indigo-500/[0.18] to-cyan-500/[0.12] shadow-md shadow-indigo-500/10' : 'border-transparent text-muted-foreground hover:bg-background/60 hover:text-foreground')}
                 style={sectionIdx === i ? { color: SUBJECT_COLORS[s.key], borderColor: SUBJECT_COLORS[s.key] } : undefined}
               >
                 {s.label} <span className="ml-1 text-xs opacity-70">({s.ids.length})</span>
@@ -803,9 +804,9 @@ export function ExamRunner({ data, onFinish }: { data: StartResponse; onFinish: 
           </div>
 
           {/* question card */}
-          <ScrollArea className="surface flex-1 rounded-2xl p-5">
+          <ScrollArea className="min-h-0 flex-1 rounded-[1.75rem] border border-border/70 bg-card/70 bg-gradient-to-br from-indigo-500/[0.07] via-transparent to-cyan-500/[0.05] shadow-[0_20px_55px_-28px_rgba(15,23,42,0.55)] backdrop-blur-xl p-5 sm:p-7">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
-              <span className="font-medium text-foreground">Question {currentIndex + 1} of {questions.length}</span>
+              <span className="rounded-full bg-gradient-to-r from-indigo-600 to-cyan-500 px-3 py-1 font-bold text-white shadow-md shadow-indigo-500/20">Question {currentIndex + 1} of {questions.length}</span>
               {/* subject/section + type only — chapter/source stay hidden in exam mode */}
               <span>{sections[sectionIdx]?.label} · {typeLabel(q.type, marking)}</span>
               <span className="flex items-center gap-1.5">
@@ -813,8 +814,8 @@ export function ExamRunner({ data, onFinish }: { data: StartResponse; onFinish: 
                   type="button"
                   onClick={toggleMark}
                   aria-pressed={currentMarked}
-                  className={cn('flex h-8 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium transition-colors',
-                    currentMarked ? 'border-violet-600/50 bg-violet-500/15 text-violet-700 dark:border-violet-400/50 dark:text-violet-300' : 'border-border hover:border-violet-500/50')}
+                  className={cn('flex min-h-10 items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-bold transition-[color,background-color,border-color,box-shadow,transform] duration-200 motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/80 focus-visible:ring-offset-2 focus-visible:ring-offset-background',
+                    currentMarked ? 'border-violet-500/60 bg-violet-500/20 text-violet-700 shadow-md shadow-violet-500/10 dark:border-violet-400/60 dark:text-violet-200' : 'border-border/80 bg-background/40 hover:border-violet-400/60')}
                   title="Mark / unmark for review (M)"
                 >
                   <Flag className={cn('h-3.5 w-3.5', currentMarked && 'fill-current')} />
@@ -825,8 +826,8 @@ export function ExamRunner({ data, onFinish }: { data: StartResponse; onFinish: 
                   onClick={toggleBookmark}
                   disabled={bookmarkBusy}
                   aria-pressed={bookmarked}
-                  className={cn('flex h-8 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium transition-colors disabled:opacity-50',
-                    bookmarked ? 'border-amber-600/50 bg-amber-500/15 text-amber-700 dark:border-amber-400/50 dark:text-amber-300' : 'border-border hover:border-amber-500/50')}
+                  className={cn('flex min-h-10 items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-bold transition-[color,background-color,border-color,box-shadow,transform] duration-200 motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/80 focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:opacity-50',
+                    bookmarked ? 'border-amber-500/60 bg-amber-400/20 text-amber-800 shadow-md shadow-amber-500/10 dark:border-amber-400/60 dark:text-amber-200' : 'border-border/80 bg-background/40 hover:border-amber-400/60')}
                   title="Bookmark this question (B)"
                 >
                   {bookmarked ? <BookmarkCheck className="h-3.5 w-3.5" /> : <Bookmark className="h-3.5 w-3.5" />}
@@ -842,20 +843,20 @@ export function ExamRunner({ data, onFinish }: { data: StartResponse; onFinish: 
                 <>
                   {hasScan && (
                     <div className="mb-3 flex flex-wrap items-center gap-2">
-                      <span className="rounded-md border border-primary/30 bg-primary/[0.07] px-2 py-0.5 text-[11px] font-medium text-primary">
+                      <span className="rounded-full border border-amber-400/40 bg-amber-400/10 px-3 py-1 text-[11px] font-bold text-amber-700 dark:text-amber-300">
                         Original paper scan — the exact printed question
                       </span>
                     </div>
                   )}
                   {q.images.map((img, i) => (
                     <figure key={i}>
-                      <img src={img.url} alt={img.altText} className="mx-auto my-3 max-h-[560px] w-auto max-w-full rounded-lg border border-border p-2" loading="lazy" />
+                      <img src={img.url} alt={img.altText} className="mx-auto my-3 max-h-[560px] w-auto max-w-full rounded-2xl border border-border/70 bg-background/30 p-2" loading="lazy" />
                       {img.caption && <figcaption className="pb-1 text-center text-[11px] text-muted-foreground">{img.caption}</figcaption>}
                     </figure>
                   ))}
                   {hasScan ? (
                     <details className="mb-2">
-                      <summary className="cursor-pointer select-none text-xs font-medium text-muted-foreground hover:text-foreground">
+                      <summary className="flex min-h-11 cursor-pointer select-none items-center rounded-full px-3 text-xs font-semibold text-muted-foreground hover:bg-indigo-500/[0.07] hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/80 focus-visible:ring-offset-2 focus-visible:ring-offset-background">
                         View extracted text (for copy / search)
                       </summary>
                       <div className="mt-2 whitespace-pre-wrap break-words leading-relaxed text-muted-foreground" style={{ fontSize: 14 * fontScale }}><MathText text={q.text} /></div>
@@ -868,24 +869,24 @@ export function ExamRunner({ data, onFinish }: { data: StartResponse; onFinish: 
             })()}
 
             {(q.type === 'mcq_single' || q.type === 'mcq_multi') && (
-              <div className="mt-5 space-y-2.5">
+              <div className="mt-6 space-y-3">
                 {q.type === 'mcq_multi' && (
                   <p className="text-xs text-muted-foreground">One or more options may be correct — {marking.mcqMulti.partial ? 'partial marking applies' : 'all correct options are required'}{marking.mcqMulti.incorrect === 0 ? ', no negative marking' : `, ${fmtMarks(marking.mcqMulti.incorrect)} if any wrong option is chosen`}.</p>
                 )}
                 {q.options.map((opt) => {
                   const sel = currentAnswerIncludes(answers, currentId, opt.idx)
                   return (
-                    <label key={opt.idx} className={cn('flex cursor-pointer items-start gap-3 rounded-xl border px-4 py-3 transition-colors',
-                      sel ? 'border-primary/60 bg-primary/[0.08]' : 'hover:border-primary/40')}
+                    <label key={opt.idx} className={cn('flex min-h-[3.75rem] cursor-pointer items-start gap-3 rounded-[1.25rem] border px-4 py-3.5 transition-[color,background-color,border-color,box-shadow,transform] duration-200 motion-reduce:transition-none focus-within:ring-2 focus-within:ring-cyan-400/80 focus-within:ring-offset-2 focus-within:ring-offset-background',
+                      sel ? 'border-indigo-400/70 bg-gradient-to-r from-indigo-500/[0.16] to-cyan-500/[0.08] shadow-lg shadow-indigo-500/10 ring-1 ring-indigo-400/40' : 'border-border/80 bg-background/30 backdrop-blur hover:-translate-y-px hover:border-indigo-400/50 hover:bg-indigo-500/[0.04] motion-reduce:hover:translate-y-0')}
                       style={{ fontSize: 14 * fontScale }}>
                       <input
                         type={q.type === 'mcq_single' ? 'radio' : 'checkbox'}
                         name={`exam-${currentId}`}
                         checked={sel}
                         onChange={() => selectOption(opt.idx)}
-                        className="mt-1 accent-[var(--primary)]"
+                        className="mt-1.5 h-4 w-4 shrink-0 accent-indigo-500"
                       />
-                      <span className="font-semibold text-muted-foreground">{OPTION_LABELS[opt.idx]}.</span>
+                      <span className={cn('flex h-8 w-8 shrink-0 items-center justify-center rounded-full border font-mono text-sm font-bold', sel ? 'border-transparent bg-gradient-to-r from-indigo-600 to-cyan-500 text-white shadow-md shadow-indigo-500/25' : 'border-border/80 bg-background/60 text-muted-foreground')}>{OPTION_LABELS[opt.idx]}</span>
                       <span className="min-w-0 flex-1 leading-relaxed"><MathText option text={opt.text} /></span>
                     </label>
                   )
@@ -906,7 +907,7 @@ export function ExamRunner({ data, onFinish }: { data: StartResponse; onFinish: 
                     scheduleNumericalSave(currentId, value)
                   }}
                   onBlur={flushPendingNumerical}
-                  className="mt-2 max-w-[220px] font-mono text-base"
+                  className="mt-2 h-14 w-full max-w-[260px] rounded-2xl border-border/80 bg-background/50 px-4 font-mono text-lg font-bold shadow-inner focus-visible:ring-cyan-400/60"
                 />
                 <p className="mt-1.5 text-xs text-muted-foreground">Saves automatically as you type.</p>
               </div>
@@ -914,28 +915,28 @@ export function ExamRunner({ data, onFinish }: { data: StartResponse; onFinish: 
           </ScrollArea>
 
           {/* action bar (NTA layout) */}
-          <div className="mt-3 flex flex-wrap items-center gap-2">
-            <Button variant="outline" className="min-h-11" onClick={() => { const prev = questions[currentIndex - 1]; if (prev) goTo(prev.examQuestionId) }} disabled={currentIndex === 0}>
+          <div className="mt-3 flex flex-wrap items-center gap-2 rounded-[1.5rem] border border-border/70 bg-card/75 p-2 shadow-[0_18px_45px_-26px_rgba(15,23,42,0.55)] backdrop-blur-xl">
+            <Button variant="outline" className="h-auto min-h-11 flex-1 whitespace-normal break-words px-3 py-2 leading-tight sm:flex-none rounded-full border-border/80 bg-background/40 backdrop-blur hover:border-indigo-400/50 hover:bg-indigo-500/[0.06] focus-visible:ring-2 focus-visible:ring-cyan-400/70" onClick={() => { const prev = questions[currentIndex - 1]; if (prev) goTo(prev.examQuestionId) }} disabled={currentIndex === 0}>
               <ChevronLeft className="mr-1 h-4 w-4" /> Previous
             </Button>
-            <Button variant="outline" className="min-h-11" onClick={markAndNext}>
+            <Button variant="outline" className="h-auto min-h-11 flex-1 whitespace-normal break-words px-3 py-2 leading-tight sm:flex-none rounded-full border-border/80 bg-background/40 backdrop-blur hover:border-indigo-400/50 hover:bg-indigo-500/[0.06] focus-visible:ring-2 focus-visible:ring-cyan-400/70" onClick={markAndNext}>
               <Flag className={cn('mr-1 h-4 w-4', currentMarked && 'fill-current')} />
               {currentMarked ? 'Unmark & Next' : 'Mark for Review & Next'}
             </Button>
-            <Button variant="outline" className="min-h-11" onClick={clearResponse}>
+            <Button variant="outline" className="h-auto min-h-11 flex-1 whitespace-normal break-words px-3 py-2 leading-tight sm:flex-none rounded-full border-border/80 bg-background/40 backdrop-blur hover:border-indigo-400/50 hover:bg-indigo-500/[0.06] focus-visible:ring-2 focus-visible:ring-cyan-400/70" onClick={clearResponse}>
               <Eraser className="mr-1 h-4 w-4" /> Clear Response
             </Button>
             <div className="flex-1" />
-            <Button className="min-h-11" onClick={saveAndNext}>
+            <Button className="h-auto min-h-11 flex-1 whitespace-normal break-words px-4 py-2 leading-tight sm:flex-none rounded-full border-0 bg-gradient-to-r from-indigo-600 via-indigo-500 to-cyan-500 font-semibold text-white shadow-lg shadow-indigo-500/25 hover:from-indigo-500 hover:to-cyan-400 focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background" onClick={saveAndNext}>
               <Save className="mr-1 h-4 w-4" /> {currentIndex === questions.length - 1 ? 'Save & Review Submit' : 'Save & Next'}
             </Button>
           </div>
         </div>
 
         {/* palette sidebar (desktop) */}
-        <aside className="surface hidden w-[300px] shrink-0 flex-col rounded-2xl lg:flex">
-          <div className="border-b border-border px-4 py-3">
-            <div className="grid grid-cols-2 gap-1.5 text-[11px]">
+        <aside className="hidden w-[308px] shrink-0 flex-col overflow-hidden rounded-[1.75rem] border border-border/70 bg-card/70 bg-gradient-to-br from-indigo-500/[0.07] via-transparent to-cyan-500/[0.05] shadow-[0_20px_55px_-28px_rgba(15,23,42,0.55)] backdrop-blur-xl lg:flex" aria-label="Question palette">
+          <div className="border-b border-border/70 bg-background/25 px-4 py-3.5">
+            <div className="grid grid-cols-2 gap-2 text-[11px] font-medium">
               <Legend color="border border-emerald-600/50 bg-emerald-500/25 dark:border-emerald-400/50" label={`Answered (${counts.answered})`} />
               <Legend color="border border-rose-600/50 bg-rose-500/25 dark:border-rose-400/50" label={`Not answered (${counts.notAnswered})`} />
               <Legend color="border border-violet-600/50 bg-violet-500/25 dark:border-violet-400/50" label={`Marked (${counts.marked})`} />
@@ -944,10 +945,10 @@ export function ExamRunner({ data, onFinish }: { data: StartResponse; onFinish: 
             </div>
           </div>
           <ScrollArea className="flex-1 p-4">
-            <div className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+            <div className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground"><span aria-hidden className="h-1.5 w-6 rounded-full bg-gradient-to-r from-indigo-500 to-cyan-400" />
               {sections[sectionIdx].label}
             </div>
-            <div className="grid grid-cols-6 gap-2">
+            <div className="grid grid-cols-5 gap-2">
               {sections[sectionIdx].ids.map((id) => {
                 const a = answers[id]
                 const num = questions.findIndex((x) => x.examQuestionId === id) + 1
@@ -959,13 +960,13 @@ export function ExamRunner({ data, onFinish }: { data: StartResponse; onFinish: 
                     onClick={() => goTo(id)}
                     aria-label={`Go to question ${num}`}
                     className={cn(
-                      'relative flex h-9 w-9 items-center justify-center rounded-lg border text-xs font-semibold transition-transform hover:scale-105',
-                      id === currentId && 'ring-2 ring-primary ring-offset-2 ring-offset-card',
-                      a?.markedForReview && has && 'border-violet-600/50 bg-violet-500/20 text-violet-700 ring-2 ring-emerald-500 dark:border-violet-400/50 dark:text-violet-300 dark:ring-emerald-400',
-                      a?.markedForReview && !has && 'border-violet-600/50 bg-violet-500/20 text-violet-700 dark:border-violet-400/50 dark:text-violet-300',
-                      !a?.markedForReview && has && 'border-emerald-600/50 bg-emerald-500/20 text-emerald-700 dark:border-emerald-400/50 dark:text-emerald-300',
-                      !a?.markedForReview && a?.visited && !has && 'border-rose-600/50 bg-rose-500/20 text-rose-700 dark:border-rose-400/50 dark:text-rose-300',
-                      !a?.visited && 'border-border bg-muted text-muted-foreground'
+                      'relative flex aspect-square min-h-11 w-full items-center justify-center rounded-2xl border text-sm font-bold tabular-nums shadow-sm transition-[color,background-color,border-color,box-shadow,transform] duration-200 motion-reduce:transition-none motion-safe:hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/80 focus-visible:ring-offset-2 focus-visible:ring-offset-background',
+                      a?.markedForReview && has && 'border-violet-500/70 bg-violet-500/30 text-violet-800 ring-2 ring-emerald-500 dark:border-violet-400/70 dark:text-violet-100 dark:ring-emerald-400',
+                      a?.markedForReview && !has && 'border-violet-500/70 bg-violet-500/30 text-violet-800 dark:border-violet-400/70 dark:text-violet-100',
+                      !a?.markedForReview && has && 'border-emerald-500/70 bg-emerald-500/30 text-emerald-800 dark:border-emerald-400/70 dark:text-emerald-100',
+                      !a?.markedForReview && a?.visited && !has && 'border-rose-500/70 bg-rose-500/25 text-rose-800 dark:border-rose-400/70 dark:text-rose-100',
+                      !a?.visited && 'border-border/80 bg-muted/70 text-muted-foreground',
+                      id === currentId && 'ring-2 ring-cyan-400 ring-offset-2 ring-offset-card'
                     )}
                   >
                     {num}
@@ -974,8 +975,8 @@ export function ExamRunner({ data, onFinish }: { data: StartResponse; onFinish: 
               })}
             </div>
           </ScrollArea>
-          <div className="border-t border-border p-4">
-            <Button className="w-full" variant="destructive" onClick={() => setSubmitOpen(true)}>
+          <div className="border-t border-border/70 bg-background/25 p-4">
+            <Button className="h-auto min-h-12 w-full whitespace-normal rounded-full font-bold shadow-lg shadow-rose-500/20" variant="destructive" onClick={() => setSubmitOpen(true)}>
               <FileCheck className="mr-2 h-4 w-4" /> Submit exam
             </Button>
           </div>
@@ -983,9 +984,9 @@ export function ExamRunner({ data, onFinish }: { data: StartResponse; onFinish: 
       </div>
 
       {/* mobile palette */}
-      <div className="border-t border-border p-3 lg:hidden">
+      <div className="mx-3 mb-3 rounded-[1.5rem] border border-border/70 bg-card/80 p-2.5 shadow-[0_18px_45px_-26px_rgba(15,23,42,0.55)] backdrop-blur-xl lg:hidden">
         <details>
-          <summary className="flex min-h-11 cursor-pointer items-center justify-center text-center text-sm font-medium text-primary">
+          <summary className="flex min-h-11 cursor-pointer list-none items-center justify-center rounded-full bg-gradient-to-r from-indigo-500/[0.12] to-cyan-500/[0.08] px-4 text-center text-sm font-bold text-indigo-700 dark:text-cyan-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/80 focus-visible:ring-offset-2 focus-visible:ring-offset-background">
             Question palette · {counts.answered + counts.answeredMarked} answered · {counts.marked + counts.answeredMarked} marked
           </summary>
           <div className="mt-3 grid grid-cols-5 gap-2 sm:grid-cols-6">
@@ -994,19 +995,19 @@ export function ExamRunner({ data, onFinish }: { data: StartResponse; onFinish: 
               const has = a && (a.selectedOptions.length > 0 || a.numericalValue.trim() !== '')
               return (
                 <button key={x.examQuestionId} type="button" onClick={() => goTo(x.examQuestionId)}
-                  className={cn('flex min-h-11 items-center justify-center rounded-lg border text-xs font-semibold',
-                    x.examQuestionId === currentId && 'ring-2 ring-primary ring-offset-2 ring-offset-background',
-                    a?.markedForReview && has && 'border-violet-600/50 bg-violet-500/20 text-violet-700 ring-2 ring-emerald-500 dark:border-violet-400/50 dark:text-violet-300 dark:ring-emerald-400',
-                    a?.markedForReview && !has && 'border-violet-600/50 bg-violet-500/20 text-violet-700 dark:border-violet-400/50 dark:text-violet-300',
-                    !a?.markedForReview && has && 'border-emerald-600/50 bg-emerald-500/20 text-emerald-700 dark:border-emerald-400/50 dark:text-emerald-300',
-                    !a?.markedForReview && a?.visited && !has && 'border-rose-600/50 bg-rose-500/20 text-rose-700 dark:border-rose-400/50 dark:text-rose-300',
-                    !a?.visited && 'border-border bg-muted text-muted-foreground')}>
+                  className={cn('flex min-h-11 items-center justify-center rounded-2xl border text-sm font-bold tabular-nums shadow-sm transition-[color,background-color,border-color,box-shadow,transform] duration-200 motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/80 focus-visible:ring-offset-2 focus-visible:ring-offset-background',
+                    a?.markedForReview && has && 'border-violet-500/70 bg-violet-500/30 text-violet-800 ring-2 ring-emerald-500 dark:border-violet-400/70 dark:text-violet-100 dark:ring-emerald-400',
+                    a?.markedForReview && !has && 'border-violet-500/70 bg-violet-500/30 text-violet-800 dark:border-violet-400/70 dark:text-violet-100',
+                    !a?.markedForReview && has && 'border-emerald-500/70 bg-emerald-500/30 text-emerald-800 dark:border-emerald-400/70 dark:text-emerald-100',
+                    !a?.markedForReview && a?.visited && !has && 'border-rose-500/70 bg-rose-500/25 text-rose-800 dark:border-rose-400/70 dark:text-rose-100',
+                    !a?.visited && 'border-border/80 bg-muted/70 text-muted-foreground',
+                    x.examQuestionId === currentId && 'ring-2 ring-cyan-400 ring-offset-2 ring-offset-background')}>
                   {i + 1}
                 </button>
               )
             })}
           </div>
-          <Button className="mt-3 h-11 w-full" variant="destructive" onClick={() => setSubmitOpen(true)}>
+          <Button className="mt-3 h-auto min-h-12 w-full whitespace-normal rounded-full font-bold shadow-lg shadow-rose-500/20" variant="destructive" onClick={() => setSubmitOpen(true)}>
             <FileCheck className="mr-2 h-4 w-4" /> Submit exam
           </Button>
         </details>
@@ -1017,9 +1018,9 @@ export function ExamRunner({ data, onFinish }: { data: StartResponse; onFinish: 
 
       {/* paused overlay — paper hidden, countdown frozen, server clock frozen */}
       {paused && (
-        <div className="fixed inset-0 z-[70] flex items-center justify-center bg-background/95 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="Test paused">
-          <div className="surface w-full max-w-md rounded-2xl p-6 text-center shadow-lg">
-            <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full border border-primary/30 bg-primary/10 text-primary">
+        <div className="fixed inset-0 z-[70] flex items-center justify-center overflow-y-auto bg-background/90 bg-[radial-gradient(50rem_26rem_at_50%_0%,rgba(99,102,241,0.22),transparent_65%)] p-4 backdrop-blur-md" role="dialog" aria-modal="true" aria-label="Test paused">
+          <div className="w-full max-w-md rounded-[1.75rem] border border-border/70 bg-card/70 bg-gradient-to-br from-indigo-500/[0.07] via-transparent to-cyan-500/[0.05] shadow-[0_20px_55px_-28px_rgba(15,23,42,0.55)] backdrop-blur-xl p-6 text-center sm:p-8">
+            <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-[1.25rem] bg-gradient-to-br from-amber-400 to-amber-500 text-white shadow-lg shadow-amber-500/25">
               <Pause className="h-7 w-7" />
             </div>
             <h2 className="text-xl font-bold">Test paused</h2>
@@ -1027,18 +1028,18 @@ export function ExamRunner({ data, onFinish }: { data: StartResponse; onFinish: 
               The server clock is frozen — paused time does not count against you.
               Resume shifts your deadline by the time you were away.
             </p>
-            <div className="mx-auto mt-4 flex w-fit items-center gap-2 rounded-lg border border-primary/30 bg-primary/10 px-4 py-2 font-mono text-lg font-bold text-primary">
+            <div className="mx-auto mt-4 flex w-fit max-w-full flex-wrap items-center justify-center gap-2 rounded-full border border-transparent bg-gradient-to-r from-indigo-600 to-cyan-500 px-5 py-2.5 font-mono text-lg font-bold tabular-nums text-white shadow-lg shadow-indigo-500/25">
               <Timer className="h-5 w-5" /> {timeLabel}
               <span className="font-sans text-xs font-medium">remaining</span>
             </div>
             <p className="mt-3 text-xs text-muted-foreground">
               {counts.answered + counts.answeredMarked} of {questions.length} answered · answers autosaved
             </p>
-            <Button className="mt-5 h-12 w-full text-base" onClick={() => void resumeExam()} disabled={pauseBusy}>
-              {pauseBusy ? <Loader2 className="mr-2 h-5 w-5 animate-spin" /> : <Play className="mr-2 h-5 w-5" />}
+            <Button className="mt-5 h-auto min-h-12 w-full whitespace-normal text-base rounded-full border-0 bg-gradient-to-r from-indigo-600 via-indigo-500 to-cyan-500 font-semibold text-white shadow-lg shadow-indigo-500/25 hover:from-indigo-500 hover:to-cyan-400 focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background" onClick={() => void resumeExam()} disabled={pauseBusy}>
+              {pauseBusy ? <Loader2 className="mr-2 h-5 w-5 motion-safe:animate-spin" /> : <Play className="mr-2 h-5 w-5" />}
               {pauseBusy ? 'Resuming…' : 'Resume test'}
             </Button>
-            <Button variant="ghost" className="mt-2 w-full" onClick={saveAndExit} disabled={exiting || pauseBusy}>
+            <Button variant="ghost" className="mt-2 h-auto min-h-11 w-full whitespace-normal rounded-full font-semibold" onClick={saveAndExit} disabled={exiting || pauseBusy}>
               <LogOut className="mr-1.5 h-4 w-4" /> {exiting ? 'Saving…' : 'Save & exit (stays paused)'}
             </Button>
           </div>
@@ -1047,12 +1048,12 @@ export function ExamRunner({ data, onFinish }: { data: StartResponse; onFinish: 
 
       {/* submit confirmation (NTA-style) */}
       <Dialog open={submitOpen} onOpenChange={setSubmitOpen}>
-        <DialogContent>
+        <DialogContent className="max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-[1.75rem] border-border/70 bg-card/95 shadow-2xl backdrop-blur-xl">
           <DialogHeader>
             <DialogTitle>Submit examination?</DialogTitle>
             <DialogDescription>Please review your attempt summary before final submission.</DialogDescription>
           </DialogHeader>
-          <div className="grid grid-cols-2 gap-2 text-sm">
+          <div className="grid grid-cols-1 gap-2 text-sm min-[420px]:grid-cols-2">
             <SummaryRow label="Answered" value={counts.answered} className="text-emerald-700 dark:text-emerald-300" />
             <SummaryRow label="Not answered" value={counts.notAnswered} className="text-rose-700 dark:text-rose-300" />
             <SummaryRow label="Marked for review" value={counts.marked} className="text-violet-700 dark:text-violet-300" />
@@ -1065,8 +1066,8 @@ export function ExamRunner({ data, onFinish }: { data: StartResponse; onFinish: 
             )}
           </div>
           <DialogFooter>
-            <Button variant="ghost" onClick={() => setSubmitOpen(false)}>Continue exam</Button>
-            <Button variant="destructive" onClick={doSubmit} disabled={submitting}>
+            <Button variant="ghost" className="min-h-11 rounded-full font-semibold" onClick={() => setSubmitOpen(false)}>Continue exam</Button>
+            <Button variant="destructive" className="h-auto min-h-11 whitespace-normal rounded-full font-bold shadow-lg shadow-rose-500/20" onClick={doSubmit} disabled={submitting}>
               {submitting ? 'Submitting…' : 'Yes, submit'}
             </Button>
           </DialogFooter>
@@ -1075,7 +1076,7 @@ export function ExamRunner({ data, onFinish }: { data: StartResponse; onFinish: 
 
       {/* save & exit confirmation — resumable; timer runs unless paused first */}
       <Dialog open={exitOpen} onOpenChange={setExitOpen}>
-        <DialogContent>
+        <DialogContent className="max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-[1.75rem] border-border/70 bg-card/95 shadow-2xl backdrop-blur-xl">
           <DialogHeader>
             <DialogTitle>Save &amp; exit?</DialogTitle>
             <DialogDescription>
@@ -1085,18 +1086,18 @@ export function ExamRunner({ data, onFinish }: { data: StartResponse; onFinish: 
                 : ' The exam timer keeps running on the server while you are away — timed mocks cannot be paused, and the paper auto-submits at zero even if you never come back.'}
             </DialogDescription>
           </DialogHeader>
-          <div className="grid grid-cols-2 gap-2 text-sm">
+          <div className="grid grid-cols-1 gap-2 text-sm min-[420px]:grid-cols-2">
             <SummaryRow label="Answered" value={counts.answered + counts.answeredMarked} className="text-emerald-700 dark:text-emerald-300" />
             <SummaryRow label="Time remaining" value={timeLabel} className="text-primary" />
           </div>
           <DialogFooter>
-            <Button variant="ghost" onClick={() => setExitOpen(false)}>Stay in exam</Button>
+            <Button variant="ghost" className="min-h-11 rounded-full font-semibold" onClick={() => setExitOpen(false)}>Stay in exam</Button>
             {pausable && (
-              <Button variant="outline" disabled={pauseBusy} onClick={() => { setExitOpen(false); void pauseExam() }}>
+              <Button variant="outline" className="h-auto min-h-11 whitespace-normal rounded-full border-border/80 bg-background/40 backdrop-blur hover:border-indigo-400/50 hover:bg-indigo-500/[0.06] focus-visible:ring-2 focus-visible:ring-cyan-400/70" disabled={pauseBusy} onClick={() => { setExitOpen(false); void pauseExam() }}>
                 <Pause className="mr-1.5 h-4 w-4" /> Pause instead
               </Button>
             )}
-            <Button onClick={saveAndExit} disabled={exiting}>
+            <Button className="h-auto min-h-11 whitespace-normal rounded-full border-0 bg-gradient-to-r from-indigo-600 via-indigo-500 to-cyan-500 font-semibold text-white shadow-lg shadow-indigo-500/25 hover:from-indigo-500 hover:to-cyan-400 focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background" onClick={saveAndExit} disabled={exiting}>
               {exiting ? 'Saving…' : 'Save & Exit'}
             </Button>
           </DialogFooter>
@@ -1105,7 +1106,7 @@ export function ExamRunner({ data, onFinish }: { data: StartResponse; onFinish: 
 
       {/* keyboard shortcuts help */}
       <Dialog open={helpOpen} onOpenChange={setHelpOpen}>
-        <DialogContent>
+        <DialogContent className="max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-[1.75rem] border-border/70 bg-card/95 shadow-2xl backdrop-blur-xl">
           <DialogHeader>
             <DialogTitle>Keyboard shortcuts</DialogTitle>
             <DialogDescription>Shortcuts pause while you type in the numerical answer box or rough-work notes.</DialogDescription>
@@ -1122,14 +1123,14 @@ export function ExamRunner({ data, onFinish }: { data: StartResponse; onFinish: 
               ...(pausable ? [['P', 'Pause test (clock freezes)']] : []),
               ['?', 'This help'],
             ].map(([key, label]) => (
-              <div key={key} className="flex items-center justify-between rounded-lg border border-border px-3 py-2">
+              <div key={key} className="flex items-center justify-between rounded-2xl border border-border/70 bg-background/40 px-3.5 py-2.5 backdrop-blur">
                 <span className="text-muted-foreground">{label}</span>
-                <kbd className="rounded border border-border bg-muted px-2 py-0.5 font-mono text-xs font-semibold">{key}</kbd>
+                <kbd className="rounded-lg border border-border/80 bg-muted/80 px-2.5 py-1 font-mono text-xs font-bold shadow-sm">{key}</kbd>
               </div>
             ))}
           </div>
           <DialogFooter>
-            <Button onClick={() => setHelpOpen(false)}>Done</Button>
+            <Button className="min-h-11 px-6 rounded-full border-0 bg-gradient-to-r from-indigo-600 via-indigo-500 to-cyan-500 font-semibold text-white shadow-lg shadow-indigo-500/25 hover:from-indigo-500 hover:to-cyan-400 focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background" onClick={() => setHelpOpen(false)}>Done</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
@@ -1144,7 +1145,7 @@ function currentAnswerIncludes(answers: Record<string, AnswerState>, currentId: 
 function Legend({ color, label }: { color: string; label: string }) {
   return (
     <div className="flex items-center gap-1.5">
-      <span className={cn('h-3.5 w-3.5 shrink-0 rounded', color)} />
+      <span className={cn('h-4 w-4 shrink-0 rounded-md shadow-sm', color)} />
       <span className="truncate text-muted-foreground">{label}</span>
     </div>
   )
@@ -1152,7 +1153,7 @@ function Legend({ color, label }: { color: string; label: string }) {
 
 function SummaryRow({ label, value, className }: { label: string; value: string | number; className?: string }) {
   return (
-    <div className="flex items-center justify-between rounded-lg border border-border px-3 py-2">
+    <div className="flex items-center justify-between rounded-2xl border border-border/70 bg-background/40 px-3.5 py-2.5 backdrop-blur">
       <span className="text-muted-foreground">{label}</span>
       <span className={cn('font-bold', className)}>{value}</span>
     </div>

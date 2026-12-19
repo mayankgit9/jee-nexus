@@ -44,8 +44,8 @@ type AuthMode = 'login' | 'signup' | 'recover' | 'reset'
 // in dark mode the same tokens resolve to the elevated blue-slate card.
 // (globals.css owns the token values; the Card component supplies bg-card.)
 const SURFACE =
-  'border-border bg-card shadow-[var(--shadow-card)]'
-const CTA_GLOW = 'hover:shadow-[0_0_24px_-6px_var(--primary)]'
+  "relative overflow-hidden rounded-[2rem] border-border/70 bg-card/85 shadow-[var(--shadow-pop)] backdrop-blur-xl before:absolute before:inset-x-10 before:top-0 before:z-10 before:h-px before:bg-gradient-to-r before:from-transparent before:via-subj-physics/70 before:to-transparent before:content-['']"
+const CTA_GLOW = 'bg-[image:var(--nx-grad)] text-white shadow-[0_14px_34px_-14px] shadow-primary/70 hover:brightness-110'
 
 // Mirrors the backend's signup rules so the live hint fires before submit.
 const USERNAME_RE = /^[a-z0-9_.-]{3,20}$/
@@ -108,7 +108,7 @@ function PwToggle({ show, onToggle }: { show: boolean; onToggle: () => void }) {
       onClick={onToggle}
       aria-label={show ? 'Hide password' : 'Show password'}
       title={show ? 'Hide password' : 'Show password'}
-      className="absolute right-0 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-md text-muted-foreground transition-colors hover:text-foreground"
+      className="absolute right-1 top-1/2 flex size-11 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground transition hover:bg-primary/10 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
     >
       {show ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
     </button>
@@ -190,33 +190,34 @@ export function ProfileView({ user, onUserChange }: { user: SessionUser | null; 
     }
     const initial = (user.name || user.username || '?').trim()[0]?.toUpperCase() ?? '?'
     return (
-      <div className="mx-auto max-w-md">
+      <div className="mx-auto w-full max-w-lg">
         <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: dur, ease: EASE }}>
           <Card className={cn('overflow-hidden', SURFACE)}>
-            <CardHeader className="text-center">
+            <CardHeader className="relative overflow-hidden bg-gradient-to-br from-primary/[0.13] via-transparent to-subj-physics/[0.09] pb-2 pt-8 text-center">
+              <div aria-hidden className="pointer-events-none absolute -top-16 left-1/2 h-36 w-64 -translate-x-1/2 rounded-full bg-primary/15 blur-3xl" />
               <motion.div
                 initial={{ scale: 0.92, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
                 transition={{ duration: dur, ease: EASE }}
-                className="nexus-glow mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-primary/25 to-chart-2/10 ring-1 ring-primary/40"
+                className="relative mx-auto flex size-20 items-center justify-center rounded-full bg-[image:var(--nx-grad)] shadow-[0_20px_44px_-16px] shadow-primary/80 ring-4 ring-background/60"
               >
-                <span className="text-2xl font-bold text-primary">{initial}</span>
+                <span className="font-display text-3xl font-bold text-white">{initial}</span>
               </motion.div>
-              <CardTitle className="mt-2 break-words text-xl">{user.name ?? 'Student'}</CardTitle>
+              <CardTitle className="relative mt-3 break-words font-display text-[1.7rem] tracking-tight">{user.name ?? 'Student'}</CardTitle>
               <div className="mt-1.5 flex min-w-0 flex-wrap items-center justify-center gap-2">
-                <Badge className="gap-1 border-primary/40 bg-primary/15 font-mono text-primary">
+                <Badge className="gap-1 rounded-full border-primary/40 bg-primary/15 px-3 py-1 font-mono text-primary backdrop-blur">
                   <AtSign className="h-3 w-3" />
                   {user.username}
                 </Badge>
                 {user.role === 'admin' && (
-                  <Badge className="gap-1 border-primary/40 bg-primary/10 text-primary">
+                  <Badge className="gap-1 rounded-full border-amber-500/45 bg-amber-500/[0.13] px-3 py-1 text-amber-700 backdrop-blur dark:text-amber-200">
                     <ShieldCheck className="h-3 w-3" /> Administrator
                   </Badge>
                 )}
               </div>
             </CardHeader>
-            <CardContent className="space-y-3">
-              <motion.div {...reveal(0)} className="space-y-1.5 rounded-lg border border-border/60 px-4 py-3 text-sm">
+            <CardContent className="space-y-3.5 px-5 pb-6 sm:px-7">
+              <motion.div {...reveal(0)} className="space-y-2 rounded-[1.4rem] border border-border/70 bg-background/50 px-5 py-4 text-sm backdrop-blur">
                 <div className="flex justify-between gap-2">
                   <span className="text-muted-foreground">Account</span>
                   <span>Username + password</span>
@@ -229,7 +230,7 @@ export function ProfileView({ user, onUserChange }: { user: SessionUser | null; 
 
               {/* Recovery email — read-only: there is no profile-update endpoint,
                   emails can only be set during signup (honest UX, no fake forms). */}
-              <motion.div {...reveal(1)} className="rounded-lg border border-border/60 px-4 py-3 text-sm">
+              <motion.div {...reveal(1)} className="rounded-[1.4rem] border border-border/70 bg-background/50 px-5 py-4 text-sm backdrop-blur">
                 <div className="flex min-w-0 items-center justify-between gap-2">
                   <span className="flex shrink-0 items-center gap-2 text-muted-foreground">
                     <Mail className="h-4 w-4 text-primary" /> Recovery email
@@ -248,7 +249,7 @@ export function ProfileView({ user, onUserChange }: { user: SessionUser | null; 
               <motion.div {...reveal(2)}>
                 <button
                   type="button"
-                  className="flex min-h-[44px] w-full items-center justify-between rounded-lg border border-border/60 px-4 py-2.5 text-sm transition-colors hover:border-primary/40"
+                  className="flex min-h-[52px] w-full items-center justify-between rounded-[1.4rem] border border-border/70 bg-background/50 px-5 py-3 text-sm backdrop-blur transition hover:border-primary/45 hover:bg-primary/[0.05] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
                   onClick={() => {
                     const next = !reportsOpen
                     setReportsOpen(next)
@@ -262,7 +263,7 @@ export function ProfileView({ user, onUserChange }: { user: SessionUser | null; 
                 </button>
               </motion.div>
               {reportsOpen && (
-                <motion.div {...reveal(3)} className="rounded-lg border border-border/60 px-4 py-3">
+                <motion.div {...reveal(3)} className="rounded-[1.4rem] border border-border/70 bg-background/50 px-5 py-4 backdrop-blur">
                   {myReports === null && <p className="text-xs text-muted-foreground">Loading…</p>}
                   {myReports !== null && myReports.length === 0 && (
                     <p className="text-xs text-muted-foreground">
@@ -272,7 +273,7 @@ export function ProfileView({ user, onUserChange }: { user: SessionUser | null; 
                   {myReports !== null && myReports.length > 0 && (
                     <ul className="space-y-2.5">
                       {myReports.map((r) => (
-                        <li key={r.id} className="text-xs">
+                        <li key={r.id} className="rounded-2xl border border-border/60 bg-card/60 px-3.5 py-3 text-xs">
                           <div className="flex items-center justify-between gap-2">
                             <span className="font-medium">{r.reason.replace(/_/g, ' ')}</span>
                             <Badge variant={r.status === 'resolved' ? 'secondary' : 'outline'}
@@ -293,7 +294,7 @@ export function ProfileView({ user, onUserChange }: { user: SessionUser | null; 
                 <GeminiSettings />
               </motion.div>
               <motion.div {...reveal(5)} whileTap={{ scale: 0.97 }} whileHover={reduce ? undefined : { y: -1 }}>
-                <Button variant="outline" className="h-11 w-full" onClick={logout}>
+                <Button variant="outline" className="h-12 w-full rounded-full border-rose-500/35 bg-rose-500/[0.05] text-rose-700 backdrop-blur hover:bg-rose-500/[0.12] hover:text-rose-800 dark:text-rose-300 dark:hover:text-rose-200" onClick={logout}>
                   <LogOut className="mr-2 h-4 w-4" /> Sign out
                 </Button>
               </motion.div>
@@ -442,7 +443,7 @@ export function ProfileView({ user, onUserChange }: { user: SessionUser | null; 
       : mode === 'login' ? 'Sign in' : mode === 'signup' ? 'Create account' : 'Update password'
 
   return (
-    <div className="mx-auto max-w-md">
+    <div className="mx-auto w-full max-w-lg">
       <AnimatePresence mode="wait">
         <motion.div
           key={mode}
@@ -454,21 +455,23 @@ export function ProfileView({ user, onUserChange }: { user: SessionUser | null; 
           {/* shake wrapper — 401-style auth failures rattle the card */}
           <motion.div animate={shake}>
             <Card className={cn('overflow-hidden', SURFACE)}>
-              <CardHeader className="text-center">
-                <div className="nexus-glow mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-primary/25 to-chart-2/10 ring-1 ring-primary/40">
-                  <HeaderIcon className="h-7 w-7 text-primary" />
+              <CardHeader className="relative overflow-hidden bg-gradient-to-br from-primary/[0.13] via-transparent to-subj-physics/[0.09] pb-2 pt-8 text-center">
+                <div aria-hidden className="pointer-events-none absolute -top-16 left-1/2 h-36 w-64 -translate-x-1/2 rounded-full bg-primary/15 blur-3xl" />
+                <div aria-hidden className="pointer-events-none absolute -right-10 top-6 size-24 rounded-full bg-amber-400/10 blur-2xl" />
+                <div className="relative mx-auto flex size-[4.25rem] items-center justify-center rounded-[1.5rem] bg-[image:var(--nx-grad)] shadow-[0_20px_44px_-16px] shadow-primary/80 ring-1 ring-inset ring-white/25">
+                  <HeaderIcon className="h-8 w-8 text-white" />
                 </div>
-                <CardTitle className="mt-2 text-xl">{titles[mode]}</CardTitle>
-                <p className="text-sm text-muted-foreground">{subtitles[mode]}</p>
+                <CardTitle className="relative mt-4 font-display text-[1.75rem] tracking-tight">{titles[mode]}</CardTitle>
+                <p className="relative mx-auto max-w-sm text-sm leading-relaxed text-muted-foreground">{subtitles[mode]}</p>
               </CardHeader>
-              <CardContent>
+              <CardContent className="px-5 pb-6 pt-4 sm:px-7">
                 {/* ---------- LOGIN ---------- */}
                 {mode === 'login' && (
                   <form onSubmit={submitLogin} className="space-y-4">
                     <motion.div {...reveal(0)} className="space-y-1.5">
-                      <Label htmlFor="auth-username">Username</Label>
+                      <Label className="text-[13px] font-medium" htmlFor="auth-username">Username</Label>
                       <div className="relative">
-                        <AtSign className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                        <AtSign className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-primary" />
                         <Input
                           id="auth-username"
                           value={lgUsername}
@@ -479,14 +482,14 @@ export function ProfileView({ user, onUserChange }: { user: SessionUser | null; 
                           autoCorrect="off"
                           spellCheck={false}
                           required
-                          className="h-11 pl-10"
+                          className="h-12 rounded-2xl border-border/80 bg-background/60 backdrop-blur placeholder:text-muted-foreground/70 pl-11"
                         />
                       </div>
                     </motion.div>
                     <motion.div {...reveal(1)} className="space-y-1.5">
-                      <Label htmlFor="auth-password">Password</Label>
+                      <Label className="text-[13px] font-medium" htmlFor="auth-password">Password</Label>
                       <div className="relative">
-                        <Lock className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                        <Lock className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-primary" />
                         <Input
                           id="auth-password"
                           type={showPw ? 'text' : 'password'}
@@ -495,7 +498,7 @@ export function ProfileView({ user, onUserChange }: { user: SessionUser | null; 
                           placeholder="••••••••"
                           autoComplete="current-password"
                           required
-                          className="h-11 pl-10 pr-11"
+                          className="h-12 rounded-2xl border-border/80 bg-background/60 backdrop-blur placeholder:text-muted-foreground/70 pl-11 pr-12"
                         />
                         <PwToggle show={showPw} onToggle={() => setShowPw((v) => !v)} />
                       </div>
@@ -509,7 +512,7 @@ export function ProfileView({ user, onUserChange }: { user: SessionUser | null; 
                           exit={{ opacity: 0, height: 0 }}
                           className="overflow-hidden"
                         >
-                          <div className="flex items-start gap-2 rounded-lg border border-destructive/40 bg-destructive/10 px-3 py-2.5 text-sm text-destructive">
+                          <div className="flex items-start gap-2.5 rounded-2xl border border-rose-500/35 bg-rose-500/[0.09] px-4 py-3 text-sm font-medium text-rose-700 dark:text-rose-200">
                             <CircleAlert className="mt-0.5 h-4 w-4 shrink-0" />
                             <span className="min-w-0 break-words">{authError}</span>
                           </div>
@@ -517,14 +520,14 @@ export function ProfileView({ user, onUserChange }: { user: SessionUser | null; 
                       )}
                     </AnimatePresence>
                     <motion.div {...reveal(2)} whileTap={{ scale: 0.97 }} whileHover={reduce ? undefined : { y: -1 }}>
-                      <Button type="submit" className={cn('h-11 w-full', CTA_GLOW)} disabled={busy}>
+                      <Button type="submit" className={cn('h-12 w-full rounded-full text-[15px]', CTA_GLOW)} disabled={busy}>
                         {submitLabel}
                       </Button>
                     </motion.div>
                     <motion.div {...reveal(3)} className="pt-1 text-center">
                       <button
                         type="button"
-                        className="text-sm text-muted-foreground transition-colors hover:text-primary"
+                        className="inline-flex min-h-10 items-center rounded-full px-3 text-sm text-muted-foreground transition hover:bg-primary/[0.08] hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
                         onClick={() => goTo('recover')}
                       >
                         Forgot username or password?
@@ -537,9 +540,9 @@ export function ProfileView({ user, onUserChange }: { user: SessionUser | null; 
                 {mode === 'signup' && (
                   <form onSubmit={submitSignup} className="space-y-4">
                     <motion.div {...reveal(0)} className="space-y-1.5">
-                      <Label htmlFor="su-username">Username</Label>
+                      <Label className="text-[13px] font-medium" htmlFor="su-username">Username</Label>
                       <div className="relative">
-                        <AtSign className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                        <AtSign className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-primary" />
                         <Input
                           id="su-username"
                           value={suUsername}
@@ -551,7 +554,7 @@ export function ProfileView({ user, onUserChange }: { user: SessionUser | null; 
                           spellCheck={false}
                           required
                           aria-invalid={suState === 'invalid' || suState === 'reserved'}
-                          className={cn('h-11 pl-10', suState === 'ok' && 'border-primary/60')}
+                          className={cn('h-12 rounded-2xl border-border/80 bg-background/60 backdrop-blur placeholder:text-muted-foreground/70 pl-11', suState === 'ok' && 'border-primary/60 ring-4 ring-primary/12')}
                         />
                       </div>
                       <p className={cn('flex items-center gap-1 text-xs', suHint.className)}>
@@ -562,7 +565,7 @@ export function ProfileView({ user, onUserChange }: { user: SessionUser | null; 
 
                     <motion.div {...reveal(1)} className="space-y-1.5">
                       <div className="relative">
-                        <Lock className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                        <Lock className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-primary" />
                         <Input
                           id="su-password"
                           type={showPw ? 'text' : 'password'}
@@ -571,7 +574,7 @@ export function ProfileView({ user, onUserChange }: { user: SessionUser | null; 
                           placeholder="Password (min 8 characters)"
                           autoComplete="new-password"
                           required
-                          className="h-11 pl-10 pr-11"
+                          className="h-12 rounded-2xl border-border/80 bg-background/60 backdrop-blur placeholder:text-muted-foreground/70 pl-11 pr-12"
                         />
                         <PwToggle show={showPw} onToggle={() => setShowPw((v) => !v)} />
                       </div>
@@ -582,7 +585,7 @@ export function ProfileView({ user, onUserChange }: { user: SessionUser | null; 
                               <span
                                 key={seg}
                                 className={cn(
-                                  'h-1 flex-1 rounded-full transition-colors',
+                                  'h-1.5 flex-1 rounded-full transition-colors duration-300',
                                   strength.score >= seg ? strength.bar : 'bg-border'
                                 )}
                               />
@@ -594,11 +597,11 @@ export function ProfileView({ user, onUserChange }: { user: SessionUser | null; 
                     </motion.div>
 
                     <motion.div {...reveal(2)} className="space-y-1.5">
-                      <Label htmlFor="su-email">
+                      <Label className="text-[13px] font-medium" htmlFor="su-email">
                         Email <span className="font-normal text-muted-foreground">(optional)</span>
                       </Label>
                       <div className="relative">
-                        <Mail className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                        <Mail className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-primary" />
                         <Input
                           id="su-email"
                           type="email"
@@ -606,7 +609,7 @@ export function ProfileView({ user, onUserChange }: { user: SessionUser | null; 
                           onChange={(e) => setSuEmail(e.target.value)}
                           placeholder="Optional — only used to recover your account if you forget your username or password"
                           autoComplete="email"
-                          className="h-11 pl-10"
+                          className="h-12 rounded-2xl border-border/80 bg-background/60 backdrop-blur placeholder:text-muted-foreground/70 pl-11"
                         />
                       </div>
                       <p className="flex items-center gap-1 text-xs text-muted-foreground">
@@ -616,14 +619,14 @@ export function ProfileView({ user, onUserChange }: { user: SessionUser | null; 
                     </motion.div>
 
                     <motion.div {...reveal(3)} className="space-y-1.5">
-                      <Label htmlFor="su-name">Display name <span className="font-normal text-muted-foreground">(optional)</span></Label>
+                      <Label className="text-[13px] font-medium" htmlFor="su-name">Display name <span className="font-normal text-muted-foreground">(optional)</span></Label>
                       <Input
                         id="su-name"
                         value={suName}
                         onChange={(e) => setSuName(e.target.value)}
                         placeholder={suUsername.trim() ? `Defaults to "${suUsername.trim()}"` : 'Defaults to your username'}
                         autoComplete="name"
-                        className="h-11"
+                        className="h-12 rounded-2xl border-border/80 bg-background/60 backdrop-blur placeholder:text-muted-foreground/70 px-4"
                       />
                     </motion.div>
 
@@ -636,7 +639,7 @@ export function ProfileView({ user, onUserChange }: { user: SessionUser | null; 
                           exit={{ opacity: 0, height: 0 }}
                           className="overflow-hidden"
                         >
-                          <div className="flex items-start gap-2 rounded-lg border border-destructive/40 bg-destructive/10 px-3 py-2.5 text-sm text-destructive">
+                          <div className="flex items-start gap-2.5 rounded-2xl border border-rose-500/35 bg-rose-500/[0.09] px-4 py-3 text-sm font-medium text-rose-700 dark:text-rose-200">
                             <CircleAlert className="mt-0.5 h-4 w-4 shrink-0" />
                             <span className="min-w-0 break-words">{authError}</span>
                           </div>
@@ -644,7 +647,7 @@ export function ProfileView({ user, onUserChange }: { user: SessionUser | null; 
                       )}
                     </AnimatePresence>
                     <motion.div {...reveal(4)} whileTap={{ scale: 0.97 }} whileHover={reduce ? undefined : { y: -1 }}>
-                      <Button type="submit" className={cn('h-11 w-full', CTA_GLOW)} disabled={busy}>
+                      <Button type="submit" className={cn('h-12 w-full rounded-full text-[15px]', CTA_GLOW)} disabled={busy}>
                         {submitLabel}
                       </Button>
                     </motion.div>
@@ -656,7 +659,7 @@ export function ProfileView({ user, onUserChange }: { user: SessionUser | null; 
                   <div className="space-y-4">
                     <motion.div {...reveal(0)}>
                       <Tabs defaultValue="username" className="gap-4">
-                        <TabsList className="grid h-11 w-full grid-cols-2">
+                        <TabsList className="grid h-12 w-full grid-cols-2 rounded-full border border-border/70 bg-background/55 p-1 backdrop-blur [&>*]:rounded-full">
                           <TabsTrigger value="username" className="gap-1.5">
                             <AtSign className="h-3.5 w-3.5" /> Forgot username
                           </TabsTrigger>
@@ -669,9 +672,9 @@ export function ProfileView({ user, onUserChange }: { user: SessionUser | null; 
                         <TabsContent value="username" className="space-y-4">
                           <form onSubmit={submitForgotUsername} className="space-y-4">
                             <div className="space-y-1.5">
-                              <Label htmlFor="fu-email">Your recovery email</Label>
+                              <Label className="text-[13px] font-medium" htmlFor="fu-email">Your recovery email</Label>
                               <div className="relative">
-                                <Mail className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                                <Mail className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-primary" />
                                 <Input
                                   id="fu-email"
                                   type="email"
@@ -680,12 +683,12 @@ export function ProfileView({ user, onUserChange }: { user: SessionUser | null; 
                                   placeholder="The email you registered with"
                                   autoComplete="email"
                                   required
-                                  className="h-11 pl-10"
+                                  className="h-12 rounded-2xl border-border/80 bg-background/60 backdrop-blur placeholder:text-muted-foreground/70 pl-11"
                                 />
                               </div>
                             </div>
                             <motion.div whileTap={{ scale: 0.97 }} whileHover={reduce ? undefined : { y: -1 }}>
-                              <Button type="submit" className={cn('h-11 w-full', CTA_GLOW)} disabled={busy}>
+                              <Button type="submit" className={cn('h-12 w-full rounded-full text-[15px]', CTA_GLOW)} disabled={busy}>
                                 {busy ? 'Looking…' : 'Find my username'}
                               </Button>
                             </motion.div>
@@ -699,7 +702,7 @@ export function ProfileView({ user, onUserChange }: { user: SessionUser | null; 
                                 exit={{ opacity: 0, height: 0 }}
                                 className="overflow-hidden"
                               >
-                                <div className="rounded-lg border border-primary/30 bg-primary/10 px-4 py-3">
+                                <div className="rounded-[1.4rem] border border-primary/30 bg-gradient-to-br from-primary/[0.11] to-subj-physics/[0.06] px-5 py-4 backdrop-blur">
                                   {fuResult.length > 0 ? (
                                     <>
                                       <p className="text-sm font-medium">
@@ -707,7 +710,7 @@ export function ProfileView({ user, onUserChange }: { user: SessionUser | null; 
                                       </p>
                                       <div className="mt-2 flex flex-wrap gap-2">
                                         {fuResult.map((u) => (
-                                          <Badge key={u} className="border-primary/40 bg-primary/15 font-mono text-primary">
+                                          <Badge key={u} className="rounded-full border-primary/40 bg-primary/15 px-3 py-1 font-mono text-primary">
                                             @{u}
                                           </Badge>
                                         ))}
@@ -729,9 +732,9 @@ export function ProfileView({ user, onUserChange }: { user: SessionUser | null; 
                         <TabsContent value="password" className="space-y-4">
                           <form onSubmit={submitForgotPassword} className="space-y-4">
                             <div className="space-y-1.5">
-                              <Label htmlFor="fp-username">Username</Label>
+                              <Label className="text-[13px] font-medium" htmlFor="fp-username">Username</Label>
                               <div className="relative">
-                                <AtSign className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                                <AtSign className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-primary" />
                                 <Input
                                   id="fp-username"
                                   value={fpUsername}
@@ -742,14 +745,14 @@ export function ProfileView({ user, onUserChange }: { user: SessionUser | null; 
                                   autoCorrect="off"
                                   spellCheck={false}
                                   required
-                                  className="h-11 pl-10"
+                                  className="h-12 rounded-2xl border-border/80 bg-background/60 backdrop-blur placeholder:text-muted-foreground/70 pl-11"
                                 />
                               </div>
                             </div>
                             <div className="space-y-1.5">
-                              <Label htmlFor="fp-email">Recovery email</Label>
+                              <Label className="text-[13px] font-medium" htmlFor="fp-email">Recovery email</Label>
                               <div className="relative">
-                                <Mail className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                                <Mail className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-primary" />
                                 <Input
                                   id="fp-email"
                                   type="email"
@@ -758,12 +761,12 @@ export function ProfileView({ user, onUserChange }: { user: SessionUser | null; 
                                   placeholder="The email you registered with"
                                   autoComplete="email"
                                   required
-                                  className="h-11 pl-10"
+                                  className="h-12 rounded-2xl border-border/80 bg-background/60 backdrop-blur placeholder:text-muted-foreground/70 pl-11"
                                 />
                               </div>
                             </div>
                             <motion.div whileTap={{ scale: 0.97 }} whileHover={reduce ? undefined : { y: -1 }}>
-                              <Button type="submit" className={cn('h-11 w-full', CTA_GLOW)} disabled={busy}>
+                              <Button type="submit" className={cn('h-12 w-full rounded-full text-[15px]', CTA_GLOW)} disabled={busy}>
                                 {busy ? 'Verifying…' : 'Verify and continue'}
                               </Button>
                             </motion.div>
@@ -777,7 +780,7 @@ export function ProfileView({ user, onUserChange }: { user: SessionUser | null; 
                                 exit={{ opacity: 0, height: 0 }}
                                 className="overflow-hidden"
                               >
-                                <div className="flex items-start gap-2 rounded-lg border border-border/60 bg-muted/30 px-3 py-2.5 text-xs text-muted-foreground">
+                                <div className="flex items-start gap-2.5 rounded-2xl border border-border/70 bg-background/50 px-4 py-3 text-xs leading-relaxed text-muted-foreground backdrop-blur">
                                   <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" />
                                   <span className="min-w-0 break-words">{fpNote}</span>
                                 </div>
@@ -787,7 +790,7 @@ export function ProfileView({ user, onUserChange }: { user: SessionUser | null; 
                         </TabsContent>
                       </Tabs>
                     </motion.div>
-                    <motion.div {...reveal(1)} className="flex items-start gap-2 rounded-lg border border-border/60 bg-muted/30 px-3 py-2.5 text-xs text-muted-foreground">
+                    <motion.div {...reveal(1)} className="flex items-start gap-2.5 rounded-2xl border border-border/70 bg-background/50 px-4 py-3 text-xs leading-relaxed text-muted-foreground backdrop-blur">
                       <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" />
                       <span className="min-w-0">
                         No email delivery — tokens are verified by username+email match and shown here directly.
@@ -804,9 +807,9 @@ export function ProfileView({ user, onUserChange }: { user: SessionUser | null; 
                         {/* token travels in state only — never rendered */}
                         <input type="hidden" name="token" value={resetToken} />
                         <motion.div {...reveal(0)} className="space-y-1.5">
-                          <Label htmlFor="rs-password">New password</Label>
+                          <Label className="text-[13px] font-medium" htmlFor="rs-password">New password</Label>
                           <div className="relative">
-                            <Lock className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                            <Lock className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-primary" />
                             <Input
                               id="rs-password"
                               type={showPw ? 'text' : 'password'}
@@ -815,7 +818,7 @@ export function ProfileView({ user, onUserChange }: { user: SessionUser | null; 
                               placeholder="••••••••"
                               autoComplete="new-password"
                               required
-                              className="h-11 pl-10 pr-11"
+                              className="h-12 rounded-2xl border-border/80 bg-background/60 backdrop-blur placeholder:text-muted-foreground/70 pl-11 pr-12"
                             />
                             <PwToggle show={showPw} onToggle={() => setShowPw((v) => !v)} />
                           </div>
@@ -826,7 +829,7 @@ export function ProfileView({ user, onUserChange }: { user: SessionUser | null; 
                                   <span
                                     key={seg}
                                     className={cn(
-                                      'h-1 flex-1 rounded-full transition-colors',
+                                      'h-1.5 flex-1 rounded-full transition-colors duration-300',
                                       strength.score >= seg ? strength.bar : 'bg-border'
                                     )}
                                   />
@@ -845,7 +848,7 @@ export function ProfileView({ user, onUserChange }: { user: SessionUser | null; 
                               exit={{ opacity: 0, height: 0 }}
                               className="overflow-hidden"
                             >
-                              <div className="flex items-start gap-2 rounded-lg border border-destructive/40 bg-destructive/10 px-3 py-2.5 text-sm text-destructive">
+                              <div className="flex items-start gap-2.5 rounded-2xl border border-rose-500/35 bg-rose-500/[0.09] px-4 py-3 text-sm font-medium text-rose-700 dark:text-rose-200">
                                 <CircleAlert className="mt-0.5 h-4 w-4 shrink-0" />
                                 <span className="min-w-0 break-words">{authError}</span>
                               </div>
@@ -853,7 +856,7 @@ export function ProfileView({ user, onUserChange }: { user: SessionUser | null; 
                           )}
                         </AnimatePresence>
                         <motion.div {...reveal(1)} whileTap={{ scale: 0.97 }} whileHover={reduce ? undefined : { y: -1 }}>
-                          <Button type="submit" className={cn('h-11 w-full', CTA_GLOW)} disabled={busy}>
+                          <Button type="submit" className={cn('h-12 w-full rounded-full text-[15px]', CTA_GLOW)} disabled={busy}>
                             {busy ? 'Updating…' : 'Update password'}
                           </Button>
                         </motion.div>
@@ -866,7 +869,7 @@ export function ProfileView({ user, onUserChange }: { user: SessionUser | null; 
                         <p className="text-sm text-muted-foreground">
                           No recovery token yet. Verify your username and email first.
                         </p>
-                        <Button variant="outline" className="h-11 w-full" onClick={() => goTo('recover')}>
+                        <Button variant="outline" className="h-12 w-full rounded-full" onClick={() => goTo('recover')}>
                           Back to recovery
                         </Button>
                       </motion.div>
@@ -874,12 +877,12 @@ export function ProfileView({ user, onUserChange }: { user: SessionUser | null; 
                   </div>
                 )}
 
-                <Separator className="my-4" />
+                <Separator className="my-5 bg-gradient-to-r from-transparent via-border to-transparent" />
                 <div className="flex flex-wrap items-center justify-center gap-x-1 gap-y-1 text-sm">
                   {mode === 'login' && (
                     <button
                       type="button"
-                      className="flex min-h-[44px] items-center px-3 text-primary hover:underline"
+                      className="flex min-h-[44px] items-center rounded-full px-4 font-semibold text-primary transition hover:bg-primary/[0.09] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
                       onClick={() => goTo('signup')}
                     >
                       Create account
@@ -888,7 +891,7 @@ export function ProfileView({ user, onUserChange }: { user: SessionUser | null; 
                   {(mode === 'signup' || mode === 'recover' || mode === 'reset') && (
                     <button
                       type="button"
-                      className="flex min-h-[44px] items-center px-3 text-primary hover:underline"
+                      className="flex min-h-[44px] items-center rounded-full px-4 font-semibold text-primary transition hover:bg-primary/[0.09] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
                       onClick={() => goTo('login')}
                     >
                       Sign in
@@ -897,7 +900,7 @@ export function ProfileView({ user, onUserChange }: { user: SessionUser | null; 
                   {mode === 'recover' && (
                     <button
                       type="button"
-                      className="flex min-h-[44px] items-center px-3 text-muted-foreground hover:text-foreground hover:underline"
+                      className="flex min-h-[44px] items-center rounded-full px-4 text-muted-foreground transition hover:bg-muted/70 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
                       onClick={() => goTo('signup')}
                     >
                       Create account
@@ -906,7 +909,7 @@ export function ProfileView({ user, onUserChange }: { user: SessionUser | null; 
                   {mode === 'reset' && (
                     <button
                       type="button"
-                      className="flex min-h-[44px] items-center px-3 text-muted-foreground hover:text-foreground hover:underline"
+                      className="flex min-h-[44px] items-center rounded-full px-4 text-muted-foreground transition hover:bg-muted/70 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
                       onClick={() => goTo('recover')}
                     >
                       Back to recovery
@@ -919,10 +922,10 @@ export function ProfileView({ user, onUserChange }: { user: SessionUser | null; 
         </motion.div>
       </AnimatePresence>
       {/* Settings work signed-out too: the Gemini key is per-device. */}
-      <div className="mt-4">
+      <div className="mt-5">
         <GeminiSettings />
       </div>
-      <p className="mt-4 px-4 text-center text-xs text-muted-foreground/70">
+      <p className="mt-5 px-6 text-center text-xs leading-relaxed text-muted-foreground/80">
         By continuing you agree to honest practice — this platform never shares or sells your data.
       </p>
     </div>

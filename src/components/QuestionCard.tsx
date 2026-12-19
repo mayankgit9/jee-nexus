@@ -42,7 +42,7 @@ const DIFFICULTY_TEXT: Record<string, string> = {
 
 export function SourceBadges({ q }: { q: PublicQuestion }) {
   return (
-    <div className="flex flex-wrap items-center gap-1.5 text-xs">
+    <div className="flex flex-wrap items-center gap-1.5 text-xs [&>*]:rounded-full [&>*]:bg-background/60 [&>*]:px-2.5 [&>*]:py-0.5 [&>*]:backdrop-blur">
       <Badge variant="outline" className="border-border/70 font-normal">
         {q.sourceExam} {q.sourceYear ?? ''}
       </Badge>
@@ -73,7 +73,7 @@ function ZoomableImage({ src, alt, caption, attribution, tall }: { src: string; 
     <figure className="my-4">
       {failed ? (
         // PART B: honest placeholder when an image fails to load — never a silent blank box
-        <div className="flex flex-col items-center gap-2 rounded-lg border border-dashed border-border bg-muted/30 px-4 py-6 text-center">
+        <div className="flex flex-col items-center gap-2 rounded-[1.5rem] border border-dashed border-border bg-muted/30 px-4 py-8 text-center backdrop-blur">
           <ImageOff className="h-6 w-6 text-muted-foreground" />
           <p className="text-sm text-muted-foreground">Diagram unavailable (broken link)</p>
           <p className="text-xs text-muted-foreground/70">You can report it — “Missing diagram”.</p>
@@ -82,7 +82,7 @@ function ZoomableImage({ src, alt, caption, attribution, tall }: { src: string; 
         <button
           type="button"
           onClick={() => setZoom(true)}
-          className="group relative block w-full overflow-hidden rounded-lg border border-border bg-muted/40"
+          className="group relative block w-full overflow-hidden rounded-[1.5rem] border border-border/80 bg-white/95 shadow-[var(--shadow-card)] ring-1 ring-inset ring-black/5 transition motion-safe:hover:shadow-[var(--shadow-pop)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
           aria-label={`Zoom image: ${alt}`}
         >
           {!loaded && <div className="absolute inset-0 animate-pulse bg-muted/40" />}
@@ -94,7 +94,7 @@ function ZoomableImage({ src, alt, caption, attribution, tall }: { src: string; 
             onLoad={() => setLoaded(true)}
             onError={() => setFailed(true)}
           />
-          <span className="absolute right-2 top-2 rounded-md border border-border bg-background/85 p-1.5 opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100">
+          <span className="absolute right-3 top-3 rounded-full border border-border bg-background/90 p-2 text-foreground opacity-0 shadow-lg backdrop-blur transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
             <ZoomIn className="h-4 w-4 text-foreground" />
           </span>
         </button>
@@ -108,13 +108,13 @@ function ZoomableImage({ src, alt, caption, attribution, tall }: { src: string; 
         </figcaption>
       )}
       <Dialog open={zoom} onOpenChange={setZoom}>
-        <DialogContent className="max-w-4xl">
+        <DialogContent className="max-w-4xl rounded-[2rem] border-border/70 bg-card/95 backdrop-blur-2xl">
           <div className="flex items-center justify-between">
             <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
               <Maximize2 className="h-3.5 w-3.5" /> Tap or pinch to zoom in your browser
             </span>
           </div>
-          <img src={src} alt={alt} className="mx-auto max-h-[75vh] w-auto max-w-full object-contain" />
+          <img src={src} alt={alt} className="mx-auto max-h-[75vh] w-auto max-w-full rounded-2xl bg-white object-contain p-2" />
           <DialogDescription>{caption ?? alt}</DialogDescription>
         </DialogContent>
       </Dialog>
@@ -163,10 +163,11 @@ export function SolutionView({ solution, result, questionId, loggedIn, onRequire
     <motion.div
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
-      className="mt-4 rounded-xl border border-primary/25 bg-primary/[0.04] p-5"
+      className="relative mt-5 overflow-hidden rounded-[1.75rem] border border-primary/25 bg-gradient-to-br from-primary/[0.09] via-card/80 to-subj-physics/[0.07] p-5 shadow-[var(--shadow-card)] backdrop-blur-xl sm:p-6 before:absolute before:inset-x-8 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-primary/60 before:to-transparent before:content-['']"
     >
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <h4 className="flex items-center gap-2 font-display text-sm font-semibold tracking-wide text-primary">
+        <h4 className="flex items-center gap-2.5 font-display text-base font-semibold tracking-tight">
+          <span aria-hidden className="flex size-8 items-center justify-center rounded-xl bg-[image:var(--nx-grad)] text-white shadow-[0_8px_20px_-8px] shadow-primary/70"><Lightbulb className="size-4" /></span>
           Detailed Solution
         </h4>
         <div className="flex flex-wrap items-center gap-2">
@@ -193,7 +194,7 @@ export function SolutionView({ solution, result, questionId, loggedIn, onRequire
               variant="outline"
               onClick={generateDetailed}
               disabled={enriching}
-              className="h-7 gap-1.5 border-primary/40 text-xs text-primary hover:bg-primary/10"
+              className="h-9 gap-1.5 rounded-full border-primary/40 bg-background/60 px-3.5 text-xs text-primary backdrop-blur hover:bg-primary/10"
             >
               {enriching ? (
                 <>
@@ -215,9 +216,10 @@ export function SolutionView({ solution, result, questionId, loggedIn, onRequire
       </div>
 
       {result?.isCorrect !== undefined && result.correctOptions && (
-        <p className="mb-3 text-sm">
-          <span className="text-muted-foreground">Correct answer: </span>
-          <span className="font-semibold text-primary">
+        <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1.5 text-sm">
+          <CheckCircle2 className="size-4 text-emerald-600 dark:text-emerald-300" />
+          <span className="text-muted-foreground">Correct answer</span>
+          <span className="font-display font-bold text-emerald-700 dark:text-emerald-200">
             {result.correctOptions.map((i) => OPTION_LABELS[i]).join(', ')}
           </span>
         </p>
@@ -233,18 +235,18 @@ export function SolutionView({ solution, result, questionId, loggedIn, onRequire
       )}
 
       {current.keyConcept && (
-        <div className="mb-4 min-w-0 rounded-lg border border-border bg-card/60 p-3.5">
+        <div className="mb-4 min-w-0 rounded-2xl border border-border/70 bg-background/55 p-4 backdrop-blur">
           <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Concept</p>
           <div className="text-sm leading-relaxed"><MathText text={current.keyConcept} /></div>
         </div>
       )}
 
       {(current.formulas ?? []).length > 0 && (
-        <div className="mb-4 rounded-lg border border-violet-500/25 bg-violet-500/[0.06] p-3.5">
-          <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-violet-700 dark:text-violet-300">Formulas used</p>
+        <div className="mb-4 rounded-2xl border border-primary/25 bg-gradient-to-br from-primary/[0.08] to-subj-physics/[0.06] p-4 backdrop-blur">
+          <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-primary">Formulas used</p>
           <ul className="space-y-1.5">
             {(current.formulas ?? []).map((f, i) => (
-              <li key={i} className="min-w-0 border-l-2 border-violet-500/40 break-words pl-3 text-sm">
+              <li key={i} className="min-w-0 rounded-xl border-l-[3px] border-primary/50 bg-background/50 py-1.5 pl-3 pr-2 break-words text-sm">
                 <MathText text={`$${f}$`} />
               </li>
             ))}
@@ -266,13 +268,13 @@ export function SolutionView({ solution, result, questionId, loggedIn, onRequire
           </div>
         </details>
       ) : (
-        <div className="sol-body text-sm leading-relaxed">
+        <div className="sol-body text-[15px] leading-[1.85]">
           <MathText text={current.body} />
         </div>
       )}
 
       {current.commonMistakes && (
-        <div className="mt-4 rounded-lg border border-rose-500/25 bg-rose-500/[0.06] p-3.5">
+        <div className="mt-4 rounded-2xl border border-rose-500/25 bg-rose-500/[0.06] p-4 backdrop-blur">
           <p className="mb-1.5 text-xs font-semibold uppercase tracking-wider text-rose-700 dark:text-rose-300">Common mistakes</p>
           <div className="text-sm leading-relaxed"><MathText text={current.commonMistakes} /></div>
         </div>
@@ -283,7 +285,7 @@ export function SolutionView({ solution, result, questionId, loggedIn, onRequire
           <button
             type="button"
             onClick={() => setShowAlt(!showAlt)}
-            className="flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
+            className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-primary/30 bg-primary/[0.07] px-3.5 text-sm font-medium text-primary transition hover:bg-primary/[0.13] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
           >
             <ChevronRight className={cn('h-4 w-4 transition-transform', showAlt && 'rotate-90')} />
             Alternative method
@@ -296,7 +298,7 @@ export function SolutionView({ solution, result, questionId, loggedIn, onRequire
                 exit={{ height: 0, opacity: 0 }}
                 className="overflow-hidden"
               >
-                <div className="sol-body mt-2 rounded-lg border border-border bg-card/60 p-3.5 text-sm">
+                <div className="sol-body mt-2 rounded-2xl border border-border/70 bg-background/55 p-4 text-sm backdrop-blur">
                   <MathText text={current.alternativeMethod} />
                 </div>
               </motion.div>
@@ -306,7 +308,7 @@ export function SolutionView({ solution, result, questionId, loggedIn, onRequire
       )}
 
       {current.verification && (
-        <div className="mt-4 rounded-lg border border-emerald-500/25 bg-emerald-500/[0.06] p-3.5">
+        <div className="mt-4 rounded-2xl border border-emerald-500/25 bg-emerald-500/[0.06] p-4 backdrop-blur">
           <p className="mb-1.5 text-xs font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">Final verification</p>
           <div className="text-sm leading-relaxed"><MathText text={current.verification} /></div>
         </div>
@@ -583,15 +585,15 @@ export function QuestionCard({
   }
 
   return (
-    <div className="surface rounded-2xl">
+    <div className="surface relative overflow-hidden rounded-[2rem] backdrop-blur-xl before:absolute before:inset-x-10 before:top-0 before:z-10 before:h-px before:bg-gradient-to-r before:from-transparent before:via-subj-physics/70 before:to-transparent before:content-['']">
       {/* header */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/60 px-5 py-3.5">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/60 bg-gradient-to-r from-primary/[0.07] via-transparent to-subj-physics/[0.06] px-5 py-3.5 sm:px-7">
         <div className="flex items-center gap-3">
           {index != null && (
-            <span className="text-xs text-muted-foreground">Question {index + 1}{total != null ? ` / ${total}` : ''}</span>
+            <span className="rounded-full border border-border/70 bg-background/60 px-2.5 py-1 font-mono text-[11px] font-semibold tabular-nums text-muted-foreground backdrop-blur">Q{index + 1}{total != null ? ` / ${total}` : ''}</span>
           )}
           <span
-            className="inline-flex items-center rounded-md px-2 py-0.5 text-xs font-semibold"
+            className="inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold ring-1 ring-inset ring-current/20"
             style={{ color: SUBJECT_COLORS[question.subject.key], background: `color-mix(in oklab, ${SUBJECT_COLORS[question.subject.key]} 12%, transparent)` }}
           >
             {SUBJECT_META[question.subject.key].name}
@@ -600,34 +602,34 @@ export function QuestionCard({
         </div>
         <div className="flex items-center gap-1">
           <Button variant="ghost" size="icon" onClick={toggleBookmark} aria-label="Bookmark question"
-            className="h-8 w-8 text-muted-foreground hover:text-primary">
+            className="size-10 rounded-full text-muted-foreground transition hover:bg-primary/10 hover:text-primary">
             {bookmarked ? <BookmarkCheck className="h-4 w-4 text-primary" /> : <Bookmark className="h-4 w-4" />}
           </Button>
           <Button variant="ghost" size="icon" onClick={addToNotebook} aria-label="Add to mistake notebook"
-            title="Add to Mistake Notebook" className="h-8 w-8 text-muted-foreground hover:text-primary">
+            title="Add to Mistake Notebook" className="size-10 rounded-full text-muted-foreground transition hover:bg-primary/10 hover:text-primary">
             <NotebookPen className="h-4 w-4" />
           </Button>
           <Button variant="ghost" size="icon" onClick={openShare} aria-label="Share to chat"
-            title="Share to a chat" className="h-8 w-8 text-muted-foreground hover:text-primary">
+            title="Share to a chat" className="size-10 rounded-full text-muted-foreground transition hover:bg-primary/10 hover:text-primary">
             <Share2 className="h-4 w-4" />
           </Button>
           <Button variant="ghost" size="icon" onClick={() => (loggedIn ? setReportOpen(true) : onRequireAuth?.())}
-            aria-label="Report question" className="h-8 w-8 text-muted-foreground hover:text-rose-600 dark:hover:text-rose-400">
+            aria-label="Report question" className="size-10 rounded-full text-muted-foreground transition hover:bg-rose-500/10 hover:text-rose-600 dark:hover:text-rose-400">
             <Flag className="h-4 w-4" />
           </Button>
         </div>
       </div>
 
       {/* body */}
-      <div className="min-w-0 px-5 py-5">
+      <div className="min-w-0 px-5 py-6 sm:px-7 sm:py-7">
         <SourceBadges q={question} />
         {/* original-paper scan first — the authoritative rendering */}
         {question.images.filter((img) => !/^option\s*[a-d]$/i.test(img.caption ?? '')).map((img, i) => (
           <ZoomableImage key={i} src={img.url} alt={img.altText} caption={img.caption} attribution={img.attribution} tall={img.isOriginalExamImage} />
         ))}
         {question.images.some((img) => img.isOriginalExamImage) ? (
-          <details className="mt-1 rounded-lg">
-            <summary className="cursor-pointer select-none py-1 text-xs font-medium text-muted-foreground hover:text-foreground">
+          <details className="mt-2 rounded-2xl border border-dashed border-border/70 bg-background/40 px-4 py-2 backdrop-blur">
+            <summary className="cursor-pointer select-none py-1.5 text-xs font-medium text-muted-foreground transition hover:text-primary">
               View extracted text (for copy / search)
             </summary>
             <div className="mt-2 whitespace-pre-wrap break-words text-[14px] leading-relaxed text-muted-foreground">
@@ -635,7 +637,7 @@ export function QuestionCard({
             </div>
           </details>
         ) : (
-          <div className="mt-3.5 break-words text-[15px] leading-relaxed">
+          <div className="mt-4 break-words text-base leading-[1.85] sm:text-[1.05rem]">
             <MathText text={question.text} />
           </div>
         )}
@@ -645,20 +647,20 @@ export function QuestionCard({
           <div className="mt-4">
             {hintsAvailable === false ? (
               // honest absence: no hints until the solution is enriched
-              <p className="inline-flex items-center gap-1.5 rounded-lg border border-dashed border-border px-3 py-1.5 text-xs text-muted-foreground">
+              <p className="inline-flex items-center gap-1.5 rounded-full border border-dashed border-border px-3.5 py-2 text-xs text-muted-foreground">
                 <Lightbulb className="h-3.5 w-3.5" /> No hints for this question yet — they appear once its solution is enriched.
               </p>
             ) : hintLevel === 0 ? (
               <button
                 type="button"
                 onClick={revealHint}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-amber-500/30 bg-amber-500/[0.06] px-3 py-1.5 text-xs font-medium text-amber-700 transition-colors hover:bg-amber-500/15 dark:text-amber-300"
+                className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-amber-500/35 bg-gradient-to-r from-amber-500/[0.12] to-amber-400/[0.06] px-4 text-xs font-semibold text-amber-700 shadow-[0_10px_24px_-16px] shadow-amber-500/80 transition motion-safe:hover:-translate-y-px hover:bg-amber-500/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500/60 dark:text-amber-200"
               >
                 <Lightbulb className="h-3.5 w-3.5" />
                 Need a hint?
               </button>
             ) : (
-              <div className="rounded-lg border border-amber-500/25 bg-amber-500/[0.05] p-3.5">
+              <div className="rounded-[1.5rem] border border-amber-500/30 bg-gradient-to-br from-amber-500/[0.09] to-transparent p-4 backdrop-blur sm:p-5">
                 <div className="mb-2 flex items-center justify-between gap-2">
                   <span className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-amber-700 dark:text-amber-300">
                     <Lightbulb className="h-3.5 w-3.5" /> Hint {hintLevel} of 3
@@ -667,7 +669,7 @@ export function QuestionCard({
                     <button
                       type="button"
                       onClick={revealHint}
-                      className="text-xs font-medium text-amber-700 hover:underline dark:text-amber-300"
+                      className="inline-flex min-h-9 items-center rounded-full border border-amber-500/35 bg-background/50 px-3 text-xs font-semibold text-amber-700 transition hover:bg-amber-500/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500/60 dark:text-amber-200"
                     >
                       Another hint
                     </button>
@@ -675,13 +677,13 @@ export function QuestionCard({
                 </div>
                 <div className="space-y-2 text-sm leading-relaxed">
                   {hintLevel >= 1 && hints?.hint1 && (
-                    <p className="rounded-md bg-card/60 p-2.5"><MathText text={hints.hint1} /></p>
+                    <p className="rounded-2xl border border-amber-500/15 bg-background/55 p-3.5 backdrop-blur"><MathText text={hints.hint1} /></p>
                   )}
                   {hintLevel >= 2 && hints?.hint2 && (
-                    <p className="rounded-md bg-card/60 p-2.5"><MathText text={hints.hint2} /></p>
+                    <p className="rounded-2xl border border-amber-500/15 bg-background/55 p-3.5 backdrop-blur"><MathText text={hints.hint2} /></p>
                   )}
                   {hintLevel >= 3 && hints?.hint3 && (
-                    <p className="rounded-md bg-card/60 p-2.5"><MathText text={hints.hint3} /></p>
+                    <p className="rounded-2xl border border-amber-500/15 bg-background/55 p-3.5 backdrop-blur"><MathText text={hints.hint3} /></p>
                   )}
                 </div>
                 {hintLevel >= 3 && (
@@ -697,7 +699,7 @@ export function QuestionCard({
           <RadioGroup
             value={selected[0] !== undefined ? String(selected[0]) : ''}
             onValueChange={(v) => !result && setSelected([Number(v)])}
-            className="mt-5 space-y-2.5"
+            className="mt-6 space-y-3"
             disabled={!!result}
           >
             {question.options.map((opt) => {
@@ -707,20 +709,20 @@ export function QuestionCard({
                 <label
                   key={opt.idx}
                   className={cn(
-                    'flex cursor-pointer items-start gap-3 rounded-xl border px-4 py-3 text-sm transition-colors',
-                    !result && 'hover:border-primary/50 hover:bg-primary/[0.04]',
-                    result && isCorrectOpt && 'border-emerald-500/60 bg-emerald-500/[0.08]',
-                    result && isSelected && !isCorrectOpt && result.isCorrect === false && 'border-rose-500/60 bg-rose-500/[0.08]',
-                    !result && isSelected && 'border-primary/60 bg-primary/[0.07]',
-                    result && !isSelected && !isCorrectOpt && 'opacity-60'
+                    'group flex cursor-pointer items-start gap-3 rounded-[1.35rem] border border-border/80 bg-background/45 px-4 py-3.5 text-sm shadow-sm backdrop-blur transition-all duration-200 focus-within:ring-2 focus-within:ring-primary/50',
+                    !result && 'motion-safe:hover:-translate-y-px hover:border-primary/50 hover:bg-primary/[0.05] hover:shadow-[var(--shadow-card)]',
+                    result && isCorrectOpt && 'border-emerald-500/60 bg-emerald-500/[0.09] shadow-[0_14px_34px_-20px] shadow-emerald-500/70',
+                    result && isSelected && !isCorrectOpt && result.isCorrect === false && 'border-rose-500/60 bg-rose-500/[0.09] shadow-[0_14px_34px_-20px] shadow-rose-500/70',
+                    !result && isSelected && 'border-primary/70 bg-gradient-to-r from-primary/[0.14] to-subj-physics/[0.09] shadow-[0_16px_36px_-20px] shadow-primary/80',
+                    result && !isSelected && !isCorrectOpt && 'opacity-55'
                   )}
                 >
                   <RadioGroupItem value={String(opt.idx)} id={`${question.id}-opt-${opt.idx}`}
                     className={cn('mt-0.5', result && isCorrectOpt && 'border-emerald-500 text-emerald-600 dark:text-emerald-400')} />
-                  <span className="font-semibold text-muted-foreground">{OPTION_LABELS[opt.idx]}.</span>
+                  <span aria-hidden className={cn('flex size-7 shrink-0 items-center justify-center rounded-full border font-display text-xs font-bold transition-colors', isSelected && !result ? 'border-transparent bg-[image:var(--nx-grad)] text-white' : 'border-border bg-background/70 text-muted-foreground group-hover:border-primary/40 group-hover:text-primary', result && isCorrectOpt && 'border-emerald-600 bg-emerald-600 text-white', result && isSelected && !isCorrectOpt && result.isCorrect === false && 'border-rose-600 bg-rose-600 text-white')}>{OPTION_LABELS[opt.idx]}</span>
                   <span className="min-w-0 flex-1 leading-relaxed">
                     {/see diagram/i.test(opt.text)
-                      ? (() => { const img = question.images.find((im) => new RegExp(`^option\\s*${OPTION_LABELS[opt.idx]}$`, 'i').test(im.caption ?? '')); return img ? <img src={img.url} alt={img.altText} loading="lazy" className="max-h-40 w-auto max-w-full rounded-md border border-border bg-white object-contain" /> : <MathText option text={opt.text} /> })()
+                      ? (() => { const img = question.images.find((im) => new RegExp(`^option\\s*${OPTION_LABELS[opt.idx]}$`, 'i').test(im.caption ?? '')); return img ? <img src={img.url} alt={img.altText} loading="lazy" className="max-h-40 w-auto max-w-full rounded-2xl border border-border/80 bg-white object-contain p-1.5 shadow-sm" /> : <MathText option text={opt.text} /> })()
                       : <MathText option text={opt.text} />}
                   </span>
                   {result && isCorrectOpt && <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />}
@@ -732,8 +734,8 @@ export function QuestionCard({
         )}
 
         {question.type === 'mcq_multi' && (
-          <div className="mt-5 space-y-2.5">
-            <p className="text-xs text-muted-foreground">{TYPE_META.mcq_multi.hint} — select all that apply</p>
+          <div className="mt-6 space-y-3">
+            <p className="inline-flex rounded-full border border-amber-500/30 bg-amber-500/[0.08] px-3 py-1 text-xs font-medium text-amber-700 dark:text-amber-200">{TYPE_META.mcq_multi.hint} — select all that apply</p>
             {question.options.map((opt) => {
               const isSelected = selected.includes(opt.idx)
               const isCorrectOpt = result?.correctOptions ? result.correctOptions.includes(opt.idx) : !!(result?.isCorrect && isSelected)
@@ -741,12 +743,12 @@ export function QuestionCard({
                 <label
                   key={opt.idx}
                   className={cn(
-                    'flex cursor-pointer items-start gap-3 rounded-xl border px-4 py-3 text-sm transition-colors',
-                    !result && 'hover:border-primary/50 hover:bg-primary/[0.04]',
-                    result && isCorrectOpt && 'border-emerald-500/60 bg-emerald-500/[0.08]',
-                    result && isSelected && !isCorrectOpt && result.isCorrect === false && 'border-rose-500/60 bg-rose-500/[0.08]',
-                    !result && isSelected && 'border-primary/60 bg-primary/[0.07]',
-                    result && !isSelected && !isCorrectOpt && 'opacity-60'
+                    'group flex cursor-pointer items-start gap-3 rounded-[1.35rem] border border-border/80 bg-background/45 px-4 py-3.5 text-sm shadow-sm backdrop-blur transition-all duration-200 focus-within:ring-2 focus-within:ring-primary/50',
+                    !result && 'motion-safe:hover:-translate-y-px hover:border-primary/50 hover:bg-primary/[0.05] hover:shadow-[var(--shadow-card)]',
+                    result && isCorrectOpt && 'border-emerald-500/60 bg-emerald-500/[0.09] shadow-[0_14px_34px_-20px] shadow-emerald-500/70',
+                    result && isSelected && !isCorrectOpt && result.isCorrect === false && 'border-rose-500/60 bg-rose-500/[0.09] shadow-[0_14px_34px_-20px] shadow-rose-500/70',
+                    !result && isSelected && 'border-primary/70 bg-gradient-to-r from-primary/[0.14] to-subj-physics/[0.09] shadow-[0_16px_36px_-20px] shadow-primary/80',
+                    result && !isSelected && !isCorrectOpt && 'opacity-55'
                   )}
                 >
                   <Checkbox
@@ -756,10 +758,10 @@ export function QuestionCard({
                     className="mt-0.5"
                     disabled={!!result}
                   />
-                  <span className="font-semibold text-muted-foreground">{OPTION_LABELS[opt.idx]}.</span>
+                  <span aria-hidden className={cn('flex size-7 shrink-0 items-center justify-center rounded-full border font-display text-xs font-bold transition-colors', isSelected && !result ? 'border-transparent bg-[image:var(--nx-grad)] text-white' : 'border-border bg-background/70 text-muted-foreground group-hover:border-primary/40 group-hover:text-primary', result && isCorrectOpt && 'border-emerald-600 bg-emerald-600 text-white', result && isSelected && !isCorrectOpt && result.isCorrect === false && 'border-rose-600 bg-rose-600 text-white')}>{OPTION_LABELS[opt.idx]}</span>
                   <span className="min-w-0 flex-1 leading-relaxed">
                     {/see diagram/i.test(opt.text)
-                      ? (() => { const img = question.images.find((im) => new RegExp(`^option\\s*${OPTION_LABELS[opt.idx]}$`, 'i').test(im.caption ?? '')); return img ? <img src={img.url} alt={img.altText} loading="lazy" className="max-h-40 w-auto max-w-full rounded-md border border-border bg-white object-contain" /> : <MathText option text={opt.text} /> })()
+                      ? (() => { const img = question.images.find((im) => new RegExp(`^option\\s*${OPTION_LABELS[opt.idx]}$`, 'i').test(im.caption ?? '')); return img ? <img src={img.url} alt={img.altText} loading="lazy" className="max-h-40 w-auto max-w-full rounded-2xl border border-border/80 bg-white object-contain p-1.5 shadow-sm" /> : <MathText option text={opt.text} /> })()
                       : <MathText option text={opt.text} />}
                   </span>
                   {result && isCorrectOpt && <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />}
@@ -782,7 +784,7 @@ export function QuestionCard({
                 value={numerical}
                 onChange={(e) => setNumerical(e.target.value)}
                 disabled={!!result}
-                className="max-w-[220px] font-mono text-base"
+                className="h-12 max-w-[240px] rounded-2xl border-border/80 bg-background/60 px-4 font-mono text-lg tabular-nums backdrop-blur"
                 onKeyDown={(e) => e.key === 'Enter' && submit()}
               />
               {result && (
@@ -803,12 +805,12 @@ export function QuestionCard({
 
         {/* submit */}
         {!readOnly && !result && (
-          <div className="mt-5 flex flex-wrap items-center gap-3">
-            <Button onClick={submit} disabled={!answered || submitting} className="min-w-[160px]">
+          <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-border/50 pt-5">
+            <Button onClick={submit} disabled={!answered || submitting} className="h-12 min-w-[180px] rounded-full px-7 text-[15px] bg-[image:var(--nx-grad)] text-white shadow-[0_12px_30px_-12px] shadow-primary/60 hover:brightness-110">
               {submitting ? 'Checking…' : 'Submit answer'}
             </Button>
             {allowReveal && (
-              <Button variant="ghost" onClick={reveal} disabled={submitting} className="text-muted-foreground">
+              <Button variant="ghost" onClick={reveal} disabled={submitting} className="h-12 rounded-full px-5 text-muted-foreground hover:bg-primary/[0.07] hover:text-primary">
                 Just show solution
               </Button>
             )}
@@ -819,7 +821,7 @@ export function QuestionCard({
             )}
             {isMcq && (
               <span className="hidden text-[11px] text-muted-foreground sm:inline">
-                keys: <kbd className="rounded border border-border px-1">1</kbd>–<kbd className="rounded border border-border px-1">4</kbd> select · <kbd className="rounded border border-border px-1">Enter</kbd> submit
+                keys: <kbd className="rounded-md border border-border bg-background/70 px-1.5 py-0.5 font-mono shadow-sm">1</kbd>–<kbd className="rounded-md border border-border bg-background/70 px-1.5 py-0.5 font-mono shadow-sm">4</kbd> select · <kbd className="rounded-md border border-border bg-background/70 px-1.5 py-0.5 font-mono shadow-sm">Enter</kbd> submit
               </span>
             )}
           </div>
@@ -828,19 +830,19 @@ export function QuestionCard({
         {/* result banner for MCQ */}
         {result && isMcq && (
           <div className={cn(
-            'mt-5 flex items-center gap-2 rounded-lg border px-4 py-2.5 text-sm font-semibold',
-            result.isCorrect ? 'border-emerald-500/50 bg-emerald-500/[0.08] text-emerald-700 dark:text-emerald-300'
-              : result.isCorrect === false ? 'border-rose-500/50 bg-rose-500/[0.08] text-rose-700 dark:text-rose-300'
-                : 'border-border bg-muted text-muted-foreground'
+            'mt-6 flex items-center gap-2.5 rounded-[1.35rem] border px-5 py-4 font-display text-base font-semibold backdrop-blur',
+            result.isCorrect ? 'border-emerald-500/50 bg-gradient-to-r from-emerald-500/[0.14] to-emerald-400/[0.05] text-emerald-700 shadow-[0_18px_40px_-24px] shadow-emerald-500/80 dark:text-emerald-200'
+              : result.isCorrect === false ? 'border-rose-500/50 bg-gradient-to-r from-rose-500/[0.14] to-rose-400/[0.05] text-rose-700 shadow-[0_18px_40px_-24px] shadow-rose-500/80 dark:text-rose-200'
+                : 'border-border bg-muted/70 text-muted-foreground'
           )}>
-            {result.isCorrect === true && <><CheckCircle2 className="h-4 w-4" /> Correct!</>}
-            {result.isCorrect === false && <><XCircle className="h-4 w-4" /> Incorrect</>}
+            {result.isCorrect === true && <><CheckCircle2 className="size-5" /> Correct!</>}
+            {result.isCorrect === false && <><XCircle className="size-5" /> Incorrect</>}
             {result.isCorrect === null && <>{result.solution ? 'Solution revealed' : 'Skipped'}</>}
           </div>
         )}
 
         {result && !result.solution && (
-          <p className="mt-4 rounded-lg border border-dashed border-border p-3 text-sm text-muted-foreground">
+          <p className="mt-5 rounded-[1.5rem] border border-dashed border-border bg-background/40 p-5 text-sm leading-relaxed text-muted-foreground backdrop-blur">
             Worked solution not available for this question yet{result.correctOptions ? <> — correct answer: <span className="font-semibold text-foreground">{result.correctOptions.map((i) => OPTION_LABELS[i]).join(', ')}</span></> : result.numericalAnswer !== undefined ? <> — correct answer: <span className="font-semibold text-foreground">{result.numericalAnswer}</span></> : ''}.
           </p>
         )}
@@ -858,9 +860,9 @@ export function QuestionCard({
 
       {/* report dialog */}
       <Dialog open={reportOpen} onOpenChange={setReportOpen}>
-        <DialogContent>
+        <DialogContent className="rounded-[2rem] border-border/70 bg-card/95 backdrop-blur-2xl">
           <DialogHeader>
-            <DialogTitle>Report this question</DialogTitle>
+            <DialogTitle className="font-display text-xl tracking-tight">Report this question</DialogTitle>
             <DialogDescription>
               Help us keep the bank accurate. What&apos;s wrong with question {question.publicId}?
             </DialogDescription>
@@ -891,9 +893,9 @@ export function QuestionCard({
 
       {/* share-to-chat dialog (Part L) */}
       <Dialog open={shareOpen} onOpenChange={setShareOpen}>
-        <DialogContent>
+        <DialogContent className="rounded-[2rem] border-border/70 bg-card/95 backdrop-blur-2xl">
           <DialogHeader>
-            <DialogTitle>Share this question</DialogTitle>
+            <DialogTitle className="font-display text-xl tracking-tight">Share this question</DialogTitle>
             <DialogDescription>
               {question.publicId} — sends a rich card with a link into any of your chats.
             </DialogDescription>
@@ -906,7 +908,7 @@ export function QuestionCard({
           />
           <div className="max-h-56 space-y-1.5 overflow-y-auto pr-1">
             {shareTargets.length === 0 && (
-              <p className="rounded-lg border border-dashed border-border p-3 text-center text-sm text-muted-foreground">
+              <p className="rounded-2xl border border-dashed border-border p-5 text-center text-sm text-muted-foreground">
                 No conversations yet — open Community to start one.
               </p>
             )}
@@ -916,7 +918,7 @@ export function QuestionCard({
                 type="button"
                 disabled={shareSending}
                 onClick={() => shareTo(c.id)}
-                className="flex w-full items-center justify-between gap-2 rounded-lg border border-border px-3 py-2.5 text-left text-sm transition-colors hover:border-primary/50 hover:bg-primary/[0.04] disabled:opacity-50"
+                className="flex min-h-12 w-full items-center justify-between gap-2 rounded-2xl border border-border/80 bg-background/50 px-4 py-3 text-left text-sm backdrop-blur transition hover:border-primary/50 hover:bg-primary/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 disabled:opacity-50"
               >
                 <span className="min-w-0 truncate">{c.type === 'dm' ? 'DM' : c.type === 'group' ? 'Group' : 'Lobby'} · {c.name}</span>
                 <Send className="h-3.5 w-3.5 shrink-0 text-primary" />

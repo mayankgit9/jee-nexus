@@ -304,7 +304,7 @@ export default function App() {
     chatUnread > 0 ? (
       <span
         className={cn(
-          'flex h-4 min-w-4 items-center justify-center rounded-full bg-rose-500 px-1 text-[9px] font-bold leading-none text-white shadow-sm',
+          'flex h-4 min-w-4 items-center justify-center rounded-full bg-rose-500 px-1 text-[9px] font-bold tabular-nums leading-none text-white shadow-[0_4px_14px_-4px] shadow-rose-500/70 ring-2 ring-background',
           extra
         )}
         title={`${chatUnread} unread message${chatUnread === 1 ? '' : 's'}`}
@@ -347,21 +347,21 @@ export default function App() {
   const sidebar = (
     <aside
       className={cn(
-        'sticky top-0 hidden h-screen shrink-0 flex-col border-r border-sidebar-border bg-sidebar/80 backdrop-blur-xl transition-[width] duration-200 lg:flex',
-        sidebarCollapsed ? 'w-[72px]' : 'w-60'
+        'sticky top-3 z-30 m-3 mr-0 hidden h-[calc(100dvh-1.5rem)] shrink-0 flex-col overflow-hidden rounded-[1.4rem] border border-sidebar-border bg-sidebar/70 shadow-[0_24px_70px_-28px_rgb(0_0_0/0.55)] ring-1 ring-inset ring-foreground/[0.04] backdrop-blur-2xl transition-[width] duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)] motion-reduce:transition-none lg:flex',
+        sidebarCollapsed ? 'w-[76px]' : 'w-[16.5rem]'
       )}
       aria-label="Sidebar navigation"
     >
       {/* brand */}
-      <div className={cn('flex h-16 items-center gap-2.5 px-4', sidebarCollapsed && 'justify-center px-0')}>
+      <div className={cn('relative flex h-[4.5rem] shrink-0 items-center gap-3 px-4 after:absolute after:inset-x-4 after:bottom-0 after:h-px after:bg-gradient-to-r after:from-transparent after:via-primary/35 after:to-transparent', sidebarCollapsed && 'justify-center px-0 after:inset-x-3')}>
         <button
           type="button"
           onClick={() => navigate('/home')}
-          className="group flex items-center gap-2.5"
+          className="group flex items-center gap-3 rounded-2xl outline-none transition-transform duration-300 motion-safe:hover:-translate-y-px focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none"
           aria-label="JEE NEXUS home"
         >
-          <span className="relative shrink-0">
-            <svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true" className="transition-transform duration-300 group-hover:scale-105">
+          <span className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-[0.95rem] bg-gradient-to-br from-primary/20 via-primary/[0.07] to-chart-2/15 shadow-[inset_0_1px_0_rgb(255_255_255/0.14),0_10px_28px_-14px_var(--primary)] ring-1 ring-inset ring-primary/25 transition-all duration-300 group-hover:ring-primary/45">
+            <svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true" className="transition-transform duration-300 motion-safe:group-hover:scale-110 motion-safe:group-hover:-rotate-3 motion-reduce:transition-none">
               <rect x="1.5" y="1.5" width="29" height="29" rx="8" stroke="var(--primary)" strokeWidth="2" />
               <path d="M10 21V11h5.2a3.4 3.4 0 0 1 0 6.8H13" stroke="var(--primary)" strokeWidth="2.4" strokeLinecap="round" />
               <circle cx="22.5" cy="11" r="1.6" fill="var(--subj-mathematics)" />
@@ -375,30 +375,45 @@ export default function App() {
           </span>
           {!sidebarCollapsed && (
             <span className="flex flex-col items-start leading-none">
-              <span className="whitespace-nowrap font-display text-[15px] font-bold tracking-[0.14em]">JEE NEXUS</span>
-              <span className="whitespace-nowrap text-[9px] font-semibold uppercase tracking-[0.22em] text-primary">practice · pyq · cbt</span>
+              <span className="whitespace-nowrap font-display text-base font-bold tracking-[0.16em]">JEE <span className="bg-gradient-to-r from-primary to-chart-2 bg-clip-text text-transparent">NEXUS</span></span>
+              <span className="mt-1 whitespace-nowrap text-[9px] font-semibold uppercase tracking-[0.26em] text-muted-foreground">practice · pyq · cbt</span>
             </span>
           )}
         </button>
       </div>
 
       {/* grouped nav */}
-      <nav className={cn('flex-1 space-y-1 overflow-y-auto px-2.5 pb-4', sidebarCollapsed && 'px-2')} aria-label="Main navigation">
+      <nav className={cn('min-h-0 flex-1 space-y-0.5 overflow-y-auto overscroll-contain px-3 pb-4 [scrollbar-width:thin]', sidebarCollapsed && 'px-2.5')} aria-label="Main navigation">
         {NAV_GROUPS.map((group) => (
           <div key={group.label}>
-            {!sidebarCollapsed && <div className="nx-sidebar-label">{group.label}</div>}
-            {sidebarCollapsed && <div className="mx-auto my-2 h-px w-6 bg-sidebar-border" aria-hidden="true" />}
+            {!sidebarCollapsed && <div className="nx-sidebar-label flex items-center gap-2 px-2.5 pb-1.5 pt-5 text-[10px] tracking-[0.2em] after:h-px after:flex-1 after:bg-gradient-to-r after:from-border after:to-transparent">{group.label}</div>}
+            {sidebarCollapsed && <div className="mx-auto my-2.5 h-px w-7 bg-gradient-to-r from-transparent via-sidebar-border to-transparent" aria-hidden="true" />}
             {group.items.map((n) => (
               <button
                 key={n.view}
                 type="button"
                 onClick={() => navigate(`/${n.view}`)}
                 data-active={view === n.view}
-                className={cn('nx-sidebar-item w-full', sidebarCollapsed && 'justify-center px-0')}
+                className={cn(
+                  'nx-sidebar-item group w-full gap-3 rounded-[0.95rem] px-2 py-[0.42rem] text-[13.5px] outline-none transition-all duration-200 focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none',
+                  view === n.view
+                    ? 'bg-gradient-to-r from-primary/[0.16] via-primary/[0.09] to-chart-2/[0.07] font-semibold text-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.08),0_10px_30px_-18px_var(--primary)] ring-1 ring-inset ring-primary/25'
+                    : 'motion-safe:hover:translate-x-0.5 hover:bg-foreground/[0.045] hover:text-foreground',
+                  sidebarCollapsed && 'justify-center px-0 motion-safe:hover:translate-x-0'
+                )}
                 title={sidebarCollapsed ? n.label : undefined}
                 aria-current={view === n.view ? 'page' : undefined}
               >
-                <n.icon className="h-4 w-4 shrink-0" />
+                <span
+                  className={cn(
+                    'flex h-8 w-8 shrink-0 items-center justify-center rounded-[0.7rem] ring-1 ring-inset transition-all duration-200 motion-reduce:transition-none',
+                    view === n.view
+                      ? 'bg-gradient-to-br from-primary via-primary to-chart-2 text-white shadow-[0_8px_20px_-8px_var(--primary)] ring-white/25'
+                      : 'bg-foreground/[0.04] text-muted-foreground ring-foreground/[0.06] group-hover:bg-primary/10 group-hover:text-primary group-hover:ring-primary/25'
+                  )}
+                >
+                  <n.icon className="h-4 w-4 shrink-0" />
+                </span>
                 {!sidebarCollapsed && <span className="flex-1 truncate text-left">{n.label}</span>}
                 {n.view === 'community' && !sidebarCollapsed && unreadBadge('ml-auto')}
                 {n.view === 'community' && sidebarCollapsed && unreadBadge('absolute right-1 top-1')}
@@ -408,16 +423,31 @@ export default function App() {
         ))}
         {user?.role === 'admin' && (
           <div>
-            {sidebarCollapsed && <div className="mx-auto my-2 h-px w-6 bg-sidebar-border" aria-hidden="true" />}
+            {sidebarCollapsed && <div className="mx-auto my-2.5 h-px w-7 bg-gradient-to-r from-transparent via-sidebar-border to-transparent" aria-hidden="true" />}
             <button
               type="button"
               onClick={() => navigate('/admin')}
               data-active={view === 'admin'}
-              className={cn('nx-sidebar-item w-full', sidebarCollapsed && 'justify-center px-0')}
+              className={cn(
+                'nx-sidebar-item group mt-1 w-full gap-3 rounded-[0.95rem] px-2 py-[0.42rem] text-[13.5px] outline-none transition-all duration-200 focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none',
+                view === 'admin'
+                  ? 'bg-gradient-to-r from-primary/[0.16] via-primary/[0.09] to-chart-2/[0.07] font-semibold text-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.08),0_10px_30px_-18px_var(--primary)] ring-1 ring-inset ring-primary/25'
+                  : 'motion-safe:hover:translate-x-0.5 hover:bg-foreground/[0.045] hover:text-foreground',
+                sidebarCollapsed && 'justify-center px-0 motion-safe:hover:translate-x-0'
+              )}
               title={sidebarCollapsed ? ADMIN_NAV.label : undefined}
               aria-current={view === 'admin' ? 'page' : undefined}
             >
-              <ShieldCheck className="h-4 w-4 shrink-0" />
+              <span
+                className={cn(
+                  'flex h-8 w-8 shrink-0 items-center justify-center rounded-[0.7rem] ring-1 ring-inset transition-all duration-200 motion-reduce:transition-none',
+                  view === 'admin'
+                    ? 'bg-gradient-to-br from-primary via-primary to-chart-2 text-white shadow-[0_8px_20px_-8px_var(--primary)] ring-white/25'
+                    : 'bg-foreground/[0.04] text-muted-foreground ring-foreground/[0.06] group-hover:bg-primary/10 group-hover:text-primary group-hover:ring-primary/25'
+                )}
+              >
+                <ShieldCheck className="h-4 w-4 shrink-0" />
+              </span>
               {!sidebarCollapsed && <span className="flex-1 truncate text-left">{ADMIN_NAV.label}</span>}
             </button>
           </div>
@@ -425,11 +455,11 @@ export default function App() {
       </nav>
 
       {/* footer: collapse toggle */}
-      <div className="border-t border-sidebar-border p-2">
+      <div className="shrink-0 border-t border-sidebar-border/80 bg-foreground/[0.02] p-2.5">
         <button
           type="button"
           onClick={() => setSidebarCollapsed((v) => !v)}
-          className="nx-sidebar-item w-full justify-center"
+          className="nx-sidebar-item group w-full justify-center gap-2 rounded-[0.95rem] py-2 text-xs outline-none transition-all duration-200 hover:bg-foreground/[0.045] hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none"
           aria-label={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
           title={sidebarCollapsed ? 'Expand' : 'Collapse'}
         >
@@ -440,38 +470,46 @@ export default function App() {
   )
 
   return (
-    <div className="flex min-h-screen">
+    <div className="relative isolate flex min-h-dvh">
+      {/* ambient gradient mesh — graphite canvas, indigo/cyan/amber glows */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(52rem_34rem_at_8%_-8%,color-mix(in_oklab,var(--primary)_13%,transparent),transparent_62%),radial-gradient(44rem_30rem_at_96%_4%,color-mix(in_oklab,var(--chart-2)_9%,transparent),transparent_62%),radial-gradient(40rem_28rem_at_55%_112%,color-mix(in_oklab,var(--subj-mathematics)_7%,transparent),transparent_64%)]"
+      />
       {sidebar}
 
       <div className="flex min-h-screen min-w-0 flex-1 flex-col">
         {/* top header */}
-        <header className="sticky top-0 z-40 border-b border-border/70 bg-background/75 backdrop-blur-xl">
-          <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4 lg:px-6">
+        <header className="sticky top-3 z-40 mx-3 mt-3 overflow-hidden rounded-[1.25rem] border border-border/70 bg-background/65 shadow-[0_18px_50px_-24px_rgb(0_0_0/0.5)] ring-1 ring-inset ring-foreground/[0.04] backdrop-blur-2xl supports-[backdrop-filter]:bg-background/55 sm:mx-4 lg:mx-6">
+          <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 px-3 sm:px-4 lg:px-5">
             {/* mobile brand + hamburger */}
             <div className="flex items-center gap-2 lg:hidden">
               <button
                 type="button"
                 onClick={() => setMobileNav(!mobileNav)}
-                className="flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted/70 hover:text-foreground"
+                className="flex h-10 w-10 items-center justify-center rounded-xl text-muted-foreground ring-1 ring-inset ring-transparent transition-all duration-200 hover:bg-foreground/[0.05] hover:text-foreground hover:ring-border/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-95 motion-reduce:transition-none"
                 aria-label="Toggle menu"
               >
                 {mobileNav ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
               </button>
-              <button type="button" onClick={() => navigate('/home')} className="flex items-center gap-2" aria-label="JEE NEXUS home">
-                <svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <button type="button" onClick={() => navigate('/home')} className="group flex items-center gap-2.5 rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-ring" aria-label="JEE NEXUS home">
+                <span className="flex h-9 w-9 items-center justify-center rounded-[0.8rem] bg-gradient-to-br from-primary/20 via-primary/[0.07] to-chart-2/15 ring-1 ring-inset ring-primary/25 transition-all duration-300 group-hover:ring-primary/45">
+                <svg width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true">
                   <rect x="1.5" y="1.5" width="29" height="29" rx="8" stroke="var(--primary)" strokeWidth="2" />
                   <path d="M10 21V11h5.2a3.4 3.4 0 0 1 0 6.8H13" stroke="var(--primary)" strokeWidth="2.4" strokeLinecap="round" />
                   <circle cx="22.5" cy="11" r="1.6" fill="var(--subj-mathematics)" />
                   <circle cx="22.5" cy="16" r="1.6" fill="var(--subj-chemistry)" />
                   <circle cx="22.5" cy="21" r="1.6" fill="var(--subj-physics)" />
                 </svg>
-                <span className="font-display text-sm font-bold tracking-[0.14em]">JEE NEXUS</span>
+                </span>
+                <span className="font-display text-sm font-bold tracking-[0.16em]">JEE <span className="bg-gradient-to-r from-primary to-chart-2 bg-clip-text text-transparent">NEXUS</span></span>
               </button>
             </div>
 
             {/* desktop: breadcrumb-lite page label (view name) */}
-            <div className="hidden min-w-0 items-center gap-2 lg:flex">
-              <span className="truncate text-sm font-medium text-muted-foreground">
+            <div className="hidden min-w-0 items-center gap-2.5 lg:flex">
+              <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-gradient-to-br from-primary to-chart-2 shadow-[0_0_10px_1px_var(--primary)]" />
+              <span className="truncate font-display text-[15px] font-semibold tracking-tight text-foreground/90">
                 {ALL_NAV.find((n) => n.view === view)?.label ?? (view === 'admin' ? 'Admin' : view === 'settings' ? 'Settings' : view === 'login' || view === 'profile' ? 'Account' : 'JEE NEXUS')}
               </span>
             </div>
@@ -483,15 +521,15 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setPaletteOpen(true)}
-                className="flex h-9 items-center gap-2 rounded-lg border border-border/80 bg-card px-3 text-xs text-muted-foreground shadow-sm transition-colors hover:border-primary/40 hover:text-foreground"
+                className="group flex h-10 items-center gap-2.5 rounded-full border border-border/70 bg-card/60 py-0 pl-3.5 pr-2 text-[13px] text-muted-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.06)] backdrop-blur transition-all duration-200 hover:-translate-y-px hover:border-primary/40 hover:bg-card hover:text-foreground hover:shadow-[0_12px_32px_-16px_var(--primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:translate-y-0 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                 aria-label="Open command palette (Ctrl+K)"
               >
-                <Search className="h-3.5 w-3.5" />
-                <span>Search</span>
-                <kbd className="ml-1 hidden items-center gap-0.5 rounded border border-border/80 bg-muted/60 px-1.5 py-0.5 font-mono text-[10px] font-medium xl:inline-flex">Ctrl K</kbd>
+                <Search className="h-4 w-4 shrink-0 text-primary/80 transition-transform duration-200 motion-safe:group-hover:scale-110" />
+                <span className="hidden min-[420px]:inline">Search</span>
+                <kbd className="ml-1 hidden items-center gap-0.5 rounded-full border border-border/70 bg-background/70 px-2 py-0.5 font-mono text-[10px] font-medium tracking-wide text-muted-foreground shadow-[inset_0_-1px_0_var(--border)] xl:inline-flex">Ctrl K</kbd>
               </button>
               <Button variant="ghost" size="icon" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-                aria-label="Toggle theme" className="h-9 w-9">
+                aria-label="Toggle theme" className="h-10 w-10 rounded-full text-muted-foreground ring-1 ring-inset ring-transparent transition-all duration-200 hover:bg-foreground/[0.05] hover:text-foreground hover:ring-border/70 active:scale-95 motion-reduce:transition-none">
                 <motion.span
                   key={theme}
                   initial={{ rotate: -60, opacity: 0, scale: 0.7 }}
@@ -506,15 +544,15 @@ export default function App() {
                 user ? (
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
-                      <Button variant="ghost" size="sm" className="gap-2 pl-1.5 pr-2" aria-label="Account menu">
-                        <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-primary/35 to-primary/10 text-xs font-bold text-primary ring-1 ring-primary/40">
+                      <Button variant="ghost" size="sm" className="h-10 gap-2 rounded-full border border-border/60 bg-card/50 py-0 pl-1.5 pr-2.5 backdrop-blur transition-all duration-200 hover:border-primary/35 hover:bg-card active:scale-[0.98] motion-reduce:transition-none" aria-label="Account menu">
+                        <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-primary to-chart-2 text-xs font-bold text-white shadow-[0_6px_18px_-6px_var(--primary)] ring-1 ring-white/25">
                           {(user.name ?? user.username)[0].toUpperCase()}
                         </span>
                         <span className="hidden max-w-[110px] truncate sm:inline">{(user.name ?? 'You').split(' ')[0]}</span>
                         <ChevronDown className="hidden h-3.5 w-3.5 text-muted-foreground sm:inline" />
                       </Button>
                     </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end" className="w-56">
+                    <DropdownMenuContent align="end" className="w-60 rounded-2xl border-border/70 bg-popover/90 p-1.5 shadow-[0_24px_60px_-20px_rgb(0_0_0/0.55)] backdrop-blur-2xl">
                       <DropdownMenuLabel>
                         <div className="truncate text-sm font-semibold">{user.name || user.username}</div>
                         <div className="truncate text-xs font-normal text-muted-foreground">@{user.username}</div>
@@ -544,7 +582,7 @@ export default function App() {
                     </DropdownMenuContent>
                   </DropdownMenu>
                 ) : (
-                  <Button size="sm" onClick={() => navigate('/login')} className="gap-1.5 transition-shadow hover:shadow-[0_0_24px_-6px_var(--primary)]">
+                  <Button size="sm" onClick={() => navigate('/login')} className="h-10 gap-1.5 rounded-full bg-gradient-to-r from-primary to-chart-2 px-4 font-semibold text-white shadow-[0_12px_32px_-12px_var(--primary)] transition-all duration-200 hover:-translate-y-px hover:shadow-[0_16px_38px_-12px_var(--primary)] active:translate-y-0 active:scale-[0.98] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
                     <LogIn className="h-4 w-4" /> Sign in
                   </Button>
                 )
@@ -557,26 +595,30 @@ export default function App() {
             <motion.nav
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: 'auto', opacity: 1 }}
-              className="max-h-[70vh] overflow-y-auto border-t border-border/70 lg:hidden"
+              className="max-h-[70dvh] overflow-y-auto overscroll-contain border-t border-border/60 bg-background/40 lg:hidden"
               aria-label="Mobile navigation"
             >
-              <div className="space-y-1 px-4 py-3">
+              <div className="space-y-0.5 px-3 py-3">
                 {NAV_GROUPS.map((group) => (
                   <div key={group.label}>
-                    <div className="nx-sidebar-label">{group.label}</div>
+                    <div className="nx-sidebar-label flex items-center gap-2 px-2.5 pb-1.5 pt-4 text-[10px] tracking-[0.2em] after:h-px after:flex-1 after:bg-gradient-to-r after:from-border after:to-transparent">{group.label}</div>
                     {group.items.map((n) => (
                       <button
                         key={n.view}
                         type="button"
                         onClick={() => navigate(`/${n.view}`)}
+                        aria-current={view === n.view ? 'page' : undefined}
                         className={cn(
-                          'flex min-h-11 w-full items-center gap-2 rounded-lg border px-3 py-2 text-sm transition-colors',
+                          'group flex min-h-12 w-full items-center gap-3 rounded-2xl border px-2.5 py-1.5 text-sm outline-none transition-all duration-200 focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.99] motion-reduce:transition-none',
                           view === n.view
-                            ? 'border-primary/25 bg-primary/10 font-semibold text-primary'
-                            : 'border-transparent text-muted-foreground hover:bg-muted/60'
+                            ? 'border-primary/25 bg-gradient-to-r from-primary/[0.16] to-chart-2/[0.07] font-semibold text-foreground shadow-[0_10px_30px_-18px_var(--primary)]'
+                            : 'border-transparent text-muted-foreground hover:bg-foreground/[0.045] hover:text-foreground'
                         )}
                       >
-                        <n.icon className="h-4 w-4" /> {n.label}
+                        <span className={cn('flex h-8 w-8 shrink-0 items-center justify-center rounded-[0.7rem] ring-1 ring-inset transition-all duration-200', view === n.view ? 'bg-gradient-to-br from-primary via-primary to-chart-2 text-white shadow-[0_8px_20px_-8px_var(--primary)] ring-white/25' : 'bg-foreground/[0.04] ring-foreground/[0.06] group-hover:bg-primary/10 group-hover:text-primary group-hover:ring-primary/25')}>
+                          <n.icon className="h-4 w-4" />
+                        </span>
+                        {n.label}
                         {n.view === 'community' && unreadBadge('ml-auto')}
                       </button>
                     ))}
@@ -587,20 +629,23 @@ export default function App() {
                     type="button"
                     onClick={() => navigate('/admin')}
                     className={cn(
-                      'flex min-h-11 w-full items-center gap-2 rounded-lg border px-3 py-2 text-sm transition-colors',
+                      'group mt-1 flex min-h-12 w-full items-center gap-3 rounded-2xl border px-2.5 py-1.5 text-sm outline-none transition-all duration-200 focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.99] motion-reduce:transition-none',
                       view === 'admin'
-                        ? 'border-primary/25 bg-primary/10 font-semibold text-primary'
-                        : 'border-transparent text-muted-foreground hover:bg-muted/60'
+                        ? 'border-primary/25 bg-gradient-to-r from-primary/[0.16] to-chart-2/[0.07] font-semibold text-foreground shadow-[0_10px_30px_-18px_var(--primary)]'
+                        : 'border-transparent text-muted-foreground hover:bg-foreground/[0.045] hover:text-foreground'
                     )}
                   >
-                    <ShieldCheck className="h-4 w-4" /> {ADMIN_NAV.label}
+                    <span className={cn('flex h-8 w-8 shrink-0 items-center justify-center rounded-[0.7rem] ring-1 ring-inset transition-all duration-200', view === 'admin' ? 'bg-gradient-to-br from-primary via-primary to-chart-2 text-white shadow-[0_8px_20px_-8px_var(--primary)] ring-white/25' : 'bg-foreground/[0.04] ring-foreground/[0.06] group-hover:bg-primary/10 group-hover:text-primary group-hover:ring-primary/25')}>
+                      <ShieldCheck className="h-4 w-4" />
+                    </span>
+                    {ADMIN_NAV.label}
                   </button>
                 )}
                 {user && (
                   <button
                     type="button"
                     onClick={handleSignOut}
-                    className="flex min-h-11 w-full items-center gap-2 rounded-lg border border-transparent px-3 py-2 text-sm text-destructive transition-colors hover:bg-destructive/10"
+                    className="mt-2 flex min-h-12 w-full items-center gap-3 rounded-2xl border border-transparent px-3 py-2 text-sm font-medium text-destructive outline-none transition-all duration-200 hover:bg-destructive/10 focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.99] motion-reduce:transition-none"
                   >
                     <LogOut className="h-4 w-4" /> Sign out
                   </button>
@@ -611,15 +656,15 @@ export default function App() {
         </header>
 
         {/* main */}
-        <main className="relative flex-1 px-4 py-7 pb-28 md:px-6 md:pb-8">
+        <main className="relative flex-1 px-3 pb-32 pt-5 sm:px-4 sm:pt-7 md:px-6 md:pb-10 lg:px-6">
           <div className="mx-auto max-w-6xl">
             <AnimatePresence mode="wait">
               <motion.div
                 key={view}
-                initial={{ opacity: 0, y: 10 }}
+                initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.2, ease: [0.2, 0.8, 0.2, 1] }}
+                transition={{ duration: 0.28, ease: [0.2, 0.8, 0.2, 1] }}
               >
                 {/* inner keys: param-only changes remount param-driven views
                     instantly (no exit dance) while view switches animate */}
@@ -670,9 +715,10 @@ export default function App() {
                 {view === 'leaderboard' && <LeaderboardView user={user} onRequireAuth={() => navigate('/login')} />}
                 {view === 'admin' && <AdminView isAdmin={user?.role === 'admin'} />}
                 {view !== 'home' && view !== 'practice' && view !== 'pyq' && view !== 'pyq-practice' && view !== 'mock' && view !== 'performance' && view !== 'bookmarks' && view !== 'login' && view !== 'profile' && view !== 'settings' && view !== 'admin' && view !== 'community' && view !== 'leaderboard' && view !== 'notebook' && view !== 'revision' && view !== 'formulas' && view !== 'study' && (
-                  <div className="mx-auto max-w-lg rounded-2xl border border-dashed border-border bg-card p-10 text-center shadow-sm">
-                    <h2 className="text-lg font-semibold">Page not found</h2>
-                    <Button variant="outline" className="mt-4" onClick={() => navigate('/home')}>Go home</Button>
+                  <div className="surface relative mx-auto max-w-lg overflow-hidden rounded-[1.6rem] border-dashed p-10 text-center sm:p-14">
+                    <div aria-hidden="true" className="pointer-events-none absolute -top-20 left-1/2 h-44 w-72 -translate-x-1/2 rounded-full bg-primary/15 blur-3xl" />
+                    <h2 className="relative font-display text-2xl font-bold tracking-tight">Page not found</h2>
+                    <Button variant="outline" className="relative mt-6 h-11 rounded-full px-6 transition-all duration-200 hover:-translate-y-px hover:border-primary/40 active:translate-y-0 motion-reduce:transition-none" onClick={() => navigate('/home')}>Go home</Button>
                   </div>
                 )}
               </motion.div>
@@ -681,28 +727,28 @@ export default function App() {
         </main>
 
         {/* footer (sticky via mt-auto inside the min-h-screen flex column) */}
-        <footer className="relative mt-auto hidden border-t border-border/70 bg-card/50 py-5 md:block">
-          <div className="mx-auto flex max-w-6xl flex-wrap items-start justify-between gap-x-8 gap-y-4 px-4 md:px-6 text-xs text-muted-foreground">
+        <footer className="relative mx-4 mb-5 mt-auto hidden overflow-hidden rounded-[1.4rem] border border-border/70 bg-card/45 py-7 shadow-[0_18px_50px_-28px_rgb(0_0_0/0.5)] ring-1 ring-inset ring-foreground/[0.04] backdrop-blur-xl md:block lg:mx-6">
+          <div className="mx-auto flex max-w-6xl flex-wrap items-start justify-between gap-x-10 gap-y-6 px-5 text-xs leading-relaxed text-muted-foreground lg:px-6">
             <div className="max-w-xs space-y-1.5">
-              <div className="font-display text-sm font-bold tracking-[0.14em] text-foreground">JEE NEXUS</div>
+              <div className="font-display text-base font-bold tracking-[0.16em] text-foreground">JEE <span className="bg-gradient-to-r from-primary to-chart-2 bg-clip-text text-transparent">NEXUS</span></div>
               <p>Free JEE Main practice · {taxonomy ? `${taxonomy.reduce((a, s) => a + s.questionCount, 0).toLocaleString('en-IN')} ` : ''}previous-year questions (2019–2026) with detailed solutions and true NTA-style CBT.</p>
-              <a href="https://github.com/mayankgit9/jee-nexus" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-primary hover:underline">
+              <a href="https://github.com/mayankgit9/jee-nexus" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-medium text-primary underline-offset-4 transition-colors hover:text-chart-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                 GitHub
               </a>
             </div>
             <div className="grid grid-cols-2 gap-x-10 gap-y-1.5 sm:grid-cols-4">
               {FOOTER_NAV_GROUPS.map((g) => (
                 <div key={g.label} className="min-w-[128px]">
-                  <div className="mb-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-foreground/70">{g.label}</div>
+                  <div className="mb-2.5 text-[10px] font-bold uppercase tracking-[0.2em] text-foreground/60">{g.label}</div>
                   {g.items.map((n) => (
-                    <button key={n.view} type="button" onClick={() => navigate(`/${n.view}`)} className="block py-0.5 transition-colors hover:text-foreground">
+                    <button key={n.view} type="button" onClick={() => navigate(`/${n.view}`)} className="block rounded-md py-1 text-left outline-none transition-all duration-200 motion-safe:hover:translate-x-0.5 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none">
                       {n.label}
                     </button>
                   ))}
                 </div>
               ))}
             </div>
-            <div className="w-full border-t border-border/60 pt-3 text-[11px] sm:w-auto sm:border-none sm:pt-0">
+            <div className="w-full border-t border-border/50 pt-4 text-[11px] text-muted-foreground/80">
               Not affiliated with NTA · solutions are original and marked AI-generated until expert-verified
             </div>
           </div>
@@ -731,43 +777,43 @@ export default function App() {
 
       {/* mobile bottom tab bar */}
       <nav
-        className="fixed inset-x-0 bottom-0 z-40 border-t border-border/70 bg-background/85 backdrop-blur-xl lg:hidden"
+        className="fixed inset-x-3 bottom-3 z-40 rounded-[1.6rem] border border-border/70 bg-background/70 shadow-[0_24px_60px_-20px_rgb(0_0_0/0.6)] ring-1 ring-inset ring-foreground/[0.05] backdrop-blur-2xl supports-[backdrop-filter]:bg-background/60 sm:inset-x-4 lg:hidden"
         aria-label="Bottom navigation"
-        style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
+        style={{ marginBottom: 'env(safe-area-inset-bottom)' }}
       >
-        <div className="grid h-16 grid-cols-5">
+        <div className="grid h-[4.25rem] grid-cols-5 gap-1 p-1.5">
           {TAB_NAV.map((t) => (
             <motion.button
               key={t.view}
               type="button"
               onClick={() => navigate(`/${t.view}`)}
               whileTap={{ scale: 0.92 }}
+              aria-current={tabActive(t.view) ? 'page' : undefined}
               className={cn(
-                'relative flex flex-col items-center justify-center gap-1 text-[10px] font-medium transition-colors',
-                tabActive(t.view) ? 'text-primary' : 'text-muted-foreground'
+                'relative flex min-h-11 flex-col items-center justify-center gap-1 rounded-[1.15rem] text-[10px] font-medium outline-none transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-ring',
+                tabActive(t.view) ? 'font-semibold text-foreground' : 'text-muted-foreground hover:text-foreground'
               )}
             >
               {tabActive(t.view) && (
                 <motion.span
                   layoutId="tab-active-indicator"
-                  className="absolute inset-x-0 top-0 flex justify-center"
+                  aria-hidden="true"
+                  className="absolute inset-0 rounded-[1.15rem] bg-gradient-to-b from-primary/[0.18] to-chart-2/[0.08] shadow-[inset_0_1px_0_rgb(255_255_255/0.1),0_10px_28px_-16px_var(--primary)] ring-1 ring-inset ring-primary/30"
                   transition={{ type: 'spring', stiffness: 500, damping: 40 }}
-                >
-                  <span className="h-0.5 w-10 rounded-full bg-primary" />
-                </motion.span>
+                />
               )}
               <span className="relative">
-                <t.icon className={cn('h-5 w-5 transition-transform', tabActive(t.view) && 'scale-110')} />
+                <t.icon className={cn('h-5 w-5 transition-all duration-200', tabActive(t.view) ? 'scale-110 text-primary' : 'motion-safe:group-hover:scale-105')} />
                 {t.view === 'community' && unreadBadge('absolute -right-2.5 -top-1.5')}
               </span>
-              {t.label}
+              <span className="relative">{t.label}</span>
             </motion.button>
           ))}
           <motion.button
             type="button"
             onClick={() => setMobileNav(true)}
             whileTap={{ scale: 0.92 }}
-            className="flex flex-col items-center justify-center gap-1 text-[10px] font-medium text-muted-foreground"
+            className="flex min-h-11 flex-col items-center justify-center gap-1 rounded-[1.15rem] text-[10px] font-medium text-muted-foreground outline-none transition-colors duration-200 hover:bg-foreground/[0.04] hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
           >
             <MoreHorizontal className="h-5 w-5" />
             More

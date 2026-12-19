@@ -305,16 +305,16 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
     const answered = daily.answered
     return (
       <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mx-auto max-w-2xl">
-        <Card className="nexus-glow">
+        <Card className="overflow-hidden rounded-[2rem] border-border/70 bg-card/85 shadow-[var(--shadow-pop)] backdrop-blur-xl">
           <CardHeader className="text-center">
             {answered.isCorrect === true ? (
-              <CheckCircle2 className="mx-auto h-10 w-10 text-emerald-600 dark:text-emerald-400" />
+              <CheckCircle2 className="mx-auto size-14 rounded-full bg-emerald-500/12 p-3 text-emerald-600 ring-1 ring-inset ring-emerald-500/35 dark:text-emerald-300" />
             ) : answered.isCorrect === false ? (
-              <XCircle className="mx-auto h-10 w-10 text-rose-600 dark:text-rose-400" />
+              <XCircle className="mx-auto size-14 rounded-full bg-rose-500/12 p-3 text-rose-600 ring-1 ring-inset ring-rose-500/35 dark:text-rose-300" />
             ) : (
-              <CalendarCheck className="mx-auto h-10 w-10 text-primary" />
+              <CalendarCheck className="mx-auto size-14 rounded-full bg-gradient-to-br from-primary/25 to-subj-physics/15 p-3 text-primary ring-1 ring-inset ring-primary/35" />
             )}
-            <CardTitle className="text-2xl">
+            <CardTitle className="font-display text-3xl tracking-tight">
               {daily.isToday === false ? 'Past daily challenge' : 'Daily challenge complete'}
             </CardTitle>
             <p className="text-sm text-muted-foreground">
@@ -324,7 +324,7 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
             </p>
           </CardHeader>
           <CardContent>
-            <div className="flex flex-wrap justify-center gap-2">
+            <div className="mb-5 flex flex-wrap justify-center gap-2">
               <Badge
                 variant="outline"
                 className={cn(
@@ -349,7 +349,7 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
               onRequireAuth={onRequireAuth}
               initialResult={dailyInitialResult}
             />
-            <div className="mt-5 flex flex-wrap justify-center gap-3">
+            <div className="mt-6 flex flex-wrap justify-center gap-3 [&>*]:h-12 [&>*]:rounded-full [&>*]:px-6">
               <Button variant="outline" onClick={() => navigate('/home')}>
                 <Home className="mr-2 h-4 w-4" /> Back to home
               </Button>
@@ -381,9 +381,9 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
   }
   if (isDaily && dailyError) {
     return (
-      <div className="mx-auto max-w-lg rounded-2xl border border-dashed border-border p-10 text-center">
-        <CalendarCheck className="mx-auto h-10 w-10 text-muted-foreground" />
-        <h2 className="mt-4 text-lg font-semibold">Could not load today&apos;s challenge</h2>
+      <div className="mx-auto max-w-lg rounded-[2rem] border border-dashed border-border bg-card/60 p-10 text-center shadow-[var(--shadow-card)] backdrop-blur-xl">
+        <CalendarCheck className="mx-auto size-14 rounded-[1.3rem] bg-primary/10 p-3.5 text-primary ring-1 ring-inset ring-primary/25" />
+        <h2 className="mt-5 font-display text-xl font-semibold tracking-tight">Could not load today&apos;s challenge</h2>
         <p className="mt-2 text-sm text-muted-foreground">Check your connection and try again.</p>
         <Button
           className="mt-5"
@@ -412,9 +412,9 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
   // ---------- retry: failure states ----------
   if (retryParam && retryError) {
     return (
-      <div className="mx-auto max-w-lg rounded-2xl border border-dashed border-border p-10 text-center">
-        <NotebookPen className="mx-auto h-10 w-10 text-muted-foreground" />
-        <h2 className="mt-4 text-lg font-semibold">Could not load this question</h2>
+      <div className="mx-auto max-w-lg rounded-[2rem] border border-dashed border-border bg-card/60 p-10 text-center shadow-[var(--shadow-card)] backdrop-blur-xl">
+        <NotebookPen className="mx-auto size-14 rounded-[1.3rem] bg-primary/10 p-3.5 text-primary ring-1 ring-inset ring-primary/25" />
+        <h2 className="mt-5 font-display text-xl font-semibold tracking-tight">Could not load this question</h2>
         <p className="mt-2 text-sm text-muted-foreground">It may have been removed. Check your connection and try again.</p>
         <div className="mt-5 flex justify-center gap-3">
           <Button variant="outline" onClick={() => navigate('/notebook')}>Back to notebook</Button>
@@ -445,12 +445,12 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
       : null
     return (
       <div className="mx-auto max-w-3xl">
-        <div className="mb-4 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2 text-sm font-medium text-primary">
-            <NotebookPen className="h-4 w-4" />
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-full border border-border/70 bg-card/70 py-1.5 pl-4 pr-1.5 shadow-[var(--shadow-card)] backdrop-blur-xl">
+          <div className="flex items-center gap-2 text-sm font-medium">
+            <NotebookPen className="h-4 w-4 text-amber-500" />
             <span>Mistake retry — attempt it cleanly, no peeking</span>
           </div>
-          <Button variant="ghost" size="sm" onClick={() => navigate('/notebook')}>
+          <Button variant="ghost" size="sm" className="rounded-full" onClick={() => navigate('/notebook')}>
             Back to notebook
           </Button>
         </div>
@@ -466,19 +466,19 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
 
         {/* previous vs new comparison — appears only AFTER the new attempt */}
         {retryResult && retry.previous && (
-          <div className="mt-5 rounded-xl border border-border bg-card p-4">
+          <div className="mt-5 rounded-[1.75rem] border border-border/70 bg-card/80 p-5 shadow-[var(--shadow-card)] backdrop-blur-xl sm:p-6">
             <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
               Your attempts, side by side
             </p>
             <div className="grid gap-3 sm:grid-cols-2">
-              <div className="rounded-lg border border-rose-500/25 bg-rose-500/[0.06] p-3">
+              <div className="rounded-2xl border border-rose-500/25 bg-rose-500/[0.06] p-4">
                 <p className="text-xs text-rose-700 dark:text-rose-300">Previous attempt (incorrect)</p>
                 <p className="mt-1 font-mono text-sm">{prevAnswer ?? 'No answer'}</p>
                 <p className="mt-1 text-[11px] text-muted-foreground">
                   {retry.previous.at ? new Date(retry.previous.at).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }) : ''}
                 </p>
               </div>
-              <div className="rounded-lg border border-primary/25 bg-primary/[0.06] p-3">
+              <div className="rounded-2xl border border-primary/25 bg-gradient-to-br from-primary/[0.1] to-subj-physics/[0.06] p-4">
                 <p className="text-xs text-primary">This attempt</p>
                 <p className="mt-1 text-sm font-semibold">
                   {retryResult.isCorrect === true ? 'Correct — mistake corrected!' : retryResult.isCorrect === false ? 'Still incorrect — it stays in your notebook.' : 'Recorded'}
@@ -500,12 +500,12 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
     const totalTime = results.reduce((a, r) => a + r.time, 0)
     return (
       <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mx-auto max-w-2xl">
-        <Card className="nexus-glow">
+        <Card className="overflow-hidden rounded-[2rem] border-border/70 bg-card/85 shadow-[var(--shadow-pop)] backdrop-blur-xl">
           <CardHeader className="text-center">
             {isDaily ? (
               <>
-                <CalendarCheck className="mx-auto h-10 w-10 text-primary" />
-                <CardTitle className="text-2xl">Daily challenge complete</CardTitle>
+                <CalendarCheck className="mx-auto size-14 rounded-full bg-gradient-to-br from-primary/25 to-subj-physics/15 p-3 text-primary ring-1 ring-inset ring-primary/35" />
+                <CardTitle className="font-display text-3xl tracking-tight">Daily challenge complete</CardTitle>
                 {daily && (
                   <p className="text-sm text-muted-foreground">
                     {formatDailyDate(daily.date)} · {daily.attemptedCount.toLocaleString('en-IN')}{' '}
@@ -515,8 +515,8 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
               </>
             ) : (
               <>
-                <Trophy className="mx-auto h-10 w-10 text-primary" />
-                <CardTitle className="text-2xl">Session complete</CardTitle>
+                <Trophy className="mx-auto size-14 rounded-full bg-gradient-to-br from-amber-400/30 to-amber-500/10 p-3 text-amber-600 ring-1 ring-inset ring-amber-500/40 dark:text-amber-300" />
+                <CardTitle className="font-display text-3xl tracking-tight">Session complete</CardTitle>
               </>
             )}
           </CardHeader>
@@ -528,10 +528,10 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
                 { label: 'Wrong', value: wrong, icon: XCircle },
                 { label: 'Accuracy', value: `${accuracy}%`, icon: Trophy },
               ].map((s) => (
-                <div key={s.label} className="rounded-xl border border-border bg-muted/40 p-4 text-center">
-                  <s.icon className="mx-auto mb-1.5 h-4 w-4 text-primary" />
-                  <div className="font-mono text-2xl font-bold">{s.value}</div>
-                  <div className="text-xs text-muted-foreground">{s.label}</div>
+                <div key={s.label} className="relative overflow-hidden rounded-[1.5rem] border border-border/70 bg-gradient-to-b from-background/70 to-primary/[0.05] p-5 text-center backdrop-blur before:absolute before:inset-x-5 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-primary/50 before:to-transparent before:content-['']">
+                  <s.icon className="mx-auto mb-2.5 size-8 rounded-xl bg-primary/12 p-1.5 text-primary ring-1 ring-inset ring-primary/25" />
+                  <div className="font-display text-[1.7rem] font-bold leading-none tabular-nums">{s.value}</div>
+                  <div className="mt-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">{s.label}</div>
                 </div>
               ))}
             </div>
@@ -539,11 +539,11 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
               <Clock className="h-4 w-4" /> Total time: {Math.floor(totalTime / 60)}m {totalTime % 60}s
               {answered > 0 && <> · avg {Math.round(totalTime / answered)}s per question</>}
             </p>
-            <p className="mt-1.5 text-center text-sm font-semibold text-primary">
+            <p className="mx-auto mt-4 w-fit rounded-full border border-amber-500/35 bg-amber-500/[0.1] px-4 py-1.5 text-center text-sm font-semibold text-amber-700 dark:text-amber-200">
               +{correct * 12 + wrong * 3} points
               <span className="ml-1.5 text-xs font-normal text-muted-foreground">(12 per correct · 3 per attempt)</span>
             </p>
-            <div className="mt-6 flex flex-wrap justify-center gap-3">
+            <div className="mt-7 flex flex-wrap justify-center gap-3 [&>*]:h-12 [&>*]:rounded-full [&>*]:px-6">
               {isDaily ? (
                 <>
                   <Button variant="outline" onClick={() => navigate('/home')}>
@@ -576,27 +576,28 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
     return (
       <div className="mx-auto max-w-3xl">
         {isDaily ? (
-          <div className="mb-4 flex items-center justify-between gap-3">
-            <div className="flex items-center gap-2 text-sm font-medium text-primary">
-              <CalendarCheck className="h-4 w-4" />
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-full border border-border/70 bg-card/70 py-1.5 pl-4 pr-1.5 shadow-[var(--shadow-card)] backdrop-blur-xl">
+            <div className="flex items-center gap-2 text-sm font-medium">
+              <CalendarCheck className="h-4 w-4 text-amber-500" />
               <span>Daily challenge{daily ? ` · ${formatDailyDate(daily.date)}` : ''}</span>
             </div>
-            <Button variant="ghost" size="sm" onClick={() => navigate('/home')}>
+            <Button variant="ghost" size="sm" className="rounded-full" onClick={() => navigate('/home')}>
               Exit
             </Button>
           </div>
         ) : (
           <>
-            <div className="mb-4 flex items-center justify-between gap-3">
-              <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                <Dice5 className="h-4 w-4 text-primary" />
-                <span>Question {qIndex + 1} · {results.length} answered</span>
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-3 rounded-full border border-border/70 bg-card/70 py-1.5 pl-4 pr-1.5 shadow-[var(--shadow-card)] backdrop-blur-xl">
+              <div className="flex items-center gap-2.5 text-sm">
+                <span className="flex size-8 items-center justify-center rounded-full bg-[image:var(--nx-grad)] text-white"><Dice5 className="h-4 w-4" /></span>
+                <span className="font-medium">Question {qIndex + 1}</span>
+                <span className="rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-semibold tabular-nums text-primary">{results.length} answered</span>
               </div>
-              <Button variant="ghost" size="sm" onClick={() => setQIndex(session.length)}>
+              <Button variant="ghost" size="sm" className="rounded-full" onClick={() => setQIndex(session.length)}>
                 End session
               </Button>
             </div>
-            <p className="mb-4 text-xs text-muted-foreground">
+            <p className="mb-5 px-2 text-xs text-muted-foreground">
               Unlimited session — questions keep streaming in. End any time for your summary.
             </p>
           </>
@@ -612,7 +613,7 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
         />
 
         <div className="mt-5 flex justify-end">
-          <Button onClick={next} size="lg" className="min-w-[180px]" disabled={loading}>
+          <Button onClick={next} size="lg" className="h-12 min-w-[200px] rounded-full px-7 bg-[image:var(--nx-grad)] text-white shadow-[0_12px_30px_-12px] shadow-primary/60 hover:brightness-110" disabled={loading}>
             {loading ? 'Loading more…' : 'Next question'}
             <ArrowRight className="ml-2 h-4 w-4" />
           </Button>
@@ -624,31 +625,36 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
   // ---------- filter / setup screen ----------
   return (
     <div className="mx-auto max-w-3xl">
-      <div className="mb-6">
-        <h1 className="flex items-center gap-2.5 text-2xl font-bold tracking-tight">
-          <Dice5 className="h-6 w-6 text-primary" /> Random Practice
-        </h1>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Configure your session — questions you&apos;ve attempted recently are automatically avoided.
-        </p>
+      <div className="relative overflow-hidden rounded-[2rem] border border-border/70 bg-gradient-to-br from-primary/[0.12] via-card/80 to-subj-physics/[0.08] p-6 shadow-[var(--shadow-pop)] backdrop-blur-xl sm:p-8">
+        <div aria-hidden className="pointer-events-none absolute -right-16 -top-20 size-56 rounded-full bg-subj-physics/15 blur-3xl" />
+        <div aria-hidden className="pointer-events-none absolute -bottom-24 left-1/3 size-48 rounded-full bg-amber-400/10 blur-3xl" />
+        <div className="relative">
+          <span className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-background/50 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-primary backdrop-blur">
+            <Dice5 className="size-3.5" /> Unlimited practice
+          </span>
+          <h1 className="mt-4 font-display text-4xl font-bold tracking-tight sm:text-5xl">
+            Random <span className="text-gradient-nexus">Practice</span>
+          </h1>
+          <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-[15px]">
+            Configure your session — questions you&apos;ve attempted recently are automatically avoided.
+          </p>
+        </div>
       </div>
 
-      <Card>
-        <CardHeader className="pb-4">
-          <CardTitle className="flex items-center gap-2 text-base"><Filter className="h-4 w-4 text-primary" /> Session setup</CardTitle>
+      <Card className="mt-5 overflow-hidden rounded-[2rem] border-border/70 bg-card/85 shadow-[var(--shadow-pop)] backdrop-blur-xl">
+        <CardHeader className="pb-2 pt-6 sm:px-7">
+          <CardTitle className="flex items-center gap-2.5 font-display text-lg tracking-tight"><span aria-hidden className="flex size-9 items-center justify-center rounded-2xl bg-[image:var(--nx-grad)] text-white shadow-[0_10px_24px_-10px] shadow-primary/70"><Filter className="size-4" /></span> Session setup</CardTitle>
         </CardHeader>
-        <CardContent className="space-y-6">
+        <CardContent className="space-y-7 pb-7 sm:px-7">
           <div>
-            <Label className="text-sm font-semibold">Subject</Label>
-            <div className="mt-2 flex flex-wrap gap-2">
+            <Label className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">Subject</Label>
+            <div className="mt-3 flex flex-wrap gap-2">
               {[{ key: 'all', name: 'All subjects' }, ...(taxonomy ?? [])].map((s) => (
                 <button
                   key={s.key}
                   type="button"
                   onClick={() => { setSubject(s.key); setChapters([]) }}
-                  className={`rounded-lg border px-3.5 py-1.5 text-sm transition-colors ${
-                    subject === s.key ? 'border-primary bg-primary/15 font-semibold text-primary' : 'border-border hover:border-primary/40'
-                  }`}
+                  className={`min-h-11 rounded-full border px-4 py-2 text-sm backdrop-blur transition-all duration-200 motion-safe:hover:-translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 ${subject === s.key ? 'border-primary/60 bg-gradient-to-r from-primary/20 to-subj-physics/15 font-semibold text-primary shadow-[0_10px_26px_-14px] shadow-primary/70 dark:text-cyan-100' : 'border-border/80 bg-background/50 text-muted-foreground hover:border-primary/45 hover:text-foreground'}`}
                 >
                   {s.name}
                 </button>
@@ -659,15 +665,15 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
           {subject !== 'all' && availableChapters.length > 0 && (
             <div>
               <div className="flex items-center justify-between">
-                <Label className="text-sm font-semibold">Chapters <span className="font-normal text-muted-foreground">(optional — leave empty for all)</span></Label>
+                <Label className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">Chapters <span className="font-normal text-muted-foreground">(optional — leave empty for all)</span></Label>
                 {chapters.length > 0 && (
                   <Button variant="ghost" size="sm" onClick={() => setChapters([])}>Clear</Button>
                 )}
               </div>
-              <div className="mt-2 max-h-48 overflow-y-auto rounded-lg border border-border p-3">
-                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+              <div className="mt-3 max-h-56 overflow-y-auto rounded-[1.5rem] border border-border/70 bg-background/45 p-2.5 backdrop-blur">
+                <div className="grid grid-cols-1 gap-1 sm:grid-cols-2">
                   {availableChapters.map((c) => (
-                    <label key={c.key} className="flex cursor-pointer items-start gap-2 text-sm">
+                    <label key={c.key} className={cn('flex min-h-11 cursor-pointer items-start gap-2.5 rounded-2xl px-3 py-2.5 text-sm transition-colors hover:bg-primary/[0.06]', chapters.includes(c.key) && 'bg-gradient-to-r from-primary/[0.13] to-subj-physics/[0.07] ring-1 ring-inset ring-primary/35')}>
                       <Checkbox
                         checked={chapters.includes(c.key)}
                         onCheckedChange={(v) =>
@@ -677,7 +683,7 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
                       />
                       <span className="leading-tight">
                         {c.name}
-                        <span className="ml-1 text-xs text-muted-foreground">({c.questionCount})</span>
+                        <span className="ml-1.5 rounded-full bg-muted px-1.5 py-0.5 text-[11px] font-medium tabular-nums text-muted-foreground">{c.questionCount}</span>
                       </span>
                     </label>
                   ))}
@@ -686,20 +692,18 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
             </div>
           )}
 
-          <Separator />
+          <Separator className="bg-gradient-to-r from-transparent via-border to-transparent" />
 
           <div>
-            <Label className="text-sm font-semibold">Years <span className="font-normal text-muted-foreground">(optional)</span></Label>
-            <div className="mt-2 flex flex-wrap gap-2">
+            <Label className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">Years <span className="font-normal text-muted-foreground">(optional)</span></Label>
+            <div className="mt-3 flex flex-wrap gap-2">
               {YEARS.length === 0 && <span className="text-sm text-muted-foreground">Loading years…</span>}
               {YEARS.map((y) => (
                 <button
                   key={y}
                   type="button"
                   onClick={() => setYears((ys) => (ys.includes(y) ? ys.filter((x) => x !== y) : [...ys, y]))}
-                  className={`rounded-lg border px-3 py-1.5 text-sm transition-colors ${
-                    years.includes(y) ? 'border-primary bg-primary/15 font-semibold text-primary' : 'border-border hover:border-primary/40'
-                  }`}
+                  className={`min-h-11 rounded-full border px-4 py-2 text-sm backdrop-blur transition-all duration-200 motion-safe:hover:-translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 tabular-nums ${years.includes(y) ? 'border-primary/60 bg-gradient-to-r from-primary/20 to-subj-physics/15 font-semibold text-primary shadow-[0_10px_26px_-14px] shadow-primary/70 dark:text-cyan-100' : 'border-border/80 bg-background/50 text-muted-foreground hover:border-primary/45 hover:text-foreground'}`}
                 >
                   {y}
                 </button>
@@ -709,16 +713,14 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
 
           <div className="grid gap-5 sm:grid-cols-2">
             <div>
-              <Label className="text-sm font-semibold">Difficulty</Label>
-              <div className="mt-2 flex flex-wrap gap-2">
+              <Label className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">Difficulty</Label>
+              <div className="mt-3 flex flex-wrap gap-2">
                 {['easy', 'medium', 'hard'].map((d) => (
                   <button
                     key={d}
                     type="button"
                     onClick={() => setDifficulties((ds) => (ds.includes(d) ? ds.filter((x) => x !== d) : [...ds, d]))}
-                    className={`rounded-lg border px-3 py-1.5 text-sm capitalize transition-colors ${
-                      difficulties.includes(d) ? 'border-primary bg-primary/15 font-semibold text-primary' : 'border-border hover:border-primary/40'
-                    }`}
+                    className={`min-h-11 rounded-full border px-4 py-2 text-sm backdrop-blur transition-all duration-200 motion-safe:hover:-translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 capitalize ${difficulties.includes(d) ? 'border-primary/60 bg-gradient-to-r from-primary/20 to-subj-physics/15 font-semibold text-primary shadow-[0_10px_26px_-14px] shadow-primary/70 dark:text-cyan-100' : 'border-border/80 bg-background/50 text-muted-foreground hover:border-primary/45 hover:text-foreground'}`}
                   >
                     {d}
                   </button>
@@ -726,16 +728,14 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
               </div>
             </div>
             <div>
-              <Label className="text-sm font-semibold">Question type</Label>
-              <div className="mt-2 flex flex-wrap gap-2">
+              <Label className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">Question type</Label>
+              <div className="mt-3 flex flex-wrap gap-2">
                 {[{ k: 'mcq_single', l: 'Single MCQ' }, { k: 'mcq_multi', l: 'Multi MCQ' }, { k: 'numerical', l: 'Numerical' }].map((t) => (
                   <button
                     key={t.k}
                     type="button"
                     onClick={() => setTypes((ts) => (ts.includes(t.k) ? ts.filter((x) => x !== t.k) : [...ts, t.k]))}
-                    className={`rounded-lg border px-3 py-1.5 text-sm transition-colors ${
-                      types.includes(t.k) ? 'border-primary bg-primary/15 font-semibold text-primary' : 'border-border hover:border-primary/40'
-                    }`}
+                    className={`min-h-11 rounded-full border px-4 py-2 text-sm backdrop-blur transition-all duration-200 motion-safe:hover:-translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 ${types.includes(t.k) ? 'border-primary/60 bg-gradient-to-r from-primary/20 to-subj-physics/15 font-semibold text-primary shadow-[0_10px_26px_-14px] shadow-primary/70 dark:text-cyan-100' : 'border-border/80 bg-background/50 text-muted-foreground hover:border-primary/45 hover:text-foreground'}`}
                   >
                     {t.l}
                   </button>
@@ -744,16 +744,16 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
             </div>
           </div>
 
-          <Separator />
+          <Separator className="bg-gradient-to-r from-transparent via-border to-transparent" />
 
           <div>
-            <Label className="text-sm font-semibold">Session length</Label>
-            <p className="mt-1.5 text-sm text-muted-foreground">
+            <Label className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">Session length</Label>
+            <p className="mt-3 rounded-2xl border border-primary/20 bg-gradient-to-r from-primary/[0.08] to-subj-physics/[0.05] px-4 py-3 text-sm leading-relaxed text-muted-foreground">
               Unlimited — practice as many questions as you want. New questions stream in automatically; end the session whenever you&apos;re done.
             </p>
           </div>
 
-          <label className="flex cursor-pointer items-center gap-2.5 text-sm">
+          <label className={cn('flex min-h-12 cursor-pointer items-center gap-3 rounded-2xl border px-4 py-3 text-sm transition-colors', includeAttempted ? 'border-amber-500/45 bg-amber-500/[0.09]' : 'border-border/70 bg-background/45 hover:border-amber-500/35')}>
             <Checkbox checked={includeAttempted} onCheckedChange={(v) => setIncludeAttempted(!!v)} />
             <span>
               Revision mode <span className="text-muted-foreground">— include questions I attempted in the last 14 days</span>
@@ -761,11 +761,11 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
           </label>
 
           <div className="flex flex-wrap gap-3 pt-1">
-            <Button size="lg" onClick={start} disabled={loading} className="min-w-[200px]">
+            <Button size="lg" onClick={start} disabled={loading} className="h-13 min-w-[220px] flex-1 rounded-full px-8 text-base sm:flex-none bg-[image:var(--nx-grad)] text-white shadow-[0_12px_30px_-12px] shadow-primary/60 hover:brightness-110">
               {loading ? 'Preparing…' : 'Start practicing'}
               <ArrowRight className="ml-2 h-4 w-4" />
             </Button>
-            <Button size="lg" variant="outline" onClick={randomSingle} disabled={loading}>
+            <Button size="lg" variant="outline" onClick={randomSingle} disabled={loading} className="h-13 flex-1 rounded-full border-amber-500/40 bg-amber-500/[0.07] px-7 text-amber-700 backdrop-blur hover:bg-amber-500/[0.14] hover:text-amber-800 sm:flex-none dark:text-amber-200 dark:hover:text-amber-100">
               <Dice5 className="mr-2 h-4 w-4" /> Surprise me — 1 random question
             </Button>
           </div>

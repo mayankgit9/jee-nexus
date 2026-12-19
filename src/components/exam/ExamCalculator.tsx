@@ -191,7 +191,7 @@ export function ExamCalculator({ onClose }: { onClose: () => void }) {
     }
   }
 
-  const btn = 'flex h-10 items-center justify-center rounded-lg border border-border bg-background text-sm font-medium transition-colors hover:border-primary/50 hover:bg-primary/[0.06] active:scale-95'
+  const btn = 'flex h-11 min-w-0 items-center justify-center rounded-2xl border border-border/80 bg-background/50 text-sm font-semibold backdrop-blur transition-[color,background-color,border-color,box-shadow,transform] duration-200 motion-reduce:transition-none hover:-translate-y-px hover:border-indigo-400/50 hover:bg-indigo-500/[0.07] motion-safe:active:scale-95 motion-reduce:hover:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/80 focus-visible:ring-offset-2 focus-visible:ring-offset-background'
   const fnBtn = cn(btn, 'text-xs text-muted-foreground')
 
   const keys: { label: string; action: () => void; className?: string; aria?: string }[] = [
@@ -209,54 +209,54 @@ export function ExamCalculator({ onClose }: { onClose: () => void }) {
     { label: 'e', action: () => append('e'), className: fnBtn },
     { label: '(', action: () => append('('), className: fnBtn },
     { label: ')', action: () => append(')'), className: fnBtn },
-    { label: '÷', action: () => append('÷'), className: cn(btn, 'font-bold text-primary'), aria: 'Divide' },
+    { label: '÷', action: () => append('÷'), className: cn(btn, 'font-bold text-indigo-600 dark:text-cyan-300'), aria: 'Divide' },
     { label: 'x²', action: () => append('^2'), className: fnBtn, aria: 'Square' },
     { label: '7', action: () => append('7'), className: btn },
     { label: '8', action: () => append('8'), className: btn },
     { label: '9', action: () => append('9'), className: btn },
-    { label: '×', action: () => append('×'), className: cn(btn, 'font-bold text-primary'), aria: 'Multiply' },
+    { label: '×', action: () => append('×'), className: cn(btn, 'font-bold text-indigo-600 dark:text-cyan-300'), aria: 'Multiply' },
     { label: '1/x', action: () => append('^-1'), className: fnBtn, aria: 'Reciprocal' },
     { label: '4', action: () => append('4'), className: btn },
     { label: '5', action: () => append('5'), className: btn },
     { label: '6', action: () => append('6'), className: btn },
-    { label: '−', action: () => append('−'), className: cn(btn, 'font-bold text-primary'), aria: 'Subtract' },
+    { label: '−', action: () => append('−'), className: cn(btn, 'font-bold text-indigo-600 dark:text-cyan-300'), aria: 'Subtract' },
     { label: 'n!', action: () => append('!'), className: fnBtn, aria: 'Factorial' },
     { label: '1', action: () => append('1'), className: btn },
     { label: '2', action: () => append('2'), className: btn },
     { label: '3', action: () => append('3'), className: btn },
-    { label: '+', action: () => append('+'), className: cn(btn, 'font-bold text-primary'), aria: 'Add' },
+    { label: '+', action: () => append('+'), className: cn(btn, 'font-bold text-indigo-600 dark:text-cyan-300'), aria: 'Add' },
     { label: 'ANS', action: () => append('ANS'), className: fnBtn, aria: 'Previous answer' },
     { label: '0', action: () => append('0'), className: btn },
     { label: '.', action: () => append('.'), className: btn },
     { label: '%', action: () => append('%'), className: fnBtn, aria: 'Percent' },
-    { label: '=', action: evaluate, className: cn(btn, 'border-primary bg-primary font-bold text-primary-foreground hover:bg-primary/90'), aria: 'Equals' },
+    { label: '=', action: evaluate, className: cn(btn, 'border-transparent bg-gradient-to-r from-indigo-600 to-cyan-500 font-bold text-white shadow-lg shadow-indigo-500/25 hover:from-indigo-500 hover:to-cyan-400'), aria: 'Equals' },
   ]
 
   return (
-    <div className="fixed bottom-3 left-3 z-[80] w-[320px] max-w-[calc(100vw-1.5rem)] rounded-2xl border border-border bg-card p-3 shadow-2xl" role="dialog" aria-label="Scientific calculator">
+    <div className="fixed bottom-3 left-3 z-[80] max-h-[calc(100dvh-1.5rem)] w-[340px] max-w-[calc(100vw-1.5rem)] overflow-y-auto rounded-[1.75rem] border border-border/70 bg-card/70 bg-gradient-to-br from-indigo-500/[0.07] via-transparent to-cyan-500/[0.05] shadow-[0_20px_55px_-28px_rgba(15,23,42,0.55)] backdrop-blur-xl bg-card/90 p-4" role="dialog" aria-label="Scientific calculator">
       <div className="mb-2 flex items-center justify-between">
         <span className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-          <Calculator className="h-3.5 w-3.5" /> Calculator
+          <Calculator className="h-7 w-7 rounded-xl bg-gradient-to-br from-indigo-600 to-cyan-500 p-1.5 text-white shadow-md shadow-indigo-500/25" /> Calculator
         </span>
         <div className="flex items-center gap-1 text-[11px] text-muted-foreground">
           {(['mc', 'mr', 'm+', 'm-'] as const).map((op) => (
-            <button key={op} type="button" onClick={() => memoryOp(op)} className="rounded px-1.5 py-1 uppercase hover:bg-muted" aria-label={`Memory ${op}`}>
+            <button key={op} type="button" onClick={() => memoryOp(op)} className="flex min-h-9 items-center rounded-full px-2 py-1 font-bold uppercase hover:bg-indigo-500/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/80 focus-visible:ring-offset-2 focus-visible:ring-offset-background" aria-label={`Memory ${op}`}>
               {op}
             </button>
           ))}
           {memory !== 0 && <span className="font-mono" title="Memory value">M={formatResult(memory)}</span>}
-          <button type="button" onClick={onClose} className="rounded p-1 hover:bg-muted" aria-label="Close calculator">
+          <button type="button" onClick={onClose} className="flex h-9 w-9 items-center justify-center rounded-full hover:bg-rose-500/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/80 focus-visible:ring-offset-2 focus-visible:ring-offset-background" aria-label="Close calculator">
             <X className="h-4 w-4" />
           </button>
         </div>
       </div>
-      <div className="mb-2 rounded-lg border border-border bg-background px-3 py-2 text-right">
+      <div className="mb-3 rounded-[1.25rem] border border-border/70 bg-background/60 bg-gradient-to-br from-indigo-500/[0.07] to-cyan-500/[0.04] px-4 py-3 text-right shadow-inner">
         <div className="min-h-5 break-all font-mono text-sm text-muted-foreground">{expr || '0'}</div>
-        <div className={cn('min-h-7 break-all font-mono text-xl font-bold', result === 'Error' && 'text-rose-600 dark:text-rose-400')}>
+        <div className={cn('min-h-8 break-all font-mono text-2xl font-bold tabular-nums', result === 'Error' && 'text-rose-600 dark:text-rose-400')}>
           {result ?? ''}
         </div>
       </div>
-      <div className="grid grid-cols-5 gap-1.5">
+      <div className="grid grid-cols-5 gap-2">
         {keys.map((k) => (
           <button key={k.label} type="button" onClick={k.action} className={k.className} aria-label={k.aria ?? k.label}>
             {k.label}

@@ -139,14 +139,14 @@ export function ExamScratchpad({ attemptId, onClose }: { attemptId: string; onCl
   }
 
   const toolBtn = (active: boolean) =>
-    cn('flex h-9 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium transition-colors',
-      active ? 'border-primary bg-primary/10 text-primary' : 'border-border hover:border-primary/40')
+    cn('flex min-h-10 items-center gap-1.5 whitespace-normal rounded-full border px-3.5 py-1.5 text-xs font-bold transition-[color,background-color,border-color,box-shadow,transform] duration-200 motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/80 focus-visible:ring-offset-2 focus-visible:ring-offset-background',
+      active ? 'border-transparent bg-gradient-to-r from-indigo-600 to-cyan-500 text-white shadow-md shadow-indigo-500/25' : 'border-border/80 bg-background/40 backdrop-blur hover:border-indigo-400/50')
 
   return (
-    <div className="fixed bottom-3 right-3 z-[80] flex max-h-[calc(100dvh-1.5rem)] w-[560px] max-w-[calc(100vw-1.5rem)] flex-col rounded-2xl border border-border bg-card p-3 shadow-2xl" role="dialog" aria-label="Rough work scratchpad">
+    <div className="fixed bottom-3 right-3 z-[80] flex max-h-[calc(100dvh-1.5rem)] w-[560px] max-w-[calc(100vw-1.5rem)] flex-col overflow-y-auto rounded-[1.75rem] border border-border/70 bg-card/70 bg-gradient-to-br from-indigo-500/[0.07] via-transparent to-cyan-500/[0.05] shadow-[0_20px_55px_-28px_rgba(15,23,42,0.55)] backdrop-blur-xl bg-card/90 p-4" role="dialog" aria-label="Rough work scratchpad">
       <div className="mb-2 flex flex-wrap items-center gap-2">
         <span className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-          <NotebookPen className="h-3.5 w-3.5" /> Rough work
+          <NotebookPen className="h-7 w-7 rounded-xl bg-gradient-to-br from-amber-500 to-amber-400 p-1.5 text-white shadow-md shadow-amber-500/25" /> Rough work
         </span>
         <div className="flex gap-1.5">
           <button type="button" className={toolBtn(mode === 'draw')} onClick={() => setMode('draw')}>
@@ -157,7 +157,7 @@ export function ExamScratchpad({ attemptId, onClose }: { attemptId: string; onCl
           </button>
         </div>
         <div className="flex-1" />
-        <button type="button" onClick={onClose} className="rounded p-1.5 hover:bg-muted" aria-label="Close scratchpad">
+        <button type="button" onClick={onClose} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full hover:bg-rose-500/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/80 focus-visible:ring-offset-2 focus-visible:ring-offset-background" aria-label="Close scratchpad">
           <X className="h-4 w-4" />
         </button>
       </div>
@@ -176,8 +176,8 @@ export function ExamScratchpad({ attemptId, onClose }: { attemptId: string; onCl
                 type="button"
                 aria-label={`Pen colour ${c}`}
                 onClick={() => { setColor(c); setTool('pen') }}
-                className={cn('h-7 w-7 rounded-full border-2 transition-transform hover:scale-110',
-                  tool === 'pen' && color === c ? 'border-primary ring-2 ring-primary/40' : 'border-border')}
+                className={cn('h-9 w-9 shrink-0 rounded-full border-2 shadow-sm transition-transform duration-200 motion-reduce:transition-none motion-safe:hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/80 focus-visible:ring-offset-2 focus-visible:ring-offset-background',
+                  tool === 'pen' && color === c ? 'border-white ring-2 ring-indigo-400 ring-offset-2 ring-offset-card' : 'border-border/80')}
                 style={{ backgroundColor: c }}
               />
             ))}
@@ -193,7 +193,7 @@ export function ExamScratchpad({ attemptId, onClose }: { attemptId: string; onCl
             ref={canvasRef}
             width={CANVAS_W}
             height={CANVAS_H}
-            className="w-full touch-none rounded-lg border border-dashed border-border bg-background"
+            className="w-full touch-none rounded-[1.25rem] border border-dashed border-indigo-400/35 bg-background/70 shadow-inner"
             style={{ aspectRatio: `${CANVAS_W} / ${CANVAS_H}` }}
             onPointerDown={onPointerDown}
             onPointerMove={onPointerMove}
@@ -206,7 +206,7 @@ export function ExamScratchpad({ attemptId, onClose }: { attemptId: string; onCl
           value={text}
           onChange={(e) => onTextChange(e.target.value)}
           placeholder="Rough calculations, values to remember, questions to revisit…"
-          className="min-h-[280px] w-full flex-1 resize-y rounded-lg border border-dashed border-border bg-background p-3 font-mono text-sm outline-none focus:border-primary/50"
+          className="min-h-[280px] w-full flex-1 resize-y rounded-[1.25rem] border border-dashed border-indigo-400/35 bg-background/70 p-4 font-mono text-sm leading-relaxed shadow-inner outline-none focus:border-indigo-400/60 focus:ring-2 focus:ring-cyan-400/60"
           aria-label="Rough work notes"
           style={mode === 'text' ? undefined : { display: 'none' }}
         />
