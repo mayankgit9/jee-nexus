@@ -231,7 +231,7 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
       : t('home.heroSubGuest', { total: totalQuestions.toLocaleString('en-IN') })
 
   return (
-    <motion.div variants={stack} initial={false} animate="show" className="mx-auto w-full max-w-6xl">
+    <motion.div variants={stack} initial={false} animate="show" className="mx-auto w-full min-w-0 max-w-6xl overflow-x-clip">
       {/* ---------- hero band ---------- */}
       <motion.section variants={item} className="nexus-grid-bg surface relative overflow-hidden rounded-[2rem] px-5 py-10 shadow-[0_32px_90px_-40px_var(--primary)] ring-1 ring-inset ring-foreground/[0.05] sm:px-10 sm:py-14 lg:px-12 lg:py-16">
         <div className="nexus-orb nexus-orb-1" aria-hidden="true" />
@@ -242,7 +242,7 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-primary/60 to-transparent" />
         {/* 4D tesseract — decorative, right side, fades behind text on mobile */}
         <HyperGeometry className="absolute -right-24 -top-16 h-[26rem] w-[26rem] opacity-45 [mask-image:radial-gradient(closest-side,black_55%,transparent_98%)] sm:-right-10 sm:top-1/2 sm:h-[34rem] sm:w-[34rem] sm:-translate-y-1/2 sm:opacity-90 lg:right-2" />
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-r from-white/40 via-transparent to-transparent dark:from-black/25" />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-r from-white/85 via-white/55 to-white/10 dark:from-black/65 dark:via-black/40 dark:to-transparent" />
         <div className="relative">
           <p className="inline-flex max-w-full items-center gap-2 rounded-full border border-primary/25 bg-primary/[0.08] px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-primary shadow-[inset_0_1px_0_rgb(255_255_255/0.08)] backdrop-blur">
             <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-gradient-to-br from-primary to-chart-2 shadow-[0_0_10px_1px_var(--primary)]" />
@@ -251,7 +251,7 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
           <h1 className="mt-6 max-w-3xl font-display text-slate-950 dark:text-white text-[2.55rem] font-bold leading-[1.02] tracking-[-0.035em] text-balance sm:text-6xl lg:text-[4.35rem]">
             {t('home.heroTitleA')} <span className="bg-gradient-to-r from-indigo-700 via-violet-700 to-cyan-700 bg-clip-text text-transparent dark:from-indigo-300 dark:via-violet-300 dark:to-cyan-300">{t('home.heroTitleB')}</span>
           </h1>
-          <p className="mt-5 max-w-xl break-words text-[15px] font-medium leading-7 text-slate-700 dark:text-slate-200 sm:text-[17px] sm:leading-8">{heroSub}</p>
+          <p className="mt-5 max-w-xl break-words text-[15px] font-semibold leading-7 text-slate-900 dark:text-white sm:text-[17px] sm:leading-8">{heroSub}</p>
           <div className="mt-9 flex flex-wrap items-center gap-3">
             <Button
               size="lg"
@@ -938,7 +938,7 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
       </motion.section>
 
       {/* ---------- feature strip ---------- */}
-      <motion.section variants={groupItem} aria-label="Explore the arena" className="mb-2 mt-5 grid gap-3.5 sm:mt-6 sm:gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <motion.section variants={groupItem} aria-label="Explore the arena" className="mb-2 mt-5 grid min-w-0 gap-3.5 sm:mt-6 sm:gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {[
           {
             icon: MessageSquare,
@@ -969,7 +969,7 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
             onClick: () => navigate('/performance'),
           },
         ].map((f) => (
-          <motion.div key={f.title} variants={item}>
+          <motion.div key={f.title} variants={item} className="min-w-0">
             <button
               type="button"
               onClick={f.onClick}

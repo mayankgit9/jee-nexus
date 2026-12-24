@@ -60,7 +60,7 @@ interface TaxonomySubject {
 
 // Grouped navigation — sidebar sections (desktop) and the "More" sheet (mobile)
 // Labels are i18n keys (src/lib/i18n.tsx) — rendered via t() so the whole
-// shell follows the EN/Hindi toggle.
+// shell follows the EN/Hinglish toggle.
 const NAV_GROUPS: { labelKey: I18nKey; items: { view: string; labelKey: I18nKey; icon: typeof Home }[] }[] = [
   {
     labelKey: 'nav.study',
@@ -677,7 +677,7 @@ function AppShell() {
         </header>
 
         {/* main */}
-        <main className="relative flex-1 px-3 pb-48 pt-5 sm:px-4 sm:pt-7 md:px-6 lg:px-6 lg:pb-10">
+        <main className="relative w-full min-w-0 flex-1 overflow-x-clip px-3 pb-48 pt-5 sm:px-4 sm:pt-7 md:px-6 lg:px-6 lg:pb-10">
           <div className="mx-auto max-w-6xl">
             <AnimatePresence mode="wait">
               <motion.div
@@ -810,7 +810,7 @@ function AppShell() {
 
       {/* mobile bottom tab bar */}
       <nav
-        className="fixed inset-x-3 bottom-3 z-40 rounded-[1.6rem] border border-border/70 bg-background/70 shadow-[0_24px_60px_-20px_rgb(0_0_0/0.6)] ring-1 ring-inset ring-foreground/[0.05] backdrop-blur-2xl supports-[backdrop-filter]:bg-background/60 sm:inset-x-4 lg:hidden"
+        className="fixed inset-x-3 bottom-3 z-40 rounded-[1.6rem] border border-border bg-card shadow-[0_24px_60px_-20px_rgb(0_0_0/0.6)] ring-1 ring-inset ring-foreground/[0.05] backdrop-blur-2xl supports-[backdrop-filter]:bg-card/95 sm:inset-x-4 lg:hidden"
         aria-label="Bottom navigation"
         style={{ marginBottom: 'env(safe-area-inset-bottom)' }}
       >

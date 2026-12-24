@@ -166,7 +166,7 @@ export function DoubtSolverView() {
   const shown = streaming || answer
 
   return (
-    <div className="mx-auto w-full max-w-4xl">
+    <div className="mx-auto w-full min-w-0 max-w-4xl overflow-x-clip">
       <PageHeader
         hud={t('doubt.hud')}
         title={<>{t('doubt.title')}</>}

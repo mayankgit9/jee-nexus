@@ -205,7 +205,7 @@ export function PlannerView({
   }
 
   return (
-    <div className="mx-auto max-w-5xl">
+    <div className="mx-auto w-full min-w-0 max-w-5xl overflow-x-clip">
       <PageHeader
         hud="Revision Planner"
         title={<>Study what <span className="bg-gradient-to-r from-primary to-violet-700 bg-clip-text text-transparent dark:to-chart-2">actually moves</span> your rank</>}
@@ -967,16 +967,26 @@ function CountdownTab({
                 onSubmit={(e) => { e.preventDefault(); save() }}
               >
                 <label className="block text-xs font-semibold" htmlFor="planner-exam-date">Exam date</label>
-                <Input
-                  id="planner-exam-date"
-                  type="date"
-                  value={date}
-                  min={todayKey}
-                  onChange={(e) => setDate(e.target.value)}
-                  className="min-h-11 w-full min-w-0 max-w-full rounded-xl px-3 text-left [color-scheme:light] dark:[color-scheme:dark]"
-                  required
-                  aria-describedby="planner-exam-date-hint"
-                />
+                <div className="relative w-full min-w-0 max-w-full overflow-hidden rounded-xl border border-input bg-background shadow-sm focus-within:ring-2 focus-within:ring-ring">
+                  <div aria-hidden="true" className="pointer-events-none flex min-h-11 w-full min-w-0 items-center gap-2.5 px-3.5 text-sm">
+                    <CalendarClock className="h-4 w-4 shrink-0 text-primary" />
+                    <span className={date ? 'truncate font-semibold text-foreground' : 'truncate text-muted-foreground'}>
+                      {date ? formatDateKey(date) : 'Pick your exam date'}
+                    </span>
+                    <span className="ml-auto shrink-0 rounded-full bg-primary/10 px-2.5 py-1 text-[11px] font-bold text-primary">Pick date</span>
+                  </div>
+                  <input
+                    id="planner-exam-date"
+                    type="date"
+                    value={date}
+                    min={todayKey}
+                    onChange={(e) => setDate(e.target.value)}
+                    className="absolute inset-0 h-full w-full min-w-0 max-w-full cursor-pointer opacity-0 [color-scheme:light] dark:[color-scheme:dark]"
+                    required
+                    aria-label="Exam date"
+                    aria-describedby="planner-exam-date-hint"
+                  />
+                </div>
                 <p id="planner-exam-date-hint" className="text-[11px] text-muted-foreground">
                   {date ? formatDateKey(date) : 'Tap the field to pick your JEE Main date'}
                 </p>
