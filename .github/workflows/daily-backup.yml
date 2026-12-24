@@ -1,0 +1,37 @@
+name: Daily DB backup (user data)
+
+# JEE Nexus user-data backup — see docs/BACKUP.md.
+# The OpenNext-generated Worker entry exports no `scheduled` handler, so a
+# Cloudflare Cron Trigger cannot run this in-Worker today; this workflow is
+# the scheduler (same bearer-endpoint pattern as leaderboard/snapshot).
+# Requires repo secret BACKUP_CRON_SECRET matching the Worker secret of the
+# same name. Any external cron hitting the same endpoint works as a fallback.
+on:
+  schedule:
+    - cron: '30 19 * * *' # 19:30 UTC = 01:00 IST daily
+  workflow_dispatch: {}
+
+permissions: {}
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Trigger encrypted backup
+        env:
+          BACKUP_CRON_SECRET: ${{ secrets.BACKUP_CRON_SECRET }}
+        run: |
+          set -euo pipefail
+          if [ -z "${BACKUP_CRON_SECRET:-}" ]; then
+            echo "::error::BACKUP_CRON_SECRET repo secret is not set (see docs/BACKUP.md)"
+            exit 1
+          fi
+          code=$(curl -sS -o /tmp/backup.json -w '%{http_code}' \
+            -X POST \
+            -H "Authorization: Bearer ${BACKUP_CRON_SECRET}" \
+            https://jee-nexus-app.jee-nexus.workers.dev/api/admin/backup)
+          echo "HTTP ${code}"
+          # Manifest contains counts/sizes only — safe to print in logs.
+          cat /tmp/backup.json; echo
+          [ "${code}" = "201" ]
