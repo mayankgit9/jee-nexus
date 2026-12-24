@@ -35,6 +35,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import type { SessionUser } from '@/lib/types'
 import { api } from '@/lib/client'
 import { GeminiSettings } from '@/components/ai/GeminiSettings'
+import { RichProfile } from '@/components/views/RichProfile'
 import { toast } from '@/hooks/use-toast'
 import { cn } from '@/lib/utils'
 
@@ -190,8 +191,9 @@ export function ProfileView({ user, onUserChange }: { user: SessionUser | null; 
     }
     const initial = (user.name || user.username || '?').trim()[0]?.toUpperCase() ?? '?'
     return (
-      <div className="mx-auto w-full max-w-lg">
-        <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: dur, ease: EASE }}>
+      <div className="mx-auto w-full min-w-0 max-w-3xl space-y-4">
+        <RichProfile user={user} />
+        <motion.div className="mx-auto w-full max-w-lg" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: dur, ease: EASE }}>
           <Card className={cn('overflow-hidden', SURFACE)}>
             <CardHeader className="relative overflow-hidden bg-gradient-to-br from-primary/[0.13] via-transparent to-subj-physics/[0.09] pb-2 pt-8 text-center">
               <div aria-hidden className="pointer-events-none absolute -top-16 left-1/2 h-36 w-64 -translate-x-1/2 rounded-full bg-primary/15 blur-3xl" />

@@ -8,7 +8,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import {
   Home, Dice5, Library, BarChart3, BookMarked, User, LogIn, LogOut, Moon, Sun, Menu, X,
   ClipboardList, ShieldCheck, MessageSquare, MoreHorizontal, Search, Trophy, ChevronDown,
-  RefreshCw, NotebookPen, Sigma, CalendarCheck, Compass, Users, Camera, ChevronsLeft, ChevronsRight, MonitorPlay, Settings, Info,
+  RefreshCw, NotebookPen, Sigma, CalendarCheck, Compass, Users, UsersRound, Camera, ChevronsLeft, ChevronsRight, MonitorPlay, Settings, Info,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import {
@@ -37,6 +37,7 @@ import { StudyView } from '@/components/views/StudyView'
 import { PlannerView } from '@/components/views/PlannerView'
 import { AboutView } from '@/components/views/AboutView'
 import { PeerRoomsView } from '@/components/views/PeerRoomsView'
+import { PeerGroupView } from '@/components/views/PeerGroupView'
 import { DoubtSolverView } from '@/components/views/DoubtSolverView'
 import { CommandPalette } from '@/components/CommandPalette'
 import { GeminiAssistant } from '@/components/ai/GeminiAssistant'
@@ -89,6 +90,7 @@ const NAV_GROUPS: { labelKey: I18nKey; items: { view: string; labelKey: I18nKey;
       { view: 'community', labelKey: 'nav.chatRooms', icon: MessageSquare },
       { view: 'leaderboard', labelKey: 'nav.leaderboard', icon: Trophy },
       { view: 'peer-rooms', labelKey: 'nav.peerRooms', icon: Users },
+      { view: 'peer-group', labelKey: 'nav.peerGroup', icon: UsersRound },
     ],
   },
   {
@@ -737,12 +739,13 @@ function AppShell() {
                 {(view === 'login' || view === 'profile' || view === 'settings') && <ProfileView user={user} onUserChange={setUser} />}
                 {view === 'mock' && <MockView loggedIn={!!user} onRequireAuth={() => navigate('/login')} />}
                 {view === 'peer-rooms' && <PeerRoomsView key={`peer-rooms-${paramsKey}`} user={user} initialCode={route.params.code} />}
+                {view === 'peer-group' && <PeerGroupView user={user} onRequireAuth={() => navigate('/login')} />}
                 {view === 'doubt-solver' && <DoubtSolverView />}
                 {view === 'community' && <CommunityView user={user} loggedIn={!!user} onRequireAuth={() => navigate('/login')} />}
                 {view === 'leaderboard' && <LeaderboardView user={user} onRequireAuth={() => navigate('/login')} />}
                 {view === 'admin' && <AdminView isAdmin={user?.role === 'admin'} />}
                 {view === 'about' && <AboutView />}
-                {view !== 'home' && view !== 'practice' && view !== 'pyq' && view !== 'pyq-practice' && view !== 'mock' && view !== 'performance' && view !== 'bookmarks' && view !== 'login' && view !== 'profile' && view !== 'settings' && view !== 'admin' && view !== 'community' && view !== 'leaderboard' && view !== 'notebook' && view !== 'revision' && view !== 'formulas' && view !== 'study' && view !== 'planner' && view !== 'peer-rooms' && view !== 'doubt-solver' && view !== 'about' && (
+                {view !== 'home' && view !== 'practice' && view !== 'pyq' && view !== 'pyq-practice' && view !== 'mock' && view !== 'performance' && view !== 'bookmarks' && view !== 'login' && view !== 'profile' && view !== 'settings' && view !== 'admin' && view !== 'community' && view !== 'leaderboard' && view !== 'notebook' && view !== 'revision' && view !== 'formulas' && view !== 'study' && view !== 'planner' && view !== 'peer-rooms' && view !== 'peer-group' && view !== 'doubt-solver' && view !== 'about' && (
                   <div className="surface relative mx-auto max-w-lg overflow-hidden rounded-[1.6rem] border-dashed p-10 text-center sm:p-14">
                     <div aria-hidden="true" className="pointer-events-none absolute -top-20 left-1/2 h-44 w-72 -translate-x-1/2 rounded-full bg-primary/15 blur-3xl" />
                     <h2 className="relative font-display text-2xl font-bold tracking-tight">{t('nav.pageNotFound')}</h2>

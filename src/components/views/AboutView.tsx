@@ -9,6 +9,7 @@ import {
 import { Button } from '@/components/ui/button'
 import { navigate } from '@/lib/client'
 import { HyperGeometry } from '@/components/nexus/HyperGeometry'
+import { AppDownload } from '@/components/nexus/AppDownload'
 
 const FEATURES = [
   { icon: Library, title: '13,950 PYQs', detail: 'Every JEE Main paper 2019–2026, all 164 shifts complete — 4,650 questions per subject with detailed solutions.' },
@@ -101,6 +102,8 @@ export function AboutView() {
           </motion.article>
         ))}
       </div>
+
+      <AppDownload className="mt-6" />
 
       <section className="mt-6 rounded-[1.5rem] border border-border/70 bg-card/60 p-5 text-center backdrop-blur-xl sm:p-7">
         <p className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-muted-foreground">

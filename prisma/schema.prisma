@@ -106,6 +106,15 @@ model User {
   formulaProgress   FormulaProgress[]
   chapterProgress   ChapterProgress[]
   dailyTarget       DailyTarget?
+  friendRequestsSent FriendRequest[] @relation("FriendRequestFrom")
+  friendRequestsReceived FriendRequest[] @relation("FriendRequestTo")
+  friendshipsAsA     Friendship[]    @relation("FriendshipUserA")
+  friendshipsAsB     Friendship[]    @relation("FriendshipUserB")
+  peerPrivacy        PeerPrivacy?
+  peerNotifications  PeerNotification[] @relation("PeerNotificationUser")
+  peerNotificationsActed PeerNotification[] @relation("PeerNotificationActor")
+  peerChallengesCreated PeerChallenge[] @relation("PeerChallengeCreator")
+  peerChallengeSeats PeerChallengeParticipant[]
 
   @@map("app_users")
 }
@@ -863,4 +872,162 @@ model PeerRoomParticipant {
   @@index([roomId, status])
   @@index([userId, status])
   @@map("peer_room_participants")
+}
+
+// ----------------------------- Peer group (0021) --------------------------
+//
+// Small trusted circle (max 5 friends, enforced in src/lib/peerGroup.ts on
+// request send AND accept, both sides) sharing practice/mock/streak stats
+// under per-user privacy toggles, plus duel/group challenges. Friendships
+// are stored once, canonically ordered (user_a_id < user_b_id, DB check).
+// Friend requests keep one row per ordered pair: a re-request after a
+// decline/cancel resets that row to pending instead of piling up rows.
+
+model FriendRequest {
+  id          String    @id @default(cuid())
+  fromId      String    @map("from_id")
+  from        User      @relation("FriendRequestFrom", fields: [fromId], references: [id], onDelete: Cascade)
+  toId        String    @map("to_id")
+  to          User      @relation("FriendRequestTo", fields: [toId], references: [id], onDelete: Cascade)
+  status      String    @default("pending") // pending | accepted | declined | cancelled
+  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+  respondedAt DateTime? @map("responded_at") @db.Timestamptz(6)
+
+  @@unique([fromId, toId])
+  @@index([toId, status])
+  @@index([fromId, status])
+  @@map("friend_requests")
+}
+
+model Friendship {
+  id        String   @id @default(cuid())
+  /// Canonical order: userAId < userBId (text compare), enforced by DB check
+  userAId   String   @map("user_a_id")
+  userA     User     @relation("FriendshipUserA", fields: [userAId], references: [id], onDelete: Cascade)
+  userBId   String   @map("user_b_id")
+  userB     User     @relation("FriendshipUserB", fields: [userBId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@unique([userAId, userBId])
+  @@index([userBId])
+  @@map("friendships")
+}
+
+/// One row per user, created lazily on first privacy change; a missing row
+/// means the defaults below. Weak chapters are opt-in (default hidden).
+model PeerPrivacy {
+  userId           String   @id @map("user_id")
+  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  discoverable     Boolean  @default(true)
+  sharePractice    Boolean  @default(true) @map("share_practice")
+  shareMocks       Boolean  @default(true) @map("share_mocks")
+  shareStreak      Boolean  @default(true) @map("share_streak")
+  shareWeakChapters Boolean @default(false) @map("share_weak_chapters")
+  updatedAt        DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@map("peer_privacy")
+}
+
+model PeerNotification {
+  id        String    @id @default(cuid())
+  /// Recipient
+  userId    String    @map("user_id")
+  user      User      @relation("PeerNotificationUser", fields: [userId], references: [id], onDelete: Cascade)
+  /// Who caused it (null for system rows)
+  actorId   String?   @map("actor_id")
+  actor     User?     @relation("PeerNotificationActor", fields: [actorId], references: [id], onDelete: SetNull)
+  type      String // friend_request | friend_accepted | friend_declined | challenge_invite | challenge_joined
+  title     String
+  body      String
+  /// Related friend_request / peer_challenge id, when applicable
+  entityId  String?   @map("entity_id")
+  readAt    DateTime? @map("read_at") @db.Timestamptz(6)
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@index([userId, createdAt(sort: Desc)])
+  @@index([userId, readAt])
+  @@map("peer_notifications")
+}
+
+model PeerChallenge {
+  id        String   @id @default(cuid())
+  creatorId String   @map("creator_id")
+  creator   User     @relation("PeerChallengeCreator", fields: [creatorId], references: [id], onDelete: Cascade)
+  kind      String // duel | group
+  title     String
+  metric    String // practice | correct | mocks | marks | streak | minutes
+  target    Float    @db.DoublePrecision
+  startsAt  DateTime @default(now()) @map("starts_at") @db.Timestamptz(6)
+  endsAt    DateTime @map("ends_at") @db.Timestamptz(6)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  participants PeerChallengeParticipant[]
+
+  @@index([creatorId, endsAt])
+  @@index([endsAt])
+  @@map("peer_challenges")
+}
+
+model PeerChallengeParticipant {
+  id          String        @id @default(cuid())
+  challengeId String        @map("challenge_id")
+  challenge   PeerChallenge @relation(fields: [challengeId], references: [id], onDelete: Cascade)
+  userId      String        @map("user_id")
+  user        User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  joinedAt    DateTime      @default(now()) @map("joined_at") @db.Timestamptz(6)
+
+  @@unique([challengeId, userId])
+  @@index([userId])
+  @@map("peer_challenge_participants")
+}
+
+// ----------------------------- Profile & social (0022) ---------------------
+// Appended scalar-only (no @relation fields) so this stays an append-only
+// change: the generated worker client has no delegates for these tables
+// and ALL access is raw SQL in src/lib/profile.ts. FKs/checks live in
+// scripts/migrations/0022_profile_social.sql.
+
+model UserProfile {
+  userId        String    @id @map("user_id")
+  bio           String?
+  avatarEmoji   String    @default("🎯") @map("avatar_emoji")
+  avatarColor   String    @default("violet") @map("avatar_color")
+  banner        String    @default("midnight")
+  targetCollege String?   @map("target_college")
+  examDate      DateTime? @map("exam_date") @db.Date
+  city          String?
+  classYear     Int?      @map("class_year")
+  updatedAt     DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@map("user_profiles")
+}
+
+model ActivityReaction {
+  id           String   @id @default(cuid())
+  actorId      String   @map("actor_id")
+  targetUserId String   @map("target_user_id")
+  activityKey  String   @map("activity_key")
+  kind         String // kudos | fire | clap | strong
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@unique([actorId, activityKey, kind])
+  @@index([activityKey])
+  @@index([targetUserId, createdAt(sort: Desc)])
+  @@map("activity_reactions")
+}
+
+model ActivityComment {
+  id           String   @id @default(cuid())
+  actorId      String   @map("actor_id")
+  targetUserId String   @map("target_user_id")
+  activityKey  String   @map("activity_key")
+  body         String
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@index([activityKey, createdAt])
+  @@index([targetUserId, createdAt(sort: Desc)])
+  @@index([actorId, createdAt(sort: Desc)])
+  @@map("activity_comments")
 }

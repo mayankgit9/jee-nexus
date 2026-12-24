@@ -2,7 +2,7 @@
 //
 // WHAT IS BACKED UP: user-generated state only — accounts (incl. password
 // hashes), practice/exam attempts, bookmarks, mistakes, revision, progress,
-// saved test configs, reports, chat, weekly winners — plus the small
+// saved test configs, reports, chat, weekly winners, peer group — plus the small
 // reference rows those FKs point at (subjects/chapters/formula cards/exam
 // patterns/exams/exam-question id mappings) so a restore into an empty DB
 // satisfies foreign keys. The 13,950-question bank (questions/options/
@@ -45,8 +45,17 @@ type Row = Record<string, unknown>
 interface TableSpec {
   /** key in the backup payload */
   key: string
-  /** Prisma delegate name on the client */
-  delegate: string
+  /** Prisma delegate name on the client (existing tables) */
+  delegate?: string
+  /**
+   * Raw-SQL table (migration 0021 peer group): the generated worker client
+   * has no delegates for these tables and cannot be regenerated offline
+   * (lib/peerRooms.ts precedent), so export/restore go through
+   * $queryRawUnsafe/$executeRawUnsafe. `columns` maps backup-payload field
+   * names (identical to what a delegate export would produce) to DB column
+   * names, in payload order.
+   */
+  raw?: { table: string; columns: [field: string, column: string][] }
   /** PK fields (Prisma field names), in order */
   pk: string[]
   /** compound-unique input name for upsert where-clause, if composite PK */
@@ -80,6 +89,154 @@ export const BACKUP_TABLES: TableSpec[] = [
   { key: 'chatMentions', delegate: 'chatMention', pk: ['messageId', 'userId'], compound: 'messageId_userId' },
   { key: 'chatReactions', delegate: 'chatReaction', pk: ['messageId', 'userId', 'emoji'], compound: 'messageId_userId_emoji' },
   { key: 'weeklyWinners', delegate: 'weeklyWinner', pk: ['id'] },
+  // Peer group (0021, raw SQL — see TableSpec.raw): all FKs point at users
+  // (already restored above), except challenge participants, which must
+  // follow peer challenges.
+  {
+    key: 'peerPrivacy',
+    pk: ['userId'],
+    raw: {
+      table: 'peer_privacy',
+      columns: [
+        ['userId', 'user_id'],
+        ['discoverable', 'discoverable'],
+        ['sharePractice', 'share_practice'],
+        ['shareMocks', 'share_mocks'],
+        ['shareStreak', 'share_streak'],
+        ['shareWeakChapters', 'share_weak_chapters'],
+        ['updatedAt', 'updated_at'],
+      ],
+    },
+  },
+  {
+    key: 'friendRequests',
+    pk: ['id'],
+    raw: {
+      table: 'friend_requests',
+      columns: [
+        ['id', 'id'],
+        ['fromId', 'from_id'],
+        ['toId', 'to_id'],
+        ['status', 'status'],
+        ['createdAt', 'created_at'],
+        ['updatedAt', 'updated_at'],
+        ['respondedAt', 'responded_at'],
+      ],
+    },
+  },
+  {
+    key: 'friendships',
+    pk: ['id'],
+    raw: {
+      table: 'friendships',
+      columns: [
+        ['id', 'id'],
+        ['userAId', 'user_a_id'],
+        ['userBId', 'user_b_id'],
+        ['createdAt', 'created_at'],
+      ],
+    },
+  },
+  {
+    key: 'peerNotifications',
+    pk: ['id'],
+    raw: {
+      table: 'peer_notifications',
+      columns: [
+        ['id', 'id'],
+        ['userId', 'user_id'],
+        ['actorId', 'actor_id'],
+        ['type', 'type'],
+        ['title', 'title'],
+        ['body', 'body'],
+        ['entityId', 'entity_id'],
+        ['readAt', 'read_at'],
+        ['createdAt', 'created_at'],
+      ],
+    },
+  },
+  {
+    key: 'peerChallenges',
+    pk: ['id'],
+    raw: {
+      table: 'peer_challenges',
+      columns: [
+        ['id', 'id'],
+        ['creatorId', 'creator_id'],
+        ['kind', 'kind'],
+        ['title', 'title'],
+        ['metric', 'metric'],
+        ['target', 'target'],
+        ['startsAt', 'starts_at'],
+        ['endsAt', 'ends_at'],
+        ['createdAt', 'created_at'],
+        ['updatedAt', 'updated_at'],
+      ],
+    },
+  },
+  {
+    key: 'peerChallengeParticipants',
+    pk: ['id'],
+    raw: {
+      table: 'peer_challenge_participants',
+      columns: [
+        ['id', 'id'],
+        ['challengeId', 'challenge_id'],
+        ['userId', 'user_id'],
+        ['joinedAt', 'joined_at'],
+      ],
+    },
+  },
+  // Rich profiles + activity social (0022, raw SQL)
+  {
+    key: 'userProfiles',
+    pk: ['userId'],
+    raw: {
+      table: 'user_profiles',
+      columns: [
+        ['userId', 'user_id'],
+        ['bio', 'bio'],
+        ['avatarEmoji', 'avatar_emoji'],
+        ['avatarColor', 'avatar_color'],
+        ['banner', 'banner'],
+        ['targetCollege', 'target_college'],
+        ['examDate', 'exam_date'],
+        ['city', 'city'],
+        ['classYear', 'class_year'],
+        ['updatedAt', 'updated_at'],
+      ],
+    },
+  },
+  {
+    key: 'activityReactions',
+    pk: ['id'],
+    raw: {
+      table: 'activity_reactions',
+      columns: [
+        ['id', 'id'],
+        ['actorId', 'actor_id'],
+        ['targetUserId', 'target_user_id'],
+        ['activityKey', 'activity_key'],
+        ['kind', 'kind'],
+        ['createdAt', 'created_at'],
+      ],
+    },
+  },
+  {
+    key: 'activityComments',
+    pk: ['id'],
+    raw: {
+      table: 'activity_comments',
+      columns: [
+        ['id', 'id'],
+        ['actorId', 'actor_id'],
+        ['targetUserId', 'target_user_id'],
+        ['activityKey', 'activity_key'],
+        ['body', 'body'],
+        ['createdAt', 'created_at'],
+      ],
+    },
+  },
 ]
 
 export interface BackupManifest {
@@ -279,8 +436,105 @@ function delegate(client: unknown, name: string): Delegate {
   return (client as Record<string, Delegate>)[name]
 }
 
+type RawClient = {
+  $queryRawUnsafe(sql: string, ...params: unknown[]): Promise<unknown>
+  $executeRawUnsafe(sql: string, ...params: unknown[]): Promise<number>
+}
+function rawClient(client: unknown): RawClient {
+  return client as RawClient
+}
+
+/** DB column for a payload field in a raw spec. */
+function rawColumn(spec: TableSpec, field: string): string {
+  const col = spec.raw!.columns.find(([f]) => f === field)?.[1]
+  if (!col) throw new Error(`backup: no column mapping for ${spec.key}.${field}`)
+  return col
+}
+
+async function rawExportTable(client: unknown, spec: TableSpec): Promise<Row[]> {
+  const raw = spec.raw!
+  const cols = raw.columns.map(([field, column]) => `${column} as "${field}"`).join(', ')
+  const orderBy = spec.pk.map((f) => `${rawColumn(spec, f)} asc`).join(', ')
+  const rows: Row[] = []
+  for (let skip = 0; ; skip += PAGE) {
+    const page = (await rawClient(client).$queryRawUnsafe(
+      `select ${cols} from ${raw.table} order by ${orderBy} limit $1 offset $2`,
+      PAGE,
+      skip
+    )) as Row[]
+    rows.push(...page)
+    if (page.length < PAGE) break
+  }
+  return rows
+}
+
+/**
+ * Placeholder for one restore value. Dates (revived by reviveRow) go as ISO
+ * strings with an explicit cast, matching lib/peerGroup.ts raw writes;
+ * undefined becomes DEFAULT so DB defaults apply, as a delegate
+ * createMany would do for an omitted field.
+ */
+function rawValueExpr(value: unknown, params: unknown[]): string {
+  if (value === undefined) return 'default'
+  if (value instanceof Date) {
+    params.push(value.toISOString())
+    return `$${params.length}::timestamptz`
+  }
+  params.push(value)
+  return `$${params.length}`
+}
+
+/** Merge restore for a raw table: insert missing, skip any conflict. */
+async function rawMergeInsert(client: unknown, spec: TableSpec, rows: Row[]): Promise<number> {
+  const raw = spec.raw!
+  const cols = raw.columns.map(([, column]) => column).join(', ')
+  let inserted = 0
+  for (let i = 0; i < rows.length; i += 100) {
+    const params: unknown[] = []
+    const tuples = rows
+      .slice(i, i + 100)
+      .map(
+        (row) =>
+          `(${raw.columns.map(([field]) => rawValueExpr(row[field], params)).join(', ')})`
+      )
+      .join(', ')
+    // ON CONFLICT DO NOTHING == createMany skipDuplicates: covers the PK
+    // and the secondary uniques (friend-request pair, friendship pair,
+    // challenge participant pair).
+    inserted += await rawClient(client).$executeRawUnsafe(
+      `insert into ${raw.table} (${cols}) values ${tuples} on conflict do nothing`,
+      ...params
+    )
+  }
+  return inserted
+}
+
+/** Overwrite restore for one raw-table row: upsert by PK. */
+async function rawUpsertRow(client: unknown, spec: TableSpec, row: Row): Promise<void> {
+  const raw = spec.raw!
+  // Only fields present in the backup row are written; updatedAt is dropped
+  // from the update set, matching the delegate overwrite path.
+  const present = raw.columns.filter(([field]) => row[field] !== undefined)
+  const params: unknown[] = []
+  const values = present.map(([field]) => rawValueExpr(row[field], params)).join(', ')
+  const cols = present.map(([, column]) => column).join(', ')
+  const pkCols = spec.pk.map((f) => rawColumn(spec, f)).join(', ')
+  const updateCols = present
+    .filter(([field]) => !spec.pk.includes(field) && field !== 'updatedAt')
+    .map(([, column]) => `${column} = excluded.${column}`)
+  const conflict =
+    updateCols.length > 0
+      ? `on conflict (${pkCols}) do update set ${updateCols.join(', ')}`
+      : `on conflict (${pkCols}) do nothing`
+  await rawClient(client).$executeRawUnsafe(
+    `insert into ${raw.table} (${cols}) values (${values}) ${conflict}`,
+    ...params
+  )
+}
+
 async function exportTable(client: unknown, spec: TableSpec): Promise<Row[]> {
-  const d = delegate(client, spec.delegate)
+  if (spec.raw) return rawExportTable(client, spec)
+  const d = delegate(client, spec.delegate!)
   const rows: Row[] = []
   for (let skip = 0; ; skip += PAGE) {
     const page = await d.findMany({
@@ -449,7 +703,7 @@ const DATE_FIELDS = new Set([
   'createdAt', 'updatedAt', 'lastSeenAt', 'startedAt', 'endsAt', 'submittedAt',
   'lastMistakeAt', 'correctedAt', 'dueAt', 'lastReviewedAt', 'reviewedAt',
   'lastUsedAt', 'resolvedAt', 'joinedAt', 'lastReadAt', 'readAt', 'deletedAt',
-  'windowStart', 'windowEnd',
+  'windowStart', 'windowEnd', 'startsAt', 'respondedAt',
 ])
 function reviveRow(row: Row): Row {
   const out: Row = {}
@@ -461,7 +715,30 @@ function reviveRow(row: Row): Row {
 }
 
 async function existingPkCount(client: unknown, spec: TableSpec, rows: Row[]): Promise<number> {
-  const d = delegate(client, spec.delegate)
+  if (spec.raw) {
+    if (spec.pk.length === 1) {
+      const field = spec.pk[0]
+      const column = rawColumn(spec, field)
+      let found = 0
+      for (let i = 0; i < rows.length; i += PAGE) {
+        const ids = rows.slice(i, i + PAGE).map((r) => r[field])
+        const placeholders = ids.map((_, j) => `$${j + 1}`).join(',')
+        const res = (await rawClient(client).$queryRawUnsafe(
+          `select count(*)::int as n from ${spec.raw.table} where ${column} in (${placeholders})`,
+          ...ids
+        )) as { n: number }[]
+        found += res[0]?.n ?? 0
+      }
+      return found
+    }
+    const cols = spec.pk.map((f) => `${rawColumn(spec, f)} as "${f}"`).join(', ')
+    const existing = (await rawClient(client).$queryRawUnsafe(
+      `select ${cols} from ${spec.raw.table}`
+    )) as Row[]
+    const set = new Set(existing.map((r) => spec.pk.map((f) => String(r[f])).join('\u0000')))
+    return rows.filter((r) => set.has(spec.pk.map((f) => String(r[f])).join('\u0000'))).length
+  }
+  const d = delegate(client, spec.delegate!)
   if (spec.pk.length === 1) {
     const field = spec.pk[0]
     let found = 0
@@ -534,15 +811,27 @@ export async function restoreBackup(
     report.tables[spec.key] = entry
     if (opts.dryRun || rows.length === 0) continue
 
-    const d = delegate(client, spec.delegate)
     if (opts.mode === 'merge') {
+      if (spec.raw) {
+        entry.inserted = await rawMergeInsert(client, spec, rows)
+        continue
+      }
+      const d = delegate(client, spec.delegate!)
       let inserted = 0
       for (let i = 0; i < rows.length; i += 500) {
         const res = await d.createMany({ data: rows.slice(i, i + 500), skipDuplicates: true })
         inserted += res.count
       }
       entry.inserted = inserted
+    } else if (spec.raw) {
+      let upserted = 0
+      for (const row of rows) {
+        await rawUpsertRow(client, spec, row)
+        upserted++
+      }
+      entry.upserted = upserted
     } else {
+      const d = delegate(client, spec.delegate!)
       let upserted = 0
       for (const row of rows) {
         const where = spec.compound
