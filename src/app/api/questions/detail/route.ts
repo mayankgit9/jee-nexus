@@ -1,6 +1,6 @@
 import { NextRequest } from 'next/server'
 import { dbClient } from '@/lib/db'
-import { getSessionUser, jsonError, HttpError } from '@/lib/auth'
+import { getSessionUser, jsonError, HttpError, rateLimit, clientIp } from '@/lib/auth'
 import { publicQuestionSelect, toPublicQuestion } from '@/lib/questions'
 
 /** Question detail by publicId or internal id (no answers leaked — the
@@ -15,6 +15,7 @@ export async function GET(req: NextRequest) {
     }
 
     const user = await getSessionUser()
+    await rateLimit(`qdetail:${user?.id ?? clientIp(req)}`, 120, 60_000)
     const question = await dbClient().question.findUnique({
       where: publicId ? { publicId } : { id: id! },
       select: publicQuestionSelect(user?.id),

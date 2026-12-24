@@ -91,7 +91,9 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
     [pyqYears.data]
   )
   const [subject, setSubject] = useState<string>(() => {
-    if (initialSubject && (initialSubject === 'all' || (taxonomy ?? []).some((s) => s.key === initialSubject))) {
+    // validate against the known subject keys, not taxonomy: on a deep link
+    // taxonomy is still loading at mount and the prefill was silently lost
+    if (initialSubject && ['all', 'physics', 'chemistry', 'mathematics'].includes(initialSubject)) {
       return initialSubject
     }
     // chapter keys carry the subject prefix ("physics:gravitation") — when the
@@ -100,7 +102,7 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
     if (initialChapters?.length) {
       const prefixes = [...new Set(initialChapters.map((k) => k.split(':')[0]))]
       const key = prefixes.length === 1 ? prefixes[0] : undefined
-      if (key && (taxonomy ?? []).some((s) => s.key === key)) return key
+      if (key && ['physics', 'chemistry', 'mathematics'].includes(key)) return key
     }
     return 'all'
   })

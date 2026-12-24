@@ -345,7 +345,11 @@ export async function generateExam(input: GenerateExamInput): Promise<{ examId: 
         ...(input.extraConfig ?? {}),
       } as unknown as Prisma.InputJsonValue,
       createdById: input.userId ?? null,
-      isPublished: true,
+      // Publish only AFTER the question rows land (below). Creating it
+      // published meant a mid-generation failure (empty pool, createMany
+      // error, Worker CPU kill) left an orphan 0-question exam visible to
+      // every guest in /api/exam/list — observed live 2026-12-25.
+      isPublished: false,
     },
   })
 
@@ -428,16 +432,16 @@ export async function generateExam(input: GenerateExamInput): Promise<{ examId: 
     }
   }
 
-  // Single multi-row INSERT: per-row create() calls blew past the Workers
-  // subrequest cap (50/invocation) for full-length 75-question exams —
-  // "Too many subrequests by single Worker invocation".
-  await db.examQuestion.createMany({ data: rows })
-
   const total = rows.length
   if (total === 0) {
     await db.exam.delete({ where: { id: examId } })
     throw new Error('No questions available for this exam configuration')
   }
+  // Single multi-row INSERT: per-row create() calls blew past the Workers
+  // subrequest cap (50/invocation) for full-length 75-question exams —
+  // "Too many subrequests by single Worker invocation".
+  await db.examQuestion.createMany({ data: rows })
+  await db.exam.update({ where: { id: examId }, data: { isPublished: true } })
   return { examId, warnings }
 }
 

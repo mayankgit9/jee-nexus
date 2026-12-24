@@ -6,8 +6,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
-  BarChart3, BookMarked, CalendarCheck, ClipboardList, CornerDownLeft, Dice5, Library, MessageSquare,
-  Moon, Search, ShieldCheck, Sun, Trophy, User, Home, Compass, Flame, Layers, CalendarClock,
+  BarChart3, BookMarked, CalendarCheck, Camera, ClipboardList, CornerDownLeft, Dice5, Info, Library, MessageSquare,
+  Moon, NotebookPen, RefreshCw, Search, ShieldCheck, Sigma, Sun, Trophy, User, Users, UsersRound, Home, Compass, Flame, Layers, CalendarClock,
 } from 'lucide-react'
 import type { SessionUser, SubjectKey } from '@/lib/types'
 import { navigate } from '@/lib/client'
@@ -76,6 +76,14 @@ function PaletteInner({
       { id: 'pyq', label: 'PYQ Library', group: 'Navigate', icon: Library, run: go('/pyq'), keywords: 'previous year papers' },
       { id: 'mock', label: 'Mock Tests (CBT)', group: 'Navigate', icon: ClipboardList, run: go('/mock'), keywords: 'exam nta simulation' },
       { id: 'community', label: 'Community — chats & groups', group: 'Navigate', icon: MessageSquare, run: go('/community'), keywords: 'dm message group chat' },
+      { id: 'peer-group', label: 'Peer Group — study circle', group: 'Navigate', icon: UsersRound, run: go('/peer-group'), keywords: 'friends circle duels group goals compare streak' },
+      { id: 'peer-rooms', label: 'Peer Mock Rooms', group: 'Navigate', icon: Users, run: go('/peer-rooms'), keywords: 'room code race friends live mock together' },
+      { id: 'doubt-solver', label: 'Photo Doubt Solver', group: 'Navigate', icon: Camera, run: go('/doubt-solver'), keywords: 'photo doubt gemini solve image question' },
+      { id: 'revision', label: "Today's Revision", group: 'Navigate', icon: RefreshCw, run: go('/revision'), keywords: 'revise spaced repetition due' },
+      { id: 'notebook', label: 'Mistake Notebook', group: 'Navigate', icon: NotebookPen, run: go('/notebook'), keywords: 'mistakes errors wrong notebook' },
+      { id: 'formulas', label: 'Formula Cards', group: 'Navigate', icon: Sigma, run: go('/formulas'), keywords: 'formula cards revision sheet' },
+      { id: 'study', label: 'Study Planner', group: 'Navigate', icon: CalendarCheck, run: go('/study'), keywords: 'study plan schedule target' },
+      { id: 'about', label: 'About JEE Nexus', group: 'Navigate', icon: Info, run: go('/about'), keywords: 'about owner mayank telegram app download apk' },
       { id: 'leaderboard', label: 'Leaderboard', group: 'Navigate', icon: Trophy, run: go('/leaderboard'), keywords: 'rank ranking top students compete streak' },
       { id: 'planner', label: 'Revision Planner — weak chapters', group: 'Navigate', icon: Compass, run: go('/planner?tab=weak'), keywords: 'weak chapters spaced repetition revision planner srs' },
       { id: 'weightage', label: 'Chapter weightage heatmap', group: 'Navigate', icon: Flame, run: go('/planner?tab=weightage'), keywords: 'weightage heatmap pyq marks chapter importance' },
@@ -90,11 +98,11 @@ function PaletteInner({
     }
     const subjects: Action[] = (taxonomy ?? []).map((s) => ({
       id: `pyq-${s.key}`,
-      label: `PYQ · ${s.name}`,
+      label: `Practice · ${s.name}`,
       hint: s.questionCount > 0 ? `${s.questionCount.toLocaleString('en-IN')} questions` : undefined,
-      group: 'Jump into PYQ',
+      group: 'Jump into practice',
       icon: Library,
-      run: go(`/pyq/2025/${s.key}`),
+      run: go(`/practice?subject=${s.key}`),
       keywords: 'previous year subject',
     }))
     const prefs: Action[] = [

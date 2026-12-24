@@ -60,7 +60,9 @@ export async function computeRankedBoard(client: PrismaClient, window: BoardWind
               count(*) filter (where is_correct = true)::int as correct,
               coalesce(sum(time_spent_seconds), 0)::int as "timeSeconds"
          from attempts
-        where ($1::timestamptz is null or created_at >= $1::timestamptz)
+        where not ((selected_options is null or selected_options = 'null'::jsonb)
+                   and numerical_value is null)
+          and ($1::timestamptz is null or created_at >= $1::timestamptz)
           and ($2::timestamptz is null or created_at < $2::timestamptz)
         group by user_id`,
       sinceIso,

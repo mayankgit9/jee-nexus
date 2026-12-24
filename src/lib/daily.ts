@@ -48,23 +48,46 @@ export async function getDailyQuestionId(dateKey: string = istDateKey()): Promis
  * query total, then one indexed skip/take per day in parallel — the pick
  * for each day is identical to getDailyQuestionId(day).
  */
+// In-isolate memo of community picks. The pick is a pure function of
+// (dateKey, bank) and the bank is closed, so caching the resolved id is
+// exact — it only skips the count + OFFSET queries, which were two of the
+// sequential DB round trips making guest /api/daily take ~4s live
+// (2026-12-25). Plain strings only: no sockets/clients are cached, so the
+// cross-request reuse hazards in lib/db.ts do not apply. TTL bounds how
+// long a bank change could take to show up in the pick.
+const pickCache = new Map<string, { id: string | null; at: number }>()
+const PICK_CACHE_TTL_MS = 6 * 3600 * 1000
+const PICK_CACHE_MAX = 64
+
 export async function getDailyQuestionIds(dateKeys: string[]): Promise<(string | null)[]> {
-  const prisma = dbClient()
-  const total = await prisma.question.count({ where: ELIGIBLE_WHERE })
-  if (total === 0) return dateKeys.map(() => null)
-  return Promise.all(
-    dateKeys.map(async (dateKey) => {
-      const idx = fnv1a(`jee-nexus-daily:${dateKey}`) % total
-      const rows = await prisma.question.findMany({
-        where: ELIGIBLE_WHERE,
-        select: { id: true },
-        orderBy: { id: 'asc' },
-        skip: idx,
-        take: 1,
-      })
-      return rows[0]?.id ?? null
-    })
-  )
+  const now = Date.now()
+  const missing = dateKeys.filter((k) => {
+    const hit = pickCache.get(k)
+    return !hit || now - hit.at >= PICK_CACHE_TTL_MS
+  })
+  if (missing.length > 0) {
+    const prisma = dbClient()
+    const total = await prisma.question.count({ where: ELIGIBLE_WHERE })
+    const resolved =
+      total === 0
+        ? missing.map(() => null)
+        : await Promise.all(
+            missing.map(async (dateKey) => {
+              const idx = fnv1a(`jee-nexus-daily:${dateKey}`) % total
+              const rows = await prisma.question.findMany({
+                where: ELIGIBLE_WHERE,
+                select: { id: true },
+                orderBy: { id: 'asc' },
+                skip: idx,
+                take: 1,
+              })
+              return rows[0]?.id ?? null
+            })
+          )
+    if (pickCache.size >= PICK_CACHE_MAX) pickCache.clear()
+    missing.forEach((k, i) => pickCache.set(k, { id: resolved[i], at: now }))
+  }
+  return dateKeys.map((k) => pickCache.get(k)?.id ?? null)
 }
 
 /** Strict YYYY-MM-DD check (rejects 2026-02-30, 2026-1-1, junk) */

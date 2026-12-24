@@ -1,6 +1,6 @@
 import { NextRequest } from 'next/server'
 import { db } from '@/lib/db'
-import { requireUser, jsonError, HttpError } from '@/lib/auth'
+import { requireUser, jsonError, HttpError, rateLimit } from '@/lib/auth'
 import { autoGradeExpiredAttempts, resumePausedAttempt, isPausableExam } from '@/lib/examService'
 import { assessPaper, resolveOptionalNumerical, JEE_MAIN_2025_PATTERN, type ExtendedExamPatternConfig } from '@/lib/exam'
 
@@ -11,11 +11,20 @@ import { assessPaper, resolveOptionalNumerical, JEE_MAIN_2025_PATTERN, type Exte
 export async function POST(req: NextRequest) {
   try {
     const user = await requireUser()
+    await rateLimit(`exam-start:${user.id}`, 30, 60_000)
     const { examId } = await req.json()
     if (!examId) throw new HttpError(400, 'examId is required')
 
     const exam = await loadExam(String(examId))
     if (!exam || !exam.isPublished) throw new HttpError(404, 'Exam not found')
+    // Ownership: another student's generated test (or a guest sample) is
+    // not startable by id. Shared presets (createdById null) and PYQ
+    // papers (deterministic, shared) stay open.
+    const examCfg = (exam.config ?? {}) as { guest?: boolean }
+    if (examCfg.guest) throw new HttpError(404, 'Exam not found')
+    if (exam.kind !== 'pyq_year' && exam.createdById && exam.createdById !== user.id) {
+      throw new HttpError(404, 'Exam not found')
+    }
 
     // Bookmarks (runner's initial bookmark state) and expired-attempt
     // auto-grading (incl. a stale attempt on THIS exam, which previously
@@ -77,7 +86,7 @@ async function loadExam(id: string) {
   return db.exam.findUnique({
     where: { id },
     select: {
-      id: true, title: true, kind: true, year: true, config: true, isPublished: true,
+      id: true, title: true, kind: true, year: true, config: true, isPublished: true, createdById: true,
       pattern: { select: { name: true, config: true, durationMinutes: true } },
       examQuestions: {
         orderBy: { order: 'asc' },

@@ -488,6 +488,31 @@ const en = {
   "peer.loadingComments": "Loading comments…",
   "peer.commentCount": "{n} comments",
   "peer.commentPosted": "Comment posted",
+  // ---- about ----
+  'about.badge': 'About JEE Nexus',
+  'about.titleA': "Practice JEE Main the way you'll",
+  'about.titleB': 'actually write it',
+  'about.sub': 'A free JEE Main practice and CBT platform — every previous-year paper, custom tests, deep analysis and an AI doubt assistant. No premium locks.',
+  'about.owner': 'Owner · Made by',
+  'about.startMock': 'Start a mock test',
+  'about.browsePyq': 'Browse PYQ library',
+  'about.f1Title': '13,950 PYQs',
+  'about.f1Detail': 'Every JEE Main paper 2019–2026, all 164 shifts complete — 4,650 questions per subject with detailed solutions.',
+  'about.f2Title': 'Real mock tests',
+  'about.f2Detail': 'PYQ papers as full NTA-style CBT mocks, plus Create Your Own Test by subject, chapter, difficulty and years.',
+  'about.f3Title': 'Gemini AI assistant',
+  'about.f3Detail': 'Context-aware help that sees your current question — available everywhere except during a test. Bring your own key in Settings.',
+  'about.f4Title': 'Honest analysis',
+  'about.f4Detail': 'Per-mock percentile for that exact paper, chapter/topic breakdowns, time analysis and mistake tagging.',
+  'about.f5Title': 'Mistake notebook',
+  'about.f5Detail': 'Wrong answers flow into revision queues and reattempt sets automatically.',
+  'about.f6Title': 'Formula cards',
+  'about.f6Detail': 'Chapter-wise formula revision, bookmarks, daily goals, streaks and a leaderboard.',
+  'about.free': 'Free forever, no premium locks',
+  'about.mainOnly': 'JEE Main only, done properly',
+  'about.builtBy': 'Built by a JEE aspirant, for JEE aspirants',
+  'about.legal': 'JEE Nexus is not affiliated with NTA. Questions are previous-year JEE Main papers; solutions are original and marked AI-generated until expert-verified. Feedback or bugs? Message',
+  'about.onTelegram': '@Mayankaneki on Telegram',
 } as const
 
 export type I18nKey = keyof typeof en
@@ -961,6 +986,30 @@ const hinglish: Record<I18nKey, string> = {
   "peer.loadingComments": "Comments load ho rahe hain…",
   "peer.commentCount": "{n} comments",
   "peer.commentPosted": "Comment post ho gaya",
+  "about.badge": "JEE Nexus ke baare mein",
+  "about.titleA": "JEE Main ki practice bilkul waise karo jaise",
+  "about.titleB": "asli exam mein likhoge",
+  "about.sub": "Ek free JEE Main practice aur CBT platform — har previous-year paper, custom tests, deep analysis aur AI doubt assistant. Koi premium lock nahi.",
+  "about.owner": "Owner · Banaya hai",
+  "about.startMock": "Mock test start karo",
+  "about.browsePyq": "PYQ library dekho",
+  "about.f1Title": "13,950 PYQs",
+  "about.f1Detail": "2019–2026 ke saare JEE Main papers, saari 164 shifts complete — har subject ke 4,650 questions, detailed solutions ke saath.",
+  "about.f2Title": "Real mock tests",
+  "about.f2Detail": "PYQ papers full NTA-style CBT mocks ke roop mein, plus subject, chapter, difficulty aur years se Apna Test Banao.",
+  "about.f3Title": "Gemini AI assistant",
+  "about.f3Detail": "Context-aware help jo tumhara current question dekh sakta hai — test ke alawa har jagah available. Settings mein apni key lagao.",
+  "about.f4Title": "Honest analysis",
+  "about.f4Detail": "Har mock ka usi paper ke liye percentile, chapter/topic breakdown, time analysis aur mistake tagging.",
+  "about.f5Title": "Galti notebook",
+  "about.f5Detail": "Galat answers apne aap revision queues aur reattempt sets mein chale jate hain.",
+  "about.f6Title": "Formula cards",
+  "about.f6Detail": "Chapter-wise formula revision, bookmarks, daily goals, streaks aur leaderboard.",
+  "about.free": "Hamesha free, koi premium lock nahi",
+  "about.mainOnly": "Sirf JEE Main, properly kiya gaya",
+  "about.builtBy": "Ek JEE aspirant ne banaya, JEE aspirants ke liye",
+  "about.legal": "JEE Nexus NTA se affiliated nahi hai. Questions previous-year JEE Main papers hain; solutions original hain aur expert-verify hone tak AI-generated marked hain. Feedback ya bugs? Message karo",
+  "about.onTelegram": "Telegram par @Mayankaneki",
 }
 
 const DICTS: Record<Lang, Record<I18nKey, string>> = { en, hinglish }
@@ -995,11 +1044,17 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>('en')
 
   useEffect(() => {
-    try {
-      const v = window.localStorage.getItem(STORAGE_KEY)
-      if (v === 'hi' || v === 'hinglish') { setLangState('hinglish'); try { window.localStorage.setItem(STORAGE_KEY, 'hinglish') } catch { /* noop */ } }
-      else if (v === 'en') setLangState('en')
-    } catch { /* private mode — session-only language */ }
+    // defer to a microtask so hydration paint matches SSR (client.ts pattern)
+    let alive = true
+    Promise.resolve().then(() => {
+      if (!alive) return
+      try {
+        const v = window.localStorage.getItem(STORAGE_KEY)
+        if (v === 'hi' || v === 'hinglish') { setLangState('hinglish'); try { window.localStorage.setItem(STORAGE_KEY, 'hinglish') } catch { /* noop */ } }
+        else if (v === 'en') setLangState('en')
+      } catch { /* private mode — session-only language */ }
+    })
+    return () => { alive = false }
   }, [])
 
   useEffect(() => {

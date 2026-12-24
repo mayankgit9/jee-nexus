@@ -95,7 +95,7 @@ const BANNERS: Record<string, string> = {
   ocean: 'bg-gradient-to-br from-[#041e33] via-[#075985] to-[#0e7490]',
   forest: 'bg-gradient-to-br from-[#0a1f14] via-[#14532d] to-[#3f6212]',
   nebula: 'bg-gradient-to-br from-[#170b33] via-[#4c1d95] to-[#9d174d]',
-  dawn: 'bg-gradient-to-br from-[#1e1b4b] via-[#9a3412] to-[#f59e0b]',
+  dawn: 'bg-gradient-to-br from-[#1e1b4b] via-[#9a3412] to-[#b45309]', // end darkened: white name/edit text sits over it
   mono: 'bg-gradient-to-br from-[#09090b] via-[#27272a] to-[#3f3f46]',
 }
 const BANNER_NAMES = Object.keys(BANNERS)
@@ -419,7 +419,7 @@ export function RichProfile({ user }: { user: SessionUser }) {
                   rows={2}
                   onChange={(e) => setDraft({ ...draft, bio: e.target.value })}
                   placeholder={t('profile.bioPlaceholder')}
-                  className="w-full min-w-0 resize-none rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="w-full min-w-0 resize-none rounded-xl border border-border bg-background px-3.5 py-2.5 text-base outline-none sm:text-sm focus-visible:ring-2 focus-visible:ring-ring"
                 />
               </div>
 
@@ -540,7 +540,7 @@ export function RichProfile({ user }: { user: SessionUser }) {
                     id="rp-class"
                     value={draft.classYear}
                     onChange={(e) => setDraft({ ...draft, classYear: e.target.value })}
-                    className="h-11 w-full min-w-0 rounded-xl border border-border bg-background px-3.5 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    className="h-11 w-full min-w-0 rounded-xl border border-border bg-background px-3.5 text-base outline-none sm:text-sm focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     <option value="">{t('profile.classYearNone')}</option>
                     {[2026, 2027, 2028, 2029, 2030].map((y) => (

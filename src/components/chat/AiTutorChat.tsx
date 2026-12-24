@@ -18,6 +18,7 @@ import {
 } from '@/components/ui/select'
 import { useToast } from '@/hooks/use-toast'
 import { cn } from '@/lib/utils'
+import { getAiContext } from '@/lib/aiContext'
 
 const HISTORY_KEY = 'jee_ai_tutor_history_v1'
 const MAX_HISTORY = 60
@@ -74,7 +75,7 @@ async function fetchTutorReply(
   const res = await fetch('/api/ai-chat', {
     method: 'POST',
     headers,
-    body: JSON.stringify({ messages: history.slice(-20).map((t) => ({ role: t.role, content: t.content })) }),
+    body: JSON.stringify({ messages: history.slice(-20).map((t) => ({ role: t.role, content: t.content })), context: { inTest: getAiContext().inTest } }),
   })
   const contentType = res.headers.get('content-type') ?? ''
   if (!res.ok) {

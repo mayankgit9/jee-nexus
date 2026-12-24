@@ -9,8 +9,8 @@ const RESERVED = new Set(['admin', 'administrator', 'lobby', 'general', 'support
 
 /**
  * POST /api/auth/signup — username + password + OPTIONAL email.
- * Email is captured purely for self-recovery (forgot username / forgot
- * password); the account works fully without it.
+ * Email is captured for account recovery via the admin (no on-screen
+ * reset tokens — see /api/auth/recover); the account works without it.
  */
 export async function POST(req: NextRequest) {
   try {
@@ -22,13 +22,14 @@ export async function POST(req: NextRequest) {
     const password = String(body.password ?? '')
     const rawEmail = String(body.email ?? '').trim().toLowerCase()
     const email = rawEmail.length > 0 ? rawEmail : null
-    const name = String(body.name ?? '').trim() || username
+    const name = String(body.name ?? '').trim().slice(0, 60) || username
 
     if (!USERNAME_RE.test(username)) {
       throw new HttpError(400, 'Username must be 3-20 characters: a-z, 0-9, dot, dash or underscore')
     }
     if (RESERVED.has(username)) throw new HttpError(400, 'That username is reserved — pick another')
-    if (password.length < 8) throw new HttpError(400, 'Password must be at least 8 characters')
+    if (password.length < 8 || password.length > 256) throw new HttpError(400, 'Password must be 8-256 characters')
+    if (email && email.length > 254) throw new HttpError(400, 'Enter a valid email address (or leave it empty)')
     if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new HttpError(400, 'Enter a valid email address (or leave it empty)')
 
     const existing = await db.user.findUnique({ where: { username } })
@@ -38,10 +39,14 @@ export async function POST(req: NextRequest) {
       if (byEmail) throw new HttpError(409, 'An account with this email already exists')
     }
 
-    // First registered user OR whitelisted email becomes admin
-    const isFirst = (await db.user.count()) === 0
+    // Admin ONLY via whitelisted email. First-user-becomes-admin was
+    // removed (2026-12-25 audit): after any DB wipe/reset the first
+    // stranger to sign up silently became admin. A fresh deployment can
+    // opt in explicitly with BOOTSTRAP_FIRST_ADMIN=1 for the first signup.
     const adminEmails = (process.env.ADMIN_EMAILS ?? '').split(',').map((e) => e.trim().toLowerCase()).filter(Boolean)
-    const role = isFirst || (email !== null && adminEmails.includes(email)) ? 'admin' : 'student'
+    const bootstrapFirst =
+      process.env.BOOTSTRAP_FIRST_ADMIN === '1' && (await db.user.count()) === 0
+    const role = bootstrapFirst || (email !== null && adminEmails.includes(email)) ? 'admin' : 'student'
 
     const user = await db.user.create({
       data: { username, email, passwordHash: hashPassword(password), name, role },

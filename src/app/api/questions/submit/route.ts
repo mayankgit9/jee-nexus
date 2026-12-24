@@ -5,6 +5,7 @@ import { toPublicSolution } from '@/lib/questions'
 import { dualAnswerTag } from '@/lib/exam'
 import { autoScheduleOnMistake, recordReview } from '@/lib/revision'
 import { Prisma } from '@prisma/client'
+import { assertNotInTest } from '@/lib/inTest'
 
 function isCorrectMcqSingle(selected: number[], correct: number[]): boolean {
   return selected.length === 1 && correct.length === 1 && selected[0] === correct[0]
@@ -81,12 +82,16 @@ export async function POST(req: NextRequest) {
     const clientKey = typeof body.clientKey === 'string' && body.clientKey.length >= 8 ? body.clientKey.slice(0, 64) : null
 
     const user = await getSessionUser()
+    // Anti-cheat: no practice grading / solution reveal during a live
+    // test (exam payloads carry question ids — this was a direct answer
+    // oracle mid-mock). Guests have no attempt rows; client flag guards.
+    if (user) await assertNotInTest()
 
     // OFFLINE SYNC IDEMPOTENCY: a client key already present means this exact
     // submission was synced before — return the graded result WITHOUT writing
     // a duplicate attempt (never lose nor double-record an offline attempt).
     if (user && clientKey) {
-      const existing = await prisma.attempt.findFirst({ where: { clientKey }, select: { id: true, isCorrect: true } })
+      const existing = await prisma.attempt.findFirst({ where: { clientKey, userId: user.id, questionId }, select: { id: true, isCorrect: true } })
       if (existing) {
         const question = await prisma.question.findUnique({
           where: { id: questionId },

@@ -16,7 +16,11 @@ export function parseHash(hash: string): Route {
   const view = parts[0] || 'home'
   const params: Record<string, string> = {}
   parts.slice(1).forEach((p, i) => {
-    params[['year', 'subject', 'chapter'][i] ?? `p${i}`] = decodeURIComponent(p)
+    try {
+      params[['year', 'subject', 'chapter'][i] ?? `p${i}`] = decodeURIComponent(p)
+    } catch {
+      params[['year', 'subject', 'chapter'][i] ?? `p${i}`] = p // malformed % escape in a pasted link
+    }
   })
   if (query) {
     new URLSearchParams(query).forEach((v, k) => (params[k] = v))

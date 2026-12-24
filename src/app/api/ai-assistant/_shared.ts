@@ -17,10 +17,8 @@
 // of "not while giving a test".
 
 import { NextRequest } from 'next/server'
-import { getSessionUser, HttpError } from '@/lib/auth'
-import { db } from '@/lib/db'
-import { listPauseStates } from '@/lib/examService'
-import { userHasLivePeerSeat } from '@/lib/peerRooms'
+import { HttpError } from '@/lib/auth'
+export { assertNotInTest } from '@/lib/inTest'
 
 export const DEFAULT_MODEL = 'gemini-2.0-flash'
 const MODEL_RE = /^gemini-[a-z0-9][a-z0-9.\-]*$/i
@@ -141,48 +139,6 @@ export function resolveModel(req: NextRequest): string {
   }
   const envModel = (process.env.GEMINI_MODEL ?? '').trim()
   return envModel && MODEL_RE.test(envModel) ? envModel : DEFAULT_MODEL
-}
-
-const IN_TEST_MESSAGE =
-  'The AI assistant is disabled while you are giving a test. Submit or pause the test to use it again.'
-
-/** Throws 403 if the student is inside a test interface. `clientInTest`
- *  is the flag the assistant sends from its own test detection; the
- *  server additionally checks for a live attempt for signed-in users.
- *  DB failures fail OPEN (client flag still applies): a database outage
- *  must not take the assistant down for everyone, and the attempt check
- *  is the second layer, not the only one. */
-export async function assertNotInTest(clientInTest: boolean): Promise<void> {
-  if (clientInTest) throw new HttpError(403, IN_TEST_MESSAGE)
-  let userId: string | null = null
-  try {
-    userId = (await getSessionUser())?.id ?? null
-  } catch {
-    return // session lookup unavailable — client flag already checked
-  }
-  if (!userId) return // guest: no attempt rows; client flag is the guard
-  try {
-    const active = await db.examAttempt.findMany({
-      where: { userId, status: 'in_progress', endsAt: { gt: new Date() } },
-      select: { id: true },
-      take: 10,
-    })
-    if (active.length > 0) {
-      const pausedIds = new Set((await listPauseStates(userId)).map((p) => p.attemptId))
-      if (active.some((a) => !pausedIds.has(a.id))) {
-        throw new HttpError(403, IN_TEST_MESSAGE)
-      }
-    }
-    // Live peer mock room seat (unsubmitted) is also "giving a test".
-    // Guest seats have no user id — the client in-test flag covers them,
-    // same as the guest sample mock.
-    if (await userHasLivePeerSeat(userId)) {
-      throw new HttpError(403, IN_TEST_MESSAGE)
-    }
-  } catch (err) {
-    if (err instanceof HttpError) throw err
-    console.error(`[ai-assistant] active-attempt check degraded: ${String((err as Error)?.message ?? err).slice(0, 200)}`)
-  }
 }
 
 const OPTION_LABELS = ['A', 'B', 'C', 'D', 'E', 'F']

@@ -169,7 +169,6 @@ function AppShell() {
       window.removeEventListener('stats-event', onEv)
       if (t) clearTimeout(t)
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- statsApi.reload is stable
   }, [])
 
   useEffect(() => {
@@ -837,12 +836,13 @@ function AppShell() {
                 <tab.icon className={cn('h-5 w-5 transition-all duration-200', tabActive(tab.view) ? 'scale-110 text-primary' : 'motion-safe:group-hover:scale-105')} />
                 {tab.view === 'community' && unreadBadge('absolute -right-2.5 -top-1.5')}
               </span>
-              <span className="relative">{t(tab.labelKey)}</span>
+              <span className="relative max-w-full truncate px-0.5">{t(tab.labelKey)}</span>
             </motion.button>
           ))}
           <motion.button
             type="button"
-            onClick={() => setMobileNav(true)}
+            onClick={() => setMobileNav((v) => !v)}
+            aria-expanded={mobileNav}
             whileTap={{ scale: 0.92 }}
             className="flex min-h-11 flex-col items-center justify-center gap-1 rounded-[1.15rem] text-[10px] font-medium text-muted-foreground outline-none transition-colors duration-200 hover:bg-foreground/[0.04] hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
           >

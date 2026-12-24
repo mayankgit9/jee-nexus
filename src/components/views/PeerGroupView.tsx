@@ -230,7 +230,7 @@ function metricLabelKey(metric?: string): I18nKey {
 }
 
 const cardCls = 'rounded-[1.5rem] border border-border/70 bg-card p-5 text-card-foreground shadow-[var(--shadow-card)] sm:p-6'
-const inputCls = 'w-full min-w-0 rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring'
+const inputCls = 'w-full min-w-0 rounded-xl border border-border bg-background px-3.5 py-2.5 text-base outline-none sm:text-sm focus-visible:ring-2 focus-visible:ring-ring'
 const labelCls = 'block text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground'
 
 function Avatar({ person, size = 'md' }: { person?: PersonLike | null; size?: 'md' | 'sm' }) {
@@ -491,7 +491,7 @@ export function PeerGroupView({ user, onRequireAuth }: { user: SessionUser | nul
           </ul>
           <Button
             onClick={onRequireAuth}
-            className="mt-7 h-11 rounded-full bg-gradient-to-r from-indigo-600 to-cyan-600 px-7 font-semibold text-white shadow-lg shadow-indigo-500/25"
+            className="mt-7 h-11 rounded-full bg-gradient-to-r from-indigo-700 to-cyan-700 px-7 font-semibold text-white shadow-lg shadow-indigo-500/25"
           >
             {t('peer.signIn')}
           </Button>

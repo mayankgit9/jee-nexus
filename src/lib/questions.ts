@@ -133,7 +133,11 @@ export function toPublicQuestion(q: PublicQuestionInput): PublicQuestion {
     sourceShift: q.sourceShift ?? undefined,
     sourceQuestionNumber: q.sourceQuestionNumber ?? undefined,
     verificationStatus: q.verificationStatus as PublicQuestion['verificationStatus'],
-    tags: asStringArray(q.tags),
+    // dual-answer tags encode the accepted answer(s) for grading — they
+    // must never ship pre-submit (2026-12-25 audit answer leak).
+    tags: asStringArray(q.tags).filter(
+      (t) => !t.startsWith('dual-answer:') && !t.startsWith('dual-answer-options:')
+    ),
     images: [...q.images]
       .filter((i) => i.kind === 'question')
       .sort((a, b) => a.order - b.order)

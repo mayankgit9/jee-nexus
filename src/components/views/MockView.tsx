@@ -453,7 +453,7 @@ function GuestRunner({ data, onExit, onRequireAuth }: {
                 </div>
                 <div className="text-sm leading-relaxed"><MathText text={q.question.text} /></div>
                 {q.question.images.map((img, j) => (
-                  <img key={j} src={img.url} alt={img.altText} className="mt-2 max-h-64 rounded-2xl border border-border/70 bg-background/30" />
+                  <img key={j} src={img.url} alt={img.altText} className="mt-2 max-h-64 w-auto max-w-full rounded-2xl border border-border/70 bg-background/30" />
                 ))}
                 {q.question.type === 'numerical' ? (
                   <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -783,7 +783,7 @@ function PresetSection({ loggedIn, onStart, onRequireAuth, onGenerated }: {
             aria-label="DPP chapter"
             value={activeChapter}
             onChange={(e) => setDppChapter(e.target.value)}
-            className="mt-3 h-11 w-full min-w-0 rounded-2xl border border-input bg-background/60 px-3 text-sm shadow-inner focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70"
+            className="mt-3 h-11 w-full min-w-0 rounded-2xl border border-input bg-background/60 px-3 text-base shadow-inner sm:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70"
           >
             {chapters.map((c) => (
               <option key={c.key} value={c.key}>{c.name} ({c.questionCount} PYQs)</option>

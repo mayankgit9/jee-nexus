@@ -1,6 +1,6 @@
 import { NextRequest } from 'next/server'
 import { dbClient } from '@/lib/db'
-import { getSessionUser, jsonError } from '@/lib/auth'
+import { getSessionUser, jsonError, rateLimit, clientIp } from '@/lib/auth'
 import { publicQuestionSelect, toPublicQuestion } from '@/lib/questions'
 import { Prisma } from '@prisma/client'
 import type { Difficulty, QuestionType } from '@prisma/client'
@@ -42,6 +42,7 @@ export async function GET(req: NextRequest) {
     const sp = req.nextUrl.searchParams
     const yearParam = sp.get('year')
     const user = await getSessionUser()
+    await rateLimit(`pyq:${user?.id ?? clientIp(req)}`, 120, 60_000)
     // one client/connection for the whole request (fresh-client-per-access
     // Proxy semantics would pay ~300ms TCP+auth per query through Hyperdrive)
     const prisma = dbClient()

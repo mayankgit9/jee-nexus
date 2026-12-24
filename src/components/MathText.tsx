@@ -711,7 +711,7 @@ function normalizeMath(input: string, ctx?: MathContext): string {
     // a double-superscript parse error in KaTeX. Give it an empty base and
     // turn the o into a proper degree circle: `10^{-6} ^{o}C^{-1}` renders
     // as 10⁻⁶ °C⁻¹.
-    .replace(/\^\{?o\}?(?=\s*[CK][^a-zA-Z]|$)/g, '{}^{\\circ}')
+    .replace(/\^\{?o\}?(?=\s*[CK](?![a-zA-Z])|$)/g, '{}^{\\circ}')
     .replace(/∞/g, ' \\infty ')
     .replace(/α/g, '\\alpha ')
     .replace(/β/g, '\\beta ')
@@ -1285,6 +1285,9 @@ export function parseSegments(rawInput: string): Segment[] {
           // matrix placeholder instead of a misleading answer blank.
           segments.push({ kind: 'inline', value: String.raw`\left|\,\cdots\,\right|` })
         }
+      } else if (/^\s*\d+(?:\.\d+)?\s+(?:and|or)\s*$/.test(inner)) {
+        // "$5 and $10" is currency in prose, not math — keep both dollars literal
+        segments.push({ kind: 'text', value: `$${inner}$` })
       } else if (/_{3,}/.test(inner)) {
         segments.push({ kind: 'text', value: inner })
       } else if (inner.replace(/[{}\s]/g, '') === '') {
@@ -1335,7 +1338,7 @@ export function parseSegments(rawInput: string): Segment[] {
   // Prose exponents/subscripts (x^2, 10^-2, v_0 outside $...$) typeset
   // instead of rendering flat with a literal caret. Snake_case words
   // (file_name) are excluded: subscript must be digits or braced.
-  const proseScript = /([A-Za-z0-9)\]])(\^|_)(\{-?[^{}]+\}|-?\d+(?:\.\d+)?)/g
+  const proseScript = /(\d+(?:\.\d+)?|[A-Za-z)\]])(\^|_)(\{-?[^{}]+\}|-?\d+(?:\.\d+)?)/g
   const expanded2: Segment[] = []
   for (const seg of segments) {
     if (seg.kind !== 'text' || !proseScript.test(seg.value)) { expanded2.push(seg); continue }
@@ -1403,6 +1406,10 @@ export function parseSegments(rawInput: string): Segment[] {
  *  asterisks — prod bug 2026-12-02). */
 function renderLine(line: string): React.ReactNode {
   if (line === '') return '\u00A0'
+  // AI solutions emit markdown headings; MathText has no md parser, so a
+  // leading ## used to render literally. Show it as a bold heading line.
+  const heading = line.match(/^#{1,6}\s+(.+)$/)
+  if (heading) return <strong className="font-display">{renderLine(heading[1])}</strong>
   const parts = line.split(/(\*\*[^*]+\*\*|\*[^*\n]+\*)/g)
   if (parts.length === 1) return line
   return parts.map((p, i) => {

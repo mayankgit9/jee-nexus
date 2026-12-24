@@ -216,6 +216,7 @@ model Question {
   revisionAttempts  RevisionAttempt[]
 
   @@index([subjectId, chapterId])
+  @@index([chapterId])
   @@index([sourceYear, subjectId])
   @@index([verificationStatus])
   @@index([type])
@@ -379,6 +380,7 @@ model ExamQuestion {
 
   @@unique([examId, order])
   @@index([examId, section])
+  @@index([questionId])
   @@map("exam_questions")
 }
 
@@ -400,6 +402,7 @@ model ExamAttempt {
   answers ExamAttemptAnswer[]
 
   @@index([userId, startedAt])
+  @@index([examId])
   @@map("exam_attempts")
 }
 
@@ -441,6 +444,7 @@ model Attempt {
 
   @@index([userId, createdAt])
   @@index([userId, questionId])
+  @@index([questionId, createdAt])
   @@map("attempts")
 }
 
@@ -453,6 +457,7 @@ model Bookmark {
   createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
 
   @@unique([userId, questionId])
+  @@index([questionId])
   @@map("bookmarks")
 }
 
@@ -475,6 +480,7 @@ model MistakeEntry {
 
   @@unique([userId, questionId])
   @@index([userId, lastMistakeAt(sort: Desc)])
+  @@index([questionId])
   @@map("mistake_entries")
 }
 
@@ -502,6 +508,7 @@ model RevisionSchedule {
 
   @@unique([userId, questionId])
   @@index([userId, dueAt])
+  @@index([questionId])
   @@map("revision_schedule")
 }
 

@@ -1,6 +1,6 @@
 import { NextRequest } from 'next/server'
 import { db, dbClient } from '@/lib/db'
-import { requireUser, jsonError, HttpError } from '@/lib/auth'
+import { requireUser, jsonError, HttpError, rateLimit } from '@/lib/auth'
 import { toPublicSolution } from '@/lib/questions'
 import { resolveOptionalNumerical } from '@/lib/exam'
 import type { ExamPatternConfig } from '@/lib/types'
@@ -12,6 +12,7 @@ import type { ExamPatternConfig } from '@/lib/types'
 export async function GET(req: NextRequest) {
   try {
     const user = await requireUser()
+    await rateLimit(`exam-result:${user.id}`, 60, 60_000)
     const attemptId = req.nextUrl.searchParams.get('attemptId')
 
     if (!attemptId) {

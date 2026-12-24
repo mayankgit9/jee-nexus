@@ -48,7 +48,7 @@ export async function POST(req: NextRequest) {
     // idempotency pre-check in ONE query
     const keys = items.map((i) => String(i.clientKey ?? '')).filter((k) => k.length >= 8).slice(0, 200)
     const existing = keys.length
-      ? await db.attempt.findMany({ where: { clientKey: { in: keys } }, select: { clientKey: true } })
+      ? await db.attempt.findMany({ where: { clientKey: { in: keys }, userId: user.id }, select: { clientKey: true } })
       : []
     const known = new Set(existing.map((e) => e.clientKey))
 
@@ -100,7 +100,19 @@ export async function POST(req: NextRequest) {
         }
       }
 
-      await db.attempt.create({
+      // Empty items must not mint attempt rows (leaderboard/streak farm),
+      // and client createdAt is clamped to the last 7 days (no backdating
+      // into a past leaderboard week or future-dating a streak).
+      if (selectedOptions === null && numericalValue === null) {
+        results.push({ clientKey, status: 'invalid' })
+        continue
+      }
+      const rawCreated = item.createdAt ? new Date(item.createdAt).getTime() : NaN
+      const createdAt = Number.isFinite(rawCreated)
+        ? new Date(Math.min(Date.now(), Math.max(Date.now() - 7 * 86_400_000, rawCreated)))
+        : undefined
+      try {
+        await db.attempt.create({
         data: {
           userId: user.id,
           questionId,
@@ -110,9 +122,15 @@ export async function POST(req: NextRequest) {
           timeSpentSeconds: Math.max(0, Math.min(3600, Number(item.timeSpentSeconds ?? 0))),
           hintsUsed: Math.max(0, Math.min(10, Number(item.hintsUsed ?? 0))),
           clientKey,
-          ...(item.createdAt ? { createdAt: new Date(item.createdAt) } : {}),
+          ...(createdAt ? { createdAt } : {}),
         },
-      })
+        })
+      } catch {
+        // Unique client_key collision (another account claimed the key):
+        // report duplicate instead of 500-ing the whole sync batch.
+        results.push({ clientKey, status: 'duplicate' })
+        continue
+      }
       known.add(clientKey)
       results.push({ clientKey, status: 'synced' })
     }

@@ -1,5 +1,5 @@
 import { dbClient } from '@/lib/db'
-import { requireUser, jsonError } from '@/lib/auth'
+import { requireUser, jsonError, rateLimit } from '@/lib/auth'
 
 /**
  * Performance statistics dashboard data — merges practice attempts AND
@@ -33,6 +33,7 @@ interface SubjectChapterAgg {
 export async function GET() {
   try {
     const user = await requireUser()
+    await rateLimit(`stats:${user.id}`, 60, 60_000)
     // one client for the whole dashboard payload
     const prisma = dbClient()
     const now = Date.now()

@@ -11,11 +11,19 @@ export async function POST(req: NextRequest) {
     const ip = clientIp(req)
     await rateLimit(`login:${ip}`, 10, 60_000)
     const body = await req.json()
-    const username = String(body.username ?? '').trim().toLowerCase()
+    const username = String(body.username ?? '').trim().toLowerCase().slice(0, 64)
     const password = String(body.password ?? '')
+    if (password.length > 256) throw new HttpError(401, 'Invalid username or password')
+    // Per-account limit too: per-IP alone does not stop distributed
+    // credential stuffing against one username.
+    if (username) await rateLimit(`login-user:${username}`, 20, 60 * 60_000)
 
     const user = await db.user.findUnique({ where: { username } })
+    // Always run scrypt (dummy hash for unknown users) so response timing
+    // does not reveal whether the username exists.
+    const DUMMY_HASH = '00'.repeat(16) + ':' + '00'.repeat(64)
     if (!user || !verifyPassword(password, user.passwordHash)) {
+      if (!user) verifyPassword(password, DUMMY_HASH)
       throw new HttpError(401, 'Invalid username or password')
     }
     await createSession(user.id)

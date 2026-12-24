@@ -1,5 +1,6 @@
 import { NextRequest } from 'next/server'
 import { getSessionUser, jsonError, rateLimit, clientIp } from '@/lib/auth'
+import { assertNotInTest } from '@/lib/inTest'
 
 /**
  * POST /api/ai-chat — AI Doubt Solver (JEE Main tutor), STREAMING.
@@ -116,13 +117,39 @@ const PROVIDER_DEFAULTS: Record<string, { baseUrl: string; model: string; kind: 
 
 interface ByokConfig { provider: string; key: string; model: string; baseUrl: string; kind: 'openai' | 'gemini' }
 
+function isPublicHttpsUrl(raw: string): boolean {
+  try {
+    const u = new URL(raw)
+    if (u.protocol !== 'https:' || u.username || u.password) return false
+    const host = u.hostname.toLowerCase()
+    if (host === 'localhost' || host.endsWith('.local') || host.endsWith('.internal')) return false
+    if (/^\d+\.\d+\.\d+\.\d+$/.test(host)) {
+      const [a, b] = host.split('.').map(Number)
+      if (a === 10 || a === 127 || a === 0 || (a === 172 && b >= 16 && b <= 31) ||
+          (a === 192 && b === 168) || (a === 169 && b === 254) || a >= 224) return false
+    }
+    if (host.includes(':')) return false // IPv6 literals: not a legit BYOK endpoint here
+    return host.includes('.')
+  } catch {
+    return false
+  }
+}
+
 function readByok(req: NextRequest): ByokConfig | null {
   const provider = (req.headers.get('x-ai-provider') ?? '').trim().toLowerCase()
   const key = (req.headers.get('x-ai-key') ?? '').trim()
   if (!provider || !key) return null
   const defaults = PROVIDER_DEFAULTS[provider]
   if (!defaults) return null
-  let baseUrl = (req.headers.get('x-ai-base-url') ?? '').trim() || defaults.baseUrl
+  // SSRF guard: known providers always use their fixed base URL; only the
+  // explicit 'custom' provider may override, and only to a public https
+  // endpoint (no localhost/private/metadata hosts, no URL credentials).
+  let baseUrl = defaults.baseUrl
+  const requestedBase = (req.headers.get('x-ai-base-url') ?? '').trim()
+  if (provider === 'custom' && requestedBase) {
+    if (!isPublicHttpsUrl(requestedBase)) return null
+    baseUrl = requestedBase
+  }
   const model = (req.headers.get('x-ai-model') ?? '').trim() || defaults.model
   if (defaults.kind === 'openai') {
     baseUrl = baseUrl.replace(/\/+$/, '')
@@ -224,7 +251,10 @@ async function streamByok(cfg: ByokConfig, history: Turn[]): Promise<Response> {
 
 export async function POST(req: NextRequest) {
   try {
-    const body = (await req.json().catch(() => ({}))) as { messages?: Turn[] }
+    const body = (await req.json().catch(() => ({}))) as { messages?: Turn[]; context?: { inTest?: boolean } }
+    // Doubt solver lockout — same rule as /api/ai-assistant (this route
+    // previously had NO in-test check at all).
+    await assertNotInTest(body.context?.inTest === true)
     const turns = Array.isArray(body.messages) ? body.messages : []
     if (turns.length === 0) return Response.json({ error: 'messages is required' }, { status: 400 })
 

@@ -4,6 +4,7 @@ import { requireUser, requireAdmin, jsonError, rateLimit, clientIp } from '@/lib
 import { enrichSolution, isThinSolution } from '@/lib/enrich'
 import { toPublicSolution } from '@/lib/questions'
 import type { Prisma } from '@prisma/client'
+import { assertNotInTest } from '@/lib/inTest'
 
 /** Minimal shape toPublicSolution needs besides the solution row. */
 function withEmptyImages<T>(sol: T): Prisma.SolutionGetPayload<{ include: { question: { include: { images: true } } } }> {
@@ -21,6 +22,7 @@ function withEmptyImages<T>(sol: T): Prisma.SolutionGetPayload<{ include: { ques
 export async function POST(req: NextRequest) {
   try {
     const user = await requireUser()
+    if (user.role !== 'admin') await assertNotInTest() // returns the solution — no mid-test reveal
     const client = dbClient()
     const body = (await req.json().catch(() => ({}))) as { questionId?: string; force?: boolean }
     const questionId = String(body.questionId ?? '')

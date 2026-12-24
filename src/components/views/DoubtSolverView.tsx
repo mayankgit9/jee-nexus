@@ -256,7 +256,7 @@ export function DoubtSolverView() {
             onChange={(e) => setPrompt(e.target.value.slice(0, 1000))}
             rows={2}
             placeholder={t('doubt.specificPlaceholder')}
-            className="mt-1.5 w-full resize-none rounded-xl border border-border bg-background/60 px-3.5 py-2.5 text-sm outline-none placeholder:text-muted-foreground/70 focus-visible:ring-2 focus-visible:ring-ring"
+            className="mt-1.5 w-full resize-none rounded-xl border border-border bg-background/60 px-3.5 py-2.5 text-base outline-none placeholder:text-muted-foreground/70 sm:text-sm focus-visible:ring-2 focus-visible:ring-ring"
           />
 
           <div className="mt-4 grid grid-cols-2 gap-2" role="group" aria-label="Solver mode">

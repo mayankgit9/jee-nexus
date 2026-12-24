@@ -1,6 +1,7 @@
 import { NextRequest } from 'next/server'
 import { dbClient } from '@/lib/db'
 import { jsonError } from '@/lib/auth'
+import { bearerMatches } from '@/lib/backup'
 import { computeRankedBoard, WEEK_MS, WINNER_WINDOW_MAX_AGE } from '@/lib/leaderboard'
 
 /**
@@ -42,8 +43,7 @@ export async function POST(req: NextRequest) {
   try {
     const expected = snapshotToken()
     if (!expected) return Response.json({ error: 'SNAPSHOT_TOKEN not configured' }, { status: 503 })
-    const auth = req.headers.get('authorization') ?? ''
-    if (auth !== `Bearer ${expected}`) {
+    if (!(await bearerMatches(req.headers.get('authorization'), expected))) {
       return Response.json({ error: 'Unauthorized' }, { status: 401 })
     }
 

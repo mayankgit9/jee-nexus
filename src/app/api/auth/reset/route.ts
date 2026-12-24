@@ -9,7 +9,7 @@ export async function POST(req: NextRequest) {
     const body = await req.json()
     const token = String(body.token ?? '')
     const password = String(body.password ?? '')
-    if (password.length < 8) throw new HttpError(400, 'Password must be at least 8 characters')
+    if (password.length < 8 || password.length > 256) throw new HttpError(400, 'Password must be 8-256 characters')
 
     const pr = await db.passwordReset.findUnique({ where: { token } })
     if (!pr || pr.usedAt || pr.expiresAt.getTime() < Date.now()) {

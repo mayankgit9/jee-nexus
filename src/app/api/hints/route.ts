@@ -2,6 +2,7 @@ import { NextRequest } from 'next/server'
 import { db } from '@/lib/db'
 import { getSessionUser, jsonError, HttpError, rateLimit } from '@/lib/auth'
 import { deriveAndSaveHints } from '@/lib/hints'
+import { assertNotInTest } from '@/lib/inTest'
 
 /**
  * Progressive hints (Part K, migration 0019).
@@ -16,6 +17,7 @@ import { deriveAndSaveHints } from '@/lib/hints'
 export async function GET(req: NextRequest) {
   try {
     const user = await getSessionUser()
+    if (user) await assertNotInTest() // no hints mid-test
     if (user) await rateLimit(`hints:${user.id}`, 120, 60_000)
     else await rateLimit(`hints-ip:${req.headers.get('cf-connecting-ip') ?? req.headers.get('x-forwarded-for') ?? 'local'}`, 60, 60_000)
 

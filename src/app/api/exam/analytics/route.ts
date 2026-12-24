@@ -1,5 +1,5 @@
 import { NextRequest } from 'next/server'
-import { requireUser, jsonError, HttpError } from '@/lib/auth'
+import { requireUser, jsonError, HttpError, rateLimit } from '@/lib/auth'
 import { computeExamAnalytics, computeHistoryTrends } from '@/lib/analysis'
 
 /**
@@ -17,6 +17,7 @@ import { computeExamAnalytics, computeHistoryTrends } from '@/lib/analysis'
 export async function GET(req: NextRequest) {
   try {
     const user = await requireUser()
+    await rateLimit(`exam-analytics:${user.id}`, 60, 60_000)
     const attemptId = req.nextUrl.searchParams.get('attemptId')
 
     if (attemptId) {

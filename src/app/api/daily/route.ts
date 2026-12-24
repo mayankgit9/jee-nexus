@@ -83,7 +83,12 @@ export async function GET(req: NextRequest) {
           chapter: true,
           options: true,
           images: { where: { hidden: false } },
-          solution: { include: { question: { include: { images: { where: { hidden: false } } } } } },
+          // Solution (+ its nested images) is only ever shipped to a
+          // signed-in user who already answered — fetching it for guests
+          // paid extra DB round trips on the ~4s guest path for nothing.
+          ...(user
+            ? { solution: { include: { question: { include: { images: { where: { hidden: false } } } } } } }
+            : {}),
           ...(user ? { bookmarks: { where: { userId: user.id }, select: { id: true } } } : {}),
         },
       }),
@@ -138,7 +143,13 @@ export async function GET(req: NextRequest) {
       },
     }
     // The solution ships ONLY to users who already completed today's challenge
-    if (answered && question.solution) payload.solution = toPublicSolution(question.solution)
+    // cast: the conditional include above makes Prisma infer the plain
+    // Solution type, but at runtime `answered` implies a signed-in user,
+    // so the nested question.images include really was fetched.
+    if (answered && question.solution)
+      payload.solution = toPublicSolution(
+        question.solution as unknown as Parameters<typeof toPublicSolution>[0]
+      )
     if (personal) payload.personal = personal
     return Response.json(payload)
   } catch (err) {

@@ -224,7 +224,7 @@ export function PlannerView({
             key={s.label}
             type="button"
             onClick={() => switchTab(s.tab)}
-            className="surface surface-hover group rounded-[1.3rem] p-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="surface surface-hover group min-w-0 rounded-[1.3rem] p-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <s.icon className="h-4 w-4 text-primary" />
             <div className="mt-2 truncate font-display text-xl font-bold tabular-nums">{s.value}</div>

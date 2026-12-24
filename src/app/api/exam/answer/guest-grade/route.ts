@@ -3,7 +3,6 @@ import { db, dbClient } from '@/lib/db'
 import { jsonError, HttpError, rateLimit, clientIp } from '@/lib/auth'
 import { guestConfigOf, verifyGuestToken } from '@/lib/examService'
 import { gradeAttempt, type ExtendedExamPatternConfig, type GradeableAnswer } from '@/lib/exam'
-import type { Prisma } from '@prisma/client'
 
 /**
  * POST /api/exam/answer/guest-grade { examId, guestToken, answers: [...] }
@@ -80,19 +79,18 @@ export async function POST(req: NextRequest) {
       pattern
     )
 
-    // Mark graded (one-shot). Best-effort write; the response is the result.
+    // Atomically claim the one-shot grading BEFORE keys are revealed:
+    // two concurrent calls used to both pass the guestGradedAt check, so
+    // the second could re-grade with corrected answers. The conditional
+    // UPDATE only wins for the first caller.
     const late = Date.now() > new Date(guestCfg.guestEndsAt).getTime() + 5 * 60_000
-    await dbClient()
-      .exam.update({
-        where: { id: exam.id },
-        data: {
-          config: {
-            ...((exam.config ?? {}) as Record<string, unknown>),
-            guestGradedAt: new Date().toISOString(),
-          } as unknown as Prisma.InputJsonValue,
-        },
-      })
-      .catch(() => {})
+    const claimed = await dbClient().$executeRaw`
+      update exams
+         set config = coalesce(config, '{}'::jsonb) || jsonb_build_object('guestGradedAt', ${new Date().toISOString()}::text)
+       where id = ${exam.id} and not (coalesce(config, '{}'::jsonb) ? 'guestGradedAt')`
+    if (claimed === 0) {
+      throw new HttpError(409, 'This guest mock was already graded — start a fresh sample to try again.')
+    }
 
     const byEq = new Map(exam.examQuestions.map((eq) => [eq.id, eq]))
     return Response.json({

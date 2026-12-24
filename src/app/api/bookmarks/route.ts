@@ -1,6 +1,6 @@
 import { NextRequest } from 'next/server'
 import { db } from '@/lib/db'
-import { requireUser, jsonError, HttpError } from '@/lib/auth'
+import { requireUser, jsonError, HttpError, rateLimit } from '@/lib/auth'
 import { toPublicQuestion } from '@/lib/questions'
 
 /** List bookmarks (with question data) */
@@ -33,6 +33,7 @@ export async function GET() {
 export async function POST(req: NextRequest) {
   try {
     const user = await requireUser()
+    await rateLimit(`bookmarks:${user.id}`, 60, 60_000)
     const { questionId } = await req.json()
     if (!questionId) throw new HttpError(400, 'questionId is required')
 

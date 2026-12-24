@@ -3,6 +3,7 @@ import { db } from '@/lib/db'
 import { requireUser, jsonError, HttpError, rateLimit } from '@/lib/auth'
 import { cleanDisplayText } from '@/lib/questions'
 import { Prisma } from '@prisma/client'
+import { assertNotInTest } from '@/lib/inTest'
 
 /**
  * Mistake Notebook (Part C, migration 0019).
@@ -26,6 +27,7 @@ type Category = (typeof CATEGORIES)[number]
 export async function GET(req: NextRequest) {
   try {
     const user = await requireUser()
+    await assertNotInTest() // notebook ships correct answers + solutions
     const sp = req.nextUrl.searchParams
 
     // single-entry mode: the retry flow fetches one notebook entry (previous
@@ -168,6 +170,7 @@ export async function GET(req: NextRequest) {
 export async function POST(req: NextRequest) {
   try {
     const user = await requireUser()
+    await assertNotInTest() // adding an exam question then reading it back was a leak
     await rateLimit(`mistakes-add:${user.id}`, 30, 60_000)
     const body = await req.json()
     const questionId = String(body.questionId ?? '')

@@ -475,7 +475,7 @@ export function PeerRoomsView({ user, initialCode }: { user: SessionUser | null;
 
   // ------------------------------------------------------------ live runner
 
-  const inTest = !!room && room.status === 'live' && !!questions && !result && room.me?.status !== 'submitted'
+  const inTest = !!room && room.status === 'live' && !!questions && questions.length > 0 && !result && room.me?.status !== 'submitted'
   if (inTest && room && questions) {
     const current = questions[currentIdx] ?? questions[0]
     const currentAnswer: AnswerState = answers[current.examQuestionId] ?? {
@@ -515,11 +515,12 @@ export function PeerRoomsView({ user, initialCode }: { user: SessionUser | null;
 
     return (
       <div data-jee-in-test className="fixed inset-0 z-[60] flex flex-col bg-background">
-        <header className="flex items-center gap-3 border-b border-border/70 bg-card/80 px-4 py-3 backdrop-blur">
+        <header className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-border/70 bg-card/80 px-4 py-3 backdrop-blur">
           <div className="min-w-0 flex-1">
             <p className="truncate font-display text-sm font-bold sm:text-base">{room.paperTitle}</p>
-            <p className="text-xs text-muted-foreground">
-              Room {room.code} · {answeredCount}/{questions.length} answered · AI assistant off during the test
+            <p className="truncate text-xs text-muted-foreground">
+              Room {room.code} · {answeredCount}/{questions.length} answered
+              <span className="hidden min-[520px]:inline"> · AI assistant off during the test</span>
             </p>
           </div>
           <span className={cn(
@@ -579,7 +580,7 @@ export function PeerRoomsView({ user, initialCode }: { user: SessionUser | null;
                 <MathText text={current.question.text} />
                 {current.question.images.map((img) => (
                    
-                  <img key={img.url} src={img.url} alt={img.altText} className="mt-4 max-h-72 rounded-xl border border-border/60 bg-white object-contain" />
+                  <img key={img.url} src={img.url} alt={img.altText} className="mt-4 max-h-72 w-auto max-w-full rounded-xl border border-border/60 bg-white object-contain" />
                 ))}
               </div>
 
@@ -753,16 +754,16 @@ export function PeerRoomsView({ user, initialCode }: { user: SessionUser | null;
               value={name}
               onChange={(e) => setName(e.target.value.slice(0, 32))}
               placeholder="e.g. Mayank"
-              className="mt-1.5 w-full rounded-xl border border-border bg-background/60 px-3.5 py-2.5 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="mt-1.5 w-full rounded-xl border border-border bg-background/60 px-3.5 py-2.5 text-base outline-none sm:text-sm focus-visible:ring-2 focus-visible:ring-ring"
             />
-            <div className="mt-4 grid grid-cols-[110px_1fr] gap-2">
+            <div className="mt-4 grid grid-cols-[110px_minmax(0,1fr)] gap-2">
               <div>
                 <label className="block text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground" htmlFor="peer-year">Year</label>
                 <select
                   id="peer-year"
                   value={year ?? ''}
                   onChange={(e) => { setYear(Number(e.target.value)); setPaperKey('') }}
-                  className="mt-1.5 w-full rounded-xl border border-border bg-background/60 px-3 py-2.5 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="mt-1.5 w-full rounded-xl border border-border bg-background/60 px-3 py-2.5 text-base outline-none sm:text-sm focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   {years.map((y) => <option key={y} value={y}>{y}</option>)}
                 </select>
@@ -773,7 +774,7 @@ export function PeerRoomsView({ user, initialCode }: { user: SessionUser | null;
                   id="peer-paper"
                   value={selectedPaper ? `${selectedPaper.date}|${selectedPaper.shift}` : ''}
                   onChange={(e) => setPaperKey(e.target.value)}
-                  className="mt-1.5 w-full rounded-xl border border-border bg-background/60 px-3 py-2.5 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="mt-1.5 w-full rounded-xl border border-border bg-background/60 px-3 py-2.5 text-base outline-none sm:text-sm focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   {yearPapers.map((p) => (
                     <option key={`${p.date}|${p.shift}`} value={`${p.date}|${p.shift}`}>{paperLabel(p)}</option>
@@ -835,7 +836,7 @@ export function PeerRoomsView({ user, initialCode }: { user: SessionUser | null;
               value={name}
               onChange={(e) => setName(e.target.value.slice(0, 32))}
               placeholder="e.g. Aarav"
-              className="mt-1.5 w-full rounded-xl border border-border bg-background/60 px-3.5 py-2.5 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="mt-1.5 w-full rounded-xl border border-border bg-background/60 px-3.5 py-2.5 text-base outline-none sm:text-sm focus-visible:ring-2 focus-visible:ring-ring"
             />
             <Button
               onClick={() => void joinRoom()}
@@ -967,7 +968,7 @@ export function PeerRoomsView({ user, initialCode }: { user: SessionUser | null;
                     : (g.correctOptions?.length ? g.correctOptions.map((o) => OPTION_LABELS[o] ?? o).join(', ') : '—')
                   return (
                     <details key={g.examQuestionId} className="rounded-xl border border-border/60 bg-background/40 px-4 py-3">
-                      <summary className="flex cursor-pointer items-center gap-2.5 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                      <summary className="flex cursor-pointer flex-wrap items-center gap-x-2.5 gap-y-1 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring">
                         <span className={cn(
                           'flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold',
                           !g.attempted

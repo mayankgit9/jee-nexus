@@ -361,7 +361,7 @@ export function ProfileView({ user, onUserChange }: { user: SessionUser | null; 
     setAuthError(null)
     setFuResult(null)
     try {
-      const r = await api<{ ok: boolean; usernames: string[] }>('/api/auth/recover', { mode: 'username', email: fuEmail.trim() })
+      const r = await api<{ ok: boolean; usernames?: string[] }>('/api/auth/recover', { mode: 'username', email: fuEmail.trim() })
       setFuResult(r.usernames ?? [])
     } catch (err) {
       fail((err as Error).message || 'Could not look up that email')
@@ -424,7 +424,7 @@ export function ProfileView({ user, onUserChange }: { user: SessionUser | null; 
   const subtitles: Record<AuthMode, string> = {
     login: 'Sign in with your username to resume your streak.',
     signup: 'Track attempts, accuracy and bookmarks — free forever.',
-    recover: 'Forgot your username or password? Verify with your recovery email.',
+    recover: 'Forgot your username or password? Recovery is admin-assisted for security.',
     reset: fpNote ?? 'Choose a new password for your account.',
   }
   const headerIcons: Record<AuthMode, typeof KeyRound> = {
@@ -721,7 +721,7 @@ export function ProfileView({ user, onUserChange }: { user: SessionUser | null; 
                                     </>
                                   ) : (
                                     <p className="text-sm text-muted-foreground">
-                                      No accounts found for that email. Double-check the address, or create a new account.
+                                      For security, usernames and reset links are never shown on screen. Self-service recovery is paused — please contact the JEE Nexus admin to recover your account. (Suraksha ke liye recovery band hai, admin se sampark karein.)
                                     </p>
                                   )}
                                 </div>

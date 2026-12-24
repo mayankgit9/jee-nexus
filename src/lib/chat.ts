@@ -46,6 +46,10 @@ export async function ensureLobbyMembership(client: PrismaClient, userId: string
 export function sanitizeGuestName(raw: string): string {
   const name = raw.replace(/[\x00-\x1F\x7F]/g, '').trim().slice(0, 24)
   if (name.length < 2) throw new HttpError(400, 'Guest name must be 2-24 characters')
+  // No impersonating staff/the site in the public lobby.
+  if (/^(admin|administrator|moderator|mod|official|support|system|jee\s*nexus|mayank)\b/i.test(name)) {
+    throw new HttpError(400, 'That guest name is reserved — pick another')
+  }
   return name
 }
 

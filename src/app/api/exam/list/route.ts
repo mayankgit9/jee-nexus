@@ -33,8 +33,11 @@ export async function GET() {
         where: {
           isPublished: true,
           kind: { not: 'pyq_year' },
+          // Generated tests are personal whatever kind the client asked
+          // for (a user-generated 'full_length' used to list for — and be
+          // startable by — everyone). Shared presets have createdById null.
           OR: [
-            { kind: { not: 'custom' } },
+            { createdById: null },
             ...(me ? [{ createdById: me.id }] : []),
           ],
         },

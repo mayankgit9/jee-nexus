@@ -1,6 +1,6 @@
 import { NextRequest } from 'next/server'
 import { dbClient } from '@/lib/db'
-import { requireUser, jsonError } from '@/lib/auth'
+import { requireUser, jsonError, rateLimit } from '@/lib/auth'
 
 /**
  * GET /api/stats/history — paginated attempt history (practice + graded CBT
@@ -24,6 +24,7 @@ const PAGE_SIZE_MAX = 50
 export async function GET(req: NextRequest) {
   try {
     const user = await requireUser()
+    await rateLimit(`stats-history:${user.id}`, 60, 60_000)
     const prisma = dbClient()
 
     const sp = req.nextUrl.searchParams
