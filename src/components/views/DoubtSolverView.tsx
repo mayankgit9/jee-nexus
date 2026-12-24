@@ -234,7 +234,7 @@ export function DoubtSolverView() {
                 dragging ? 'border-primary bg-primary/10' : 'border-border hover:border-primary/50 hover:bg-primary/[0.04]'
               )}
             >
-              <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-500 to-cyan-500 text-white shadow-lg shadow-indigo-500/25">
+              <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-700 to-cyan-700 text-white shadow-lg shadow-indigo-500/25">
                 <Camera className="h-6 w-6" />
               </span>
               <span className="font-display text-base font-bold">{t('doubt.upload')}</span>
@@ -296,7 +296,7 @@ export function DoubtSolverView() {
             <Button
               onClick={() => void solve()}
               disabled={!image || ctx.inTest}
-              className="mt-4 h-11 w-full rounded-full bg-gradient-to-r from-indigo-500 to-cyan-500 font-semibold text-white shadow-lg shadow-indigo-500/25 disabled:opacity-50"
+              className="mt-4 h-11 w-full rounded-full bg-gradient-to-r from-indigo-700 to-cyan-700 font-semibold text-white shadow-lg shadow-indigo-500/25 disabled:opacity-50"
             >
               <Sparkles className="mr-2 h-4 w-4" />
               {answer ? t('doubt.solveAgain') : mode === 'hint' ? t('doubt.getHint') : t('doubt.solve')}

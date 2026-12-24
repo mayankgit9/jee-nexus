@@ -225,7 +225,7 @@ function PercentilePanel({ data }: { data: ResultView }) {
     <section aria-label="Percentile estimate for this mock" className="mt-6 overflow-hidden rounded-[1.75rem] border border-indigo-400/25 bg-card/70 bg-gradient-to-br from-indigo-500/[0.10] via-card/60 to-cyan-500/[0.07] p-5 shadow-[0_24px_60px_-32px_rgba(15,23,42,0.6)] backdrop-blur-xl sm:p-7">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="flex items-center gap-2.5 font-display text-xl font-bold tracking-tight">
-          <Gauge className="h-9 w-9 shrink-0 rounded-2xl bg-gradient-to-br from-indigo-600 to-cyan-500 p-2 text-white shadow-lg shadow-indigo-500/25" />
+          <Gauge className="h-9 w-9 shrink-0 rounded-2xl bg-gradient-to-br from-indigo-700 to-cyan-700 p-2 text-white shadow-lg shadow-indigo-500/25" />
           Percentile for this mock
         </h2>
         <Badge variant="secondary" className="rounded-full bg-amber-400/15 font-semibold text-amber-700 ring-1 ring-amber-400/30 dark:text-amber-300">estimate</Badge>
@@ -234,12 +234,12 @@ function PercentilePanel({ data }: { data: ResultView }) {
       <div className="mt-5 grid gap-3 sm:grid-cols-3">
         <div className="rounded-2xl border border-border/70 bg-background/40 px-4 py-3 backdrop-blur">
           <p className="text-xs font-medium text-muted-foreground">Approx. percentile</p>
-          <p className="mt-1 bg-gradient-to-r from-indigo-600 to-cyan-500 bg-clip-text font-mono text-4xl font-bold tabular-nums text-transparent dark:from-indigo-300 dark:to-cyan-300">{est.percentile.toFixed(2)}</p>
+          <p className="mt-1 bg-gradient-to-r from-indigo-700 to-cyan-700 bg-clip-text font-mono text-4xl font-bold tabular-nums text-transparent dark:from-indigo-300 dark:to-cyan-300">{est.percentile.toFixed(2)}</p>
           <p className="mt-0.5 text-[11px] text-muted-foreground">likely {est.percentileBand[0].toFixed(2)}–{est.percentileBand[1].toFixed(2)}</p>
         </div>
         <div className="rounded-2xl border border-border/70 bg-background/40 px-4 py-3 backdrop-blur">
           <p className="text-xs font-medium text-muted-foreground">Approx. rank band</p>
-          <p className="mt-1 bg-gradient-to-r from-indigo-600 to-cyan-500 bg-clip-text font-mono text-3xl font-bold tabular-nums text-transparent dark:from-indigo-300 dark:to-cyan-300">{est.rankRange[0].toLocaleString('en-IN')}–{est.rankRange[1].toLocaleString('en-IN')}</p>
+          <p className="mt-1 bg-gradient-to-r from-indigo-700 to-cyan-700 bg-clip-text font-mono text-3xl font-bold tabular-nums text-transparent dark:from-indigo-300 dark:to-cyan-300">{est.rankRange[0].toLocaleString('en-IN')}–{est.rankRange[1].toLocaleString('en-IN')}</p>
           <p className="mt-0.5 text-[11px] text-muted-foreground">of ~{(est.candidateBase/100000).toFixed(1)} lakh candidates</p>
         </div>
         <div className="rounded-2xl border border-border/70 bg-background/40 px-4 py-3 backdrop-blur">
@@ -408,13 +408,13 @@ export function ResultScreen({ data: initialData, onBack, fresh = false }: { dat
       <motion.div initial={reduceMotion ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={reduceMotion ? { duration: 0 } : { duration: 0.35, ease: [0.2, 0.8, 0.2, 1] }}>
         <Card className="rounded-[1.5rem] border border-border/70 bg-card/60 bg-gradient-to-br from-indigo-500/[0.05] via-transparent to-cyan-500/[0.04] shadow-[0_14px_40px_-24px_rgba(15,23,42,0.5)] backdrop-blur-xl py-0 nexus-glow">
           <CardHeader className="px-5 pt-7 text-center sm:px-8">
-            <Trophy className="mx-auto h-16 w-16 rounded-[1.4rem] bg-gradient-to-br from-amber-400 to-amber-500 p-3.5 text-white shadow-lg shadow-amber-500/30" />
+            <Trophy className="mx-auto h-16 w-16 rounded-[1.4rem] bg-gradient-to-br from-amber-700 to-orange-700 p-3.5 text-white shadow-lg shadow-amber-500/30" />
             <CardTitle className="break-words font-display text-3xl font-bold leading-tight tracking-tight">{a.examTitle}</CardTitle>
             <p className="text-sm text-muted-foreground">{a.patternName}{a.status === 'expired' && ' · auto-submitted at time limit'}</p>
           </CardHeader>
           <CardContent className="px-5 pb-7 sm:px-8 sm:pb-8">
             <div className="text-center">
-              <div className="bg-gradient-to-r from-indigo-600 via-indigo-500 to-cyan-500 bg-clip-text font-mono text-6xl font-bold tabular-nums text-transparent dark:from-indigo-300 dark:via-indigo-300 dark:to-cyan-300 sm:text-7xl">
+              <div className="bg-gradient-to-r from-indigo-700 via-indigo-600 to-cyan-700 bg-clip-text font-mono text-6xl font-bold tabular-nums text-transparent dark:from-indigo-300 dark:via-indigo-300 dark:to-cyan-300 sm:text-7xl">
                 {a.totalMarks ?? 0}<span className="text-xl text-muted-foreground"> / {a.maxMarks ?? 0}</span>
               </div>
               <p className="mt-1 text-sm text-muted-foreground">
@@ -444,7 +444,7 @@ export function ResultScreen({ data: initialData, onBack, fresh = false }: { dat
       {/* ---------- reattempt + response sheet ---------- */}
       <div className="mt-6 rounded-[1.5rem] border border-border/70 bg-card/60 bg-gradient-to-br from-indigo-500/[0.05] via-transparent to-cyan-500/[0.04] shadow-[0_14px_40px_-24px_rgba(15,23,42,0.5)] backdrop-blur-xl p-4 sm:p-5">
         <div className="flex flex-wrap gap-2">
-          <Button size="sm" className="h-auto min-h-11 whitespace-normal break-words px-4 py-2 leading-tight rounded-full border-0 bg-gradient-to-r from-indigo-600 via-indigo-500 to-cyan-500 font-semibold text-white shadow-lg shadow-indigo-500/25 hover:from-indigo-500 hover:to-cyan-400 focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background" disabled={wrong === 0 || !!busyKey} onClick={() => reattempt('wrong')}>
+          <Button size="sm" className="h-auto min-h-11 whitespace-normal break-words px-4 py-2 leading-tight rounded-full border-0 bg-gradient-to-r from-indigo-700 via-indigo-600 to-cyan-700 font-semibold text-white shadow-lg shadow-indigo-500/25 hover:from-indigo-600 hover:to-cyan-700 focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background" disabled={wrong === 0 || !!busyKey} onClick={() => reattempt('wrong')}>
             <RotateCcw className="mr-1.5 h-3.5 w-3.5" />
             {busyKey === 'reattempt-wrong' ? 'Creating…' : `Reattempt incorrect (${wrong})`}
           </Button>
@@ -481,7 +481,7 @@ export function ResultScreen({ data: initialData, onBack, fresh = false }: { dat
 
       <div className="mt-8">
         <h2 className="flex items-center gap-3 font-display text-2xl font-bold tracking-tight">
-          <BarChart3 className="h-10 w-10 shrink-0 rounded-2xl bg-gradient-to-br from-indigo-600 to-cyan-500 p-2 text-white shadow-lg shadow-indigo-500/25" /> Analytics
+          <BarChart3 className="h-10 w-10 shrink-0 rounded-2xl bg-gradient-to-br from-indigo-700 to-cyan-700 p-2 text-white shadow-lg shadow-indigo-500/25" /> Analytics
         </h2>
         <p className="mt-1 text-sm text-muted-foreground">
           Time, chapter and question-selection insights from this attempt, plus your mock-to-mock trend.
@@ -509,7 +509,7 @@ export function ResultScreen({ data: initialData, onBack, fresh = false }: { dat
               aria-pressed={filter === key}
               className={cn('min-h-10 rounded-full border px-3.5 py-1.5 text-xs font-bold transition-[color,background-color,border-color,box-shadow,transform] duration-200 motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/80 focus-visible:ring-offset-2 focus-visible:ring-offset-background',
                 filter === key
-                  ? 'border-transparent bg-gradient-to-r from-indigo-600 to-cyan-500 text-white shadow-md shadow-indigo-500/25'
+                  ? 'border-transparent bg-gradient-to-r from-indigo-700 to-cyan-700 text-white shadow-md shadow-indigo-500/25'
                   : 'border-transparent text-muted-foreground hover:bg-background/70 hover:text-foreground')}
             >
               {label}
@@ -815,11 +815,11 @@ function AnalyticsSection({ attemptId }: { attemptId: string }) {
       </div>
 
       <TabsList className="flex h-auto w-full max-w-full justify-start gap-1 overflow-x-auto rounded-[1.5rem] border border-border/60 bg-muted/30 p-1.5 backdrop-blur sm:rounded-full">
-        <TabsTrigger value="time" className="min-h-10 shrink-0 gap-1.5 rounded-full px-4 font-semibold data-[state=active]:bg-gradient-to-r data-[state=active]:from-indigo-600 data-[state=active]:to-cyan-500 data-[state=active]:text-white data-[state=active]:shadow-md data-[state=active]:shadow-indigo-500/25"><Timer className="h-3.5 w-3.5" /> Time</TabsTrigger>
-        <TabsTrigger value="chapters" className="min-h-10 shrink-0 gap-1.5 rounded-full px-4 font-semibold data-[state=active]:bg-gradient-to-r data-[state=active]:from-indigo-600 data-[state=active]:to-cyan-500 data-[state=active]:text-white data-[state=active]:shadow-md data-[state=active]:shadow-indigo-500/25"><BookOpen className="h-3.5 w-3.5" /> Chapters</TabsTrigger>
-        <TabsTrigger value="breakdown" className="min-h-10 shrink-0 gap-1.5 rounded-full px-4 font-semibold data-[state=active]:bg-gradient-to-r data-[state=active]:from-indigo-600 data-[state=active]:to-cyan-500 data-[state=active]:text-white data-[state=active]:shadow-md data-[state=active]:shadow-indigo-500/25"><Layers className="h-3.5 w-3.5" /> Breakdown</TabsTrigger>
-        <TabsTrigger value="selection" className="min-h-10 shrink-0 gap-1.5 rounded-full px-4 font-semibold data-[state=active]:bg-gradient-to-r data-[state=active]:from-indigo-600 data-[state=active]:to-cyan-500 data-[state=active]:text-white data-[state=active]:shadow-md data-[state=active]:shadow-indigo-500/25"><Crosshair className="h-3.5 w-3.5" /> Selection</TabsTrigger>
-        <TabsTrigger value="compare" className="min-h-10 shrink-0 gap-1.5 rounded-full px-4 font-semibold data-[state=active]:bg-gradient-to-r data-[state=active]:from-indigo-600 data-[state=active]:to-cyan-500 data-[state=active]:text-white data-[state=active]:shadow-md data-[state=active]:shadow-indigo-500/25"><TrendingUp className="h-3.5 w-3.5" /> Compare</TabsTrigger>
+        <TabsTrigger value="time" className="min-h-10 shrink-0 gap-1.5 rounded-full px-4 font-semibold data-[state=active]:bg-gradient-to-r data-[state=active]:from-indigo-700 data-[state=active]:to-cyan-700 data-[state=active]:text-white data-[state=active]:shadow-md data-[state=active]:shadow-indigo-500/25"><Timer className="h-3.5 w-3.5" /> Time</TabsTrigger>
+        <TabsTrigger value="chapters" className="min-h-10 shrink-0 gap-1.5 rounded-full px-4 font-semibold data-[state=active]:bg-gradient-to-r data-[state=active]:from-indigo-700 data-[state=active]:to-cyan-700 data-[state=active]:text-white data-[state=active]:shadow-md data-[state=active]:shadow-indigo-500/25"><BookOpen className="h-3.5 w-3.5" /> Chapters</TabsTrigger>
+        <TabsTrigger value="breakdown" className="min-h-10 shrink-0 gap-1.5 rounded-full px-4 font-semibold data-[state=active]:bg-gradient-to-r data-[state=active]:from-indigo-700 data-[state=active]:to-cyan-700 data-[state=active]:text-white data-[state=active]:shadow-md data-[state=active]:shadow-indigo-500/25"><Layers className="h-3.5 w-3.5" /> Breakdown</TabsTrigger>
+        <TabsTrigger value="selection" className="min-h-10 shrink-0 gap-1.5 rounded-full px-4 font-semibold data-[state=active]:bg-gradient-to-r data-[state=active]:from-indigo-700 data-[state=active]:to-cyan-700 data-[state=active]:text-white data-[state=active]:shadow-md data-[state=active]:shadow-indigo-500/25"><Crosshair className="h-3.5 w-3.5" /> Selection</TabsTrigger>
+        <TabsTrigger value="compare" className="min-h-10 shrink-0 gap-1.5 rounded-full px-4 font-semibold data-[state=active]:bg-gradient-to-r data-[state=active]:from-indigo-700 data-[state=active]:to-cyan-700 data-[state=active]:text-white data-[state=active]:shadow-md data-[state=active]:shadow-indigo-500/25"><TrendingUp className="h-3.5 w-3.5" /> Compare</TabsTrigger>
       </TabsList>
 
       {/* ---------- Time ---------- */}

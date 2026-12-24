@@ -256,7 +256,7 @@ export function PlannerView({
             className={cn(
               'flex min-h-11 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full px-3 text-[13px] font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
               tab === t.key
-                ? 'bg-gradient-to-r from-primary to-chart-2 text-white shadow-[0_10px_28px_-12px_var(--primary)]'
+                ? 'bg-gradient-to-r from-indigo-700 to-cyan-700 text-white shadow-[0_10px_28px_-12px_var(--primary)]'
                 : 'text-muted-foreground hover:bg-foreground/[0.05] hover:text-foreground',
             )}
           >
@@ -1099,7 +1099,7 @@ function CountdownTab({
                             className={cn(
                               'flex h-6 w-6 shrink-0 items-center justify-center rounded-full border transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
                               done
-                                ? 'border-transparent bg-gradient-to-br from-primary to-chart-2 text-white'
+                                ? 'border-transparent bg-gradient-to-br from-indigo-700 to-cyan-700 text-white'
                                 : 'border-border text-transparent hover:border-primary/50',
                             )}
                           >

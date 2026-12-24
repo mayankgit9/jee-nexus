@@ -245,7 +245,7 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-r from-white/85 via-white/55 to-white/10 dark:from-black/65 dark:via-black/40 dark:to-transparent" />
         <div className="relative">
           <p className="inline-flex max-w-full items-center gap-2 rounded-full border border-primary/25 bg-primary/[0.08] px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-primary shadow-[inset_0_1px_0_rgb(255_255_255/0.08)] backdrop-blur">
-            <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-gradient-to-br from-primary to-chart-2 shadow-[0_0_10px_1px_var(--primary)]" />
+            <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-gradient-to-br from-indigo-700 to-cyan-700 shadow-[0_0_10px_1px_var(--primary)]" />
             <span className="truncate">{t(greeting)}{firstName ? `, ${firstName}` : `, ${t('home.aspirant')}`}</span>
           </p>
           <h1 className="mt-6 max-w-3xl font-display text-slate-950 dark:text-white text-[2.55rem] font-bold leading-[1.02] tracking-[-0.035em] text-balance sm:text-6xl lg:text-[4.35rem]">
@@ -286,7 +286,7 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
             onClick={() => navigate('/practice')}
             className="surface surface-hover group relative flex min-h-[7.5rem] flex-col items-start gap-2 overflow-hidden rounded-[1.25rem] p-4 text-left ring-1 ring-inset ring-foreground/[0.03] transition-all duration-300 before:pointer-events-none before:absolute before:inset-x-5 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-primary/45 before:to-transparent before:opacity-0 before:transition-opacity before:duration-300 hover:before:opacity-100 active:scale-[0.98] outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none"
           >
-            <span className="flex h-10 w-10 items-center justify-center rounded-[0.85rem] bg-gradient-to-br from-primary/[0.18] to-chart-2/[0.1] shadow-[inset_0_1px_0_rgb(255_255_255/0.1)] ring-1 ring-inset ring-primary/20 transition-all duration-300 group-hover:from-primary group-hover:via-primary group-hover:to-chart-2 group-hover:shadow-[0_10px_24px_-10px_var(--primary)] group-hover:ring-white/25 motion-reduce:transition-none">
+            <span className="flex h-10 w-10 items-center justify-center rounded-[0.85rem] bg-gradient-to-br from-primary/[0.18] to-chart-2/[0.1] shadow-[inset_0_1px_0_rgb(255_255_255/0.1)] ring-1 ring-inset ring-primary/20 transition-all duration-300 group-hover:from-indigo-700 group-hover:via-indigo-600 group-hover:to-cyan-700 group-hover:shadow-[0_10px_24px_-10px_var(--primary)] group-hover:ring-white/25 motion-reduce:transition-none">
               <Dice5 className="h-[18px] w-[18px] text-primary transition-all duration-300 group-hover:scale-110 group-hover:text-white motion-reduce:transition-none" />
             </span>
             <span className="mt-1 font-display text-[15px] font-semibold leading-snug tracking-tight">{t('home.continuePracticing')}</span>
@@ -297,7 +297,7 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
             onClick={() => navigate('/mock')}
             className="surface surface-hover group relative flex min-h-[7.5rem] flex-col items-start gap-2 overflow-hidden rounded-[1.25rem] p-4 text-left ring-1 ring-inset ring-foreground/[0.03] transition-all duration-300 before:pointer-events-none before:absolute before:inset-x-5 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-primary/45 before:to-transparent before:opacity-0 before:transition-opacity before:duration-300 hover:before:opacity-100 active:scale-[0.98] outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none"
           >
-            <span className="flex h-10 w-10 items-center justify-center rounded-[0.85rem] bg-gradient-to-br from-primary/[0.18] to-chart-2/[0.1] shadow-[inset_0_1px_0_rgb(255_255_255/0.1)] ring-1 ring-inset ring-primary/20 transition-all duration-300 group-hover:from-primary group-hover:via-primary group-hover:to-chart-2 group-hover:shadow-[0_10px_24px_-10px_var(--primary)] group-hover:ring-white/25 motion-reduce:transition-none">
+            <span className="flex h-10 w-10 items-center justify-center rounded-[0.85rem] bg-gradient-to-br from-primary/[0.18] to-chart-2/[0.1] shadow-[inset_0_1px_0_rgb(255_255_255/0.1)] ring-1 ring-inset ring-primary/20 transition-all duration-300 group-hover:from-indigo-700 group-hover:via-indigo-600 group-hover:to-cyan-700 group-hover:shadow-[0_10px_24px_-10px_var(--primary)] group-hover:ring-white/25 motion-reduce:transition-none">
               <ClipboardList className="h-[18px] w-[18px] text-primary transition-all duration-300 group-hover:scale-110 group-hover:text-white motion-reduce:transition-none" />
             </span>
             <span className="mt-1 font-display text-[15px] font-semibold leading-snug tracking-tight">{t('home.startATest')}</span>
@@ -308,7 +308,7 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
             onClick={() => navigate('/revision')}
             className="surface surface-hover group relative flex min-h-[7.5rem] flex-col items-start gap-2 overflow-hidden rounded-[1.25rem] p-4 text-left ring-1 ring-inset ring-foreground/[0.03] transition-all duration-300 before:pointer-events-none before:absolute before:inset-x-5 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-primary/45 before:to-transparent before:opacity-0 before:transition-opacity before:duration-300 hover:before:opacity-100 active:scale-[0.98] outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none"
           >
-            <span className="flex h-10 w-10 items-center justify-center rounded-[0.85rem] bg-gradient-to-br from-primary/[0.18] to-chart-2/[0.1] shadow-[inset_0_1px_0_rgb(255_255_255/0.1)] ring-1 ring-inset ring-primary/20 transition-all duration-300 group-hover:from-primary group-hover:via-primary group-hover:to-chart-2 group-hover:shadow-[0_10px_24px_-10px_var(--primary)] group-hover:ring-white/25 motion-reduce:transition-none">
+            <span className="flex h-10 w-10 items-center justify-center rounded-[0.85rem] bg-gradient-to-br from-primary/[0.18] to-chart-2/[0.1] shadow-[inset_0_1px_0_rgb(255_255_255/0.1)] ring-1 ring-inset ring-primary/20 transition-all duration-300 group-hover:from-indigo-700 group-hover:via-indigo-600 group-hover:to-cyan-700 group-hover:shadow-[0_10px_24px_-10px_var(--primary)] group-hover:ring-white/25 motion-reduce:transition-none">
               <CalendarCheck className="h-[18px] w-[18px] text-primary transition-all duration-300 group-hover:scale-110 group-hover:text-white motion-reduce:transition-none" />
             </span>
             <span className="mt-1 font-display text-[15px] font-semibold leading-snug tracking-tight">{t('nav.revision')}</span>
@@ -326,7 +326,7 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
             onClick={() => navigate('/notebook')}
             className="surface surface-hover group relative flex min-h-[7.5rem] flex-col items-start gap-2 overflow-hidden rounded-[1.25rem] p-4 text-left ring-1 ring-inset ring-foreground/[0.03] transition-all duration-300 before:pointer-events-none before:absolute before:inset-x-5 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-primary/45 before:to-transparent before:opacity-0 before:transition-opacity before:duration-300 hover:before:opacity-100 active:scale-[0.98] outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none"
           >
-            <span className="flex h-10 w-10 items-center justify-center rounded-[0.85rem] bg-gradient-to-br from-primary/[0.18] to-chart-2/[0.1] shadow-[inset_0_1px_0_rgb(255_255_255/0.1)] ring-1 ring-inset ring-primary/20 transition-all duration-300 group-hover:from-primary group-hover:via-primary group-hover:to-chart-2 group-hover:shadow-[0_10px_24px_-10px_var(--primary)] group-hover:ring-white/25 motion-reduce:transition-none">
+            <span className="flex h-10 w-10 items-center justify-center rounded-[0.85rem] bg-gradient-to-br from-primary/[0.18] to-chart-2/[0.1] shadow-[inset_0_1px_0_rgb(255_255_255/0.1)] ring-1 ring-inset ring-primary/20 transition-all duration-300 group-hover:from-indigo-700 group-hover:via-indigo-600 group-hover:to-cyan-700 group-hover:shadow-[0_10px_24px_-10px_var(--primary)] group-hover:ring-white/25 motion-reduce:transition-none">
               <NotebookPen className="h-[18px] w-[18px] text-primary transition-all duration-300 group-hover:scale-110 group-hover:text-white motion-reduce:transition-none" />
             </span>
             <span className="mt-1 font-display text-[15px] font-semibold leading-snug tracking-tight">{t('nav.notebook')}</span>
@@ -339,7 +339,7 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
             onClick={() => navigate(user ? '/performance' : '/profile')}
             className="surface surface-hover group relative col-span-2 flex min-h-[7.5rem] flex-col items-start gap-2 overflow-hidden rounded-[1.25rem] p-4 text-left ring-1 ring-inset ring-foreground/[0.03] transition-all duration-300 before:pointer-events-none before:absolute before:inset-x-5 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-primary/45 before:to-transparent before:opacity-0 before:transition-opacity before:duration-300 hover:before:opacity-100 active:scale-[0.98] outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none md:col-span-1"
           >
-            <span className="flex h-10 w-10 items-center justify-center rounded-[0.85rem] bg-gradient-to-br from-primary/[0.18] to-chart-2/[0.1] shadow-[inset_0_1px_0_rgb(255_255_255/0.1)] ring-1 ring-inset ring-primary/20 transition-all duration-300 group-hover:from-primary group-hover:via-primary group-hover:to-chart-2 group-hover:shadow-[0_10px_24px_-10px_var(--primary)] group-hover:ring-white/25 motion-reduce:transition-none">
+            <span className="flex h-10 w-10 items-center justify-center rounded-[0.85rem] bg-gradient-to-br from-primary/[0.18] to-chart-2/[0.1] shadow-[inset_0_1px_0_rgb(255_255_255/0.1)] ring-1 ring-inset ring-primary/20 transition-all duration-300 group-hover:from-indigo-700 group-hover:via-indigo-600 group-hover:to-cyan-700 group-hover:shadow-[0_10px_24px_-10px_var(--primary)] group-hover:ring-white/25 motion-reduce:transition-none">
               <BarChart3 className="h-[18px] w-[18px] text-primary transition-all duration-300 group-hover:scale-110 group-hover:text-white motion-reduce:transition-none" />
             </span>
             <span className="mt-1 font-display text-[15px] font-semibold leading-snug tracking-tight">{t('home.recentPerformance')}</span>
@@ -525,7 +525,7 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
                   'relative inline-flex h-11 shrink-0 items-center gap-1.5 self-start rounded-full px-5 text-sm font-semibold transition-all duration-200 sm:self-auto',
                   dailyDone
                     ? 'border border-border bg-background/40 text-muted-foreground group-hover:border-primary/40 group-hover:text-foreground'
-                    : 'bg-gradient-to-r from-primary via-primary to-chart-2 text-white shadow-[0_14px_34px_-14px_var(--primary)] group-hover:-translate-y-px group-hover:shadow-[0_18px_40px_-14px_var(--primary)] motion-reduce:group-hover:translate-y-0'
+                    : 'bg-gradient-to-r from-indigo-700 via-indigo-600 to-cyan-700 text-white shadow-[0_14px_34px_-14px_var(--primary)] group-hover:-translate-y-px group-hover:shadow-[0_18px_40px_-14px_var(--primary)] motion-reduce:group-hover:translate-y-0'
                 )}
               >
                 {dailyDone ? t('home.reviewAttempt') : t('home.attemptQotd')}
@@ -701,7 +701,7 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
       {/* ---------- subject cards ---------- */}
       <motion.section variants={groupItem} aria-labelledby="choose-subject" className="mt-10 sm:mt-12">
         <motion.div variants={item} className="flex items-end justify-between gap-3">
-          <h2 id="choose-subject" className="flex items-center gap-3 font-display text-xl font-bold tracking-tight sm:text-2xl"><span aria-hidden="true" className="h-6 w-1 rounded-full bg-gradient-to-b from-primary to-chart-2" />{t('home.chooseSubject')}</h2>
+          <h2 id="choose-subject" className="flex items-center gap-3 font-display text-xl font-bold tracking-tight sm:text-2xl"><span aria-hidden="true" className="h-6 w-1 rounded-full bg-gradient-to-b from-indigo-700 to-cyan-700" />{t('home.chooseSubject')}</h2>
           <button
             type="button"
             onClick={() => navigate('/practice')}
@@ -775,7 +775,7 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
                 <button className="rounded font-semibold text-primary underline-offset-4 outline-none transition-colors hover:text-chart-2 hover:underline focus-visible:ring-2 focus-visible:ring-ring" onClick={() => navigate('/login')}>{t('nav.signIn')}</button>{' '}
                 to unlock weak-chapter drills, accuracy trends and your personal practice map.
               </p>
-              <Button className="group mt-5 h-11 w-full gap-2 rounded-full bg-gradient-to-r from-primary to-chart-2 font-semibold text-white shadow-[0_14px_34px_-14px_var(--primary)] transition-all duration-200 hover:-translate-y-px hover:shadow-[0_18px_40px_-14px_var(--primary)] active:translate-y-0 active:scale-[0.98] motion-reduce:transition-none motion-reduce:hover:translate-y-0" onClick={() => navigate('/practice')}>
+              <Button className="group mt-5 h-11 w-full gap-2 rounded-full bg-gradient-to-r from-indigo-700 to-cyan-700 font-semibold text-white shadow-[0_14px_34px_-14px_var(--primary)] transition-all duration-200 hover:-translate-y-px hover:shadow-[0_18px_40px_-14px_var(--primary)] active:translate-y-0 active:scale-[0.98] motion-reduce:transition-none motion-reduce:hover:translate-y-0" onClick={() => navigate('/practice')}>
                 <Dice5 className="h-4 w-4" /> Start mixed practice
               </Button>
             </div>
@@ -803,7 +803,7 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
                   <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200 group-hover:translate-x-0.5" />
                 </button>
               ))}
-              <Button className="group mt-2 h-11 w-full gap-2 rounded-full bg-gradient-to-r from-primary to-chart-2 font-semibold text-white shadow-[0_14px_34px_-14px_var(--primary)] transition-all duration-200 hover:-translate-y-px hover:shadow-[0_18px_40px_-14px_var(--primary)] active:translate-y-0 active:scale-[0.98] motion-reduce:transition-none motion-reduce:hover:translate-y-0" onClick={() => navigate(`/practice?chapters=${encodeURIComponent(focusChapters.map((c) => c.key).join(','))}`)}>
+              <Button className="group mt-2 h-11 w-full gap-2 rounded-full bg-gradient-to-r from-indigo-700 to-cyan-700 font-semibold text-white shadow-[0_14px_34px_-14px_var(--primary)] transition-all duration-200 hover:-translate-y-px hover:shadow-[0_18px_40px_-14px_var(--primary)] active:translate-y-0 active:scale-[0.98] motion-reduce:transition-none motion-reduce:hover:translate-y-0" onClick={() => navigate(`/practice?chapters=${encodeURIComponent(focusChapters.map((c) => c.key).join(','))}`)}>
                 <Dice5 className="h-4 w-4" /> Drill these {focusChapters.length} chapters
               </Button>
             </div>
@@ -816,7 +816,7 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
                   ? t('home.noWeak')
                   : t('home.noAttemptsWeak')}
               </p>
-              <Button className="group mt-4 h-11 w-full gap-2 rounded-full bg-gradient-to-r from-primary to-chart-2 font-semibold text-white shadow-[0_14px_34px_-14px_var(--primary)] transition-all duration-200 hover:-translate-y-px hover:shadow-[0_18px_40px_-14px_var(--primary)] active:translate-y-0 active:scale-[0.98] motion-reduce:transition-none motion-reduce:hover:translate-y-0" onClick={() => navigate('/practice')}>
+              <Button className="group mt-4 h-11 w-full gap-2 rounded-full bg-gradient-to-r from-indigo-700 to-cyan-700 font-semibold text-white shadow-[0_14px_34px_-14px_var(--primary)] transition-all duration-200 hover:-translate-y-px hover:shadow-[0_18px_40px_-14px_var(--primary)] active:translate-y-0 active:scale-[0.98] motion-reduce:transition-none motion-reduce:hover:translate-y-0" onClick={() => navigate('/practice')}>
                 <Dice5 className="h-4 w-4" /> Start mixed practice
               </Button>
             </div>
@@ -905,7 +905,7 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
             )}
           </div>
           <div className="flex shrink-0 flex-col gap-2 sm:flex-row lg:flex-col">
-            <Button onClick={() => navigate('/pyq')} className="group h-11 gap-2 rounded-full bg-gradient-to-r from-primary to-chart-2 px-5 font-semibold text-white shadow-[0_14px_34px_-14px_var(--primary)] transition-all duration-200 hover:-translate-y-px hover:shadow-[0_18px_40px_-14px_var(--primary)] active:translate-y-0 active:scale-[0.98] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+            <Button onClick={() => navigate('/pyq')} className="group h-11 gap-2 rounded-full bg-gradient-to-r from-indigo-700 to-cyan-700 px-5 font-semibold text-white shadow-[0_14px_34px_-14px_var(--primary)] transition-all duration-200 hover:-translate-y-px hover:shadow-[0_18px_40px_-14px_var(--primary)] active:translate-y-0 active:scale-[0.98] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
               <Library className="h-4 w-4" /> Browse PYQ Library
             </Button>
             {latestYear && (
@@ -975,7 +975,7 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
               onClick={f.onClick}
               className="group surface surface-hover relative flex h-full w-full flex-col overflow-hidden rounded-[1.5rem] p-5 text-left ring-1 ring-inset ring-foreground/[0.03] transition-all duration-300 before:pointer-events-none before:absolute before:inset-x-6 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-chart-2/55 before:to-transparent before:opacity-0 before:transition-opacity before:duration-300 hover:before:opacity-100 active:scale-[0.98] outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none sm:p-6"
             >
-              <div className="mb-4 inline-flex w-fit rounded-2xl bg-gradient-to-br from-primary/[0.18] to-chart-2/[0.1] p-3 shadow-[inset_0_1px_0_rgb(255_255_255/0.1)] ring-1 ring-inset ring-primary/20 transition-all duration-300 group-hover:from-primary group-hover:via-primary group-hover:to-chart-2 group-hover:shadow-[0_12px_28px_-12px_var(--primary)] group-hover:ring-white/25 motion-reduce:transition-none">
+              <div className="mb-4 inline-flex w-fit rounded-2xl bg-gradient-to-br from-primary/[0.18] to-chart-2/[0.1] p-3 shadow-[inset_0_1px_0_rgb(255_255_255/0.1)] ring-1 ring-inset ring-primary/20 transition-all duration-300 group-hover:from-indigo-700 group-hover:via-indigo-600 group-hover:to-cyan-700 group-hover:shadow-[0_12px_28px_-12px_var(--primary)] group-hover:ring-white/25 motion-reduce:transition-none">
                 <f.icon className="h-5 w-5 text-primary transition-all duration-300 group-hover:scale-110 group-hover:text-white motion-reduce:transition-none" />
               </div>
               <div className="font-display text-base font-semibold tracking-tight">{f.title}</div>

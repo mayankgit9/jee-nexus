@@ -71,7 +71,7 @@ export function ExamInstructions(props: ExamInstructionsProps) {
             <Badge variant="outline" className="hidden shrink-0 rounded-full border-amber-400/40 bg-amber-400/10 font-semibold text-amber-700 dark:text-amber-300 sm:inline-flex">{props.patternName}</Badge>
           </div>
           <div role="timer" aria-label={`Time remaining ${props.timeLabel}`} className={cn('flex min-h-11 shrink-0 items-center gap-2 rounded-full border px-4 py-2 font-mono text-base font-bold tabular-nums shadow-md',
-            props.lowTime ? 'motion-safe:animate-pulse border-rose-500/60 bg-rose-500/15 text-rose-700 shadow-rose-500/15 dark:text-rose-300' : 'border-transparent bg-gradient-to-r from-indigo-600 to-cyan-500 text-white shadow-indigo-500/25')}>
+            props.lowTime ? 'motion-safe:animate-pulse border-rose-500/60 bg-rose-500/15 text-rose-700 shadow-rose-500/15 dark:text-rose-300' : 'border-transparent bg-gradient-to-r from-indigo-700 to-cyan-700 text-white shadow-indigo-500/25')}>
             <Timer className="h-4 w-4" />
             {props.timeLabel}
           </div>
@@ -108,7 +108,7 @@ export function ExamInstructions(props: ExamInstructionsProps) {
           {/* pattern */}
           <section className="rounded-[1.75rem] border border-border/70 bg-card/70 bg-gradient-to-br from-indigo-500/[0.07] via-transparent to-cyan-500/[0.05] shadow-[0_20px_55px_-28px_rgba(15,23,42,0.55)] backdrop-blur-xl p-5 sm:p-7">
             <h2 className="mb-4 flex items-center gap-2.5 text-sm font-bold uppercase tracking-[0.14em] text-indigo-700 dark:text-cyan-300">
-              <Clock3 className="h-8 w-8 rounded-xl bg-gradient-to-br from-indigo-600 to-cyan-500 p-1.5 text-white shadow-md shadow-indigo-500/25" /> Paper pattern
+              <Clock3 className="h-8 w-8 rounded-xl bg-gradient-to-br from-indigo-700 to-cyan-700 p-1.5 text-white shadow-md shadow-indigo-500/25" /> Paper pattern
             </h2>
             <div className="grid grid-cols-2 gap-2 text-sm sm:grid-cols-4">
               <Stat label="Total questions" value={props.totalQuestions} />
@@ -227,7 +227,7 @@ export function ExamInstructions(props: ExamInstructionsProps) {
                 and that tab switches are counted. I am ready to begin.
               </span>
             </label>
-            <Button className="mt-5 h-auto min-h-12 w-full whitespace-normal px-6 py-3 text-base sm:w-auto sm:px-10 rounded-full border-0 bg-gradient-to-r from-indigo-600 via-indigo-500 to-cyan-500 font-semibold text-white shadow-lg shadow-indigo-500/25 hover:from-indigo-500 hover:to-cyan-400 focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background" disabled={!declared} onClick={props.onStart}>
+            <Button className="mt-5 h-auto min-h-12 w-full whitespace-normal px-6 py-3 text-base sm:w-auto sm:px-10 rounded-full border-0 bg-gradient-to-r from-indigo-700 via-indigo-600 to-cyan-700 font-semibold text-white shadow-lg shadow-indigo-500/25 hover:from-indigo-600 hover:to-cyan-700 focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background" disabled={!declared} onClick={props.onStart}>
               <FileCheck className="mr-2 h-5 w-5" /> {props.resumed ? 'Resume exam' : 'Start exam'}
             </Button>
             {!declared && <p className="mt-2 text-xs text-muted-foreground">Tick the declaration to enable the start button.</p>}

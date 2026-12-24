@@ -428,7 +428,7 @@ function AppShell() {
                   className={cn(
                     'flex h-7 w-7 shrink-0 items-center justify-center rounded-[0.65rem] ring-1 ring-inset transition-all duration-200 motion-reduce:transition-none',
                     view === n.view
-                      ? 'bg-gradient-to-br from-primary via-primary to-chart-2 text-white shadow-[0_8px_20px_-8px_var(--primary)] ring-white/25'
+                      ? 'bg-gradient-to-br from-indigo-700 via-indigo-600 to-cyan-700 text-white shadow-[0_8px_20px_-8px_var(--primary)] ring-white/25'
                       : 'bg-foreground/[0.04] text-muted-foreground ring-foreground/[0.06] group-hover:bg-primary/10 group-hover:text-primary group-hover:ring-primary/25'
                   )}
                 >
@@ -462,7 +462,7 @@ function AppShell() {
                 className={cn(
                   'flex h-7 w-7 shrink-0 items-center justify-center rounded-[0.65rem] ring-1 ring-inset transition-all duration-200 motion-reduce:transition-none',
                   view === 'admin'
-                    ? 'bg-gradient-to-br from-primary via-primary to-chart-2 text-white shadow-[0_8px_20px_-8px_var(--primary)] ring-white/25'
+                    ? 'bg-gradient-to-br from-indigo-700 via-indigo-600 to-cyan-700 text-white shadow-[0_8px_20px_-8px_var(--primary)] ring-white/25'
                     : 'bg-foreground/[0.04] text-muted-foreground ring-foreground/[0.06] group-hover:bg-primary/10 group-hover:text-primary group-hover:ring-primary/25'
                 )}
               >
@@ -523,7 +523,7 @@ function AppShell() {
 
             {/* desktop: breadcrumb-lite page label (view name) */}
             <div className="hidden min-w-0 items-center gap-2.5 lg:flex">
-              <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-gradient-to-br from-primary to-chart-2 shadow-[0_0_10px_1px_var(--primary)]" />
+              <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-gradient-to-br from-indigo-700 to-cyan-700 shadow-[0_0_10px_1px_var(--primary)]" />
               <span className="truncate font-display text-[15px] font-semibold tracking-tight text-foreground/90">
                 {(() => { const navItem = ALL_NAV.find((n) => n.view === view); return navItem ? t(navItem.labelKey) : view === 'admin' ? t('nav.admin') : view === 'settings' ? t('nav.settings') : view === 'login' || view === 'profile' ? t('nav.account') : 'JEE NEXUS' })()}
               </span>
@@ -561,7 +561,7 @@ function AppShell() {
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
                       <Button variant="ghost" size="sm" className="h-10 gap-2 rounded-full border border-border/60 bg-card/50 py-0 pl-1.5 pr-2.5 backdrop-blur transition-all duration-200 hover:border-primary/35 hover:bg-card active:scale-[0.98] motion-reduce:transition-none" aria-label="Account menu">
-                        <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-primary to-chart-2 text-xs font-bold text-white shadow-[0_6px_18px_-6px_var(--primary)] ring-1 ring-white/25">
+                        <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-indigo-700 to-cyan-700 text-xs font-bold text-white shadow-[0_6px_18px_-6px_var(--primary)] ring-1 ring-white/25">
                           {(user.name ?? user.username)[0].toUpperCase()}
                         </span>
                         <span className="hidden max-w-[110px] truncate sm:inline">{(user.name ?? 'You').split(' ')[0]}</span>
@@ -598,7 +598,7 @@ function AppShell() {
                     </DropdownMenuContent>
                   </DropdownMenu>
                 ) : (
-                  <Button size="sm" onClick={() => navigate('/login')} className="h-10 shrink-0 gap-1.5 whitespace-nowrap rounded-full bg-gradient-to-r from-primary to-chart-2 px-3 text-[13px] font-semibold min-[420px]:px-4 min-[420px]:text-sm text-white shadow-[0_12px_32px_-12px_var(--primary)] transition-all duration-200 hover:-translate-y-px hover:shadow-[0_16px_38px_-12px_var(--primary)] active:translate-y-0 active:scale-[0.98] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+                  <Button size="sm" onClick={() => navigate('/login')} className="h-10 shrink-0 gap-1.5 whitespace-nowrap rounded-full bg-gradient-to-r from-indigo-700 to-cyan-700 px-3 text-[13px] font-semibold min-[420px]:px-4 min-[420px]:text-sm text-white shadow-[0_12px_32px_-12px_var(--primary)] transition-all duration-200 hover:-translate-y-px hover:shadow-[0_16px_38px_-12px_var(--primary)] active:translate-y-0 active:scale-[0.98] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
                     <LogIn className="hidden h-4 w-4 min-[420px]:block" /> {t('nav.signIn')}
                   </Button>
                 )
@@ -631,7 +631,7 @@ function AppShell() {
                             : 'border-transparent text-muted-foreground hover:bg-foreground/[0.045] hover:text-foreground'
                         )}
                       >
-                        <span className={cn('flex h-8 w-8 shrink-0 items-center justify-center rounded-[0.7rem] ring-1 ring-inset transition-all duration-200', view === n.view ? 'bg-gradient-to-br from-primary via-primary to-chart-2 text-white shadow-[0_8px_20px_-8px_var(--primary)] ring-white/25' : 'bg-foreground/[0.04] ring-foreground/[0.06] group-hover:bg-primary/10 group-hover:text-primary group-hover:ring-primary/25')}>
+                        <span className={cn('flex h-8 w-8 shrink-0 items-center justify-center rounded-[0.7rem] ring-1 ring-inset transition-all duration-200', view === n.view ? 'bg-gradient-to-br from-indigo-700 via-indigo-600 to-cyan-700 text-white shadow-[0_8px_20px_-8px_var(--primary)] ring-white/25' : 'bg-foreground/[0.04] ring-foreground/[0.06] group-hover:bg-primary/10 group-hover:text-primary group-hover:ring-primary/25')}>
                           <n.icon className="h-4 w-4" />
                         </span>
                         {t(n.labelKey)}
@@ -651,7 +651,7 @@ function AppShell() {
                         : 'border-transparent text-muted-foreground hover:bg-foreground/[0.045] hover:text-foreground'
                     )}
                   >
-                    <span className={cn('flex h-8 w-8 shrink-0 items-center justify-center rounded-[0.7rem] ring-1 ring-inset transition-all duration-200', view === 'admin' ? 'bg-gradient-to-br from-primary via-primary to-chart-2 text-white shadow-[0_8px_20px_-8px_var(--primary)] ring-white/25' : 'bg-foreground/[0.04] ring-foreground/[0.06] group-hover:bg-primary/10 group-hover:text-primary group-hover:ring-primary/25')}>
+                    <span className={cn('flex h-8 w-8 shrink-0 items-center justify-center rounded-[0.7rem] ring-1 ring-inset transition-all duration-200', view === 'admin' ? 'bg-gradient-to-br from-indigo-700 via-indigo-600 to-cyan-700 text-white shadow-[0_8px_20px_-8px_var(--primary)] ring-white/25' : 'bg-foreground/[0.04] ring-foreground/[0.06] group-hover:bg-primary/10 group-hover:text-primary group-hover:ring-primary/25')}>
                       <ShieldCheck className="h-4 w-4" />
                     </span>
                     {t(ADMIN_NAV.labelKey)}

@@ -229,14 +229,14 @@ export function ExamCalculator({ onClose }: { onClose: () => void }) {
     { label: '0', action: () => append('0'), className: btn },
     { label: '.', action: () => append('.'), className: btn },
     { label: '%', action: () => append('%'), className: fnBtn, aria: 'Percent' },
-    { label: '=', action: evaluate, className: cn(btn, 'border-transparent bg-gradient-to-r from-indigo-600 to-cyan-500 font-bold text-white shadow-lg shadow-indigo-500/25 hover:from-indigo-500 hover:to-cyan-400'), aria: 'Equals' },
+    { label: '=', action: evaluate, className: cn(btn, 'border-transparent bg-gradient-to-r from-indigo-700 to-cyan-700 font-bold text-white shadow-lg shadow-indigo-500/25 hover:from-indigo-600 hover:to-cyan-700'), aria: 'Equals' },
   ]
 
   return (
     <div className="fixed bottom-3 left-3 z-[80] max-h-[calc(100dvh-1.5rem)] w-[340px] max-w-[calc(100vw-1.5rem)] overflow-y-auto rounded-[1.75rem] border border-border/70 bg-card/70 bg-gradient-to-br from-indigo-500/[0.07] via-transparent to-cyan-500/[0.05] shadow-[0_20px_55px_-28px_rgba(15,23,42,0.55)] backdrop-blur-xl bg-card/90 p-4" role="dialog" aria-label="Scientific calculator">
       <div className="mb-2 flex items-center justify-between">
         <span className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-          <Calculator className="h-7 w-7 rounded-xl bg-gradient-to-br from-indigo-600 to-cyan-500 p-1.5 text-white shadow-md shadow-indigo-500/25" /> Calculator
+          <Calculator className="h-7 w-7 rounded-xl bg-gradient-to-br from-indigo-700 to-cyan-700 p-1.5 text-white shadow-md shadow-indigo-500/25" /> Calculator
         </span>
         <div className="flex items-center gap-1 text-[11px] text-muted-foreground">
           {(['mc', 'mr', 'm+', 'm-'] as const).map((op) => (

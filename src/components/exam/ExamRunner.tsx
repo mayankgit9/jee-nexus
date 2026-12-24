@@ -752,10 +752,10 @@ export function ExamRunner({ data, onFinish }: { data: StartResponse; onFinish: 
                 A+
               </button>
             </div>
-            <button type="button" className={cn(headerBtn, calcOpen && 'border-transparent bg-gradient-to-r from-indigo-600 to-cyan-500 text-white shadow-md shadow-indigo-500/25')} onClick={() => setCalcOpen((o) => !o)} aria-label="Toggle calculator" title="Calculator">
+            <button type="button" className={cn(headerBtn, calcOpen && 'border-transparent bg-gradient-to-r from-indigo-700 to-cyan-700 text-white shadow-md shadow-indigo-500/25')} onClick={() => setCalcOpen((o) => !o)} aria-label="Toggle calculator" title="Calculator">
               <Calculator className="h-4 w-4" />
             </button>
-            <button type="button" className={cn(headerBtn, scratchOpen && 'border-transparent bg-gradient-to-r from-indigo-600 to-cyan-500 text-white shadow-md shadow-indigo-500/25')} onClick={() => setScratchOpen((o) => !o)} aria-label="Toggle rough-work scratchpad" title="Rough work">
+            <button type="button" className={cn(headerBtn, scratchOpen && 'border-transparent bg-gradient-to-r from-indigo-700 to-cyan-700 text-white shadow-md shadow-indigo-500/25')} onClick={() => setScratchOpen((o) => !o)} aria-label="Toggle rough-work scratchpad" title="Rough work">
               <NotebookPen className="h-4 w-4" />
             </button>
             <button type="button" className={headerBtn} onClick={() => setHelpOpen(true)} aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)">
@@ -775,7 +775,7 @@ export function ExamRunner({ data, onFinish }: { data: StartResponse; onFinish: 
               <LogOut className="mr-1.5 h-4 w-4" /> Save &amp; Exit
             </Button>
             <div role="timer" aria-label={`Time remaining ${timeLabel}`} className={cn('flex min-h-11 items-center gap-2 rounded-full border px-4 py-2 font-mono text-base font-bold tabular-nums shadow-md',
-              lowTime ? 'motion-safe:animate-pulse border-rose-500/60 bg-rose-500/15 text-rose-700 shadow-rose-500/15 dark:text-rose-300' : 'border-transparent bg-gradient-to-r from-indigo-600 to-cyan-500 text-white shadow-indigo-500/25')}>
+              lowTime ? 'motion-safe:animate-pulse border-rose-500/60 bg-rose-500/15 text-rose-700 shadow-rose-500/15 dark:text-rose-300' : 'border-transparent bg-gradient-to-r from-indigo-700 to-cyan-700 text-white shadow-indigo-500/25')}>
               <Timer className="h-4 w-4" />
               {timeLabel}
             </div>
@@ -806,7 +806,7 @@ export function ExamRunner({ data, onFinish }: { data: StartResponse; onFinish: 
           {/* question card */}
           <ScrollArea className="min-h-0 flex-1 rounded-[1.75rem] border border-border/70 bg-card/70 bg-gradient-to-br from-indigo-500/[0.07] via-transparent to-cyan-500/[0.05] shadow-[0_20px_55px_-28px_rgba(15,23,42,0.55)] backdrop-blur-xl p-5 sm:p-7">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
-              <span className="rounded-full bg-gradient-to-r from-indigo-600 to-cyan-500 px-3 py-1 font-bold text-white shadow-md shadow-indigo-500/20">Question {currentIndex + 1} of {questions.length}</span>
+              <span className="rounded-full bg-gradient-to-r from-indigo-700 to-cyan-700 px-3 py-1 font-bold text-white shadow-md shadow-indigo-500/20">Question {currentIndex + 1} of {questions.length}</span>
               {/* subject/section + type only — chapter/source stay hidden in exam mode */}
               <span>{sections[sectionIdx]?.label} · {typeLabel(q.type, marking)}</span>
               <span className="flex items-center gap-1.5">
@@ -886,7 +886,7 @@ export function ExamRunner({ data, onFinish }: { data: StartResponse; onFinish: 
                         onChange={() => selectOption(opt.idx)}
                         className="mt-1.5 h-4 w-4 shrink-0 accent-indigo-500"
                       />
-                      <span className={cn('flex h-8 w-8 shrink-0 items-center justify-center rounded-full border font-mono text-sm font-bold', sel ? 'border-transparent bg-gradient-to-r from-indigo-600 to-cyan-500 text-white shadow-md shadow-indigo-500/25' : 'border-border/80 bg-background/60 text-muted-foreground')}>{OPTION_LABELS[opt.idx]}</span>
+                      <span className={cn('flex h-8 w-8 shrink-0 items-center justify-center rounded-full border font-mono text-sm font-bold', sel ? 'border-transparent bg-gradient-to-r from-indigo-700 to-cyan-700 text-white shadow-md shadow-indigo-500/25' : 'border-border/80 bg-background/60 text-muted-foreground')}>{OPTION_LABELS[opt.idx]}</span>
                       <span className="min-w-0 flex-1 leading-relaxed"><MathText option text={opt.text} /></span>
                     </label>
                   )
@@ -927,7 +927,7 @@ export function ExamRunner({ data, onFinish }: { data: StartResponse; onFinish: 
               <Eraser className="mr-1 h-4 w-4" /> Clear Response
             </Button>
             <div className="flex-1" />
-            <Button className="h-auto min-h-11 flex-1 whitespace-normal break-words px-4 py-2 leading-tight sm:flex-none rounded-full border-0 bg-gradient-to-r from-indigo-600 via-indigo-500 to-cyan-500 font-semibold text-white shadow-lg shadow-indigo-500/25 hover:from-indigo-500 hover:to-cyan-400 focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background" onClick={saveAndNext}>
+            <Button className="h-auto min-h-11 flex-1 whitespace-normal break-words px-4 py-2 leading-tight sm:flex-none rounded-full border-0 bg-gradient-to-r from-indigo-700 via-indigo-600 to-cyan-700 font-semibold text-white shadow-lg shadow-indigo-500/25 hover:from-indigo-600 hover:to-cyan-700 focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background" onClick={saveAndNext}>
               <Save className="mr-1 h-4 w-4" /> {currentIndex === questions.length - 1 ? 'Save & Review Submit' : 'Save & Next'}
             </Button>
           </div>
@@ -945,7 +945,7 @@ export function ExamRunner({ data, onFinish }: { data: StartResponse; onFinish: 
             </div>
           </div>
           <ScrollArea className="flex-1 p-4">
-            <div className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground"><span aria-hidden className="h-1.5 w-6 rounded-full bg-gradient-to-r from-indigo-500 to-cyan-400" />
+            <div className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground"><span aria-hidden className="h-1.5 w-6 rounded-full bg-gradient-to-r from-indigo-700 to-cyan-700" />
               {sections[sectionIdx].label}
             </div>
             <div className="grid grid-cols-5 gap-2">
@@ -1020,7 +1020,7 @@ export function ExamRunner({ data, onFinish }: { data: StartResponse; onFinish: 
       {paused && (
         <div className="fixed inset-0 z-[70] flex items-center justify-center overflow-y-auto bg-background/90 bg-[radial-gradient(50rem_26rem_at_50%_0%,rgba(99,102,241,0.22),transparent_65%)] p-4 backdrop-blur-md" role="dialog" aria-modal="true" aria-label="Test paused">
           <div className="w-full max-w-md rounded-[1.75rem] border border-border/70 bg-card/70 bg-gradient-to-br from-indigo-500/[0.07] via-transparent to-cyan-500/[0.05] shadow-[0_20px_55px_-28px_rgba(15,23,42,0.55)] backdrop-blur-xl p-6 text-center sm:p-8">
-            <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-[1.25rem] bg-gradient-to-br from-amber-400 to-amber-500 text-white shadow-lg shadow-amber-500/25">
+            <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-[1.25rem] bg-gradient-to-br from-amber-700 to-orange-700 text-white shadow-lg shadow-amber-500/25">
               <Pause className="h-7 w-7" />
             </div>
             <h2 className="text-xl font-bold">Test paused</h2>
@@ -1028,14 +1028,14 @@ export function ExamRunner({ data, onFinish }: { data: StartResponse; onFinish: 
               The server clock is frozen — paused time does not count against you.
               Resume shifts your deadline by the time you were away.
             </p>
-            <div className="mx-auto mt-4 flex w-fit max-w-full flex-wrap items-center justify-center gap-2 rounded-full border border-transparent bg-gradient-to-r from-indigo-600 to-cyan-500 px-5 py-2.5 font-mono text-lg font-bold tabular-nums text-white shadow-lg shadow-indigo-500/25">
+            <div className="mx-auto mt-4 flex w-fit max-w-full flex-wrap items-center justify-center gap-2 rounded-full border border-transparent bg-gradient-to-r from-indigo-700 to-cyan-700 px-5 py-2.5 font-mono text-lg font-bold tabular-nums text-white shadow-lg shadow-indigo-500/25">
               <Timer className="h-5 w-5" /> {timeLabel}
               <span className="font-sans text-xs font-medium">remaining</span>
             </div>
             <p className="mt-3 text-xs text-muted-foreground">
               {counts.answered + counts.answeredMarked} of {questions.length} answered · answers autosaved
             </p>
-            <Button className="mt-5 h-auto min-h-12 w-full whitespace-normal text-base rounded-full border-0 bg-gradient-to-r from-indigo-600 via-indigo-500 to-cyan-500 font-semibold text-white shadow-lg shadow-indigo-500/25 hover:from-indigo-500 hover:to-cyan-400 focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background" onClick={() => void resumeExam()} disabled={pauseBusy}>
+            <Button className="mt-5 h-auto min-h-12 w-full whitespace-normal text-base rounded-full border-0 bg-gradient-to-r from-indigo-700 via-indigo-600 to-cyan-700 font-semibold text-white shadow-lg shadow-indigo-500/25 hover:from-indigo-600 hover:to-cyan-700 focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background" onClick={() => void resumeExam()} disabled={pauseBusy}>
               {pauseBusy ? <Loader2 className="mr-2 h-5 w-5 motion-safe:animate-spin" /> : <Play className="mr-2 h-5 w-5" />}
               {pauseBusy ? 'Resuming…' : 'Resume test'}
             </Button>
@@ -1097,7 +1097,7 @@ export function ExamRunner({ data, onFinish }: { data: StartResponse; onFinish: 
                 <Pause className="mr-1.5 h-4 w-4" /> Pause instead
               </Button>
             )}
-            <Button className="h-auto min-h-11 whitespace-normal rounded-full border-0 bg-gradient-to-r from-indigo-600 via-indigo-500 to-cyan-500 font-semibold text-white shadow-lg shadow-indigo-500/25 hover:from-indigo-500 hover:to-cyan-400 focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background" onClick={saveAndExit} disabled={exiting}>
+            <Button className="h-auto min-h-11 whitespace-normal rounded-full border-0 bg-gradient-to-r from-indigo-700 via-indigo-600 to-cyan-700 font-semibold text-white shadow-lg shadow-indigo-500/25 hover:from-indigo-600 hover:to-cyan-700 focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background" onClick={saveAndExit} disabled={exiting}>
               {exiting ? 'Saving…' : 'Save & Exit'}
             </Button>
           </DialogFooter>
@@ -1130,7 +1130,7 @@ export function ExamRunner({ data, onFinish }: { data: StartResponse; onFinish: 
             ))}
           </div>
           <DialogFooter>
-            <Button className="min-h-11 px-6 rounded-full border-0 bg-gradient-to-r from-indigo-600 via-indigo-500 to-cyan-500 font-semibold text-white shadow-lg shadow-indigo-500/25 hover:from-indigo-500 hover:to-cyan-400 focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background" onClick={() => setHelpOpen(false)}>Done</Button>
+            <Button className="min-h-11 px-6 rounded-full border-0 bg-gradient-to-r from-indigo-700 via-indigo-600 to-cyan-700 font-semibold text-white shadow-lg shadow-indigo-500/25 hover:from-indigo-600 hover:to-cyan-700 focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background" onClick={() => setHelpOpen(false)}>Done</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>

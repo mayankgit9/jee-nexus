@@ -560,7 +560,7 @@ export function LanguageToggle({ className }: { className?: string }) {
           className={cn(
             'flex h-8 min-w-7 items-center justify-center rounded-full px-1.5 outline-none min-[420px]:min-w-9 min-[420px]:px-2 transition-all duration-200 focus-visible:ring-2 focus-visible:ring-ring active:scale-95 motion-reduce:transition-none',
             lang === o.value
-              ? 'bg-gradient-to-r from-primary to-chart-2 text-white shadow-[0_8px_20px_-8px_var(--primary)]'
+              ? 'bg-gradient-to-r from-indigo-700 to-cyan-700 text-white shadow-[0_8px_20px_-8px_var(--primary)]'
               : 'text-muted-foreground hover:text-foreground'
           )}
         >

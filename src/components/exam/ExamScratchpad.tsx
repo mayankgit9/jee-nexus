@@ -140,13 +140,13 @@ export function ExamScratchpad({ attemptId, onClose }: { attemptId: string; onCl
 
   const toolBtn = (active: boolean) =>
     cn('flex min-h-10 items-center gap-1.5 whitespace-normal rounded-full border px-3.5 py-1.5 text-xs font-bold transition-[color,background-color,border-color,box-shadow,transform] duration-200 motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/80 focus-visible:ring-offset-2 focus-visible:ring-offset-background',
-      active ? 'border-transparent bg-gradient-to-r from-indigo-600 to-cyan-500 text-white shadow-md shadow-indigo-500/25' : 'border-border/80 bg-background/40 backdrop-blur hover:border-indigo-400/50')
+      active ? 'border-transparent bg-gradient-to-r from-indigo-700 to-cyan-700 text-white shadow-md shadow-indigo-500/25' : 'border-border/80 bg-background/40 backdrop-blur hover:border-indigo-400/50')
 
   return (
     <div className="fixed bottom-3 right-3 z-[80] flex max-h-[calc(100dvh-1.5rem)] w-[560px] max-w-[calc(100vw-1.5rem)] flex-col overflow-y-auto rounded-[1.75rem] border border-border/70 bg-card/70 bg-gradient-to-br from-indigo-500/[0.07] via-transparent to-cyan-500/[0.05] shadow-[0_20px_55px_-28px_rgba(15,23,42,0.55)] backdrop-blur-xl bg-card/90 p-4" role="dialog" aria-label="Rough work scratchpad">
       <div className="mb-2 flex flex-wrap items-center gap-2">
         <span className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-          <NotebookPen className="h-7 w-7 rounded-xl bg-gradient-to-br from-amber-500 to-amber-400 p-1.5 text-white shadow-md shadow-amber-500/25" /> Rough work
+          <NotebookPen className="h-7 w-7 rounded-xl bg-gradient-to-br from-amber-700 to-orange-700 p-1.5 text-white shadow-md shadow-amber-500/25" /> Rough work
         </span>
         <div className="flex gap-1.5">
           <button type="button" className={toolBtn(mode === 'draw')} onClick={() => setMode('draw')}>

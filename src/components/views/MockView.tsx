@@ -157,7 +157,7 @@ function BuilderChip({ active, onClick, children }: { active: boolean; onClick: 
       onClick={onClick}
       className={cn(
         'min-h-11 max-w-full whitespace-normal break-words rounded-full border px-4 py-2 text-sm font-medium transition-[color,background-color,border-color,box-shadow,transform] duration-200 motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/80 focus-visible:ring-offset-2 focus-visible:ring-offset-background',
-        active ? 'border-transparent bg-gradient-to-r from-indigo-600 to-cyan-500 font-semibold text-white shadow-md shadow-indigo-500/25' : 'border-border/80 bg-background/40 text-muted-foreground backdrop-blur hover:-translate-y-px hover:border-indigo-400/50 hover:text-foreground motion-reduce:hover:translate-y-0'
+        active ? 'border-transparent bg-gradient-to-r from-indigo-700 to-cyan-700 font-semibold text-white shadow-md shadow-indigo-500/25' : 'border-border/80 bg-background/40 text-muted-foreground backdrop-blur hover:-translate-y-px hover:border-indigo-400/50 hover:text-foreground motion-reduce:hover:translate-y-0'
       )}
     >
       {children}
@@ -211,7 +211,7 @@ function PaperCard({ paper, busyKey, onTake }: { paper: PyqPaper; busyKey: strin
           </p>
         )}
         <div className="mt-auto grid grid-cols-1 gap-2 min-[400px]:grid-cols-2">
-          <Button size="sm" className="h-auto min-h-11 min-w-0 whitespace-normal break-words px-3 py-2.5 text-center leading-tight rounded-full border-0 bg-gradient-to-r from-indigo-600 via-indigo-500 to-cyan-500 font-semibold text-white shadow-lg shadow-indigo-500/25 hover:from-indigo-500 hover:to-cyan-400 focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background" onClick={() => onTake('simulated')} disabled={busyKey !== null && busyKey.startsWith(busy)}>
+          <Button size="sm" className="h-auto min-h-11 min-w-0 whitespace-normal break-words px-3 py-2.5 text-center leading-tight rounded-full border-0 bg-gradient-to-r from-indigo-700 via-indigo-600 to-cyan-700 font-semibold text-white shadow-lg shadow-indigo-500/25 hover:from-indigo-600 hover:to-cyan-700 focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background" onClick={() => onTake('simulated')} disabled={busyKey !== null && busyKey.startsWith(busy)}>
             {busyKey === `${busy}::sim`
               ? <><Loader2 className="mr-1.5 h-3.5 w-3.5 motion-safe:animate-spin" /> Preparing…</>
               : 'Timed Mock · 180 min'}
@@ -275,7 +275,7 @@ function PyqPapersSection({ loggedIn, onTakePaper, startingKey }: {
                 className={cn(
                   'min-h-11 rounded-full border px-4 py-2 text-sm font-semibold transition-[color,background-color,border-color,box-shadow,transform] duration-200 motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/80 focus-visible:ring-offset-2 focus-visible:ring-offset-background',
                   y === activeYear
-                    ? 'border-transparent bg-gradient-to-r from-indigo-600 to-cyan-500 text-white shadow-md shadow-indigo-500/25'
+                    ? 'border-transparent bg-gradient-to-r from-indigo-700 to-cyan-700 text-white shadow-md shadow-indigo-500/25'
                     : 'border-border/80 bg-background/40 text-muted-foreground backdrop-blur hover:border-indigo-400/50 hover:text-foreground'
                 )}
               >
@@ -386,7 +386,7 @@ function GuestRunner({ data, onExit, onRequireAuth }: {
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="flex flex-wrap items-center gap-3 font-display text-3xl font-bold tracking-tight">
-            <Sparkles className="h-11 w-11 shrink-0 rounded-2xl bg-gradient-to-br from-indigo-600 to-cyan-500 p-2.5 text-white shadow-lg shadow-indigo-500/25" /> Guest sample mock
+            <Sparkles className="h-11 w-11 shrink-0 rounded-2xl bg-gradient-to-br from-indigo-700 to-cyan-700 p-2.5 text-white shadow-lg shadow-indigo-500/25" /> Guest sample mock
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
             {data.questions.length} questions · {data.durationMinutes} minutes · +4/−1 · no account needed. Results aren&apos;t saved.
@@ -412,12 +412,12 @@ function GuestRunner({ data, onExit, onRequireAuth }: {
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Your guest score</p>
-                <p className="bg-gradient-to-r from-indigo-600 to-cyan-500 bg-clip-text font-mono text-5xl font-bold tabular-nums text-transparent dark:from-indigo-300 dark:to-cyan-300">{grade.totalMarks} <span className="text-lg text-muted-foreground">/ {grade.maxMarks}</span></p>
+                <p className="bg-gradient-to-r from-indigo-700 to-cyan-700 bg-clip-text font-mono text-5xl font-bold tabular-nums text-transparent dark:from-indigo-300 dark:to-cyan-300">{grade.totalMarks} <span className="text-lg text-muted-foreground">/ {grade.maxMarks}</span></p>
                 {grade.late && <p className="mt-1 text-xs text-amber-600 dark:text-amber-400">Submitted after the time limit — graded anyway for practice.</p>}
               </div>
               <div className="flex flex-wrap gap-2">
                 <Button variant="outline" className="h-auto min-h-11 whitespace-normal rounded-full border-border/80 bg-background/40 backdrop-blur hover:border-indigo-400/50 hover:bg-indigo-500/[0.06] focus-visible:ring-2 focus-visible:ring-cyan-400/70" onClick={onExit}>Back to mocks</Button>
-                <Button className="h-auto min-h-11 whitespace-normal rounded-full border-0 bg-gradient-to-r from-indigo-600 via-indigo-500 to-cyan-500 font-semibold text-white shadow-lg shadow-indigo-500/25 hover:from-indigo-500 hover:to-cyan-400 focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background" onClick={onRequireAuth}>Create account to save progress</Button>
+                <Button className="h-auto min-h-11 whitespace-normal rounded-full border-0 bg-gradient-to-r from-indigo-700 via-indigo-600 to-cyan-700 font-semibold text-white shadow-lg shadow-indigo-500/25 hover:from-indigo-600 hover:to-cyan-700 focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background" onClick={onRequireAuth}>Create account to save progress</Button>
               </div>
             </div>
             <div className="mt-4 grid gap-2 sm:grid-cols-3">
@@ -441,7 +441,7 @@ function GuestRunner({ data, onExit, onRequireAuth }: {
             <Card key={q.examQuestionId} className={cn('rounded-[1.5rem] border border-border/70 bg-card/60 bg-gradient-to-br from-indigo-500/[0.05] via-transparent to-cyan-500/[0.04] shadow-[0_14px_40px_-24px_rgba(15,23,42,0.5)] backdrop-blur-xl py-0', g && (g.isCorrect ? 'border-emerald-500/50' : g.attempted ? 'border-rose-500/50' : ''))}>
               <CardContent className="p-5 sm:p-6">
                 <div className="mb-3 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-                  <span className="rounded-full bg-gradient-to-r from-indigo-600 to-cyan-500 px-2.5 py-1 font-mono font-bold text-white">Q{i + 1}</span>
+                  <span className="rounded-full bg-gradient-to-r from-indigo-700 to-cyan-700 px-2.5 py-1 font-mono font-bold text-white">Q{i + 1}</span>
                   <Badge variant="outline" className="capitalize">{q.section}</Badge>
                   <span>{q.question.chapterName}</span>
                   {q.question.sourceYear && <span>· JEE Main {q.question.sourceYear}</span>}
@@ -513,7 +513,7 @@ function GuestRunner({ data, onExit, onRequireAuth }: {
           <span className="text-sm text-muted-foreground">{answered}/{data.questions.length} answered</span>
           <div className="flex flex-wrap gap-2">
             <Button variant="ghost" className="min-h-11 rounded-full" onClick={onExit}>Exit</Button>
-            <Button className="h-auto min-h-11 whitespace-normal rounded-full border-0 bg-gradient-to-r from-indigo-600 via-indigo-500 to-cyan-500 font-semibold text-white shadow-lg shadow-indigo-500/25 hover:from-indigo-500 hover:to-cyan-400 focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background" onClick={submit} disabled={submitting}>
+            <Button className="h-auto min-h-11 whitespace-normal rounded-full border-0 bg-gradient-to-r from-indigo-700 via-indigo-600 to-cyan-700 font-semibold text-white shadow-lg shadow-indigo-500/25 hover:from-indigo-600 hover:to-cyan-700 focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background" onClick={submit} disabled={submitting}>
               {submitting ? <><Loader2 className="mr-2 h-4 w-4 motion-safe:animate-spin" /> Grading…</> : 'Submit & see score'}
             </Button>
           </div>
@@ -644,7 +644,7 @@ function ReminderSection() {
           <Label htmlFor="reminder-when">Date &amp; time</Label>
           <Input id="reminder-when" type="datetime-local" value={when} onChange={(e) => setWhen(e.target.value)} className="h-11 w-full min-w-0 rounded-2xl border-border/80 bg-background/50 shadow-inner sm:w-auto" />
         </div>
-        <Button className="h-auto min-h-11 whitespace-normal rounded-full border-0 bg-gradient-to-r from-indigo-600 via-indigo-500 to-cyan-500 font-semibold text-white shadow-lg shadow-indigo-500/25 hover:from-indigo-500 hover:to-cyan-400 focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background" onClick={add}><Bell className="mr-2 h-4 w-4" /> Remind me</Button>
+        <Button className="h-auto min-h-11 whitespace-normal rounded-full border-0 bg-gradient-to-r from-indigo-700 via-indigo-600 to-cyan-700 font-semibold text-white shadow-lg shadow-indigo-500/25 hover:from-indigo-600 hover:to-cyan-700 focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background" onClick={add}><Bell className="mr-2 h-4 w-4" /> Remind me</Button>
       </div>
       {reminders.length > 0 && (
         <div className="mt-4 space-y-2">
@@ -796,7 +796,7 @@ function PresetSection({ loggedIn, onStart, onRequireAuth, onGenerated }: {
                 key={d}
                 size="sm"
                 variant={d === 'mixed' ? 'default' : 'outline'}
-                className={cn('h-auto min-h-11 whitespace-normal capitalize', d === 'mixed' ? 'rounded-full border-0 bg-gradient-to-r from-indigo-600 via-indigo-500 to-cyan-500 font-semibold text-white shadow-lg shadow-indigo-500/25 hover:from-indigo-500 hover:to-cyan-400 focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background' : 'rounded-full border-border/80 bg-background/40 backdrop-blur hover:border-indigo-400/50 hover:bg-indigo-500/[0.06] focus-visible:ring-2 focus-visible:ring-cyan-400/70')}
+                className={cn('h-auto min-h-11 whitespace-normal capitalize', d === 'mixed' ? 'rounded-full border-0 bg-gradient-to-r from-indigo-700 via-indigo-600 to-cyan-700 font-semibold text-white shadow-lg shadow-indigo-500/25 hover:from-indigo-600 hover:to-cyan-700 focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background' : 'rounded-full border-border/80 bg-background/40 backdrop-blur hover:border-indigo-400/50 hover:bg-indigo-500/[0.06] focus-visible:ring-2 focus-visible:ring-cyan-400/70')}
                 disabled={busy !== null || !activeChapter}
                 onClick={() => startDpp(d)}
               >
@@ -812,7 +812,7 @@ function PresetSection({ loggedIn, onStart, onRequireAuth, onGenerated }: {
             <p className="mt-1 text-xs text-muted-foreground">
               Medium + hard across all three subjects, NTA composition (MCQ + numerical). The test that separates 98 from 99.
             </p>
-            <Button size="sm" className="mt-3 h-auto min-h-11 whitespace-normal rounded-full border-0 bg-gradient-to-r from-indigo-600 via-indigo-500 to-cyan-500 font-semibold text-white shadow-lg shadow-indigo-500/25 hover:from-indigo-500 hover:to-cyan-400 focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background" disabled={busy !== null} onClick={startRankBooster}>
+            <Button size="sm" className="mt-3 h-auto min-h-11 whitespace-normal rounded-full border-0 bg-gradient-to-r from-indigo-700 via-indigo-600 to-cyan-700 font-semibold text-white shadow-lg shadow-indigo-500/25 hover:from-indigo-600 hover:to-cyan-700 focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background" disabled={busy !== null} onClick={startRankBooster}>
               {busy === 'rank-booster' ? <><Loader2 className="mr-1.5 h-3.5 w-3.5 motion-safe:animate-spin" /> Generating…</> : 'Start Rank Booster'}
             </Button>
           </div>
@@ -862,7 +862,7 @@ function GuestSampleCard({ onGuestStart }: { onGuestStart: (data: GuestStart) =>
           {[15, 30].map((n) => (
             <BuilderChip key={n} active={count === n} onClick={() => setCount(n)}>{n} Q</BuilderChip>
           ))}
-          <Button className="h-auto min-h-11 whitespace-normal rounded-full border-0 bg-gradient-to-r from-indigo-600 via-indigo-500 to-cyan-500 font-semibold text-white shadow-lg shadow-indigo-500/25 hover:from-indigo-500 hover:to-cyan-400 focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background" onClick={start} disabled={busy}>
+          <Button className="h-auto min-h-11 whitespace-normal rounded-full border-0 bg-gradient-to-r from-indigo-700 via-indigo-600 to-cyan-700 font-semibold text-white shadow-lg shadow-indigo-500/25 hover:from-indigo-600 hover:to-cyan-700 focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background" onClick={start} disabled={busy}>
             {busy ? <><Loader2 className="mr-2 h-4 w-4 motion-safe:animate-spin" /> Preparing…</> : 'Start guest mock'}
           </Button>
         </div>
@@ -1273,7 +1273,7 @@ function CreateTestWizard({ seed, onCancel, onCreated }: {
                 onClick={() => n < step && setStep(n)}
                 className={cn(
                   'flex min-h-11 w-full items-center justify-center gap-2 whitespace-normal break-words rounded-full border px-3 py-2 text-center text-sm font-semibold transition-[color,background-color,border-color,box-shadow,transform] duration-200 motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/80 focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed',
-                  n === step ? 'border-transparent bg-gradient-to-r from-indigo-600 to-cyan-500 text-white shadow-md shadow-indigo-500/25'
+                  n === step ? 'border-transparent bg-gradient-to-r from-indigo-700 to-cyan-700 text-white shadow-md shadow-indigo-500/25'
                     : n < step ? 'border-cyan-400/40 bg-cyan-500/10 text-cyan-700 hover:bg-cyan-500/15 dark:text-cyan-300'
                     : 'border-transparent text-muted-foreground'
                 )}
@@ -1327,7 +1327,7 @@ function CreateTestWizard({ seed, onCancel, onCreated }: {
                       >
                         <span className="flex items-center justify-between font-semibold">
                           {s.label}
-                          {active && <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gradient-to-r from-indigo-600 to-cyan-500 text-white shadow-md shadow-indigo-500/25"><Check className="h-3.5 w-3.5" /></span>}
+                          {active && <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gradient-to-r from-indigo-700 to-cyan-700 text-white shadow-md shadow-indigo-500/25"><Check className="h-3.5 w-3.5" /></span>}
                         </span>
                         <span className="mt-1 block text-xs text-muted-foreground">
                           {count != null ? `${count.toLocaleString('en-IN')} PYQs in the bank` : 'Loading…'}
@@ -1453,7 +1453,7 @@ function CreateTestWizard({ seed, onCancel, onCreated }: {
                     >
                       <span className="flex items-center justify-between text-sm font-semibold">
                         {s.label}
-                        {source === s.key && <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gradient-to-r from-indigo-600 to-cyan-500 text-white shadow-md shadow-indigo-500/25"><Check className="h-3.5 w-3.5" /></span>}
+                        {source === s.key && <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gradient-to-r from-indigo-700 to-cyan-700 text-white shadow-md shadow-indigo-500/25"><Check className="h-3.5 w-3.5" /></span>}
                       </span>
                       <span className="mt-0.5 block text-xs text-muted-foreground">{s.sub}</span>
                     </button>
@@ -1607,7 +1607,7 @@ function CreateTestWizard({ seed, onCancel, onCreated }: {
                 <div className="grid gap-2 sm:grid-cols-3">
                   <div className="rounded-2xl border border-border/70 bg-background/40 px-3.5 py-2.5 backdrop-blur">
                     <p className="text-xs text-muted-foreground">Questions</p>
-                    <p className="mt-1 bg-gradient-to-r from-indigo-600 to-cyan-500 bg-clip-text font-mono text-3xl font-bold tabular-nums text-transparent dark:from-indigo-300 dark:to-cyan-300">
+                    <p className="mt-1 bg-gradient-to-r from-indigo-700 to-cyan-700 bg-clip-text font-mono text-3xl font-bold tabular-nums text-transparent dark:from-indigo-300 dark:to-cyan-300">
                       {estimating ? '…' : estimate ? estimate.requestedTotal : totalQuestions}
                       {estimate && estimate.requestedTotal !== totalQuestions && (
                         <span className="ml-1 text-sm font-normal text-muted-foreground">of {totalQuestions} wanted</span>
@@ -1616,11 +1616,11 @@ function CreateTestWizard({ seed, onCancel, onCreated }: {
                   </div>
                   <div className="rounded-2xl border border-border/70 bg-background/40 px-3.5 py-2.5 backdrop-blur">
                     <p className="text-xs text-muted-foreground">Duration</p>
-                    <p className="mt-1 bg-gradient-to-r from-indigo-600 to-cyan-500 bg-clip-text font-mono text-3xl font-bold tabular-nums text-transparent dark:from-indigo-300 dark:to-cyan-300">{minutes} <span className="text-sm font-normal text-muted-foreground">min</span></p>
+                    <p className="mt-1 bg-gradient-to-r from-indigo-700 to-cyan-700 bg-clip-text font-mono text-3xl font-bold tabular-nums text-transparent dark:from-indigo-300 dark:to-cyan-300">{minutes} <span className="text-sm font-normal text-muted-foreground">min</span></p>
                   </div>
                   <div className="rounded-2xl border border-border/70 bg-background/40 px-3.5 py-2.5 backdrop-blur">
                     <p className="text-xs text-muted-foreground">Matching pool</p>
-                    <p className="mt-1 bg-gradient-to-r from-indigo-600 to-cyan-500 bg-clip-text font-mono text-3xl font-bold tabular-nums text-transparent dark:from-indigo-300 dark:to-cyan-300">
+                    <p className="mt-1 bg-gradient-to-r from-indigo-700 to-cyan-700 bg-clip-text font-mono text-3xl font-bold tabular-nums text-transparent dark:from-indigo-300 dark:to-cyan-300">
                       {estimating ? '…' : estimate ? estimate.poolTotal.toLocaleString('en-IN') : '—'}
                     </p>
                   </div>
@@ -1662,7 +1662,7 @@ function CreateTestWizard({ seed, onCancel, onCreated }: {
           <ArrowLeft className="mr-2 h-4 w-4" /> {step === 1 ? 'Cancel' : 'Back'}
         </Button>
         {step < 4 ? (
-          <Button className="h-auto min-h-11 flex-1 whitespace-normal px-6 sm:flex-none rounded-full border-0 bg-gradient-to-r from-indigo-600 via-indigo-500 to-cyan-500 font-semibold text-white shadow-lg shadow-indigo-500/25 hover:from-indigo-500 hover:to-cyan-400 focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background" onClick={() => setStep(step + 1)} disabled={!canNext}>
+          <Button className="h-auto min-h-11 flex-1 whitespace-normal px-6 sm:flex-none rounded-full border-0 bg-gradient-to-r from-indigo-700 via-indigo-600 to-cyan-700 font-semibold text-white shadow-lg shadow-indigo-500/25 hover:from-indigo-600 hover:to-cyan-700 focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background" onClick={() => setStep(step + 1)} disabled={!canNext}>
             Next <ArrowRight className="ml-2 h-4 w-4" />
           </Button>
         ) : (
@@ -1671,7 +1671,7 @@ function CreateTestWizard({ seed, onCancel, onCreated }: {
               disabled={creating !== null || estimating || estimate?.requestedTotal === 0}>
               {creating === 'list' ? <><Loader2 className="mr-2 h-4 w-4 motion-safe:animate-spin" /> Generating…</> : 'Generate & save to list'}
             </Button>
-            <Button className="h-auto min-h-11 flex-1 whitespace-normal px-5 sm:flex-none rounded-full border-0 bg-gradient-to-r from-indigo-600 via-indigo-500 to-cyan-500 font-semibold text-white shadow-lg shadow-indigo-500/25 hover:from-indigo-500 hover:to-cyan-400 focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background" onClick={() => generate(true)}
+            <Button className="h-auto min-h-11 flex-1 whitespace-normal px-5 sm:flex-none rounded-full border-0 bg-gradient-to-r from-indigo-700 via-indigo-600 to-cyan-700 font-semibold text-white shadow-lg shadow-indigo-500/25 hover:from-indigo-600 hover:to-cyan-700 focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background" onClick={() => generate(true)}
               disabled={creating !== null || estimating || estimate?.requestedTotal === 0}>
               {creating === 'start' ? <><Loader2 className="mr-2 h-4 w-4 motion-safe:animate-spin" /> Generating…</> : 'Generate test & start'}
             </Button>
@@ -1707,7 +1707,7 @@ function CustomTestsScreen({ exams, loading, configs, configsLoading, onBack, on
         title="Custom Tests"
         sub="Tests you created — reattempt any time, everything free"
         onBack={onBack}
-        action={<Button className="h-auto min-h-11 whitespace-normal rounded-full border-0 bg-gradient-to-r from-indigo-600 via-indigo-500 to-cyan-500 font-semibold text-white shadow-lg shadow-indigo-500/25 hover:from-indigo-500 hover:to-cyan-400 focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background" onClick={onCreate}><Plus className="mr-2 h-4 w-4" /> Create new</Button>}
+        action={<Button className="h-auto min-h-11 whitespace-normal rounded-full border-0 bg-gradient-to-r from-indigo-700 via-indigo-600 to-cyan-700 font-semibold text-white shadow-lg shadow-indigo-500/25 hover:from-indigo-600 hover:to-cyan-700 focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background" onClick={onCreate}><Plus className="mr-2 h-4 w-4" /> Create new</Button>}
       />
 
       <div className="mb-5 flex w-fit max-w-full flex-wrap gap-1.5 rounded-[1.5rem] border border-border/60 bg-muted/30 p-1.5 backdrop-blur sm:rounded-full" role="tablist" aria-label="Filter custom tests">
@@ -1725,7 +1725,7 @@ function CustomTestsScreen({ exams, loading, configs, configsLoading, onBack, on
             className={cn(
               'min-h-11 rounded-full border px-4 py-2 text-sm font-semibold transition-[color,background-color,border-color,box-shadow,transform] duration-200 motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/80 focus-visible:ring-offset-2 focus-visible:ring-offset-background',
               filter === f.key
-                ? 'border-transparent bg-gradient-to-r from-indigo-600 to-cyan-500 text-white shadow-md shadow-indigo-500/25'
+                ? 'border-transparent bg-gradient-to-r from-indigo-700 to-cyan-700 text-white shadow-md shadow-indigo-500/25'
                 : 'border-border/80 bg-background/40 text-muted-foreground backdrop-blur hover:border-indigo-400/50 hover:text-foreground'
             )}
           >
@@ -1745,7 +1745,7 @@ function CustomTestsScreen({ exams, loading, configs, configsLoading, onBack, on
           <p className="mx-auto mt-1 max-w-sm text-sm text-muted-foreground">
             Build a test around exactly what you want to practise — subjects, chapters, years, even just the questions you got wrong.
           </p>
-          <Button className="mt-5 h-auto min-h-11 whitespace-normal rounded-full border-0 bg-gradient-to-r from-indigo-600 via-indigo-500 to-cyan-500 font-semibold text-white shadow-lg shadow-indigo-500/25 hover:from-indigo-500 hover:to-cyan-400 focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background" onClick={onCreate}><Plus className="mr-2 h-4 w-4" /> Create new test</Button>
+          <Button className="mt-5 h-auto min-h-11 whitespace-normal rounded-full border-0 bg-gradient-to-r from-indigo-700 via-indigo-600 to-cyan-700 font-semibold text-white shadow-lg shadow-indigo-500/25 hover:from-indigo-600 hover:to-cyan-700 focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background" onClick={onCreate}><Plus className="mr-2 h-4 w-4" /> Create new test</Button>
           </div>
         </div>
       )}
@@ -1794,7 +1794,7 @@ function CustomTestsScreen({ exams, loading, configs, configsLoading, onBack, on
                   ))}
                 </div>
                 <div className="flex w-full shrink-0 flex-wrap items-center gap-1.5 sm:w-auto">
-                  <Button className="h-auto min-h-11 flex-1 whitespace-normal rounded-full border-0 bg-gradient-to-r from-indigo-600 via-indigo-500 to-cyan-500 font-semibold text-white shadow-lg shadow-indigo-500/25 hover:from-indigo-500 hover:to-cyan-400 focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:flex-none" onClick={() => onStart(e.id)}>
+                  <Button className="h-auto min-h-11 flex-1 whitespace-normal rounded-full border-0 bg-gradient-to-r from-indigo-700 via-indigo-600 to-cyan-700 font-semibold text-white shadow-lg shadow-indigo-500/25 hover:from-indigo-600 hover:to-cyan-700 focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:flex-none" onClick={() => onStart(e.id)}>
                     <RotateCcw className="mr-2 h-4 w-4" />
                     {e.myInProgress ? 'Continue' : (e.myAttemptCount ?? 0) > 0 ? 'Reattempt' : 'Start test'}
                   </Button>
@@ -2056,7 +2056,7 @@ function ExamListView({ list, history, loggedIn, onStart, onOpenResult, onRequir
         <span aria-hidden className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-cyan-400/20 blur-3xl" />
         <span aria-hidden className="pointer-events-none absolute -bottom-24 left-1/3 h-48 w-48 rounded-full bg-indigo-500/20 blur-3xl" />
         <h1 className="relative flex flex-wrap items-center gap-3 font-display text-4xl font-bold tracking-tight">
-          <ClipboardList className="h-12 w-12 shrink-0 rounded-[1.1rem] bg-gradient-to-br from-indigo-600 to-cyan-500 p-2.5 text-white shadow-lg shadow-indigo-500/30" /> {t('mock.tests')}
+          <ClipboardList className="h-12 w-12 shrink-0 rounded-[1.1rem] bg-gradient-to-br from-indigo-700 to-cyan-700 p-2.5 text-white shadow-lg shadow-indigo-500/30" /> {t('mock.tests')}
         </h1>
         <p className="relative mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
           {t('mock.testsSub')}
@@ -2077,7 +2077,7 @@ function ExamListView({ list, history, loggedIn, onStart, onOpenResult, onRequir
           className="group relative min-h-44 overflow-hidden rounded-[1.75rem] border border-indigo-400/35 bg-gradient-to-br from-indigo-600/[0.16] via-card/70 to-cyan-500/[0.10] p-6 text-left shadow-[0_22px_55px_-28px_rgba(79,70,229,0.65)] backdrop-blur-xl transition-[color,background-color,border-color,box-shadow,transform] duration-200 motion-reduce:transition-none hover:-translate-y-1 hover:border-indigo-400/60 hover:shadow-[0_28px_60px_-26px_rgba(79,70,229,0.7)] motion-reduce:hover:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/80 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         >
           <span className="flex items-center justify-between">
-            <Layers className="h-12 w-12 rounded-2xl bg-gradient-to-br from-indigo-600 to-cyan-500 p-2.5 text-white shadow-lg shadow-indigo-500/30" />
+            <Layers className="h-12 w-12 rounded-2xl bg-gradient-to-br from-indigo-700 to-cyan-700 p-2.5 text-white shadow-lg shadow-indigo-500/30" />
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-border/70 bg-background/50 backdrop-blur"><ArrowRight className="h-5 w-5 text-muted-foreground transition-transform duration-200 motion-reduce:transition-none motion-safe:group-hover:translate-x-1" /></span>
           </span>
           <span className="mt-5 block break-words font-display text-2xl font-bold tracking-tight">{t('mock.createOwn')}</span>
@@ -2092,7 +2092,7 @@ function ExamListView({ list, history, loggedIn, onStart, onOpenResult, onRequir
           className="group relative min-h-44 overflow-hidden rounded-[1.75rem] border border-border/70 bg-gradient-to-br from-amber-400/[0.12] via-card/70 to-cyan-500/[0.08] p-6 text-left shadow-[0_22px_55px_-30px_rgba(15,23,42,0.6)] backdrop-blur-xl transition-[color,background-color,border-color,box-shadow,transform] duration-200 motion-reduce:transition-none hover:-translate-y-1 hover:border-amber-400/50 motion-reduce:hover:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/80 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         >
           <span className="flex items-center justify-between">
-            <FileText className="h-12 w-12 rounded-2xl bg-gradient-to-br from-amber-500 to-amber-400 p-2.5 text-white shadow-lg shadow-amber-500/25" />
+            <FileText className="h-12 w-12 rounded-2xl bg-gradient-to-br from-amber-700 to-orange-700 p-2.5 text-white shadow-lg shadow-amber-500/25" />
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-border/70 bg-background/50 backdrop-blur"><ArrowRight className="h-5 w-5 text-muted-foreground transition-transform duration-200 motion-reduce:transition-none motion-safe:group-hover:translate-x-1" /></span>
           </span>
           <span className="mt-5 block break-words font-display text-2xl font-bold tracking-tight">{t('mock.pyqMocks')}</span>
@@ -2145,7 +2145,7 @@ function ExamListView({ list, history, loggedIn, onStart, onOpenResult, onRequir
                     </p>
                   ))}
                 </div>
-                <Button className="h-auto min-h-11 w-full whitespace-normal rounded-full border-0 bg-gradient-to-r from-indigo-600 via-indigo-500 to-cyan-500 font-semibold text-white shadow-lg shadow-indigo-500/25 hover:from-indigo-500 hover:to-cyan-400 focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:w-auto" onClick={() => onStart(e.id)}>
+                <Button className="h-auto min-h-11 w-full whitespace-normal rounded-full border-0 bg-gradient-to-r from-indigo-700 via-indigo-600 to-cyan-700 font-semibold text-white shadow-lg shadow-indigo-500/25 hover:from-indigo-600 hover:to-cyan-700 focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:w-auto" onClick={() => onStart(e.id)}>
                   <RotateCcw className="mr-2 h-4 w-4" /> {(e.myAttemptCount ?? 0) > 0 ? t('mock.reattempt') : t('common.startTest')}
                 </Button>
               </CardContent>
@@ -2208,7 +2208,7 @@ function ExamListView({ list, history, loggedIn, onStart, onOpenResult, onRequir
                           </Button>
                         )}
                         {live && (
-                          <Button size="sm" className="min-h-10 rounded-full border-0 bg-gradient-to-r from-indigo-600 via-indigo-500 to-cyan-500 font-semibold text-white shadow-lg shadow-indigo-500/25 hover:from-indigo-500 hover:to-cyan-400 focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background" disabled={pauseBusy === a.id} onClick={() => onStart(live.examId)}>
+                          <Button size="sm" className="min-h-10 rounded-full border-0 bg-gradient-to-r from-indigo-700 via-indigo-600 to-cyan-700 font-semibold text-white shadow-lg shadow-indigo-500/25 hover:from-indigo-600 hover:to-cyan-700 focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background" disabled={pauseBusy === a.id} onClick={() => onStart(live.examId)}>
                             <Play className="mr-1 h-3.5 w-3.5" /> {live.paused ? t('mock.resume') : t('mock.continue')}
                           </Button>
                         )}

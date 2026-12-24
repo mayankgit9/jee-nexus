@@ -38,7 +38,7 @@ export function AboutView() {
           </span>
           <h1 className="mx-auto mt-5 max-w-2xl font-display text-4xl font-bold leading-[1.05] tracking-[-0.03em] text-balance sm:text-5xl">
             Practice JEE Main the way you&apos;ll{' '}
-            <span className="bg-gradient-to-r from-indigo-600 via-indigo-500 to-cyan-500 bg-clip-text text-transparent dark:from-indigo-300 dark:via-indigo-300 dark:to-cyan-300">
+            <span className="bg-gradient-to-r from-indigo-700 via-indigo-600 to-cyan-700 bg-clip-text text-transparent dark:from-indigo-300 dark:via-indigo-300 dark:to-cyan-300">
               actually write it
             </span>
           </h1>
@@ -49,7 +49,7 @@ export function AboutView() {
 
           {/* Owner card */}
           <div className="mx-auto mt-8 flex max-w-md flex-col items-center gap-4 rounded-[1.5rem] border border-border/70 bg-background/40 p-6 backdrop-blur sm:flex-row sm:text-left">
-            <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-[1.25rem] bg-gradient-to-br from-indigo-600 via-indigo-500 to-cyan-500 font-display text-2xl font-bold text-white shadow-lg shadow-indigo-500/30">
+            <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-[1.25rem] bg-gradient-to-br from-indigo-700 via-indigo-600 to-cyan-700 font-display text-2xl font-bold text-white shadow-lg shadow-indigo-500/30">
               M
             </span>
             <div className="min-w-0">
@@ -69,7 +69,7 @@ export function AboutView() {
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Button
               size="lg"
-              className="h-auto min-h-12 whitespace-normal rounded-full border-0 bg-gradient-to-r from-indigo-600 via-indigo-500 to-cyan-500 px-7 font-semibold text-white shadow-lg shadow-indigo-500/25 hover:from-indigo-500 hover:to-cyan-400"
+              className="h-auto min-h-12 whitespace-normal rounded-full border-0 bg-gradient-to-r from-indigo-700 via-indigo-600 to-cyan-700 px-7 font-semibold text-white shadow-lg shadow-indigo-500/25 hover:from-indigo-600 hover:to-cyan-700"
               onClick={() => navigate('/mock')}
             >
               Start a mock test <ArrowRight className="ml-2 h-4 w-4" />

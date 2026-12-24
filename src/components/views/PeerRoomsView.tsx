@@ -802,7 +802,7 @@ export function PeerRoomsView({ user, initialCode }: { user: SessionUser | null;
             <Button
               onClick={() => void createRoom()}
               disabled={busy !== null || !selectedPaper}
-              className="mt-5 h-11 w-full rounded-full bg-gradient-to-r from-indigo-500 to-cyan-500 font-semibold text-white shadow-lg shadow-indigo-500/25 disabled:opacity-50"
+              className="mt-5 h-11 w-full rounded-full bg-gradient-to-r from-indigo-700 to-cyan-700 font-semibold text-white shadow-lg shadow-indigo-500/25 disabled:opacity-50"
             >
               {busy === 'create' ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Create room & get code'}
             </Button>
@@ -879,7 +879,7 @@ export function PeerRoomsView({ user, initialCode }: { user: SessionUser | null;
                   <Button
                     onClick={() => void startRoom()}
                     disabled={busy !== null}
-                    className="mt-4 h-11 w-full rounded-full bg-gradient-to-r from-indigo-500 to-cyan-500 font-semibold text-white shadow-lg shadow-indigo-500/25 disabled:opacity-50"
+                    className="mt-4 h-11 w-full rounded-full bg-gradient-to-r from-indigo-700 to-cyan-700 font-semibold text-white shadow-lg shadow-indigo-500/25 disabled:opacity-50"
                   >
                     {busy === 'start' ? <Loader2 className="h-4 w-4 animate-spin" /> : <><Play className="mr-2 h-4 w-4" /> Start test for everyone</>}
                   </Button>
