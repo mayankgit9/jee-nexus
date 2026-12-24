@@ -491,11 +491,6 @@ function AppShell() {
 
   return (
     <div className="relative isolate flex min-h-dvh">
-      {/* ambient gradient mesh — graphite canvas, indigo/cyan/amber glows */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(52rem_34rem_at_8%_-8%,color-mix(in_oklab,var(--primary)_13%,transparent),transparent_62%),radial-gradient(44rem_30rem_at_96%_4%,color-mix(in_oklab,var(--chart-2)_9%,transparent),transparent_62%),radial-gradient(40rem_28rem_at_55%_112%,color-mix(in_oklab,var(--subj-mathematics)_7%,transparent),transparent_64%)]"
-      />
       {sidebar}
 
       <div className="flex min-h-screen min-w-0 flex-1 flex-col">
@@ -810,9 +805,9 @@ function AppShell() {
 
       {/* mobile bottom tab bar */}
       <nav
-        className="fixed inset-x-3 bottom-3 z-40 rounded-[1.6rem] border border-border bg-card shadow-[0_24px_60px_-20px_rgb(0_0_0/0.6)] ring-1 ring-inset ring-foreground/[0.05] backdrop-blur-2xl supports-[backdrop-filter]:bg-card/95 sm:inset-x-4 lg:hidden"
+        className="fixed inset-x-3 bottom-3 z-40 rounded-[1.6rem] border border-border bg-card shadow-[0_24px_60px_-20px_rgb(0_0_0/0.6)] ring-1 ring-inset ring-foreground/[0.05] sm:inset-x-4 lg:hidden"
         aria-label="Bottom navigation"
-        style={{ marginBottom: 'env(safe-area-inset-bottom)' }}
+        style={{ marginBottom: 'env(safe-area-inset-bottom)', backgroundColor: 'var(--card)', backdropFilter: 'none', WebkitBackdropFilter: 'none', opacity: 1 }}
       >
         <div className="grid h-[4.25rem] grid-cols-5 gap-1 p-1.5">
           {TAB_NAV.map((tab) => (
