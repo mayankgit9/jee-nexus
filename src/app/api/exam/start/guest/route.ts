@@ -46,12 +46,23 @@ export async function POST(req: NextRequest) {
 
     const exam = await db.exam.findUnique({
       where: { id: examId },
-      include: {
+      select: {
+        title: true,
         examQuestions: {
           orderBy: { order: 'asc' },
-          include: {
+          select: {
+            id: true, order: true, section: true,
             question: {
-              include: { options: true, images: { where: { hidden: false } }, chapter: true },
+              select: {
+                id: true, publicId: true, type: true, text: true,
+                difficulty: true, sourceYear: true,
+                options: { select: { idx: true, text: true } },
+                images: {
+                  where: { hidden: false },
+                  select: { url: true, altText: true, caption: true, kind: true },
+                },
+                chapter: { select: { name: true } },
+              },
             },
           },
         },

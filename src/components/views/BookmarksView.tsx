@@ -16,7 +16,7 @@ import { Badge } from '@/components/ui/badge'
 import { Input } from '@/components/ui/input'
 import { Skeleton } from '@/components/ui/skeleton'
 import { QuestionCard } from '@/components/QuestionCard'
-import { MathText } from '@/components/MathText'
+import { MathText, previewText } from '@/components/MathText'
 import type { PublicQuestion, SubmittedResult } from '@/lib/types'
 import { useApi, navigate } from '@/lib/client'
 import { cn } from '@/lib/utils'
@@ -36,15 +36,6 @@ const META_KEY = 'jee-nexus:bookmark-meta:v1'
 const FOLDERS_KEY = 'jee-nexus:bookmark-folders:v1'
 const MAX_NOTE = 2000
 const MAX_TAGS = 8
-
-/** Safe preview truncation: never leave a $...$ segment unbalanced. */
-function previewText(raw: string, max = 260): string {
-  if (raw.length <= max) return raw
-  let cut = raw.slice(0, max)
-  const dollars = (cut.match(/\$/g) ?? []).length
-  if (dollars % 2 !== 0) cut = cut.slice(0, Math.max(cut.lastIndexOf('$'), 0)).trimEnd()
-  return cut.trimEnd() + '…'
-}
 
 function loadJson<T>(key: string, fallback: T): T {
   try {

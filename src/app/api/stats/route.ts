@@ -1,179 +1,256 @@
-import { db, dbClient } from '@/lib/db'
+import { dbClient } from '@/lib/db'
 import { requireUser, jsonError } from '@/lib/auth'
 
-/** Performance statistics dashboard data — merges practice attempts AND
- *  exam (CBT/mock) answers so mock-only students still get analytics. */
+/**
+ * Performance statistics dashboard data — merges practice attempts AND
+ * exam (CBT/mock) answers so mock-only students still get analytics.
+ *
+ * CPU shape: every aggregation runs in SQL and returns grouped rows
+ * (≤ chapters, ≤ distinct days, ≤ 10 recent, ≤ 20 mocks). The previous
+ * version pulled up to 5,000 practice rows + 5,000 exam answers (plus
+ * three more scans) into the Worker and aggregated in JS — and silently
+ * truncated every total at those caps for heavy users. Payload fields
+ * and semantics are unchanged; totals are now exact past the old caps.
+ *
+ * Answered (exam) = selected_options / numerical_value present, with
+ * JSON null excluded explicitly (Prisma reads DB NULL and 'null'::jsonb
+ * both as JS null; the old JS filter skipped both).
+ */
+const ANSWERED = `not ((a.selected_options is null or a.selected_options = 'null'::jsonb)
+                   and a.numerical_value is null)`
+
+interface SubjectChapterAgg {
+  subjectKey: string
+  subjectName: string
+  chapterKey: string
+  chapterName: string
+  attempted: number
+  correct: number
+  answered: number
+  timeSeconds: number
+}
+
 export async function GET() {
   try {
     const user = await requireUser()
-    // one client for the whole dashboard payload (Proxy = fresh connection
-    // per access; this route makes 8+ queries)
+    // one client for the whole dashboard payload
     const prisma = dbClient()
+    const now = Date.now()
+    const dailySince = new Date(now - 1000 * 60 * 60 * 24 * 14).toISOString()
+    const streakSince = new Date(now - 120 * 24 * 60 * 60 * 1000).toISOString()
 
-    const [total, correct, bySubjectRaw, recent, bookmarkCount, examAnswers, examAttemptsRaw, finishedAttempts, examQuestionTotals] = await Promise.all([
-      prisma.attempt.count({ where: { userId: user.id } }),
-      prisma.attempt.count({ where: { userId: user.id, isCorrect: true } }),
-      prisma.attempt.groupBy({
-        by: ['questionId'],
-        where: { userId: user.id },
-        _count: { _all: true },
-      }),
-      prisma.attempt.findMany({
-        where: { userId: user.id },
-        orderBy: { createdAt: 'desc' },
-        take: 10,
-        include: {
-          question: {
-            include: { subject: true, chapter: true },
+    const [practiceAgg, examAgg, scalars, finishedAttempts, dailyRows, streakRows, recentMerged] =
+      await Promise.all([
+        prisma.$queryRawUnsafe(
+          `select s.key as "subjectKey", s.name as "subjectName",
+                  c.key as "chapterKey", c.name as "chapterName",
+                  count(*)::int as attempted,
+                  count(*) filter (where a.is_correct = true)::int as correct,
+                  count(*) filter (where a.is_correct is not null)::int as answered,
+                  coalesce(sum(a.time_spent_seconds), 0)::int as "timeSeconds"
+             from attempts a
+             join questions q on q.id = a.question_id
+             join subjects s on s.id = q.subject_id
+             join chapters c on c.id = q.chapter_id
+            where a.user_id = $1
+            group by s.key, s.name, s.sort_order, c.key, c.name
+            order by s.sort_order, c.key`,
+          user.id
+        ) as Promise<SubjectChapterAgg[]>,
+        prisma.$queryRawUnsafe(
+          `select s.key as "subjectKey", s.name as "subjectName",
+                  c.key as "chapterKey", c.name as "chapterName",
+                  count(*)::int as attempted,
+                  count(*) filter (where a.is_correct = true)::int as correct,
+                  count(*)::int as answered,
+                  coalesce(sum(a.time_spent_seconds), 0)::int as "timeSeconds"
+             from exam_attempt_answers a
+             join exam_attempts ea on ea.id = a.exam_attempt_id
+             join exam_questions eq on eq.id = a.exam_question_id
+             join questions q on q.id = eq.question_id
+             join subjects s on s.id = q.subject_id
+             join chapters c on c.id = q.chapter_id
+            where ea.user_id = $1
+              and ea.status in ('submitted', 'expired')
+              and ${ANSWERED}
+            group by s.key, s.name, s.sort_order, c.key, c.name
+            order by s.sort_order, c.key`,
+          user.id
+        ) as Promise<SubjectChapterAgg[]>,
+        prisma.$queryRawUnsafe(
+          `select
+             (select count(*)::int from bookmarks where user_id = $1) as "bookmarkCount",
+             (select count(*)::int from exam_attempts
+               where user_id = $1 and status in ('submitted', 'expired')) as "examAttempts",
+             (select count(distinct question_id)::int from (
+                select question_id from attempts where user_id = $1
+                union
+                select eq.question_id
+                  from exam_attempt_answers a
+                  join exam_attempts ea on ea.id = a.exam_attempt_id
+                  join exam_questions eq on eq.id = a.exam_question_id
+                 where ea.user_id = $1
+                   and ea.status in ('submitted', 'expired')
+                   and ${ANSWERED}
+              ) d) as "distinctQuestions"`,
+          user.id
+        ) as Promise<{ bookmarkCount: number; examAttempts: number; distinctQuestions: number }[]>,
+        // per-mock breakdown: the 20 most recent finished CBT attempts;
+        // answered/correct/total per attempt aggregated below by attempt id
+        prisma.examAttempt.findMany({
+          where: { userId: user.id, status: { in: ['submitted', 'expired'] } },
+          orderBy: { startedAt: 'desc' },
+          take: 20,
+          select: {
+            id: true,
+            examId: true,
+            startedAt: true,
+            status: true,
+            totalMarks: true,
+            maxMarks: true,
+            timeSpentSeconds: true,
+            exam: { select: { title: true, kind: true, year: true } },
           },
-        },
-      }),
-      prisma.bookmark.count({ where: { userId: user.id } }),
-      // graded CBT answers (only submitted/expired attempts carry grades);
-      // unanswered rows are skipped in JS below — Json-null filtering in
-      // Prisma has DbNull/JsonNull subtleties not worth relying on here.
-      prisma.examAttemptAnswer.findMany({
-        where: {
-          examAttempt: { userId: user.id, status: { in: ['submitted', 'expired'] } },
-        },
-        select: {
-          id: true,
-          selectedOptions: true,
-          numericalValue: true,
-          isCorrect: true,
-          timeSpentSeconds: true,
-          updatedAt: true,
-          examAttemptId: true,
-          examQuestion: {
-            select: {
-              question: {
-                select: {
-                  id: true,
-                  publicId: true,
-                  subject: { select: { key: true, name: true } },
-                  chapter: { select: { key: true, name: true } },
-                },
-              },
-            },
-          },
-        },
-        take: 5000,
-      }),
-      prisma.examAttempt.count({ where: { userId: user.id, status: { in: ['submitted', 'expired'] } } }),
-      // per-mock breakdown (backlog ②): the 20 most recent finished CBT
-      // attempts with their exam metadata; answered/correct per attempt are
-      // derived in JS from examAnswers below (same rows, no extra queries,
-      // and JSON-null filtering stays in JS per the comment above)
-      prisma.examAttempt.findMany({
-        where: { userId: user.id, status: { in: ['submitted', 'expired'] } },
-        orderBy: { startedAt: 'desc' },
-        take: 20,
-        select: {
-          id: true,
-          examId: true,
-          startedAt: true,
-          status: true,
-          totalMarks: true,
-          maxMarks: true,
-          timeSpentSeconds: true,
-          exam: { select: { title: true, kind: true, year: true } },
-        },
-      }),
-      // total questions per exam (for an attempt-level completion ratio)
-      prisma.examQuestion.groupBy({
-        by: ['examId'],
-        where: { exam: { attempts: { some: { userId: user.id, status: { in: ['submitted', 'expired'] } } } } },
-        _count: { _all: true },
-      }),
-    ])
+        }),
+        // daily activity: practice last 14 days + graded exam answers,
+        // UTC days (same boundary the JS toISOString().slice(0,10) used)
+        prisma.$queryRawUnsafe(
+          `select day, sum(n)::int as count from (
+             select to_char(a.created_at at time zone 'UTC', 'YYYY-MM-DD') as day, count(*) as n
+               from attempts a
+              where a.user_id = $1 and a.created_at >= $2::timestamptz
+              group by day
+             union all
+             select to_char(a.updated_at at time zone 'UTC', 'YYYY-MM-DD') as day, count(*) as n
+               from exam_attempt_answers a
+               join exam_attempts ea on ea.id = a.exam_attempt_id
+              where ea.user_id = $1
+                and ea.status in ('submitted', 'expired')
+                and ${ANSWERED}
+              group by day
+           ) t group by day order by day`,
+          user.id,
+          dailySince
+        ) as Promise<{ day: string; count: number }[]>,
+        // streak days on IST boundaries: practice last 120 days + graded
+        // exam answers (distinct days only — a handful of rows)
+        prisma.$queryRawUnsafe(
+          `select distinct day from (
+             select to_char(a.created_at at time zone 'Asia/Kolkata', 'YYYY-MM-DD') as day
+               from attempts a
+              where a.user_id = $1 and a.created_at >= $2::timestamptz
+             union
+             select to_char(a.updated_at at time zone 'Asia/Kolkata', 'YYYY-MM-DD') as day
+               from exam_attempt_answers a
+               join exam_attempts ea on ea.id = a.exam_attempt_id
+              where ea.user_id = $1
+                and ea.status in ('submitted', 'expired')
+                and ${ANSWERED}
+           ) t`,
+          user.id,
+          streakSince
+        ) as Promise<{ day: string }[]>,
+        // merged recent activity: overall top 10 across both sources
+        prisma.$queryRawUnsafe(
+          `select * from (
+             select a.id, a.is_correct as "isCorrect", a.created_at as "createdAt",
+                    s.name as subject, c.name as chapter, q.public_id as "publicId",
+                    'practice' as source
+               from attempts a
+               join questions q on q.id = a.question_id
+               join subjects s on s.id = q.subject_id
+               join chapters c on c.id = q.chapter_id
+              where a.user_id = $1
+             union all
+             select 'exam-' || a.id, a.is_correct, a.updated_at,
+                    s.name, c.name, q.public_id, 'exam'
+               from exam_attempt_answers a
+               join exam_attempts ea on ea.id = a.exam_attempt_id
+               join exam_questions eq on eq.id = a.exam_question_id
+               join questions q on q.id = eq.question_id
+               join subjects s on s.id = q.subject_id
+               join chapters c on c.id = q.chapter_id
+              where ea.user_id = $1
+                and ea.status in ('submitted', 'expired')
+                and ${ANSWERED}
+           ) t order by "createdAt" desc limit 10`,
+          user.id
+        ) as Promise<{
+          id: string
+          isCorrect: boolean | null
+          createdAt: Date | string
+          subject: string
+          chapter: string
+          publicId: string
+          source: 'practice' | 'exam'
+        }[]>,
+      ])
 
-    // Subject-wise breakdown via question joins
-    const attempts = await prisma.attempt.findMany({
-      where: { userId: user.id },
-      select: {
-        isCorrect: true,
-        timeSpentSeconds: true,
-        question: { select: { subject: { select: { key: true, name: true } }, chapter: { select: { key: true, name: true } } } },
-      },
-      take: 5000,
-    })
-
+    // Merge practice + exam chapter aggregates (same maps as before)
     const subjects = new Map<string, { name: string; attempted: number; correct: number }>()
     const chapters = new Map<string, { name: string; subject: string; attempted: number; correct: number }>()
-    let totalTime = 0
+    let total = 0
+    let correct = 0
     let answeredCount = 0
-    for (const a of attempts) {
-      const sk = a.question.subject.key
-      const s = subjects.get(sk) ?? { name: a.question.subject.name, attempted: 0, correct: 0 }
-      s.attempted++
-      if (a.isCorrect === true) s.correct++
-      subjects.set(sk, s)
-
-      const ck = a.question.chapter.key
-      const c = chapters.get(ck) ?? {
-        name: a.question.chapter.name,
-        subject: a.question.subject.name,
-        attempted: 0,
-        correct: 0,
-      }
-      c.attempted++
-      if (a.isCorrect === true) c.correct++
-      chapters.set(ck, c)
-
-      totalTime += a.timeSpentSeconds
-      if (a.isCorrect !== null) answeredCount++
-    }
-
-    // merge graded CBT answers into the same aggregations
     let examAnswered = 0
     let examCorrect = 0
-    const examRecent: { id: string; isCorrect: boolean | null; createdAt: Date; subject: string; chapter: string; publicId: string; source: 'exam' }[] = []
-    const examDayCounts = new Map<string, number>()
-    const examQuestionIds = new Set<string>()
-    for (const ea of examAnswers) {
-      if (ea.selectedOptions === null && ea.numericalValue === null) continue // unattempted
-      const q = ea.examQuestion.question
-      examQuestionIds.add(q.id)
-      const sk = q.subject.key
-      const s = subjects.get(sk) ?? { name: q.subject.name, attempted: 0, correct: 0 }
-      s.attempted++
-      if (ea.isCorrect === true) { s.correct++; examCorrect++ }
-      subjects.set(sk, s)
-
-      const ck = q.chapter.key
-      const c = chapters.get(ck) ?? { name: q.chapter.name, subject: q.subject.name, attempted: 0, correct: 0 }
-      c.attempted++
-      if (ea.isCorrect === true) c.correct++
-      chapters.set(ck, c)
-
-      totalTime += ea.timeSpentSeconds
-      examAnswered++
-      const day = ea.updatedAt.toISOString().slice(0, 10)
-      examDayCounts.set(day, (examDayCounts.get(day) ?? 0) + 1)
-      examRecent.push({
-        id: `exam-${ea.id}`,
-        isCorrect: ea.isCorrect,
-        createdAt: ea.updatedAt,
-        subject: q.subject.name,
-        chapter: q.chapter.name,
-        publicId: q.publicId,
-        source: 'exam',
-      })
+    let totalTime = 0
+    const mergeAgg = (rows: SubjectChapterAgg[], isExam: boolean) => {
+      for (const r of rows) {
+        const s = subjects.get(r.subjectKey) ?? { name: r.subjectName, attempted: 0, correct: 0 }
+        s.attempted += r.attempted
+        s.correct += r.correct
+        subjects.set(r.subjectKey, s)
+        const c = chapters.get(r.chapterKey) ?? {
+          name: r.chapterName,
+          subject: r.subjectName,
+          attempted: 0,
+          correct: 0,
+        }
+        c.attempted += r.attempted
+        c.correct += r.correct
+        chapters.set(r.chapterKey, c)
+        totalTime += r.timeSeconds
+        if (isExam) {
+          examAnswered += r.attempted
+          examCorrect += r.correct
+        } else {
+          total += r.attempted
+          correct += r.correct
+          answeredCount += r.answered
+        }
+      }
     }
+    mergeAgg(practiceAgg, false)
+    mergeAgg(examAgg, true)
 
-    // per-mock breakdown: answered/correct/marks per finished attempt (from
-    // the same examAnswers rows — unanswered rows skipped), totals per exam
-    const answeredByAttempt = new Map<string, number>()
-    const correctByAttempt = new Map<string, number>()
-    for (const ea of examAnswers) {
-      if (ea.selectedOptions === null && ea.numericalValue === null) continue // unattempted
-      answeredByAttempt.set(ea.examAttemptId, (answeredByAttempt.get(ea.examAttemptId) ?? 0) + 1)
-      if (ea.isCorrect === true) correctByAttempt.set(ea.examAttemptId, (correctByAttempt.get(ea.examAttemptId) ?? 0) + 1)
+    // per-mock answered/correct/total for just the 20 listed attempts
+    const perAttempt = new Map<string, { answered: number; correct: number; totalQuestions: number }>()
+    if (finishedAttempts.length > 0) {
+      const rows = (await prisma.$queryRawUnsafe(
+        `select ea.id as "attemptId",
+                (select count(*)::int from exam_questions eq where eq.exam_id = ea.exam_id)
+                  as "totalQuestions",
+                count(a.id) filter (where ${ANSWERED})::int as answered,
+                count(a.id) filter (where ${ANSWERED} and a.is_correct = true)::int as correct
+           from exam_attempts ea
+           left join exam_attempt_answers a on a.exam_attempt_id = ea.id
+          where ea.id = any($1::text[])
+          group by ea.id, ea.exam_id`,
+        finishedAttempts.map((a) => a.id)
+      )) as { attemptId: string; totalQuestions: number; answered: number; correct: number }[]
+      for (const r of rows) {
+        perAttempt.set(r.attemptId, {
+          answered: r.answered,
+          correct: r.correct,
+          totalQuestions: r.totalQuestions,
+        })
+      }
     }
-    const questionsByExam = new Map(examQuestionTotals.map((q) => [q.examId, (q._count as { _all: number })._all]))
     const mocks = finishedAttempts.map((a) => {
-      const answered = answeredByAttempt.get(a.id) ?? 0
-      const correctN = correctByAttempt.get(a.id) ?? 0
+      const agg = perAttempt.get(a.id)
+      const answered = agg?.answered ?? 0
+      const correctN = agg?.correct ?? 0
       return {
         id: a.id,
         title: a.exam.title,
@@ -181,7 +258,7 @@ export async function GET() {
         year: a.exam.year,
         startedAt: a.startedAt.toISOString(),
         status: a.status,
-        totalQuestions: questionsByExam.get(a.examId) ?? 0,
+        totalQuestions: agg?.totalQuestions ?? 0,
         answered,
         correct: correctN,
         accuracy: answered > 0 ? Math.round((correctN / answered) * 100) : 0,
@@ -210,36 +287,11 @@ export async function GET() {
       }))
       .sort((a, b) => a.accuracy - b.accuracy) // weakest first
 
-    // daily activity (last 14 days) — practice + exam answers
-    const dayCounts = new Map<string, number>()
-    const recentAttemptsForDays = await prisma.attempt.findMany({
-      where: { userId: user.id, createdAt: { gte: new Date(Date.now() - 1000 * 60 * 60 * 24 * 14) } },
-      select: { createdAt: true },
-    })
-    for (const a of recentAttemptsForDays) {
-      const day = a.createdAt.toISOString().slice(0, 10)
-      dayCounts.set(day, (dayCounts.get(day) ?? 0) + 1)
-    }
-    for (const [day, n] of examDayCounts) {
-      dayCounts.set(day, (dayCounts.get(day) ?? 0) + n)
-    }
-    const daily = [...dayCounts.entries()].sort((a, b) => a[0].localeCompare(b[0])).map(([date, count]) => ({ date, count }))
+    const daily = dailyRows.map((r) => ({ date: r.day, count: r.count }))
 
-    // streak (consecutive active days) — practice attempts + graded exam
-    // answers, counted on IST days (the audience's natural day boundary:
-    // a 11:30 PM practice session counts for "today", not split across UTC
-    // days like the UTC-based daily chart above).
+    // streak (consecutive active IST days)
     const istDay = (d: Date) => new Date(d.getTime() + 5.5 * 3600 * 1000).toISOString().slice(0, 10)
-    const streakDays = new Set<string>()
-    const streakAttempts = await prisma.attempt.findMany({
-      where: { userId: user.id, createdAt: { gte: new Date(Date.now() - 120 * 24 * 60 * 60 * 1000) } },
-      select: { createdAt: true },
-    })
-    for (const a of streakAttempts) streakDays.add(istDay(a.createdAt))
-    for (const ea of examAnswers) {
-      if (ea.selectedOptions === null && ea.numericalValue === null) continue
-      streakDays.add(istDay(ea.updatedAt))
-    }
+    const streakDays = new Set(streakRows.map((r) => r.day))
     let streakCurrent = 0
     let cursor = new Date(Date.now() + 5.5 * 3600 * 1000) // "now" in IST
     cursor = new Date(Date.UTC(cursor.getUTCFullYear(), cursor.getUTCMonth(), cursor.getUTCDate()))
@@ -265,24 +317,6 @@ export async function GET() {
 
     const mergedTotal = total + examAnswered
     const mergedCorrect = correct + examCorrect
-    const distinctQuestionIds = new Set<string>([
-      ...bySubjectRaw.map((r) => r.questionId),
-      ...examQuestionIds,
-    ])
-    const recentMerged = [
-      ...recent.map((a) => ({
-        id: a.id,
-        isCorrect: a.isCorrect,
-        createdAt: a.createdAt,
-        subject: a.question.subject.name,
-        chapter: a.question.chapter.name,
-        publicId: a.question.publicId,
-        source: 'practice' as const,
-      })),
-      ...examRecent,
-    ]
-      .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime())
-      .slice(0, 10)
 
     return Response.json({
       stats: {
@@ -291,17 +325,22 @@ export async function GET() {
         accuracy: mergedTotal > 0 ? Math.round((mergedCorrect / mergedTotal) * 100) : 0,
         answeredCount: answeredCount + examAnswered,
         totalTimeSeconds: totalTime,
-        bookmarkCount,
-        distinctQuestions: distinctQuestionIds.size,
+        bookmarkCount: scalars[0]?.bookmarkCount ?? 0,
+        distinctQuestions: scalars[0]?.distinctQuestions ?? 0,
         subjects: subjectStats,
         chapters: chapterStats,
         daily,
         streak,
-        examAttempts: examAttemptsRaw,
+        examAttempts: scalars[0]?.examAttempts ?? 0,
         mocks,
         recent: recentMerged.map((a) => ({
-          ...a,
-          createdAt: a.createdAt.toISOString(),
+          id: a.id,
+          isCorrect: a.isCorrect,
+          createdAt: new Date(a.createdAt).toISOString(),
+          subject: a.subject,
+          chapter: a.chapter,
+          publicId: a.publicId,
+          source: a.source,
         })),
       },
     })

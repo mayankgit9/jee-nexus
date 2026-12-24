@@ -205,11 +205,13 @@ export async function GET(req: NextRequest) {
       return { messages: ((more ? page.slice(0, limit) : page).reverse()) as MsgRow[], hasMore: more }
     }
 
-    // typing + presence ride along on every poll (one batched round trip
-    // with the message query keeps the 3s poll at two subrequests total).
-    // Guests have no typing state (composer identity is ephemeral).
+    // typing + tombstones ride along on every poll. Guests have no typing
+    // state (composer identity is ephemeral). Tombstones (poll overlay:
+    // ids of deleted messages so already-rendered bubbles can become
+    // tombstones without a reload) don't depend on the message page, so
+    // they join this batch instead of a serial round trip after it.
     const typingCutoff = new Date(Date.now() - 6_000)
-    const [page, typingRows] = await Promise.all([
+    const [page, typingRows, tombstones] = await Promise.all([
       fetchMessages(),
       user
         ? client.chatTyping.findMany({
@@ -218,46 +220,43 @@ export async function GET(req: NextRequest) {
               userId: { not: user.id },
               updatedAt: { gt: typingCutoff },
             },
-            include: { user: { select: { name: true } } },
+            select: { userId: true, user: { select: { name: true } } },
           })
         : Promise.resolve([]),
+      after
+        ? client.chatMessage.findMany({
+            where: { conversationId, NOT: { deletedAt: null } },
+            select: { id: true },
+            orderBy: { createdAt: 'desc' },
+            take: 50,
+          })
+        : Promise.resolve(null),
     ])
     if (Math.random() < 0.02) {
-      await client
+      // opportunistic cleanup — never block the poll response on it
+      void client
         .$executeRaw`delete from chat_typing where updated_at < now() - interval '1 hour'`
         .catch(() => {})
     }
     const { messages, hasMore } = page
+    const deletedIds = tombstones ? tombstones.map((t) => t.id) : undefined
 
-    // reactions for this page — only for live (non-deleted) messages
+    // reactions (live messages only) + quoted reply context: independent
+    // single queries for the whole page — run together, not serially.
     const liveIds = messages.filter((m) => !m.deletedAt).map((m) => m.id)
-    let reactions: Record<string, { emoji: string; count: number; mine: boolean }[]> = {}
-    if (liveIds.length > 0) {
-      const rows = (await client.$queryRawUnsafe(
-        `select message_id, emoji, user_id from chat_reactions where message_id = any($1::text[])`,
-        liveIds
-      )) as { message_id: string; emoji: string; user_id: string }[]
-      reactions = aggregateReactions(
-        rows.map((r) => ({ messageId: r.message_id, emoji: r.emoji, userId: r.user_id })),
-        user?.id ?? ''
-      )
-    }
-
-    // quoted context for replies (single query for the whole page)
-    const replyMap = await hydrateReplies(client, messages)
-
-    // poll overlay: ids of deleted messages so already-rendered bubbles can
-    // become tombstones without a reload (bounded by the partial index)
-    let deletedIds: string[] | undefined
-    if (after) {
-      const tombstones = await client.chatMessage.findMany({
-        where: { conversationId, NOT: { deletedAt: null } },
-        select: { id: true },
-        orderBy: { createdAt: 'desc' },
-        take: 50,
-      })
-      deletedIds = tombstones.map((t) => t.id)
-    }
+    const [reactionRows, replyMap] = await Promise.all([
+      liveIds.length > 0
+        ? (client.$queryRawUnsafe(
+            `select message_id, emoji, user_id from chat_reactions where message_id = any($1::text[])`,
+            liveIds
+          ) as Promise<{ message_id: string; emoji: string; user_id: string }[]>)
+        : Promise.resolve([] as { message_id: string; emoji: string; user_id: string }[]),
+      hydrateReplies(client, messages),
+    ])
+    const reactions = aggregateReactions(
+      reactionRows.map((r) => ({ messageId: r.message_id, emoji: r.emoji, userId: r.user_id })),
+      user?.id ?? ''
+    )
 
     return Response.json({
       conversation: {

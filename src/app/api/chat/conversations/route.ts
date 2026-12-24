@@ -1,7 +1,7 @@
 import { NextRequest } from 'next/server'
 import { dbClient } from '@/lib/db'
 import { requireUser, jsonError, HttpError, rateLimit } from '@/lib/auth'
-import { CHAT_LIMITS, toClientMember, requireMembership, ensureLobbyMembership } from '@/lib/chat'
+import { CHAT_LIMITS, toClientMember, requireMembership, ensureLobbyMembership, LOBBY_CONVERSATION_ID } from '@/lib/chat'
 
 /**
  * GET /api/chat/conversations — the caller's conversation list.
@@ -14,10 +14,11 @@ export async function GET() {
     const client = dbClient()
 
     // The public lobby rides in the sidebar via an invisible membership row
-    // (no join button anywhere) — this also drives its unread badge.
-    await ensureLobbyMembership(client, user.id)
-
-    const memberships = await client.chatMember.findMany({
+    // (no join button anywhere) — this also drives its unread badge. This
+    // endpoint is polled every 10s, so don't upsert (a write) on every
+    // poll: fetch first and only auto-join when the lobby row is actually
+    // missing (first visit), then refetch so the payload is identical.
+    const fetchMemberships = () => client.chatMember.findMany({
       where: { userId: user.id },
       orderBy: { conversation: { updatedAt: 'desc' } },
       take: CHAT_LIMITS.conversationsTake,
@@ -41,6 +42,23 @@ export async function GET() {
         },
       },
     })
+    let memberships = await fetchMemberships()
+    if (!memberships.some((m) => m.conversationId === LOBBY_CONVERSATION_ID)) {
+      if (memberships.length < CHAT_LIMITS.conversationsTake) {
+        // Genuinely not joined yet (lobby would fit in the page).
+        await ensureLobbyMembership(client, user.id)
+        memberships = await fetchMemberships()
+      } else {
+        // Page full: lobby may exist beyond it. Existence-check (read)
+        // instead of writing every poll; payload is the same either way
+        // since a just-joined lobby sorts by its old updatedAt.
+        const lobby = await client.chatMember.findUnique({
+          where: { conversationId_userId: { conversationId: LOBBY_CONVERSATION_ID, userId: user.id } },
+          select: { id: true },
+        })
+        if (!lobby) await ensureLobbyMembership(client, user.id)
+      }
+    }
 
     // One grouped query for ALL unread counts (JOIN on my membership row per
     // conversation: messages newer than my lastReadAt, not sent by me).

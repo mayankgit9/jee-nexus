@@ -19,22 +19,20 @@ export async function GET() {
     const user = await requireUser()
     const client = dbClient()
 
-    const rows = (await client.$queryRawUnsafe(
-      `select coalesce(sum(n), 0)::int as total
-         from (
-           select count(*) as n
-             from chat_messages m
-             join chat_members cm
-               on cm.conversation_id = m.conversation_id and cm.user_id = $1
-            where m.sender_id <> $1
-              and m.deleted_at is null
-              and (cm.last_read_at is null or m.created_at > cm.last_read_at)
-            group by m.conversation_id
-         ) t`,
-      user.id
-    )) as { total: number }[]
-
-    const latest = (await client.$queryRawUnsafe(
+    // Count + latest are independent — one parallel batch (polled every
+    // 15s from every view). Plain count(*) replaces the group-by-then-sum.
+    const [rows, latest] = await Promise.all([
+      client.$queryRawUnsafe(
+        `select count(*)::int as total
+           from chat_messages m
+           join chat_members cm
+             on cm.conversation_id = m.conversation_id and cm.user_id = $1
+          where m.sender_id <> $1
+            and m.deleted_at is null
+            and (cm.last_read_at is null or m.created_at > cm.last_read_at)`,
+        user.id
+      ) as Promise<{ total: number }[]>,
+      client.$queryRawUnsafe(
       `select m.id, m.conversation_id as "conversationId", m.body,
               m.created_at as "createdAt", c.type, c.name,
               s.name as "senderName",
@@ -52,17 +50,18 @@ export async function GET() {
           and (cm.last_read_at is null or m.created_at > cm.last_read_at)
         order by m.created_at desc
         limit 1`,
-      user.id
-    )) as {
-      id: string
-      conversationId: string
-      body: string
-      createdAt: Date
-      type: string
-      name: string | null
-      senderName: string | null
-      mentioned: boolean
-    }[]
+        user.id
+      ) as Promise<{
+        id: string
+        conversationId: string
+        body: string
+        createdAt: Date
+        type: string
+        name: string | null
+        senderName: string | null
+        mentioned: boolean
+      }[]>,
+    ])
 
     const l = latest[0] ?? null
     return Response.json({

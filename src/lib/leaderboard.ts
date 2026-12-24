@@ -30,58 +30,70 @@ export interface BoardWindow {
   until?: Date
 }
 
+interface BoardAggRow {
+  userId: string
+  attempts: number
+  correct: number
+  timeSeconds: number
+}
+
 /**
- * Rank every user in the given window. Portable Prisma groupBy only (works
- * on PG prod + SQLite local dev) — no raw SQL, no date_trunc, so no
- * engine-specific drift.
+ * Rank every user in the given window. Both sources aggregate in SQL and
+ * return one row per user: the old shape pulled up to 20,000 raw CBT
+ * answers (unordered, window filtered in JS — so a busy board silently
+ * ranked from an arbitrary 20k slice) plus two practice groupBys.
+ *
+ * Answered = selected_options / numerical_value present. JSON null is
+ * excluded explicitly: Prisma reads both DB NULL and 'null'::jsonb back
+ * as JS null, and the old JS filter skipped both. An empty selection
+ * array counted as answered before and still does.
  */
 export async function computeRankedBoard(client: PrismaClient, window: BoardWindow): Promise<RankedUser[]> {
   const { since, until } = window
-  const where = since
-    ? until
-      ? { createdAt: { gte: since, lt: until } }
-      : { createdAt: { gte: since } }
-    : {}
+  const sinceIso = since?.toISOString() ?? null
+  const untilIso = until?.toISOString() ?? null
 
-  const [byUser, byCorrect, examAnswers] = await Promise.all([
-    client.attempt.groupBy({ by: ['userId'], where, _count: { _all: true }, _sum: { timeSpentSeconds: true } }),
-    client.attempt.groupBy({ by: ['userId'], where: { ...where, isCorrect: true }, _count: { _all: true } }),
+  const [practice, exam] = await Promise.all([
+    client.$queryRawUnsafe(
+      `select user_id as "userId",
+              count(*)::int as attempts,
+              count(*) filter (where is_correct = true)::int as correct,
+              coalesce(sum(time_spent_seconds), 0)::int as "timeSeconds"
+         from attempts
+        where ($1::timestamptz is null or created_at >= $1::timestamptz)
+          and ($2::timestamptz is null or created_at < $2::timestamptz)
+        group by user_id`,
+      sinceIso,
+      untilIso
+    ) as Promise<BoardAggRow[]>,
     // graded CBT/mock answers count toward the board too — mirrors the
     // stats dashboard (a mock-only student must not be invisible here).
-    // Json-null filtering is skipped in SQL on purpose (DbNull subtleties)
-    // and applied in JS below.
-    client.examAttemptAnswer.findMany({
-      where: { examAttempt: { status: { in: ['submitted', 'expired'] } } },
-      select: {
-        selectedOptions: true,
-        numericalValue: true,
-        isCorrect: true,
-        timeSpentSeconds: true,
-        updatedAt: true,
-        examAttempt: { select: { userId: true } },
-      },
-      take: 20000,
-    }),
+    // Window applies to the answer's updated_at, as the JS filter did.
+    client.$queryRawUnsafe(
+      `select ea.user_id as "userId",
+              count(*)::int as attempts,
+              count(*) filter (where a.is_correct = true)::int as correct,
+              coalesce(sum(a.time_spent_seconds), 0)::int as "timeSeconds"
+         from exam_attempt_answers a
+         join exam_attempts ea on ea.id = a.exam_attempt_id
+        where ea.status in ('submitted', 'expired')
+          and not ((a.selected_options is null or a.selected_options = 'null'::jsonb)
+                   and a.numerical_value is null)
+          and ($1::timestamptz is null or a.updated_at >= $1::timestamptz)
+          and ($2::timestamptz is null or a.updated_at < $2::timestamptz)
+        group by ea.user_id`,
+      sinceIso,
+      untilIso
+    ) as Promise<BoardAggRow[]>,
   ])
 
   const stats = new Map<string, { attempts: number; correct: number; timeSeconds: number }>()
-  for (const r of byUser) {
-    stats.set(r.userId, { attempts: r._count._all, correct: 0, timeSeconds: r._sum.timeSpentSeconds ?? 0 })
-  }
-  for (const r of byCorrect) {
-    const s = stats.get(r.userId)
-    if (s) s.correct = r._count._all
-  }
-  for (const ea of examAnswers) {
-    if (ea.selectedOptions === null && ea.numericalValue === null) continue // unattempted slot
-    const t = ea.updatedAt.getTime()
-    if (since && t < since.getTime()) continue
-    if (until && t >= until.getTime()) continue
-    const s = stats.get(ea.examAttempt.userId) ?? { attempts: 0, correct: 0, timeSeconds: 0 }
-    s.attempts++
-    if (ea.isCorrect === true) s.correct++
-    s.timeSeconds += ea.timeSpentSeconds
-    stats.set(ea.examAttempt.userId, s)
+  for (const r of [...practice, ...exam]) {
+    const s = stats.get(r.userId) ?? { attempts: 0, correct: 0, timeSeconds: 0 }
+    s.attempts += r.attempts
+    s.correct += r.correct
+    s.timeSeconds += r.timeSeconds
+    stats.set(r.userId, s)
   }
 
   return [...stats.entries()]

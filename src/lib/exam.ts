@@ -63,6 +63,12 @@ export function gradeNumerical(
   return { isCorrect, marks: isCorrect ? marking.correct : marking.incorrect, attempted: true }
 }
 
+export function dualAnswerTag(tags: unknown): string | null {
+  if (!Array.isArray(tags)) return null
+  const t = tags.find((x) => typeof x === 'string' && (x.startsWith('dual-answer:') || x.startsWith('dual-answer-options:')))
+  return typeof t === 'string' ? t : null
+}
+
 export function gradeAnswer(
   type: string,
   selected: number[] | null,
@@ -70,8 +76,28 @@ export function gradeAnswer(
   correctOptions: number[] | null,
   numericalAnswer: number | null,
   numericalTolerance: number | null,
-  pattern: ExamPatternConfig
+  pattern: ExamPatternConfig,
+  tags?: unknown
 ): MarkedAnswer {
+  const dual = dualAnswerTag(tags)
+  if (dual?.startsWith('dual-answer-options:')) {
+    // NTA accepted EITHER option: full marks for exactly one accepted option.
+    if (!selected?.length) return { isCorrect: null, marks: 0, attempted: false }
+    const accepted = dual.slice('dual-answer-options:'.length).split(',').map(Number)
+    const ok = selected.length === 1 && accepted.includes(selected[0])
+    return { isCorrect: ok, marks: ok ? pattern.marking.mcqSingle.correct : pattern.marking.mcqSingle.incorrect, attempted: true }
+  }
+  if (dual?.startsWith('dual-answer:') && type === 'numerical') {
+    if (numericalValue === null || numericalValue === undefined || String(numericalValue).trim() === '')
+      return { isCorrect: null, marks: 0, attempted: false }
+    const v = Number(numericalValue)
+    const spec = dual.slice('dual-answer:'.length)
+    const tol = numericalTolerance ?? 0.01
+    const ok = !isNaN(v) && (spec === 'any-non-negative-integer'
+      ? Number.isInteger(v) && v >= 0
+      : spec.split(',').some((a) => Math.abs(v - Number(a)) <= Math.max(tol, 1e-9)))
+    return { isCorrect: ok, marks: ok ? pattern.marking.numerical.correct : pattern.marking.numerical.incorrect, attempted: true }
+  }
   switch (type) {
     case 'mcq_single':
       return gradeMcqSingle(selected ?? [], correctOptions ?? [], pattern.marking.mcqSingle)
@@ -274,7 +300,8 @@ export function gradeAttempt(
       q.correctOptions,
       q.numericalAnswer,
       q.numericalTolerance,
-      pattern
+      pattern,
+      q.tags
     )
     const dropped = isNtaDropped(q.tags)
     if (dropped) {

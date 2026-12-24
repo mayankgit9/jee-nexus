@@ -16,19 +16,33 @@ export async function POST(req: NextRequest) {
     await rateLimit(`exam-submit:${user.id}`, 10, 60_000)
     const { attemptId } = await req.json()
 
+    // Slim select: grading reads only these fields. The old include pulled
+    // full question rows (text, tags, hashes…) for all 75–90 questions.
     const attempt = await db.examAttempt.findUnique({
       where: { id: String(attemptId) },
-      include: {
+      select: {
+        id: true, userId: true, status: true, endsAt: true, startedAt: true,
         exam: {
-          include: {
-            pattern: true,
+          select: {
+            year: true,
+            pattern: { select: { config: true, durationMinutes: true } },
             examQuestions: {
               orderBy: { order: 'asc' },
-              include: { question: true },
+              select: {
+                id: true, section: true,
+                question: {
+                  select: {
+                    id: true, type: true, correctOptions: true,
+                    numericalAnswer: true, numericalTolerance: true, tags: true,
+                  },
+                },
+              },
             },
           },
         },
-        answers: true,
+        answers: {
+          select: { id: true, examQuestionId: true, selectedOptions: true, numericalValue: true },
+        },
       },
     })
     if (!attempt || attempt.userId !== user.id) throw new HttpError(404, 'Attempt not found')

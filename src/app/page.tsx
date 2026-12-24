@@ -83,16 +83,11 @@ const NAV_GROUPS: { label: string; items: { view: string; label: string; icon: t
     ],
   },
   {
-    label: 'About',
-    items: [
-      { view: 'about', label: 'About', icon: Info },
-    ],
-  },
-  {
     label: 'Insights',
     items: [
       { view: 'performance', label: 'Performance', icon: BarChart3 },
       { view: 'bookmarks', label: 'Bookmarks', icon: BookMarked },
+      { view: 'about', label: 'About', icon: Info },
     ],
   },
 ]
@@ -393,7 +388,7 @@ export default function App() {
       <nav className={cn('min-h-0 flex-1 space-y-0.5 overflow-y-auto overscroll-contain px-3 pb-4 [scrollbar-width:thin]', sidebarCollapsed && 'px-2.5')} aria-label="Main navigation">
         {NAV_GROUPS.map((group) => (
           <div key={group.label}>
-            {!sidebarCollapsed && <div className="nx-sidebar-label flex items-center gap-2 px-2.5 pb-1.5 pt-5 text-[10px] tracking-[0.2em] after:h-px after:flex-1 after:bg-gradient-to-r after:from-border after:to-transparent">{group.label}</div>}
+            {!sidebarCollapsed && <div className="nx-sidebar-label flex items-center gap-2 px-2.5 pb-1 pt-3 text-[10px] tracking-[0.2em] after:h-px after:flex-1 after:bg-gradient-to-r after:from-border after:to-transparent">{group.label}</div>}
             {sidebarCollapsed && <div className="mx-auto my-2.5 h-px w-7 bg-gradient-to-r from-transparent via-sidebar-border to-transparent" aria-hidden="true" />}
             {group.items.map((n) => (
               <button
@@ -402,7 +397,7 @@ export default function App() {
                 onClick={() => navigate(`/${n.view}`)}
                 data-active={view === n.view}
                 className={cn(
-                  'nx-sidebar-item group w-full gap-3 rounded-[0.95rem] px-2 py-[0.42rem] text-[13.5px] outline-none transition-all duration-200 focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none',
+                  'nx-sidebar-item group w-full gap-3 rounded-[0.95rem] px-2 py-[0.3rem] text-[13.5px] outline-none transition-all duration-200 focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none',
                   view === n.view
                     ? 'bg-gradient-to-r from-primary/[0.16] via-primary/[0.09] to-chart-2/[0.07] font-semibold text-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.08),0_10px_30px_-18px_var(--primary)] ring-1 ring-inset ring-primary/25'
                     : 'motion-safe:hover:translate-x-0.5 hover:bg-foreground/[0.045] hover:text-foreground',
@@ -413,7 +408,7 @@ export default function App() {
               >
                 <span
                   className={cn(
-                    'flex h-8 w-8 shrink-0 items-center justify-center rounded-[0.7rem] ring-1 ring-inset transition-all duration-200 motion-reduce:transition-none',
+                    'flex h-7 w-7 shrink-0 items-center justify-center rounded-[0.65rem] ring-1 ring-inset transition-all duration-200 motion-reduce:transition-none',
                     view === n.view
                       ? 'bg-gradient-to-br from-primary via-primary to-chart-2 text-white shadow-[0_8px_20px_-8px_var(--primary)] ring-white/25'
                       : 'bg-foreground/[0.04] text-muted-foreground ring-foreground/[0.06] group-hover:bg-primary/10 group-hover:text-primary group-hover:ring-primary/25'
@@ -436,7 +431,7 @@ export default function App() {
               onClick={() => navigate('/admin')}
               data-active={view === 'admin'}
               className={cn(
-                'nx-sidebar-item group mt-1 w-full gap-3 rounded-[0.95rem] px-2 py-[0.42rem] text-[13.5px] outline-none transition-all duration-200 focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none',
+                'nx-sidebar-item group mt-1 w-full gap-3 rounded-[0.95rem] px-2 py-[0.3rem] text-[13.5px] outline-none transition-all duration-200 focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none',
                 view === 'admin'
                   ? 'bg-gradient-to-r from-primary/[0.16] via-primary/[0.09] to-chart-2/[0.07] font-semibold text-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.08),0_10px_30px_-18px_var(--primary)] ring-1 ring-inset ring-primary/25'
                   : 'motion-safe:hover:translate-x-0.5 hover:bg-foreground/[0.045] hover:text-foreground',
@@ -447,7 +442,7 @@ export default function App() {
             >
               <span
                 className={cn(
-                  'flex h-8 w-8 shrink-0 items-center justify-center rounded-[0.7rem] ring-1 ring-inset transition-all duration-200 motion-reduce:transition-none',
+                  'flex h-7 w-7 shrink-0 items-center justify-center rounded-[0.65rem] ring-1 ring-inset transition-all duration-200 motion-reduce:transition-none',
                   view === 'admin'
                     ? 'bg-gradient-to-br from-primary via-primary to-chart-2 text-white shadow-[0_8px_20px_-8px_var(--primary)] ring-white/25'
                     : 'bg-foreground/[0.04] text-muted-foreground ring-foreground/[0.06] group-hover:bg-primary/10 group-hover:text-primary group-hover:ring-primary/25'

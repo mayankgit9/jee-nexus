@@ -443,7 +443,7 @@ export function ProfileView({ user, onUserChange }: { user: SessionUser | null; 
       : mode === 'login' ? 'Sign in' : mode === 'signup' ? 'Create account' : 'Update password'
 
   return (
-    <div className="mx-auto w-full max-w-lg">
+    <div className="mx-auto grid w-full max-w-lg items-start gap-5 lg:max-w-6xl lg:grid-cols-2">
       <AnimatePresence mode="wait">
         <motion.div
           key={mode}
@@ -922,10 +922,10 @@ export function ProfileView({ user, onUserChange }: { user: SessionUser | null; 
         </motion.div>
       </AnimatePresence>
       {/* Settings work signed-out too: the Gemini key is per-device. */}
-      <div className="mt-5">
+      <div className="lg:sticky lg:top-24">
         <GeminiSettings />
       </div>
-      <p className="mt-5 px-6 text-center text-xs leading-relaxed text-muted-foreground/80">
+      <p className="px-6 text-center text-xs leading-relaxed text-muted-foreground/80 lg:col-span-2">
         By continuing you agree to honest practice — this platform never shares or sells your data.
       </p>
     </div>

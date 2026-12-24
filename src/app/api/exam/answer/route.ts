@@ -15,17 +15,27 @@ export async function POST(req: NextRequest) {
     const attemptId = String(body.attemptId ?? '')
     const examQuestionId = String(body.examQuestionId ?? '')
 
+    // Autosave fires per answer during a mock — keep it to two indexed
+    // lookups. The old include fetched every examQuestion row (75–90)
+    // just to membership-test one id.
     const attempt = await db.examAttempt.findUnique({
       where: { id: attemptId },
-      include: { exam: { include: { examQuestions: true } } },
+      select: { userId: true, status: true, examId: true, endsAt: true },
     })
     if (!attempt || attempt.userId !== user.id) throw new HttpError(404, 'Attempt not found')
     if (attempt.status !== 'in_progress') throw new HttpError(409, 'Attempt already submitted')
     // Paused self-paced/custom attempt: clock is frozen, answers are too.
-    if (await getPauseState(user.id, attemptId).catch(() => null)) {
+    const [pause, eq] = await Promise.all([
+      getPauseState(user.id, attemptId).catch(() => null),
+      db.examQuestion.findFirst({
+        where: { id: examQuestionId, examId: attempt.examId },
+        select: { id: true },
+      }),
+    ])
+    if (pause) {
       throw new HttpError(409, 'Attempt is paused — resume it to continue answering.')
     }
-    if (!attempt.exam.examQuestions.some((eq) => eq.id === examQuestionId)) {
+    if (!eq) {
       throw new HttpError(400, 'Question is not part of this exam')
     }
 

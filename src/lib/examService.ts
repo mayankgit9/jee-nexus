@@ -4,6 +4,7 @@
 // difficulty/type/attempt-state filters. Questions are drawn ONLY from the verified
 // bank — never fabricated — and never duplicated within one exam.
 import { db, dbClient } from '@/lib/db'
+import { canonicalPyqIdsFiltered } from '@/lib/canonicalPyq'
 import { JEE_MAIN_2025_PATTERN, JEE_MAIN_PRE2025_PATTERN, gradeAttempt, type ExtendedExamPatternConfig } from '@/lib/exam'
 import type { ExamPatternConfig, SubjectKey } from '@/lib/types'
 import { createHash, randomBytes, timingSafeEqual } from 'crypto'
@@ -152,17 +153,32 @@ function pickWithSpread(
   const difficultyPicked = new Map<string, number>()
   const remaining = bucket.map((q) => ({ q, r: rand() }))
   const picked: PoolQuestion[] = []
+  // Linear scan for the same lexicographic minimum the old code found by
+  // re-sorting the WHOLE remaining bucket on every pick (want × N log N
+  // comparator calls, each doing 4 Map lookups — the compose hot spot on a
+  // ~4k-row bucket). Strict comparisons keep the first of exact ties, which
+  // is what the stable sort + shift() picked, so selections are identical
+  // for a given seed/pool order (verified against the old algorithm).
   while (picked.length < want && remaining.length > 0) {
-    remaining.sort((a, b) => {
+    let best = 0
+    for (let i = 1; i < remaining.length; i++) {
+      const a = remaining[i]
+      const b = remaining[best]
       const ca = chapterCounts.get(a.q.chapterId) ?? 0
       const cb = chapterCounts.get(b.q.chapterId) ?? 0
-      if (ca !== cb) return ca - cb
+      if (ca !== cb) {
+        if (ca < cb) best = i
+        continue
+      }
       const needA = (difficultyTarget.get(a.q.difficulty) ?? 0) - (difficultyPicked.get(a.q.difficulty) ?? 0)
       const needB = (difficultyTarget.get(b.q.difficulty) ?? 0) - (difficultyPicked.get(b.q.difficulty) ?? 0)
-      if (needA !== needB) return needB - needA
-      return a.r - b.r
-    })
-    const { q } = remaining.shift()!
+      if (needA !== needB) {
+        if (needA > needB) best = i
+        continue
+      }
+      if (a.r < b.r) best = i
+    }
+    const { q } = remaining.splice(best, 1)[0]
     picked.push(q)
     chapterCounts.set(q.chapterId, (chapterCounts.get(q.chapterId) ?? 0) + 1)
     difficultyPicked.set(q.difficulty, (difficultyPicked.get(q.difficulty) ?? 0) + 1)
@@ -232,6 +248,8 @@ function poolWhere(subjectKey: SubjectKey, f: BuilderFilters | undefined, legacy
   const where: Prisma.QuestionWhereInput = {
     subject: { key: subjectKey },
     verificationStatus: { not: 'rejected' },
+    // canonical pool only — duplicates inflated pool estimates vs counts
+    publicId: { in: canonicalPyqIdsFiltered(legacy.year ? [legacy.year] : undefined, subjectKey) },
   }
   if (legacy.chapterKey) where.chapter = { key: legacy.chapterKey }
   if (legacy.year) where.sourceYear = legacy.year
@@ -271,9 +289,14 @@ function poolWhere(subjectKey: SubjectKey, f: BuilderFilters | undefined, legacy
 /** Generates an Exam from the live question bank (never fabricates questions). */
 export async function generateExam(input: GenerateExamInput): Promise<{ examId: string; warnings: string[] }> {
   const warnings: string[] = []
+  // One query for the requested pattern + fallback (was two sequential
+  // lookups whenever a non-default key missed).
+  const patternKey = input.patternKey ?? 'jee-main-2025'
+  const patterns = await db.examPattern.findMany({
+    where: { key: { in: [...new Set([patternKey, 'jee-main-2025'])] } },
+  })
   const pattern =
-    (await db.examPattern.findUnique({ where: { key: input.patternKey ?? 'jee-main-2025' } })) ??
-    (await db.examPattern.findUnique({ where: { key: 'jee-main-2025' } }))
+    patterns.find((p) => p.key === patternKey) ?? patterns.find((p) => p.key === 'jee-main-2025')
   if (!pattern) throw new Error('Exam pattern missing')
 
   const config = pattern.config as unknown as ExamPatternConfig
@@ -352,18 +375,29 @@ export async function generateExam(input: GenerateExamInput): Promise<{ examId: 
       where = { ...where, id: { in: inSubject } }
     }
 
-    const rawPool = await db.question.findMany({
-      where,
-      select: {
-        id: true, type: true, difficulty: true, chapterId: true,
-        subtopic: true, tags: true, chapter: { select: { key: true, name: true } },
-      },
-      take: 20_000,
-    })
-    const pool = input.filters?.excludeOutOfSyllabus
-      ? rawPool.filter((q) => !isOutOfSyllabusQuestion({
-          chapterKey: q.chapter.key, chapterName: q.chapter.name, subtopic: q.subtopic, tags: q.tags,
-        }))
+    // Slim pool rows: subtopic/tags/chapter join are only read by the
+    // out-of-syllabus filter, so only fetch them when it is on — otherwise
+    // every compose drags a JSON tags blob + nested chapter object for
+    // each of ~4.8k rows/subject through the Worker for nothing.
+    const rawPool = input.filters?.excludeOutOfSyllabus
+      ? await db.question.findMany({
+          where,
+          select: {
+            id: true, type: true, difficulty: true, chapterId: true,
+            subtopic: true, tags: true, chapter: { select: { key: true, name: true } },
+          },
+          take: 20_000,
+        })
+      : await db.question.findMany({
+          where,
+          select: { id: true, type: true, difficulty: true, chapterId: true },
+          take: 20_000,
+        })
+    const pool: PoolQuestion[] = input.filters?.excludeOutOfSyllabus
+      ? (rawPool as (PoolQuestion & { subtopic: string | null; tags: unknown; chapter: { key: string; name: string } })[])
+          .filter((q) => !isOutOfSyllabusQuestion({
+            chapterKey: q.chapter.key, chapterName: q.chapter.name, subtopic: q.subtopic, tags: q.tags,
+          }))
       : rawPool
     if (input.filters?.excludeOutOfSyllabus && pool.length < rawPool.length) {
       warnings.push(`${sk}: excluded ${rawPool.length - pool.length} out-of-syllabus questions (best-effort chapter/subtopic/tag match).`)
@@ -417,31 +451,35 @@ export async function resolveAttemptStateIds(
   let excludeIds: string[] = []
   let includeIds: string[] | null = null
   if (state === 'all' || !userId) return { excludeIds, includeIds, warnings }
-  if (state === 'unattempted') {
-    const attempted = await db.attempt.findMany({
-      where: { userId },
-      select: { questionId: true },
-      take: 5000,
-    })
-    const viaExam = await db.examAttemptAnswer.findMany({
-      where: { examAttempt: { userId } },
-      select: { examQuestion: { select: { questionId: true } } },
-      take: 8000,
-    })
-    excludeIds = [...new Set([...attempted.map((a) => a.questionId), ...viaExam.map((v) => v.examQuestion.questionId)])]
-  } else if (state === 'incorrect') {
-    const wrongPractice = await db.attempt.findMany({
-      where: { userId, isCorrect: false },
-      select: { questionId: true },
-      take: 5000,
-    })
-    const wrongExam = await db.examAttemptAnswer.findMany({
-      where: { examAttempt: { userId }, isCorrect: false },
-      select: { examQuestion: { select: { questionId: true } } },
-      take: 8000,
-    })
-    includeIds = [...new Set([...wrongPractice.map((a) => a.questionId), ...wrongExam.map((v) => v.examQuestion.questionId)])]
-    if (includeIds.length === 0) warnings.push('No incorrect questions found for this account yet — test would be empty.')
+  if (state === 'unattempted' || state === 'incorrect') {
+    // DISTINCT in SQL + both sources in parallel. The old shape fetched up
+    // to 5k/8k raw rows (duplicates included — a retaken mock repeats every
+    // question) sequentially, then deduped in JS; the caps could also cut
+    // the list before dedupe, silently re-serving attempted questions.
+    // Caps now bound DISTINCT ids, same worst-case list size as before.
+    const wrongOnly = state === 'incorrect'
+    const client = dbClient()
+    const [practice, viaExam] = await Promise.all([
+      client.$queryRawUnsafe(
+        `select distinct question_id as "questionId" from attempts
+          where user_id = $1 ${wrongOnly ? 'and is_correct = false' : ''} limit 5000`,
+        userId
+      ) as Promise<{ questionId: string }[]>,
+      client.$queryRawUnsafe(
+        `select distinct eq.question_id as "questionId"
+           from exam_attempt_answers a
+           join exam_attempts ea on ea.id = a.exam_attempt_id
+           join exam_questions eq on eq.id = a.exam_question_id
+          where ea.user_id = $1 ${wrongOnly ? 'and a.is_correct = false' : ''} limit 8000`,
+        userId
+      ) as Promise<{ questionId: string }[]>,
+    ])
+    const ids = [...new Set([...practice.map((a) => a.questionId), ...viaExam.map((v) => v.questionId)])]
+    if (wrongOnly) includeIds = ids
+    else excludeIds = ids
+  }
+  if (state === 'incorrect') {
+    if (!includeIds?.length) warnings.push('No incorrect questions found for this account yet — test would be empty.')
   } else if (state === 'bookmarked') {
     const marks = await db.bookmark.findMany({
       where: { userId },
@@ -493,23 +531,28 @@ export async function estimateExamPool(input: {
 
   const poolBySubject: Partial<Record<SubjectKey, number>> = {}
   const requestedBySubject: Partial<Record<SubjectKey, number>> = {}
-  for (const sk of sectionKeys) {
+  // Subject counts are independent — fetch in parallel (wizard preview is
+  // debounced but still fires per filter change), assemble in section
+  // order so warnings/payload are unchanged.
+  const counts = await Promise.all(sectionKeys.map(async (sk) => {
     let where = poolWhere(sk, input.filters, {})
     if (excludeIds.length) where.id = { notIn: excludeIds }
     if (includeIds) where = { ...where, id: { in: includeIds } }
-    let count: number
     if (input.filters?.excludeOutOfSyllabus) {
       const rows = await db.question.findMany({
         where,
         select: { subtopic: true, tags: true, chapter: { select: { key: true, name: true } } },
         take: 20_000,
       })
-      count = rows.filter((q) => !isOutOfSyllabusQuestion({
+      return rows.filter((q) => !isOutOfSyllabusQuestion({
         chapterKey: q.chapter.key, chapterName: q.chapter.name, subtopic: q.subtopic, tags: q.tags,
       })).length
-    } else {
-      count = await db.question.count({ where })
     }
+    return db.question.count({ where })
+  }))
+  for (let i = 0; i < sectionKeys.length; i++) {
+    const sk = sectionKeys[i]
+    const count = counts[i]
     poolBySubject[sk] = count
     const want = clampCount(input.subjectCounts?.[sk] ?? perSubject)
     requestedBySubject[sk] = Math.min(want, count)
@@ -650,16 +693,33 @@ export async function autoGradeExpiredAttempts(userId: string, limit = 5): Promi
   const gradedIds: string[] = []
   for (const { id } of stale) {
     if (pausedIds.has(id)) continue
+    // Slim select: grading reads only the fields below — question text/
+    // options/tags-beyond-dropped-check etc. never leave the DB.
     const attempt = await db.examAttempt.findUnique({
       where: { id },
-      include: {
+      select: {
+        id: true, status: true, endsAt: true, startedAt: true,
         exam: {
-          include: {
-            pattern: true,
-            examQuestions: { orderBy: { order: 'asc' }, include: { question: true } },
+          select: {
+            year: true, config: true,
+            pattern: { select: { config: true, durationMinutes: true } },
+            examQuestions: {
+              orderBy: { order: 'asc' },
+              select: {
+                id: true, section: true,
+                question: {
+                  select: {
+                    type: true, correctOptions: true,
+                    numericalAnswer: true, numericalTolerance: true, tags: true,
+                  },
+                },
+              },
+            },
           },
         },
-        answers: true,
+        answers: {
+          select: { id: true, examQuestionId: true, selectedOptions: true, numericalValue: true },
+        },
       },
     })
     if (!attempt || attempt.status !== 'in_progress' || attempt.endsAt.getTime() + 30_000 >= Date.now()) continue

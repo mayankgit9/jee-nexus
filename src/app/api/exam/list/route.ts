@@ -1,5 +1,5 @@
 import { NextRequest } from 'next/server'
-import { db } from '@/lib/db'
+import { db, dbClient } from '@/lib/db'
 import { jsonError, requireUser, rateLimit, getSessionUser, HttpError } from '@/lib/auth'
 import {
   generateExam, ensureDefaultPatterns, autoGradeExpiredAttempts,
@@ -12,83 +12,104 @@ import {
  */
 export async function GET() {
   try {
-    await ensureDefaultPatterns()
-    // Custom builder exams are personal — only list your own. Shared presets
-    // (full_length / subject / chapter) stay public for everyone.
-    const me = await getSessionUser().catch(() => null)
+    // Pattern bootstrap (memoised per isolate) and session lookup are
+    // independent — run them together instead of serially.
+    const [, me] = await Promise.all([
+      ensureDefaultPatterns(),
+      // Custom builder exams are personal — only list your own. Shared
+      // presets (full_length / subject / chapter) stay public for everyone.
+      getSessionUser().catch(() => null),
+    ])
     // Expired in-progress attempts auto-grade here (best-effort) so history
     // and scores are never stuck on "in progress" after the deadline.
     if (me) await autoGradeExpiredAttempts(me.id).catch(() => [])
-    const exams = await db.exam.findMany({
-      where: {
-        isPublished: true,
-        kind: { not: 'pyq_year' },
-        OR: [
-          { kind: { not: 'custom' } },
-          ...(me ? [{ createdById: me.id }] : []),
-        ],
-      },
-      include: {
-        pattern: true,
-        _count: { select: { examQuestions: true, attempts: true } },
-      },
-      orderBy: { createdAt: 'desc' },
-      take: 100,
-    })
-    // The caller's live attempts (for resume/pause UI) — paused attempts
-    // keep status 'in_progress' with pause state in a sentinel config row.
-    let myAttempts: {
-      attemptId: string; examId: string; endsAt: string
-      pausable: boolean; paused: boolean; pausedAt: string | null
-    }[] = []
-    if (me) {
-      const [live, pauses] = await Promise.all([
-        db.examAttempt.findMany({
-          where: { userId: me.id, status: 'in_progress' },
-          orderBy: { startedAt: 'desc' },
-          take: 20,
-          select: { id: true, examId: true, endsAt: true, exam: { select: { kind: true, config: true } } },
-        }),
-        listPauseStates(me.id).catch((): PauseState[] => []),
-      ])
-      const pauseByAttempt = new Map(pauses.map((p) => [p.attemptId, p]))
-      myAttempts = live.map((a) => ({
-        attemptId: a.id,
-        examId: a.examId,
-        endsAt: a.endsAt.toISOString(),
-        pausable: isPausableExam(a.exam),
-        paused: pauseByAttempt.has(a.id),
-        pausedAt: pauseByAttempt.get(a.id)?.pausedAt ?? null,
-      }))
-    }
 
-    // Per-exam summary of MY attempts (custom-test list: attempted state,
-    // best score, reattempt) — one bounded query for the listed exams.
-    const mySummary = new Map<string, {
-      attemptCount: number; bestMarks: number | null; bestMaxMarks: number | null
-      lastAttemptAt: string | null; inProgress: boolean
-    }>()
-    if (me && exams.length) {
-      const mine = await db.examAttempt.findMany({
-        where: { userId: me.id, examId: { in: exams.map((e) => e.id) } },
-        orderBy: { startedAt: 'desc' },
-        take: 500,
-        select: { examId: true, status: true, totalMarks: true, maxMarks: true, startedAt: true },
-      })
-      for (const a of mine) {
-        const cur = mySummary.get(a.examId) ?? {
-          attemptCount: 0, bestMarks: null, bestMaxMarks: null, lastAttemptAt: null, inProgress: false,
-        }
-        cur.attemptCount++
-        if (!cur.lastAttemptAt) cur.lastAttemptAt = a.startedAt.toISOString()
-        if (a.status === 'in_progress') cur.inProgress = true
-        if (a.totalMarks != null && (cur.bestMarks == null || a.totalMarks > cur.bestMarks)) {
-          cur.bestMarks = a.totalMarks
-          cur.bestMaxMarks = a.maxMarks
-        }
-        mySummary.set(a.examId, cur)
-      }
-    }
+    // Exams + live attempts + pause states + per-exam summary are mutually
+    // independent once auto-grading settled — one parallel batch. The exam
+    // select is slim: pattern config JSON used to ship per listed exam
+    // (×100, same two patterns) though only durationMinutes is read.
+    const [exams, live, pauses, summaryRows] = await Promise.all([
+      db.exam.findMany({
+        where: {
+          isPublished: true,
+          kind: { not: 'pyq_year' },
+          OR: [
+            { kind: { not: 'custom' } },
+            ...(me ? [{ createdById: me.id }] : []),
+          ],
+        },
+        select: {
+          id: true, title: true, description: true, kind: true,
+          config: true, createdAt: true, createdById: true, subjectKey: true,
+          pattern: { select: { durationMinutes: true } },
+          _count: { select: { examQuestions: true, attempts: true } },
+        },
+        orderBy: { createdAt: 'desc' },
+        take: 100,
+      }),
+      // The caller's live attempts (for resume/pause UI) — paused attempts
+      // keep status 'in_progress' with pause state in a sentinel config row.
+      me
+        ? db.examAttempt.findMany({
+            where: { userId: me.id, status: 'in_progress' },
+            orderBy: { startedAt: 'desc' },
+            take: 20,
+            select: { id: true, examId: true, endsAt: true, exam: { select: { kind: true, config: true } } },
+          })
+        : Promise.resolve([]),
+      me ? listPauseStates(me.id).catch((): PauseState[] => []) : Promise.resolve([] as PauseState[]),
+      // Per-exam summary of MY attempts, aggregated in SQL (one row per
+      // exam attempted). Was: up to 500 raw attempt rows folded in JS,
+      // truncating counts/best for anyone past 500 attempts. bestMaxMarks
+      // is the maxMarks of the best-scoring attempt (most recent on ties),
+      // matching the old startedAt-desc strict-> fold.
+      me
+        ? (dbClient().$queryRawUnsafe(
+            `select exam_id as "examId",
+                    count(*)::int as "attemptCount",
+                    max(total_marks) as "bestMarks",
+                    case when max(total_marks) is null then null
+                         else (array_agg(max_marks order by total_marks desc nulls last, started_at desc))[1]
+                    end as "bestMaxMarks",
+                    max(started_at) as "lastAttemptAt",
+                    bool_or(status = 'in_progress') as "inProgress"
+               from exam_attempts
+              where user_id = $1
+              group by exam_id`,
+            me.id
+          ) as Promise<{
+            examId: string
+            attemptCount: number
+            bestMarks: number | null
+            bestMaxMarks: number | null
+            lastAttemptAt: Date | string | null
+            inProgress: boolean
+          }[]>)
+        : Promise.resolve([]),
+    ])
+
+    const pauseByAttempt = new Map(pauses.map((p) => [p.attemptId, p]))
+    const myAttempts = live.map((a) => ({
+      attemptId: a.id,
+      examId: a.examId,
+      endsAt: a.endsAt.toISOString(),
+      pausable: isPausableExam(a.exam),
+      paused: pauseByAttempt.has(a.id),
+      pausedAt: pauseByAttempt.get(a.id)?.pausedAt ?? null,
+    }))
+
+    const mySummary = new Map(
+      summaryRows.map((r) => [
+        r.examId,
+        {
+          attemptCount: r.attemptCount,
+          bestMarks: r.bestMarks,
+          bestMaxMarks: r.bestMaxMarks,
+          lastAttemptAt: r.lastAttemptAt ? new Date(r.lastAttemptAt).toISOString() : null,
+          inProgress: r.inProgress,
+        },
+      ])
+    )
 
     return Response.json({
       myAttempts,

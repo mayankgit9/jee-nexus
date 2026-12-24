@@ -1198,15 +1198,19 @@ export function parseSegments(rawInput: string): Segment[] {
       // NTA blank placeholders ("$________ m$") are not math — typesetting
       // them yields subscript garbage. Render as plain text instead.
       if (inner.trim() === '∣' || inner.trim() === '|') {
-        // stripped determinant/magnitude body (444 occ): honest blank
-        segments.push({ kind: 'text', value: '____' })
+        // Stripped determinant/magnitude body: show an explicit omitted-
+        // matrix placeholder instead of a misleading answer blank.
+        segments.push({ kind: 'inline', value: String.raw`\left|\,\cdots\,\right|` })
       } else if (/_{3,}/.test(inner)) {
         segments.push({ kind: 'text', value: inner })
       } else if (inner.replace(/[{}\s]/g, '') === '') {
-        // corpus artifact: "${}$" (399 occurrences) marks a lost inline
-        // value — NTA prints these as blanks, so render a blank instead
-        // of the invisible empty group KaTeX would produce
-        segments.push({ kind: 'text', value: '____' })
+        // "${}$" is often just an extraction artifact before labels such
+        // as "Given"/"Let" or punctuation — drop it there. Elsewhere it
+        // marks a lost inline value, so keep an honest blank.
+        const around = input.slice(Math.max(0, m.index - 24), m.index) + ' ' + input.slice(re.lastIndex, re.lastIndex + 24)
+        if (!/(?:^|\s)(?:Given|Let|where|and|then)\b|[.;:]\s*$/.test(around)) {
+          segments.push({ kind: 'text', value: '____' })
+        }
       } else {
         segments.push({ kind, value: inner.replace(/=\s*\|\s*$/, '=\\underline{\\hspace{2.5em}}') })
       }

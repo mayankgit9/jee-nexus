@@ -17,23 +17,24 @@ export async function POST(req: NextRequest) {
     const exam = await loadExam(String(examId))
     if (!exam || !exam.isPublished) throw new HttpError(404, 'Exam not found')
 
-    // Which of this paper's questions the user already bookmarked, so the
-    // runner can render correct initial bookmark state (not all-unbookmarked).
-    const bookmarkRows = await db.bookmark.findMany({
-      where: { userId: user.id, questionId: { in: exam.examQuestions.map((eq) => eq.question.id) } },
-      select: { questionId: true },
-    })
+    // Bookmarks (runner's initial bookmark state) and expired-attempt
+    // auto-grading (incl. a stale attempt on THIS exam, which previously
+    // stayed 'in_progress' forever next to the new one) are independent —
+    // run together; both settle before the resume check below.
+    const [bookmarkRows] = await Promise.all([
+      db.bookmark.findMany({
+        where: { userId: user.id, questionId: { in: exam.examQuestions.map((eq) => eq.question.id) } },
+        select: { questionId: true },
+      }),
+      autoGradeExpiredAttempts(user.id).catch(() => []),
+    ])
     const bookmarkedQuestionIds = bookmarkRows.map((b) => b.questionId)
-
-    // Grade any expired attempts first (including a stale attempt on THIS
-    // exam, which previously stayed 'in_progress' forever next to the new one).
-    await autoGradeExpiredAttempts(user.id).catch(() => [])
 
     // Resume an in-progress attempt if still within time. A paused attempt
     // auto-resumes here: endsAt shifts by the paused duration first.
     const existing = await db.examAttempt.findFirst({
       where: { userId: user.id, examId: exam.id, status: 'in_progress' },
-      include: { answers: true },
+      select: { id: true, endsAt: true, answers: { select: { examQuestionId: true, selectedOptions: true, numericalValue: true, visited: true, markedForReview: true } } },
     })
     if (existing) {
       const unpaused = await resumePausedAttempt(user.id, existing).catch(() => null)
@@ -57,7 +58,7 @@ export async function POST(req: NextRequest) {
     const endsAt = new Date(Date.now() + durationMinutes * 60 * 1000)
     const attempt = await db.examAttempt.create({
       data: { userId: user.id, examId: exam.id, endsAt, status: 'in_progress' },
-      include: { answers: true },
+      select: { id: true, endsAt: true, answers: { select: { examQuestionId: true, selectedOptions: true, numericalValue: true, visited: true, markedForReview: true } } },
     })
     const payload = formatAttempt(exam, attempt, bookmarkedQuestionIds)
     // report the EFFECTIVE duration (config override wins), not the pattern default —
@@ -70,13 +71,31 @@ export async function POST(req: NextRequest) {
 }
 
 async function loadExam(id: string) {
+  // Slim select: only fields formatAttempt/POST read. The old include
+  // fetched full question rows (answer keys included — never sent, but
+  // still dragged through the Worker), full options/images/subject/chapter.
   return db.exam.findUnique({
     where: { id },
-    include: {
-      pattern: true,
+    select: {
+      id: true, title: true, kind: true, year: true, config: true, isPublished: true,
+      pattern: { select: { name: true, config: true, durationMinutes: true } },
       examQuestions: {
         orderBy: { order: 'asc' },
-        include: { question: { include: { options: true, images: { where: { hidden: false } }, subject: true, chapter: true } } },
+        select: {
+          id: true, order: true, section: true,
+          question: {
+            select: {
+              id: true, publicId: true, type: true, text: true,
+              difficulty: true, sourceYear: true, sourceShift: true,
+              options: { select: { idx: true, text: true } },
+              images: {
+                where: { hidden: false },
+                select: { url: true, altText: true, caption: true, kind: true, isOriginalExamImage: true },
+              },
+              chapter: { select: { name: true } },
+            },
+          },
+        },
       },
     },
   })

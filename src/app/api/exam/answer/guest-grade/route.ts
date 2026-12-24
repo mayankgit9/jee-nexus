@@ -24,9 +24,21 @@ export async function POST(req: NextRequest) {
 
     const exam = await db.exam.findUnique({
       where: { id: examId },
-      include: {
-        pattern: true,
-        examQuestions: { orderBy: { order: 'asc' }, include: { question: true } },
+      select: {
+        id: true, config: true,
+        pattern: { select: { config: true } },
+        examQuestions: {
+          orderBy: { order: 'asc' },
+          select: {
+            id: true, section: true,
+            question: {
+              select: {
+                type: true, correctOptions: true,
+                numericalAnswer: true, numericalTolerance: true, tags: true,
+              },
+            },
+          },
+        },
       },
     })
     const guestCfg = exam ? guestConfigOf(exam) : null

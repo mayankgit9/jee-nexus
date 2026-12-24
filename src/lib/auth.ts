@@ -52,9 +52,16 @@ export async function getSessionUser(): Promise<SessionUser | null> {
   const jar = await cookies()
   const token = jar.get(COOKIE_NAME)?.value
   if (!token) return null
+  // Slim select: this runs on EVERY authenticated request — the old
+  // include:{user:true} dragged the full user row (password hash included)
+  // through the Worker each time though only these fields are read.
   const session = await db.session.findUnique({
     where: { token },
-    include: { user: true },
+    select: {
+      id: true,
+      expiresAt: true,
+      user: { select: { id: true, username: true, email: true, name: true, role: true } },
+    },
   })
   if (!session) return null
   if (session.expiresAt.getTime() < Date.now()) {
@@ -126,6 +133,23 @@ export function jsonError(err: unknown) {
     `[api] ${e?.name ?? 'Error'} code=${e?.code ?? '-'} msg=${String(e?.message ?? err).slice(0, 500)}` +
       ` meta=${JSON.stringify(e?.meta ?? null)?.slice(0, 300)} stack=${(e?.stack ?? '').split('\n').slice(0, 12).join(' | ')}`
   )
+  // Database unreachable (2026-12-24 outage: Supabase pooler returned
+  // "FATAL: (ENOTFOUND) tenant/user jee_app.<ref> not found" — project
+  // paused/deleted or role dropped — and every DB route bare-500ed).
+  // P1001/P1002/P1017 = Prisma can't reach / timed out / connection
+  // closed; ENOTFOUND/ECONNREFUSED/ETIMEDOUT in the message covers the
+  // raw-query (P2010/XX000) and unknown-request shapes of the same fault.
+  // Honest retryable 503 so clients/monitors can tell "DB down" from a bug.
+  const msg = String(e?.message ?? '')
+  if (
+    e?.code === 'P1001' || e?.code === 'P1002' || e?.code === 'P1017' ||
+    /ENOTFOUND|ECONNREFUSED|ETIMEDOUT|tenant\/user .* not found|Can't reach database/i.test(msg)
+  ) {
+    return Response.json(
+      { error: 'Database temporarily unavailable — please try again in a few minutes.', code: 'DB_UNAVAILABLE' },
+      { status: 503 }
+    )
+  }
   return Response.json({ error: 'Internal server error' }, { status: 500 })
 }
 

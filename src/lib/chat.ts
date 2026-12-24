@@ -62,7 +62,10 @@ export async function requireMembership(
 ) {
   const conversation = await client.chatConversation.findUnique({
     where: { id: conversationId },
-    include: {
+    select: {
+      id: true,
+      type: true,
+      name: true,
       members: {
         select: {
           userId: true,
