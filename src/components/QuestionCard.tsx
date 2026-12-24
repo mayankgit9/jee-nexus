@@ -26,6 +26,7 @@ import { DIFFICULTY_META, TYPE_META, SUBJECT_META } from '@/lib/types'
 import { api, apiWithRetry, SUBJECT_COLORS } from '@/lib/client'
 import { offlineAttempt, isOffline, newClientKey } from '@/lib/offline'
 import { dispatchStatsEvent } from '@/components/nexus/Progress'
+import { recordLocalChapterAttempt } from '@/lib/planner'
 import { buildQuestionContext, usePublishAiQuestion } from '@/lib/aiContext'
 import { cn } from '@/lib/utils'
 import { toast } from '@/hooks/use-toast'
@@ -423,7 +424,11 @@ export function QuestionCard({
       // instead of double-recording; guests write nothing server-side.
       const r = await apiWithRetry<{ result: SubmittedResult }>('/api/questions/submit', body)
       setResult(r.result)
-      if (r.result.isCorrect !== null) dispatchStatsEvent({ kind: 'answer', correct: r.result.isCorrect })
+      if (r.result.isCorrect !== null) {
+        dispatchStatsEvent({ kind: 'answer', correct: r.result.isCorrect })
+        // guest fallback for the Revision Planner's weak-chapter scoring
+        recordLocalChapterAttempt(question.chapter.key, r.result.isCorrect)
+      }
       onSubmit?.(r.result, timeSpentSeconds)
     } catch (e) {
       toast({ title: 'Submission failed', description: (e as Error).message, variant: 'destructive' })

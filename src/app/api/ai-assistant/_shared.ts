@@ -20,6 +20,7 @@ import { NextRequest } from 'next/server'
 import { getSessionUser, HttpError } from '@/lib/auth'
 import { db } from '@/lib/db'
 import { listPauseStates } from '@/lib/examService'
+import { userHasLivePeerSeat } from '@/lib/peerRooms'
 
 export const DEFAULT_MODEL = 'gemini-2.0-flash'
 const MODEL_RE = /^gemini-[a-z0-9][a-z0-9.\-]*$/i
@@ -166,9 +167,16 @@ export async function assertNotInTest(clientInTest: boolean): Promise<void> {
       select: { id: true },
       take: 10,
     })
-    if (active.length === 0) return
-    const pausedIds = new Set((await listPauseStates(userId)).map((p) => p.attemptId))
-    if (active.some((a) => !pausedIds.has(a.id))) {
+    if (active.length > 0) {
+      const pausedIds = new Set((await listPauseStates(userId)).map((p) => p.attemptId))
+      if (active.some((a) => !pausedIds.has(a.id))) {
+        throw new HttpError(403, IN_TEST_MESSAGE)
+      }
+    }
+    // Live peer mock room seat (unsubmitted) is also "giving a test".
+    // Guest seats have no user id — the client in-test flag covers them,
+    // same as the guest sample mock.
+    if (await userHasLivePeerSeat(userId)) {
       throw new HttpError(403, IN_TEST_MESSAGE)
     }
   } catch (err) {
@@ -339,6 +347,10 @@ export interface ChatTurn {
   content: string
 }
 
+export type GeminiPart =
+  | { text: string }
+  | { inlineData: { mimeType: string; data: string } }
+
 /** Streaming chat completion via the student's key. 45s to first byte;
  *  the stream itself is then allowed to run to completion. */
 export async function streamGeminiChat(
@@ -346,6 +358,27 @@ export async function streamGeminiChat(
   model: string,
   systemPrompt: string,
   history: ChatTurn[]
+): Promise<Response> {
+  return streamGeminiContents(
+    key,
+    model,
+    systemPrompt,
+    history.map((t) => ({
+      role: t.role === 'assistant' ? 'model' : 'user',
+      parts: [{ text: t.content }],
+    }))
+  )
+}
+
+/** Streaming completion for explicit contents (text and/or inline image
+ *  parts — the photo doubt solver). Same key handling, error mapping and
+ *  plain-text token stream contract as streamGeminiChat. */
+export async function streamGeminiContents(
+  key: string,
+  model: string,
+  systemPrompt: string,
+  contents: { role: string; parts: GeminiPart[] }[],
+  maxOutputTokens = 2048
 ): Promise<Response> {
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), 45_000)
@@ -358,12 +391,9 @@ export async function streamGeminiChat(
         headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
         signal: controller.signal,
         body: JSON.stringify({
-          contents: history.map((t) => ({
-            role: t.role === 'assistant' ? 'model' : 'user',
-            parts: [{ text: t.content }],
-          })),
+          contents,
           systemInstruction: { parts: [{ text: systemPrompt }] },
-          generationConfig: { temperature: 0.4, maxOutputTokens: 2048 },
+          generationConfig: { temperature: 0.4, maxOutputTokens },
         }),
       }
     )

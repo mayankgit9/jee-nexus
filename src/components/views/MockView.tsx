@@ -22,6 +22,7 @@ import { toast } from '@/hooks/use-toast'
 import { cn } from '@/lib/utils'
 import { isOutOfSyllabusChapter, OUT_OF_SYLLABUS_NOTE } from '@/lib/syllabus'
 import { HyperGeometry } from '@/components/nexus/HyperGeometry'
+import { useLanguage } from '@/lib/i18n'
 
 interface ExamListItem {
   id: string; title: string; description: string | null; kind: string
@@ -235,6 +236,7 @@ function PyqPapersSection({ loggedIn, onTakePaper, startingKey }: {
   onTakePaper: (paper: PyqPaper, mode: 'simulated' | 'full') => void
   startingKey: string | null
 }) {
+  const { t } = useLanguage()
   const papersApi = useApi<{ papers: PyqPaper[] }>('/api/exam/pyq-papers')
   const [year, setYear] = useState<number | null>(null)
 
@@ -248,7 +250,7 @@ function PyqPapersSection({ loggedIn, onTakePaper, startingKey }: {
     <section aria-labelledby="pyq-papers-title" className="rounded-[1.75rem] border border-border/70 bg-card/70 bg-gradient-to-br from-indigo-500/[0.07] via-transparent to-cyan-500/[0.05] shadow-[0_20px_55px_-28px_rgba(15,23,42,0.55)] backdrop-blur-xl p-5 sm:p-6">
       <div className="mb-1 flex items-center gap-2">
         <Library className="h-9 w-9 shrink-0 rounded-2xl bg-gradient-to-br from-indigo-500/20 to-cyan-500/15 p-2 text-indigo-600 ring-1 ring-indigo-400/25 dark:text-cyan-300" />
-        <h2 id="pyq-papers-title" className="font-display text-xl font-bold tracking-tight">Previous Year Papers</h2>
+        <h2 id="pyq-papers-title" className="font-display text-xl font-bold tracking-tight">{t('mock.previousYearPapers')}</h2>
         <Badge variant="secondary" className="ml-1 rounded-full bg-amber-400/15 font-semibold text-amber-700 ring-1 ring-amber-400/30 dark:text-amber-300">as mock tests</Badge>
       </div>
       <p className="mb-4 text-sm text-muted-foreground">
@@ -295,7 +297,7 @@ function PyqPapersSection({ loggedIn, onTakePaper, startingKey }: {
         </>
       )}
       {papersApi.data && papers.length === 0 && (
-        <p className="text-sm text-muted-foreground">No papers available yet.</p>
+        <p className="text-sm text-muted-foreground">{t('mock.noPapers')}</p>
       )}
     </section>
   )
@@ -561,6 +563,7 @@ function downloadIcs(reminder: MockReminder) {
 }
 
 function ReminderSection() {
+  const { t } = useLanguage()
   // Lazy init from localStorage (client-only view; guarded for SSR).
   const [reminders, setReminders] = useState<MockReminder[]>(() =>
     typeof window === 'undefined' ? [] : loadReminders()
@@ -627,7 +630,7 @@ function ReminderSection() {
     <section aria-labelledby="reminder-title" className="rounded-[1.75rem] border border-border/70 bg-card/70 bg-gradient-to-br from-indigo-500/[0.07] via-transparent to-cyan-500/[0.05] shadow-[0_20px_55px_-28px_rgba(15,23,42,0.55)] backdrop-blur-xl p-5 sm:p-6">
       <div className="mb-1 flex items-center gap-2">
         <Bell className="h-9 w-9 shrink-0 rounded-2xl bg-gradient-to-br from-indigo-500/20 to-cyan-500/15 p-2 text-indigo-600 ring-1 ring-indigo-400/25 dark:text-cyan-300" />
-        <h2 id="reminder-title" className="font-display text-xl font-bold tracking-tight">Schedule a mock</h2>
+        <h2 id="reminder-title" className="font-display text-xl font-bold tracking-tight">{t('mock.scheduleMock')}</h2>
       </div>
       <p className="mb-4 text-sm text-muted-foreground">
         Book a slot like a real shift. We can notify you in this browser, and the calendar file adds a 15-minute alarm anywhere.
@@ -674,6 +677,7 @@ function PresetSection({ loggedIn, onStart, onRequireAuth, onGenerated }: {
   onRequireAuth: () => void
   onGenerated: () => void
 }) {
+  const { t } = useLanguage()
   const taxonomyApi = useApi<{ subjects: TaxonomySubject[] }>('/api/taxonomy')
   const [dppSubject, setDppSubject] = useState<SubjectKey>('physics')
   const [dppChapter, setDppChapter] = useState('')
@@ -758,7 +762,7 @@ function PresetSection({ loggedIn, onStart, onRequireAuth, onGenerated }: {
     <section aria-labelledby="presets-title" className="rounded-[1.75rem] border border-border/70 bg-card/70 bg-gradient-to-br from-indigo-500/[0.07] via-transparent to-cyan-500/[0.05] shadow-[0_20px_55px_-28px_rgba(15,23,42,0.55)] backdrop-blur-xl p-5 sm:p-6">
       <div className="mb-1 flex items-center gap-2">
         <Zap className="h-9 w-9 shrink-0 rounded-2xl bg-gradient-to-br from-indigo-500/20 to-cyan-500/15 p-2 text-indigo-600 ring-1 ring-indigo-400/25 dark:text-cyan-300" />
-        <h2 id="presets-title" className="font-display text-xl font-bold tracking-tight">Preset tests</h2>
+        <h2 id="presets-title" className="font-display text-xl font-bold tracking-tight">{t('mock.presetTests')}</h2>
         <Badge variant="secondary" className="ml-1 rounded-full bg-amber-400/15 font-semibold text-amber-700 ring-1 ring-amber-400/30 dark:text-amber-300">DPP · rank booster</Badge>
       </div>
       <p className="mb-4 text-sm text-muted-foreground">
@@ -1855,6 +1859,7 @@ function ExamListView({ list, history, loggedIn, onStart, onOpenResult, onRequir
   onRequireAuth: () => void
   onGuestStart: (data: GuestStart) => void
 }) {
+  const { t } = useLanguage()
   const [screen, setScreen] = useState<TestsScreen>('home')
   const [wizardSeed, setWizardSeed] = useState<SavedConfig | null>(null)
   const [wizardNonce, setWizardNonce] = useState(0)
@@ -2036,8 +2041,8 @@ function ExamListView({ list, history, loggedIn, onStart, onOpenResult, onRequir
     return (
       <div className="mx-auto w-full min-w-0 max-w-5xl">
         <ScreenHeader
-          title="PYQ Mock Tests"
-          sub="Real JEE Main papers, shift by shift — timed like the exam or self-paced"
+          title={t('mock.pyqMocks')}
+          sub={t('mock.pyqMocksSub')}
           onBack={() => setScreen('home')}
         />
         <PyqPapersSection loggedIn={loggedIn} onTakePaper={takePaper} startingKey={startingPaperKey} />
@@ -2051,10 +2056,10 @@ function ExamListView({ list, history, loggedIn, onStart, onOpenResult, onRequir
         <span aria-hidden className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-cyan-400/20 blur-3xl" />
         <span aria-hidden className="pointer-events-none absolute -bottom-24 left-1/3 h-48 w-48 rounded-full bg-indigo-500/20 blur-3xl" />
         <h1 className="relative flex flex-wrap items-center gap-3 font-display text-4xl font-bold tracking-tight">
-          <ClipboardList className="h-12 w-12 shrink-0 rounded-[1.1rem] bg-gradient-to-br from-indigo-600 to-cyan-500 p-2.5 text-white shadow-lg shadow-indigo-500/30" /> Tests
+          <ClipboardList className="h-12 w-12 shrink-0 rounded-[1.1rem] bg-gradient-to-br from-indigo-600 to-cyan-500 p-2.5 text-white shadow-lg shadow-indigo-500/30" /> {t('mock.tests')}
         </h1>
         <p className="relative mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-          NTA-style computer based tests — question palette, mark for review, server-authoritative timer with auto-submit. Everything free.
+          {t('mock.testsSub')}
         </p>
       </div>
 
@@ -2075,10 +2080,10 @@ function ExamListView({ list, history, loggedIn, onStart, onOpenResult, onRequir
             <Layers className="h-12 w-12 rounded-2xl bg-gradient-to-br from-indigo-600 to-cyan-500 p-2.5 text-white shadow-lg shadow-indigo-500/30" />
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-border/70 bg-background/50 backdrop-blur"><ArrowRight className="h-5 w-5 text-muted-foreground transition-transform duration-200 motion-reduce:transition-none motion-safe:group-hover:translate-x-1" /></span>
           </span>
-          <span className="mt-5 block break-words font-display text-2xl font-bold tracking-tight">Create Your Own Test</span>
+          <span className="mt-5 block break-words font-display text-2xl font-bold tracking-tight">{t('mock.createOwn')}</span>
           <span className="mt-2 block max-w-md text-sm leading-relaxed text-muted-foreground">
-            Pick subjects, chapters, years and question count — or drill only your incorrect and bookmarked questions.
-            {loggedIn && myCustomExams.length > 0 && ` You have ${myCustomExams.length} custom test${myCustomExams.length > 1 ? 's' : ''}.`}
+            {t('mock.createOwnDesc')}
+            {loggedIn && myCustomExams.length > 0 && t('mock.customCount', { n: myCustomExams.length })}
           </span>
         </button>
         <button
@@ -2090,9 +2095,9 @@ function ExamListView({ list, history, loggedIn, onStart, onOpenResult, onRequir
             <FileText className="h-12 w-12 rounded-2xl bg-gradient-to-br from-amber-500 to-amber-400 p-2.5 text-white shadow-lg shadow-amber-500/25" />
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-border/70 bg-background/50 backdrop-blur"><ArrowRight className="h-5 w-5 text-muted-foreground transition-transform duration-200 motion-reduce:transition-none motion-safe:group-hover:translate-x-1" /></span>
           </span>
-          <span className="mt-5 block break-words font-display text-2xl font-bold tracking-tight">PYQ Mock Tests</span>
+          <span className="mt-5 block break-words font-display text-2xl font-bold tracking-tight">{t('mock.pyqMocks')}</span>
           <span className="mt-2 block max-w-md text-sm leading-relaxed text-muted-foreground">
-            Sit the real JEE Main papers from 2019–2026, every shift, in original order — 180 minutes, +4/−1.
+            {t('mock.pyqMocksDesc')}
           </span>
         </button>
       </div>
@@ -2112,10 +2117,10 @@ function ExamListView({ list, history, loggedIn, onStart, onOpenResult, onRequir
           {!hasDefault && (
             <div className="flex flex-wrap items-center justify-between gap-3 rounded-[1.5rem] border border-dashed border-indigo-400/35 bg-indigo-500/[0.04] backdrop-blur p-4">
               <p className="min-w-0 flex-1 text-sm text-muted-foreground">
-                No full-length mock yet — generate one from the live PYQ bank (fresh question mix every time you create a new one).
+                {t('mock.noFullMock')}
               </p>
               <Button variant="outline" className="h-auto min-h-11 whitespace-normal rounded-full border-border/80 bg-background/40 backdrop-blur hover:border-indigo-400/50 hover:bg-indigo-500/[0.06] focus-visible:ring-2 focus-visible:ring-cyan-400/70" onClick={generateFullLength} disabled={generatingFull}>
-                {generatingFull ? 'Generating…' : 'Generate full-length mock'}
+                {generatingFull ? t('mock.generating') : t('mock.generateFull')}
               </Button>
             </div>
           )}
@@ -2131,7 +2136,7 @@ function ExamListView({ list, history, loggedIn, onStart, onOpenResult, onRequir
                     )}
                   </div>
                   <p className="mt-1 text-xs text-muted-foreground">
-                    {e.questionCount} questions · {e.durationMinutes} minutes · +4/−1 marking
+                    {t('mock.questionsMinutes', { q: e.questionCount, m: e.durationMinutes })}
                     {e.composition === 'nta' && ' · NTA composition (20 MCQ + 5 numerical per subject)'}
                   </p>
                   {e.warnings?.map((w, i) => (
@@ -2141,7 +2146,7 @@ function ExamListView({ list, history, loggedIn, onStart, onOpenResult, onRequir
                   ))}
                 </div>
                 <Button className="h-auto min-h-11 w-full whitespace-normal rounded-full border-0 bg-gradient-to-r from-indigo-600 via-indigo-500 to-cyan-500 font-semibold text-white shadow-lg shadow-indigo-500/25 hover:from-indigo-500 hover:to-cyan-400 focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:w-auto" onClick={() => onStart(e.id)}>
-                  <RotateCcw className="mr-2 h-4 w-4" /> {(e.myAttemptCount ?? 0) > 0 ? 'Re-attempt' : 'Start test'}
+                  <RotateCcw className="mr-2 h-4 w-4" /> {(e.myAttemptCount ?? 0) > 0 ? t('mock.reattempt') : t('common.startTest')}
                 </Button>
               </CardContent>
             </Card>
@@ -2161,10 +2166,10 @@ function ExamListView({ list, history, loggedIn, onStart, onOpenResult, onRequir
 
       {loggedIn && (
         <div className="mt-8">
-          <h2 className="flex items-center gap-2 text-lg font-semibold"><History className="h-9 w-9 shrink-0 rounded-2xl bg-gradient-to-br from-indigo-500/20 to-cyan-500/15 p-2 text-indigo-600 ring-1 ring-indigo-400/25 dark:text-cyan-300" /> Attempt history</h2>
+          <h2 className="flex items-center gap-2 text-lg font-semibold"><History className="h-9 w-9 shrink-0 rounded-2xl bg-gradient-to-br from-indigo-500/20 to-cyan-500/15 p-2 text-indigo-600 ring-1 ring-indigo-400/25 dark:text-cyan-300" /> {t('mock.attemptHistory')}</h2>
           {history.loading && <div className="mt-3 space-y-2"><Skeleton className="rounded-[1.5rem] h-14" /><Skeleton className="rounded-[1.5rem] h-14" /></div>}
           {history.data && history.data.attempts.length === 0 && (
-            <p className="mt-3 text-sm text-muted-foreground">No exam attempts yet.</p>
+            <p className="mt-3 text-sm text-muted-foreground">{t('mock.noAttemptsYet')}</p>
           )}
           {history.data && history.data.attempts.length > 0 && (
             <div className="mt-3 space-y-2">
@@ -2182,8 +2187,8 @@ function ExamListView({ list, history, loggedIn, onStart, onOpenResult, onRequir
                         {new Date(a.startedAt).toLocaleString()} ·{' '}
                         {inProgress
                           ? live?.paused
-                            ? 'paused — clock frozen'
-                            : 'in progress'
+                            ? t('mock.pausedClock')
+                            : t('mock.inProgress')
                           : a.status === 'expired'
                             ? `auto-graded at time limit · ${formatDuration(a.timeSpentSeconds ?? 0)}`
                             : formatDuration(a.timeSpentSeconds ?? 0)}
@@ -2192,11 +2197,11 @@ function ExamListView({ list, history, loggedIn, onStart, onOpenResult, onRequir
                     {!inProgress ? (
                       <button type="button" onClick={() => onOpenResult(a.id)} className="min-h-11 rounded-2xl px-3 py-1.5 text-right transition-[color,background-color,border-color,box-shadow,transform] duration-200 motion-reduce:transition-none hover:bg-indigo-500/[0.07] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/80 focus-visible:ring-offset-2 focus-visible:ring-offset-background">
                         <div className="font-mono text-lg font-bold tabular-nums text-indigo-700 dark:text-cyan-300">{a.totalMarks ?? 0} / {a.maxMarks ?? 0}</div>
-                        <div className="text-[11px] text-muted-foreground">view result →</div>
+                        <div className="text-[11px] text-muted-foreground">{t('mock.viewResult')}</div>
                       </button>
                     ) : (
                       <div className="flex flex-wrap items-center gap-1.5">
-                        {live?.paused && <Badge variant="outline" className="text-amber-700 dark:text-amber-400">paused</Badge>}
+                        {live?.paused && <Badge variant="outline" className="text-amber-700 dark:text-amber-400">{t('mock.paused')}</Badge>}
                         {live?.pausable && !live.paused && (
                           <Button size="sm" variant="outline" className="min-h-10 rounded-full border-border/80 bg-background/40 backdrop-blur hover:border-indigo-400/50 hover:bg-indigo-500/[0.06] focus-visible:ring-2 focus-visible:ring-cyan-400/70" disabled={pauseBusy === a.id} onClick={() => togglePause(a.id, 'pause')}>
                             <Pause className="mr-1 h-3.5 w-3.5" /> Pause
@@ -2204,7 +2209,7 @@ function ExamListView({ list, history, loggedIn, onStart, onOpenResult, onRequir
                         )}
                         {live && (
                           <Button size="sm" className="min-h-10 rounded-full border-0 bg-gradient-to-r from-indigo-600 via-indigo-500 to-cyan-500 font-semibold text-white shadow-lg shadow-indigo-500/25 hover:from-indigo-500 hover:to-cyan-400 focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background" disabled={pauseBusy === a.id} onClick={() => onStart(live.examId)}>
-                            <Play className="mr-1 h-3.5 w-3.5" /> {live.paused ? 'Resume' : 'Continue'}
+                            <Play className="mr-1 h-3.5 w-3.5" /> {live.paused ? t('mock.resume') : t('mock.continue')}
                           </Button>
                         )}
                         {!live && <Badge variant="outline" className="text-amber-700 dark:text-amber-400">resume from list</Badge>}

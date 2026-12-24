@@ -19,6 +19,7 @@ import { useApi, navigate, SUBJECT_COLORS } from '@/lib/client'
 import { computeLevel } from '@/components/nexus/level'
 import { HyperGeometry } from '@/components/nexus/HyperGeometry'
 import { cn } from '@/lib/utils'
+import { useLanguage, type I18nKey } from '@/lib/i18n'
 
 interface TaxonomySubject { key: SubjectKey; name: string; icon: string; questionCount: number; chapters: { questionCount: number }[] }
 
@@ -133,18 +134,19 @@ const accuracyTone = (acc: number) =>
 // greeting by IST time of day — via useSyncExternalStore so the server
 // snapshot ('Welcome') hydrates cleanly and the client picks the real one
 const NOOP_SUBSCRIBE = () => () => {}
-const SERVER_GREETING = () => 'Welcome'
-function istGreeting(): string {
+const SERVER_GREETING = (): I18nKey => 'home.greetingWelcome'
+function istGreeting(): I18nKey {
   try {
     const h = Number(new Intl.DateTimeFormat('en-GB', { hour: 'numeric', hour12: false, timeZone: 'Asia/Kolkata' }).format(new Date())) % 24
-    return h < 5 ? 'Good night' : h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening'
+    return h < 5 ? 'home.greetingNight' : h < 12 ? 'home.greetingMorning' : h < 17 ? 'home.greetingAfternoon' : 'home.greetingEvening'
   } catch {
     // Intl timezone data unavailable — neutral greeting
-    return 'Welcome'
+    return 'home.greetingWelcome'
   }
 }
 
 export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonomy: TaxonomySubject[] | null }) {
+  const { t, subjectName } = useLanguage()
   const stats = useApi<StatsData>(user ? '/api/stats' : null)
   const pyq = useApi<PyqOverview>('/api/pyq')
   const daily = useApi<DailyOverview>('/api/daily')
@@ -223,10 +225,10 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
   const firstName = user ? (user.name ?? user.username).split(' ')[0] : null
 
   const heroSub = bankLoading
-    ? 'Previous-year questions with deeply detailed solutions, a true NTA-style CBT experience and a community of aspirants. No signup needed to practice.'
+    ? t('home.heroSubLoading')
     : user
-      ? `${totalQuestions.toLocaleString('en-IN')} previous-year questions · ${chapterCount} chapters · ${yearsCount} years of JEE Main. Pick up exactly where you left off.`
-      : `${totalQuestions.toLocaleString('en-IN')} previous-year questions with deeply detailed solutions, a true NTA-style CBT experience and a community of aspirants. No signup needed to practice.`
+      ? t('home.heroSubUser', { total: totalQuestions.toLocaleString('en-IN'), chapters: chapterCount, years: yearsCount })
+      : t('home.heroSubGuest', { total: totalQuestions.toLocaleString('en-IN') })
 
   return (
     <motion.div variants={stack} initial={false} animate="show" className="mx-auto w-full max-w-6xl">
@@ -244,10 +246,10 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
         <div className="relative">
           <p className="inline-flex max-w-full items-center gap-2 rounded-full border border-primary/25 bg-primary/[0.08] px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-primary shadow-[inset_0_1px_0_rgb(255_255_255/0.08)] backdrop-blur">
             <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-gradient-to-br from-primary to-chart-2 shadow-[0_0_10px_1px_var(--primary)]" />
-            <span className="truncate">{greeting}{firstName ? `, ${firstName}` : ', aspirant'}</span>
+            <span className="truncate">{t(greeting)}{firstName ? `, ${firstName}` : `, ${t('home.aspirant')}`}</span>
           </p>
           <h1 className="mt-6 max-w-3xl font-display text-slate-950 dark:text-white text-[2.55rem] font-bold leading-[1.02] tracking-[-0.035em] text-balance sm:text-6xl lg:text-[4.35rem]">
-            Practice like it&apos;s <span className="bg-gradient-to-r from-indigo-700 via-violet-700 to-cyan-700 bg-clip-text text-transparent dark:from-indigo-300 dark:via-violet-300 dark:to-cyan-300">the real exam</span>
+            {t('home.heroTitleA')} <span className="bg-gradient-to-r from-indigo-700 via-violet-700 to-cyan-700 bg-clip-text text-transparent dark:from-indigo-300 dark:via-violet-300 dark:to-cyan-300">{t('home.heroTitleB')}</span>
           </h1>
           <p className="mt-5 max-w-xl break-words text-[15px] font-medium leading-7 text-slate-700 dark:text-slate-200 sm:text-[17px] sm:leading-8">{heroSub}</p>
           <div className="mt-9 flex flex-wrap items-center gap-3">
@@ -256,7 +258,7 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
               onClick={() => navigate('/practice')}
               className="group glow-primary h-12 min-w-[190px] gap-2 rounded-full bg-gradient-to-r from-indigo-700 via-indigo-600 to-cyan-700 px-6 text-[15px] font-bold text-white ring-1 ring-white/25 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_20px_44px_-14px_var(--primary)] active:translate-y-0 active:scale-[0.98] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
             >
-              <Dice5 className="h-4 w-4 transition-transform duration-300 motion-safe:group-hover:rotate-[20deg]" /> Start Practice
+              <Dice5 className="h-4 w-4 transition-transform duration-300 motion-safe:group-hover:rotate-[20deg]" /> {t('home.startPractice')}
               <ArrowRight className="h-4 w-4 transition-transform duration-200 motion-safe:group-hover:translate-x-1" aria-hidden="true" />
             </Button>
             <Button
@@ -265,13 +267,13 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
               onClick={() => navigate('/practice?daily=1')}
               className="group h-12 gap-2 rounded-full border-amber-500/60 bg-amber-500/[0.16] px-6 text-[15px] font-bold text-amber-800 backdrop-blur transition-all duration-200 hover:-translate-y-0.5 hover:border-amber-500/55 hover:bg-amber-500/[0.13] hover:text-amber-700 hover:shadow-[0_18px_40px_-18px_rgb(245_158_11/0.65)] active:translate-y-0 active:scale-[0.98] dark:text-amber-200 dark:hover:text-amber-100 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
             >
-              <Flame className="h-4 w-4 transition-transform duration-300 motion-safe:group-hover:scale-125" /> Daily Challenge
+              <Flame className="h-4 w-4 transition-transform duration-300 motion-safe:group-hover:scale-125" /> {t('home.dailyChallenge')}
             </Button>
           </div>
           <div className="mt-10 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-border/50 pt-6 text-xs font-medium text-muted-foreground">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card/80 px-3 py-1.5 font-semibold text-slate-800 shadow-sm backdrop-blur dark:text-slate-100 transition-colors duration-200 hover:border-primary/50 hover:text-foreground"><Library className="h-3.5 w-3.5 text-primary" /> {bankLoading ? 'Loading question bank…' : `${yearsCount} years · ${chapterCount} chapters`}</span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card/80 px-3 py-1.5 font-semibold text-slate-800 shadow-sm backdrop-blur dark:text-slate-100 transition-colors duration-200 hover:border-primary/50 hover:text-foreground"><MessageSquare className="h-3.5 w-3.5 text-primary" /> Community &amp; study groups</span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card/80 px-3 py-1.5 font-semibold text-slate-800 shadow-sm backdrop-blur dark:text-slate-100 transition-colors duration-200 hover:border-primary/50 hover:text-foreground"><ClipboardList className="h-3.5 w-3.5 text-primary" /> True NTA-style CBT</span>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card/80 px-3 py-1.5 font-semibold text-slate-800 shadow-sm backdrop-blur dark:text-slate-100 transition-colors duration-200 hover:border-primary/50 hover:text-foreground"><Library className="h-3.5 w-3.5 text-primary" /> {bankLoading ? t('home.loadingBank') : t('home.yearsChapters', { years: yearsCount, chapters: chapterCount })}</span>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card/80 px-3 py-1.5 font-semibold text-slate-800 shadow-sm backdrop-blur dark:text-slate-100 transition-colors duration-200 hover:border-primary/50 hover:text-foreground"><MessageSquare className="h-3.5 w-3.5 text-primary" /> {t('home.communityGroups')}</span>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card/80 px-3 py-1.5 font-semibold text-slate-800 shadow-sm backdrop-blur dark:text-slate-100 transition-colors duration-200 hover:border-primary/50 hover:text-foreground"><ClipboardList className="h-3.5 w-3.5 text-primary" /> {t('home.trueCbt')}</span>
           </div>
         </div>
       </motion.section>
@@ -287,8 +289,8 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
             <span className="flex h-10 w-10 items-center justify-center rounded-[0.85rem] bg-gradient-to-br from-primary/[0.18] to-chart-2/[0.1] shadow-[inset_0_1px_0_rgb(255_255_255/0.1)] ring-1 ring-inset ring-primary/20 transition-all duration-300 group-hover:from-primary group-hover:via-primary group-hover:to-chart-2 group-hover:shadow-[0_10px_24px_-10px_var(--primary)] group-hover:ring-white/25 motion-reduce:transition-none">
               <Dice5 className="h-[18px] w-[18px] text-primary transition-all duration-300 group-hover:scale-110 group-hover:text-white motion-reduce:transition-none" />
             </span>
-            <span className="mt-1 font-display text-[15px] font-semibold leading-snug tracking-tight">Continue practicing</span>
-            <span className="text-xs leading-relaxed text-muted-foreground">Pick up your session</span>
+            <span className="mt-1 font-display text-[15px] font-semibold leading-snug tracking-tight">{t('home.continuePracticing')}</span>
+            <span className="text-xs leading-relaxed text-muted-foreground">{t('home.pickUpSession')}</span>
           </button>
           <button
             type="button"
@@ -298,8 +300,8 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
             <span className="flex h-10 w-10 items-center justify-center rounded-[0.85rem] bg-gradient-to-br from-primary/[0.18] to-chart-2/[0.1] shadow-[inset_0_1px_0_rgb(255_255_255/0.1)] ring-1 ring-inset ring-primary/20 transition-all duration-300 group-hover:from-primary group-hover:via-primary group-hover:to-chart-2 group-hover:shadow-[0_10px_24px_-10px_var(--primary)] group-hover:ring-white/25 motion-reduce:transition-none">
               <ClipboardList className="h-[18px] w-[18px] text-primary transition-all duration-300 group-hover:scale-110 group-hover:text-white motion-reduce:transition-none" />
             </span>
-            <span className="mt-1 font-display text-[15px] font-semibold leading-snug tracking-tight">Start a test</span>
-            <span className="text-xs leading-relaxed text-muted-foreground">NTA-style CBT mock</span>
+            <span className="mt-1 font-display text-[15px] font-semibold leading-snug tracking-tight">{t('home.startATest')}</span>
+            <span className="text-xs leading-relaxed text-muted-foreground">{t('home.ntaMock')}</span>
           </button>
           <button
             type="button"
@@ -309,13 +311,13 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
             <span className="flex h-10 w-10 items-center justify-center rounded-[0.85rem] bg-gradient-to-br from-primary/[0.18] to-chart-2/[0.1] shadow-[inset_0_1px_0_rgb(255_255_255/0.1)] ring-1 ring-inset ring-primary/20 transition-all duration-300 group-hover:from-primary group-hover:via-primary group-hover:to-chart-2 group-hover:shadow-[0_10px_24px_-10px_var(--primary)] group-hover:ring-white/25 motion-reduce:transition-none">
               <CalendarCheck className="h-[18px] w-[18px] text-primary transition-all duration-300 group-hover:scale-110 group-hover:text-white motion-reduce:transition-none" />
             </span>
-            <span className="mt-1 font-display text-[15px] font-semibold leading-snug tracking-tight">Today&apos;s Revision</span>
+            <span className="mt-1 font-display text-[15px] font-semibold leading-snug tracking-tight">{t('nav.revision')}</span>
             <span className="text-xs leading-relaxed text-muted-foreground">
               {user
                 ? revisionDash.data
-                  ? `${revisionDash.data.dueToday + revisionDash.data.overdue} due now`
-                  : 'Loading…'
-                : 'Spaced repetition'
+                  ? t('home.dueNow', { n: revisionDash.data.dueToday + revisionDash.data.overdue })
+                  : t('common.loading')
+                : t('home.spacedRepetition')
               }
             </span>
           </button>
@@ -327,9 +329,9 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
             <span className="flex h-10 w-10 items-center justify-center rounded-[0.85rem] bg-gradient-to-br from-primary/[0.18] to-chart-2/[0.1] shadow-[inset_0_1px_0_rgb(255_255_255/0.1)] ring-1 ring-inset ring-primary/20 transition-all duration-300 group-hover:from-primary group-hover:via-primary group-hover:to-chart-2 group-hover:shadow-[0_10px_24px_-10px_var(--primary)] group-hover:ring-white/25 motion-reduce:transition-none">
               <NotebookPen className="h-[18px] w-[18px] text-primary transition-all duration-300 group-hover:scale-110 group-hover:text-white motion-reduce:transition-none" />
             </span>
-            <span className="mt-1 font-display text-[15px] font-semibold leading-snug tracking-tight">Mistake Notebook</span>
+            <span className="mt-1 font-display text-[15px] font-semibold leading-snug tracking-tight">{t('nav.notebook')}</span>
             <span className="text-xs leading-relaxed text-muted-foreground">
-              {user ? (notebook.data ? `${notebook.data.total} saved mistake${notebook.data.total === 1 ? '' : 's'}` : 'Loading…') : 'Your error log'}
+              {user ? (notebook.data ? t('home.savedMistakes', { n: notebook.data.total }) : t('common.loading')) : t('home.errorLog')}
             </span>
           </button>
           <button
@@ -340,9 +342,9 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
             <span className="flex h-10 w-10 items-center justify-center rounded-[0.85rem] bg-gradient-to-br from-primary/[0.18] to-chart-2/[0.1] shadow-[inset_0_1px_0_rgb(255_255_255/0.1)] ring-1 ring-inset ring-primary/20 transition-all duration-300 group-hover:from-primary group-hover:via-primary group-hover:to-chart-2 group-hover:shadow-[0_10px_24px_-10px_var(--primary)] group-hover:ring-white/25 motion-reduce:transition-none">
               <BarChart3 className="h-[18px] w-[18px] text-primary transition-all duration-300 group-hover:scale-110 group-hover:text-white motion-reduce:transition-none" />
             </span>
-            <span className="mt-1 font-display text-[15px] font-semibold leading-snug tracking-tight">Recent performance</span>
+            <span className="mt-1 font-display text-[15px] font-semibold leading-snug tracking-tight">{t('home.recentPerformance')}</span>
             <span className="text-xs leading-relaxed text-muted-foreground">
-              {user ? (st ? `${st.accuracy}% accuracy · ${st.totalAttempts} attempts` : 'Loading…') : 'Sign in to see trends'}
+              {user ? (st ? t('home.accuracyAttempts', { acc: st.accuracy, n: st.totalAttempts }) : t('common.loading')) : t('home.signInTrends')}
             </span>
           </button>
         </div>
@@ -358,28 +360,28 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
               {[
                 {
                   icon: Target,
-                  label: 'Questions practiced',
+                  label: t('home.questionsPracticed'),
                   value: st ? <CountUp value={st.totalAttempts} /> : '—',
-                  sub: st ? `${st.distinctQuestions.toLocaleString('en-IN')} unique questions` : 'Sign in to track',
+                  sub: st ? t('home.uniqueQuestions', { n: st.distinctQuestions.toLocaleString('en-IN') }) : t('home.signInTrack'),
                 },
                 {
                   icon: Activity,
-                  label: 'Accuracy',
+                  label: t('home.accuracy'),
                   value: st ? <CountUp value={st.accuracy} suffix="%" /> : '—',
-                  sub: st ? `${st.correct.toLocaleString('en-IN')} correct answers` : 'Sign in to track',
+                  sub: st ? t('home.correctAnswers', { n: st.correct.toLocaleString('en-IN') }) : t('home.signInTrack'),
                 },
                 {
                   icon: Flame,
-                  label: 'Day streak',
+                  label: t('home.dayStreak'),
                   value: st ? <CountUp value={st.streak?.current ?? 0} /> : '—',
-                  sub: st?.streak?.activeToday ? 'Active today — keep it burning' : st?.streak ? 'Play today to extend it' : 'Sign in to track',
+                  sub: st?.streak?.activeToday ? t('home.activeToday') : st?.streak ? t('home.playToday') : t('home.signInTrack'),
                   hot: st?.streak?.activeToday ?? false,
                 },
                 {
                   icon: ClipboardList,
-                  label: 'Mock score best',
+                  label: t('home.mockBest'),
                   value: mockBest !== null ? <CountUp value={mockBest} suffix="%" /> : '—',
-                  sub: mockCount > 0 ? `${mockCount} mock${mockCount === 1 ? '' : 's'} attempted` : 'No mock attempts yet',
+                  sub: mockCount > 0 ? t('home.mocksAttempted', { n: mockCount }) : t('home.noMockYet'),
                 },
               ].map((tile) => (
                 <div key={tile.label} className="surface surface-hover group relative overflow-hidden rounded-[1.25rem] p-4 ring-1 ring-inset ring-foreground/[0.03] transition-all duration-300 before:pointer-events-none before:absolute before:inset-x-5 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-chart-2/50 before:to-transparent before:opacity-0 before:transition-opacity hover:before:opacity-100 motion-reduce:transition-none sm:p-5">
@@ -404,9 +406,9 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
                 </div>
               ))}
               {!bankLoading && [
-                { icon: Library, label: 'PYQ bank', value: <CountUp value={totalQuestions} />, sub: 'previous-year questions' },
-                { icon: CalendarRange, label: 'Years covered', value: <CountUp value={yearsCount} />, sub: 'JEE Main sessions' },
-                { icon: BookOpen, label: 'Chapters', value: <CountUp value={chapterCount} />, sub: 'full syllabus mapped' },
+                { icon: Library, label: t('home.pyqBank'), value: <CountUp value={totalQuestions} />, sub: t('home.previousYearQuestions') },
+                { icon: CalendarRange, label: t('home.yearsCovered'), value: <CountUp value={yearsCount} />, sub: t('home.jeeSessions') },
+                { icon: BookOpen, label: t('common.chapters'), value: <CountUp value={chapterCount} />, sub: t('home.fullSyllabus') },
               ].map((tile) => (
                 <div key={tile.label} className="surface surface-hover group relative overflow-hidden rounded-[1.25rem] p-4 ring-1 ring-inset ring-foreground/[0.03] transition-all duration-300 before:pointer-events-none before:absolute before:inset-x-5 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-chart-2/50 before:to-transparent before:opacity-0 before:transition-opacity hover:before:opacity-100 motion-reduce:transition-none sm:p-5">
                   <div className="flex items-center justify-between gap-2">
@@ -426,11 +428,11 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
                 className="surface surface-hover group relative overflow-hidden rounded-[1.25rem] p-4 text-left ring-1 ring-inset ring-primary/15 transition-all duration-300 before:pointer-events-none before:absolute before:inset-x-5 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-primary/60 before:to-transparent active:scale-[0.98] outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none sm:p-5"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-muted-foreground">Your stats</span>
+                  <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-muted-foreground">{t('home.yourStats')}</span>
                   <LogIn className="h-4 w-4 shrink-0 text-primary/70" aria-hidden="true" />
                 </div>
-                <div className="mt-3 flex items-center gap-1.5 font-display text-xl font-bold leading-tight tracking-tight text-primary">Sign in free <ArrowRight className="h-4 w-4 transition-transform duration-200 motion-safe:group-hover:translate-x-1" aria-hidden="true" /></div>
-                <div className="mt-2 truncate text-[11px] leading-relaxed text-muted-foreground">Track accuracy, streaks &amp; mock scores</div>
+                <div className="mt-3 flex items-center gap-1.5 font-display text-xl font-bold leading-tight tracking-tight text-primary">{t('home.signInFree')} <ArrowRight className="h-4 w-4 transition-transform duration-200 motion-safe:group-hover:translate-x-1" aria-hidden="true" /></div>
+                <div className="mt-2 truncate text-[11px] leading-relaxed text-muted-foreground">{t('home.trackStats')}</div>
               </motion.button>
             </>
           )}
@@ -501,21 +503,21 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
                   <span className="flex items-center gap-2 font-display text-base font-semibold tracking-tight">
                     {dailyDone
                       ? dailyDone.isCorrect === true
-                        ? 'Daily challenge conquered'
+                        ? t('home.dailyConquered')
                         : dailyDone.isCorrect === false
-                          ? 'Daily challenge — reviewed'
-                          : 'Daily challenge — revealed'
-                      : 'Daily Challenge'}
+                          ? t('home.dailyReviewed')
+                          : t('home.dailyRevealed')
+                      : t('home.dailyChallenge')}
                     <Badge variant="outline" className="rounded-full border-amber-500/40 bg-amber-500/10 px-2 py-0.5 text-[10px] font-bold tracking-wider text-amber-700 dark:text-amber-300">QOTD</Badge>
                   </span>
                   <span className="truncate text-xs text-muted-foreground">
-                    {formatDailyDate(daily.data!.date)} · {dq.subject.name} · {dq.chapter.name}
+                    {formatDailyDate(daily.data!.date)} · {subjectName(dq.subject.name)} · {dq.chapter.name}
                   </span>
                 </div>
                 <p className="mt-1 text-xs text-muted-foreground">
                   {daily.data!.attemptedCount > 0
-                    ? `${daily.data!.attemptedCount.toLocaleString('en-IN')} ${daily.data!.attemptedCount === 1 ? 'aspirant has' : 'aspirants have'} played today — one question, same for everyone`
-                    : 'One question a day, same for every aspirant — keep the streak alive'}
+                    ? t('home.aspirantsPlayed', { n: daily.data!.attemptedCount.toLocaleString('en-IN') })
+                    : t('home.oneQuestionDay')}
                 </p>
               </div>
               <span
@@ -526,7 +528,7 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
                     : 'bg-gradient-to-r from-primary via-primary to-chart-2 text-white shadow-[0_14px_34px_-14px_var(--primary)] group-hover:-translate-y-px group-hover:shadow-[0_18px_40px_-14px_var(--primary)] motion-reduce:group-hover:translate-y-0'
                 )}
               >
-                {dailyDone ? 'Review attempt' : "Attempt today's QOTD"}
+                {dailyDone ? t('home.reviewAttempt') : t('home.attemptQotd')}
                 <ChevronRight className="h-4 w-4 transition-transform duration-200 motion-safe:group-hover:translate-x-1" />
               </span>
             </button>
@@ -551,33 +553,33 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
               </svg>
               <div className="absolute inset-0 flex flex-col items-center justify-center">
                 <span className="font-display text-2xl font-bold leading-none tabular-nums">{todayCount}</span>
-                <span className="text-[10px] text-muted-foreground">/ {goal} today</span>
+                <span className="text-[10px] text-muted-foreground">/ {goal} {t('common.today').toLowerCase()}</span>
               </div>
             </div>
             <div className="min-w-0">
               <h2 className="flex items-center gap-2 font-display text-[15px] font-semibold tracking-tight">
-                <Target className="h-4 w-4 text-primary" /> Daily goal
+                <Target className="h-4 w-4 text-primary" /> {t('home.dailyGoal')}
               </h2>
               <p className="mt-1 text-xs text-muted-foreground">
                 {todayCount >= goal
-                  ? 'Goal smashed — anything more is bonus.'
-                  : `${goal - todayCount} more question${goal - todayCount === 1 ? '' : 's'} to hit today's goal.`}
+                  ? t('home.goalSmashed')
+                  : t('home.moreToGoal', { n: goal - todayCount })}
               </p>
               <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs">
                 <span className="flex items-center gap-1">
                   <Flame className={cn('h-3.5 w-3.5', streakNow > 0 ? 'text-amber-500' : 'text-muted-foreground')} />
-                  <strong>{streakNow}</strong>&nbsp;day streak
+                  <strong>{streakNow}</strong>&nbsp;{t('home.dayStreakInline')}
                 </span>
                 <span className="flex items-center gap-1">
                   <Sparkles className="h-3.5 w-3.5 text-primary" />
-                  <strong>{(level ? level.xp : guestPoints).toLocaleString('en-IN')}</strong>&nbsp;points
+                  <strong>{(level ? level.xp : guestPoints).toLocaleString('en-IN')}</strong>&nbsp;{t('home.points')}
                   {level && <span className="text-muted-foreground">· Lv {level.level} {level.title}</span>}
                 </span>
               </div>
             </div>
           </div>
           <div className="mt-4 flex flex-wrap items-center gap-1.5">
-            <span className="text-xs leading-relaxed text-muted-foreground">Goal:</span>
+            <span className="text-xs leading-relaxed text-muted-foreground">{t('home.goal')}</span>
             {GOAL_PRESETS.map((g) => (
               <button
                 key={g}
@@ -591,7 +593,7 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
                     : 'border-border bg-background/40 text-muted-foreground hover:-translate-y-px hover:border-primary/40 hover:text-foreground motion-reduce:hover:translate-y-0'
                 )}
               >
-                {g}/day
+                {t('home.perDay', { n: g })}
               </button>
             ))}
             <span className="inline-flex items-center gap-1">
@@ -604,7 +606,7 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
                 onKeyDown={(e) => {
                   if (e.key === 'Enter' && customGoal) { saveGoal(Number(customGoal)); setCustomGoal('') }
                 }}
-                placeholder="Custom"
+                placeholder={t('home.custom')}
                 aria-label="Custom daily goal"
                 className="h-8 w-20 rounded-full border border-border bg-background/60 px-3 text-xs tabular-nums outline-none transition-all duration-200 placeholder:text-muted-foreground/70 focus:border-primary/60 focus:ring-2 focus:ring-ring/40"
               />
@@ -613,13 +615,13 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
                 disabled={!customGoal || Number(customGoal) < 1}
                 onClick={() => { saveGoal(Number(customGoal)); setCustomGoal('') }}
               >
-                Set
+                {t('home.set')}
               </Button>
             </span>
           </div>
           {!user && (
             <p className="mt-3 text-[11px] text-muted-foreground">
-              Tracked on this device as a guest — sign in to sync streaks and points everywhere.
+              {t('home.guestTracked')}
             </p>
           )}
         </div>
@@ -627,17 +629,17 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
         <div className="surface relative overflow-hidden rounded-[1.5rem] p-5 ring-1 ring-inset ring-foreground/[0.03] sm:p-6 lg:col-span-3">
           <div className="flex items-center justify-between gap-2">
             <h2 className="flex items-center gap-2 font-display text-[15px] font-semibold tracking-tight">
-              <CalendarRange className="h-4 w-4 text-primary" /> Question of the day — last 7 days
+              <CalendarRange className="h-4 w-4 text-primary" /> {t('home.qotdArchive')}
             </h2>
-            <span className="text-[11px] text-muted-foreground">+12 pts correct · +3 attempt</span>
+            <span className="text-[11px] text-muted-foreground">{t('home.qotdPoints')}</span>
           </div>
           {archive.loading && !archive.data && (
             <div className="mt-4 grid grid-cols-7 gap-2">{[0, 1, 2, 3, 4, 5, 6].map((i) => <Skeleton key={i} className="nexus-shimmer h-[5.5rem] rounded-[1rem]" />)}</div>
           )}
           {archive.error && !archive.data && (
             <p className="mt-3 text-xs text-muted-foreground">
-              Could not load the archive.{' '}
-              <button type="button" className="font-semibold text-primary underline underline-offset-4 outline-none transition-colors hover:text-chart-2 focus-visible:ring-2 focus-visible:ring-ring" onClick={() => archive.reload()}>Retry</button>
+              {t('home.couldNotLoadArchive')}{' '}
+              <button type="button" className="font-semibold text-primary underline underline-offset-4 outline-none transition-colors hover:text-chart-2 focus-visible:ring-2 focus-visible:ring-ring" onClick={() => archive.reload()}>{t('common.retry')}</button>
             </p>
           )}
           {archive.data && (
@@ -662,7 +664,7 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
                   >
                     <span className="flex w-full items-center justify-between">
                       <span className="text-[11px] font-semibold">
-                        {d.isToday ? 'Today' : new Date(`${d.date}T12:00:00+05:30`).toLocaleDateString('en-IN', { weekday: 'short' })}
+                        {d.isToday ? t('common.today') : new Date(`${d.date}T12:00:00+05:30`).toLocaleDateString('en-IN', { weekday: 'short' })}
                       </span>
                       {status === true ? (
                         <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
@@ -678,7 +680,7 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
                       {new Date(`${d.date}T12:00:00+05:30`).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}
                     </span>
                     <span className="line-clamp-2 text-[10px] leading-tight text-muted-foreground">
-                      {d.question ? `${d.question.subject.name} · ${d.question.chapter.name}` : 'No question'}
+                      {d.question ? `${subjectName(d.question.subject.name)} · ${d.question.chapter.name}` : t('home.noQuestion')}
                     </span>
                     {done && status !== null && (
                       <span className="text-[10px] font-semibold text-amber-700 dark:text-amber-300">
@@ -691,7 +693,7 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
             </div>
           )}
           <p className="mt-3 text-[11px] text-muted-foreground">
-            Missed a day? Tap any past question to attempt it now — it still counts toward today&apos;s goal.
+            {t('home.missedDay')}
           </p>
         </div>
       </motion.section>
@@ -699,7 +701,7 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
       {/* ---------- subject cards ---------- */}
       <motion.section variants={groupItem} aria-labelledby="choose-subject" className="mt-10 sm:mt-12">
         <motion.div variants={item} className="flex items-end justify-between gap-3">
-          <h2 id="choose-subject" className="flex items-center gap-3 font-display text-xl font-bold tracking-tight sm:text-2xl"><span aria-hidden="true" className="h-6 w-1 rounded-full bg-gradient-to-b from-primary to-chart-2" />Choose your subject</h2>
+          <h2 id="choose-subject" className="flex items-center gap-3 font-display text-xl font-bold tracking-tight sm:text-2xl"><span aria-hidden="true" className="h-6 w-1 rounded-full bg-gradient-to-b from-primary to-chart-2" />{t('home.chooseSubject')}</h2>
           <button
             type="button"
             onClick={() => navigate('/practice')}
@@ -733,9 +735,9 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
                     </span>
                     <span className="rounded-full border border-border/60 bg-background/40 px-2.5 py-1 font-mono text-[11px] font-medium tabular-nums text-muted-foreground">{s.questionCount.toLocaleString('en-IN')} Qs</span>
                   </div>
-                  <div className="mt-4 font-display text-xl font-bold tracking-tight" style={{ color: SUBJECT_COLORS[s.key] }}>{s.name}</div>
+                  <div className="mt-4 font-display text-xl font-bold tracking-tight" style={{ color: SUBJECT_COLORS[s.key] }}>{subjectName(s.name)}</div>
                   <div className="mt-1 text-[13px] text-muted-foreground">
-                    {s.chapters.length} chapters · {share}% of bank
+                    {t('home.chaptersShare', { n: s.chapters.length, share })}
                   </div>
                   <div className="mt-4 h-2 overflow-hidden rounded-full bg-muted/80 shadow-[inset_0_1px_2px_rgb(0_0_0/0.18)]" role="presentation">
                     <motion.div
@@ -765,12 +767,12 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
             <h3 className="flex items-center gap-2 font-display text-[15px] font-semibold tracking-tight">
               <Target className="h-4 w-4 text-primary" /> Continue practicing
             </h3>
-            {user && <Button variant="ghost" size="sm" className="h-8 shrink-0 rounded-full px-3 text-xs font-semibold text-primary transition-colors hover:bg-primary/10 hover:text-primary" onClick={() => navigate('/performance')}>All analytics</Button>}
+            {user && <Button variant="ghost" size="sm" className="h-8 shrink-0 rounded-full px-3 text-xs font-semibold text-primary transition-colors hover:bg-primary/10 hover:text-primary" onClick={() => navigate('/performance')}>{t('home.allAnalytics')}</Button>}
           </div>
           {!user && (
             <div className="mt-4">
               <p className="text-sm text-muted-foreground">
-                <button className="rounded font-semibold text-primary underline-offset-4 outline-none transition-colors hover:text-chart-2 hover:underline focus-visible:ring-2 focus-visible:ring-ring" onClick={() => navigate('/login')}>Sign in</button>{' '}
+                <button className="rounded font-semibold text-primary underline-offset-4 outline-none transition-colors hover:text-chart-2 hover:underline focus-visible:ring-2 focus-visible:ring-ring" onClick={() => navigate('/login')}>{t('nav.signIn')}</button>{' '}
                 to unlock weak-chapter drills, accuracy trends and your personal practice map.
               </p>
               <Button className="group mt-5 h-11 w-full gap-2 rounded-full bg-gradient-to-r from-primary to-chart-2 font-semibold text-white shadow-[0_14px_34px_-14px_var(--primary)] transition-all duration-200 hover:-translate-y-px hover:shadow-[0_18px_40px_-14px_var(--primary)] active:translate-y-0 active:scale-[0.98] motion-reduce:transition-none motion-reduce:hover:translate-y-0" onClick={() => navigate('/practice')}>
@@ -784,7 +786,7 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
           {user && st && focusChapters.length > 0 && (
             <div className="mt-4 space-y-2">
               <p className="text-xs text-muted-foreground">
-                {hasWeak ? 'Your weakest chapters right now — drill them to move the needle.' : 'Your most-practiced chapters — keep the momentum going.'}
+                {hasWeak ? t('home.focusWeak') : t('home.focusPracticed')}
               </p>
               {focusChapters.map((c) => (
                 <button
@@ -811,8 +813,8 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
               <div aria-hidden="true" className="pointer-events-none absolute -top-14 left-1/2 h-28 w-56 -translate-x-1/2 rounded-full bg-primary/10 blur-3xl" />
               <p className="relative text-sm leading-relaxed text-muted-foreground">
                 {st.totalAttempts > 0
-                  ? 'No weak chapters detected — solid coverage. Keep the streak alive.'
-                  : 'No attempts yet — your first session builds your weak-spot map.'}
+                  ? t('home.noWeak')
+                  : t('home.noAttemptsWeak')}
               </p>
               <Button className="group mt-4 h-11 w-full gap-2 rounded-full bg-gradient-to-r from-primary to-chart-2 font-semibold text-white shadow-[0_14px_34px_-14px_var(--primary)] transition-all duration-200 hover:-translate-y-px hover:shadow-[0_18px_40px_-14px_var(--primary)] active:translate-y-0 active:scale-[0.98] motion-reduce:transition-none motion-reduce:hover:translate-y-0" onClick={() => navigate('/practice')}>
                 <Dice5 className="h-4 w-4" /> Start mixed practice
@@ -825,17 +827,17 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
         <div className="surface relative overflow-hidden rounded-[1.5rem] p-5 ring-1 ring-inset ring-foreground/[0.03] sm:p-6">
           <div className="flex items-center justify-between">
             <h3 className="flex items-center gap-2 font-display text-[15px] font-semibold tracking-tight"><Activity className="h-4 w-4 text-primary" /> Recent activity</h3>
-            {user && <Button variant="ghost" size="sm" className="h-8 shrink-0 rounded-full px-3 text-xs font-semibold text-primary transition-colors hover:bg-primary/10 hover:text-primary" onClick={() => navigate('/performance')}>View all</Button>}
+            {user && <Button variant="ghost" size="sm" className="h-8 shrink-0 rounded-full px-3 text-xs font-semibold text-primary transition-colors hover:bg-primary/10 hover:text-primary" onClick={() => navigate('/performance')}>{t('common.viewAll')}</Button>}
           </div>
           {!user && (
             <p className="mt-4 text-sm text-muted-foreground">
-              <button className="rounded font-semibold text-primary underline-offset-4 outline-none transition-colors hover:text-chart-2 hover:underline focus-visible:ring-2 focus-visible:ring-ring" onClick={() => navigate('/login')}>Sign in</button>{' '}
+              <button className="rounded font-semibold text-primary underline-offset-4 outline-none transition-colors hover:text-chart-2 hover:underline focus-visible:ring-2 focus-visible:ring-ring" onClick={() => navigate('/login')}>{t('nav.signIn')}</button>{' '}
               to track your attempts, accuracy and progress over time.
             </p>
           )}
           {user && stats.loading && !st && <div className="mt-4 space-y-2" role="status" aria-busy="true" aria-label="Loading"><Skeleton className="nexus-shimmer h-12 rounded-[1rem]" /><Skeleton className="nexus-shimmer h-12 rounded-[1rem]" /><Skeleton className="nexus-shimmer h-12 rounded-[1rem]" /></div>}
           {user && st && st.recent.length === 0 && (
-            <p className="mt-4 rounded-[1.25rem] border border-dashed border-border bg-background/30 p-5 text-center text-sm leading-relaxed text-muted-foreground">No attempts yet — your history will appear here after your first question.</p>
+            <p className="mt-4 rounded-[1.25rem] border border-dashed border-border bg-background/30 p-5 text-center text-sm leading-relaxed text-muted-foreground">{t('home.noAttemptsHistory')}</p>
           )}
           {user && st && st.recent.slice(0, 6).map((a) => (
             <div key={a.id} className="mt-2 flex min-h-12 items-center justify-between gap-2.5 rounded-[1rem] border border-border/50 bg-background/40 px-3.5 py-2.5 text-sm transition-all duration-200 hover:border-primary/30 hover:bg-primary/[0.04] motion-reduce:transition-none">
@@ -849,7 +851,7 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
                 a.isCorrect === false && 'border-rose-500/30 bg-rose-500/10 text-rose-700 dark:text-rose-300',
                 a.isCorrect === null && 'text-muted-foreground'
               )}>
-                {a.isCorrect === true ? 'correct' : a.isCorrect === false ? 'wrong' : 'skipped'}
+                {a.isCorrect === true ? t('common.correct') : a.isCorrect === false ? t('common.wrong') : t('common.skipped')}
               </Badge>
             </div>
           ))}
@@ -870,7 +872,7 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
             <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-muted-foreground">
               <Library className="h-3.5 w-3.5 text-primary" /> PYQ Spotlight
               {latestYear && (
-                <Badge variant="outline" className="rounded-full border-primary/40 bg-primary/10 px-2.5 py-0.5 text-[10px] font-bold normal-case tracking-normal text-primary">Latest</Badge>
+                <Badge variant="outline" className="rounded-full border-primary/40 bg-primary/10 px-2.5 py-0.5 text-[10px] font-bold normal-case tracking-normal text-primary">{t('common.latest')}</Badge>
               )}
             </div>
             {latestYear ? (
@@ -880,7 +882,7 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
                     {latestYear.year}
                   </span>
                   <span className="pb-1.5 text-sm font-medium text-muted-foreground">
-                    {latestYear.total.toLocaleString('en-IN')} questions · {latestYear.year} session
+                    {t('home.pyqSpotlightQuestions', { n: latestYear.total.toLocaleString('en-IN'), year: latestYear.year })}
                   </span>
                 </div>
                 {latestYear.subjects && (

@@ -7,7 +7,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
   BarChart3, BookMarked, CalendarCheck, ClipboardList, CornerDownLeft, Dice5, Library, MessageSquare,
-  Moon, Search, ShieldCheck, Sun, Trophy, User, Home,
+  Moon, Search, ShieldCheck, Sun, Trophy, User, Home, Compass, Flame, Layers, CalendarClock,
 } from 'lucide-react'
 import type { SessionUser, SubjectKey } from '@/lib/types'
 import { navigate } from '@/lib/client'
@@ -77,6 +77,10 @@ function PaletteInner({
       { id: 'mock', label: 'Mock Tests (CBT)', group: 'Navigate', icon: ClipboardList, run: go('/mock'), keywords: 'exam nta simulation' },
       { id: 'community', label: 'Community — chats & groups', group: 'Navigate', icon: MessageSquare, run: go('/community'), keywords: 'dm message group chat' },
       { id: 'leaderboard', label: 'Leaderboard', group: 'Navigate', icon: Trophy, run: go('/leaderboard'), keywords: 'rank ranking top students compete streak' },
+      { id: 'planner', label: 'Revision Planner — weak chapters', group: 'Navigate', icon: Compass, run: go('/planner?tab=weak'), keywords: 'weak chapters spaced repetition revision planner srs' },
+      { id: 'weightage', label: 'Chapter weightage heatmap', group: 'Navigate', icon: Flame, run: go('/planner?tab=weightage'), keywords: 'weightage heatmap pyq marks chapter importance' },
+      { id: 'flashcards', label: 'Formula flashcards', group: 'Navigate', icon: Layers, run: go('/planner?tab=flashcards'), keywords: 'flashcards formula recall deck srs' },
+      { id: 'countdown', label: 'JEE countdown & daily plan', group: 'Navigate', icon: CalendarClock, run: go('/planner?tab=countdown'), keywords: 'countdown exam date daily study plan schedule' },
       { id: 'performance', label: 'Performance', group: 'Navigate', icon: BarChart3, run: go('/performance'), keywords: 'analytics stats' },
       { id: 'bookmarks', label: 'Bookmarks', group: 'Navigate', icon: BookMarked, run: go('/bookmarks'), keywords: 'saved' },
       { id: 'profile', label: user ? 'Profile' : 'Sign in / Create account', group: 'Navigate', icon: User, run: go(user ? '/profile' : '/login'), keywords: 'account login signup' },

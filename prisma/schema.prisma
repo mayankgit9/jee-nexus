@@ -90,6 +90,7 @@ model User {
   bookmarks         Bookmark[]
   reports           Report[]
   examAttempts      ExamAttempt[]
+  peerRoomSeats     PeerRoomParticipant[]
   passwordResets    PasswordReset[]
   chatMemberships   ChatMember[]
   chatSentMessages  ChatMessage[]      @relation("ChatSender")
@@ -350,6 +351,7 @@ model Exam {
 
   examQuestions ExamQuestion[]
   attempts      ExamAttempt[]
+  peerRooms     PeerRoom[]
 
   @@index([kind])
   @@map("exams")
@@ -789,4 +791,76 @@ model WeeklyWinner {
   @@unique([windowStart, windowEnd, rank])
   @@index([windowEnd(sort: Desc), rank])
   @@map("weekly_winners")
+}
+
+// ----------------------------- Peer mock rooms (0020) ---------------------
+//
+// Live peer mock rooms: a host picks ONE original PYQ paper (the shared,
+// deterministic Exam row from /api/exam/pyq-paper), gets a 6-char room code,
+// friends join with the code — account optional. Everyone sits the same
+// paper against the same server deadline; a polling leaderboard shows live
+// progress (answered counts only — scores appear on submit, so correctness
+// never leaks mid-test).
+//
+// Why tables instead of reusing ExamAttempt / Exam.config JSON:
+// ExamAttempt.userId is a required FK (guests cannot own a seat), and
+// concurrent per-participant progress updates in one JSON blob would race
+// and clobber each other across Worker isolates. Participant identity is a
+// random token whose SHA-256 hash lives here (same pattern as guest mocks,
+// see examService.newGuestToken); userId is set when signed in so the AI
+// assistant's in-test lockout can see a live room seat.
+
+model PeerRoom {
+  id              String    @id @default(cuid())
+  /// Shareable join code, 6 chars from an unambiguous alphabet (no 0/O/1/I)
+  code            String    @unique
+  /// The shared PYQ paper exam everyone in the room sits
+  examId          String    @map("exam_id")
+  exam            Exam      @relation(fields: [examId], references: [id], onDelete: Cascade)
+  paperTitle      String    @map("paper_title")
+  status          String    @default("lobby") // lobby | live | finished
+  durationMinutes Int       @default(180) @map("duration_minutes")
+  startsAt        DateTime? @map("starts_at") @db.Timestamptz(6)
+  endsAt          DateTime? @map("ends_at") @db.Timestamptz(6) // server-authoritative, same for all seats
+  /// Rooms are ephemeral: join/start blocked after this; rows pruned lazily
+  expiresAt       DateTime  @map("expires_at") @db.Timestamptz(6)
+  createdAt       DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt       DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  participants PeerRoomParticipant[]
+
+  @@index([expiresAt])
+  @@map("peer_rooms")
+}
+
+model PeerRoomParticipant {
+  id             String    @id @default(cuid())
+  roomId         String    @map("room_id")
+  room           PeerRoom  @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  displayName    String    @map("display_name")
+  /// SHA-256 of the seat token returned once at create/join (never stored raw)
+  tokenHash      String    @unique @map("token_hash")
+  /// Set when the seat was taken while signed in; null for guests
+  userId         String?   @map("user_id")
+  user           User?     @relation(fields: [userId], references: [id], onDelete: SetNull)
+  isHost         Boolean   @default(false) @map("is_host")
+  status         String    @default("joined") // joined | in_progress | submitted
+  answeredCount  Int       @default(0) @map("answered_count")
+  visitedCount   Int       @default(0) @map("visited_count")
+  currentOrder   Int?      @map("current_order")
+  joinedAt       DateTime  @default(now()) @map("joined_at") @db.Timestamptz(6)
+  lastSeenAt     DateTime  @default(now()) @map("last_seen_at") @db.Timestamptz(6)
+  submittedAt    DateTime? @map("submitted_at") @db.Timestamptz(6)
+  totalMarks     Float?    @map("total_marks") @db.DoublePrecision
+  maxMarks       Float?    @map("max_marks") @db.DoublePrecision
+  correctCount   Int?      @map("correct_count")
+  attemptedCount Int?      @map("attempted_count")
+  /// Submitted answers snapshot [{examQuestionId, selectedOptions, numericalValue}]
+  /// — kept so the seat's own result review survives a refresh; never exposed
+  /// to other participants (leaderboard reads summary fields only).
+  answers        Json?
+
+  @@index([roomId, status])
+  @@index([userId, status])
+  @@map("peer_room_participants")
 }

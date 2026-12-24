@@ -122,7 +122,12 @@ export function jsonError(err: unknown) {
   const e = err as { name?: string; code?: string; message?: string; meta?: unknown; stack?: string }
   // P2021 = table does not exist on this database (feature shipped before its
   // migration ran). Honest 503 instead of a bare 500.
-  if (e?.code === 'P2021') {
+  // Raw-SQL features (peer rooms, 0020) surface a missing table as P2010
+  // wrapping Postgres 42P01 instead of P2021 — same honest 503.
+  if (
+    e?.code === 'P2021' ||
+    (e?.code === 'P2010' && /42P01|relation .* does not exist/i.test(String(e?.message ?? '')))
+  ) {
     console.error(`[api] table missing (P2021): ${String(e?.message ?? '').slice(0, 200)}`)
     return Response.json(
       { error: 'This feature is not active on the live database yet — migration pending. Try again soon.' },

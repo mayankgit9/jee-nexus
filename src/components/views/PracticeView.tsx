@@ -16,6 +16,7 @@ import type { PublicQuestion, QuestionSolution, SubmittedResult, SubjectKey } fr
 import { api, navigate, useApi } from '@/lib/client'
 import { cn } from '@/lib/utils'
 import { toast } from '@/hooks/use-toast'
+import { useLanguage } from '@/lib/i18n'
 
 interface TaxonomySubject {
   key: SubjectKey
@@ -81,6 +82,7 @@ interface Props {
 }
 
 export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject, initialChapters, dailyParam, retryParam }: Props) {
+  const { t, subjectName } = useLanguage()
   // Only offer years that actually have imported questions (the PYQ overview
   // is the source of truth; hardcoded chips offered empty years like 2026).
   const pyqYears = useApi<{ years: { year: number }[] }>('/api/pyq')
@@ -383,8 +385,8 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
     return (
       <div className="mx-auto max-w-lg rounded-[2rem] border border-dashed border-border bg-card/60 p-10 text-center shadow-[var(--shadow-card)] backdrop-blur-xl">
         <CalendarCheck className="mx-auto size-14 rounded-[1.3rem] bg-primary/10 p-3.5 text-primary ring-1 ring-inset ring-primary/25" />
-        <h2 className="mt-5 font-display text-xl font-semibold tracking-tight">Could not load today&apos;s challenge</h2>
-        <p className="mt-2 text-sm text-muted-foreground">Check your connection and try again.</p>
+        <h2 className="mt-5 font-display text-xl font-semibold tracking-tight">{t('practice.couldNotLoadChallenge')}</h2>
+        <p className="mt-2 text-sm text-muted-foreground">{t('practice.checkConnection')}</p>
         <Button
           className="mt-5"
           onClick={() => {
@@ -414,10 +416,10 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
     return (
       <div className="mx-auto max-w-lg rounded-[2rem] border border-dashed border-border bg-card/60 p-10 text-center shadow-[var(--shadow-card)] backdrop-blur-xl">
         <NotebookPen className="mx-auto size-14 rounded-[1.3rem] bg-primary/10 p-3.5 text-primary ring-1 ring-inset ring-primary/25" />
-        <h2 className="mt-5 font-display text-xl font-semibold tracking-tight">Could not load this question</h2>
-        <p className="mt-2 text-sm text-muted-foreground">It may have been removed. Check your connection and try again.</p>
+        <h2 className="mt-5 font-display text-xl font-semibold tracking-tight">{t('practice.couldNotLoadQuestion')}</h2>
+        <p className="mt-2 text-sm text-muted-foreground">{t('practice.mayBeRemoved')}</p>
         <div className="mt-5 flex justify-center gap-3">
-          <Button variant="outline" onClick={() => navigate('/notebook')}>Back to notebook</Button>
+          <Button variant="outline" onClick={() => navigate('/notebook')}>{t('practice.backToNotebook')}</Button>
         </div>
       </div>
     )
@@ -505,7 +507,7 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
             {isDaily ? (
               <>
                 <CalendarCheck className="mx-auto size-14 rounded-full bg-gradient-to-br from-primary/25 to-subj-physics/15 p-3 text-primary ring-1 ring-inset ring-primary/35" />
-                <CardTitle className="font-display text-3xl tracking-tight">Daily challenge complete</CardTitle>
+                <CardTitle className="font-display text-3xl tracking-tight">{t('practice.dailyComplete')}</CardTitle>
                 {daily && (
                   <p className="text-sm text-muted-foreground">
                     {formatDailyDate(daily.date)} · {daily.attemptedCount.toLocaleString('en-IN')}{' '}
@@ -516,7 +518,7 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
             ) : (
               <>
                 <Trophy className="mx-auto size-14 rounded-full bg-gradient-to-br from-amber-400/30 to-amber-500/10 p-3 text-amber-600 ring-1 ring-inset ring-amber-500/40 dark:text-amber-300" />
-                <CardTitle className="font-display text-3xl tracking-tight">Session complete</CardTitle>
+                <CardTitle className="font-display text-3xl tracking-tight">{t('practice.sessionComplete')}</CardTitle>
               </>
             )}
           </CardHeader>
@@ -598,7 +600,7 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
               </Button>
             </div>
             <p className="mb-5 px-2 text-xs text-muted-foreground">
-              Unlimited session — questions keep streaming in. End any time for your summary.
+              {t('practice.unlimitedNote')}
             </p>
           </>
         )}
@@ -614,7 +616,7 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
 
         <div className="mt-5 flex justify-end">
           <Button onClick={next} size="lg" className="h-12 min-w-[200px] rounded-full px-7 bg-[image:var(--nx-grad)] text-white shadow-[0_12px_30px_-12px] shadow-primary/60 hover:brightness-110" disabled={loading}>
-            {loading ? 'Loading more…' : 'Next question'}
+            {loading ? t('practice.loadingMore') : t('practice.nextQuestion')}
             <ArrowRight className="ml-2 h-4 w-4" />
           </Button>
         </div>
@@ -630,33 +632,33 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
         <div aria-hidden className="pointer-events-none absolute -bottom-24 left-1/3 size-48 rounded-full bg-amber-400/10 blur-3xl" />
         <div className="relative">
           <span className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-background/50 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-primary backdrop-blur">
-            <Dice5 className="size-3.5" /> Unlimited practice
+            <Dice5 className="size-3.5" /> {t('practice.unlimited')}
           </span>
           <h1 className="mt-4 font-display text-4xl font-bold tracking-tight sm:text-5xl">
-            Random <span className="text-gradient-nexus">Practice</span>
+            {t('practice.random')} <span className="text-gradient-nexus">{t('practice.practiceWord')}</span>
           </h1>
           <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-[15px]">
-            Configure your session — questions you&apos;ve attempted recently are automatically avoided.
+            {t('practice.configure')}
           </p>
         </div>
       </div>
 
       <Card className="mt-5 overflow-hidden rounded-[2rem] border-border/70 bg-card/85 shadow-[var(--shadow-pop)] backdrop-blur-xl">
         <CardHeader className="pb-2 pt-6 sm:px-7">
-          <CardTitle className="flex items-center gap-2.5 font-display text-lg tracking-tight"><span aria-hidden className="flex size-9 items-center justify-center rounded-2xl bg-[image:var(--nx-grad)] text-white shadow-[0_10px_24px_-10px] shadow-primary/70"><Filter className="size-4" /></span> Session setup</CardTitle>
+          <CardTitle className="flex items-center gap-2.5 font-display text-lg tracking-tight"><span aria-hidden className="flex size-9 items-center justify-center rounded-2xl bg-[image:var(--nx-grad)] text-white shadow-[0_10px_24px_-10px] shadow-primary/70"><Filter className="size-4" /></span> {t('practice.sessionSetup')}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-7 pb-7 sm:px-7">
           <div>
-            <Label className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">Subject</Label>
+            <Label className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">{t('common.subject')}</Label>
             <div className="mt-3 flex flex-wrap gap-2">
-              {[{ key: 'all', name: 'All subjects' }, ...(taxonomy ?? [])].map((s) => (
+              {[{ key: 'all', name: t('common.allSubjects') }, ...(taxonomy ?? [])].map((s) => (
                 <button
                   key={s.key}
                   type="button"
                   onClick={() => { setSubject(s.key); setChapters([]) }}
                   className={`min-h-11 rounded-full border px-4 py-2 text-sm backdrop-blur transition-all duration-200 motion-safe:hover:-translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 ${subject === s.key ? 'border-primary/60 bg-gradient-to-r from-primary/20 to-subj-physics/15 font-semibold text-primary shadow-[0_10px_26px_-14px] shadow-primary/70 dark:text-cyan-100' : 'border-border/80 bg-background/50 text-muted-foreground hover:border-primary/45 hover:text-foreground'}`}
                 >
-                  {s.name}
+                  {subjectName(s.name)}
                 </button>
               ))}
             </div>
@@ -665,9 +667,9 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
           {subject !== 'all' && availableChapters.length > 0 && (
             <div>
               <div className="flex items-center justify-between">
-                <Label className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">Chapters <span className="font-normal text-muted-foreground">(optional — leave empty for all)</span></Label>
+                <Label className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">{t('common.chapters')} <span className="font-normal text-muted-foreground">{t('practice.chaptersOptional')}</span></Label>
                 {chapters.length > 0 && (
-                  <Button variant="ghost" size="sm" onClick={() => setChapters([])}>Clear</Button>
+                  <Button variant="ghost" size="sm" onClick={() => setChapters([])}>{t('common.clear')}</Button>
                 )}
               </div>
               <div className="mt-3 max-h-56 overflow-y-auto rounded-[1.5rem] border border-border/70 bg-background/45 p-2.5 backdrop-blur">
@@ -695,9 +697,9 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
           <Separator className="bg-gradient-to-r from-transparent via-border to-transparent" />
 
           <div>
-            <Label className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">Years <span className="font-normal text-muted-foreground">(optional)</span></Label>
+            <Label className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">{t('common.years')} <span className="font-normal text-muted-foreground">{t('common.optional')}</span></Label>
             <div className="mt-3 flex flex-wrap gap-2">
-              {YEARS.length === 0 && <span className="text-sm text-muted-foreground">Loading years…</span>}
+              {YEARS.length === 0 && <span className="text-sm text-muted-foreground">{t('practice.loadingYears')}</span>}
               {YEARS.map((y) => (
                 <button
                   key={y}
@@ -713,7 +715,7 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
 
           <div className="grid gap-5 sm:grid-cols-2">
             <div>
-              <Label className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">Difficulty</Label>
+              <Label className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">{t('common.difficulty')}</Label>
               <div className="mt-3 flex flex-wrap gap-2">
                 {['easy', 'medium', 'hard'].map((d) => (
                   <button
@@ -722,22 +724,22 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
                     onClick={() => setDifficulties((ds) => (ds.includes(d) ? ds.filter((x) => x !== d) : [...ds, d]))}
                     className={`min-h-11 rounded-full border px-4 py-2 text-sm backdrop-blur transition-all duration-200 motion-safe:hover:-translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 capitalize ${difficulties.includes(d) ? 'border-primary/60 bg-gradient-to-r from-primary/20 to-subj-physics/15 font-semibold text-primary shadow-[0_10px_26px_-14px] shadow-primary/70 dark:text-cyan-100' : 'border-border/80 bg-background/50 text-muted-foreground hover:border-primary/45 hover:text-foreground'}`}
                   >
-                    {d}
+                    {t(d === 'easy' ? 'common.easy' : d === 'medium' ? 'common.medium' : 'common.hard')}
                   </button>
                 ))}
               </div>
             </div>
             <div>
-              <Label className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">Question type</Label>
+              <Label className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">{t('common.questionType')}</Label>
               <div className="mt-3 flex flex-wrap gap-2">
-                {[{ k: 'mcq_single', l: 'Single MCQ' }, { k: 'mcq_multi', l: 'Multi MCQ' }, { k: 'numerical', l: 'Numerical' }].map((t) => (
+                {[{ k: 'mcq_single', l: t('common.singleMcq') }, { k: 'mcq_multi', l: t('common.multiMcq') }, { k: 'numerical', l: t('common.numerical') }].map((opt) => (
                   <button
-                    key={t.k}
+                    key={opt.k}
                     type="button"
-                    onClick={() => setTypes((ts) => (ts.includes(t.k) ? ts.filter((x) => x !== t.k) : [...ts, t.k]))}
-                    className={`min-h-11 rounded-full border px-4 py-2 text-sm backdrop-blur transition-all duration-200 motion-safe:hover:-translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 ${types.includes(t.k) ? 'border-primary/60 bg-gradient-to-r from-primary/20 to-subj-physics/15 font-semibold text-primary shadow-[0_10px_26px_-14px] shadow-primary/70 dark:text-cyan-100' : 'border-border/80 bg-background/50 text-muted-foreground hover:border-primary/45 hover:text-foreground'}`}
+                    onClick={() => setTypes((ts) => (ts.includes(opt.k) ? ts.filter((x) => x !== opt.k) : [...ts, opt.k]))}
+                    className={`min-h-11 rounded-full border px-4 py-2 text-sm backdrop-blur transition-all duration-200 motion-safe:hover:-translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 ${types.includes(opt.k) ? 'border-primary/60 bg-gradient-to-r from-primary/20 to-subj-physics/15 font-semibold text-primary shadow-[0_10px_26px_-14px] shadow-primary/70 dark:text-cyan-100' : 'border-border/80 bg-background/50 text-muted-foreground hover:border-primary/45 hover:text-foreground'}`}
                   >
-                    {t.l}
+                    {opt.l}
                   </button>
                 ))}
               </div>
@@ -747,26 +749,26 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
           <Separator className="bg-gradient-to-r from-transparent via-border to-transparent" />
 
           <div>
-            <Label className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">Session length</Label>
+            <Label className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">{t('practice.sessionLength')}</Label>
             <p className="mt-3 rounded-2xl border border-primary/20 bg-gradient-to-r from-primary/[0.08] to-subj-physics/[0.05] px-4 py-3 text-sm leading-relaxed text-muted-foreground">
-              Unlimited — practice as many questions as you want. New questions stream in automatically; end the session whenever you&apos;re done.
+              {t('practice.unlimitedDesc')}
             </p>
           </div>
 
           <label className={cn('flex min-h-12 cursor-pointer items-center gap-3 rounded-2xl border px-4 py-3 text-sm transition-colors', includeAttempted ? 'border-amber-500/45 bg-amber-500/[0.09]' : 'border-border/70 bg-background/45 hover:border-amber-500/35')}>
             <Checkbox checked={includeAttempted} onCheckedChange={(v) => setIncludeAttempted(!!v)} />
             <span>
-              Revision mode <span className="text-muted-foreground">— include questions I attempted in the last 14 days</span>
+              {t('practice.revisionMode')} <span className="text-muted-foreground">{t('practice.revisionModeDesc')}</span>
             </span>
           </label>
 
           <div className="flex flex-wrap gap-3 pt-1">
             <Button size="lg" onClick={start} disabled={loading} className="h-13 min-w-[220px] flex-1 rounded-full px-8 text-base sm:flex-none bg-[image:var(--nx-grad)] text-white shadow-[0_12px_30px_-12px] shadow-primary/60 hover:brightness-110">
-              {loading ? 'Preparing…' : 'Start practicing'}
+              {loading ? t('practice.preparing') : t('practice.startPracticing')}
               <ArrowRight className="ml-2 h-4 w-4" />
             </Button>
             <Button size="lg" variant="outline" onClick={randomSingle} disabled={loading} className="h-13 flex-1 rounded-full border-amber-500/40 bg-amber-500/[0.07] px-7 text-amber-700 backdrop-blur hover:bg-amber-500/[0.14] hover:text-amber-800 sm:flex-none dark:text-amber-200 dark:hover:text-amber-100">
-              <Dice5 className="mr-2 h-4 w-4" /> Surprise me — 1 random question
+              <Dice5 className="mr-2 h-4 w-4" /> {t('practice.surpriseMe')}
             </Button>
           </div>
         </CardContent>

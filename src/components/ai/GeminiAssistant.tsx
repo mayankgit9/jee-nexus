@@ -48,6 +48,7 @@ const MAX_HISTORY = 60
  *  - Guest mock: inline runner with a "Guest sample mock" heading until
  *    graded ("Your guest score" appears). */
 function detectInTest(): boolean {
+  if (document.querySelector('[data-jee-in-test]')) return true
   if (document.querySelector('div.fixed.inset-0[class~="z-[60]"]')) return true
   const headings = document.querySelectorAll('h1')
   for (const h of headings) {

@@ -8,7 +8,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import {
   Home, Dice5, Library, BarChart3, BookMarked, User, LogIn, LogOut, Moon, Sun, Menu, X,
   ClipboardList, ShieldCheck, MessageSquare, MoreHorizontal, Search, Trophy, ChevronDown,
-  RefreshCw, NotebookPen, Sigma, CalendarCheck, ChevronsLeft, ChevronsRight, MonitorPlay, Settings, Info,
+  RefreshCw, NotebookPen, Sigma, CalendarCheck, Compass, Users, Camera, ChevronsLeft, ChevronsRight, MonitorPlay, Settings, Info,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import {
@@ -34,7 +34,10 @@ import { NotebookView } from '@/components/views/NotebookView'
 import { RevisionView } from '@/components/views/RevisionView'
 import { FormulasView } from '@/components/views/FormulasView'
 import { StudyView } from '@/components/views/StudyView'
+import { PlannerView } from '@/components/views/PlannerView'
 import { AboutView } from '@/components/views/AboutView'
+import { PeerRoomsView } from '@/components/views/PeerRoomsView'
+import { DoubtSolverView } from '@/components/views/DoubtSolverView'
 import { CommandPalette } from '@/components/CommandPalette'
 import { GeminiAssistant } from '@/components/ai/GeminiAssistant'
 import { setAiPage } from '@/lib/aiContext'
@@ -45,6 +48,7 @@ import { installOfflineSync } from '@/lib/offline'
 import { toast } from '@/hooks/use-toast'
 import { ToastAction } from '@/components/ui/toast'
 import { cn } from '@/lib/utils'
+import { LanguageProvider, LanguageToggle, useLanguage, type I18nKey } from '@/lib/i18n'
 
 interface TaxonomySubject {
   key: SubjectKey
@@ -55,58 +59,72 @@ interface TaxonomySubject {
 }
 
 // Grouped navigation — sidebar sections (desktop) and the "More" sheet (mobile)
-const NAV_GROUPS: { label: string; items: { view: string; label: string; icon: typeof Home }[] }[] = [
+// Labels are i18n keys (src/lib/i18n.tsx) — rendered via t() so the whole
+// shell follows the EN/Hindi toggle.
+const NAV_GROUPS: { labelKey: I18nKey; items: { view: string; labelKey: I18nKey; icon: typeof Home }[] }[] = [
   {
-    label: 'Study',
+    labelKey: 'nav.study',
     items: [
-      { view: 'home', label: 'Home', icon: Home },
-      { view: 'practice', label: 'Practice', icon: Dice5 },
-      { view: 'pyq', label: 'PYQ Library', icon: Library },
-      { view: 'pyq-practice', label: 'PYQ Practice (CBT)', icon: MonitorPlay },
-      { view: 'mock', label: 'Mock Tests', icon: ClipboardList },
+      { view: 'home', labelKey: 'nav.home', icon: Home },
+      { view: 'practice', labelKey: 'nav.practice', icon: Dice5 },
+      { view: 'pyq', labelKey: 'nav.pyqLibrary', icon: Library },
+      { view: 'pyq-practice', labelKey: 'nav.pyqPractice', icon: MonitorPlay },
+      { view: 'mock', labelKey: 'nav.mockTests', icon: ClipboardList },
+      { view: 'doubt-solver', labelKey: 'nav.doubtSolver', icon: Camera },
     ],
   },
   {
-    label: 'Prepare',
+    labelKey: 'nav.prepare',
     items: [
-      { view: 'revision', label: "Today's Revision", icon: RefreshCw },
-      { view: 'notebook', label: 'Mistake Notebook', icon: NotebookPen },
-      { view: 'formulas', label: 'Formula Cards', icon: Sigma },
-      { view: 'study', label: 'Study Planner', icon: CalendarCheck },
+      { view: 'revision', labelKey: 'nav.revision', icon: RefreshCw },
+      { view: 'notebook', labelKey: 'nav.notebook', icon: NotebookPen },
+      { view: 'formulas', labelKey: 'nav.formulas', icon: Sigma },
+      { view: 'study', labelKey: 'nav.studyPlanner', icon: CalendarCheck },
+      { view: 'planner', labelKey: 'nav.planner', icon: Compass },
     ],
   },
   {
-    label: 'Community',
+    labelKey: 'nav.communityGroup',
     items: [
-      { view: 'community', label: 'Chat Rooms', icon: MessageSquare },
-      { view: 'leaderboard', label: 'Leaderboard', icon: Trophy },
+      { view: 'community', labelKey: 'nav.chatRooms', icon: MessageSquare },
+      { view: 'leaderboard', labelKey: 'nav.leaderboard', icon: Trophy },
+      { view: 'peer-rooms', labelKey: 'nav.peerRooms', icon: Users },
     ],
   },
   {
-    label: 'Insights',
+    labelKey: 'nav.insights',
     items: [
-      { view: 'performance', label: 'Performance', icon: BarChart3 },
-      { view: 'bookmarks', label: 'Bookmarks', icon: BookMarked },
-      { view: 'about', label: 'About', icon: Info },
+      { view: 'performance', labelKey: 'nav.performance', icon: BarChart3 },
+      { view: 'bookmarks', labelKey: 'nav.bookmarks', icon: BookMarked },
+      { view: 'about', labelKey: 'nav.about', icon: Info },
     ],
   },
 ]
 
 const ALL_NAV = NAV_GROUPS.flatMap((g) => g.items)
 
-const ADMIN_NAV = { view: 'admin', label: 'Admin', icon: ShieldCheck }
+const ADMIN_NAV = { view: 'admin', labelKey: 'nav.admin' as I18nKey, icon: ShieldCheck }
 
 // Mobile bottom tab bar: 4 primary destinations + "More" sheet.
 const TAB_NAV = [
-  { view: 'home', label: 'Home', icon: Home },
-  { view: 'practice', label: 'Practice', icon: Dice5 },
-  { view: 'pyq', label: 'PYQ', icon: Library },
-  { view: 'community', label: 'Chats', icon: MessageSquare },
+  { view: 'home', labelKey: 'nav.home', icon: Home },
+  { view: 'practice', labelKey: 'nav.practice', icon: Dice5 },
+  { view: 'pyq', labelKey: 'nav.pyq', icon: Library },
+  { view: 'community', labelKey: 'nav.chats', icon: MessageSquare },
 ] as const
 
 const FOOTER_NAV_GROUPS = NAV_GROUPS
 
 export default function App() {
+  return (
+    <LanguageProvider>
+      <AppShell />
+    </LanguageProvider>
+  )
+}
+
+function AppShell() {
+  const { t } = useLanguage()
   const route = useHashRoute()
   const [user, setUser] = useState<SessionUser | null>(null)
   const [authChecked, setAuthChecked] = useState(false)
@@ -223,7 +241,7 @@ export default function App() {
           ? 'Settings'
           : route.view === 'login'
             ? 'Sign in'
-            : ALL_NAV.find((n) => n.view === route.view)?.label ??
+            : ALL_NAV.find((n) => n.view === route.view)?.labelKey.replace('nav.', '') ??
               (route.view === 'admin' ? 'Admin' : 'JEE NEXUS')
     setAiPage(route.view, label)
   }, [route.view, route.params.daily])
@@ -331,7 +349,7 @@ export default function App() {
     await api('/api/auth/logout').catch(() => {})
     setUser(null)
     setMobileNav(false)
-    toast({ title: 'Signed out' })
+    toast({ title: t('nav.signedOut') })
     navigate('/home')
   }
 
@@ -387,8 +405,8 @@ export default function App() {
       {/* grouped nav */}
       <nav className={cn('min-h-0 flex-1 space-y-0.5 overflow-y-auto overscroll-contain px-3 pb-4 [scrollbar-width:thin]', sidebarCollapsed && 'px-2.5')} aria-label="Main navigation">
         {NAV_GROUPS.map((group) => (
-          <div key={group.label}>
-            {!sidebarCollapsed && <div className="nx-sidebar-label flex items-center gap-2 px-2.5 pb-1 pt-3 text-[10px] tracking-[0.2em] after:h-px after:flex-1 after:bg-gradient-to-r after:from-border after:to-transparent">{group.label}</div>}
+          <div key={group.labelKey}>
+            {!sidebarCollapsed && <div className="nx-sidebar-label flex items-center gap-2 px-2.5 pb-1 pt-3 text-[10px] tracking-[0.2em] after:h-px after:flex-1 after:bg-gradient-to-r after:from-border after:to-transparent">{t(group.labelKey)}</div>}
             {sidebarCollapsed && <div className="mx-auto my-2.5 h-px w-7 bg-gradient-to-r from-transparent via-sidebar-border to-transparent" aria-hidden="true" />}
             {group.items.map((n) => (
               <button
@@ -403,7 +421,7 @@ export default function App() {
                     : 'motion-safe:hover:translate-x-0.5 hover:bg-foreground/[0.045] hover:text-foreground',
                   sidebarCollapsed && 'justify-center px-0 motion-safe:hover:translate-x-0'
                 )}
-                title={sidebarCollapsed ? n.label : undefined}
+                title={sidebarCollapsed ? t(n.labelKey) : undefined}
                 aria-current={view === n.view ? 'page' : undefined}
               >
                 <span
@@ -416,7 +434,7 @@ export default function App() {
                 >
                   <n.icon className="h-4 w-4 shrink-0" />
                 </span>
-                {!sidebarCollapsed && <span className="flex-1 truncate text-left">{n.label}</span>}
+                {!sidebarCollapsed && <span className="flex-1 truncate text-left">{t(n.labelKey)}</span>}
                 {n.view === 'community' && !sidebarCollapsed && unreadBadge('ml-auto')}
                 {n.view === 'community' && sidebarCollapsed && unreadBadge('absolute right-1 top-1')}
               </button>
@@ -437,7 +455,7 @@ export default function App() {
                   : 'motion-safe:hover:translate-x-0.5 hover:bg-foreground/[0.045] hover:text-foreground',
                 sidebarCollapsed && 'justify-center px-0 motion-safe:hover:translate-x-0'
               )}
-              title={sidebarCollapsed ? ADMIN_NAV.label : undefined}
+              title={sidebarCollapsed ? t(ADMIN_NAV.labelKey) : undefined}
               aria-current={view === 'admin' ? 'page' : undefined}
             >
               <span
@@ -450,7 +468,7 @@ export default function App() {
               >
                 <ShieldCheck className="h-4 w-4 shrink-0" />
               </span>
-              {!sidebarCollapsed && <span className="flex-1 truncate text-left">{ADMIN_NAV.label}</span>}
+              {!sidebarCollapsed && <span className="flex-1 truncate text-left">{t(ADMIN_NAV.labelKey)}</span>}
             </button>
           </div>
         )}
@@ -462,10 +480,10 @@ export default function App() {
           type="button"
           onClick={() => setSidebarCollapsed((v) => !v)}
           className="nx-sidebar-item group w-full justify-center gap-2 rounded-[0.95rem] py-2 text-xs outline-none transition-all duration-200 hover:bg-foreground/[0.045] hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none"
-          aria-label={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-          title={sidebarCollapsed ? 'Expand' : 'Collapse'}
+          aria-label={sidebarCollapsed ? t('nav.expand') : t('nav.collapse')}
+          title={sidebarCollapsed ? t('nav.expand') : t('nav.collapse')}
         >
-          {sidebarCollapsed ? <ChevronsRight className="h-4 w-4" /> : <><ChevronsLeft className="h-4 w-4" /><span className="text-xs">Collapse</span></>}
+          {sidebarCollapsed ? <ChevronsRight className="h-4 w-4" /> : <><ChevronsLeft className="h-4 w-4" /><span className="text-xs">{t('nav.collapse')}</span></>}
         </button>
       </div>
     </aside>
@@ -512,7 +530,7 @@ export default function App() {
             <div className="hidden min-w-0 items-center gap-2.5 lg:flex">
               <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-gradient-to-br from-primary to-chart-2 shadow-[0_0_10px_1px_var(--primary)]" />
               <span className="truncate font-display text-[15px] font-semibold tracking-tight text-foreground/90">
-                {ALL_NAV.find((n) => n.view === view)?.label ?? (view === 'admin' ? 'Admin' : view === 'settings' ? 'Settings' : view === 'login' || view === 'profile' ? 'Account' : 'JEE NEXUS')}
+                {(() => { const navItem = ALL_NAV.find((n) => n.view === view); return navItem ? t(navItem.labelKey) : view === 'admin' ? t('nav.admin') : view === 'settings' ? t('nav.settings') : view === 'login' || view === 'profile' ? t('nav.account') : 'JEE NEXUS' })()}
               </span>
             </div>
 
@@ -527,9 +545,10 @@ export default function App() {
                 aria-label="Open command palette (Ctrl+K)"
               >
                 <Search className="h-4 w-4 shrink-0 text-primary/80 transition-transform duration-200 motion-safe:group-hover:scale-110" />
-                <span className="hidden min-[420px]:inline">Search</span>
+                <span className="hidden min-[420px]:inline">{t('nav.search')}</span>
                 <kbd className="ml-1 hidden items-center gap-0.5 rounded-full border border-border/70 bg-background/70 px-2 py-0.5 font-mono text-[10px] font-medium tracking-wide text-muted-foreground shadow-[inset_0_-1px_0_var(--border)] xl:inline-flex">Ctrl K</kbd>
               </button>
+              <LanguageToggle />
               <Button variant="ghost" size="icon" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
                 aria-label="Toggle theme" className="h-10 w-10 rounded-full text-muted-foreground ring-1 ring-inset ring-transparent transition-all duration-200 hover:bg-foreground/[0.05] hover:text-foreground hover:ring-border/70 active:scale-95 motion-reduce:transition-none">
                 <motion.span
@@ -561,31 +580,31 @@ export default function App() {
                       </DropdownMenuLabel>
                       <DropdownMenuSeparator />
                       <DropdownMenuItem onClick={() => navigate('/profile')}>
-                        <User className="h-4 w-4" /> Profile &amp; stats
+                        <User className="h-4 w-4" /> {t('nav.profileStats')}
                       </DropdownMenuItem>
                       <DropdownMenuItem onClick={() => navigate('/settings')}>
-                        <Settings className="h-4 w-4" /> Settings
+                        <Settings className="h-4 w-4" /> {t('nav.settings')}
                       </DropdownMenuItem>
                       <DropdownMenuItem onClick={() => navigate('/bookmarks')}>
-                        <BookMarked className="h-4 w-4" /> Bookmarks
+                        <BookMarked className="h-4 w-4" /> {t('nav.bookmarks')}
                       </DropdownMenuItem>
                       <DropdownMenuItem onClick={() => navigate('/leaderboard')}>
-                        <Trophy className="h-4 w-4" /> Leaderboard
+                        <Trophy className="h-4 w-4" /> {t('nav.leaderboard')}
                       </DropdownMenuItem>
                       {user.role === 'admin' && (
                         <DropdownMenuItem onClick={() => navigate('/admin')}>
-                          <ShieldCheck className="h-4 w-4" /> Admin console
+                          <ShieldCheck className="h-4 w-4" /> {t('nav.adminConsole')}
                         </DropdownMenuItem>
                       )}
                       <DropdownMenuSeparator />
                       <DropdownMenuItem onClick={handleSignOut} className="text-destructive focus:text-destructive">
-                        <LogOut className="h-4 w-4" /> Sign out
+                        <LogOut className="h-4 w-4" /> {t('nav.signOut')}
                       </DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>
                 ) : (
                   <Button size="sm" onClick={() => navigate('/login')} className="h-10 gap-1.5 rounded-full bg-gradient-to-r from-primary to-chart-2 px-4 font-semibold text-white shadow-[0_12px_32px_-12px_var(--primary)] transition-all duration-200 hover:-translate-y-px hover:shadow-[0_16px_38px_-12px_var(--primary)] active:translate-y-0 active:scale-[0.98] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
-                    <LogIn className="h-4 w-4" /> Sign in
+                    <LogIn className="h-4 w-4" /> {t('nav.signIn')}
                   </Button>
                 )
               )}
@@ -602,8 +621,8 @@ export default function App() {
             >
               <div className="space-y-0.5 px-3 py-3">
                 {NAV_GROUPS.map((group) => (
-                  <div key={group.label}>
-                    <div className="nx-sidebar-label flex items-center gap-2 px-2.5 pb-1.5 pt-4 text-[10px] tracking-[0.2em] after:h-px after:flex-1 after:bg-gradient-to-r after:from-border after:to-transparent">{group.label}</div>
+                  <div key={group.labelKey}>
+                    <div className="nx-sidebar-label flex items-center gap-2 px-2.5 pb-1.5 pt-4 text-[10px] tracking-[0.2em] after:h-px after:flex-1 after:bg-gradient-to-r after:from-border after:to-transparent">{t(group.labelKey)}</div>
                     {group.items.map((n) => (
                       <button
                         key={n.view}
@@ -620,7 +639,7 @@ export default function App() {
                         <span className={cn('flex h-8 w-8 shrink-0 items-center justify-center rounded-[0.7rem] ring-1 ring-inset transition-all duration-200', view === n.view ? 'bg-gradient-to-br from-primary via-primary to-chart-2 text-white shadow-[0_8px_20px_-8px_var(--primary)] ring-white/25' : 'bg-foreground/[0.04] ring-foreground/[0.06] group-hover:bg-primary/10 group-hover:text-primary group-hover:ring-primary/25')}>
                           <n.icon className="h-4 w-4" />
                         </span>
-                        {n.label}
+                        {t(n.labelKey)}
                         {n.view === 'community' && unreadBadge('ml-auto')}
                       </button>
                     ))}
@@ -640,7 +659,7 @@ export default function App() {
                     <span className={cn('flex h-8 w-8 shrink-0 items-center justify-center rounded-[0.7rem] ring-1 ring-inset transition-all duration-200', view === 'admin' ? 'bg-gradient-to-br from-primary via-primary to-chart-2 text-white shadow-[0_8px_20px_-8px_var(--primary)] ring-white/25' : 'bg-foreground/[0.04] ring-foreground/[0.06] group-hover:bg-primary/10 group-hover:text-primary group-hover:ring-primary/25')}>
                       <ShieldCheck className="h-4 w-4" />
                     </span>
-                    {ADMIN_NAV.label}
+                    {t(ADMIN_NAV.labelKey)}
                   </button>
                 )}
                 {user && (
@@ -649,7 +668,7 @@ export default function App() {
                     onClick={handleSignOut}
                     className="mt-2 flex min-h-12 w-full items-center gap-3 rounded-2xl border border-transparent px-3 py-2 text-sm font-medium text-destructive outline-none transition-all duration-200 hover:bg-destructive/10 focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.99] motion-reduce:transition-none"
                   >
-                    <LogOut className="h-4 w-4" /> Sign out
+                    <LogOut className="h-4 w-4" /> {t('nav.signOut')}
                   </button>
                 )}
               </div>
@@ -711,17 +730,28 @@ export default function App() {
                 {view === 'revision' && <RevisionView />}
                 {view === 'formulas' && <FormulasView taxonomy={taxonomy} />}
                 {view === 'study' && <StudyView />}
+                {view === 'planner' && (
+                  <PlannerView
+                    key={`planner-${paramsKey}`}
+                    taxonomy={taxonomy}
+                    loggedIn={!!user}
+                    initialTab={route.params.tab}
+                    onRequireAuth={() => navigate('/login')}
+                  />
+                )}
                 {(view === 'login' || view === 'profile' || view === 'settings') && <ProfileView user={user} onUserChange={setUser} />}
                 {view === 'mock' && <MockView loggedIn={!!user} onRequireAuth={() => navigate('/login')} />}
+                {view === 'peer-rooms' && <PeerRoomsView key={`peer-rooms-${paramsKey}`} user={user} initialCode={route.params.code} />}
+                {view === 'doubt-solver' && <DoubtSolverView />}
                 {view === 'community' && <CommunityView user={user} loggedIn={!!user} onRequireAuth={() => navigate('/login')} />}
                 {view === 'leaderboard' && <LeaderboardView user={user} onRequireAuth={() => navigate('/login')} />}
                 {view === 'admin' && <AdminView isAdmin={user?.role === 'admin'} />}
                 {view === 'about' && <AboutView />}
-                {view !== 'home' && view !== 'practice' && view !== 'pyq' && view !== 'pyq-practice' && view !== 'mock' && view !== 'performance' && view !== 'bookmarks' && view !== 'login' && view !== 'profile' && view !== 'settings' && view !== 'admin' && view !== 'community' && view !== 'leaderboard' && view !== 'notebook' && view !== 'revision' && view !== 'formulas' && view !== 'study' && view !== 'about' && (
+                {view !== 'home' && view !== 'practice' && view !== 'pyq' && view !== 'pyq-practice' && view !== 'mock' && view !== 'performance' && view !== 'bookmarks' && view !== 'login' && view !== 'profile' && view !== 'settings' && view !== 'admin' && view !== 'community' && view !== 'leaderboard' && view !== 'notebook' && view !== 'revision' && view !== 'formulas' && view !== 'study' && view !== 'planner' && view !== 'peer-rooms' && view !== 'doubt-solver' && view !== 'about' && (
                   <div className="surface relative mx-auto max-w-lg overflow-hidden rounded-[1.6rem] border-dashed p-10 text-center sm:p-14">
                     <div aria-hidden="true" className="pointer-events-none absolute -top-20 left-1/2 h-44 w-72 -translate-x-1/2 rounded-full bg-primary/15 blur-3xl" />
-                    <h2 className="relative font-display text-2xl font-bold tracking-tight">Page not found</h2>
-                    <Button variant="outline" className="relative mt-6 h-11 rounded-full px-6 transition-all duration-200 hover:-translate-y-px hover:border-primary/40 active:translate-y-0 motion-reduce:transition-none" onClick={() => navigate('/home')}>Go home</Button>
+                    <h2 className="relative font-display text-2xl font-bold tracking-tight">{t('nav.pageNotFound')}</h2>
+                    <Button variant="outline" className="relative mt-6 h-11 rounded-full px-6 transition-all duration-200 hover:-translate-y-px hover:border-primary/40 active:translate-y-0 motion-reduce:transition-none" onClick={() => navigate('/home')}>{t('nav.goHome')}</Button>
                   </div>
                 )}
               </motion.div>
@@ -734,25 +764,25 @@ export default function App() {
           <div className="mx-auto flex max-w-6xl flex-wrap items-start justify-between gap-x-10 gap-y-6 px-5 text-xs leading-relaxed text-muted-foreground lg:px-6">
             <div className="max-w-xs space-y-1.5">
               <div className="font-display text-base font-bold tracking-[0.16em] text-foreground">JEE <span className="bg-gradient-to-r from-primary to-chart-2 bg-clip-text text-transparent">NEXUS</span></div>
-              <p>Free JEE Main practice · {taxonomy ? `${taxonomy.reduce((a, s) => a + s.questionCount, 0).toLocaleString('en-IN')} ` : ''}previous-year questions (2019–2026) with detailed solutions and true NTA-style CBT.</p>
+              <p>{t('nav.footerTagline', { count: taxonomy ? `${taxonomy.reduce((a, s) => a + s.questionCount, 0).toLocaleString('en-IN')} ` : '' })}</p>
               <a href="https://github.com/mayankgit9/jee-nexus" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-medium text-primary underline-offset-4 transition-colors hover:text-chart-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                 GitHub
               </a>
             </div>
             <div className="grid grid-cols-2 gap-x-10 gap-y-1.5 sm:grid-cols-4">
               {FOOTER_NAV_GROUPS.map((g) => (
-                <div key={g.label} className="min-w-[128px]">
-                  <div className="mb-2.5 text-[10px] font-bold uppercase tracking-[0.2em] text-foreground/60">{g.label}</div>
+                <div key={g.labelKey} className="min-w-[128px]">
+                  <div className="mb-2.5 text-[10px] font-bold uppercase tracking-[0.2em] text-foreground/60">{t(g.labelKey)}</div>
                   {g.items.map((n) => (
                     <button key={n.view} type="button" onClick={() => navigate(`/${n.view}`)} className="block rounded-md py-1 text-left outline-none transition-all duration-200 motion-safe:hover:translate-x-0.5 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none">
-                      {n.label}
+                      {t(n.labelKey)}
                     </button>
                   ))}
                 </div>
               ))}
             </div>
             <div className="w-full border-t border-border/50 pt-4 text-[11px] text-muted-foreground/80">
-              Not affiliated with NTA · solutions are original and marked AI-generated until expert-verified
+              {t('nav.footerNote')}
             </div>
           </div>
         </footer>
@@ -785,19 +815,19 @@ export default function App() {
         style={{ marginBottom: 'env(safe-area-inset-bottom)' }}
       >
         <div className="grid h-[4.25rem] grid-cols-5 gap-1 p-1.5">
-          {TAB_NAV.map((t) => (
+          {TAB_NAV.map((tab) => (
             <motion.button
-              key={t.view}
+              key={tab.view}
               type="button"
-              onClick={() => navigate(`/${t.view}`)}
+              onClick={() => navigate(`/${tab.view}`)}
               whileTap={{ scale: 0.92 }}
-              aria-current={tabActive(t.view) ? 'page' : undefined}
+              aria-current={tabActive(tab.view) ? 'page' : undefined}
               className={cn(
                 'relative flex min-h-11 flex-col items-center justify-center gap-1 rounded-[1.15rem] text-[10px] font-medium outline-none transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-ring',
-                tabActive(t.view) ? 'font-semibold text-foreground' : 'text-muted-foreground hover:text-foreground'
+                tabActive(tab.view) ? 'font-semibold text-foreground' : 'text-muted-foreground hover:text-foreground'
               )}
             >
-              {tabActive(t.view) && (
+              {tabActive(tab.view) && (
                 <motion.span
                   layoutId="tab-active-indicator"
                   aria-hidden="true"
@@ -806,10 +836,10 @@ export default function App() {
                 />
               )}
               <span className="relative">
-                <t.icon className={cn('h-5 w-5 transition-all duration-200', tabActive(t.view) ? 'scale-110 text-primary' : 'motion-safe:group-hover:scale-105')} />
-                {t.view === 'community' && unreadBadge('absolute -right-2.5 -top-1.5')}
+                <tab.icon className={cn('h-5 w-5 transition-all duration-200', tabActive(tab.view) ? 'scale-110 text-primary' : 'motion-safe:group-hover:scale-105')} />
+                {tab.view === 'community' && unreadBadge('absolute -right-2.5 -top-1.5')}
               </span>
-              <span className="relative">{t.label}</span>
+              <span className="relative">{t(tab.labelKey)}</span>
             </motion.button>
           ))}
           <motion.button
@@ -819,7 +849,7 @@ export default function App() {
             className="flex min-h-11 flex-col items-center justify-center gap-1 rounded-[1.15rem] text-[10px] font-medium text-muted-foreground outline-none transition-colors duration-200 hover:bg-foreground/[0.04] hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
           >
             <MoreHorizontal className="h-5 w-5" />
-            More
+            {t('nav.more')}
           </motion.button>
         </div>
       </nav>

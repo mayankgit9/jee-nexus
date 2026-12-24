@@ -1080,6 +1080,84 @@ function normalizeMath(input: string, ctx?: MathContext): string {
     if (out.trim() === '\\mathit{p}') out = '\\pi'
     out = out.replace(/(\d+(?:\.\d+)?)\\mathit\{p\}$/, '$1\\pi')
   }
+  // ---- bare $\mathit{p}$ segment (557 in repo corpus): π split from its
+  // coefficient/operator into prose, vs genuine p (momentum, pressure,
+  // p-orbital, para-, probability, parameter). Every rule below was
+  // audited against all 575 raw occurrences: ~347 π, rest genuine and
+  // left untouched. Context is the surrounding prose (before/after). ----
+  if (out.trim() === '\\mathit{p}') {
+    const b = before, a = after
+    const piBare =
+      // whole field is just $p$ / $p$²-style option: π (options are π
+      // multiples in every corpus case; a lone parameter is never a field)
+      /^\$\\mathit\{p\}(\$\$?\^\{2\}\$)?$/.test(field.trim()) ||
+      // coefficient split into prose: 4 $p$ ×10⁻⁷, 2 $p$ electrons,
+      // 50 $p$ rad, 7 $p$ option (184 occ, all π; 2$p$ orbital is one
+      // segment and never reaches here, "digit $p$ orbital" is guarded)
+      (/\d\s*$/.test(b) && !/^\s*orbitals?\b/.test(a)) ||
+      // π-nouns: π electrons/bond/system/pair/antibonding/multiple bonds
+      /^\s*(electrons?|bonds?|system|bonding|pair|antibonding|multiple bonds|molecular orbital)\b/.test(a) ||
+      (/^\s*orbitals?\b/.test(a) && /\\pi|bonding|molecular/.test(b)) ||
+      /^\s*(back-bond|back-donation|back-bonding)/.test(a) ||
+      /^\s*[-–]\s*(acceptors?|accepting|donor|donating|stacking|bonds)\b/.test(a) ||
+      /^\s*\(pi\)/.test(a) || /two pi \(\s*$/.test(b) ||
+      /^\s*is the mathematical constant pi/.test(a) ||
+      /^\s*or lone-pair/.test(a) ||
+      (/^\s*type\b/.test(a) && /bond|aromatic|half/i.test(b)) ||
+      /^\s*e\$-\$/.test(a) ||
+      // pπ–pπ multiple bonds
+      /^\s*[-–]\s*p?\s*\$?\\mathit\{p\}/.test(a) ||
+      /^\s*\$-\$\s*p\$\\pi\$/.test(a) ||
+      // interval/domain endpoints: (0, $p$), [0, $p$], x < $p$, (–$p$, $p$)
+      /(?:\(0,\s*|\[0,\s*|\(–\s*|\( -\s*|<\s*|\\leq\$\s*|≤\s*|,\s*)$/.test(b) &&
+        /^\s*[)\],]/.test(a) && /sin|cos|tan|\\in|∈|interval|function|values of|solutions in/i.test(b + a) ||
+      /^\s*\/\s*\d/.test(a) || // $p$/3 angle, $p$/4
+      /^\s*=\s*(3\.14|22\s*\/\s*7)/.test(a) ||
+      /\\mathit\{p\}\s*=\s*3\.14/.test(field) || // field defines p = 3.14
+      (/[Tt]ake\s*$/.test(b) && /^\s*as\b/.test(a)) ||
+      /angles?\s*$/.test(b) ||
+      // function argument / evaluation point in trig-DE fields: y($p$),
+      // sin($p$x), at x = $p$, x = $p$, y = $p$ + 2
+      /(?:y\(|sin\(|cos\(|tan\()\s*$/.test(b) ||
+      /(?:at x =|x =|\\mathit\{[xt]\}\$?\s*=)\s*$/.test(b) &&
+        /^\s*([,.)]|is\b|\$|$)/.test(a) ||
+      (/y =\s*$/.test(b) && /sin|cos/.test(field)) ||
+      // period/phase positions: repeats every $p$, phase change of $p$,
+      // turns through $p$, integrating 0 to $p$ (angle), arg 0 or $p$
+      /(?:repeats (?:every|after)|period|phase (?:is|change of)|differ by|turns through|0 or)\s*$/.test(b) ||
+      (/\bto\s*$/.test(b) && /angle|integrat/i.test(b + a)) ||
+      (/and\s*$/.test(b) && /^\s*at point/.test(a) && /phase/.test(b)) ||
+      // fill-blank coefficient: ______ $p$ J / A, x $p$ m²
+      /_{3,}\s*$/.test(b) && /^\s*(J|A|Nm|m\$)/.test(a) ||
+      /\bx\s*$/.test(b) && /^\s*(m\$|A\b)/.test(a) ||
+      // n$p$ split: 2n $p$ +, x ≠ 2n $p$,
+      /(?:^|\d)n\s*$/.test(b) && /^\s*([+\-,.)]|$)/.test(a) ||
+      // √-coefficient option: 2√3⁄3 $p$
+      /frac\{\\sqrt/.test(b.slice(-40)) && a.trim() === '' ||
+      // 11 − $p$ / −$p$ / (x − $p$) cos x
+      /[-–+]\s*$/.test(b) && /^\s*([)\],]|$)/.test(a) ||
+      /\$-\$\s*$/.test(b) && /^\s*\)/.test(a) ||
+      /equals\s*$/.test(b) ||
+      // = $p$ r²h / = $p$ab / = $p$ ⇒ / B = $p$ T / L = $p$R
+      /=\s*$/.test(b) &&
+        /^\s*([+\-–)]|$|r\$|x\$|a\$|ab\b|\(|R\b|T\b|\\times|\$\\(?:Rightarrow|therefore))/.test(a) ||
+      // set/parenthesis: {0, $p$}, m($p$ + n), 2($p$ − 1), $p$ + 1 option
+      /(?:m\(|\{0,|\{)\s*$/.test(b) && /^\s*([+\-–)}])/.test(a) ||
+      (b.trim() === '' && /^\s*([+\-–]|\$-\$)\s*1\b/.test(a)) ||
+      (/\(\s*$/.test(b) && /^\s*[+\-–]\s*1\)/.test(a)) ||
+      // formula factor: B$p$r², nI$p$R², J × $p$R², × $p$ × 10
+      /(?:B|I|J \$\\times\$|\\times\$|×)\s*$/.test(b) &&
+        /^\s*(r\$|R\$|\(|\\times)/.test(a) ||
+      (b.trim() === '' && /^\s*(T\b|\\times\$ 10)/.test(a)) ||
+      (/factor\s*$/.test(b) && /^\s*multiplies/.test(a)) ||
+      (/Since\s*$/.test(b) && /^\s*,\s*\$\\mathit\{a\}/.test(a)) ||
+      /x = e\s*$/.test(b) ||
+      (/\(if\s*$/.test(b) && /^\s*=/.test(a)) ||
+      /exact\s*$/.test(b) ||
+      /[Dd]imensions of 2 and\s*$/.test(b) ||
+      /^\s*is irrational/.test(a)
+    if (piBare) out = '\\pi'
+  }
   // nπ / mπ general-solution and interval endpoints: x ≠ np,
   // ωt = np, [2mp, 2(m+1)p], 2mp ± a (PYQ24-0127-E-M-43). Gated on a
   // trig/angle field or π already in the segment, so s = np (parallel
@@ -1198,9 +1276,15 @@ export function parseSegments(rawInput: string): Segment[] {
       // NTA blank placeholders ("$________ m$") are not math — typesetting
       // them yields subscript garbage. Render as plain text instead.
       if (inner.trim() === '∣' || inner.trim() === '|') {
-        // Stripped determinant/magnitude body: show an explicit omitted-
-        // matrix placeholder instead of a misleading answer blank.
-        segments.push({ kind: 'inline', value: String.raw`\left|\,\cdots\,\right|` })
+        // Electrochemical cell notation Cu(s) | Cu²⁺ … | Ag(s): the bar
+        // is a genuine phase boundary, not a stripped determinant.
+        if (/\\ce\{|\(s\)/.test(input.slice(Math.max(0, m.index - 40), re.lastIndex + 40))) {
+          segments.push({ kind: 'inline', value: String.raw`\mid` })
+        } else {
+          // Stripped determinant/magnitude body: show an explicit omitted-
+          // matrix placeholder instead of a misleading answer blank.
+          segments.push({ kind: 'inline', value: String.raw`\left|\,\cdots\,\right|` })
+        }
       } else if (/_{3,}/.test(inner)) {
         segments.push({ kind: 'text', value: inner })
       } else if (inner.replace(/[{}\s]/g, '') === '') {
