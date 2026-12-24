@@ -342,10 +342,10 @@ export function StudyView() {
 
   if (error?.includes('Not authenticated')) {
     return (
-      <div className="mx-auto max-w-lg rounded-2xl border border-dashed border-border p-10 text-center">
-        <GraduationCap className="mx-auto h-10 w-10 text-muted-foreground" />
-        <h2 className="mt-4 text-lg font-semibold">The study planner needs an account</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
+      <div className="nx-hero-panel mx-auto max-w-lg overflow-hidden rounded-[1.75rem] border border-white/10 p-10 text-center shadow-[0_24px_60px_-28px_rgb(0_0_0/0.65)]">
+        <GraduationCap className="mx-auto h-10 w-10 text-indigo-200" />
+        <h2 className="mt-4 text-lg font-semibold text-white">The study planner needs an account</h2>
+        <p className="mt-2 text-sm leading-relaxed text-white/80">
           Sign in free to track every chapter, set a daily target and build your activity calendar.
         </p>
         <Button className="mt-5" onClick={() => navigate('/profile')}>

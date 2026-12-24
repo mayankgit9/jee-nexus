@@ -235,9 +235,9 @@ export function PlannerView({
       </div>
 
       {!loggedIn && (
-        <div className="mt-4 flex flex-wrap items-center gap-3 rounded-[1.3rem] border border-primary/25 bg-primary/[0.06] px-4 py-3 text-sm">
-          <Sparkles className="h-4 w-4 shrink-0 text-primary" />
-          <p className="min-w-0 flex-1 text-muted-foreground">
+        <div className="nx-hero-panel mt-4 flex flex-wrap items-center gap-3 overflow-hidden rounded-[1.3rem] border border-white/10 px-4 py-3 text-sm shadow-[0_24px_60px_-28px_rgb(0_0_0/0.65)]">
+          <Sparkles className="h-4 w-4 shrink-0 text-indigo-200" />
+          <p className="min-w-0 flex-1 leading-relaxed text-white/85">
             Guest mode: attempts on this device power the planner. Sign in to sync attempts, mistakes and progress everywhere.
           </p>
           <Button size="sm" className="rounded-full" onClick={onRequireAuth}>Sign in free</Button>
