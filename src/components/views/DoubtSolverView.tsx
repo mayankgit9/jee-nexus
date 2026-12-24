@@ -22,6 +22,7 @@ import {
   subscribeGeminiKey,
 } from '@/lib/geminiKey'
 import { cn } from '@/lib/utils'
+import { useLanguage } from '@/lib/i18n'
 
 const MAX_DIMENSION = 1600
 
@@ -60,6 +61,7 @@ async function prepareImage(file: File): Promise<PreparedImage> {
 }
 
 export function DoubtSolverView() {
+  const { t } = useLanguage()
   const ctx = useAiContext()
   const [hasKey, setHasKey] = useState<boolean | null>(null)
   const [image, setImage] = useState<PreparedImage | null>(null)
@@ -166,33 +168,32 @@ export function DoubtSolverView() {
   return (
     <div className="mx-auto w-full max-w-4xl">
       <PageHeader
-        hud="AI Doubt Solver"
-        title={<>Photo doubt solver</>}
-        sub="Snap a photo of any Physics, Chemistry or Maths question — Gemini reads it and solves it step by step with your own API key. The photo is never stored."
+        hud={t('doubt.hud')}
+        title={<>{t('doubt.title')}</>}
+        sub={t('doubt.sub')}
       />
 
       {hasKey === false && (
         <div className="mb-5 flex flex-col items-start gap-3 rounded-[1.5rem] border border-amber-400/30 bg-amber-500/[0.07] p-5 sm:flex-row sm:items-center">
           <KeyRound className="h-5 w-5 shrink-0 text-amber-500" />
           <p className="flex-1 text-sm leading-relaxed text-muted-foreground">
-            This uses <strong className="text-foreground">your own Gemini API key</strong> — paste it once in
-            Settings (free from Google AI Studio) and it stays encrypted on this device.
+            {t('doubt.keyNoteA')}<strong className="text-foreground">{t('doubt.keyNoteStrong')}</strong>{t('doubt.keyNoteB')}
           </p>
           <Button onClick={() => navigate('/settings')} className="shrink-0 rounded-full">
-            Add key in Settings
+            {t('doubt.addKey')}
           </Button>
         </div>
       )}
 
       {ctx.inTest && (
         <div className="mb-5 rounded-[1.5rem] border border-destructive/30 bg-destructive/[0.06] p-5 text-sm text-muted-foreground">
-          You are giving a test right now — the doubt solver is off until you submit.
+          {t('doubt.inTest')}
         </div>
       )}
 
       <div className="grid gap-5 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         {/* upload column */}
-        <section className="rounded-[1.75rem] border border-border/70 bg-card/70 p-5 backdrop-blur-xl">
+        <section className="rounded-[1.75rem] border border-border/70 bg-card p-5 text-card-foreground shadow-[var(--shadow-card)]">
           <input
             ref={fileRef}
             type="file"
@@ -207,10 +208,10 @@ export function DoubtSolverView() {
           {image ? (
             <div className="relative overflow-hidden rounded-[1.25rem] border border-border/70">
               { }
-              <img src={image.previewUrl} alt="Uploaded question" className="max-h-[420px] w-full object-contain bg-white" />
+              <img src={image.previewUrl} alt={t('doubt.uploadedAlt')} className="max-h-[420px] w-full object-contain bg-white" />
               <button
                 type="button"
-                aria-label="Remove photo"
+                aria-label={t('doubt.removePhoto')}
                 onClick={() => { setImage(null); setAnswer(''); setStreaming('') }}
                 className="absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full bg-black/60 text-white outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
@@ -236,9 +237,9 @@ export function DoubtSolverView() {
               <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-500 to-cyan-500 text-white shadow-lg shadow-indigo-500/25">
                 <Camera className="h-6 w-6" />
               </span>
-              <span className="font-display text-base font-bold">Upload or take a photo</span>
+              <span className="font-display text-base font-bold">{t('doubt.upload')}</span>
               <span className="max-w-xs text-sm leading-relaxed text-muted-foreground">
-                Printed, handwritten or screenshot — crop tight to one question, straight-on and well lit.
+                {t('doubt.uploadHint')}
               </span>
               <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary">
                 <ImagePlus className="h-3.5 w-3.5" /> JPG · PNG · WebP
@@ -247,14 +248,14 @@ export function DoubtSolverView() {
           )}
 
           <label className="mt-4 block text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground" htmlFor="doubt-prompt">
-            Anything specific? (optional)
+            {t('doubt.specific')}
           </label>
           <textarea
             id="doubt-prompt"
             value={prompt}
             onChange={(e) => setPrompt(e.target.value.slice(0, 1000))}
             rows={2}
-            placeholder='e.g. "Solve Q.14 only" or "Check my working — where did I go wrong?"'
+            placeholder={t('doubt.specificPlaceholder')}
             className="mt-1.5 w-full resize-none rounded-xl border border-border bg-background/60 px-3.5 py-2.5 text-sm outline-none placeholder:text-muted-foreground/70 focus-visible:ring-2 focus-visible:ring-ring"
           />
 
@@ -268,7 +269,7 @@ export function DoubtSolverView() {
                 mode === 'solve' ? 'border-primary bg-primary/10 text-primary' : 'border-border text-muted-foreground hover:border-primary/40'
               )}
             >
-              <ListChecks className="h-4 w-4" /> Full solution
+              <ListChecks className="h-4 w-4" /> {t('doubt.fullSolution')}
             </button>
             <button
               type="button"
@@ -279,7 +280,7 @@ export function DoubtSolverView() {
                 mode === 'hint' ? 'border-primary bg-primary/10 text-primary' : 'border-border text-muted-foreground hover:border-primary/40'
               )}
             >
-              <Lightbulb className="h-4 w-4" /> Hint only
+              <Lightbulb className="h-4 w-4" /> {t('doubt.hintOnly')}
             </button>
           </div>
 
@@ -289,7 +290,7 @@ export function DoubtSolverView() {
               onClick={() => abortRef.current?.abort()}
               className="mt-4 h-11 w-full rounded-full"
             >
-              <Square className="mr-2 h-4 w-4" /> Stop
+              <Square className="mr-2 h-4 w-4" /> {t('doubt.stop')}
             </Button>
           ) : (
             <Button
@@ -298,7 +299,7 @@ export function DoubtSolverView() {
               className="mt-4 h-11 w-full rounded-full bg-gradient-to-r from-indigo-500 to-cyan-500 font-semibold text-white shadow-lg shadow-indigo-500/25 disabled:opacity-50"
             >
               <Sparkles className="mr-2 h-4 w-4" />
-              {answer ? 'Solve again' : mode === 'hint' ? 'Get a hint' : 'Solve step by step'}
+              {answer ? t('doubt.solveAgain') : mode === 'hint' ? t('doubt.getHint') : t('doubt.solve')}
             </Button>
           )}
           {image && !busy && (
@@ -307,7 +308,7 @@ export function DoubtSolverView() {
               onClick={() => fileRef.current?.click()}
               className="mt-2.5 flex w-full items-center justify-center gap-1.5 text-xs font-semibold text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
             >
-              <RotateCcw className="h-3.5 w-3.5" /> Use a different photo
+              <RotateCcw className="h-3.5 w-3.5" /> {t('doubt.differentPhoto')}
             </button>
           )}
         </section>
@@ -315,7 +316,7 @@ export function DoubtSolverView() {
         {/* answer column */}
         <section
           aria-live="polite"
-          className="min-h-[320px] rounded-[1.75rem] border border-border/70 bg-card/70 p-5 backdrop-blur-xl sm:p-6"
+          className="min-h-[320px] rounded-[1.75rem] border border-border/70 bg-card p-5 text-card-foreground shadow-[var(--shadow-card)] sm:p-6"
         >
           {error && (
             <div className="mb-4 rounded-xl border border-destructive/30 bg-destructive/[0.06] px-4 py-3 text-sm text-destructive">
@@ -324,7 +325,7 @@ export function DoubtSolverView() {
           )}
           {busy && !shown && (
             <div className="flex items-center gap-2.5 text-sm text-muted-foreground">
-              <Loader2 className="h-4 w-4 animate-spin" /> Reading your photo and solving…
+              <Loader2 className="h-4 w-4 animate-spin" /> {t('doubt.reading')}
             </div>
           )}
           {shown ? (
@@ -334,8 +335,7 @@ export function DoubtSolverView() {
               <div className="flex h-full min-h-[260px] flex-col items-center justify-center gap-2 text-center">
                 <Sparkles className="h-6 w-6 text-muted-foreground/60" />
                 <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">
-                  Your step-by-step solution will appear here — starting with the question exactly as
-                  Gemini read it, so you can spot any misread before trusting the answer.
+{t('doubt.answerPlaceholder')}
                 </p>
               </div>
             )

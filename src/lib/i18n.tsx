@@ -227,6 +227,29 @@ const en = {
   'mock.continue': 'Continue',
   'mock.inProgress': 'in progress',
   'mock.pausedClock': 'paused — clock frozen',
+  'doubt.hud': 'AI Doubt Solver',
+  'doubt.title': 'Photo doubt solver',
+  'doubt.sub': 'Snap a photo of any Physics, Chemistry or Maths question — Gemini reads it and solves it step by step with your own API key. The photo is never stored.',
+  'doubt.keyNoteA': 'This uses ',
+  'doubt.keyNoteStrong': 'your own Gemini API key',
+  'doubt.keyNoteB': ' — paste it once in Settings (free from Google AI Studio) and it stays encrypted on this device.',
+  'doubt.addKey': 'Add key in Settings',
+  'doubt.inTest': 'You are giving a test right now — the doubt solver is off until you submit.',
+  'doubt.upload': 'Upload or take a photo',
+  'doubt.uploadHint': 'Printed, handwritten or screenshot — crop tight to one question, straight-on and well lit.',
+  'doubt.specific': 'Anything specific? (optional)',
+  'doubt.specificPlaceholder': 'e.g. "Solve Q.14 only" or "Check my working — where did I go wrong?"',
+  'doubt.fullSolution': 'Full solution',
+  'doubt.hintOnly': 'Hint only',
+  'doubt.stop': 'Stop',
+  'doubt.solveAgain': 'Solve again',
+  'doubt.getHint': 'Get a hint',
+  'doubt.solve': 'Solve step by step',
+  'doubt.differentPhoto': 'Use a different photo',
+  'doubt.reading': 'Reading your photo and solving…',
+  'doubt.answerPlaceholder': 'Your step-by-step solution will appear here — starting with the question exactly as Gemini read it, so you can spot any misread before trusting the answer.',
+  'doubt.removePhoto': 'Remove photo',
+  'doubt.uploadedAlt': 'Uploaded question',
 } as const
 
 export type I18nKey = keyof typeof en
@@ -429,6 +452,29 @@ const hi: Record<I18nKey, string> = {
   'mock.continue': 'आगे बढ़ें',
   'mock.inProgress': 'चल रहा है',
   'mock.pausedClock': 'रुका हुआ — घड़ी थमी है',
+  'doubt.hud': 'AI डाउट सॉल्वर',
+  'doubt.title': 'फ़ोटो डाउट सॉल्वर',
+  'doubt.sub': 'भौतिकी, रसायन विज्ञान या गणित के किसी भी प्रश्न की फ़ोटो लें — Gemini उसे पढ़कर आपकी अपनी API key से चरण-दर-चरण हल करेगा। फ़ोटो कभी सहेजी नहीं जाती।',
+  'doubt.keyNoteA': 'यह ',
+  'doubt.keyNoteStrong': 'आपकी अपनी Gemini API key',
+  'doubt.keyNoteB': ' का उपयोग करता है — इसे एक बार Settings में डालें (Google AI Studio से मुफ़्त) और यह इस डिवाइस पर एन्क्रिप्टेड रहेगी।',
+  'doubt.addKey': 'Settings में key जोड़ें',
+  'doubt.inTest': 'आप अभी टेस्ट दे रहे हैं — सबमिट करने तक डाउट सॉल्वर बंद रहेगा।',
+  'doubt.upload': 'फ़ोटो अपलोड करें या लें',
+  'doubt.uploadHint': 'छपा हुआ, हस्तलिखित या स्क्रीनशॉट — एक प्रश्न तक सीमित रखें, सीधे कोण से और अच्छी रोशनी में लें।',
+  'doubt.specific': 'कुछ खास? (वैकल्पिक)',
+  'doubt.specificPlaceholder': 'जैसे "केवल प्रश्न 14 हल करें" या "मेरा हल जाँचें — मैं कहाँ गलत हुआ?"',
+  'doubt.fullSolution': 'पूरा हल',
+  'doubt.hintOnly': 'केवल संकेत',
+  'doubt.stop': 'रोकें',
+  'doubt.solveAgain': 'फिर से हल करें',
+  'doubt.getHint': 'संकेत लें',
+  'doubt.solve': 'चरण-दर-चरण हल करें',
+  'doubt.differentPhoto': 'दूसरी फ़ोटो उपयोग करें',
+  'doubt.reading': 'आपकी फ़ोटो पढ़कर हल कर रहे हैं…',
+  'doubt.answerPlaceholder': 'आपका चरण-दर-चरण हल यहाँ दिखेगा — शुरुआत में प्रश्न ठीक वैसा जैसा Gemini ने पढ़ा, ताकि उत्तर पर भरोसा करने से पहले कोई गलत पढ़ाई पकड़ सकें।',
+  'doubt.removePhoto': 'फ़ोटो हटाएँ',
+  'doubt.uploadedAlt': 'अपलोड किया गया प्रश्न',
 }
 
 const DICTS: Record<Lang, Record<I18nKey, string>> = { en, hi }
@@ -511,7 +557,7 @@ export function LanguageToggle({ className }: { className?: string }) {
       aria-label={t('nav.language')}
       title={t('nav.questionsStayEnglish')}
       className={cn(
-        'flex h-10 shrink-0 items-center gap-0.5 rounded-full border border-border/70 bg-card/60 p-1 text-[12px] font-semibold backdrop-blur transition-all duration-200 hover:border-primary/40',
+        'flex h-10 shrink-0 items-center gap-0.5 rounded-full border border-border/70 bg-card/60 p-0.5 text-[11px] min-[420px]:p-1 min-[420px]:text-[12px] font-semibold backdrop-blur transition-all duration-200 hover:border-primary/40',
         className
       )}
     >
@@ -523,7 +569,7 @@ export function LanguageToggle({ className }: { className?: string }) {
           aria-pressed={lang === o.value}
           lang={o.value === 'hi' ? 'hi' : 'en'}
           className={cn(
-            'flex h-8 min-w-9 items-center justify-center rounded-full px-2 outline-none transition-all duration-200 focus-visible:ring-2 focus-visible:ring-ring active:scale-95 motion-reduce:transition-none',
+            'flex h-8 min-w-7 items-center justify-center rounded-full px-1.5 outline-none min-[420px]:min-w-9 min-[420px]:px-2 transition-all duration-200 focus-visible:ring-2 focus-visible:ring-ring active:scale-95 motion-reduce:transition-none',
             lang === o.value
               ? 'bg-gradient-to-r from-primary to-chart-2 text-white shadow-[0_8px_20px_-8px_var(--primary)]'
               : 'text-muted-foreground hover:text-foreground'

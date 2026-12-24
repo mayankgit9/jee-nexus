@@ -658,10 +658,13 @@ h3{ letter-spacing:-0.018em; }
 /* ambient canvas: fine grain grid + aurora, quieter & richer */
 body::before{
   background:
-    radial-gradient(52rem 34rem at 8% -8%, color-mix(in oklab,var(--primary) 11%,transparent), transparent 62%),
-    radial-gradient(44rem 30rem at 96% 4%, color-mix(in oklab,var(--subj-physics) 8%,transparent), transparent 62%),
-    radial-gradient(50rem 36rem at 55% 116%, color-mix(in oklab,var(--subj-mathematics) 6%,transparent), transparent 64%);
+    radial-gradient(52rem 34rem at 8% -8%, color-mix(in oklab,var(--primary) 5%,transparent), transparent 62%),
+    radial-gradient(44rem 30rem at 96% 4%, color-mix(in oklab,var(--subj-physics) 3.5%,transparent), transparent 62%),
+    radial-gradient(50rem 36rem at 55% 116%, color-mix(in oklab,var(--subj-mathematics) 3%,transparent), transparent 64%);
 }
+body{ background:var(--background); color:var(--foreground); }
+input[type="date"]{ max-width:100%; min-width:0; box-sizing:border-box; }
+input[type="date"]::-webkit-date-and-time-value{ text-align:left; }
 .dark body::before{
   background:
     radial-gradient(52rem 34rem at 8% -8%, color-mix(in oklab,var(--primary) 15%,transparent), transparent 62%),

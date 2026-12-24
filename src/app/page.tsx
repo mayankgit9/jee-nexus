@@ -501,19 +501,19 @@ function AppShell() {
       <div className="flex min-h-screen min-w-0 flex-1 flex-col">
         {/* top header */}
         <header className="sticky top-3 z-40 mx-3 mt-3 overflow-hidden rounded-[1.25rem] border border-border/70 bg-background/65 shadow-[0_18px_50px_-24px_rgb(0_0_0/0.5)] ring-1 ring-inset ring-foreground/[0.04] backdrop-blur-2xl supports-[backdrop-filter]:bg-background/55 sm:mx-4 lg:mx-6">
-          <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 px-3 sm:px-4 lg:px-5">
+          <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-1 px-2 min-[420px]:gap-2 sm:px-4 lg:px-5">
             {/* mobile brand + hamburger */}
-            <div className="flex items-center gap-2 lg:hidden">
+            <div className="flex shrink-0 items-center gap-1 min-[420px]:gap-2 lg:hidden">
               <button
                 type="button"
                 onClick={() => setMobileNav(!mobileNav)}
-                className="flex h-10 w-10 items-center justify-center rounded-xl text-muted-foreground ring-1 ring-inset ring-transparent transition-all duration-200 hover:bg-foreground/[0.05] hover:text-foreground hover:ring-border/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-95 motion-reduce:transition-none"
+                className="flex h-10 w-9 shrink-0 items-center justify-center rounded-xl text-muted-foreground min-[420px]:w-10 ring-1 ring-inset ring-transparent transition-all duration-200 hover:bg-foreground/[0.05] hover:text-foreground hover:ring-border/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-95 motion-reduce:transition-none"
                 aria-label="Toggle menu"
               >
                 {mobileNav ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
               </button>
               <button type="button" onClick={() => navigate('/home')} className="group flex items-center gap-2.5 rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-ring" aria-label="JEE NEXUS home">
-                <span className="flex h-9 w-9 items-center justify-center rounded-[0.8rem] bg-gradient-to-br from-primary/20 via-primary/[0.07] to-chart-2/15 ring-1 ring-inset ring-primary/25 transition-all duration-300 group-hover:ring-primary/45">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[0.8rem] min-[420px]:h-9 min-[420px]:w-9 bg-gradient-to-br from-primary/20 via-primary/[0.07] to-chart-2/15 ring-1 ring-inset ring-primary/25 transition-all duration-300 group-hover:ring-primary/45">
                 <svg width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true">
                   <rect x="1.5" y="1.5" width="29" height="29" rx="8" stroke="var(--primary)" strokeWidth="2" />
                   <path d="M10 21V11h5.2a3.4 3.4 0 0 1 0 6.8H13" stroke="var(--primary)" strokeWidth="2.4" strokeLinecap="round" />
@@ -522,7 +522,7 @@ function AppShell() {
                   <circle cx="22.5" cy="21" r="1.6" fill="var(--subj-physics)" />
                 </svg>
                 </span>
-                <span className="font-display text-sm font-bold tracking-[0.16em]">JEE <span className="bg-gradient-to-r from-primary to-chart-2 bg-clip-text text-transparent">NEXUS</span></span>
+                <span className="hidden font-display text-sm font-bold tracking-[0.16em] min-[520px]:inline">JEE <span className="bg-gradient-to-r from-primary to-chart-2 bg-clip-text text-transparent">NEXUS</span></span>
               </button>
             </div>
 
@@ -534,14 +534,14 @@ function AppShell() {
               </span>
             </div>
 
-            <div className="flex items-center gap-1.5">
+            <div className="flex min-w-0 shrink items-center gap-1 min-[420px]:gap-1.5">
               {/* 8.0: XP meter — the level grind is always visible */}
               {user && <XPMeter info={info} className="mr-1 hidden sm:block" />}
               {/* command-palette chip — doubles as the Ctrl-K hint */}
               <button
                 type="button"
                 onClick={() => setPaletteOpen(true)}
-                className="group flex h-10 items-center gap-2.5 rounded-full border border-border/70 bg-card/60 py-0 pl-3.5 pr-2 text-[13px] text-muted-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.06)] backdrop-blur transition-all duration-200 hover:-translate-y-px hover:border-primary/40 hover:bg-card hover:text-foreground hover:shadow-[0_12px_32px_-16px_var(--primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:translate-y-0 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                className="group flex h-10 w-9 shrink-0 items-center justify-center gap-2.5 rounded-full border border-border/70 bg-card/60 py-0 px-0 min-[420px]:w-auto min-[420px]:pl-3.5 min-[420px]:pr-2 text-[13px] text-muted-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.06)] backdrop-blur transition-all duration-200 hover:-translate-y-px hover:border-primary/40 hover:bg-card hover:text-foreground hover:shadow-[0_12px_32px_-16px_var(--primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:translate-y-0 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                 aria-label="Open command palette (Ctrl+K)"
               >
                 <Search className="h-4 w-4 shrink-0 text-primary/80 transition-transform duration-200 motion-safe:group-hover:scale-110" />
@@ -550,7 +550,7 @@ function AppShell() {
               </button>
               <LanguageToggle />
               <Button variant="ghost" size="icon" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-                aria-label="Toggle theme" className="h-10 w-10 rounded-full text-muted-foreground ring-1 ring-inset ring-transparent transition-all duration-200 hover:bg-foreground/[0.05] hover:text-foreground hover:ring-border/70 active:scale-95 motion-reduce:transition-none">
+                aria-label="Toggle theme" className="hidden h-10 w-9 shrink-0 rounded-full min-[420px]:flex min-[420px]:w-10 text-muted-foreground ring-1 ring-inset ring-transparent transition-all duration-200 hover:bg-foreground/[0.05] hover:text-foreground hover:ring-border/70 active:scale-95 motion-reduce:transition-none">
                 <motion.span
                   key={theme}
                   initial={{ rotate: -60, opacity: 0, scale: 0.7 }}
@@ -603,8 +603,8 @@ function AppShell() {
                     </DropdownMenuContent>
                   </DropdownMenu>
                 ) : (
-                  <Button size="sm" onClick={() => navigate('/login')} className="h-10 gap-1.5 rounded-full bg-gradient-to-r from-primary to-chart-2 px-4 font-semibold text-white shadow-[0_12px_32px_-12px_var(--primary)] transition-all duration-200 hover:-translate-y-px hover:shadow-[0_16px_38px_-12px_var(--primary)] active:translate-y-0 active:scale-[0.98] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
-                    <LogIn className="h-4 w-4" /> {t('nav.signIn')}
+                  <Button size="sm" onClick={() => navigate('/login')} className="h-10 shrink-0 gap-1.5 whitespace-nowrap rounded-full bg-gradient-to-r from-primary to-chart-2 px-3 text-[13px] font-semibold min-[420px]:px-4 min-[420px]:text-sm text-white shadow-[0_12px_32px_-12px_var(--primary)] transition-all duration-200 hover:-translate-y-px hover:shadow-[0_16px_38px_-12px_var(--primary)] active:translate-y-0 active:scale-[0.98] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+                    <LogIn className="hidden h-4 w-4 min-[420px]:block" /> {t('nav.signIn')}
                   </Button>
                 )
               )}
@@ -677,7 +677,7 @@ function AppShell() {
         </header>
 
         {/* main */}
-        <main className="relative flex-1 px-3 pb-32 pt-5 sm:px-4 sm:pt-7 md:px-6 md:pb-10 lg:px-6">
+        <main className="relative flex-1 px-3 pb-48 pt-5 sm:px-4 sm:pt-7 md:px-6 lg:px-6 lg:pb-10">
           <div className="mx-auto max-w-6xl">
             <AnimatePresence mode="wait">
               <motion.div

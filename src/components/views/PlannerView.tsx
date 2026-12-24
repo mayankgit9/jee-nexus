@@ -208,7 +208,7 @@ export function PlannerView({
     <div className="mx-auto max-w-5xl">
       <PageHeader
         hud="Revision Planner"
-        title={<>Study what <span className="bg-gradient-to-r from-primary to-chart-2 bg-clip-text text-transparent">actually moves</span> your rank</>}
+        title={<>Study what <span className="bg-gradient-to-r from-primary to-violet-700 bg-clip-text text-transparent dark:to-chart-2">actually moves</span> your rank</>}
         sub="Weak chapters from your own attempts, PYQ weightage, formula flashcards and a countdown plan — one calm surface, no guesswork."
       />
 
@@ -245,7 +245,7 @@ export function PlannerView({
       )}
 
       {/* tab bar */}
-      <div className="mt-6 flex gap-1.5 overflow-x-auto rounded-full border border-border/70 bg-card/60 p-1.5 backdrop-blur [scrollbar-width:none]" role="tablist" aria-label="Planner tools">
+      <div className="mt-6 flex gap-1.5 overflow-x-auto rounded-full border border-border/70 bg-card p-1.5 shadow-[var(--shadow-card)] [scrollbar-width:none]" role="tablist" aria-label="Planner tools">
         {TABS.map((t) => (
           <button
             key={t.key}
@@ -813,10 +813,10 @@ function FlashcardDeck({
           aria-label={flipped ? 'Hide formula' : `Reveal formula for ${card.title}`}
           animate={{ rotateY: flipped ? 180 : 0 }}
           transition={{ duration: 0.55, ease: [0.2, 0.8, 0.2, 1] }}
-          className="relative block min-h-[19rem] w-full rounded-[1.6rem] text-left [transform-style:preserve-3d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="relative block min-h-[22rem] w-full rounded-[1.6rem] text-left [transform-style:preserve-3d] sm:min-h-[19rem] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           {/* front */}
-          <span className="surface absolute inset-0 flex flex-col rounded-[1.6rem] p-6 [backface-visibility:hidden] sm:p-8">
+          <span aria-hidden={flipped} className={cn('absolute inset-0 flex flex-col overflow-hidden rounded-[1.6rem] border border-border bg-card p-5 text-card-foreground shadow-[var(--shadow-card)] [backface-visibility:hidden] [-webkit-backface-visibility:hidden] [transform:translateZ(1px)] [transition:visibility_0s_linear_0.28s] sm:p-8', flipped && 'invisible')}>
             <span className="flex flex-wrap items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
               <SubjectDot subject={card.subject} />
               {SUBJECT_META[card.subject]?.name ?? card.subject}
@@ -824,7 +824,7 @@ function FlashcardDeck({
               {card.favorite && <Badge variant="outline" className="border-amber-400/40 bg-amber-500/10 text-amber-700 dark:text-amber-300">Favourite</Badge>}
               {card.learned && <Badge variant="outline" className="border-emerald-400/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300">Learned</Badge>}
             </span>
-            <span className="mt-6 block font-display text-2xl font-bold leading-tight sm:text-3xl">{card.title}</span>
+            <span className="mt-6 block break-words font-display text-[1.35rem] font-bold leading-tight sm:text-3xl">{card.title}</span>
             {card.topic && <span className="mt-2 block text-sm text-muted-foreground">{card.topic}</span>}
             <span className="mt-auto flex items-center gap-2 pt-8 text-sm font-medium text-primary">
               <RotateCcw className="h-4 w-4" /> Recall it in your head, then tap to flip
@@ -832,9 +832,9 @@ function FlashcardDeck({
             </span>
           </span>
           {/* back */}
-          <span className="surface absolute inset-0 flex flex-col overflow-y-auto rounded-[1.6rem] p-6 [backface-visibility:hidden] [transform:rotateY(180deg)] sm:p-8">
+          <span aria-hidden={!flipped} className={cn('absolute inset-0 flex flex-col overflow-y-auto rounded-[1.6rem] border border-border bg-card p-5 text-card-foreground shadow-[var(--shadow-card)] [backface-visibility:hidden] [-webkit-backface-visibility:hidden] [transform:rotateY(180deg)_translateZ(1px)] [transition:visibility_0s_linear_0.28s] sm:p-8', !flipped && 'invisible')}>
             <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">{card.title}</span>
-            <span className="mt-4 block overflow-x-auto rounded-2xl border border-primary/20 bg-primary/[0.05] px-4 py-5 text-center text-lg">
+            <span className="mt-4 block max-w-full overflow-x-auto rounded-2xl border border-primary/20 bg-primary/[0.05] px-3 py-5 text-center text-base sm:px-4 sm:text-lg">
               <MathText text={card.formula} />
             </span>
             {card.explanation && <span className="mt-4 block text-sm leading-relaxed text-muted-foreground"><MathText text={card.explanation} /></span>}
@@ -960,10 +960,10 @@ function CountdownTab({
             )}
           </div>
 
-          <div className="ml-auto w-full max-w-sm">
+          <div className="w-full min-w-0 max-w-sm lg:ml-auto">
             {editing || !settings ? (
               <form
-                className="space-y-3 rounded-[1.3rem] border border-border/70 bg-background/50 p-4 backdrop-blur"
+                className="min-w-0 space-y-3 overflow-hidden rounded-[1.3rem] border border-border/70 bg-background/50 p-4 backdrop-blur"
                 onSubmit={(e) => { e.preventDefault(); save() }}
               >
                 <label className="block text-xs font-semibold" htmlFor="planner-exam-date">Exam date</label>
@@ -973,9 +973,13 @@ function CountdownTab({
                   value={date}
                   min={todayKey}
                   onChange={(e) => setDate(e.target.value)}
-                  className="min-h-11 rounded-xl"
+                  className="min-h-11 w-full min-w-0 max-w-full rounded-xl px-3 text-left [color-scheme:light] dark:[color-scheme:dark]"
                   required
+                  aria-describedby="planner-exam-date-hint"
                 />
+                <p id="planner-exam-date-hint" className="text-[11px] text-muted-foreground">
+                  {date ? formatDateKey(date) : 'Tap the field to pick your JEE Main date'}
+                </p>
                 <label className="block text-xs font-semibold" htmlFor="planner-hours">
                   Study hours per day: <span className="font-display text-sm">{hours}h</span>
                 </label>

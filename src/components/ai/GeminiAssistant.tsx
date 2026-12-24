@@ -247,7 +247,7 @@ export function GeminiAssistant() {
   ]
 
   return (
-    <div className="fixed bottom-[5.5rem] right-4 z-50 flex flex-col items-end gap-3 lg:bottom-6 lg:right-6">
+    <div className="fixed bottom-[6.5rem] right-3 z-50 flex flex-col items-end gap-3 sm:right-4 lg:bottom-6 lg:right-6">
       {open && (
         <section
           aria-label="Gemini AI assistant"
@@ -457,7 +457,7 @@ export function GeminiAssistant() {
         onClick={() => setOpen((o) => !o)}
         aria-label={open ? 'Close Gemini AI assistant' : 'Open Gemini AI assistant'}
         aria-expanded={open}
-        className="group relative flex size-14 items-center justify-center rounded-full bg-[image:var(--nx-grad)] text-white shadow-[0_18px_40px_-14px] shadow-primary/80 ring-1 ring-inset ring-white/25 transition-transform duration-200 motion-safe:hover:scale-105 motion-safe:active:scale-95 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/40"
+        className="group relative flex size-12 items-center justify-center rounded-full lg:size-14 bg-[image:var(--nx-grad)] text-white shadow-[0_18px_40px_-14px] shadow-primary/80 ring-1 ring-inset ring-white/25 transition-transform duration-200 motion-safe:hover:scale-105 motion-safe:active:scale-95 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/40"
       >
         {open ? <X className="h-5.5 w-5.5" /> : <Sparkles className="h-5.5 w-5.5 transition-transform duration-300 motion-safe:group-hover:rotate-12" />}
         {!open && hasKey && <span aria-hidden className="absolute right-0.5 top-0.5 size-3 rounded-full border-2 border-background bg-amber-400 shadow-[0_0_10px_2px] shadow-amber-400/60" />}

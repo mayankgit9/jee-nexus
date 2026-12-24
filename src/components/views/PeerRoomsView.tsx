@@ -741,7 +741,7 @@ export function PeerRoomsView({ user, initialCode }: { user: SessionUser | null;
       {!room ? (
         <div className="grid gap-5 lg:grid-cols-2">
           {/* create */}
-          <section className="rounded-[1.75rem] border border-border/70 bg-card/70 p-5 backdrop-blur-xl sm:p-6">
+          <section className="rounded-[1.75rem] border border-border/70 bg-card p-5 text-card-foreground shadow-[var(--shadow-card)] sm:p-6">
             <h2 className="flex items-center gap-2 font-display text-lg font-bold">
               <Users className="h-5 w-5 text-primary" /> Create a room
             </h2>
@@ -812,7 +812,7 @@ export function PeerRoomsView({ user, initialCode }: { user: SessionUser | null;
           </section>
 
           {/* join */}
-          <section className="rounded-[1.75rem] border border-border/70 bg-card/70 p-5 backdrop-blur-xl sm:p-6">
+          <section className="rounded-[1.75rem] border border-border/70 bg-card p-5 text-card-foreground shadow-[var(--shadow-card)] sm:p-6">
             <h2 className="flex items-center gap-2 font-display text-lg font-bold">
               <Trophy className="h-5 w-5 text-amber-500" /> Join with a code
             </h2>
@@ -852,7 +852,7 @@ export function PeerRoomsView({ user, initialCode }: { user: SessionUser | null;
         </div>
       ) : (
         <div className="grid gap-5 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
-          <section className="rounded-[1.75rem] border border-border/70 bg-card/70 p-5 backdrop-blur-xl sm:p-6">
+          <section className="rounded-[1.75rem] border border-border/70 bg-card p-5 text-card-foreground shadow-[var(--shadow-card)] sm:p-6">
             <p className="text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">
               {room.status === 'lobby' ? 'Lobby' : room.status === 'live' ? 'Test live' : 'Finished'} · {room.durationMinutes} minutes
               {room.questionCount ? ` · ${room.questionCount} questions` : ''}
@@ -938,7 +938,7 @@ export function PeerRoomsView({ user, initialCode }: { user: SessionUser | null;
             </button>
           </section>
 
-          <section className="rounded-[1.75rem] border border-border/70 bg-card/70 p-5 backdrop-blur-xl sm:p-6">
+          <section className="rounded-[1.75rem] border border-border/70 bg-card p-5 text-card-foreground shadow-[var(--shadow-card)] sm:p-6">
             <h2 className="mb-3 flex items-center gap-2 font-display text-base font-bold">
               <Trophy className="h-5 w-5 text-amber-500" /> {room.status === 'lobby' ? 'Players' : 'Leaderboard'}
               <span className="ml-auto text-xs font-medium text-muted-foreground">{room.participantCount}/{room.maxParticipants}</span>
@@ -953,7 +953,7 @@ export function PeerRoomsView({ user, initialCode }: { user: SessionUser | null;
 
           {/* per-question review after submit */}
           {result && questions && (
-            <section className="rounded-[1.75rem] border border-border/70 bg-card/70 p-5 backdrop-blur-xl sm:p-6 lg:col-span-2">
+            <section className="rounded-[1.75rem] border border-border/70 bg-card p-5 text-card-foreground shadow-[var(--shadow-card)] sm:p-6 lg:col-span-2">
               <h2 className="font-display text-base font-bold">Your answers</h2>
               <div className="mt-3 space-y-2">
                 {result.questions.map((g, i) => {

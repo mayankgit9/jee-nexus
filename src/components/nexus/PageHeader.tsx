@@ -27,7 +27,7 @@ export function PageHeader({
     >
       <div
         aria-hidden
-        className="pointer-events-none absolute -left-10 -top-12 h-40 w-72 rounded-full bg-primary/10 blur-3xl dark:bg-primary/15"
+        className="pointer-events-none absolute -left-10 -top-12 h-32 w-56 rounded-full bg-primary/[0.06] blur-3xl dark:bg-primary/15"
       />
       <div className="relative min-w-0">
         {hud && (
@@ -36,10 +36,10 @@ export function PageHeader({
             {hud}
           </div>
         )}
-        <h1 className="font-display text-[1.85rem] font-bold leading-[1.05] tracking-tight text-balance sm:text-4xl md:text-[2.6rem]">
+        <h1 className="font-display text-[1.85rem] font-bold leading-[1.05] tracking-tight text-balance text-foreground sm:text-4xl md:text-[2.6rem]">
           {title}
         </h1>
-        {sub && <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-muted-foreground md:text-[15px]">{sub}</p>}
+        {sub && <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-foreground/75 md:text-[15px]">{sub}</p>}
         <div aria-hidden className="mt-4 h-1 w-14 rounded-full bg-[image:var(--nx-grad)]" />
       </div>
       {actions && <div className="relative flex flex-wrap items-center gap-2.5">{actions}</div>}
