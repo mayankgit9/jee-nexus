@@ -21,7 +21,7 @@ import {
 
 type TestState = { status: 'idle' | 'testing' | 'ok' | 'error'; message?: string }
 const CUSTOM = '__custom__'
-const inputCls = 'h-12 rounded-2xl border-border/80 bg-background/65 px-4 text-[13px] backdrop-blur placeholder:text-muted-foreground/70'
+const inputCls = 'h-12 w-full min-w-0 max-w-full rounded-2xl border-border/80 bg-background/65 px-4 text-[13px] backdrop-blur placeholder:text-muted-foreground/70'
 const labelCls = 'text-[11px] font-semibold uppercase tracking-[0.13em] text-muted-foreground'
 
 export function GeminiSettings() {
@@ -47,7 +47,7 @@ export function GeminiSettings() {
     void ensureAiKeysMigrated().then(refresh)
     const unsub = subscribeAiKeys(refresh)
     if (window.location.hash.startsWith('#/settings')) {
-      const timer = setTimeout(() => rootRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 350)
+      const timer = setTimeout(() => rootRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 350)
       return () => { unsub(); clearTimeout(timer) }
     }
     return unsub
@@ -145,25 +145,25 @@ export function GeminiSettings() {
 
   return (
     <div ref={rootRef} id="gemini-settings"
-      className="relative overflow-hidden rounded-[1.75rem] border border-border/70 bg-gradient-to-br from-primary/[0.08] via-card/85 to-subj-physics/[0.06] p-5 text-sm shadow-[var(--shadow-card)] backdrop-blur-xl sm:p-6">
-      <div className="flex flex-wrap items-center gap-2.5">
+      className="relative w-full min-w-0 max-w-full scroll-mt-24 overflow-hidden rounded-[1.75rem] border border-border/70 bg-gradient-to-br from-primary/[0.08] via-card/85 to-subj-physics/[0.06] p-4 text-sm shadow-[var(--shadow-card)] backdrop-blur-xl min-[420px]:p-5 sm:p-6">
+      <div className="flex min-w-0 flex-wrap items-center gap-2.5">
         <span aria-hidden className="flex size-10 items-center justify-center rounded-2xl bg-[image:var(--nx-grad)] text-white"><Sparkles className="h-4.5 w-4.5" /></span>
-        <span className="font-display text-base font-semibold tracking-tight">{t('ai.title')}</span>
+        <span className="min-w-0 flex-1 break-words font-display text-base font-semibold tracking-tight">{t('ai.title')}</span>
         {keys && keys.length > 0 && (
           <span className="ml-auto inline-flex items-center gap-1.5 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-3 py-1 text-[11px] font-semibold text-emerald-700 dark:text-emerald-200">
             <CheckCircle2 className="h-3 w-3" /> {keys.length} key{keys.length > 1 ? 's' : ''}
           </span>
         )}
       </div>
-      <p className="mt-3 text-xs leading-[1.75] text-muted-foreground">{t('ai.sub')} {t('ai.visionNote')}</p>
+      <p className="mt-3 break-words text-xs leading-[1.75] text-muted-foreground [overflow-wrap:anywhere]">{t('ai.sub')} {t('ai.visionNote')}</p>
 
       {keys === null ? (
         <p className="mt-3 flex items-center gap-2 text-xs text-muted-foreground"><Loader2 className="h-3.5 w-3.5 animate-spin" /> Loading…</p>
       ) : (
-        <div className="mt-5 space-y-3">
+        <div className="mt-5 min-w-0 space-y-3">
           {keys.length === 0 && !editingId && <p className="text-xs text-muted-foreground">{t('ai.noKeys')}</p>}
           {keys.map((info) => (
-            <div key={info.id} className={cn('rounded-2xl border p-3.5 backdrop-blur', info.active ? 'border-primary/50 bg-primary/[0.07]' : 'border-border/70 bg-background/55')}>
+            <div key={info.id} className={cn('min-w-0 max-w-full rounded-2xl border p-3.5 backdrop-blur', info.active ? 'border-primary/50 bg-primary/[0.07]' : 'border-border/70 bg-background/55')}>
               <div className="flex flex-wrap items-center gap-2">
                 <KeyRound className="h-4 w-4 shrink-0 text-primary" />
                 <span className="min-w-0 flex-1">
@@ -177,7 +177,7 @@ export function GeminiSettings() {
                   ? <span className="rounded-full bg-primary px-2.5 py-1 text-[11px] font-bold text-white">{t('ai.active')}</span>
                   : <Button size="sm" variant="outline" className="h-9 rounded-full" onClick={() => { setActiveAiKey(info.id); refresh() }}>{t('ai.useThis')}</Button>}
               </div>
-              <div className="mt-2.5 flex flex-wrap gap-2 [&>button]:h-9 [&>button]:rounded-full">
+              <div className="mt-2.5 flex min-w-0 flex-wrap gap-2 [&>button]:h-auto [&>button]:min-h-9 [&>button]:max-w-full [&>button]:whitespace-normal [&>button]:rounded-full [&>button]:py-1.5 [&>button]:text-center">
                 <Button size="sm" variant="outline" disabled={test.status === 'testing'} onClick={() => void testSaved(info)}>
                   <PlugZap className="mr-1.5 h-3.5 w-3.5" /> {t('ai.test')}
                 </Button>
@@ -193,15 +193,15 @@ export function GeminiSettings() {
           ))}
 
           {!editingId && (
-            <Button size="sm" onClick={startAdd} className="h-11 rounded-full bg-[image:var(--nx-grad)] px-5 text-white hover:brightness-110">
+            <Button size="sm" onClick={startAdd} className="h-auto min-h-11 max-w-full whitespace-normal rounded-full bg-[image:var(--nx-grad)] px-5 py-2 text-center text-white hover:brightness-110">
               <Plus className="mr-1.5 h-4 w-4" /> {t('ai.addKey')}
             </Button>
           )}
 
           {editingId && (
-            <div className="space-y-4 rounded-2xl border border-border/70 bg-background/55 p-4 backdrop-blur">
-              <div className="grid gap-3 sm:grid-cols-2">
-                <div className="space-y-1.5">
+            <div className="min-w-0 max-w-full space-y-4 rounded-2xl border border-border/70 bg-background/55 p-3.5 backdrop-blur min-[420px]:p-4">
+              <div className="grid min-w-0 gap-3 [&>*]:min-w-0 sm:grid-cols-2">
+                <div className="min-w-0 space-y-1.5">
                   <Label className={labelCls}>{t('ai.provider')}</Label>
                   <select value={provider} onChange={(e) => changeProvider(e.target.value as AiProvider)}
                     className={cn(inputCls, 'w-full')} aria-label={t('ai.provider')}>
@@ -213,14 +213,14 @@ export function GeminiSettings() {
                     </a>
                   )}
                 </div>
-                <div className="space-y-1.5">
+                <div className="min-w-0 space-y-1.5">
                   <Label className={labelCls}>{t('ai.label')}</Label>
                   <Input value={label} onChange={(e) => setLabel(e.target.value)} placeholder={t('ai.labelPlaceholder')} className={inputCls} />
                 </div>
               </div>
-              <div className="space-y-1.5">
+              <div className="min-w-0 space-y-1.5">
                 <Label className={labelCls}>{t('ai.apiKey')}</Label>
-                <div className="relative">
+                <div className="relative min-w-0">
                   <Input type={showDraft ? 'text' : 'password'} value={draftKey} onChange={(e) => setDraftKey(e.target.value)}
                     placeholder={editingId !== 'new' ? '•••••••• (leave blank to keep saved key)' : meta.keyPlaceholder}
                     autoComplete="off" autoCapitalize="off" spellCheck={false} className={cn(inputCls, 'pr-12 font-mono')} />
@@ -231,22 +231,22 @@ export function GeminiSettings() {
                 </div>
               </div>
               {provider === 'custom' && (
-                <div className="space-y-1.5">
+                <div className="min-w-0 space-y-1.5">
                   <Label className={labelCls}>{t('ai.baseUrl')}</Label>
                   <Input value={baseUrl} onChange={(e) => setBaseUrl(e.target.value)} placeholder={t('ai.baseUrlPlaceholder')}
                     autoComplete="off" autoCapitalize="off" spellCheck={false} className={cn(inputCls, 'font-mono')} />
                 </div>
               )}
-              <div className="space-y-1.5">
+              <div className="min-w-0 space-y-1.5">
                 <Label className={labelCls}>{t('ai.model')}</Label>
-                <div className="flex gap-2">
+                <div className="flex min-w-0 flex-col gap-2 min-[480px]:flex-row">
                   <select value={modelSel} onChange={(e) => setModelSel(e.target.value)}
-                    className={cn(inputCls, 'min-w-0 flex-1 font-mono')} aria-label={t('ai.model')}>
+                    className={cn(inputCls, 'min-w-0 flex-1 truncate font-mono')} aria-label={t('ai.model')}>
                     {modelOptions.map((m) => <option key={m} value={m}>{m}</option>)}
                     <option value={CUSTOM}>{t('ai.customModel')}…</option>
                   </select>
                   <Button type="button" size="sm" variant="outline" disabled={fetching} onClick={() => void runFetchModels()}
-                    className="h-12 shrink-0 rounded-2xl px-3.5">
+                    className="h-12 w-full shrink-0 whitespace-normal rounded-2xl px-3.5 text-center min-[480px]:w-auto">
                     {fetching ? <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" /> : <RefreshCw className="mr-1.5 h-3.5 w-3.5" />}
                     {fetching ? t('ai.fetching') : t('ai.fetchModels')}
                   </Button>
@@ -256,7 +256,7 @@ export function GeminiSettings() {
                     autoComplete="off" autoCapitalize="off" spellCheck={false} className={cn(inputCls, 'font-mono')} />
                 )}
               </div>
-              <div className="flex flex-wrap gap-2.5 [&>button]:h-11 [&>button]:rounded-full [&>button]:px-5">
+              <div className="flex min-w-0 flex-wrap gap-2.5 [&>button]:h-auto [&>button]:min-h-11 [&>button]:max-w-full [&>button]:flex-1 [&>button]:whitespace-normal [&>button]:rounded-full [&>button]:px-4 [&>button]:py-2 [&>button]:text-center min-[480px]:[&>button]:flex-none min-[480px]:[&>button]:px-5">
                 <Button size="sm" disabled={busy || (editingId === 'new' && !draftKey.trim()) || !chosenModel} onClick={() => void save(false)}
                   className="bg-[image:var(--nx-grad)] text-white hover:brightness-110">
                   {busy ? <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" /> : null}{t('ai.saveKey')}
@@ -277,12 +277,12 @@ export function GeminiSettings() {
         </p>
       )}
       {test.status === 'ok' && (
-        <p className="mt-4 flex items-start gap-2 rounded-2xl border border-emerald-500/30 bg-emerald-500/[0.09] px-4 py-3 text-xs font-medium text-emerald-700 dark:text-emerald-200" role="status">
+        <p className="mt-4 flex items-start gap-2 rounded-2xl border border-emerald-500/30 bg-emerald-500/[0.09] px-4 py-3 min-w-0 break-words text-xs font-medium text-emerald-700 [overflow-wrap:anywhere] dark:text-emerald-200" role="status">
           <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0" /> {test.message}
         </p>
       )}
       {test.status === 'error' && (
-        <p className="mt-4 flex items-start gap-2 rounded-2xl border border-rose-500/30 bg-rose-500/[0.09] px-4 py-3 text-xs font-medium text-rose-700 dark:text-rose-200" role="alert">
+        <p className="mt-4 flex items-start gap-2 rounded-2xl border border-rose-500/30 bg-rose-500/[0.09] px-4 py-3 min-w-0 break-words text-xs font-medium text-rose-700 [overflow-wrap:anywhere] dark:text-rose-200" role="alert">
           <XCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" /> {test.message}
         </p>
       )}

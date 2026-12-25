@@ -193,7 +193,7 @@ export function ProfileView({ user, onUserChange }: { user: SessionUser | null; 
     return (
       <div className="mx-auto w-full min-w-0 max-w-3xl space-y-4">
         <RichProfile user={user} />
-        <motion.div className="mx-auto w-full max-w-lg" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: dur, ease: EASE }}>
+        <motion.div className="mx-auto w-full min-w-0 max-w-lg" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: dur, ease: EASE }}>
           <Card className={cn('overflow-hidden', SURFACE)}>
             <CardHeader className="relative overflow-hidden bg-gradient-to-br from-primary/[0.13] via-transparent to-subj-physics/[0.09] pb-2 pt-8 text-center">
               <div aria-hidden className="pointer-events-none absolute -top-16 left-1/2 h-36 w-64 -translate-x-1/2 rounded-full bg-primary/15 blur-3xl" />
@@ -445,7 +445,7 @@ export function ProfileView({ user, onUserChange }: { user: SessionUser | null; 
       : mode === 'login' ? 'Sign in' : mode === 'signup' ? 'Create account' : 'Update password'
 
   return (
-    <div className="mx-auto grid w-full max-w-lg items-start gap-5 lg:max-w-6xl lg:grid-cols-2">
+    <div className="mx-auto grid w-full min-w-0 max-w-lg grid-cols-[minmax(0,1fr)] items-start gap-5 [&>*]:min-w-0 lg:max-w-6xl lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
       <AnimatePresence mode="wait">
         <motion.div
           key={mode}
@@ -924,7 +924,7 @@ export function ProfileView({ user, onUserChange }: { user: SessionUser | null; 
         </motion.div>
       </AnimatePresence>
       {/* Settings work signed-out too: the Gemini key is per-device. */}
-      <div className="lg:sticky lg:top-24">
+      <div className="w-full min-w-0 max-w-full lg:sticky lg:top-24">
         <GeminiSettings />
       </div>
       <p className="px-6 text-center text-xs leading-relaxed text-muted-foreground/80 lg:col-span-2">
