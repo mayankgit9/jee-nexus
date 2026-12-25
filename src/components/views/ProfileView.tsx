@@ -5,7 +5,7 @@
 // case-insensitive at the backend). Email is OPTIONAL and exists purely for
 // self-recovery ("forgot username" / "forgot password") — no SMTP on this
 // deployment, so tokens are verified by username+email match and shown inline.
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { AnimatePresence, motion, useAnimationControls, useReducedMotion } from 'framer-motion'
 import {
   AtSign,
@@ -37,6 +37,7 @@ import { api } from '@/lib/client'
 import { GeminiSettings } from '@/components/ai/GeminiSettings'
 import { RichProfile } from '@/components/views/RichProfile'
 import { toast } from '@/hooks/use-toast'
+import { useLanguage } from '@/lib/i18n'
 import { cn } from '@/lib/utils'
 
 type AuthMode = 'login' | 'signup' | 'recover' | 'reset'
@@ -116,7 +117,20 @@ function PwToggle({ show, onToggle }: { show: boolean; onToggle: () => void }) {
   )
 }
 
+// Official multicolour "G" mark (inline SVG, no external asset).
+function GoogleMark() {
+  return (
+    <svg viewBox="0 0 24 24" className="h-5 w-5 shrink-0" aria-hidden="true">
+      <path fill="#4285F4" d="M23.5 12.3c0-.9-.1-1.5-.3-2.2H12v4.3h6.5c-.1 1.1-.8 2.7-2.4 3.8l3.7 2.9c2.3-2.1 3.7-5.1 3.7-8.8z" />
+      <path fill="#34A853" d="M12 24c3.2 0 5.9-1.1 7.9-2.9l-3.7-2.9c-1 .7-2.4 1.2-4.2 1.2-3.2 0-5.9-2.1-6.8-5L1.3 17.3C3.3 21.3 7.3 24 12 24z" />
+      <path fill="#FBBC05" d="M5.2 14.4c-.2-.7-.4-1.5-.4-2.4s.1-1.7.4-2.4L1.3 6.7C.5 8.3 0 10.1 0 12s.5 3.7 1.3 5.3l3.9-2.9z" />
+      <path fill="#EA4335" d="M12 4.7c1.8 0 3 .8 3.7 1.4l3.3-3.2C17.9 1.1 15.2 0 12 0 7.3 0 3.3 2.7 1.3 6.7l3.9 2.9c.9-2.8 3.6-4.9 6.8-4.9z" />
+    </svg>
+  )
+}
+
 export function ProfileView({ user, onUserChange }: { user: SessionUser | null; onUserChange: (u: SessionUser | null) => void }) {
+  const { t } = useLanguage()
   const reduce = useReducedMotion() ?? false
   const shake = useAnimationControls()
 
@@ -170,6 +184,43 @@ export function ProfileView({ user, onUserChange }: { user: SessionUser | null; 
       void shake.start({ x: [0, -10, 10, -7, 7, -3, 3, 0], transition: { duration: 0.4, ease: EASE } })
     }
   }
+
+  // Google Sign-In return: /#/profile?authError=<code> or ?google=1
+  useEffect(() => {
+    const hash = window.location.hash
+    const q = hash.includes('?') ? new URLSearchParams(hash.slice(hash.indexOf('?') + 1)) : null
+    if (!q) return
+    const err = q.get('authError')
+    if (err) {
+      setAuthError(
+        err === 'google_not_configured' ? t('auth.googleNotConfigured')
+        : err === 'google_cancelled' ? t('auth.googleCancelled')
+        : t('auth.googleFailed')
+      )
+      window.history.replaceState(null, '', '#/profile')
+    } else if (q.get('google') === '1') {
+      toast({ title: t('auth.googleWelcome') })
+      window.history.replaceState(null, '', '#/profile')
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  const googleButton = (
+    <>
+      <div className="flex items-center gap-3" aria-hidden="true">
+        <span className="h-px flex-1 bg-border/70" />
+        <span className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{t('auth.or')}</span>
+        <span className="h-px flex-1 bg-border/70" />
+      </div>
+      <a
+        href="/api/auth/google"
+        className="flex h-12 w-full items-center justify-center gap-3 rounded-full border border-border/80 bg-background/70 text-[15px] font-semibold text-foreground backdrop-blur transition hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 active:scale-[0.98]"
+      >
+        <GoogleMark />
+        {t('auth.google')}
+      </a>
+    </>
+  )
 
   const loadReports = async () => {
     try {
@@ -526,7 +577,10 @@ export function ProfileView({ user, onUserChange }: { user: SessionUser | null; 
                         {submitLabel}
                       </Button>
                     </motion.div>
-                    <motion.div {...reveal(3)} className="pt-1 text-center">
+                    <motion.div {...reveal(3)} className="space-y-4">
+                      {googleButton}
+                    </motion.div>
+                    <motion.div {...reveal(4)} className="pt-1 text-center">
                       <button
                         type="button"
                         className="inline-flex min-h-10 items-center rounded-full px-3 text-sm text-muted-foreground transition hover:bg-primary/[0.08] hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
@@ -652,6 +706,9 @@ export function ProfileView({ user, onUserChange }: { user: SessionUser | null; 
                       <Button type="submit" className={cn('h-12 w-full rounded-full text-[15px]', CTA_GLOW)} disabled={busy}>
                         {submitLabel}
                       </Button>
+                    </motion.div>
+                    <motion.div {...reveal(5)} className="space-y-4">
+                      {googleButton}
                     </motion.div>
                   </form>
                 )}

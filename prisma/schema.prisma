@@ -77,6 +77,9 @@ model User {
   /// OPTIONAL — captured only for self-recovery (forgot username/password).
   email        String?   @unique
   passwordHash String    @map("password_hash")
+  /// Google Sign-In link (migration 0025): Google's stable subject id.
+  googleSub    String?   @unique @map("google_sub")
+  googleAvatarUrl String? @map("google_avatar_url")
   name         String?
   role         AppRole   @default(student)
   preferences  Json?

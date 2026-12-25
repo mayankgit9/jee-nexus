@@ -13,6 +13,13 @@ export type Lang = 'en' | 'hinglish'
 const STORAGE_KEY = 'nx.lang'
 
 const en = {
+  // ---- auth / Google Sign-In ----
+  'auth.google': 'Continue with Google',
+  'auth.or': 'or',
+  'auth.googleNotConfigured': 'Google Sign-In is not set up yet — use username sign-in for now.',
+  'auth.googleCancelled': 'Google Sign-In was cancelled.',
+  'auth.googleFailed': 'Google Sign-In failed — please try again.',
+  'auth.googleWelcome': 'Signed in with Google. Welcome!',
   // ---- navigation / app shell ----
   'nav.study': 'Study',
   'nav.prepare': 'Prepare',
@@ -645,6 +652,12 @@ const en = {
 export type I18nKey = keyof typeof en
 
 const hinglish: Record<I18nKey, string> = {
+  "auth.google": "Google se continue karo",
+  "auth.or": "ya",
+  "auth.googleNotConfigured": "Google Sign-In abhi set up nahi hai — abhi username se sign in karo.",
+  "auth.googleCancelled": "Google Sign-In cancel ho gaya.",
+  "auth.googleFailed": "Google Sign-In fail ho gaya — phir try karo.",
+  "auth.googleWelcome": "Google se sign in ho gaya. Welcome!",
   "nav.study": "Padhai",
   "nav.prepare": "Taiyaari",
   "nav.communityGroup": "Community",

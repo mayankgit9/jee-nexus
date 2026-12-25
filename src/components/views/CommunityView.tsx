@@ -361,9 +361,9 @@ function AttachmentCard({
   const type = typeof att.type === 'string' ? att.type : ''
 
   /** shared card chrome: rounded-xl border + a subtle 10% tint wash */
-  const cardClass = cn('mt-2 rounded-xl border p-2.5', own ? 'border-primary-foreground/25' : 'border-border')
-  const titleClass = cn('truncate text-xs font-semibold', own ? 'text-primary-foreground' : 'text-foreground')
-  const subClass = cn('mt-px truncate text-[11px]', own ? 'text-primary-foreground/75' : 'text-muted-foreground')
+  const cardClass = cn('mt-2 rounded-[14px] border p-3', own ? 'border-primary-foreground/25 bg-primary-foreground/10' : 'border-border/70 bg-background/60')
+  const titleClass = cn('truncate text-[13px] font-semibold leading-snug', own ? 'text-primary-foreground' : 'text-foreground')
+  const subClass = cn('mt-0.5 truncate text-xs', own ? 'text-primary-foreground/75' : 'text-muted-foreground')
 
   // ---------- question share: subject-tinted PYQ card ----------
   if (type === 'question') {
@@ -384,7 +384,7 @@ function AttachmentCard({
         <div className="flex items-start gap-2.5">
           <span
             className={cn(
-              'flex h-7 w-7 shrink-0 items-center justify-center rounded-lg',
+              'flex h-9 w-9 shrink-0 items-center justify-center rounded-xl',
               own && 'bg-primary-foreground/15 text-primary-foreground'
             )}
             style={own ? undefined : { color: tint, background: `color-mix(in oklab, ${tint} 15%, transparent)` }}
@@ -428,7 +428,7 @@ function AttachmentCard({
           variant="outline"
           size="sm"
           onClick={() => navigate('/pyq')}
-          className="mt-2 h-7 gap-1 rounded-lg px-2.5 text-[11px]"
+          className="mt-2.5 h-8 gap-1 rounded-full px-3 text-xs"
         >
           Open question
           <ArrowUpRight className="size-3" />
@@ -451,13 +451,13 @@ function AttachmentCard({
       .join(' · ')
     return (
       <div
-        className={cn('mt-2 rounded-xl border p-2.5', own ? 'border-primary-foreground/25' : 'border-amber-500/25')}
+        className={cn('mt-2 rounded-[14px] border p-3', own ? 'border-primary-foreground/25' : 'border-amber-500/25')}
         style={{ background: 'color-mix(in oklab, var(--chart-2) 10%, transparent)' }}
       >
         <div className="flex items-start gap-2.5">
           <span
             className={cn(
-              'flex h-7 w-7 shrink-0 items-center justify-center rounded-lg',
+              'flex h-9 w-9 shrink-0 items-center justify-center rounded-xl',
               own ? 'bg-amber-950/45 text-amber-200' : 'bg-amber-500/15 text-amber-700 dark:text-amber-300'
             )}
           >
@@ -473,7 +473,7 @@ function AttachmentCard({
           variant="outline"
           size="sm"
           onClick={() => navigate('/mock')}
-          className="mt-2 h-7 gap-1 rounded-lg px-2.5 text-[11px]"
+          className="mt-2.5 h-8 gap-1 rounded-full px-3 text-xs"
         >
           View analytics
           <ArrowUpRight className="size-3" />
@@ -488,7 +488,7 @@ function AttachmentCard({
     const due = typeof att.due === 'number' ? att.due : 0
     return (
       <div
-        className={cn('mt-2 rounded-xl border p-2.5', own ? 'border-primary-foreground/25' : 'border-primary/25')}
+        className={cn('mt-2 rounded-[14px] border p-3', own ? 'border-primary-foreground/25' : 'border-primary/25')}
         style={
           own
             ? { background: 'color-mix(in oklab, var(--primary-foreground) 12%, transparent)' }
@@ -498,7 +498,7 @@ function AttachmentCard({
         <div className="flex items-start gap-2.5">
           <span
             className={cn(
-              'flex h-7 w-7 shrink-0 items-center justify-center rounded-lg',
+              'flex h-9 w-9 shrink-0 items-center justify-center rounded-xl',
               own ? 'bg-primary-foreground/15 text-primary-foreground' : 'bg-primary/15 text-primary'
             )}
           >
@@ -516,7 +516,7 @@ function AttachmentCard({
           variant="outline"
           size="sm"
           onClick={() => navigate('/revision')}
-          className="mt-2 h-7 gap-1 rounded-lg px-2.5 text-[11px]"
+          className="mt-2.5 h-8 gap-1 rounded-full px-3 text-xs"
         >
           Open revision
           <ArrowUpRight className="size-3" />
@@ -554,7 +554,7 @@ function AttachmentCard({
                 onClick={() => onVote?.(i)}
                 aria-pressed={mine}
                 className={cn(
-                  'relative block w-full overflow-hidden rounded-lg border px-2.5 py-1.5 text-left text-xs transition-colors',
+                  'relative block w-full overflow-hidden rounded-xl border px-3 py-2 text-left text-[13px] transition-all active:scale-[0.99]',
                   own ? 'border-primary-foreground/30 text-primary-foreground' : 'border-border text-foreground',
                   mine && (own ? 'border-primary-foreground/70' : 'border-primary/60'),
                   canVote && !voting ? 'hover:border-primary/60' : 'cursor-default'
@@ -586,7 +586,7 @@ function AttachmentCard({
     const dataUrl = typeof att.dataUrl === 'string' ? att.dataUrl : ''
     if (!dataUrl.startsWith('data:image/')) return null
     return (
-      <a href={dataUrl} target="_blank" rel="noreferrer" className="mt-2 block overflow-hidden rounded-xl">
+      <a href={dataUrl} target="_blank" rel="noreferrer" className="mt-2 block overflow-hidden rounded-[14px] ring-1 ring-foreground/10">
         <img src={dataUrl} alt={t('comm.sharedImage')} className="max-h-72 w-full max-w-full object-cover" loading="lazy" />
       </a>
     )
@@ -602,7 +602,7 @@ function AttachmentCard({
         <div className="flex items-start gap-2.5">
           <span
             className={cn(
-              'flex h-7 w-7 shrink-0 items-center justify-center rounded-lg',
+              'flex h-9 w-9 shrink-0 items-center justify-center rounded-xl',
               own ? 'bg-primary-foreground/15 text-primary-foreground' : 'bg-primary/15 text-primary'
             )}
           >
@@ -620,7 +620,7 @@ function AttachmentCard({
           variant="outline"
           size="sm"
           onClick={() => navigate(`/peer-rooms?code=${encodeURIComponent(roomCode)}`)}
-          className="mt-2 h-7 gap-1 rounded-lg px-2.5 text-[11px]"
+          className="mt-2.5 h-8 gap-1 rounded-full px-3 text-xs"
         >
           {t('comm.joinMock')}
           <ArrowUpRight className="size-3" />
@@ -649,7 +649,7 @@ function AttachmentCard({
         <div className="flex items-start gap-2.5">
           <span
             className={cn(
-              'flex h-7 w-7 shrink-0 items-center justify-center rounded-lg',
+              'flex h-9 w-9 shrink-0 items-center justify-center rounded-xl',
               own ? 'bg-primary-foreground/15 text-primary-foreground' : 'bg-primary/15 text-primary'
             )}
           >
@@ -1720,16 +1720,16 @@ export function CommunityView({
   return (
     <div className="mx-auto max-w-6xl">
       {/* page heading */}
-      <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+      <div className="mb-3 flex flex-wrap items-end justify-between gap-3 sm:mb-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Community</h1>
-          <p className="mt-1 text-sm text-muted-foreground">
+          <h1 className="text-[22px] font-bold leading-tight tracking-tight sm:text-2xl">Community</h1>
+          <p className="mt-0.5 text-[13px] text-muted-foreground sm:text-sm">
             The open lobby, direct messages and study groups{' '}
-            {totalUnread > 0 && <span className="font-medium text-primary">· {totalUnread} unread</span>}
+            {totalUnread > 0 && <span className="ml-1 inline-flex translate-y-[-1px] items-center rounded-full bg-primary px-2 py-px align-middle text-[11px] font-bold text-primary-foreground">{totalUnread} unread</span>}
           </p>
         </div>
         {loggedIn && (
-          <Button onClick={() => setNewChatOpen(true)} className="gap-1.5">
+          <Button onClick={() => setNewChatOpen(true)} className="glow-primary h-10 gap-1.5 rounded-full px-4 active:scale-95">
             <MessageSquarePlus className="h-4 w-4" /> New chat
           </Button>
         )}
@@ -1742,39 +1742,39 @@ export function CommunityView({
       )}
 
       {/* extra mobile headroom (19rem) keeps the composer clear of the fixed bottom tab bar */}
-      <div className="grid h-[calc(100dvh-19rem)] overflow-hidden rounded-2xl border bg-card shadow-lg md:h-[calc(100dvh-12.5rem)] md:grid-cols-[300px_1fr]">
+      <div className="grid h-[calc(100dvh-19rem)] overflow-hidden rounded-[1.35rem] border border-border/70 bg-card shadow-[0_18px_50px_-20px_rgb(0_0_0/0.35)] ring-1 ring-inset ring-foreground/[0.03] sm:rounded-[1.6rem] md:h-[calc(100dvh-12.5rem)] md:grid-cols-[340px_1fr] lg:grid-cols-[360px_1fr]">
         {/* ------------------------------------------------ sidebar */}
-        <aside className={cn('min-h-0 flex-col border-r md:flex', activeId ? 'hidden' : 'flex')}>
+        <aside className={cn('min-h-0 flex-col bg-card md:flex md:border-r md:border-border/60', activeId ? 'hidden' : 'flex')}>
           {loggedIn ? (
-          <div className="space-y-3 border-b p-3">
+          <div className="space-y-2.5 px-3 pb-2 pt-3">
             <div className="relative">
-              <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
+              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
               <input
                 value={searchQ}
                 onChange={(e) => setSearchQ(e.target.value)}
                 placeholder="Search messages…"
-                className="h-8 w-full rounded-lg border border-border bg-background pl-8 pr-7 text-xs outline-none transition-colors placeholder:text-muted-foreground/70 focus:border-primary/50"
+                className="h-10 w-full rounded-full border border-transparent bg-muted/70 pl-10 pr-9 text-sm outline-none transition-all placeholder:text-muted-foreground/80 focus:border-primary/40 focus:bg-background focus:ring-4 focus:ring-primary/10"
               />
               {searchQ && (
                 <button
                   type="button"
                   onClick={() => setSearchQ('')}
-                  className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded p-0.5 text-muted-foreground hover:text-foreground"
+                  className="absolute right-2 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full bg-muted-foreground/15 text-muted-foreground transition-colors hover:text-foreground"
                   aria-label="Clear search"
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>
               )}
             </div>
-            <div className={cn('flex gap-1.5', searchQ.trim().length >= 2 && 'hidden')}>
+            <div className={cn('flex gap-1.5 px-0.5', searchQ.trim().length >= 2 && 'hidden')}>
               {(['all', 'dm', 'group'] as Filter[]).map((f) => (
                 <button
                   key={f}
                   type="button"
                   onClick={() => setFilter(f)}
                   className={cn(
-                    'flex-1 rounded-lg px-2 py-1.5 text-xs font-medium transition-colors',
-                    filter === f ? 'bg-primary/15 text-primary' : 'text-muted-foreground hover:bg-muted hover:text-foreground'
+                    'flex-1 rounded-full px-3 py-[7px] text-[13px] font-semibold transition-all active:scale-95',
+                    filter === f ? 'bg-primary text-primary-foreground shadow-md shadow-primary/25' : 'bg-muted/70 text-muted-foreground hover:bg-muted hover:text-foreground'
                   )}
                 >
                   {f === 'all' ? 'All' : f === 'dm' ? 'Direct' : 'Groups'}
@@ -1783,14 +1783,14 @@ export function CommunityView({
             </div>
           </div>
           ) : (
-            <div className="border-b px-3.5 py-3">
+            <div className="px-4 pb-1 pt-3.5">
               <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                 <MessagesSquare className="h-3.5 w-3.5" /> Community chat
               </p>
             </div>
           )}
 
-          <div className="min-h-0 flex-1 overflow-y-auto p-2">
+          <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 pb-3 pt-1 [scrollbar-width:thin]">
             {/* ------------- pinned public lobby (always on top) ------------- */}
             <motion.button
               type="button"
@@ -1800,15 +1800,15 @@ export function CommunityView({
               whileTap={{ scale: 0.98 }}
               onClick={() => void openConversation(LOBBY_ID)}
               className={cn(
-                'mb-2 flex w-full items-center gap-3 rounded-xl border px-2.5 py-2.5 text-left transition-all hover:-translate-y-px',
+                'mb-1 flex w-full items-center gap-3 rounded-2xl border px-3 py-[11px] text-left transition-all active:scale-[0.99]',
                 activeId === LOBBY_ID
                   ? 'border-primary/50 bg-primary/10 shadow-[0_0_20px_-8px_var(--primary)]'
                   : 'border-emerald-400/25 bg-emerald-400/[0.06] hover:border-emerald-400/50'
               )}
               aria-label="Open the public lobby"
             >
-              <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-emerald-400/90 to-teal-500/90 dark:from-emerald-600/90 dark:to-teal-700/90 text-foreground">
-                <Globe2 className="h-[18px] w-[18px]" />
+              <span className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-emerald-400/90 to-teal-500/90 text-white shadow-md shadow-emerald-500/25 ring-1 ring-inset ring-white/25 dark:from-emerald-600/90 dark:to-teal-700/90">
+                <Globe2 className="h-5 w-5" />
                 {lobbyConv && lobbyConv.unread > 0 && (
                   <span
                     className={cn(
@@ -1822,7 +1822,7 @@ export function CommunityView({
               </span>
               <span className="min-w-0 flex-1">
                 <span className="flex items-baseline justify-between gap-2">
-                  <span className="flex min-w-0 items-center gap-1.5 text-sm font-semibold">
+                  <span className="flex min-w-0 items-center gap-1.5 text-[15px] font-semibold leading-tight">
                     <span className="truncate">Lobby</span>
                     <span
                       className="h-2 w-2 shrink-0 rounded-full bg-emerald-500 shadow-[0_0_0_2px_var(--card)] dark:bg-emerald-400"
@@ -1830,11 +1830,12 @@ export function CommunityView({
                       aria-label="Live"
                     />
                   </span>
-                  <span className="shrink-0 text-[10px] text-muted-foreground">
+                  <span className={cn('flex shrink-0 items-center gap-1 text-[11px]', lobbyConv && lobbyConv.unread > 0 ? 'font-bold text-primary' : 'text-muted-foreground')}>
+                    <Pin className="h-3 w-3 rotate-45 opacity-70" aria-label="Pinned" />
                     {lobbyConv?.lastMessage ? timeLabel(lobbyConv.lastMessage.createdAt) : 'always on'}
                   </span>
                 </span>
-                <span className="mt-0.5 flex min-w-0 items-center gap-1.5 text-xs">
+                <span className="mt-[3px] flex min-w-0 items-center gap-1.5 text-[13px] leading-snug">
                   {mentionedConvIds.has(LOBBY_ID) && (
                     <span
                       className="shrink-0 rounded bg-rose-500/15 px-1 py-px text-[10px] font-bold text-rose-600 dark:text-rose-400"
@@ -1857,22 +1858,23 @@ export function CommunityView({
               whileTap={{ scale: 0.98 }}
               onClick={() => openAiTutor()}
               className={cn(
-                'mb-2 flex w-full items-center gap-3 rounded-xl border px-2.5 py-2.5 text-left transition-all hover:-translate-y-px',
+                'mb-1 flex w-full items-center gap-3 rounded-2xl border px-3 py-[11px] text-left transition-all active:scale-[0.99]',
                 activeId === AI_TUTOR_ID
                   ? 'border-violet-400/60 bg-violet-500/10'
                   : 'border-violet-400/25 bg-violet-500/[0.06] hover:border-violet-400/50'
               )}
               aria-label="Open the AI Doubt Solver"
             >
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-violet-400/90 to-fuchsia-500/90 text-foreground dark:from-violet-600/90 dark:to-fuchsia-700/90">
-                <Bot className="h-[18px] w-[18px]" />
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-violet-400/90 to-fuchsia-500/90 text-white shadow-md shadow-violet-500/25 ring-1 ring-inset ring-white/25 dark:from-violet-600/90 dark:to-fuchsia-700/90">
+                <Bot className="h-5 w-5" />
               </span>
               <span className="min-w-0 flex-1">
-                <span className="flex min-w-0 items-center gap-1.5 text-sm font-semibold">
+                <span className="flex min-w-0 items-center gap-1.5 text-[15px] font-semibold leading-tight">
                   <span className="truncate">AI Doubt Solver</span>
+                  <Pin className="ml-auto h-3 w-3 shrink-0 rotate-45 text-muted-foreground opacity-70" aria-label="Pinned" />
                   <span className="h-2 w-2 shrink-0 rounded-full bg-violet-500 shadow-[0_0_0_2px_var(--card)] dark:bg-violet-400" title="AI tutor" aria-label="AI tutor" />
                 </span>
-                <span className="mt-0.5 block truncate text-xs text-violet-700 dark:text-violet-400">Step-by-step JEE tutor — ask anything</span>
+                <span className="mt-[3px] block truncate text-[13px] leading-snug text-violet-700 dark:text-violet-400">Step-by-step JEE tutor — ask anything</span>
               </span>
             </motion.button>
 
@@ -1905,16 +1907,16 @@ export function CommunityView({
                             setSearchQ('')
                             void openConversation(r.conversation.id)
                           }}
-                          className="w-full rounded-xl px-2.5 py-2 text-left transition-colors hover:bg-muted"
+                          className="w-full rounded-2xl px-3 py-2.5 text-left transition-colors hover:bg-muted/70 active:bg-muted"
                         >
                           <div className="flex items-center justify-between gap-2">
-                            <span className="min-w-0 flex-1 truncate text-xs font-semibold text-foreground">
+                            <span className="min-w-0 flex-1 truncate text-[13px] font-semibold text-foreground">
                               {r.conversation.type === 'group' && <Hash className="mr-0.5 inline h-3 w-3 text-muted-foreground" />}
                               {label}
                             </span>
                             <span className="shrink-0 text-[10px] text-muted-foreground">{timeLabel(r.createdAt)}</span>
                           </div>
-                          <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-muted-foreground">
+                          <p className="mt-0.5 line-clamp-2 text-[13px] leading-snug text-muted-foreground">
                             <span className="font-medium text-foreground/80">{r.senderName}: </span>
                             {snippetOf(r.body, searchQ.trim())}
                           </p>
@@ -1928,7 +1930,7 @@ export function CommunityView({
               <div className="space-y-2 p-1">
                 {[0, 1, 2, 3].map((i) => (
                   <div key={i} className="flex items-center gap-3">
-                    <Skeleton className="h-10 w-10 rounded-full" />
+                    <Skeleton className="h-12 w-12 shrink-0 rounded-full" />
                     <div className="flex-1 space-y-1.5">
                       <Skeleton className="h-3.5 w-2/3" />
                       <Skeleton className="h-3 w-full" />
@@ -1939,15 +1941,15 @@ export function CommunityView({
             ) : convError && !conversations ? (
               <div className="p-4 text-center text-sm text-muted-foreground">{convError}</div>
             ) : !filtered || filtered.length === 0 ? (
-              <div className="flex h-full flex-col items-center justify-center gap-3 p-6 text-center">
-                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
-                  <MessageSquare className="h-6 w-6 text-primary" />
+              <div className="flex h-full flex-col items-center justify-center gap-3 px-6 py-10 text-center">
+                <div className="flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-primary/20 to-primary/5 ring-1 ring-inset ring-primary/15">
+                  <MessageSquare className="h-7 w-7 text-primary" />
                 </div>
                 <div>
-                  <p className="text-sm font-medium">{filter === 'all' ? 'No chats yet' : `No ${filter === 'dm' ? 'direct messages' : 'groups'} yet`}</p>
-                  <p className="mt-1 text-xs text-muted-foreground">The Lobby above is always open — start a DM or create a study group.</p>
+                  <p className="text-[15px] font-semibold">{filter === 'all' ? 'No chats yet' : `No ${filter === 'dm' ? 'direct messages' : 'groups'} yet`}</p>
+                  <p className="mx-auto mt-1 max-w-[240px] text-[13px] leading-relaxed text-muted-foreground">The Lobby above is always open — start a DM or create a study group.</p>
                 </div>
-                <Button size="sm" variant="outline" onClick={() => setNewChatOpen(true)} className="gap-1.5">
+                <Button size="sm" onClick={() => setNewChatOpen(true)} className="glow-primary h-10 gap-1.5 rounded-full px-4 active:scale-95">
                   <MessageSquarePlus className="h-3.5 w-3.5" /> New chat
                 </Button>
               </div>
@@ -1964,64 +1966,70 @@ export function CommunityView({
                         type="button"
                         onClick={() => void openConversation(c.id)}
                         className={cn(
-                          'flex w-full items-center gap-3 rounded-xl px-2.5 py-2.5 text-left transition-colors',
-                          isActive ? 'bg-primary/12' : 'hover:bg-muted',
+                          'flex w-full items-center gap-3 rounded-2xl px-2.5 py-[11px] text-left transition-colors active:bg-muted',
+                          isActive ? 'bg-primary/10' : 'hover:bg-muted/60',
                           c.archived && 'opacity-55'
                         )}
                       >
                         <span
                           className={cn(
-                            'relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br text-xs font-bold text-foreground',
+                            'relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-br text-sm font-bold text-white shadow-sm ring-1 ring-inset ring-white/20',
                             gradientFor(c.id)
                           )}
                         >
                           {c.type === 'group' ? (
-                            c.emoji ? <span className="text-base leading-none">{c.emoji}</span> : <Hash className="h-4 w-4" />
+                            c.emoji ? <span className="text-xl leading-none">{c.emoji}</span> : <Hash className="h-5 w-5" />
                           ) : (
                             initialsOf(title)
                           )}
-                          {c.unread > 0 && (
+                          {dmOnline && (
                             <span
-                              className={cn(
-                                'absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[10px] font-bold text-primary-foreground ring-2 ring-card',
-                                mentionedConvIds.has(c.id) ? 'bg-rose-500' : 'bg-primary'
-                              )}
-                            >
-                              {c.unread > 9 ? '9+' : c.unread}
-                            </span>
+                              className="absolute bottom-0 right-0 h-3.5 w-3.5 rounded-full bg-emerald-500 ring-[2.5px] ring-card dark:bg-emerald-400"
+                              title="Online"
+                              aria-label="Online"
+                            />
                           )}
                         </span>
                         <span className="min-w-0 flex-1">
-                          <span className="flex items-baseline justify-between gap-2">
-                            <span className={cn('flex min-w-0 items-center gap-1.5 text-sm', c.unread > 0 ? 'font-semibold' : 'font-medium')}>
-                              <span className="min-w-0 flex-1 truncate">{title}</span>
-                              {c.muted && <BellOff className="h-3 w-3 shrink-0 text-muted-foreground" aria-label={t('comm.muted')} />}
-                              {c.archived && (
-                                <span className="shrink-0 rounded bg-muted px-1 py-px text-[9px] font-bold uppercase tracking-wider text-muted-foreground">
-                                  {t('comm.archived')}
-                                </span>
-                              )}
-                              {dmOnline && (
-                                <span
-                                  className="h-2 w-2 shrink-0 rounded-full bg-emerald-500 shadow-[0_0_0_2px_var(--card)] dark:bg-emerald-400"
-                                  title="Online"
-                                />
-                              )}
-                            </span>
-                            <span className="shrink-0 text-[10px] text-muted-foreground">
-                              {c.lastMessage ? timeLabel(c.lastMessage.createdAt) : ''}
-                            </span>
+                          <span className={cn('flex min-w-0 items-center gap-1.5 text-[15px] leading-tight', c.unread > 0 ? 'font-bold' : 'font-semibold')}>
+                            <span className="min-w-0 truncate">{title}</span>
+                            {c.archived && (
+                              <span className="shrink-0 rounded-full bg-muted px-1.5 py-px text-[9px] font-bold uppercase tracking-wider text-muted-foreground">
+                                {t('comm.archived')}
+                              </span>
+                            )}
                           </span>
-                          <span className={cn('mt-0.5 flex min-w-0 items-center gap-1.5 text-xs', c.unread > 0 ? 'text-foreground/80' : 'text-muted-foreground')}>
+                          <span className={cn('mt-[3px] flex min-w-0 items-center gap-1 text-[13px] leading-snug', c.unread > 0 ? 'font-medium text-foreground/85' : 'text-muted-foreground')}>
+                            {c.lastMessage?.senderId === meId && (
+                              <CheckCheck className="h-4 w-4 shrink-0 text-sky-500 dark:text-sky-400" aria-hidden />
+                            )}
                             {mentionedConvIds.has(c.id) && (
                               <span
-                                className="shrink-0 rounded bg-rose-500/15 px-1 py-px text-[10px] font-bold text-rose-600 dark:text-rose-400"
+                                className="shrink-0 rounded-md bg-rose-500/15 px-1 py-px text-[10px] font-bold text-rose-600 dark:text-rose-400"
                                 title="You were mentioned in the latest message"
                               >
                                 @ you
                               </span>
                             )}
                             <span className="min-w-0 truncate">{c.lastMessage ? previewOf(c, meId) : c.description || previewOf(c, meId)}</span>
+                          </span>
+                        </span>
+                        <span className="flex shrink-0 flex-col items-end gap-1 self-start pt-0.5">
+                          <span className={cn('text-[11px] leading-none', c.unread > 0 ? 'font-bold text-primary' : 'text-muted-foreground')}>
+                            {c.lastMessage ? timeLabel(c.lastMessage.createdAt) : ''}
+                          </span>
+                          <span className="flex items-center gap-1">
+                            {c.muted && <BellOff className="h-3.5 w-3.5 text-muted-foreground/80" aria-label={t('comm.muted')} />}
+                            {c.unread > 0 && (
+                              <span
+                                className={cn(
+                                  'flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-[11px] font-bold leading-none text-primary-foreground',
+                                  mentionedConvIds.has(c.id) ? 'bg-rose-500' : 'bg-primary'
+                                )}
+                              >
+                                {c.unread > 99 ? '99+' : c.unread}
+                              </span>
+                            )}
                           </span>
                         </span>
                       </button>
@@ -2036,13 +2044,13 @@ export function CommunityView({
                   initial={{ opacity: 0, y: 4 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.25 }}
-                  className="rounded-xl border border-primary/25 bg-primary/[0.06] p-3"
+                  className="rounded-2xl border border-primary/25 bg-primary/[0.06] p-4"
                 >
-                  <p className="text-xs font-semibold text-foreground">Sign in to unlock DMs, groups &amp; mentions</p>
-                  <p className="mt-1 text-[11px] leading-relaxed text-muted-foreground">
+                  <p className="text-sm font-semibold text-foreground">Sign in to unlock DMs, groups &amp; mentions</p>
+                  <p className="mt-1 text-[13px] leading-relaxed text-muted-foreground">
                     The lobby above is open to everyone. A free account adds reactions, typing indicators, @mentions and private chats.
                   </p>
-                  <Button size="sm" className="mt-2.5 w-full gap-1.5" onClick={() => navigate('/profile')}>
+                  <Button size="sm" className="glow-primary mt-3 h-10 w-full gap-1.5 rounded-full active:scale-[0.98]" onClick={() => navigate('/profile')}>
                     <LogIn className="h-3.5 w-3.5" /> Sign in / Create account
                   </Button>
                 </motion.div>
@@ -2055,16 +2063,16 @@ export function CommunityView({
         </aside>
 
         {/* ------------------------------------------------ chat pane */}
-        <section className={cn('relative min-h-0 min-w-0 flex-col md:flex', activeId ? 'flex' : 'hidden')}>
+        <section className={cn('relative min-h-0 min-w-0 flex-col bg-[color-mix(in_oklab,var(--muted)_55%,var(--background))] [background-image:radial-gradient(color-mix(in_oklab,var(--foreground)_6%,transparent)_1px,transparent_1.2px)] [background-size:18px_18px] md:flex', activeId ? 'flex' : 'hidden')}>
           {activeId === AI_TUTOR_ID ? (
             <AiTutorChat onBack={() => setActiveId(null)} />
           ) : !activeId ? (
             <div className="flex h-full flex-col items-center justify-center gap-3 p-8 text-center">
-              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10">
-                <MessageSquare className="h-7 w-7 text-primary" />
+              <div className="flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-primary/20 to-primary/5 ring-1 ring-inset ring-primary/15">
+                <MessageSquare className="h-9 w-9 text-primary" />
               </div>
               <div>
-                <p className="font-medium">Your conversations</p>
+                <p className="text-lg font-semibold">Your conversations</p>
                 <p className="mx-auto mt-1 max-w-xs text-sm text-muted-foreground">
                   Pick a chat on the left, or start a new one — discuss doubts, share strategies, build a group.
                 </p>
@@ -2073,18 +2081,18 @@ export function CommunityView({
           ) : (
             <>
               {/* chat header */}
-              <header className="flex items-center gap-3 border-b px-3 py-2.5 sm:px-4">
+              <header className="z-10 flex shrink-0 items-center gap-2 border-b border-border/60 bg-card/90 px-2 py-2 shadow-[0_1px_8px_rgb(0_0_0/0.04)] backdrop-blur-xl sm:gap-3 sm:px-4">
                 <button
                   type="button"
                   onClick={() => setActiveId(null)}
-                  className="rounded-lg p-1.5 text-muted-foreground hover:bg-muted md:hidden"
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-foreground transition-colors hover:bg-muted active:bg-muted md:hidden"
                   aria-label="Back to conversations"
                 >
                   <ArrowLeft className="h-5 w-5" />
                 </button>
                 <span
                   className={cn(
-                    'relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br text-xs font-bold text-foreground',
+                    'relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br text-[13px] font-bold text-white shadow-sm ring-1 ring-inset ring-white/20',
                     isLobbyChat ? 'from-emerald-400/90 to-teal-500/90 dark:from-emerald-600/90 dark:to-teal-700/90' : gradientFor(activeId)
                   )}
                 >
@@ -2114,14 +2122,14 @@ export function CommunityView({
                 </span>
                 <div className="min-w-0 flex-1">
                   {meta?.type === 'group' ? (
-                    <button type="button" onClick={() => setInfoOpen(true)} className="block max-w-full truncate text-left text-sm font-semibold hover:text-primary" aria-label={t('comm.groupInfo')}>
+                    <button type="button" onClick={() => setInfoOpen(true)} className="block max-w-full truncate text-left text-[15px] font-semibold leading-tight hover:text-primary" aria-label={t('comm.groupInfo')}>
                       {activeTitle}
                     </button>
                   ) : (
-                    <p className="truncate text-sm font-semibold">{messagesLoading && !meta ? 'Loading…' : activeTitle}</p>
+                    <p className="truncate text-[15px] font-semibold leading-tight">{messagesLoading && !meta ? 'Loading…' : activeTitle}</p>
                   )}
                   {typing.length > 0 ? (
-                    <p className="flex items-center gap-1 truncate text-xs font-medium text-primary">
+                    <p className="mt-px flex items-center gap-1 truncate text-xs font-medium leading-tight text-primary">
                       {meta?.type === 'group'
                         ? `${typing.map((t) => t.name.split(' ')[0]).slice(0, 2).join(', ')}${typing.length > 2 ? ` +${typing.length - 2}` : ''} typing`
                         : 'typing'}
@@ -2136,7 +2144,7 @@ export function CommunityView({
                       </span>
                     </p>
                   ) : (
-                    <p className="truncate text-xs text-muted-foreground">
+                    <p className="mt-px truncate text-xs leading-tight text-muted-foreground">
                       {isLobbyChat
                         ? `${LOBBY_TAGLINE}${loggedIn && meta ? ` · ${meta.members.length} member${meta.members.length === 1 ? '' : 's'}` : ''}`
                         : meta?.type === 'group'
@@ -2152,7 +2160,7 @@ export function CommunityView({
                   )}
                 </div>
                 {meta?.type === 'group' && (
-                  <Button variant="ghost" size="sm" onClick={() => setAddMembersOpen(true)} className="gap-1.5">
+                  <Button variant="ghost" size="sm" onClick={() => setAddMembersOpen(true)} className="h-10 gap-1.5 rounded-full px-2.5 text-muted-foreground hover:text-foreground sm:px-3">
                     <UserPlus className="h-4 w-4" /> <span className="hidden sm:inline">Add</span>
                   </Button>
                 )}
@@ -2163,7 +2171,7 @@ export function CommunityView({
                     onClick={() => setInfoOpen(true)}
                     aria-label={t('comm.groupInfo')}
                     title={t('comm.groupInfo')}
-                    className="text-muted-foreground hover:text-foreground"
+                    className="h-10 w-10 rounded-full text-muted-foreground hover:text-foreground sm:w-auto sm:px-3"
                   >
                     <Info className="h-4 w-4" />
                   </Button>
@@ -2177,7 +2185,7 @@ export function CommunityView({
                       onClick={() => void memberAction(meta.muted ? 'unmute' : 'mute')}
                       aria-label={meta.muted ? t('comm.unmute') : t('comm.mute')}
                       title={meta.muted ? t('comm.unmute') : t('comm.mute')}
-                      className="text-muted-foreground hover:text-foreground"
+                      className="h-10 w-10 rounded-full text-muted-foreground hover:text-foreground sm:w-auto sm:px-3"
                     >
                       {meta.muted ? <BellOff className="h-4 w-4" /> : <Bell className="h-4 w-4" />}
                     </Button>
@@ -2195,7 +2203,7 @@ export function CommunityView({
                           }
                           aria-label={blocked ? t('comm.unblock') : t('comm.block')}
                           title={blocked ? t('comm.unblock') : t('comm.block')}
-                          className={blocked ? 'text-destructive hover:text-destructive' : 'text-muted-foreground hover:text-destructive'}
+                          className={cn('h-10 rounded-full px-2.5 sm:px-3', blocked ? 'text-destructive hover:text-destructive' : 'text-muted-foreground hover:text-destructive')}
                         >
                           <Ban className="h-4 w-4" />
                           <span className="hidden sm:inline">{blocked ? t('comm.unblock') : t('comm.block')}</span>
@@ -2205,7 +2213,7 @@ export function CommunityView({
                   </>
                 )}
                 {meta && meta.type !== 'lobby' && (
-                  <Button variant="ghost" size="sm" onClick={() => setConfirmLeave(true)} className="text-muted-foreground hover:text-destructive">
+                  <Button variant="ghost" size="sm" onClick={() => setConfirmLeave(true)} className="h-10 rounded-full px-2.5 text-muted-foreground hover:text-destructive sm:px-3">
                     {meta?.type === 'dm' ? <X className="h-4 w-4" /> : <ArrowLeft className="h-4 w-4" />}
                     <span className="hidden sm:inline">{meta?.type === 'dm' ? 'Delete' : 'Leave'}</span>
                   </Button>
@@ -2217,11 +2225,11 @@ export function CommunityView({
                 <button
                   type="button"
                   onClick={() => setPinnedListOpen(true)}
-                  className="flex w-full min-w-0 items-center gap-2 border-b bg-primary/[0.06] px-3 py-1.5 text-left transition-colors hover:bg-primary/10 sm:px-4"
+                  className="flex w-full min-w-0 shrink-0 items-center gap-2.5 border-b border-border/60 bg-card/85 px-3 py-2 text-left backdrop-blur-xl transition-colors hover:bg-card sm:px-4"
                   aria-label={t('comm.pinnedMessages')}
                 >
-                  <Pin className="h-3.5 w-3.5 shrink-0 text-primary" />
-                  <span className="min-w-0 flex-1 truncate text-xs">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary/12"><Pin className="h-3.5 w-3.5 rotate-45 text-primary" /></span>
+                  <span className="min-w-0 flex-1 truncate text-[13px]">
                     <span className="font-semibold text-primary">{t('comm.pinned')}</span>
                     <span className="text-muted-foreground">
                       {' · '}
@@ -2238,14 +2246,14 @@ export function CommunityView({
               )}
 
               {/* messages */}
-              <div ref={listRef} onScroll={onScroll} className="min-h-0 flex-1 overflow-y-auto px-3 py-4 sm:px-5">
+              <div ref={listRef} onScroll={onScroll} className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-3 [scrollbar-width:thin] sm:px-6 sm:py-4">
                 {messagesError ? (
                   <div className="flex h-full items-center justify-center text-sm text-muted-foreground">{messagesError}</div>
                 ) : messagesLoading ? (
                   <div className="space-y-3">
                     {[0, 1, 2].map((i) => (
                       <div key={i} className={cn('flex', i % 2 === 0 ? 'justify-start' : 'justify-end')}>
-                        <Skeleton className={cn('h-12 rounded-2xl', i % 2 === 0 ? 'w-2/5' : 'w-1/3')} />
+                        <Skeleton className={cn('h-11 rounded-[18px]', i % 2 === 0 ? 'w-2/5 rounded-bl-md' : 'w-1/3 rounded-br-md')} />
                       </div>
                     ))}
                   </div>
@@ -2253,7 +2261,7 @@ export function CommunityView({
                   <>
                     {hasMore && (
                       <div className="mb-3 flex justify-center">
-                        <Button variant="outline" size="sm" onClick={() => void loadEarlier()} disabled={loadingEarlier} className="gap-1.5 text-xs">
+                        <Button variant="outline" size="sm" onClick={() => void loadEarlier()} disabled={loadingEarlier} className="h-9 gap-1.5 rounded-full bg-card px-4 text-xs shadow-sm">
                           {loadingEarlier ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <ArrowDownToLine className="h-3.5 w-3.5 rotate-180" />}
                           Load earlier messages
                         </Button>
@@ -2261,11 +2269,11 @@ export function CommunityView({
                     )}
                     {messages.length === 0 && (
                       <div className="flex h-full flex-col items-center justify-center gap-2 text-center">
-                        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
-                          <MessageSquare className="h-6 w-6 text-primary" />
+                        <div className="flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-primary/20 to-primary/5 ring-1 ring-inset ring-primary/15">
+                          <MessageSquare className="h-7 w-7 text-primary" />
                         </div>
-                        <p className="text-sm font-medium">No messages yet</p>
-                        <p className="text-xs text-muted-foreground">Be the first to say hello.</p>
+                        <p className="text-[15px] font-semibold">No messages yet</p>
+                        <p className="text-[13px] text-muted-foreground">Be the first to say hello 👋</p>
                       </div>
                     )}
                     {messages.map((m, i) => {
@@ -2288,83 +2296,98 @@ export function CommunityView({
                           dmOther?.lastReadAt &&
                           new Date(dmOther.lastReadAt).getTime() >= new Date(m.createdAt).getTime()
                       )
+                      // bubble grouping: tail + avatar only on the last
+                      // message of a same-sender run (WhatsApp/Telegram style)
+                      const next = messages[i + 1]
+                      const groupEnd =
+                        !next ||
+                        next.senderId !== m.senderId ||
+                        next.senderName !== m.senderName ||
+                        new Date(next.createdAt).toDateString() !== new Date(m.createdAt).toDateString()
                       return (
                         <div key={m.id} data-mid={m.id} className={cn('rounded-xl transition-colors', highlightId === m.id && 'bg-primary/10 ring-1 ring-primary/40')}>
                           {newDay && (
-                            <div className="my-4 flex items-center gap-3">
-                              <span className="h-px flex-1 bg-border" />
-                              <span className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground">{dayLabel(m.createdAt)}</span>
-                              <span className="h-px flex-1 bg-border" />
+                            <div className="mb-3 mt-4 flex justify-center first:mt-1">
+                              <span className="rounded-full border border-border/60 bg-card px-3 py-1 text-[11px] font-semibold text-muted-foreground shadow-sm">
+                                {dayLabel(m.createdAt)}
+                              </span>
                             </div>
                           )}
                           <motion.div
                             initial={initialLoadDone.current ? { opacity: 0, y: 6 } : false}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.15 }}
-                            className={cn('group/msg flex items-end gap-2', own ? 'justify-end' : 'justify-start', showName ? 'mt-2.5' : 'mt-0.5')}
+                            className={cn('group/msg flex items-end gap-1.5 sm:gap-2', own ? 'justify-end' : 'justify-start', newDay ? 'mt-0' : senderChanged ? 'mt-3' : 'mt-[3px]')}
                           >
                             {!own && (
                               <span
                                 className={cn(
-                                  'hidden h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gradient-to-br text-[10px] font-bold text-foreground sm:flex',
+                                  'hidden h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br text-[11px] font-bold text-white shadow-sm ring-1 ring-inset ring-white/20 sm:flex',
                                   gradientFor(senderSeed),
-                                  senderChanged ? 'opacity-100' : 'opacity-0'
+                                  groupEnd ? 'opacity-100' : 'opacity-0'
                                 )}
-                                aria-hidden={!senderChanged}
+                                aria-hidden={!groupEnd}
                               >
                                 {initialsOf(m.senderName)}
                               </span>
                             )}
-                            <div className={cn('relative max-w-[78%] sm:max-w-[68%]', own ? 'items-end' : 'items-start')}>
-                              {showName && (
-                                <p className="mb-0.5 flex items-center gap-1.5 pl-1">
-                                  <span className="text-[11px] font-semibold" style={{ color: `var(--chart-${(senderSeed.charCodeAt(0) % 5) + 1})` }}>
-                                    {m.senderName}
-                                  </span>
-                                  {m.isGuest && (
-                                    <span
-                                      className="rounded bg-muted-foreground/15 px-1 py-px text-[9px] font-bold uppercase tracking-wider text-muted-foreground"
-                                      title="Posted without an account"
-                                    >
-                                      Guest
-                                    </span>
-                                  )}
-                                </p>
-                              )}
+                            <div className={cn('relative max-w-[82%] sm:max-w-[68%]', own ? 'items-end' : 'items-start')}>
                               {deleted ? (
                                 /* ---------- tombstone ---------- */
                                 <div
                                   className={cn(
-                                    'flex items-center gap-1.5 whitespace-pre-wrap break-words rounded-2xl border border-dashed px-3.5 py-2 text-sm italic leading-relaxed text-muted-foreground',
-                                    own ? 'rounded-br-md' : 'rounded-bl-md'
+                                    'whitespace-pre-wrap break-words rounded-[18px] border border-dashed border-border bg-card/60 px-3 py-[7px] text-sm italic leading-relaxed text-muted-foreground',
+                                    own ? (groupEnd ? 'rounded-br-[6px]' : 'rounded-br-[18px]') : groupEnd ? 'rounded-bl-[6px]' : 'rounded-bl-[18px]'
                                   )}
                                   title={new Date(m.createdAt).toLocaleString()}
                                 >
-                                  <Ban className="h-3.5 w-3.5 shrink-0" />
-                                  This message was deleted
+                                  {showName && (
+                                    <span className="mb-0.5 block truncate text-xs font-bold not-italic" style={{ color: `var(--chart-${(senderSeed.charCodeAt(0) % 5) + 1})` }}>
+                                      {m.senderName}
+                                    </span>
+                                  )}
+                                  <span className="flex items-center gap-1.5">
+                                    <Ban className="h-3.5 w-3.5 shrink-0" />
+                                    This message was deleted
+                                  </span>
                                 </div>
                               ) : (
                                 <div
                                   className={cn(
-                                    'whitespace-pre-wrap break-words rounded-2xl px-3.5 py-2 text-sm leading-relaxed',
+                                    'whitespace-pre-wrap break-words rounded-[18px] px-3 py-[7px] text-[14.5px] leading-[1.45] shadow-[0_1px_2px_rgb(0_0_0/0.10)] after:block after:clear-both after:content-[""]',
                                     own
-                                      ? 'rounded-br-md bg-primary text-primary-foreground'
-                                      : 'rounded-bl-md bg-muted text-foreground'
+                                      ? cn('bg-gradient-to-br from-primary to-primary/85 text-primary-foreground', groupEnd ? 'rounded-br-[6px]' : 'rounded-br-[18px]')
+                                      : cn('border border-border/50 bg-card text-foreground', groupEnd ? 'rounded-bl-[6px]' : 'rounded-bl-[18px]')
                                   )}
                                   title={new Date(m.createdAt).toLocaleString()}
                                 >
+                                  {showName && (
+                                    <p className="mb-0.5 flex items-center gap-1.5">
+                                      <span className="truncate text-xs font-bold" style={{ color: `var(--chart-${(senderSeed.charCodeAt(0) % 5) + 1})` }}>
+                                        {m.senderName}
+                                      </span>
+                                      {m.isGuest && (
+                                        <span
+                                          className="shrink-0 rounded-full bg-muted-foreground/15 px-1.5 py-px text-[9px] font-bold uppercase tracking-wider text-muted-foreground"
+                                          title="Posted without an account"
+                                        >
+                                          Guest
+                                        </span>
+                                      )}
+                                    </p>
+                                  )}
                                   {m.replyTo && (
                                     <button
                                       type="button"
                                       onClick={() => scrollToMessage(m.replyTo!.id)}
                                       className={cn(
-                                        'mb-1.5 flex w-full items-stretch gap-1.5 overflow-hidden rounded-lg text-left',
+                                        'mb-1.5 flex w-full items-stretch gap-2 overflow-hidden rounded-[10px] text-left transition-opacity hover:opacity-90',
                                         own ? 'bg-primary-foreground/15' : 'bg-background/70'
                                       )}
                                       aria-label={`Jump to the message from ${m.replyTo.senderName}`}
                                     >
-                                      <span className={cn('w-0.5 shrink-0', own ? 'bg-primary-foreground/60' : 'bg-primary/60')} />
-                                      <span className="min-w-0 py-1 pr-2">
+                                      <span className={cn('w-[3px] shrink-0 rounded-full', own ? 'bg-primary-foreground/70' : 'bg-primary')} />
+                                      <span className="min-w-0 py-1.5 pr-2.5">
                                         <span className={cn('block truncate text-[11px] font-semibold', own ? 'text-primary-foreground/90' : 'text-primary')}>
                                           {m.replyTo.senderName}
                                         </span>
@@ -2389,12 +2412,33 @@ export function CommunityView({
                                       onVote={(i) => void votePoll(m, i)}
                                     />
                                   )}
+                                  <span
+                                    className={cn(
+                                      'relative top-[5px] float-right ml-2.5 flex items-center gap-1 text-[10.5px] leading-none',
+                                      own ? 'text-primary-foreground/75' : 'text-muted-foreground'
+                                    )}
+                                  >
+                                    {m.pinnedAt && <Pin className="h-3 w-3 rotate-45" aria-label={t('comm.pinned')} />}
+                                    {m.editedAt && <span>{t('comm.edited')}</span>}
+                                    <span>{clockLabel(m.createdAt)}</span>
+                                    {own &&
+                                      (seen ? (
+                                        <>
+                                          <CheckCheck className="h-4 w-4 text-sky-300" aria-hidden />
+                                          <span className="sr-only">Seen</span>
+                                        </>
+                                      ) : meta?.type === 'dm' ? (
+                                        <CheckCheck className="h-4 w-4 opacity-70" aria-hidden />
+                                      ) : (
+                                        <Check className="h-4 w-4 opacity-70" aria-hidden />
+                                      ))}
+                                  </span>
                                 </div>
                               )}
                               {pickerFor === m.id && (
                                 <div
                                   className={cn(
-                                    'absolute z-20 flex -translate-y-full items-center gap-0.5 rounded-xl border bg-popover p-1 shadow-lg',
+                                    'absolute z-20 flex max-w-[calc(100vw-2rem)] -translate-y-full items-center gap-0.5 overflow-x-auto rounded-full border border-border/60 bg-popover px-1.5 py-1 shadow-xl [scrollbar-width:none]',
                                     own ? 'right-0' : 'left-0 sm:left-8'
                                   )}
                                   style={{ top: '-0.4rem' }}
@@ -2406,7 +2450,7 @@ export function CommunityView({
                                       key={e}
                                       type="button"
                                       onClick={() => void toggleReaction(m.id, e)}
-                                      className="rounded-lg p-1 text-base leading-none transition-transform hover:scale-125 hover:bg-muted"
+                                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-xl leading-none transition-transform hover:scale-125 hover:bg-muted active:scale-110"
                                       aria-label={`React ${e}`}
                                     >
                                       {e}
@@ -2415,13 +2459,13 @@ export function CommunityView({
                                 </div>
                               )}
                               {!deleted && reactions[m.id]?.length > 0 && (
-                                <div className={cn('mt-1 flex flex-wrap gap-1', own ? 'justify-end' : 'justify-start')}>
+                                <div className={cn('relative z-10 -mt-2 flex flex-wrap gap-1 px-1.5', own ? 'justify-end' : 'justify-start')}>
                                   {reactions[m.id].map((chip) =>
                                     guestView ? (
                                       /* guests see reactions read-only — reacting needs an account */
                                       <span
                                         key={chip.emoji}
-                                        className="flex items-center gap-0.5 rounded-full border border-border bg-background px-1.5 py-0.5 text-[11px] leading-none text-muted-foreground"
+                                        className="flex items-center gap-1 rounded-full border border-border/70 bg-card px-2 py-[3px] text-[11px] leading-none text-muted-foreground shadow-sm"
                                         aria-label={`${chip.emoji} ${chip.count} reactions`}
                                         title="Sign in to react"
                                       >
@@ -2434,10 +2478,10 @@ export function CommunityView({
                                         type="button"
                                         onClick={() => void toggleReaction(m.id, chip.emoji)}
                                         className={cn(
-                                          'flex items-center gap-0.5 rounded-full border px-1.5 py-0.5 text-[11px] leading-none transition-colors',
+                                          'flex items-center gap-1 rounded-full border px-2 py-[3px] text-[11px] leading-none shadow-sm transition-all active:scale-95',
                                           chip.mine
                                             ? 'border-primary/60 bg-primary/10 text-foreground'
-                                            : 'border-border bg-background text-muted-foreground hover:border-primary/40'
+                                            : 'border-border/70 bg-card text-muted-foreground hover:border-primary/40'
                                         )}
                                         aria-label={`${chip.emoji} ${chip.count} — ${chip.mine ? 'remove your reaction' : 'react too'}`}
                                       >
@@ -2449,7 +2493,7 @@ export function CommunityView({
                                 </div>
                               )}
                               {!deleted && (
-                                <div className={cn('mt-0.5 flex items-center gap-1.5 px-1', own ? 'justify-end' : 'justify-start')}>
+                                <div className={cn('mt-px flex h-5 items-center gap-0.5 px-1', own ? 'justify-end' : 'justify-start')}>
                                   {!guestView && (
                                     <button
                                       type="button"
@@ -2458,7 +2502,7 @@ export function CommunityView({
                                         setEmojiOpen(false)
                                         composerRef.current?.focus()
                                       }}
-                                      className="rounded p-0.5 text-muted-foreground opacity-50 transition-opacity hover:text-foreground focus-visible:opacity-100 md:opacity-0 md:group-hover/msg:opacity-100"
+                                      className="rounded-full p-[3px] text-muted-foreground opacity-60 transition hover:bg-card hover:text-foreground focus-visible:opacity-100 md:opacity-0 md:group-hover/msg:opacity-100"
                                       aria-label={`Reply to ${m.senderName}`}
                                     >
                                       <CornerUpLeft className="h-3 w-3" />
@@ -2468,7 +2512,7 @@ export function CommunityView({
                                     <button
                                       type="button"
                                       onClick={() => setPickerFor((p) => (p === m.id ? null : m.id))}
-                                      className="rounded p-0.5 text-muted-foreground opacity-50 transition-opacity hover:text-foreground focus-visible:opacity-100 md:opacity-0 md:group-hover/msg:opacity-100"
+                                      className="rounded-full p-[3px] text-muted-foreground opacity-60 transition hover:bg-card hover:text-foreground focus-visible:opacity-100 md:opacity-0 md:group-hover/msg:opacity-100"
                                       aria-label="Add reaction"
                                     >
                                       <Smile className="h-3 w-3" />
@@ -2480,7 +2524,7 @@ export function CommunityView({
                                       void navigator.clipboard.writeText(m.body)
                                       toast({ title: 'Message copied' })
                                     }}
-                                    className="rounded p-0.5 text-muted-foreground opacity-50 transition-opacity hover:text-foreground focus-visible:opacity-100 md:opacity-0 md:group-hover/msg:opacity-100"
+                                    className="rounded-full p-[3px] text-muted-foreground opacity-60 transition hover:bg-card hover:text-foreground focus-visible:opacity-100 md:opacity-0 md:group-hover/msg:opacity-100"
                                     aria-label="Copy message"
                                   >
                                     <Copy className="h-3 w-3" />
@@ -2492,7 +2536,7 @@ export function CommunityView({
                                         setEditTarget(m)
                                         setEditValue(m.body)
                                       }}
-                                      className="rounded p-0.5 text-muted-foreground opacity-50 transition-opacity hover:text-foreground focus-visible:opacity-100 md:opacity-0 md:group-hover/msg:opacity-100"
+                                      className="rounded-full p-[3px] text-muted-foreground opacity-60 transition hover:bg-card hover:text-foreground focus-visible:opacity-100 md:opacity-0 md:group-hover/msg:opacity-100"
                                       aria-label={t('comm.edit')}
                                       title={t('comm.edit')}
                                     >
@@ -2504,7 +2548,7 @@ export function CommunityView({
                                       type="button"
                                       onClick={() => void togglePin(m)}
                                       className={cn(
-                                        'rounded p-0.5 transition-opacity focus-visible:opacity-100 md:opacity-0 md:group-hover/msg:opacity-100',
+                                        'rounded-full p-[3px] transition hover:bg-card focus-visible:opacity-100 md:opacity-0 md:group-hover/msg:opacity-100',
                                         m.pinnedAt ? 'text-primary opacity-100 md:opacity-100' : 'text-muted-foreground opacity-50 hover:text-foreground'
                                       )}
                                       aria-label={m.pinnedAt ? t('comm.unpin') : t('comm.pin')}
@@ -2521,7 +2565,7 @@ export function CommunityView({
                                           setReportTarget(m)
                                           setReportReason('')
                                         }}
-                                        className="rounded p-0.5 text-muted-foreground opacity-50 transition-opacity hover:text-destructive focus-visible:opacity-100 md:opacity-0 md:group-hover/msg:opacity-100"
+                                        className="rounded-full p-[3px] text-muted-foreground opacity-60 transition hover:bg-card hover:text-destructive focus-visible:opacity-100 md:opacity-0 md:group-hover/msg:opacity-100"
                                         aria-label={t('comm.reportMessage')}
                                         title={t('comm.report')}
                                       >
@@ -2534,7 +2578,7 @@ export function CommunityView({
                                             ? void setBlocked({ id: m.senderId!, name: m.senderName }, false)
                                             : setBlockTarget({ id: m.senderId!, name: m.senderName })
                                         }
-                                        className="rounded p-0.5 text-muted-foreground opacity-50 transition-opacity hover:text-destructive focus-visible:opacity-100 md:opacity-0 md:group-hover/msg:opacity-100"
+                                        className="rounded-full p-[3px] text-muted-foreground opacity-60 transition hover:bg-card hover:text-destructive focus-visible:opacity-100 md:opacity-0 md:group-hover/msg:opacity-100"
                                         aria-label={isBlocked(m.senderId) ? t('comm.unblock') : t('comm.block')}
                                         title={isBlocked(m.senderId) ? t('comm.unblock') : t('comm.block')}
                                       >
@@ -2548,26 +2592,16 @@ export function CommunityView({
                                     <button
                                       type="button"
                                       onClick={() => setConfirmDelete(m.id)}
-                                      className="rounded p-0.5 text-muted-foreground opacity-50 transition-opacity hover:text-destructive focus-visible:opacity-100 md:opacity-0 md:group-hover/msg:opacity-100"
+                                      className="rounded-full p-[3px] text-muted-foreground opacity-60 transition hover:bg-card hover:text-destructive focus-visible:opacity-100 md:opacity-0 md:group-hover/msg:opacity-100"
                                       aria-label="Delete message"
                                     >
                                       <Trash2 className="h-3 w-3" />
                                     </button>
                                   )}
-                                  {m.pinnedAt && <Pin className="h-3 w-3 text-primary" aria-label={t('comm.pinned')} />}
-                                  <p className="text-[10px] text-muted-foreground">
-                                    {clockLabel(m.createdAt)}
-                                    {m.editedAt && <span> · {t('comm.edited')}</span>}
-                                  </p>
-                                  {seen && (
-                                    <span className="flex items-center gap-0.5 text-[10px] font-medium text-primary">
-                                      <CheckCheck className="h-3 w-3" /> Seen
-                                    </span>
-                                  )}
                                 </div>
                               )}
                               {deleted && (
-                                <p className={cn('mt-0.5 px-1 text-[10px] text-muted-foreground/60', own ? 'text-right' : 'text-left')}>
+                                <p className={cn('mt-0.5 px-1.5 text-[10.5px] text-muted-foreground/70', own ? 'text-right' : 'text-left')}>
                                   {clockLabel(m.createdAt)}
                                 </p>
                               )}
@@ -2580,21 +2614,21 @@ export function CommunityView({
                       <motion.div
                         initial={{ opacity: 0, y: 6 }}
                         animate={{ opacity: 1, y: 0 }}
-                        className="mt-1.5 flex items-end gap-2"
+                        className="mt-3 flex items-end gap-1.5 sm:gap-2"
                       >
                         <span
                           className={cn(
-                            'flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gradient-to-br text-[10px] font-bold text-foreground',
+                            'hidden h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br text-[11px] font-bold text-white shadow-sm ring-1 ring-inset ring-white/20 sm:flex',
                             gradientFor(typing[0].userId)
                           )}
                         >
                           {initialsOf(typing[0].name)}
                         </span>
-                        <div className="flex items-center gap-1 rounded-2xl rounded-bl-md bg-muted px-4 py-3" aria-label={`${typing[0].name} is typing`}>
+                        <div className="flex items-center gap-1 rounded-[18px] rounded-bl-[6px] border border-border/50 bg-card px-4 py-3.5 shadow-[0_1px_2px_rgb(0_0_0/0.10)]" aria-label={`${typing[0].name} is typing`}>
                           {[0, 1, 2].map((i) => (
                             <span
                               key={i}
-                              className="h-1.5 w-1.5 animate-bounce rounded-full bg-muted-foreground/70"
+                              className="h-[7px] w-[7px] animate-bounce rounded-full bg-primary/60"
                               style={{ animationDelay: `${i * 150}ms`, animationDuration: '900ms' }}
                             />
                           ))}
@@ -2615,7 +2649,7 @@ export function CommunityView({
                     const el = listRef.current
                     if (el) el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' })
                   }}
-                  className="absolute bottom-24 right-6 flex h-9 w-9 items-center justify-center rounded-full border bg-card text-foreground shadow-lg transition-transform hover:scale-105"
+                  className="absolute bottom-28 right-4 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-border/60 bg-card text-foreground shadow-xl transition-transform hover:scale-105 active:scale-95 sm:right-6"
                   aria-label="Jump to latest messages"
                 >
                   <ArrowDown className="h-4 w-4" />
@@ -2623,7 +2657,7 @@ export function CommunityView({
               )}
 
               {/* composer */}
-              <div className="border-t p-2.5 sm:p-3">
+              <div className="shrink-0 px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-1.5 sm:px-3 sm:pb-3">
                 {guestView && guestEditing && (
                   /* ---------------- guest name editor ---------------- */
                   <div className="mb-2 flex items-center gap-2">
@@ -2641,10 +2675,10 @@ export function CommunityView({
                         }
                         if (e.key === 'Escape') setGuestEditing(false)
                       }}
-                      className="h-10 min-h-[44px] flex-1"
+                      className="h-11 min-h-[44px] flex-1 rounded-full bg-card px-4 shadow-sm"
                     />
                     <span className="shrink-0 text-[10px] text-muted-foreground">{guestDraft.trim().length}/24</span>
-                    <Button type="button" variant="outline" size="icon" onClick={() => setGuestEditing(false)} aria-label="Cancel name edit" className="h-10 w-10 shrink-0">
+                    <Button type="button" variant="outline" size="icon" onClick={() => setGuestEditing(false)} aria-label="Cancel name edit" className="h-11 w-11 shrink-0 rounded-full shadow-sm">
                       <X className="h-4 w-4" />
                     </Button>
                     <Button
@@ -2653,15 +2687,16 @@ export function CommunityView({
                       onClick={saveGuestName}
                       disabled={guestDraft.trim().length < 2}
                       aria-label="Save guest name"
-                      className="h-10 w-10 shrink-0"
+                      className="h-11 w-11 shrink-0 rounded-full shadow-sm"
                     >
                       <Check className="h-4 w-4" />
                     </Button>
                   </div>
                 )}
                 {replyTo && (
-                  <div className="mb-2 flex items-center gap-2 rounded-xl border border-primary/30 bg-primary/5 px-2.5 py-1.5">
-                    <CornerUpLeft className="h-3.5 w-3.5 shrink-0 text-primary" />
+                  <div className="mb-2 flex items-stretch gap-2 overflow-hidden rounded-2xl border border-border/60 bg-card py-2 pl-0 pr-2 shadow-sm">
+                    <span className="w-1 shrink-0 rounded-r-full bg-primary" aria-hidden />
+                    <CornerUpLeft className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
                     <button
                       type="button"
                       onClick={() => scrollToMessage(replyTo.id)}
@@ -2678,7 +2713,7 @@ export function CommunityView({
                     <button
                       type="button"
                       onClick={() => setReplyTo(null)}
-                      className="rounded p-1 text-muted-foreground hover:bg-muted hover:text-foreground"
+                      className="flex h-7 w-7 shrink-0 items-center justify-center self-center rounded-full bg-muted text-muted-foreground transition-colors hover:text-foreground"
                       aria-label="Cancel reply"
                     >
                       <X className="h-3.5 w-3.5" />
@@ -2700,7 +2735,7 @@ export function CommunityView({
                         setGuestDraft(guestName)
                         setGuestEditing(true)
                       }}
-                      className="flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-xl border border-border bg-background px-2.5 text-xs font-medium text-foreground transition-colors hover:border-primary/50"
+                      className="flex min-h-[48px] shrink-0 items-center gap-1.5 rounded-full border border-border/70 bg-card px-2.5 text-xs font-medium text-foreground shadow-sm transition-colors hover:border-primary/50"
                       title="Edit your guest name"
                       aria-label="Edit your guest name"
                     >
@@ -2734,15 +2769,18 @@ export function CommunityView({
                       maxLength={2000}
                       placeholder={`Say hi as ${guestName || 'Guest'}…`}
                       aria-label="Message the lobby as a guest"
-                      className="max-h-[132px] min-h-[44px] w-full resize-none rounded-xl border border-input bg-background px-3.5 py-2.5 text-sm outline-none ring-ring transition-shadow placeholder:text-muted-foreground focus-visible:ring-2 disabled:opacity-50"
+                      className="max-h-[132px] min-h-[48px] w-full resize-none rounded-[26px] border border-border/70 bg-card px-4 py-[13px] text-[15px] leading-snug shadow-[0_2px_10px_rgb(0_0_0/0.06)] outline-none transition-colors placeholder:text-muted-foreground/80 focus:border-primary/40 disabled:opacity-50"
                     />
                     <Button
                       type="submit"
                       disabled={!draft.trim() || sending}
-                      className="h-11 min-h-[44px] w-11 shrink-0 rounded-xl"
+                      className={cn(
+                        'h-12 min-h-[48px] w-12 shrink-0 rounded-full transition-all',
+                        !draft.trim() || sending ? 'scale-95 bg-muted text-muted-foreground shadow-none' : 'glow-primary hover:scale-105 active:scale-95'
+                      )}
                       aria-label="Send message"
                     >
-                      {sending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
+                      {sending ? <Loader2 className="h-5 w-5 animate-spin" /> : <Send className="h-5 w-5 translate-x-px" />}
                     </Button>
                   </form>
                 ) : (
@@ -2760,13 +2798,13 @@ export function CommunityView({
                   }}
                 />
                 {pendingImage && (
-                  <div className="mb-2 flex items-center gap-2.5 rounded-xl border border-primary/30 bg-primary/5 px-2.5 py-2">
-                    <img src={pendingImage} alt={t('comm.sharedImage')} className="h-12 w-12 shrink-0 rounded-lg object-cover" />
+                  <div className="mb-2 flex items-center gap-2.5 rounded-2xl border border-border/60 bg-card px-2.5 py-2 shadow-sm">
+                    <img src={pendingImage} alt={t('comm.sharedImage')} className="h-12 w-12 shrink-0 rounded-xl object-cover ring-1 ring-foreground/10" />
                     <span className="min-w-0 flex-1 truncate text-xs text-muted-foreground">{t('comm.attachImage')}</span>
                     <button
                       type="button"
                       onClick={() => setPendingImage(null)}
-                      className="rounded p-1 text-muted-foreground hover:bg-muted hover:text-foreground"
+                      className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground transition-colors hover:text-foreground"
                       aria-label={t('comm.removeImage')}
                     >
                       <X className="h-4 w-4" />
@@ -2780,6 +2818,7 @@ export function CommunityView({
                   }}
                   className="flex items-end gap-2"
                 >
+                  <div className="flex min-w-0 flex-1 items-end rounded-[26px] border border-border/70 bg-card px-1 shadow-[0_2px_10px_rgb(0_0_0/0.06)] transition-colors focus-within:border-primary/40">
                   <div className="relative flex items-end">
                     <Button
                       type="button"
@@ -2791,13 +2830,13 @@ export function CommunityView({
                       }}
                       aria-label="Insert emoji"
                       aria-expanded={emojiOpen}
-                      className="h-10 w-9 shrink-0 rounded-xl text-muted-foreground hover:text-foreground"
+                      className="h-11 w-10 shrink-0 rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
                     >
-                      <Smile className="h-5 w-5" />
+                      <Smile className="h-6 w-6" />
                     </Button>
                     {emojiOpen && (
                       <div
-                        className="absolute bottom-12 left-0 z-30 w-64 rounded-xl border bg-popover p-2 shadow-lg"
+                        className="absolute bottom-14 left-0 z-30 w-[19rem] max-w-[calc(100vw-2rem)] rounded-3xl border border-border/60 bg-popover p-2.5 shadow-xl"
                         role="menu"
                         aria-label="Pick an emoji"
                       >
@@ -2810,7 +2849,7 @@ export function CommunityView({
                                 setDraft((d) => (d.length + e.length > 2000 ? d : d + e))
                                 composerRef.current?.focus()
                               }}
-                              className="rounded-lg p-1 text-lg leading-none transition-transform hover:scale-125 hover:bg-muted"
+                              className="flex h-9 items-center justify-center rounded-full text-xl leading-none transition-transform hover:scale-125 hover:bg-muted active:scale-110"
                               aria-label={`Insert ${e}`}
                             >
                               {e}
@@ -2820,7 +2859,7 @@ export function CommunityView({
                         <button
                           type="button"
                           onClick={() => setEmojiOpen(false)}
-                          className="mt-1.5 w-full rounded-lg py-1 text-[11px] text-muted-foreground hover:bg-muted hover:text-foreground"
+                          className="mt-1.5 w-full rounded-full py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
                         >
                           Close
                         </button>
@@ -2839,13 +2878,13 @@ export function CommunityView({
                       aria-label={t('comm.attach')}
                       aria-expanded={attachOpen}
                       title={t('comm.attach')}
-                      className="h-10 w-9 shrink-0 rounded-xl text-muted-foreground hover:text-foreground"
+                      className="h-11 w-10 shrink-0 rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
                     >
-                      {imageBusy ? <Loader2 className="h-[18px] w-[18px] animate-spin" /> : <Plus className="h-5 w-5" />}
+                      {imageBusy ? <Loader2 className="h-5 w-5 animate-spin" /> : <Plus className={cn('h-6 w-6 transition-transform duration-200', attachOpen && 'rotate-45')} />}
                     </Button>
                     {attachOpen && (
                       <div
-                        className="absolute bottom-12 left-0 z-30 w-56 max-w-[calc(100vw-2rem)] rounded-xl border bg-popover p-1.5 shadow-lg"
+                        className="absolute bottom-14 left-0 z-30 w-60 max-w-[calc(100vw-2rem)] rounded-3xl border border-border/60 bg-popover p-1.5 shadow-xl"
                         role="menu"
                         aria-label={t('comm.attach')}
                       >
@@ -2868,9 +2907,9 @@ export function CommunityView({
                               setAttachOpen(false)
                               item.run()
                             }}
-                            className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-sm transition-colors hover:bg-muted"
+                            className="flex w-full items-center gap-3 rounded-2xl px-2.5 py-2 text-left text-sm font-medium transition-colors hover:bg-muted active:bg-muted"
                           >
-                            <item.icon className="h-4 w-4 shrink-0 text-primary" />
+                            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/12"><item.icon className="h-[18px] w-[18px] text-primary" /></span>
                             <span className="min-w-0 truncate">{item.label}</span>
                           </button>
                         ))}
@@ -2880,7 +2919,7 @@ export function CommunityView({
                   <div className="relative min-w-0 flex-1">
                     {mention && mentionCandidates.length > 0 && (
                       <div
-                        className="absolute bottom-full left-0 z-30 mb-1 w-64 overflow-hidden rounded-xl border bg-popover shadow-lg"
+                        className="absolute bottom-full left-0 z-30 mb-2 w-64 max-w-[calc(100vw-2rem)] overflow-hidden rounded-2xl border border-border/60 bg-popover p-1 shadow-xl"
                         role="listbox"
                         aria-label="Mention a member"
                       >
@@ -2896,11 +2935,11 @@ export function CommunityView({
                             }}
                             onMouseEnter={() => setMentionIdx(i)}
                             className={cn(
-                              'flex w-full items-center gap-2 px-3 py-2 text-left text-sm transition-colors',
+                              'flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-left text-sm transition-colors',
                               i === mentionIdx ? 'bg-primary/10 text-primary' : 'hover:bg-muted'
                             )}
                           >
-                            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/15 text-[10px] font-bold uppercase text-primary">
+                            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/15 text-xs font-bold uppercase text-primary">
                               {m.name.slice(0, 1)}
                             </span>
                             <span className="truncate">{m.name}</span>
@@ -2948,17 +2987,29 @@ export function CommunityView({
                       rows={1}
                       maxLength={2000}
                       placeholder={canMention ? `Message ${activeTitle}… (@ to mention)` : 'Type a message…'}
-                      className="max-h-[132px] min-h-[40px] w-full resize-none rounded-xl border border-input bg-background px-3.5 py-2.5 text-sm outline-none ring-ring transition-shadow placeholder:text-muted-foreground focus-visible:ring-2 disabled:opacity-50"
+                      className="max-h-[132px] min-h-[44px] w-full resize-none bg-transparent px-1.5 py-[11px] text-[15px] leading-snug outline-none placeholder:text-muted-foreground/80 disabled:opacity-50"
                     />
                   </div>
-                  <Button type="submit" size="icon" disabled={(!draft.trim() && !pendingImage) || sending} className="h-10 w-10 shrink-0 rounded-xl" aria-label="Send message">
-                    {sending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
+                  </div>
+                  <Button
+                    type="submit"
+                    size="icon"
+                    disabled={(!draft.trim() && !pendingImage) || sending}
+                    className={cn(
+                      'h-12 w-12 shrink-0 rounded-full transition-all',
+                      (!draft.trim() && !pendingImage) || sending
+                        ? 'scale-95 bg-muted text-muted-foreground shadow-none'
+                        : 'glow-primary hover:scale-105 active:scale-95'
+                    )}
+                    aria-label="Send message"
+                  >
+                    {sending ? <Loader2 className="h-5 w-5 animate-spin" /> : <Send className="h-5 w-5 translate-x-px" />}
                   </Button>
                 </form>
                 </>
                 )}
                 {draft.length > 1800 && (
-                  <p className="mt-1 text-right text-[10px] text-muted-foreground">{draft.length}/2000</p>
+                  <p className="mt-1 pr-16 text-right text-[10px] text-muted-foreground">{draft.length}/2000</p>
                 )}
               </div>
             </>
@@ -3061,7 +3112,7 @@ export function CommunityView({
             <DialogTitle>{t('comm.reportMessage')}</DialogTitle>
           </DialogHeader>
           {reportTarget && (
-            <p className="line-clamp-3 rounded-xl bg-muted px-3 py-2 text-xs text-muted-foreground">
+            <p className="line-clamp-3 rounded-2xl bg-muted px-3.5 py-2.5 text-[13px] leading-relaxed text-muted-foreground">
               <span className="font-semibold text-foreground">{reportTarget.senderName}: </span>
               {reportTarget.body}
             </p>
@@ -3125,7 +3176,7 @@ export function CommunityView({
                       setPinnedListOpen(false)
                       scrollToMessage(m.id)
                     }}
-                    className="min-w-0 flex-1 rounded-xl px-2.5 py-2 text-left transition-colors hover:bg-muted"
+                    className="min-w-0 flex-1 rounded-2xl px-3 py-2.5 text-left transition-colors hover:bg-muted"
                   >
                     <span className="block truncate text-xs font-semibold">{m.senderName}</span>
                     <span className="mt-0.5 line-clamp-2 block break-words text-xs text-muted-foreground">{m.body}</span>
@@ -3240,7 +3291,7 @@ function UserResultRow({
         selected ? 'bg-primary/12' : 'hover:bg-muted'
       )}
     >
-      <span className={cn('flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br text-xs font-bold text-foreground', gradientFor(user.id))}>
+      <span className={cn('flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br text-[13px] font-bold text-white shadow-sm ring-1 ring-inset ring-white/20', gradientFor(user.id))}>
         {initialsOf(user.name)}
       </span>
       <span className="min-w-0 flex-1">
@@ -3348,7 +3399,7 @@ function NewChatDialog({
           <DialogTitle>New chat</DialogTitle>
         </DialogHeader>
 
-        <div className="flex gap-1.5 rounded-xl bg-muted p-1">
+        <div className="flex gap-1 rounded-full bg-muted p-1">
           {(['dm', 'group'] as const).map((m) => (
             <button
               key={m}
@@ -3853,10 +3904,10 @@ function GroupInfoDialog({
               const memberIsAdmin = m.role === 'admin'
               const isMe = m.id === meId
               return (
-                <li key={m.id} className="flex min-w-0 items-center gap-2.5 rounded-xl px-2 py-1.5 hover:bg-muted/60">
+                <li key={m.id} className="flex min-w-0 items-center gap-3 rounded-2xl px-2.5 py-2 hover:bg-muted/60">
                   <span
                     className={cn(
-                      'relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br text-[10px] font-bold text-foreground',
+                      'relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br text-xs font-bold text-white shadow-sm ring-1 ring-inset ring-white/20',
                       gradientFor(m.id)
                     )}
                   >
@@ -3937,7 +3988,7 @@ function GroupInfoDialog({
                   <button
                     type="button"
                     onClick={() => onJumpTo(m.id)}
-                    className="min-w-0 flex-1 rounded-xl px-2.5 py-1.5 text-left transition-colors hover:bg-muted"
+                    className="min-w-0 flex-1 rounded-2xl px-3 py-2 text-left transition-colors hover:bg-muted"
                   >
                     <span className="block truncate text-xs font-semibold">{m.senderName}</span>
                     <span className="line-clamp-2 block break-words text-xs text-muted-foreground">{m.body}</span>
