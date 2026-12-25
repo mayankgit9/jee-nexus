@@ -16,8 +16,9 @@ import { PageHeader } from '@/components/nexus/PageHeader'
 import { navigate } from '@/lib/client'
 import { useAiContext } from '@/lib/aiContext'
 import {
-  aiKeyHeaders, ensureAiKeysMigrated, getActiveAiKeyInfo, loadActiveAiKey, subscribeAiKeys,
+  ensureAiKeysMigrated, getActiveAiKeyInfo, subscribeAiKeys,
 } from '@/lib/aiKeys'
+import { AiStreamError, streamAiReply, type AiStreamStatus } from '@/lib/aiStream'
 import { cn } from '@/lib/utils'
 import { useLanguage } from '@/lib/i18n'
 
@@ -69,6 +70,8 @@ export function DoubtSolverView() {
   const [streaming, setStreaming] = useState('')
   const [answer, setAnswer] = useState('')
   const [error, setError] = useState<string | null>(null)
+  const [status, setStatus] = useState<AiStreamStatus | null>(null)
+  const [elapsed, setElapsed] = useState(0)
   const fileRef = useRef<HTMLInputElement | null>(null)
   const abortRef = useRef<AbortController | null>(null)
 
@@ -80,6 +83,13 @@ export function DoubtSolverView() {
   }, [])
 
   useEffect(() => () => abortRef.current?.abort(), [])
+
+  useEffect(() => {
+    if (!busy) { setElapsed(0); return }
+    const started = Date.now()
+    const id = setInterval(() => setElapsed(Math.floor((Date.now() - started) / 1000)), 1000)
+    return () => clearInterval(id)
+  }, [busy])
 
   const pickFile = useCallback(async (file: File | undefined | null) => {
     if (!file) return
@@ -104,60 +114,46 @@ export function DoubtSolverView() {
       return
     }
     setError(null)
-    const loaded = await loadActiveAiKey()
-    if (!loaded) {
-      setHasKey(false)
-      setError('No AI API key found on this device. Add one in Settings first.')
-      return
-    }
     setBusy(true)
     setAnswer('')
     setStreaming('')
+    setStatus(null)
     const controller = new AbortController()
     abortRef.current = controller
     try {
-      const res = await fetch('/api/ai-assistant/image', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          ...aiKeyHeaders(loaded),
-        },
+      const full = await streamAiReply({
+        url: '/api/ai-assistant/image',
         signal: controller.signal,
-        body: JSON.stringify({
+        onStatus: setStatus,
+        onDelta: setStreaming,
+        body: {
           image: { mimeType: image.mimeType, data: image.data },
           prompt: prompt.trim() || undefined,
           mode,
           context: { inTest: ctx.inTest },
-        }),
+        },
       })
-      if (!res.ok) {
-        const data = (await res.json().catch(() => ({}))) as { error?: string }
-        throw new Error(data.error ?? `Request failed (${res.status})`)
-      }
-      let full = ''
-      if (res.body) {
-        const reader = res.body.getReader()
-        const decoder = new TextDecoder()
-        for (;;) {
-          const { done, value } = await reader.read()
-          if (done) break
-          const delta = decoder.decode(value, { stream: true })
-          if (delta) {
-            full += delta
-            setStreaming(full)
-          }
-        }
-      }
-      if (!full.trim()) throw new Error('AI returned an empty reply — try a clearer photo.')
       setAnswer(full)
       setStreaming('')
     } catch (e) {
-      if ((e as Error)?.name !== 'AbortError') setError((e as Error).message || 'Something went wrong — try again.')
+      if ((e as Error)?.name !== 'AbortError') {
+        const err = e as AiStreamError
+        if (err.code === 'no-key') setHasKey(false)
+        // Keep a cut-off partial visible above the error + Retry.
+        if (err.partial?.trim()) setAnswer(err.partial)
+        setStreaming('')
+        setError(
+          err.partial?.trim()
+            ? `${t('ai.cutOff')} ${err.message}`
+            : err.message || 'Something went wrong — try again.'
+        )
+      }
     } finally {
       abortRef.current = null
       setBusy(false)
+      setStatus(null)
     }
-  }, [image, busy, ctx.inTest, prompt, mode])
+  }, [image, busy, ctx.inTest, prompt, mode, t])
 
   const shown = streaming || answer
 
@@ -315,17 +311,40 @@ export function DoubtSolverView() {
           className="min-h-[320px] rounded-[1.75rem] border border-border/70 bg-card p-5 text-card-foreground shadow-[var(--shadow-card)] sm:p-6"
         >
           {error && (
-            <div className="mb-4 rounded-xl border border-destructive/30 bg-destructive/[0.06] px-4 py-3 text-sm text-destructive">
-              {error}
+            <div className="mb-4 rounded-xl border border-destructive/30 bg-destructive/[0.06] px-4 py-3 text-sm text-destructive" role="alert">
+              <p>{error}</p>
+              {image && !busy && !ctx.inTest && (
+                <button
+                  type="button"
+                  onClick={() => void solve()}
+                  className="mt-2 inline-flex min-h-9 items-center gap-1.5 rounded-full bg-destructive/10 px-3.5 py-1.5 text-xs font-bold transition hover:bg-destructive/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-destructive/50"
+                >
+                  <RotateCcw className="h-3.5 w-3.5" /> {t('common.retry')}
+                </button>
+              )}
             </div>
           )}
           {busy && !shown && (
-            <div className="flex items-center gap-2.5 text-sm text-muted-foreground">
-              <Loader2 className="h-4 w-4 animate-spin" /> {t('doubt.reading')}
+            <div className="flex items-center gap-2.5 text-sm text-muted-foreground" aria-live="polite">
+              <Loader2 className="h-4 w-4 animate-spin" />
+              {status?.phase === 'next-key'
+                ? t('ai.tryingNextKey', { label: status.keyLabel })
+                : elapsed >= 15
+                  ? t('ai.stillWorking')
+                  : t('doubt.reading')}
+              {elapsed > 0 && <span>· {t('ai.elapsed', { s: elapsed })}</span>}
             </div>
           )}
           {shown ? (
-            <MathText text={shown} className="[&>*:first-child]:mt-0 [&>*:last-child]:mb-0" />
+            <>
+              <MathText text={shown} className="[&>*:first-child]:mt-0 [&>*:last-child]:mb-0" />
+              {busy && (
+                <span className="mt-2 flex items-center gap-1.5 text-xs text-muted-foreground" aria-live="polite">
+                  <span aria-hidden className="inline-block h-3.5 w-[2px] animate-pulse bg-primary motion-reduce:animate-none" />
+                  {t('ai.typing')}
+                </span>
+              )}
+            </>
           ) : (
             !busy && (
               <div className="flex h-full min-h-[260px] flex-col items-center justify-center gap-2 text-center">

@@ -17,16 +17,18 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import {
-  Bot, KeyRound, Lightbulb, ListChecks, Loader2, Send, Settings, Sigma,
-  Sparkles, Square, Trash2, User, X,
+  Bot, KeyRound, Lightbulb, ListChecks, Loader2, RotateCcw, Send, Settings,
+  Sigma, Sparkles, Square, Trash2, User, X,
 } from 'lucide-react'
 import { MathText } from '@/components/MathText'
 import { Button } from '@/components/ui/button'
 import { navigate } from '@/lib/client'
 import { getAiContext, setAiInTest, useAiContext } from '@/lib/aiContext'
 import {
-  aiKeyHeaders, ensureAiKeysMigrated, getActiveAiKeyInfo, loadActiveAiKey, subscribeAiKeys,
+  ensureAiKeysMigrated, getActiveAiKeyInfo, subscribeAiKeys,
 } from '@/lib/aiKeys'
+import { AiStreamError, streamAiReply, type AiStreamStatus } from '@/lib/aiStream'
+import { useLanguage } from '@/lib/i18n'
 import { cn } from '@/lib/utils'
 
 interface Turn {
@@ -69,7 +71,14 @@ function loadHistory(): Turn[] {
   }
 }
 
+interface FailedAsk {
+  history: Turn[]
+  action: Action
+  snapshot: ReturnType<typeof getAiContext>
+}
+
 export function GeminiAssistant() {
+  const { t } = useLanguage()
   const ctx = useAiContext()
   const [open, setOpen] = useState(false)
   const [hasKey, setHasKey] = useState<boolean | null>(null)
@@ -78,7 +87,12 @@ export function GeminiAssistant() {
   const [sending, setSending] = useState(false)
   const [streaming, setStreaming] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
+  const [status, setStatus] = useState<AiStreamStatus | null>(null)
+  const [elapsed, setElapsed] = useState(0)
+  const [partial, setPartial] = useState<string | null>(null)
+  const [failedAsk, setFailedAsk] = useState<FailedAsk | null>(null)
   const abortRef = useRef<AbortController | null>(null)
+  const streamingRef = useRef('')
   const listRef = useRef<HTMLDivElement | null>(null)
 
   // key presence (metadata only — the key itself is loaded per request)
@@ -126,8 +140,17 @@ export function GeminiAssistant() {
       setOpen(false)
       setSending(false)
       setStreaming(null)
+      setStatus(null)
     }
   }, [ctx.inTest])
+
+  // elapsed-seconds progress while waiting for / streaming a reply
+  useEffect(() => {
+    if (!sending) { setElapsed(0); return }
+    const started = Date.now()
+    const id = setInterval(() => setElapsed(Math.floor((Date.now() - started) / 1000)), 1000)
+    return () => clearInterval(id)
+  }, [sending])
 
   // keep the latest message in view
   useEffect(() => {
@@ -136,34 +159,34 @@ export function GeminiAssistant() {
   }, [turns, streaming, open])
 
   const send = useCallback(
-    async (text: string, action: Action = 'chat') => {
+    async (text: string, action: Action = 'chat', retryOf?: FailedAsk) => {
       const content = text.trim()
-      if (!content || sending) return
-      const snapshot = getAiContext()
-      if (snapshot.inTest) return
+      if ((!content && !retryOf) || sending) return
+      const snapshot = retryOf?.snapshot ?? getAiContext()
+      // In-test lockout checked fresh even on retry (server also 403s).
+      if (getAiContext().inTest) return
       setError(null)
-      const loaded = await loadActiveAiKey()
-      if (!loaded) {
-        setHasKey(false)
-        setError('No AI API key found on this device. Add one in Settings to chat.')
-        return
+      setPartial(null)
+      setFailedAsk(null)
+      // On retry the user turn is already in history — never duplicate it.
+      const history: Turn[] = retryOf ? retryOf.history : [...turns, { role: 'user', content }]
+      if (!retryOf) {
+        persist(history)
+        setDraft('')
       }
-      const history: Turn[] = [...turns, { role: 'user', content }]
-      persist(history)
-      setDraft('')
       setSending(true)
+      streamingRef.current = ''
       setStreaming('')
+      setStatus(null)
       const controller = new AbortController()
       abortRef.current = controller
       try {
-        const res = await fetch('/api/ai-assistant', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            ...aiKeyHeaders(loaded),
-          },
+        const full = await streamAiReply({
+          url: '/api/ai-assistant',
           signal: controller.signal,
-          body: JSON.stringify({
+          onStatus: setStatus,
+          onDelta: (fullText) => { streamingRef.current = fullText; setStreaming(fullText) },
+          body: {
             messages: history.slice(-20),
             action,
             context: {
@@ -172,42 +195,35 @@ export function GeminiAssistant() {
               inTest: snapshot.inTest,
               question: snapshot.question,
             },
-          }),
+          },
         })
-        if (!res.ok) {
-          const data = (await res.json().catch(() => ({}))) as { error?: string }
-          throw new Error(data.error ?? `Request failed (${res.status})`)
-        }
-        let full = ''
-        if (res.body && (res.headers.get('content-type') ?? '').includes('text/plain')) {
-          const reader = res.body.getReader()
-          const decoder = new TextDecoder()
-          for (;;) {
-            const { done, value } = await reader.read()
-            if (done) break
-            const delta = decoder.decode(value, { stream: true })
-            if (delta) {
-              full += delta
-              setStreaming(full)
-            }
+        persist([...history, { role: 'assistant', content: full }])
+      } catch (e) {
+        if ((e as Error)?.name === 'AbortError') {
+          // User pressed Stop (or a test started): keep whatever arrived.
+          if (streamingRef.current.trim()) {
+            persist([...history, { role: 'assistant', content: streamingRef.current }])
           }
         } else {
-          const data = (await res.json().catch(() => ({}))) as { reply?: string }
-          full = String(data.reply ?? '')
-        }
-        if (full.trim()) persist([...history, { role: 'assistant', content: full }])
-        else setError('AI returned an empty reply — try again.')
-      } catch (e) {
-        if ((e as Error)?.name !== 'AbortError') {
-          setError((e as Error).message || 'Something went wrong — try again.')
+          const err = e as AiStreamError
+          if (err.code === 'no-key') setHasKey(false)
+          if (err.partial?.trim()) setPartial(err.partial)
+          setError(
+            err.partial?.trim()
+              ? `${t('ai.cutOff')} ${err.message}`
+              : err.message || 'Something went wrong — try again.'
+          )
+          // Retry re-asks the exact same history/action/context.
+          if (err.code !== 'no-key') setFailedAsk({ history, action, snapshot })
         }
       } finally {
         abortRef.current = null
         setSending(false)
         setStreaming(null)
+        setStatus(null)
       }
     },
-    [sending, turns, persist]
+    [sending, turns, persist, t]
   )
 
   if (ctx.inTest) return null
@@ -265,7 +281,7 @@ export function GeminiAssistant() {
             {turns.length > 0 && (
               <button
                 type="button"
-                onClick={() => { persist([]); setError(null) }}
+                onClick={() => { persist([]); setError(null); setPartial(null); setFailedAsk(null) }}
                 className="flex size-9 shrink-0 items-center justify-center rounded-full text-muted-foreground transition hover:bg-primary/10 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
                 aria-label="Clear chat history"
                 title="Clear chat"
@@ -364,12 +380,30 @@ export function GeminiAssistant() {
                     </span>
                     <div className="max-w-[85%] rounded-[1.3rem] rounded-bl-md border border-border/80 bg-background/70 px-3.5 py-2.5 text-sm leading-[1.7] shadow-sm backdrop-blur">
                       {streaming?.trim() ? (
-                        <MathText text={streaming} className="[&>*:first-child]:mt-0 [&>*:last-child]:mb-0" />
+                        <>
+                          <MathText text={streaming} className="[&>*:first-child]:mt-0 [&>*:last-child]:mb-0" />
+                          <span className="mt-1 flex items-center gap-1.5 text-[11px] text-muted-foreground" aria-live="polite">
+                            <span aria-hidden className="inline-block h-3.5 w-[2px] animate-pulse bg-primary motion-reduce:animate-none" />
+                            {t('ai.typing')}
+                          </span>
+                        </>
                       ) : (
-                        <span className="flex items-center gap-1 py-1" aria-label="AI is thinking">
-                          <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-primary [animation-delay:0ms] motion-reduce:animate-none" />
-                          <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-subj-physics [animation-delay:150ms] motion-reduce:animate-none" />
-                          <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-amber-400 [animation-delay:300ms] motion-reduce:animate-none" />
+                        <span className="flex flex-col gap-1.5 py-1" aria-live="polite">
+                          <span className="flex items-center gap-2">
+                            <span className="flex items-center gap-1" aria-hidden>
+                              <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-primary [animation-delay:0ms] motion-reduce:animate-none" />
+                              <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-subj-physics [animation-delay:150ms] motion-reduce:animate-none" />
+                              <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-amber-400 [animation-delay:300ms] motion-reduce:animate-none" />
+                            </span>
+                            <span className="text-xs text-muted-foreground">
+                              {status?.phase === 'next-key'
+                                ? t('ai.tryingNextKey', { label: status.keyLabel })
+                                : elapsed >= 15
+                                  ? t('ai.stillWorking')
+                                  : t('ai.thinking')}
+                              {elapsed > 0 && <> · {t('ai.elapsed', { s: elapsed })}</>}
+                            </span>
+                          </span>
                         </span>
                       )}
                     </div>
@@ -377,10 +411,27 @@ export function GeminiAssistant() {
                 )}
               </div>
 
+              {partial && !sending && (
+                <div className="mx-3 mb-1 max-h-40 overflow-y-auto rounded-2xl border border-border/80 bg-background/70 px-4 py-2.5 text-sm leading-[1.7] opacity-80">
+                  <MathText text={partial} className="[&>*:first-child]:mt-0 [&>*:last-child]:mb-0" />
+                </div>
+              )}
               {error && (
-                <p className="mx-3 mb-1 rounded-2xl border border-rose-500/30 bg-rose-500/[0.1] px-4 py-2.5 text-xs font-medium leading-relaxed text-rose-700 dark:text-rose-200" role="alert">
-                  {error}
-                </p>
+                <div className="mx-3 mb-1 rounded-2xl border border-rose-500/30 bg-rose-500/[0.1] px-4 py-2.5 text-xs font-medium leading-relaxed text-rose-700 dark:text-rose-200" role="alert">
+                  <p>{error}</p>
+                  {failedAsk && !sending && (
+                    <div className="mt-2 flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => void send('', failedAsk.action, failedAsk)}
+                        className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-rose-500/15 px-3.5 py-1.5 text-[11px] font-bold text-rose-700 transition hover:bg-rose-500/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500/60 dark:text-rose-100"
+                      >
+                        <RotateCcw className="h-3 w-3" /> {t('common.retry')}
+                      </button>
+                      <span className="text-[11px] font-normal opacity-80">{t('ai.retryHint')}</span>
+                    </div>
+                  )}
+                </div>
               )}
 
               {/* quick actions */}

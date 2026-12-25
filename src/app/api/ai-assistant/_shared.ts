@@ -282,48 +282,75 @@ export async function aiErrorResponse(upstream: Response, cfg: AiConfig): Promis
   const detail = scrub(await upstream.text().catch(() => ''), cfg.key)
   const name = cfg.provider === 'gemini' ? 'Gemini' : cfg.provider
   if (upstream.status === 400 || upstream.status === 401 || upstream.status === 403) {
-    return Response.json({ error: `${name} rejected your API key (invalid, revoked, or no access to this model). Check the key/model in Settings.`, detail }, { status: 401 })
+    return Response.json({ error: `${name} rejected your API key (invalid, revoked, or no access to this model). Check the key/model in Settings.`, detail, code: 'auth', retryable: false, tryNextKey: true }, { status: 401 })
   }
   if (upstream.status === 404) {
-    return Response.json({ error: `Model "${cfg.model}" was not found for your ${name} key. Fetch models in Settings and pick one your key can use.`, detail }, { status: 400 })
+    return Response.json({ error: `Model "${cfg.model}" was not found for your ${name} key. Fetch models in Settings and pick one your key can use.`, detail, code: 'model', retryable: false, tryNextKey: true }, { status: 400 })
   }
   if (upstream.status === 429) {
-    return Response.json({ error: `${name} quota/rate limit hit for your key. Wait a bit, switch keys in Settings, or check your provider quota.`, detail }, { status: 429 })
+    return Response.json({ error: `${name} quota/rate limit hit for your key. Wait a bit, switch keys in Settings, or check your provider quota.`, detail, code: 'quota', retryable: true, tryNextKey: true }, { status: 429 })
   }
-  return Response.json({ error: `${name} request failed (HTTP ${upstream.status}). Try again in a moment.`, detail }, { status: 502 })
+  return Response.json({ error: `${name} request failed (HTTP ${upstream.status}). Try again in a moment.`, detail, code: 'upstream', retryable: true, tryNextKey: true }, { status: 502 })
 }
 export const geminiErrorResponse = (u: Response, key: string) =>
   aiErrorResponse(u, { provider: 'gemini', key, model: DEFAULT_MODEL, baseUrl: PROVIDERS.gemini.baseUrl })
 
 interface StreamChunk {
-  candidates?: { content?: { parts?: { text?: string }[] } }[]
-  choices?: { delta?: { content?: string } }[]
+  candidates?: { content?: { parts?: { text?: string; thought?: boolean }[] } }[]
+  choices?: { delta?: { content?: string | { type?: string; text?: string }[] } }[]
+  error?: { message?: string }
 }
-function sseToText(source: ReadableStream<Uint8Array>, provider: AiProvider): ReadableStream<Uint8Array> {
-  const decoder = new TextDecoder(); const encoder = new TextEncoder()
-  return new ReadableStream<Uint8Array>({
-    async start(controller) {
-      const reader = source.getReader(); let buffer = ''
-      try {
-        for (;;) {
-          const { done, value } = await reader.read(); if (done) break
-          buffer += decoder.decode(value, { stream: true })
-          const lines = buffer.split('\n'); buffer = lines.pop() ?? ''
-          for (const line of lines) {
-            const t = line.trim(); if (!t.startsWith('data:')) continue
-            const payload = t.slice(5).trim(); if (!payload || payload === '[DONE]') continue
-            try {
-              const chunk = JSON.parse(payload) as StreamChunk
-              const delta = provider === 'gemini'
-                ? chunk.candidates?.[0]?.content?.parts?.map((p) => p.text ?? '').join('') ?? ''
-                : chunk.choices?.[0]?.delta?.content ?? ''
-              if (delta) controller.enqueue(encoder.encode(delta))
-            } catch { /* partial line */ }
-          }
-        }
-      } catch { /* upstream dropped */ } finally { reader.releaseLock(); controller.close() }
-    },
-  })
+
+function chunkDelta(chunk: StreamChunk, provider: AiProvider): string {
+  if (provider === 'gemini') {
+    // Skip thought-summary parts — only the visible answer streams to UI.
+    return chunk.candidates?.[0]?.content?.parts
+      ?.filter((p) => !p.thought).map((p) => p.text ?? '').join('') ?? ''
+  }
+  const c = chunk.choices?.[0]?.delta?.content
+  if (typeof c === 'string') return c
+  if (Array.isArray(c)) return c.map((p) => p.text ?? '').join('')
+  return ''
+}
+
+/** Parse an upstream SSE body into text deltas, yielded as they arrive
+ *  (true token streaming — nothing is buffered beyond one SSE line).
+ *  Throws on upstream error frames / dropped connections so callers can
+ *  fall back (pre-first-token) or surface a cut-off reply (mid-stream). */
+async function* sseTextDeltas(
+  source: ReadableStream<Uint8Array>, provider: AiProvider
+): AsyncGenerator<string> {
+  const reader = source.getReader()
+  const decoder = new TextDecoder()
+  let buffer = ''
+  const parseLine = (line: string): string => {
+    const t = line.trim()
+    if (!t.startsWith('data:')) return ''
+    const payload = t.slice(5).trim()
+    if (!payload || payload === '[DONE]') return ''
+    let chunk: StreamChunk
+    try { chunk = JSON.parse(payload) as StreamChunk } catch { return '' }
+    if (chunk.error?.message) throw new Error(chunk.error.message.slice(0, 200))
+    return chunkDelta(chunk, provider)
+  }
+  try {
+    for (;;) {
+      const { done, value } = await reader.read()
+      if (done) break
+      buffer += decoder.decode(value, { stream: true })
+      const lines = buffer.split('\n')
+      buffer = lines.pop() ?? ''
+      for (const line of lines) {
+        const delta = parseLine(line)
+        if (delta) yield delta
+      }
+    }
+    buffer += decoder.decode()
+    const tail = parseLine(buffer)
+    if (tail) yield tail
+  } finally {
+    try { reader.releaseLock() } catch { /* already released */ }
+  }
 }
 
 type AiContent = { role: string; parts: GeminiPart[] }
@@ -331,7 +358,7 @@ type AiContent = { role: string; parts: GeminiPart[] }
 function upstreamRequest(cfg: AiConfig, model: string, systemPrompt: string, contents: AiContent[], maxOutputTokens: number, stream: boolean, signal: AbortSignal): Promise<Response> {
   if (cfg.provider === 'gemini') {
     return fetch(`${cfg.baseUrl}/models/${encodeURIComponent(model)}:${stream ? 'streamGenerateContent?alt=sse' : 'generateContent'}`, {
-      method: 'POST', redirect: cfg.provider === 'custom' ? 'manual' : 'follow', signal,
+      method: 'POST', redirect: 'follow', signal,
       headers: { 'Content-Type': 'application/json', 'x-goog-api-key': cfg.key },
       body: JSON.stringify({ contents, systemInstruction: { parts: [{ text: systemPrompt }] }, generationConfig: { temperature: 0.4, maxOutputTokens } }),
     })
@@ -360,38 +387,142 @@ function upstreamRequest(cfg: AiConfig, model: string, systemPrompt: string, con
   })
 }
 
-/** Model candidates: chosen first; on 404 fall back to current defaults. */
+/** Model candidates: chosen first, then the fallback chain. */
 function modelCandidates(cfg: AiConfig): string[] {
   const list = cfg.provider === 'gemini' ? [cfg.model, ...GEMINI_FALLBACKS] : [cfg.model, PROVIDERS[cfg.provider].model]
   return [...new Set(list.filter(Boolean))]
 }
 
+// Timeout budget. Root cause of "AI took too long" on Explain: the old
+// code aborted after 45s covering only time-to-response-headers, with no
+// retry/fallback except on 404 — a thinking model on a full explanation
+// (question + solution + up to 20 history turns in the prompt) routinely
+// needs longer than that before the first token. Waiting on a fetch
+// subrequest does not burn Workers CPU (only SSE parsing does, and that
+// is one line at a time), so a longer wall-clock budget is safe on
+// Workers; it is still bounded so a hung provider cannot pin a phone
+// forever. The response is only committed after the FIRST token, so a
+// timeout/429/5xx/empty reply can still retry once and walk the Gemini
+// fallback chain (…-flash → …-flash-lite) before the student sees an
+// error; once tokens flow they stream straight through, guarded by an
+// idle timeout so a mid-stream stall errors instead of hanging forever.
+const FIRST_TOKEN_BUDGET_MS = 145_000 // total across all attempts
+const FIRST_ATTEMPT_MS = 65_000       // primary model (was 45s, headers only)
+const FALLBACK_ATTEMPT_MS = 40_000    // each retry / fallback model
+const STREAM_IDLE_MS = 45_000         // max gap between tokens mid-stream
+const STREAM_TOTAL_MS = 240_000       // hard cap for one streamed reply
+const MAX_ATTEMPTS = 3                // primary + retry/fallback + fallback
+
+type AttemptFailure =
+  | { kind: 'timeout' | 'network' | 'empty'; model: string }
+  | { kind: 'http'; model: string; upstream: Response }
+
+function failureResponse(f: AttemptFailure, cfg: AiConfig, attempts: number): Promise<Response> | Response {
+  if (f.kind === 'http') return aiErrorResponse(f.upstream, { ...cfg, model: f.model })
+  if (f.kind === 'timeout') {
+    return Response.json(
+      { error: 'AI took too long to respond, even after retrying with a fallback model. Tap Retry — or switch key/model in Settings if it keeps happening.', code: 'timeout', retryable: true, tryNextKey: true, attempts },
+      { status: 504 })
+  }
+  if (f.kind === 'empty') {
+    return Response.json(
+      { error: 'AI returned an empty reply, even after retrying with a fallback model. Tap Retry to try again.', code: 'empty', retryable: true, tryNextKey: true, attempts },
+      { status: 502 })
+  }
+  return Response.json(
+    { error: 'Could not reach the AI provider — check the base URL/connection and tap Retry.', code: 'network', retryable: true, tryNextKey: true, attempts },
+    { status: 502 })
+}
+
 export async function streamAiContents(cfg: AiConfig, systemPrompt: string, contents: AiContent[], maxOutputTokens = 2048): Promise<Response> {
-  let last404: Response | null = null
-  for (const model of modelCandidates(cfg)) {
+  const candidates = modelCandidates(cfg)
+  // Retry once + fallback: walk the chain; a single-candidate provider
+  // (custom / model == provider default) retries the same model once.
+  const queue = (candidates.length > 1 ? candidates : [candidates[0], candidates[0]]).slice(0, MAX_ATTEMPTS)
+  const startedAt = Date.now()
+  const deadline = startedAt + FIRST_TOKEN_BUDGET_MS
+  let lastFailure: AttemptFailure | null = null
+  let attempts = 0
+
+  for (let i = 0; i < queue.length; i++) {
+    const model = queue[i]
+    const remaining = deadline - Date.now()
+    if (remaining < 5_000) break
+    if (i > 0) await new Promise((r) => setTimeout(r, 600 * i)) // small backoff
+    attempts++
     const controller = new AbortController()
-    const timer = setTimeout(() => controller.abort(), 45_000)
-    let upstream: Response
+    const firstTokenMs = Math.min(i === 0 ? FIRST_ATTEMPT_MS : FALLBACK_ATTEMPT_MS, remaining)
+    let timer: ReturnType<typeof setTimeout> | undefined = setTimeout(() => controller.abort(), firstTokenMs)
     try {
-      upstream = await upstreamRequest(cfg, model, systemPrompt, contents, maxOutputTokens, true, controller.signal)
+      const upstream = await upstreamRequest(cfg, model, systemPrompt, contents, maxOutputTokens, true, controller.signal)
+      if (upstream.status >= 300 && upstream.status < 400) {
+        clearTimeout(timer)
+        return Response.json({ error: 'Custom base URL redirected — use the final https://…/v1 URL directly.', code: 'config', retryable: false, tryNextKey: false }, { status: 400 })
+      }
+      if (!upstream.ok || !upstream.body) {
+        clearTimeout(timer)
+        // Auth/key errors will not heal on another model with the same
+        // key — surface now so the client can try the next saved key.
+        if (upstream.status === 400 || upstream.status === 401 || upstream.status === 403) {
+          return aiErrorResponse(upstream, { ...cfg, model })
+        }
+        // 404 (model gone), 429 (quota) and 5xx: next model in chain.
+        lastFailure = { kind: 'http', model, upstream }
+        continue
+      }
+      // Peek the first token before committing the response — this is
+      // what makes retry/fallback possible on slow/hung/empty replies.
+      const deltas = sseTextDeltas(upstream.body, cfg.provider)
+      const first = await deltas.next()
+      clearTimeout(timer); timer = undefined
+      if (first.done || !first.value) {
+        controller.abort()
+        lastFailure = { kind: 'empty', model }
+        continue
+      }
+      const encoder = new TextEncoder()
+      const firstDelta = first.value
+      let idleTimer: ReturnType<typeof setTimeout> | undefined
+      const armIdle = () => {
+        clearTimeout(idleTimer)
+        const totalLeft = startedAt + STREAM_TOTAL_MS - Date.now()
+        idleTimer = setTimeout(() => controller.abort(), Math.max(1_000, Math.min(STREAM_IDLE_MS, totalLeft)))
+      }
+      const body = new ReadableStream<Uint8Array>({
+        start(c) { c.enqueue(encoder.encode(firstDelta)); armIdle() },
+        async pull(c) {
+          try {
+            const next = await deltas.next()
+            if (next.done) { clearTimeout(idleTimer); c.close(); return }
+            armIdle()
+            c.enqueue(encoder.encode(next.value))
+          } catch (err) {
+            clearTimeout(idleTimer)
+            // Mid-stream stall/drop: error the stream so the client can
+            // show "reply cut off" + Retry instead of a silent partial.
+            c.error(err instanceof Error ? err : new Error('AI stream interrupted'))
+          }
+        },
+        cancel() { clearTimeout(idleTimer); controller.abort() },
+      })
+      return new Response(body, {
+        headers: {
+          'Content-Type': 'text/plain; charset=utf-8',
+          'Cache-Control': 'no-store',
+          'Content-Encoding': 'identity',
+          'X-Accel-Buffering': 'no',
+          'X-Ai-Model': model,
+          'X-Ai-Attempts': String(attempts),
+        },
+      })
     } catch (err) {
       clearTimeout(timer)
       const aborted = (err as Error)?.name === 'AbortError'
-      return Response.json({ error: aborted ? 'AI took too long to respond — try again.' : 'Could not reach the AI provider — check the base URL/connection and try again.' }, { status: 504 })
+      lastFailure = { kind: aborted ? 'timeout' : 'network', model }
+      // fall through to retry / next fallback model
     }
-    clearTimeout(timer)
-    if (upstream.status >= 300 && upstream.status < 400) {
-      return Response.json({ error: 'Custom base URL redirected — use the final https://…/v1 URL directly.' }, { status: 400 })
-    }
-    if (upstream.ok && upstream.body) {
-      return new Response(sseToText(upstream.body, cfg.provider), {
-        headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store', 'X-Accel-Buffering': 'no', 'X-Ai-Model': model },
-      })
-    }
-    if (upstream.status === 404) { last404 = upstream; continue }
-    return aiErrorResponse(upstream, { ...cfg, model })
   }
-  return aiErrorResponse(last404!, cfg)
+  return failureResponse(lastFailure ?? { kind: 'timeout', model: cfg.model }, cfg, attempts)
 }
 
 export function streamAiChat(cfg: AiConfig, systemPrompt: string, history: ChatTurn[]): Promise<Response> {
@@ -409,13 +540,15 @@ export async function testAiConfig(cfg: AiConfig): Promise<Response> {
   let last404: Response | null = null
   for (const model of modelCandidates(cfg)) {
     const controller = new AbortController()
-    const timer = setTimeout(() => controller.abort(), 20_000)
+    const timer = setTimeout(() => controller.abort(), 30_000)
     let upstream: Response
     try {
       upstream = await upstreamRequest(cfg, model, 'Reply with the single word: OK',
         [{ role: 'user', parts: [{ text: 'Reply with the single word: OK' }] }], 16, false, controller.signal)
     } catch (err) {
       clearTimeout(timer)
+      // Transient (timeout/network): try the next fallback model first.
+      if (model !== modelCandidates(cfg).at(-1)) continue
       const aborted = (err as Error)?.name === 'AbortError'
       return Response.json({ ok: false, model: cfg.model, error: aborted ? 'AI took too long to respond — try again.' : 'Could not reach the AI provider — check the base URL/connection.' }, { status: 504 })
     }
@@ -427,7 +560,7 @@ export async function testAiConfig(cfg: AiConfig): Promise<Response> {
       await upstream.text().catch(() => '')
       return Response.json({ ok: true, model, ...(model !== cfg.model ? { fallbackFrom: cfg.model } : {}) })
     }
-    if (upstream.status === 404) { last404 = upstream; continue }
+    if (upstream.status === 404 || upstream.status === 429 || upstream.status >= 500) { last404 = upstream; continue }
     const errRes = await aiErrorResponse(upstream, { ...cfg, model })
     const data = (await errRes.json().catch(() => ({}))) as { error?: string }
     return Response.json({ ok: false, model: cfg.model, error: data.error ?? 'Key test failed.' }, { status: errRes.status })

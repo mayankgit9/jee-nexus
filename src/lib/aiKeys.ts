@@ -225,6 +225,24 @@ export async function loadAiKey(id?: string): Promise<LoadedAiKey | null> {
 }
 export const loadActiveAiKey = () => loadAiKey()
 
+/** All saved keys, active first then the rest in saved order — used to
+ *  fall back to the next saved key when one times out / hits quota /
+ *  is rejected. Undecryptable entries are skipped. */
+export async function loadAiKeysInOrder(): Promise<LoadedAiKey[]> {
+  await ensureAiKeysMigrated()
+  const s = readStore()
+  const ordered = [
+    ...s.entries.filter((e) => e.id === s.activeId),
+    ...s.entries.filter((e) => e.id !== s.activeId),
+  ]
+  const out: LoadedAiKey[] = []
+  for (const e of ordered) {
+    const key = await decryptEntry(e)
+    if (key) out.push({ id: e.id, provider: e.provider, label: e.label, key, model: e.model, baseUrl: e.baseUrl })
+  }
+  return out
+}
+
 /** Headers for our proxy routes. */
 export function aiKeyHeaders(loaded: LoadedAiKey): Record<string, string> {
   return {
