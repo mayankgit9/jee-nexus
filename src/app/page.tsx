@@ -237,7 +237,7 @@ function AppShell() {
   useEffect(() => {
     const label =
       route.view === 'practice' && route.params.daily
-        ? 'Daily challenge'
+        ? '10 Questions of the Day'
         : route.view === 'settings' || route.view === 'profile'
           ? 'Settings'
           : route.view === 'login'

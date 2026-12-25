@@ -71,7 +71,7 @@ function PaletteInner({
     }
     const nav: Action[] = [
       { id: 'home', label: 'Home', group: 'Navigate', icon: Home, run: go('/home'), keywords: 'dashboard start' },
-      { id: 'daily', label: "Today's daily challenge", group: 'Navigate', icon: CalendarCheck, run: go('/practice?daily=1'), keywords: 'question of the day qotd daily challenge streak' },
+      { id: 'daily', label: "Today's 10 Questions of the Day", group: 'Navigate', icon: CalendarCheck, run: go('/practice?daily=1'), keywords: '10 questions of the day daily ten streak aaj ke 10' },
       { id: 'practice', label: 'Practice — surprise me', group: 'Navigate', icon: Dice5, run: go('/practice'), keywords: 'random questions quiz' },
       { id: 'pyq', label: 'PYQ Library', group: 'Navigate', icon: Library, run: go('/pyq'), keywords: 'previous year papers' },
       { id: 'mock', label: 'Mock Tests (CBT)', group: 'Navigate', icon: ClipboardList, run: go('/mock'), keywords: 'exam nta simulation' },

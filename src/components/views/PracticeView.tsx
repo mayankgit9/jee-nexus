@@ -1,6 +1,6 @@
 'use client'
 
-// JEE NEXUS — random practice engine view (+ daily challenge mode)
+// JEE NEXUS — random practice engine view (+ 10 questions of the day mode)
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { Dice5, Filter, Layers, RefreshCw, ArrowRight, Trophy, Target, Clock, CalendarCheck, CheckCircle2, XCircle, Home, NotebookPen } from 'lucide-react'
@@ -17,6 +17,7 @@ import { api, navigate, useApi } from '@/lib/client'
 import { cn } from '@/lib/utils'
 import { toast } from '@/hooks/use-toast'
 import { useLanguage } from '@/lib/i18n'
+import { loadDailyLocal, recordDailyLocal } from '@/lib/dailyLocal'
 
 interface TaxonomySubject {
   key: SubjectKey
@@ -27,38 +28,33 @@ interface TaxonomySubject {
 interface DailyPayload {
   date: string
   isToday?: boolean
-  question: PublicQuestion | null
+  total: number
+  questions: {
+    position: number
+    question: PublicQuestion
+    answered: { isCorrect: boolean | null; selectedOptions?: number[]; numericalValue?: string; submittedAt: string } | null
+    solution?: QuestionSolution | null
+  }[]
   attemptedCount: number
-  answered: { isCorrect: boolean | null; selectedOptions?: number[]; numericalValue?: string; submittedAt: string } | null
-  solution?: QuestionSolution | null
-  points?: { correct: number; incorrect: number; earned: number | null }
+  progress: { total: number; attempted: number; correct: number; score: number; pointsEarned: number; complete: boolean }
+  streak?: { current: number; completedToday: boolean }
 }
 
 /** IST date key (YYYY-MM-DD) — matches the server's daily-challenge day. */
 const istTodayKey = () => new Date(Date.now() + 5.5 * 3600 * 1000).toISOString().slice(0, 10)
 
-// Local (this-device) progress so guests get a daily goal + QOTD history too.
-// HomeView reads the same keys — keep them in sync.
+// Local (this-device) progress so guests get a daily goal too.
+// Daily-10 guest results live in lib/dailyLocal. HomeView reads the same keys.
 const LOCAL_ACTIVITY_KEY = 'jee-nexus:local-activity:v1' // { 'YYYY-MM-DD': count }
-const QOTD_LOCAL_KEY = 'jee-nexus:qotd-local:v1' // { 'YYYY-MM-DD': boolean | null }
 function bumpLocalActivity() {
   try {
     const raw = window.localStorage.getItem(LOCAL_ACTIVITY_KEY)
     const map = raw ? (JSON.parse(raw) as Record<string, number>) : {}
     const today = istTodayKey()
     map[today] = (map[today] ?? 0) + 1
-    // keep only the last 31 days
     for (const k of Object.keys(map)) if (k < new Date(Date.now() - 31 * 86400 * 1000).toISOString().slice(0, 10)) delete map[k]
     window.localStorage.setItem(LOCAL_ACTIVITY_KEY, JSON.stringify(map))
   } catch { /* storage unavailable — goal just won't tick up locally */ }
-}
-function recordLocalQotd(date: string, isCorrect: boolean | null) {
-  try {
-    const raw = window.localStorage.getItem(QOTD_LOCAL_KEY)
-    const map = raw ? (JSON.parse(raw) as Record<string, boolean | null>) : {}
-    map[date] = isCorrect
-    window.localStorage.setItem(QOTD_LOCAL_KEY, JSON.stringify(map))
-  } catch { /* ignore */ }
 }
 
 /** Questions fetched per background batch — sessions themselves are unlimited. */
@@ -75,7 +71,7 @@ interface Props {
   /** prefill from the URL hash query (subject chips on Home, weak-chapter launcher) */
   initialSubject?: string
   initialChapters?: string[]
-  /** '1' → today's Daily Challenge session */
+  /** '1' → today's shared 10 Questions of the Day */
   dailyParam?: string
   /** <questionId> → Mistake-Notebook retry flow (Part C) */
   retryParam?: string
@@ -108,35 +104,40 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
   })
   const [chapters, setChapters] = useState<string[]>(initialChapters ?? [])
 
-  // ---------- daily challenge mode ----------
-  // daily=1 -> today; daily=YYYY-MM-DD -> that day from the QOTD archive
+  // ---------- daily-10 mode ----------
+  // daily=1 -> today; daily=YYYY-MM-DD -> that day from the archive.
+  // The set is identical for every user that IST day.
   const isDaily = Boolean(dailyParam)
   const dailyDateParam =
     dailyParam && /^\d{4}-\d{2}-\d{2}$/.test(dailyParam) ? dailyParam : null
   const dailyUrl = dailyDateParam ? `/api/daily?date=${dailyDateParam}` : '/api/daily'
   const [daily, setDaily] = useState<DailyPayload | null>(null)
   const [dailyError, setDailyError] = useState(false)
+  // per-question results for the daily set (server answers + guest local + this session)
+  const [dailyResults, setDailyResults] = useState<Record<string, SubmittedResult>>({})
   const dailyInit = useRef(false)
+  const loadDaily = () =>
+    api<DailyPayload>(dailyUrl).then((d) => {
+      setDaily(d)
+      const local = loadDailyLocal()[d.date] ?? {}
+      const seeded: Record<string, SubmittedResult> = {}
+      for (const it of d.questions) {
+        if (it.answered) seeded[it.question.id] = { isCorrect: it.answered.isCorrect, solution: it.solution ?? null } as SubmittedResult
+        else if (it.question.id in local) seeded[it.question.id] = { isCorrect: local[it.question.id], solution: null } as SubmittedResult
+      }
+      setDailyResults(seeded)
+      const firstOpen = d.questions.findIndex((it) => !(it.question.id in seeded))
+      setSession(d.questions.map((it) => it.question))
+      setQIndex(firstOpen === -1 ? d.questions.length : firstOpen)
+      setResults([])
+      setShowFilters(false)
+    })
   useEffect(() => {
     if (!isDaily || dailyInit.current) return
     dailyInit.current = true
-    api<DailyPayload>(dailyUrl)
-      .then((d) => {
-        setDaily(d)
-        // not answered yet → jump straight into the question; answered → review card below
-        if (!d.answered && d.question) {
-          setSession([d.question])
-          setQIndex(0)
-          setResults([])
-          setShowFilters(false)
-        }
-      })
-      .catch(() => setDailyError(true))
+    loadDaily().catch(() => setDailyError(true))
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isDaily, dailyUrl])
-  const dailyInitialResult = useMemo<SubmittedResult | null>(
-    () => (daily?.answered ? { isCorrect: daily.answered.isCorrect, solution: daily.solution ?? null } : null),
-    [daily]
-  )
   const [years, setYears] = useState<number[]>([])
   const [difficulties, setDifficulties] = useState<string[]>([])
   const [types, setTypes] = useState<string[]>([])
@@ -265,9 +266,11 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
 
   const recordResult = (result: SubmittedResult, time: number) => {
     setResults((r) => [...r, { result, time }])
-    // local daily-goal tick (guests included) + QOTD history for the archive
     if (result.isCorrect !== null) bumpLocalActivity()
-    if (isDaily && daily) recordLocalQotd(daily.date, result.isCorrect)
+    if (isDaily && daily && session?.[qIndex]) {
+      recordDailyLocal(daily.date, session[qIndex].id, result.isCorrect)
+      setDailyResults((m) => ({ ...m, [session[qIndex].id]: result }))
+    }
   }
 
   // ---------- unlimited session flow ----------
@@ -276,6 +279,13 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
   // user ends the session or the bank under the filters is exhausted.
   const next = async () => {
     if (!session) return
+    if (isDaily) {
+      // jump to the next unanswered question, else the summary
+      const open = session.findIndex((q, i) => i > qIndex && !(q.id in dailyResults))
+      const wrap = session.findIndex((q) => !(q.id in dailyResults))
+      setQIndex(open !== -1 ? open : wrap !== -1 && wrap !== qIndex ? wrap : session.length)
+      return
+    }
     if (qIndex + 1 < session.length) {
       setQIndex(qIndex + 1)
       return
@@ -302,76 +312,6 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
     }
   }
 
-  // ---------- daily: already completed today → review card ----------
-  // (skipped while a fresh "practice one more" session is active — showFilters
-  // is false the moment randomSingle loads a new question)
-  if (isDaily && daily?.answered && daily.question && !session) {
-    const answered = daily.answered
-    return (
-      <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mx-auto max-w-2xl">
-        <Card className="overflow-hidden rounded-[2rem] border-border/70 bg-card/85 shadow-[var(--shadow-pop)] backdrop-blur-xl">
-          <CardHeader className="text-center">
-            {answered.isCorrect === true ? (
-              <CheckCircle2 className="mx-auto size-14 rounded-full bg-emerald-500/12 p-3 text-emerald-600 ring-1 ring-inset ring-emerald-500/35 dark:text-emerald-300" />
-            ) : answered.isCorrect === false ? (
-              <XCircle className="mx-auto size-14 rounded-full bg-rose-500/12 p-3 text-rose-600 ring-1 ring-inset ring-rose-500/35 dark:text-rose-300" />
-            ) : (
-              <CalendarCheck className="mx-auto size-14 rounded-full bg-gradient-to-br from-primary/25 to-subj-physics/15 p-3 text-primary ring-1 ring-inset ring-primary/35" />
-            )}
-            <CardTitle className="font-display text-3xl tracking-tight">
-              {daily.isToday === false ? 'Past daily challenge' : 'Daily challenge complete'}
-            </CardTitle>
-            <p className="text-sm text-muted-foreground">
-              {formatDailyDate(daily.date)} · {daily.attemptedCount.toLocaleString('en-IN')}{' '}
-              {daily.attemptedCount === 1 ? 'aspirant' : 'aspirants'} played{' '}
-              {daily.isToday === false ? 'that day' : 'today'}
-            </p>
-          </CardHeader>
-          <CardContent>
-            <div className="mb-5 flex flex-wrap justify-center gap-2">
-              <Badge
-                variant="outline"
-                className={cn(
-                  'px-3 py-1 text-xs',
-                  answered.isCorrect === true && 'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300',
-                  answered.isCorrect === false && 'border-rose-500/30 bg-rose-500/10 text-rose-700 dark:text-rose-300',
-                  answered.isCorrect === null && 'text-muted-foreground'
-                )}
-              >
-                {answered.isCorrect === true ? 'Correct answer' : answered.isCorrect === false ? 'Wrong answer' : 'Revealed without answering'}
-              </Badge>
-              {daily.points?.earned != null && daily.points.earned > 0 && (
-                <Badge variant="outline" className="border-amber-500/40 bg-amber-500/10 px-3 py-1 text-xs font-semibold text-amber-700 dark:text-amber-300">
-                  +{daily.points.earned} points
-                </Badge>
-              )}
-            </div>
-            <QuestionCard
-              question={daily.question}
-              readOnly
-              loggedIn={loggedIn}
-              onRequireAuth={onRequireAuth}
-              initialResult={dailyInitialResult}
-            />
-            <div className="mt-6 flex flex-wrap justify-center gap-3 [&>*]:h-12 [&>*]:rounded-full [&>*]:px-6">
-              <Button variant="outline" onClick={() => navigate('/home')}>
-                <Home className="mr-2 h-4 w-4" /> Back to home
-              </Button>
-              <Button onClick={randomSingle}>
-                <Dice5 className="mr-2 h-4 w-4" /> Practice one more
-              </Button>
-            </div>
-            {!loggedIn && (
-              <p className="mt-4 text-center text-xs text-muted-foreground">
-                Sign in so completions like today&apos;s count toward your streak.
-              </p>
-            )}
-          </CardContent>
-        </Card>
-      </motion.div>
-    )
-  }
-
   // ---------- daily: loading / failure states ----------
   if (isDaily && !daily && !dailyError) {
     return (
@@ -393,18 +333,7 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
           className="mt-5"
           onClick={() => {
             setDailyError(false)
-            dailyInit.current = false
-            api<DailyPayload>(dailyUrl)
-              .then((d) => {
-                setDaily(d)
-                if (!d.answered && d.question) {
-                  setSession([d.question])
-                  setQIndex(0)
-                  setResults([])
-                  setShowFilters(false)
-                }
-              })
-              .catch(() => setDailyError(true))
+            loadDaily().catch(() => setDailyError(true))
           }}
         >
           Retry
@@ -497,9 +426,10 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
 
   // ---------- summary ----------
   if (session && qIndex >= session.length) {
-    const correct = results.filter((r) => r.result.isCorrect === true).length
-    const wrong = results.filter((r) => r.result.isCorrect === false).length
-    const answered = results.length
+    const dailyVals = isDaily ? session.map((q) => dailyResults[q.id]).filter(Boolean) : []
+    const correct = isDaily ? dailyVals.filter((r) => r.isCorrect === true).length : results.filter((r) => r.result.isCorrect === true).length
+    const wrong = isDaily ? dailyVals.filter((r) => r.isCorrect === false).length : results.filter((r) => r.result.isCorrect === false).length
+    const answered = isDaily ? dailyVals.length : results.length
     const accuracy = answered > 0 ? Math.round((correct / answered) * 100) : 0
     const totalTime = results.reduce((a, r) => a + r.time, 0)
     return (
@@ -512,8 +442,9 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
                 <CardTitle className="font-display text-3xl tracking-tight">{t('practice.dailyComplete')}</CardTitle>
                 {daily && (
                   <p className="text-sm text-muted-foreground">
-                    {formatDailyDate(daily.date)} · {daily.attemptedCount.toLocaleString('en-IN')}{' '}
-                    {daily.attemptedCount === 1 ? 'aspirant' : 'aspirants'} played today
+                    {formatDailyDate(daily.date)} · {t('practice.dailyScore', { score: correct, total: session.length })} · {daily.attemptedCount.toLocaleString('en-IN')}{' '}
+                    {daily.attemptedCount === 1 ? 'aspirant' : 'aspirants'} played {daily.isToday === false ? 'that day' : 'today'}
+                    {daily.streak && daily.streak.current > 0 ? ` · ${t('home.dailyStreak', { n: daily.streak.current })}` : ''}
                   </p>
                 )}
               </>
@@ -580,14 +511,32 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
     return (
       <div className="mx-auto max-w-3xl">
         {isDaily ? (
-          <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-full border border-border/70 bg-card/70 py-1.5 pl-4 pr-1.5 shadow-[var(--shadow-card)] backdrop-blur-xl">
-            <div className="flex items-center gap-2 text-sm font-medium">
-              <CalendarCheck className="h-4 w-4 text-amber-500" />
-              <span>Daily challenge{daily ? ` · ${formatDailyDate(daily.date)}` : ''}</span>
+          <div className="mb-5 rounded-[1.5rem] border border-border/70 bg-card/70 p-3 shadow-[var(--shadow-card)] backdrop-blur-xl">
+            <div className="flex flex-wrap items-center justify-between gap-3 pl-1">
+              <div className="flex items-center gap-2 text-sm font-medium">
+                <CalendarCheck className="h-4 w-4 text-amber-500" />
+                <span>{t('home.dailyChallenge')}{daily ? ` · ${formatDailyDate(daily.date)}` : ''}</span>
+                <span className="rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-semibold tabular-nums text-primary">
+                  {t('practice.dailyOf', { n: qIndex + 1, total: session.length })} · {t('practice.dailyScore', { score: session.filter((x) => dailyResults[x.id]?.isCorrect === true).length, total: session.length })}
+                </span>
+              </div>
+              <Button variant="ghost" size="sm" className="rounded-full" onClick={() => navigate('/home')}>
+                Exit
+              </Button>
             </div>
-            <Button variant="ghost" size="sm" className="rounded-full" onClick={() => navigate('/home')}>
-              Exit
-            </Button>
+            <div className="mt-3 flex flex-wrap gap-1.5" role="list" aria-label="Daily 10 questions">
+              {session.map((x, i) => {
+                const r = dailyResults[x.id]
+                return (
+                  <button key={x.id} type="button" onClick={() => setQIndex(i)} aria-current={i === qIndex ? 'true' : undefined} aria-label={`Question ${i + 1}${r ? (r.isCorrect === true ? ', correct' : r.isCorrect === false ? ', wrong' : ', revealed') : ', not attempted'}`} className={cn('flex h-9 min-w-9 items-center justify-center rounded-full border px-2 text-xs font-bold tabular-nums outline-none transition-all focus-visible:ring-2 focus-visible:ring-ring', i === qIndex && 'ring-2 ring-primary/60', r?.isCorrect === true ? 'border-emerald-500/50 bg-emerald-500/15 text-emerald-700 dark:text-emerald-300' : r?.isCorrect === false ? 'border-rose-500/50 bg-rose-500/15 text-rose-700 dark:text-rose-300' : r ? 'border-border bg-muted text-muted-foreground' : 'border-border/70 bg-background/50 text-muted-foreground hover:border-primary/50')}>
+                    {i + 1}
+                  </button>
+                )
+              })}
+            </div>
+            <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-muted/80" role="progressbar" aria-valuenow={Object.keys(dailyResults).length} aria-valuemin={0} aria-valuemax={session.length} aria-label="Daily 10 progress">
+              <div className="h-full rounded-full bg-gradient-to-r from-amber-500 to-emerald-500 transition-all duration-500" style={{ width: `${(Object.keys(dailyResults).length / session.length) * 100}%` }} />
+            </div>
           </div>
         ) : (
           <>
@@ -611,6 +560,8 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
           key={q.id}
           question={q}
           index={qIndex}
+          total={isDaily ? session.length : undefined}
+          initialResult={isDaily ? dailyResults[q.id] ?? null : null}
           onSubmit={recordResult}
           loggedIn={loggedIn}
           onRequireAuth={onRequireAuth}

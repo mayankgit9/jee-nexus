@@ -1,6 +1,6 @@
 'use client'
 
-// JEE NEXUS — home view (dashboard: hero, stats, daily challenge, subjects,
+// JEE NEXUS — home view (dashboard: hero, stats, 10 questions of the day, subjects,
 // continue-practicing launcher, PYQ spotlight)
 import { useEffect, useState, useSyncExternalStore } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
@@ -20,6 +20,7 @@ import { computeLevel } from '@/components/nexus/level'
 import { HyperGeometry } from '@/components/nexus/HyperGeometry'
 import { cn } from '@/lib/utils'
 import { useLanguage, type I18nKey } from '@/lib/i18n'
+import { loadDailyLocal, localDailyStreak, type DailyLocalMap } from '@/lib/dailyLocal'
 
 interface TaxonomySubject { key: SubjectKey; name: string; icon: string; questionCount: number; chapters: { questionCount: number }[] }
 
@@ -27,28 +28,44 @@ interface PyqOverview {
   years: { year: number; total: number; subjects?: Record<string, number> }[]
 }
 
+interface DailyProgress {
+  total: number; attempted: number; correct: number; wrong: number
+  score: number; pointsEarned: number; maxPoints: number; complete: boolean
+}
+
 interface DailyOverview {
   date: string
-  question: PublicQuestion | null
+  total: number
+  questions: {
+    position: number
+    question: PublicQuestion
+    answered: { isCorrect: boolean | null } | null
+    solution?: QuestionSolution | null
+  }[]
   attemptedCount: number
-  answered: { isCorrect: boolean | null } | null
-  solution?: QuestionSolution | null
-  points?: { correct: number; incorrect: number; earned: number | null }
+  progress: DailyProgress
+  streak?: { current: number; completedToday: boolean }
 }
 
-interface QotdArchiveDay {
+interface DailyArchiveDay {
   date: string
   isToday: boolean
-  question: PublicQuestion | null
+  total: number
   attemptedCount: number
-  answered: { isCorrect: boolean | null; pointsEarned: number } | null
+  progress: DailyProgress
+  questions: {
+    position: number; id: string
+    subject: { key: string; name: string }
+    chapter: { name: string }
+    difficulty: string
+    answered: { isCorrect: boolean | null } | null
+  }[]
 }
 
-// Local (this-device) progress keys — PracticeView writes activity/QOTD,
-// this view owns the goal. Keep key names in sync across both files.
+// Local (this-device) progress keys — PracticeView writes activity and
+// daily-10 results (lib/dailyLocal), this view owns the goal.
 const DAILY_GOAL_KEY = 'jee-nexus:daily-goal:v1' // { goal: number }
 const LOCAL_ACTIVITY_KEY = 'jee-nexus:local-activity:v1' // { 'YYYY-MM-DD': count }
-const QOTD_LOCAL_KEY = 'jee-nexus:qotd-local:v1' // { 'YYYY-MM-DD': boolean | null }
 const GOAL_PRESETS = [5, 10, 20, 30, 50]
 const istTodayKey = () => new Date(Date.now() + 5.5 * 3600 * 1000).toISOString().slice(0, 10)
 
@@ -153,21 +170,21 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
   // Part N focus areas: today's revision + mistake notebook summaries (signed-in only)
   const revisionDash = useApi<{ dueToday: number; overdue: number }>(user ? '/api/revision' : null)
   const notebook = useApi<{ total: number }>(user ? '/api/mistakes' : null)
-  // QOTD archive (last 7 IST days, community picks) — guests included
-  const archive = useApi<{ archive: QotdArchiveDay[] }>('/api/daily?archive=7')
+  // Daily-10 archive (last 7 IST days, shared sets) — guests included
+  const archive = useApi<{ archive: DailyArchiveDay[] }>('/api/daily?archive=7')
 
   // daily goal + local progress (guest-friendly: everything below works
   // signed-out; signed-in counts merge server stats with this device)
   const [goal, setGoal] = useState(20)
   const [customGoal, setCustomGoal] = useState('')
   const [localActivity, setLocalActivity] = useState<Record<string, number>>({})
-  const [qotdLocal, setQotdLocal] = useState<Record<string, boolean | null>>({})
+  const [dailyLocal, setDailyLocal] = useState<DailyLocalMap>({})
   useEffect(() => {
     const t = setTimeout(() => {
       const saved = loadLocal<{ goal?: number }>(DAILY_GOAL_KEY, {})
       if (saved.goal && saved.goal >= 1 && saved.goal <= 500) setGoal(Math.round(saved.goal))
       setLocalActivity(loadLocal(LOCAL_ACTIVITY_KEY, {}))
-      setQotdLocal(loadLocal(QOTD_LOCAL_KEY, {}))
+      setDailyLocal(loadDailyLocal())
     }, 0)
     return () => clearTimeout(t)
   }, [])
@@ -180,8 +197,17 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
   }
   const reduceMotion = useReducedMotion()
   const st = stats.data?.stats ?? null
-  const dq = daily.data?.question ?? null
-  const dailyDone = daily.data?.answered ?? null
+  const dailyItems = daily.data?.questions ?? []
+  // merge server answers (auth) with this device's guest results
+  const dailyStatuses = dailyItems.map((it) => {
+    if (it.answered) return it.answered.isCorrect
+    const local = daily.data ? dailyLocal[daily.data.date]?.[it.question.id] : undefined
+    return local === undefined ? undefined : local
+  })
+  const dailyAttempted = dailyStatuses.filter((v) => v !== undefined).length
+  const dailyScore = dailyStatuses.filter((v) => v === true).length
+  const dailyComplete = dailyItems.length > 0 && dailyAttempted >= dailyItems.length
+  const dailyStreakNow = daily.data?.streak?.current ?? localDailyStreak(dailyLocal)
 
   const totalQuestions = taxonomy?.reduce((a, s) => a + s.questionCount, 0) ?? 0
   const yearsCount = pyq.data?.years.length ?? 0
@@ -210,10 +236,10 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
   const todayCount = Math.max(serverToday, localActivity[todayKey] ?? 0)
   const goalPct = Math.min(100, Math.round((todayCount / goal) * 100))
   const streakNow = st?.streak?.current ?? localStreak(localActivity)
-  // points: signed-in = XP from real stats; guest = QOTD points on this device
+  // points: signed-in = XP from real stats; guest = daily-10 points on this device
   const level = st ? computeLevel({ totalAttempts: st.totalAttempts, correct: st.correct }) : null
-  const guestPoints = Object.values(qotdLocal).reduce(
-    (a, v) => a + (v === true ? 12 : v === false ? 3 : 0), 0
+  const guestPoints = Object.values(dailyLocal).reduce(
+    (a, day) => a + Object.values(day).reduce((b, v) => b + (v === true ? 12 : v === false ? 3 : 0), 0), 0
   )
 
   // weak-chapter launcher — /api/stats returns chapters weakest-first
@@ -439,105 +465,64 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
         </div>
       </motion.section>
 
-      {/* ---------- daily challenge ---------- */}
+      {/* ---------- 10 questions of the day ---------- */}
       <div className="mt-5 sm:mt-6">
-        {daily.loading && !dq && (
-          <div
-            className="surface flex w-full flex-col gap-4 rounded-[1.5rem] p-5 ring-1 ring-inset ring-foreground/[0.03] sm:flex-row sm:items-center sm:gap-5 sm:p-6"
-            role="status"
-            aria-busy="true"
-            aria-label="Loading today's daily challenge"
-          >
-            <Skeleton className="nexus-shimmer h-14 w-14 shrink-0 rounded-2xl" />
-            <div className="min-w-0 flex-1">
-              <div className="flex items-center gap-2">
-                <Skeleton className="h-4 w-36" />
-                <Skeleton className="h-4 w-12 rounded-full" />
-                <Skeleton className="hidden h-3 w-44 sm:block" />
-              </div>
-              <Skeleton className="mt-2.5 h-3 w-3/4 max-w-md" />
-            </div>
-            <Skeleton className="h-9 w-44 shrink-0 rounded-lg" />
-            <span className="sr-only">Loading today&apos;s question of the day…</span>
+        {daily.loading && dailyItems.length === 0 && (
+          <div className="surface flex w-full flex-col gap-4 rounded-[1.5rem] p-5 ring-1 ring-inset ring-foreground/[0.03] sm:p-6" role="status" aria-busy="true" aria-label="Loading today's 10 questions">
+            <Skeleton className="nexus-shimmer h-5 w-56" />
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">{[0,1,2,3,4,5,6,7,8,9].map((i) => <Skeleton key={i} className="nexus-shimmer h-14 rounded-[1rem]" />)}</div>
+            <span className="sr-only">Loading today&apos;s 10 questions…</span>
           </div>
         )}
-        {dq && (
-          <motion.div variants={item}>
-            <button
-              type="button"
-              onClick={() => navigate('/practice?daily=1')}
-              aria-label="Open today's daily challenge"
-              className="surface surface-hover group relative flex w-full flex-col gap-4 overflow-hidden rounded-[1.5rem] p-5 text-left ring-1 ring-inset ring-amber-500/15 transition-all duration-300 active:scale-[0.99] outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none sm:flex-row sm:items-center sm:gap-5 sm:p-6"
-            >
-              <div
-                className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full opacity-60 blur-3xl transition-opacity duration-300 group-hover:opacity-100"
-                style={{ background: 'radial-gradient(circle, oklch(0.8 0.15 85 / 14%), transparent 70%)' }}
-                aria-hidden="true"
-              />
-              <div className="relative shrink-0">
-                <div
-                  className={cn(
-                    'flex h-14 w-14 items-center justify-center rounded-2xl shadow-[inset_0_1px_0_rgb(255_255_255/0.1)] ring-1 transition-transform duration-300 motion-safe:group-hover:scale-105 motion-safe:group-hover:-rotate-3 motion-reduce:transition-none',
-                    dailyDone?.isCorrect === true && 'bg-emerald-400/10 ring-emerald-400/30',
-                    dailyDone?.isCorrect === false && 'bg-rose-400/10 ring-rose-400/30',
-                    !dailyDone && 'bg-gradient-to-br from-amber-400/25 to-amber-400/5 ring-amber-400/40'
-                  )}
-                >
-                  {dailyDone?.isCorrect === true ? (
-                    <CheckCircle2 className="h-6 w-6 text-emerald-600 dark:text-emerald-400" />
-                  ) : dailyDone?.isCorrect === false ? (
-                    <XCircle className="h-6 w-6 text-rose-600 dark:text-rose-400" />
-                  ) : (
-                    <Flame className="h-6 w-6 text-amber-600 dark:text-amber-400" />
-                  )}
-                </div>
-                {!dailyDone && (
-                  <span className="absolute -right-1 -top-1 flex h-3 w-3">
-                    <span className="nexus-pulse absolute inline-flex h-full w-full rounded-full bg-amber-400" />
-                    <span className="relative inline-flex h-3 w-3 rounded-full bg-amber-400" />
-                  </span>
-                )}
-              </div>
-              <div className="min-w-0 flex-1">
-                <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                  <span className="flex items-center gap-2 font-display text-base font-semibold tracking-tight">
-                    {dailyDone
-                      ? dailyDone.isCorrect === true
-                        ? t('home.dailyConquered')
-                        : dailyDone.isCorrect === false
-                          ? t('home.dailyReviewed')
-                          : t('home.dailyRevealed')
-                      : t('home.dailyChallenge')}
-                    <Badge variant="outline" className="rounded-full border-amber-500/40 bg-amber-500/10 px-2 py-0.5 text-[10px] font-bold tracking-wider text-amber-700 dark:text-amber-300">QOTD</Badge>
-                  </span>
-                  <span className="truncate text-xs text-muted-foreground">
-                    {formatDailyDate(daily.data!.date)} · {subjectName(dq.subject.name)} · {dq.chapter.name}
-                  </span>
-                </div>
+        {dailyItems.length > 0 && daily.data && (
+          <motion.div variants={item} className="surface relative overflow-hidden rounded-[1.5rem] p-5 ring-1 ring-inset ring-amber-500/15 sm:p-6">
+            <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full opacity-60 blur-3xl" style={{ background: 'radial-gradient(circle, oklch(0.8 0.15 85 / 14%), transparent 70%)' }} aria-hidden="true" />
+            <div className="relative flex flex-wrap items-start justify-between gap-3">
+              <div className="min-w-0">
+                <h2 className="flex flex-wrap items-center gap-2 font-display text-lg font-semibold tracking-tight">
+                  <Flame className="h-5 w-5 text-amber-600 dark:text-amber-400" />
+                  {dailyComplete ? t('home.dailyConquered') : dailyAttempted > 0 ? t('home.dailyReviewed') : t('home.dailyChallenge')}
+                  <Badge variant="outline" className="rounded-full border-amber-500/40 bg-amber-500/10 px-2 py-0.5 text-[10px] font-bold tracking-wider text-amber-700 dark:text-amber-300">10</Badge>
+                </h2>
                 <p className="mt-1 text-xs text-muted-foreground">
-                  {daily.data!.attemptedCount > 0
-                    ? t('home.aspirantsPlayed', { n: daily.data!.attemptedCount.toLocaleString('en-IN') })
-                    : t('home.oneQuestionDay')}
+                  {formatDailyDate(daily.data.date)} · {daily.data.attemptedCount > 0 ? t('home.aspirantsPlayed', { n: daily.data.attemptedCount.toLocaleString('en-IN') }) : t('home.oneQuestionDay')}
+                </p>
+                <p className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold">
+                  <span>{t('home.dailyProgress', { done: dailyAttempted, total: dailyItems.length, score: dailyScore })}</span>
+                  {dailyStreakNow > 0 && <span className="text-amber-700 dark:text-amber-300">{t('home.dailyStreak', { n: dailyStreakNow })}</span>}
                 </p>
               </div>
-              <span
-                className={cn(
-                  'relative inline-flex h-11 shrink-0 items-center gap-1.5 self-start rounded-full px-5 text-sm font-semibold transition-all duration-200 sm:self-auto',
-                  dailyDone
-                    ? 'border border-border bg-background/40 text-muted-foreground group-hover:border-primary/40 group-hover:text-foreground'
-                    : 'bg-gradient-to-r from-indigo-700 via-indigo-600 to-cyan-700 text-white shadow-[0_14px_34px_-14px_var(--primary)] group-hover:-translate-y-px group-hover:shadow-[0_18px_40px_-14px_var(--primary)] motion-reduce:group-hover:translate-y-0'
-                )}
-              >
-                {dailyDone ? t('home.reviewAttempt') : t('home.attemptQotd')}
-                <ChevronRight className="h-4 w-4 transition-transform duration-200 motion-safe:group-hover:translate-x-1" />
-              </span>
-            </button>
+              <button type="button" onClick={() => navigate('/practice?daily=1')} className="inline-flex h-11 shrink-0 items-center gap-1.5 rounded-full bg-gradient-to-r from-indigo-700 via-indigo-600 to-cyan-700 px-5 text-sm font-semibold text-white shadow-[0_14px_34px_-14px_var(--primary)] outline-none transition-all duration-200 hover:-translate-y-px focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none">
+                {dailyComplete ? t('home.reviewAttempt') : dailyAttempted > 0 ? t('home.continueDaily', { done: dailyAttempted, total: dailyItems.length }) : t('home.attemptDaily')}
+                <ChevronRight className="h-4 w-4" />
+              </button>
+            </div>
+            <div className="relative mt-4 h-2 overflow-hidden rounded-full bg-muted/80" role="progressbar" aria-valuenow={dailyAttempted} aria-valuemin={0} aria-valuemax={dailyItems.length} aria-label="Daily 10 progress">
+              <div className="h-full rounded-full bg-gradient-to-r from-amber-500 to-emerald-500 transition-all duration-500" style={{ width: `${(dailyAttempted / dailyItems.length) * 100}%` }} />
+            </div>
+            <ol className="relative mt-4 grid grid-cols-2 gap-2 sm:grid-cols-5">
+              {dailyItems.map((it, i) => {
+                const status = dailyStatuses[i]
+                return (
+                  <li key={it.question.id}>
+                    <button type="button" onClick={() => navigate('/practice?daily=1')} aria-label={`Daily question ${it.position}: ${subjectName(it.question.subject.name)}, ${it.question.chapter.name}${status === true ? ', correct' : status === false ? ', wrong' : status === null ? ', revealed' : ', not attempted'}`} className={cn('flex min-h-14 w-full flex-col items-start gap-0.5 rounded-[1rem] border p-2.5 text-left outline-none transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/50 focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none', status === true ? 'border-emerald-500/40 bg-emerald-500/[0.07]' : status === false ? 'border-rose-500/40 bg-rose-500/[0.07]' : 'border-border/60 bg-background/40')}>
+                      <span className="flex w-full items-center justify-between text-[11px] font-bold">
+                        Q{it.position}
+                        {status === true ? <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" /> : status === false ? <XCircle className="h-3.5 w-3.5 text-rose-600 dark:text-rose-400" /> : status === null ? <BookOpen className="h-3.5 w-3.5 text-muted-foreground" /> : <span className="h-3.5 w-3.5 rounded-full border border-dashed border-muted-foreground/50" aria-hidden="true" />}
+                      </span>
+                      <span className="line-clamp-2 text-[10px] leading-tight text-muted-foreground">{subjectName(it.question.subject.name)} · {it.question.chapter.name}</span>
+                      <span className="text-[10px] capitalize text-muted-foreground">{it.question.difficulty}</span>
+                    </button>
+                  </li>
+                )
+              })}
+            </ol>
           </motion.div>
         )}
       </div>
 
-      {/* ---------- daily goal, streak & points + QOTD archive ---------- */}
-      <motion.section variants={item} aria-label="Daily goal and question of the day archive" className="mt-5 grid gap-3.5 sm:mt-6 sm:gap-4 lg:grid-cols-5">
+      {/* ---------- daily goal, streak & points + daily-10 archive ---------- */}
+      <motion.section variants={item} aria-label="Daily goal and 10 questions of the day archive" className="mt-5 grid gap-3.5 sm:mt-6 sm:gap-4 lg:grid-cols-5">
         <div className="surface relative overflow-hidden rounded-[1.5rem] p-5 ring-1 ring-inset ring-foreground/[0.03] sm:p-6 lg:col-span-2">
           <div className="flex items-center gap-4">
             {/* progress ring */}
@@ -629,9 +614,9 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
         <div className="surface relative overflow-hidden rounded-[1.5rem] p-5 ring-1 ring-inset ring-foreground/[0.03] sm:p-6 lg:col-span-3">
           <div className="flex items-center justify-between gap-2">
             <h2 className="flex items-center gap-2 font-display text-[15px] font-semibold tracking-tight">
-              <CalendarRange className="h-4 w-4 text-primary" /> {t('home.qotdArchive')}
+              <CalendarRange className="h-4 w-4 text-primary" /> {t('home.dailyArchive')}
             </h2>
-            <span className="text-[11px] text-muted-foreground">{t('home.qotdPoints')}</span>
+            <span className="text-[11px] text-muted-foreground">{t('home.dailyPoints')}</span>
           </div>
           {archive.loading && !archive.data && (
             <div className="mt-4 grid grid-cols-7 gap-2">{[0, 1, 2, 3, 4, 5, 6].map((i) => <Skeleton key={i} className="nexus-shimmer h-[5.5rem] rounded-[1rem]" />)}</div>
@@ -645,33 +630,33 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
           {archive.data && (
             <div className="mt-4 grid grid-cols-4 gap-2 sm:grid-cols-7">
               {archive.data.archive.map((d) => {
-                // server record wins; local record covers guests / other days
-                const local = d.date in qotdLocal ? qotdLocal[d.date] : undefined
-                const status = d.answered ? d.answered.isCorrect : local
-                const done = status !== undefined
+                // merge server progress with this device's guest results
+                const localDay = dailyLocal[d.date] ?? {}
+                const statuses = d.questions.map((q) => q.answered ? q.answered.isCorrect : (q.id in localDay ? localDay[q.id] : undefined))
+                const attempted = statuses.filter((v) => v !== undefined).length
+                const score = statuses.filter((v) => v === true).length
+                const complete = d.total > 0 && attempted >= d.total
                 return (
                   <button
                     key={d.date}
                     type="button"
-                    disabled={!d.question}
+                    disabled={d.total === 0}
                     onClick={() => navigate(d.isToday ? '/practice?daily=1' : `/practice?daily=${d.date}`)}
-                    aria-label={`${d.isToday ? "Today's" : formatDailyDate(d.date)} question of the day${done ? (status === true ? ', answered correctly' : status === false ? ', answered incorrectly' : ', revealed') : ', not attempted'}`}
+                    aria-label={`${d.isToday ? "Today's" : formatDailyDate(d.date)} 10 questions of the day, ${attempted} of ${d.total} attempted, score ${score} of ${d.total}`}
                     className={cn(
                       'group/day flex min-h-[5.5rem] flex-col items-start gap-1 rounded-[1rem] border p-2.5 text-left outline-none transition-all duration-200 focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.97] motion-reduce:transition-none',
                       d.isToday ? 'border-amber-500/50 bg-gradient-to-b from-amber-500/[0.12] to-amber-500/[0.04] shadow-[0_12px_30px_-18px_rgb(245_158_11/0.7)]' : 'border-border/60 bg-background/40',
-                      d.question ? 'hover:-translate-y-0.5 hover:border-primary/50 hover:bg-primary/[0.05] hover:shadow-[0_14px_32px_-20px_var(--primary)] motion-reduce:hover:translate-y-0' : 'cursor-not-allowed opacity-50'
+                      d.total > 0 ? 'hover:-translate-y-0.5 hover:border-primary/50 hover:bg-primary/[0.05] motion-reduce:hover:translate-y-0' : 'cursor-not-allowed opacity-50'
                     )}
                   >
                     <span className="flex w-full items-center justify-between">
                       <span className="text-[11px] font-semibold">
                         {d.isToday ? t('common.today') : new Date(`${d.date}T12:00:00+05:30`).toLocaleDateString('en-IN', { weekday: 'short' })}
                       </span>
-                      {status === true ? (
+                      {complete ? (
                         <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
-                      ) : status === false ? (
-                        <XCircle className="h-3.5 w-3.5 text-rose-600 dark:text-rose-400" />
-                      ) : done ? (
-                        <BookOpen className="h-3.5 w-3.5 text-muted-foreground" />
+                      ) : attempted > 0 ? (
+                        <BookOpen className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" />
                       ) : (
                         <span className="h-3.5 w-3.5 rounded-full border border-dashed border-muted-foreground/50" aria-hidden="true" />
                       )}
@@ -679,14 +664,8 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
                     <span className="text-[10px] text-muted-foreground">
                       {new Date(`${d.date}T12:00:00+05:30`).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}
                     </span>
-                    <span className="line-clamp-2 text-[10px] leading-tight text-muted-foreground">
-                      {d.question ? `${subjectName(d.question.subject.name)} · ${d.question.chapter.name}` : t('home.noQuestion')}
-                    </span>
-                    {done && status !== null && (
-                      <span className="text-[10px] font-semibold text-amber-700 dark:text-amber-300">
-                        +{status === true ? 12 : 3} pts
-                      </span>
-                    )}
+                    <span className="text-[11px] font-bold tabular-nums">{attempted}/{d.total} done</span>
+                    <span className="text-[10px] font-semibold text-amber-700 dark:text-amber-300">score {score}/{d.total}</span>
                   </button>
                 )
               })}
