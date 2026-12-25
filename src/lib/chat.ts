@@ -70,6 +70,7 @@ export async function requireMembership(
       id: true,
       type: true,
       name: true,
+      createdById: true,
       members: {
         select: {
           userId: true,
@@ -102,6 +103,9 @@ export function toClientMessage(msg: {
   replyToId?: string | null
   sender?: { id: string; name: string | null } | null
   attachment?: unknown
+  editedAt?: Date | string | null // 0024 (raw-SQL hydrated by the route)
+  pinnedAt?: Date | string | null // 0024
+  pinnedBy?: string | null // 0024: user id of the pinner
 }) {
   const deleted = Boolean(msg.deletedAt)
   return {
@@ -116,6 +120,9 @@ export function toClientMessage(msg: {
     replyToId: msg.replyToId ?? null,
     replyTo: null as ReplyContext | null, // filled by hydrateReplies()
     attachment: !deleted && msg.attachment ? (msg.attachment as Record<string, unknown>) : null,
+    editedAt: deleted ? null : (msg.editedAt ?? null),
+    pinnedAt: deleted ? null : (msg.pinnedAt ?? null),
+    pinnedBy: deleted ? null : (msg.pinnedBy ?? null),
   }
 }
 

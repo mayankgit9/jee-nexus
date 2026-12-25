@@ -2,6 +2,7 @@ import { NextRequest } from 'next/server'
 import { dbClient } from '@/lib/db'
 import { requireUser, jsonError, HttpError, rateLimit } from '@/lib/auth'
 import { CHAT_LIMITS, requireMembership } from '@/lib/chat'
+import { blockedAmong, notifyChat } from '@/lib/chatPlus'
 
 /**
  * POST /api/chat/members { conversationId, userIds[] } — add members to a
@@ -31,6 +32,10 @@ export async function POST(req: NextRequest) {
 
     const found = await client.user.findMany({ where: { id: { in: userIds } }, select: { id: true } })
     if (found.length !== userIds.length) throw new HttpError(400, 'Some selected users were not found')
+    // Blocks (0024): cannot add a user in a blocked pair with the inviter.
+    if ((await blockedAmong(client, user.id, userIds)).size > 0) {
+      throw new HttpError(403, 'Some selected users cannot be added to this group')
+    }
 
     await client.chatMember.createMany({
       data: userIds.map((id) => ({ conversationId, userId: id, role: 'member' })),
@@ -40,6 +45,17 @@ export async function POST(req: NextRequest) {
       where: { id: conversationId },
       data: { updatedAt: new Date() },
     })
+    await notifyChat(
+      client,
+      userIds.map((userId) => ({
+        userId,
+        actorId: user.id,
+        type: 'chat_group_invite' as const,
+        title: 'Added to a study group',
+        body: `${user.name ?? user.username} added you to ${conversation.name ?? 'a study group'}`,
+        entityId: conversationId,
+      }))
+    )
     return Response.json({ added: userIds.length })
   } catch (err) {
     return jsonError(err)

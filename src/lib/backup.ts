@@ -88,6 +88,53 @@ export const BACKUP_TABLES: TableSpec[] = [
   { key: 'chatMessages', delegate: 'chatMessage', pk: ['id'] },
   { key: 'chatMentions', delegate: 'chatMention', pk: ['messageId', 'userId'], compound: 'messageId_userId' },
   { key: 'chatReactions', delegate: 'chatReaction', pk: ['messageId', 'userId', 'emoji'], compound: 'messageId_userId_emoji' },
+  // Chat plus (0024, raw SQL): poll votes/reports FK into chat_messages /
+  // chat_conversations (above); blocks FK into users. NOTE: the new 0024
+  // COLUMNS on chat_conversations/members/messages (description, emoji,
+  // muted_until, archived_at, edited_at, pinned_at/by) ride along with
+  // the delegate exports above only once the Prisma client is regenerated
+  // from the updated schema — until then they are not in the payload.
+  {
+    key: 'chatPollVotes',
+    pk: ['messageId', 'userId'],
+    raw: {
+      table: 'chat_poll_votes',
+      columns: [
+        ['messageId', 'message_id'],
+        ['userId', 'user_id'],
+        ['optionIndex', 'option_index'],
+        ['createdAt', 'created_at'],
+      ],
+    },
+  },
+  {
+    key: 'chatBlocks',
+    pk: ['blockerId', 'blockedId'],
+    raw: {
+      table: 'chat_blocks',
+      columns: [
+        ['blockerId', 'blocker_id'],
+        ['blockedId', 'blocked_id'],
+        ['createdAt', 'created_at'],
+      ],
+    },
+  },
+  {
+    key: 'chatReports',
+    pk: ['id'],
+    raw: {
+      table: 'chat_reports',
+      columns: [
+        ['id', 'id'],
+        ['reporterId', 'reporter_id'],
+        ['messageId', 'message_id'],
+        ['conversationId', 'conversation_id'],
+        ['reason', 'reason'],
+        ['status', 'status'],
+        ['createdAt', 'created_at'],
+      ],
+    },
+  },
   { key: 'weeklyWinners', delegate: 'weeklyWinner', pk: ['id'] },
   // Peer group (0021, raw SQL — see TableSpec.raw): all FKs point at users
   // (already restored above), except challenge participants, which must
@@ -704,6 +751,8 @@ const DATE_FIELDS = new Set([
   'lastMistakeAt', 'correctedAt', 'dueAt', 'lastReviewedAt', 'reviewedAt',
   'lastUsedAt', 'resolvedAt', 'joinedAt', 'lastReadAt', 'readAt', 'deletedAt',
   'windowStart', 'windowEnd', 'startsAt', 'respondedAt',
+  // chat plus (0024) columns, for when the delegate exports include them
+  'editedAt', 'pinnedAt', 'mutedUntil', 'archivedAt',
 ])
 function reviveRow(row: Row): Row {
   const out: Row = {}

@@ -16,9 +16,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { motion } from 'framer-motion'
 import {
-  ArrowDown, ArrowDownToLine, ArrowLeft, ArrowUpRight, Atom, Ban, Bot, Check, CheckCheck, Copy, CornerUpLeft, FileText, FlaskConical, Globe2,
-  Hash, Loader2, LogIn, MessageSquare, MessageSquarePlus, MessagesSquare, Pencil, RefreshCw, Search, Send, Share2, Sigma, Smile,
-  Trash2, Trophy, UserPlus, Users, X, type LucideIcon,
+  Archive, ArchiveRestore, ArrowDown, ArrowDownToLine, ArrowLeft, ArrowUpRight, Atom, Ban, Bell, BellOff, Bot, Check, CheckCheck, Copy,
+  CornerUpLeft, Crown, FileText, Flag, FlaskConical, Globe2, Hash, ImagePlus, Info, ListChecks, Loader2, LogIn, MessageSquare,
+  MessageSquarePlus, MessagesSquare, Pencil, Pin, PinOff, Plus, RefreshCw, Search, Send, Share2, Sigma, Smile, Swords, Target,
+  Trash2, Trophy, UserMinus, UserPlus, Users, X, type LucideIcon,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -29,6 +30,7 @@ import type { SessionUser } from '@/lib/types'
 import { api, navigate, SUBJECT_COLORS } from '@/lib/client'
 import { cn } from '@/lib/utils'
 import { AiTutorChat } from '@/components/chat/AiTutorChat'
+import { useLanguage } from '@/lib/i18n'
 
 // ---------------------------------------------------------------- types
 
@@ -45,11 +47,22 @@ interface Conversation {
   id: string
   type: 'dm' | 'group' | 'lobby'
   name: string | null
+  /** group extras — optional so the UI works before the backend ships them */
+  description?: string | null
+  emoji?: string | null
+  muted?: boolean
+  archived?: boolean
   updatedAt: string
   myRole: string
   members: ChatUser[]
   lastMessage: { body: string; createdAt: string; senderId: string | null; senderName: string } | null
   unread: number
+}
+
+interface PollVotes {
+  counts: number[]
+  total: number
+  myVote: number | null
 }
 
 interface ChatMessage {
@@ -62,14 +75,25 @@ interface ChatMessage {
   isGuest?: boolean
   replyToId?: string | null
   replyTo?: { id: string; senderName: string; body: string; deleted: boolean } | null
-  /** structured share (question / result / revision) — null when absent */
+  /** structured share (question / result / revision / poll / image /
+   *  mock_invite / challenge) — null when absent */
   attachment?: Record<string, unknown> | null
+  editedAt?: string | null
+  pinnedAt?: string | null
+  pollVotes?: PollVotes | null
 }
 
 interface ConvMeta {
   id: string
   type: 'dm' | 'group' | 'lobby'
   name: string | null
+  description?: string | null
+  emoji?: string | null
+  muted?: boolean
+  archived?: boolean
+  /** DM only, when the backend reports it */
+  blocked?: boolean
+  pinned?: ChatMessage[]
   myRole: string
   members: ChatUser[]
 }
@@ -105,7 +129,54 @@ const COMPOSER_EMOJIS = [
   '❤️', '💯', '⚡', '🚀', '😢', '😮', '🤯', '😱',
 ]
 
+/** group avatar picker set — study-group staples */
+const GROUP_EMOJIS = ['📚', '🧠', '🔥', '🎯', '⚡', '🚀', '🏆', '✏️', '🧪', '📐', '💪', '☕', '🌙', '⭐', '🤝', '🎓']
+
 type Filter = 'all' | 'dm' | 'group'
+
+/**
+ * Compress a picked photo client-side before it rides the chat POST as a
+ * data URL: longest side capped at 1280px, JPEG quality stepped down (and
+ * the canvas shrunk further if needed) until it lands near ~300KB.
+ */
+async function compressImageToDataUrl(file: File): Promise<string> {
+  const url = URL.createObjectURL(file)
+  try {
+    const img = await new Promise<HTMLImageElement>((resolve, reject) => {
+      const el = new Image()
+      el.onload = () => resolve(el)
+      el.onerror = () => reject(new Error('image load failed'))
+      el.src = url
+    })
+    let scale = Math.min(1, 1280 / Math.max(img.naturalWidth, img.naturalHeight))
+    for (let attempt = 0; attempt < 4; attempt++) {
+      const canvas = document.createElement('canvas')
+      canvas.width = Math.max(1, Math.round(img.naturalWidth * scale))
+      canvas.height = Math.max(1, Math.round(img.naturalHeight * scale))
+      const ctx = canvas.getContext('2d')
+      if (!ctx) throw new Error('canvas unavailable')
+      ctx.fillStyle = '#ffffff'
+      ctx.fillRect(0, 0, canvas.width, canvas.height)
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height)
+      for (const q of [0.85, 0.75, 0.65, 0.55, 0.45]) {
+        const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/jpeg', q))
+        if (!blob) continue
+        if (blob.size <= 300 * 1024 || (attempt === 3 && q === 0.45)) {
+          return await new Promise<string>((resolve, reject) => {
+            const reader = new FileReader()
+            reader.onload = () => resolve(String(reader.result))
+            reader.onerror = () => reject(new Error('image read failed'))
+            reader.readAsDataURL(blob)
+          })
+        }
+      }
+      scale *= 0.7
+    }
+    throw new Error('image compress failed')
+  } finally {
+    URL.revokeObjectURL(url)
+  }
+}
 
 // ---------------------------------------------------------------- lobby
 
@@ -271,7 +342,22 @@ const ATTACHMENT_SUBJECT_ICONS: Record<string, LucideIcon> = {
  * primary palette and must use ink-on-mint styling instead of the muted
  * bubble's foreground/muted-foreground pair.
  */
-function AttachmentCard({ att, own }: { att: Record<string, unknown>; own: boolean }) {
+function AttachmentCard({
+  att,
+  own,
+  pollVotes,
+  onVote,
+  voting,
+  canVote,
+}: {
+  att: Record<string, unknown>
+  own: boolean
+  pollVotes?: PollVotes | null
+  onVote?: (optionIndex: number) => void
+  voting?: boolean
+  canVote?: boolean
+}) {
+  const { t } = useLanguage()
   const type = typeof att.type === 'string' ? att.type : ''
 
   /** shared card chrome: rounded-xl border + a subtle 10% tint wash */
@@ -439,6 +525,149 @@ function AttachmentCard({ att, own }: { att: Record<string, unknown>; own: boole
     )
   }
 
+  // ---------- poll: question + tappable options with live counts ----------
+  if (type === 'poll') {
+    const question = typeof att.question === 'string' ? att.question : ''
+    const options = Array.isArray(att.options)
+      ? att.options.filter((o): o is string => typeof o === 'string')
+      : []
+    const counts = pollVotes?.counts ?? []
+    const total = pollVotes?.total ?? counts.reduce((n, c) => n + c, 0)
+    const myVote = pollVotes?.myVote ?? null
+    if (!question || options.length < 2) return null
+    return (
+      <div className={cardClass} style={{ background: 'color-mix(in oklab, var(--primary) 8%, transparent)' }}>
+        <p className={cn('flex items-start gap-1.5 text-xs font-semibold', own ? 'text-primary-foreground' : 'text-foreground')}>
+          <ListChecks className="mt-px h-3.5 w-3.5 shrink-0" />
+          <span className="min-w-0 break-words">{question}</span>
+        </p>
+        <div className="mt-2 space-y-1.5">
+          {options.map((opt, i) => {
+            const count = counts[i] ?? 0
+            const pct = total > 0 ? Math.round((count / total) * 100) : 0
+            const mine = myVote === i
+            return (
+              <button
+                key={i}
+                type="button"
+                disabled={!canVote || voting}
+                onClick={() => onVote?.(i)}
+                aria-pressed={mine}
+                className={cn(
+                  'relative block w-full overflow-hidden rounded-lg border px-2.5 py-1.5 text-left text-xs transition-colors',
+                  own ? 'border-primary-foreground/30 text-primary-foreground' : 'border-border text-foreground',
+                  mine && (own ? 'border-primary-foreground/70' : 'border-primary/60'),
+                  canVote && !voting ? 'hover:border-primary/60' : 'cursor-default'
+                )}
+              >
+                <span
+                  aria-hidden
+                  className={cn('absolute inset-y-0 left-0', own ? 'bg-primary-foreground/20' : 'bg-primary/15')}
+                  style={{ width: `${pct}%` }}
+                />
+                <span className="relative flex items-center gap-1.5">
+                  {mine && <Check className="h-3.5 w-3.5 shrink-0" />}
+                  <span className="min-w-0 flex-1 break-words font-medium">{opt}</span>
+                  <span className={cn('shrink-0 text-[11px]', own ? 'text-primary-foreground/80' : 'text-muted-foreground')}>
+                    {pct}% · {count}
+                  </span>
+                </span>
+              </button>
+            )
+          })}
+        </div>
+        <p className={subClass}>{t('comm.votes', { n: total })}</p>
+      </div>
+    )
+  }
+
+  // ---------- image share: compressed data-URL photo ----------
+  if (type === 'image') {
+    const dataUrl = typeof att.dataUrl === 'string' ? att.dataUrl : ''
+    if (!dataUrl.startsWith('data:image/')) return null
+    return (
+      <a href={dataUrl} target="_blank" rel="noreferrer" className="mt-2 block overflow-hidden rounded-xl">
+        <img src={dataUrl} alt={t('comm.sharedImage')} className="max-h-72 w-full max-w-full object-cover" loading="lazy" />
+      </a>
+    )
+  }
+
+  // ---------- mock room invite: join the peer room by code ----------
+  if (type === 'mock_invite') {
+    const roomCode = typeof att.roomCode === 'string' ? att.roomCode : ''
+    const title = typeof att.title === 'string' && att.title ? att.title : t('comm.mockInvite')
+    if (!roomCode) return null
+    return (
+      <div className={cardClass} style={{ background: 'color-mix(in oklab, var(--chart-4) 10%, transparent)' }}>
+        <div className="flex items-start gap-2.5">
+          <span
+            className={cn(
+              'flex h-7 w-7 shrink-0 items-center justify-center rounded-lg',
+              own ? 'bg-primary-foreground/15 text-primary-foreground' : 'bg-primary/15 text-primary'
+            )}
+          >
+            <Swords className="h-3.5 w-3.5" />
+          </span>
+          <div className="min-w-0 flex-1">
+            <p className={titleClass}>{title}</p>
+            <p className={subClass}>
+              {t('comm.roomCode')}: <span className="font-mono font-semibold tracking-wider">{roomCode}</span>
+            </p>
+          </div>
+        </div>
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          onClick={() => navigate(`/peer-rooms?code=${encodeURIComponent(roomCode)}`)}
+          className="mt-2 h-7 gap-1 rounded-lg px-2.5 text-[11px]"
+        >
+          {t('comm.joinMock')}
+          <ArrowUpRight className="size-3" />
+        </Button>
+      </div>
+    )
+  }
+
+  // ---------- challenge share: title + metric target ----------
+  if (type === 'challenge') {
+    const title = typeof att.title === 'string' && att.title ? att.title : t('comm.challenge')
+    const metric = typeof att.metric === 'string' ? att.metric : ''
+    const target = typeof att.target === 'number' ? att.target : null
+    const metricLabel =
+      metric === 'questions'
+        ? t('comm.metricQuestions')
+        : metric === 'marks'
+          ? t('comm.metricMarks')
+          : metric === 'minutes'
+            ? t('comm.metricMinutes')
+            : metric === 'streak'
+              ? t('comm.metricStreak')
+              : metric
+    return (
+      <div className={cardClass} style={{ background: 'color-mix(in oklab, var(--chart-3) 10%, transparent)' }}>
+        <div className="flex items-start gap-2.5">
+          <span
+            className={cn(
+              'flex h-7 w-7 shrink-0 items-center justify-center rounded-lg',
+              own ? 'bg-primary-foreground/15 text-primary-foreground' : 'bg-primary/15 text-primary'
+            )}
+          >
+            <Target className="h-3.5 w-3.5" />
+          </span>
+          <div className="min-w-0 flex-1">
+            <p className={titleClass}>{title}</p>
+            {target !== null && (
+              <p className={subClass}>
+                {t('comm.target')}: {target} {metricLabel}
+              </p>
+            )}
+          </div>
+        </div>
+      </div>
+    )
+  }
+
   return null
 }
 
@@ -454,6 +683,7 @@ export function CommunityView({
   onRequireAuth?: () => void
 }) {
   const { toast } = useToast()
+  const { t } = useLanguage()
   const meId = user?.id ?? ''
 
   // sidebar state
@@ -494,9 +724,26 @@ export function CommunityView({
   const [deleting, setDeleting] = useState(false)
   const [emojiOpen, setEmojiOpen] = useState(false)
   const [highlightId, setHighlightId] = useState<string | null>(null)
-  const [renameOpen, setRenameOpen] = useState(false)
-  const [renameValue, setRenameValue] = useState('')
-  const [renaming, setRenaming] = useState(false)
+  // group info / pinned list / message edit / moderation
+  const [infoOpen, setInfoOpen] = useState(false)
+  const [pinnedListOpen, setPinnedListOpen] = useState(false)
+  const [editTarget, setEditTarget] = useState<ChatMessage | null>(null)
+  const [editValue, setEditValue] = useState('')
+  const [editSaving, setEditSaving] = useState(false)
+  const [reportTarget, setReportTarget] = useState<ChatMessage | null>(null)
+  const [reportReason, setReportReason] = useState('')
+  const [blockTarget, setBlockTarget] = useState<{ id: string; name: string } | null>(null)
+  const [blockedIds, setBlockedIds] = useState<Set<string>>(new Set())
+  const [actionBusy, setActionBusy] = useState<string | null>(null)
+  const [votingId, setVotingId] = useState<string | null>(null)
+  // composer attach menu + creation dialogs + pending photo
+  const [attachOpen, setAttachOpen] = useState(false)
+  const [pollOpen, setPollOpen] = useState(false)
+  const [inviteOpen, setInviteOpen] = useState(false)
+  const [challengeOpen, setChallengeOpen] = useState(false)
+  const [pendingImage, setPendingImage] = useState<string | null>(null)
+  const [imageBusy, setImageBusy] = useState(false)
+  const imageInputRef = useRef<HTMLInputElement | null>(null)
 
   // composer
   const [draft, setDraft] = useState('')
@@ -602,6 +849,12 @@ export function CommunityView({
       setReplyTo(null)
       setConfirmDelete(null)
       setEmojiOpen(false)
+      setAttachOpen(false)
+      setPendingImage(null)
+      setInfoOpen(false)
+      setPinnedListOpen(false)
+      setEditTarget(null)
+      setReportTarget(null)
       setMention(null)
       initialLoadDone.current = false
       try {
@@ -714,7 +967,22 @@ export function CommunityView({
         `/api/chat/messages?conversationId=${encodeURIComponent(activeId)}&after=${encodeURIComponent(last.createdAt)}`
       )
       setTyping(r.typing ?? [])
-      setMeta((prev) => (prev ? { ...prev, members: r.conversation.members } : prev))
+      setMeta((prev) =>
+        prev
+          ? {
+              ...prev,
+              members: r.conversation.members,
+              name: r.conversation.name ?? prev.name,
+              description: r.conversation.description ?? prev.description,
+              emoji: r.conversation.emoji ?? prev.emoji,
+              muted: r.conversation.muted ?? prev.muted,
+              archived: r.conversation.archived ?? prev.archived,
+              blocked: r.conversation.blocked ?? prev.blocked,
+              pinned: r.conversation.pinned ?? prev.pinned,
+              myRole: r.conversation.myRole ?? prev.myRole,
+            }
+          : prev
+      )
       if (r.reactions && Object.keys(r.reactions).length > 0) {
         setReactions((prev) => ({ ...prev, ...r.reactions }))
       }
@@ -747,12 +1015,21 @@ export function CommunityView({
       }
       if (r.messages.length === 0) return
       setMessages((prev) => {
+        const byId = new Map(r.messages.map((m) => [m.id, m]))
+        // edits / pins / poll tallies can arrive for already-loaded rows
+        let changed = false
+        const merged = prev.map((m) => {
+          const upd = byId.get(m.id)
+          if (!upd) return m
+          changed = true
+          return { ...m, ...upd }
+        })
         const seen = new Set(prev.map((m) => m.id))
         const fresh = r.messages.filter((m) => !seen.has(m.id))
-        if (!fresh.length) return prev
+        if (!fresh.length) return changed ? merged : prev
         const fromOthers = fresh.some((m) => m.senderId !== meId)
         if (fromOthers) void markRead(activeId)
-        return [...prev, ...fresh]
+        return [...merged, ...fresh]
       })
     } catch {
       /* transient — next tick retries */
@@ -969,10 +1246,11 @@ export function CommunityView({
 
   const sendMessage = useCallback(async () => {
     const body = draft.trim()
-    if (!body || !activeId || sending) return
+    if ((!body && !pendingImage) || !activeId || sending) return
 
     // ---------- guest path: lobby only, ephemeral display name ----------
     if (!loggedIn) {
+      if (!body) return
       const name = guestName.trim()
       if (name.length < 2 || name.length > 24) {
         setGuestDraft(guestName)
@@ -1011,17 +1289,21 @@ export function CommunityView({
     // ---------- member path (signed in) ----------
     setSending(true)
     try {
-      const ok = await postChatMessage(body, { replyToId: replyTo?.id })
+      const ok = await postChatMessage(body || t('comm.sharedImage'), {
+        replyToId: replyTo?.id,
+        ...(pendingImage ? { attachment: { type: 'image', dataUrl: pendingImage } } : {}),
+      })
       if (ok) {
         setDraft('')
         setMention(null)
         setReplyTo(null)
+        setPendingImage(null)
         if (composerRef.current) composerRef.current.style.height = 'auto'
       }
     } finally {
       setSending(false)
     }
-  }, [draft, activeId, sending, meId, replyTo, toast, loggedIn, guestName, postChatMessage])
+  }, [draft, activeId, sending, meId, replyTo, toast, loggedIn, guestName, postChatMessage, pendingImage, t])
 
   /** save the edited guest name (2-24 chars) to state + localStorage */
   const saveGuestName = useCallback(() => {
@@ -1062,6 +1344,9 @@ export function CommunityView({
         delete next[target]
         return next
       })
+      setMeta((prev) =>
+        prev?.pinned ? { ...prev, pinned: prev.pinned.filter((m) => m.id !== target) } : prev
+      )
       setConversations((prev) =>
         prev
           ? prev.map((c) =>
@@ -1079,28 +1364,248 @@ export function CommunityView({
     }
   }, [confirmDelete, deleting, activeId, toast])
 
-  /** admins rename the study group; local state updates everywhere at once */
-  const renameGroup = useCallback(async () => {
-    const name = renameValue.trim()
-    if (!meta || !name || renaming || name === meta.name) {
-      setRenameOpen(false)
-      return
-    }
-    setRenaming(true)
+  /** pinned messages: server list when present, else derived from loaded rows */
+  const pinnedMessages = useMemo(() => {
+    if (meta?.pinned && meta.pinned.length > 0) return meta.pinned.filter((m) => !m.deleted)
+    return messages.filter((m) => m.pinnedAt && !m.deleted)
+  }, [meta, messages])
+
+  const isBlocked = useCallback(
+    (userId: string) => blockedIds.has(userId) || Boolean(meta?.type === 'dm' && meta.blocked && meta.members.some((m) => m.id === userId && m.id !== meId)),
+    [blockedIds, meta, meId]
+  )
+
+  /** edit own message (PATCH); local row updates immediately on success */
+  const saveEdit = useCallback(async () => {
+    const body = editValue.trim()
+    if (!editTarget || !body || editSaving) return
+    setEditSaving(true)
     try {
-      await api('/api/chat/conversations', { conversationId: meta.id, name }, 'PATCH')
-      setMeta((prev) => (prev ? { ...prev, name } : prev))
-      setConversations((prev) =>
-        prev ? prev.map((c) => (c.id === meta.id ? { ...c, name } : c)) : prev
+      const r = await api<{ message?: ChatMessage }>('/api/chat/messages', { messageId: editTarget.id, body }, 'PATCH')
+      setMessages((prev) =>
+        prev.map((m) =>
+          m.id === editTarget.id
+            ? { ...m, body: r.message?.body ?? body, editedAt: r.message?.editedAt ?? new Date().toISOString() }
+            : m
+        )
       )
-      toast({ title: 'Group renamed', description: name })
-      setRenameOpen(false)
+      setMeta((prev) =>
+        prev?.pinned
+          ? { ...prev, pinned: prev.pinned.map((m) => (m.id === editTarget.id ? { ...m, body } : m)) }
+          : prev
+      )
+      toast({ title: t('comm.messageEdited') })
+      setEditTarget(null)
     } catch (e) {
-      toast({ title: 'Could not rename group', description: (e as Error).message })
+      toast({ title: t('comm.actionFailed'), description: (e as Error).message })
     } finally {
-      setRenaming(false)
+      setEditSaving(false)
     }
-  }, [meta, renameValue, renaming, toast])
+  }, [editTarget, editValue, editSaving, toast, t])
+
+  /** pin / unpin (PATCH, optimistic with revert) */
+  const togglePin = useCallback(
+    async (m: ChatMessage) => {
+      const pinned = !m.pinnedAt
+      const apply = (value: string | null) => {
+        setMessages((prev) => prev.map((x) => (x.id === m.id ? { ...x, pinnedAt: value } : x)))
+        setMeta((prev) => {
+          if (!prev) return prev
+          const list = prev.pinned ?? []
+          return {
+            ...prev,
+            pinned: value
+              ? list.some((x) => x.id === m.id)
+                ? list
+                : [...list, { ...m, pinnedAt: value }]
+              : list.filter((x) => x.id !== m.id),
+          }
+        })
+      }
+      apply(pinned ? new Date().toISOString() : null)
+      try {
+        await api('/api/chat/messages', { messageId: m.id, pinned }, 'PATCH')
+        toast({ title: pinned ? t('comm.messagePinned') : t('comm.messageUnpinned') })
+      } catch (e) {
+        apply(m.pinnedAt ?? null)
+        toast({ title: t('comm.actionFailed'), description: (e as Error).message })
+      }
+    },
+    [toast, t]
+  )
+
+  /** cast / change a poll vote (optimistic counts, server tally wins) */
+  const votePoll = useCallback(
+    async (m: ChatMessage, optionIndex: number) => {
+      if (votingId || !loggedIn) return
+      const prevVotes = m.pollVotes ?? null
+      const options = Array.isArray(m.attachment?.options) ? (m.attachment.options as unknown[]).length : 0
+      const counts = Array.from({ length: options }, (_, i) => prevVotes?.counts[i] ?? 0)
+      if (prevVotes?.myVote !== null && prevVotes?.myVote !== undefined && counts[prevVotes.myVote] > 0) {
+        counts[prevVotes.myVote] -= 1
+      }
+      counts[optionIndex] = (counts[optionIndex] ?? 0) + 1
+      const optimistic: PollVotes = {
+        counts,
+        total: counts.reduce((n, c) => n + c, 0),
+        myVote: optionIndex,
+      }
+      const apply = (votes: PollVotes | null) =>
+        setMessages((prev) => prev.map((x) => (x.id === m.id ? { ...x, pollVotes: votes } : x)))
+      apply(optimistic)
+      setVotingId(m.id)
+      try {
+        const r = await api<{ pollVotes?: PollVotes; message?: ChatMessage }>('/api/chat/poll-vote', {
+          messageId: m.id,
+          optionIndex,
+        })
+        const serverVotes = r.pollVotes ?? r.message?.pollVotes
+        if (serverVotes) apply(serverVotes)
+      } catch (e) {
+        apply(prevVotes)
+        toast({ title: t('comm.actionFailed'), description: (e as Error).message })
+      } finally {
+        setVotingId(null)
+      }
+    },
+    [votingId, loggedIn, toast, t]
+  )
+
+  /** block / unblock a user; local set tracks state when meta has none */
+  const setBlocked = useCallback(
+    async (target: { id: string; name: string }, block: boolean) => {
+      setActionBusy(block ? 'block' : 'unblock')
+      try {
+        await api('/api/chat/moderation', { action: block ? 'block' : 'unblock', userId: target.id })
+        setBlockedIds((prev) => {
+          const next = new Set(prev)
+          if (block) next.add(target.id)
+          else next.delete(target.id)
+          return next
+        })
+        setMeta((prev) => (prev?.type === 'dm' ? { ...prev, blocked: block } : prev))
+        toast({ title: block ? t('comm.userBlocked', { name: target.name }) : t('comm.userUnblocked', { name: target.name }) })
+        setBlockTarget(null)
+      } catch (e) {
+        toast({ title: t('comm.actionFailed'), description: (e as Error).message })
+      } finally {
+        setActionBusy(null)
+      }
+    },
+    [toast, t]
+  )
+
+  const sendReport = useCallback(async () => {
+    if (!reportTarget || actionBusy) return
+    setActionBusy('report')
+    try {
+      await api('/api/chat/moderation', {
+        action: 'report',
+        messageId: reportTarget.id,
+        conversationId: activeId ?? undefined,
+        userId: reportTarget.senderId ?? undefined,
+        reason: reportReason.trim() || undefined,
+      })
+      toast({ title: t('comm.reportSent') })
+      setReportTarget(null)
+      setReportReason('')
+    } catch (e) {
+      toast({ title: t('comm.actionFailed'), description: (e as Error).message })
+    } finally {
+      setActionBusy(null)
+    }
+  }, [reportTarget, reportReason, actionBusy, activeId, toast, t])
+
+  /**
+   * Member actions: promote/demote/remove (admin, group info) and
+   * mute/unmute/archive/unarchive (self). Local state mirrors on success.
+   */
+  const memberAction = useCallback(
+    async (
+      action: 'promote' | 'demote' | 'remove' | 'mute' | 'unmute' | 'archive' | 'unarchive',
+      target?: ChatUser
+    ) => {
+      if (!meta || actionBusy) return
+      setActionBusy(action + (target?.id ?? ''))
+      try {
+        await api('/api/chat/member-action', {
+          action,
+          conversationId: meta.id,
+          ...(target ? { userId: target.id } : {}),
+        })
+        if (action === 'promote' || action === 'demote') {
+          const role = action === 'promote' ? 'admin' : 'member'
+          setMeta((prev) =>
+            prev ? { ...prev, members: prev.members.map((m) => (m.id === target?.id ? { ...m, role } : m)) } : prev
+          )
+          if (target) toast({ title: action === 'promote' ? t('comm.promoted', { name: target.name }) : t('comm.demoted', { name: target.name }) })
+        } else if (action === 'remove') {
+          setMeta((prev) => (prev ? { ...prev, members: prev.members.filter((m) => m.id !== target?.id) } : prev))
+          if (target) toast({ title: t('comm.memberRemoved', { name: target.name }) })
+        } else if (action === 'mute' || action === 'unmute') {
+          const muted = action === 'mute'
+          setMeta((prev) => (prev ? { ...prev, muted } : prev))
+          setConversations((prev) => (prev ? prev.map((c) => (c.id === meta.id ? { ...c, muted } : c)) : prev))
+          toast({ title: muted ? t('comm.chatMuted') : t('comm.chatUnmuted') })
+        } else {
+          const archived = action === 'archive'
+          setMeta((prev) => (prev ? { ...prev, archived } : prev))
+          setConversations((prev) => (prev ? prev.map((c) => (c.id === meta.id ? { ...c, archived } : c)) : prev))
+          toast({ title: archived ? t('comm.chatArchived') : t('comm.chatUnarchived') })
+        }
+      } catch (e) {
+        toast({ title: t('comm.actionFailed'), description: (e as Error).message })
+      } finally {
+        setActionBusy(null)
+      }
+    },
+    [meta, actionBusy, toast, t]
+  )
+
+  /** admin group settings: name + description + emoji in one PATCH */
+  const saveGroupSettings = useCallback(
+    async (values: { name: string; description: string; emoji: string }): Promise<boolean> => {
+      if (!meta) return false
+      setActionBusy('group-settings')
+      try {
+        await api(
+          '/api/chat/group-settings',
+          { conversationId: meta.id, name: values.name, description: values.description, emoji: values.emoji },
+          'PATCH'
+        )
+        setMeta((prev) => (prev ? { ...prev, ...values } : prev))
+        setConversations((prev) => (prev ? prev.map((c) => (c.id === meta.id ? { ...c, ...values } : c)) : prev))
+        toast({ title: t('comm.groupSaved') })
+        return true
+      } catch (e) {
+        toast({ title: t('comm.actionFailed'), description: (e as Error).message })
+        return false
+      } finally {
+        setActionBusy(null)
+      }
+    },
+    [meta, toast, t]
+  )
+
+  /** photo picked in the composer: compress, then preview above the input */
+  const onPickImage = useCallback(
+    async (file: File | undefined) => {
+      if (!file) return
+      if (!file.type.startsWith('image/') || file.size > 15 * 1024 * 1024) {
+        toast({ title: t('comm.imageFailed') })
+        return
+      }
+      setImageBusy(true)
+      try {
+        setPendingImage(await compressImageToDataUrl(file))
+      } catch {
+        toast({ title: t('comm.imageFailed') })
+      } finally {
+        setImageBusy(false)
+      }
+    },
+    [toast, t]
+  )
 
   /** jump to a quoted/replied message and flash it */
   const scrollToMessage = useCallback((id: string) => {
@@ -1180,7 +1685,9 @@ export function CommunityView({
 
   const filtered = useMemo(() => {
     if (!conversations) return null
-    const list = conversations.filter((c) => c.id !== LOBBY_ID) // lobby lives in its pinned slot
+    const list = conversations
+      .filter((c) => c.id !== LOBBY_ID) // lobby lives in its pinned slot
+      .sort((a, b) => Number(Boolean(a.archived)) - Number(Boolean(b.archived)))
     if (filter === 'all') return list
     return list.filter((c) => c.type === filter)
   }, [conversations, filter])
@@ -1458,7 +1965,8 @@ export function CommunityView({
                         onClick={() => void openConversation(c.id)}
                         className={cn(
                           'flex w-full items-center gap-3 rounded-xl px-2.5 py-2.5 text-left transition-colors',
-                          isActive ? 'bg-primary/12' : 'hover:bg-muted'
+                          isActive ? 'bg-primary/12' : 'hover:bg-muted',
+                          c.archived && 'opacity-55'
                         )}
                       >
                         <span
@@ -1467,7 +1975,11 @@ export function CommunityView({
                             gradientFor(c.id)
                           )}
                         >
-                          {c.type === 'group' ? <Hash className="h-4 w-4" /> : initialsOf(title)}
+                          {c.type === 'group' ? (
+                            c.emoji ? <span className="text-base leading-none">{c.emoji}</span> : <Hash className="h-4 w-4" />
+                          ) : (
+                            initialsOf(title)
+                          )}
                           {c.unread > 0 && (
                             <span
                               className={cn(
@@ -1483,6 +1995,12 @@ export function CommunityView({
                           <span className="flex items-baseline justify-between gap-2">
                             <span className={cn('flex min-w-0 items-center gap-1.5 text-sm', c.unread > 0 ? 'font-semibold' : 'font-medium')}>
                               <span className="min-w-0 flex-1 truncate">{title}</span>
+                              {c.muted && <BellOff className="h-3 w-3 shrink-0 text-muted-foreground" aria-label={t('comm.muted')} />}
+                              {c.archived && (
+                                <span className="shrink-0 rounded bg-muted px-1 py-px text-[9px] font-bold uppercase tracking-wider text-muted-foreground">
+                                  {t('comm.archived')}
+                                </span>
+                              )}
                               {dmOnline && (
                                 <span
                                   className="h-2 w-2 shrink-0 rounded-full bg-emerald-500 shadow-[0_0_0_2px_var(--card)] dark:bg-emerald-400"
@@ -1503,7 +2021,7 @@ export function CommunityView({
                                 @ you
                               </span>
                             )}
-                            <span className="min-w-0 truncate">{previewOf(c, meId)}</span>
+                            <span className="min-w-0 truncate">{c.lastMessage ? previewOf(c, meId) : c.description || previewOf(c, meId)}</span>
                           </span>
                         </span>
                       </button>
@@ -1573,7 +2091,7 @@ export function CommunityView({
                   {isLobbyChat ? (
                     <Globe2 className="h-4 w-4" />
                   ) : meta?.type === 'group' ? (
-                    <Hash className="h-4 w-4" />
+                    meta.emoji ? <span className="text-base leading-none">{meta.emoji}</span> : <Hash className="h-4 w-4" />
                   ) : meta ? (
                     initialsOf(activeTitle)
                   ) : (
@@ -1595,7 +2113,13 @@ export function CommunityView({
                   )}
                 </span>
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-semibold">{messagesLoading && !meta ? 'Loading…' : activeTitle}</p>
+                  {meta?.type === 'group' ? (
+                    <button type="button" onClick={() => setInfoOpen(true)} className="block max-w-full truncate text-left text-sm font-semibold hover:text-primary" aria-label={t('comm.groupInfo')}>
+                      {activeTitle}
+                    </button>
+                  ) : (
+                    <p className="truncate text-sm font-semibold">{messagesLoading && !meta ? 'Loading…' : activeTitle}</p>
+                  )}
                   {typing.length > 0 ? (
                     <p className="flex items-center gap-1 truncate text-xs font-medium text-primary">
                       {meta?.type === 'group'
@@ -1616,7 +2140,8 @@ export function CommunityView({
                       {isLobbyChat
                         ? `${LOBBY_TAGLINE}${loggedIn && meta ? ` · ${meta.members.length} member${meta.members.length === 1 ? '' : 's'}` : ''}`
                         : meta?.type === 'group'
-                          ? `${meta.members.length} member${meta.members.length === 1 ? '' : 's'} · ${meta.members.slice(0, 3).map((m) => m.name.split(' ')[0]).join(', ')}${meta.members.length > 3 ? ` +${meta.members.length - 3}` : ''}`
+                          ? meta.description ||
+                            `${meta.members.length} member${meta.members.length === 1 ? '' : 's'} · ${meta.members.slice(0, 3).map((m) => m.name.split(' ')[0]).join(', ')}${meta.members.length > 3 ? ` +${meta.members.length - 3}` : ''}`
                           : meta
                             ? (() => {
                                 const other = meta.members.find((m) => m.id !== meId)
@@ -1631,19 +2156,53 @@ export function CommunityView({
                     <UserPlus className="h-4 w-4" /> <span className="hidden sm:inline">Add</span>
                   </Button>
                 )}
-                {meta?.type === 'group' && meta.myRole === 'admin' && (
+                {meta?.type === 'group' && (
                   <Button
                     variant="ghost"
                     size="sm"
-                    onClick={() => {
-                      setRenameValue(meta.name ?? '')
-                      setRenameOpen(true)
-                    }}
-                    aria-label="Rename group"
+                    onClick={() => setInfoOpen(true)}
+                    aria-label={t('comm.groupInfo')}
+                    title={t('comm.groupInfo')}
                     className="text-muted-foreground hover:text-foreground"
                   >
-                    <Pencil className="h-4 w-4" />
+                    <Info className="h-4 w-4" />
                   </Button>
+                )}
+                {meta?.type === 'dm' && (
+                  <>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      disabled={Boolean(actionBusy)}
+                      onClick={() => void memberAction(meta.muted ? 'unmute' : 'mute')}
+                      aria-label={meta.muted ? t('comm.unmute') : t('comm.mute')}
+                      title={meta.muted ? t('comm.unmute') : t('comm.mute')}
+                      className="text-muted-foreground hover:text-foreground"
+                    >
+                      {meta.muted ? <BellOff className="h-4 w-4" /> : <Bell className="h-4 w-4" />}
+                    </Button>
+                    {(() => {
+                      const other = meta.members.find((m) => m.id !== meId)
+                      if (!other) return null
+                      const blocked = isBlocked(other.id)
+                      return (
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          disabled={Boolean(actionBusy)}
+                          onClick={() =>
+                            blocked ? void setBlocked(other, false) : setBlockTarget({ id: other.id, name: other.name })
+                          }
+                          aria-label={blocked ? t('comm.unblock') : t('comm.block')}
+                          title={blocked ? t('comm.unblock') : t('comm.block')}
+                          className={blocked ? 'text-destructive hover:text-destructive' : 'text-muted-foreground hover:text-destructive'}
+                        >
+                          <Ban className="h-4 w-4" />
+                          <span className="hidden sm:inline">{blocked ? t('comm.unblock') : t('comm.block')}</span>
+                        </Button>
+                      )
+                    })()}
+                  </>
                 )}
                 {meta && meta.type !== 'lobby' && (
                   <Button variant="ghost" size="sm" onClick={() => setConfirmLeave(true)} className="text-muted-foreground hover:text-destructive">
@@ -1652,6 +2211,31 @@ export function CommunityView({
                   </Button>
                 )}
               </header>
+
+              {/* pinned banner: latest pin, tap for the full list */}
+              {pinnedMessages.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setPinnedListOpen(true)}
+                  className="flex w-full min-w-0 items-center gap-2 border-b bg-primary/[0.06] px-3 py-1.5 text-left transition-colors hover:bg-primary/10 sm:px-4"
+                  aria-label={t('comm.pinnedMessages')}
+                >
+                  <Pin className="h-3.5 w-3.5 shrink-0 text-primary" />
+                  <span className="min-w-0 flex-1 truncate text-xs">
+                    <span className="font-semibold text-primary">{t('comm.pinned')}</span>
+                    <span className="text-muted-foreground">
+                      {' · '}
+                      {pinnedMessages[pinnedMessages.length - 1].senderName}:{' '}
+                      {pinnedMessages[pinnedMessages.length - 1].body.replace(/\s+/g, ' ')}
+                    </span>
+                  </span>
+                  {pinnedMessages.length > 1 && (
+                    <span className="shrink-0 rounded-full bg-primary/15 px-1.5 py-px text-[10px] font-bold text-primary">
+                      {pinnedMessages.length}
+                    </span>
+                  )}
+                </button>
+              )}
 
               {/* messages */}
               <div ref={listRef} onScroll={onScroll} className="min-h-0 flex-1 overflow-y-auto px-3 py-4 sm:px-5">
@@ -1795,7 +2379,16 @@ export function CommunityView({
                                     </button>
                                   )}
                                   {renderMentionText(m.body, own, false)}
-                                  {m.attachment && <AttachmentCard att={m.attachment} own={own} />}
+                                  {m.attachment && (
+                                    <AttachmentCard
+                                      att={m.attachment}
+                                      own={own}
+                                      pollVotes={m.pollVotes}
+                                      canVote={loggedIn}
+                                      voting={votingId === m.id}
+                                      onVote={(i) => void votePoll(m, i)}
+                                    />
+                                  )}
                                 </div>
                               )}
                               {pickerFor === m.id && (
@@ -1865,7 +2458,7 @@ export function CommunityView({
                                         setEmojiOpen(false)
                                         composerRef.current?.focus()
                                       }}
-                                      className="rounded p-0.5 text-muted-foreground opacity-0 transition-opacity hover:text-foreground focus-visible:opacity-100 group-hover/msg:opacity-100"
+                                      className="rounded p-0.5 text-muted-foreground opacity-50 transition-opacity hover:text-foreground focus-visible:opacity-100 md:opacity-0 md:group-hover/msg:opacity-100"
                                       aria-label={`Reply to ${m.senderName}`}
                                     >
                                       <CornerUpLeft className="h-3 w-3" />
@@ -1875,7 +2468,7 @@ export function CommunityView({
                                     <button
                                       type="button"
                                       onClick={() => setPickerFor((p) => (p === m.id ? null : m.id))}
-                                      className="rounded p-0.5 text-muted-foreground opacity-0 transition-opacity hover:text-foreground focus-visible:opacity-100 group-hover/msg:opacity-100"
+                                      className="rounded p-0.5 text-muted-foreground opacity-50 transition-opacity hover:text-foreground focus-visible:opacity-100 md:opacity-0 md:group-hover/msg:opacity-100"
                                       aria-label="Add reaction"
                                     >
                                       <Smile className="h-3 w-3" />
@@ -1887,24 +2480,85 @@ export function CommunityView({
                                       void navigator.clipboard.writeText(m.body)
                                       toast({ title: 'Message copied' })
                                     }}
-                                    className="rounded p-0.5 text-muted-foreground opacity-0 transition-opacity hover:text-foreground focus-visible:opacity-100 group-hover/msg:opacity-100"
+                                    className="rounded p-0.5 text-muted-foreground opacity-50 transition-opacity hover:text-foreground focus-visible:opacity-100 md:opacity-0 md:group-hover/msg:opacity-100"
                                     aria-label="Copy message"
                                   >
                                     <Copy className="h-3 w-3" />
                                   </button>
+                                  {own && loggedIn && m.body && (
+                                    <button
+                                      type="button"
+                                      onClick={() => {
+                                        setEditTarget(m)
+                                        setEditValue(m.body)
+                                      }}
+                                      className="rounded p-0.5 text-muted-foreground opacity-50 transition-opacity hover:text-foreground focus-visible:opacity-100 md:opacity-0 md:group-hover/msg:opacity-100"
+                                      aria-label={t('comm.edit')}
+                                      title={t('comm.edit')}
+                                    >
+                                      <Pencil className="h-3 w-3" />
+                                    </button>
+                                  )}
+                                  {!guestView && (
+                                    <button
+                                      type="button"
+                                      onClick={() => void togglePin(m)}
+                                      className={cn(
+                                        'rounded p-0.5 transition-opacity focus-visible:opacity-100 md:opacity-0 md:group-hover/msg:opacity-100',
+                                        m.pinnedAt ? 'text-primary opacity-100 md:opacity-100' : 'text-muted-foreground opacity-50 hover:text-foreground'
+                                      )}
+                                      aria-label={m.pinnedAt ? t('comm.unpin') : t('comm.pin')}
+                                      title={m.pinnedAt ? t('comm.unpin') : t('comm.pin')}
+                                    >
+                                      {m.pinnedAt ? <PinOff className="h-3 w-3" /> : <Pin className="h-3 w-3" />}
+                                    </button>
+                                  )}
+                                  {!guestView && !own && m.senderId && (
+                                    <>
+                                      <button
+                                        type="button"
+                                        onClick={() => {
+                                          setReportTarget(m)
+                                          setReportReason('')
+                                        }}
+                                        className="rounded p-0.5 text-muted-foreground opacity-50 transition-opacity hover:text-destructive focus-visible:opacity-100 md:opacity-0 md:group-hover/msg:opacity-100"
+                                        aria-label={t('comm.reportMessage')}
+                                        title={t('comm.report')}
+                                      >
+                                        <Flag className="h-3 w-3" />
+                                      </button>
+                                      <button
+                                        type="button"
+                                        onClick={() =>
+                                          isBlocked(m.senderId!)
+                                            ? void setBlocked({ id: m.senderId!, name: m.senderName }, false)
+                                            : setBlockTarget({ id: m.senderId!, name: m.senderName })
+                                        }
+                                        className="rounded p-0.5 text-muted-foreground opacity-50 transition-opacity hover:text-destructive focus-visible:opacity-100 md:opacity-0 md:group-hover/msg:opacity-100"
+                                        aria-label={isBlocked(m.senderId) ? t('comm.unblock') : t('comm.block')}
+                                        title={isBlocked(m.senderId) ? t('comm.unblock') : t('comm.block')}
+                                      >
+                                        <Ban className="h-3 w-3" />
+                                      </button>
+                                    </>
+                                  )}
                                   {/* guest messages cannot be deleted after send
                                       (DELETE requires an account) — hide the affordance */}
                                   {own && loggedIn && (
                                     <button
                                       type="button"
                                       onClick={() => setConfirmDelete(m.id)}
-                                      className="rounded p-0.5 text-muted-foreground opacity-0 transition-opacity hover:text-destructive focus-visible:opacity-100 group-hover/msg:opacity-100"
+                                      className="rounded p-0.5 text-muted-foreground opacity-50 transition-opacity hover:text-destructive focus-visible:opacity-100 md:opacity-0 md:group-hover/msg:opacity-100"
                                       aria-label="Delete message"
                                     >
                                       <Trash2 className="h-3 w-3" />
                                     </button>
                                   )}
-                                  <p className="text-[10px] text-muted-foreground">{clockLabel(m.createdAt)}</p>
+                                  {m.pinnedAt && <Pin className="h-3 w-3 text-primary" aria-label={t('comm.pinned')} />}
+                                  <p className="text-[10px] text-muted-foreground">
+                                    {clockLabel(m.createdAt)}
+                                    {m.editedAt && <span> · {t('comm.edited')}</span>}
+                                  </p>
                                   {seen && (
                                     <span className="flex items-center gap-0.5 text-[10px] font-medium text-primary">
                                       <CheckCheck className="h-3 w-3" /> Seen
@@ -2092,6 +2746,33 @@ export function CommunityView({
                     </Button>
                   </form>
                 ) : (
+                <>
+                <input
+                  ref={imageInputRef}
+                  type="file"
+                  accept="image/*"
+                  className="hidden"
+                  aria-hidden
+                  tabIndex={-1}
+                  onChange={(e) => {
+                    void onPickImage(e.target.files?.[0])
+                    e.target.value = ''
+                  }}
+                />
+                {pendingImage && (
+                  <div className="mb-2 flex items-center gap-2.5 rounded-xl border border-primary/30 bg-primary/5 px-2.5 py-2">
+                    <img src={pendingImage} alt={t('comm.sharedImage')} className="h-12 w-12 shrink-0 rounded-lg object-cover" />
+                    <span className="min-w-0 flex-1 truncate text-xs text-muted-foreground">{t('comm.attachImage')}</span>
+                    <button
+                      type="button"
+                      onClick={() => setPendingImage(null)}
+                      className="rounded p-1 text-muted-foreground hover:bg-muted hover:text-foreground"
+                      aria-label={t('comm.removeImage')}
+                    >
+                      <X className="h-4 w-4" />
+                    </button>
+                  </div>
+                )}
                 <form
                   onSubmit={(e) => {
                     e.preventDefault()
@@ -2104,7 +2785,10 @@ export function CommunityView({
                       type="button"
                       variant="ghost"
                       size="icon"
-                      onClick={() => setEmojiOpen((v) => !v)}
+                      onClick={() => {
+                        setEmojiOpen((v) => !v)
+                        setAttachOpen(false)
+                      }}
                       aria-label="Insert emoji"
                       aria-expanded={emojiOpen}
                       className="h-10 w-9 shrink-0 rounded-xl text-muted-foreground hover:text-foreground"
@@ -2143,19 +2827,56 @@ export function CommunityView({
                       </div>
                     )}
                   </div>
-                  {canShare && (
+                  <div className="relative flex items-end">
                     <Button
                       type="button"
                       variant="ghost"
                       size="icon"
-                      onClick={() => setShareOpen(true)}
-                      aria-label="Share a mock result or your revision queue"
-                      title="Share a mock result or your revision queue"
+                      onClick={() => {
+                        setAttachOpen((v) => !v)
+                        setEmojiOpen(false)
+                      }}
+                      aria-label={t('comm.attach')}
+                      aria-expanded={attachOpen}
+                      title={t('comm.attach')}
                       className="h-10 w-9 shrink-0 rounded-xl text-muted-foreground hover:text-foreground"
                     >
-                      <Share2 className="h-[18px] w-[18px]" />
+                      {imageBusy ? <Loader2 className="h-[18px] w-[18px] animate-spin" /> : <Plus className="h-5 w-5" />}
                     </Button>
-                  )}
+                    {attachOpen && (
+                      <div
+                        className="absolute bottom-12 left-0 z-30 w-56 max-w-[calc(100vw-2rem)] rounded-xl border bg-popover p-1.5 shadow-lg"
+                        role="menu"
+                        aria-label={t('comm.attach')}
+                      >
+                        {(
+                          [
+                            { icon: ImagePlus, label: t('comm.attachImage'), run: () => imageInputRef.current?.click() },
+                            { icon: ListChecks, label: t('comm.poll'), run: () => setPollOpen(true) },
+                            { icon: Swords, label: t('comm.mockInvite'), run: () => setInviteOpen(true) },
+                            { icon: Target, label: t('comm.challenge'), run: () => setChallengeOpen(true) },
+                            ...(canShare
+                              ? [{ icon: Share2, label: t('comm.shareResult'), run: () => setShareOpen(true) }]
+                              : []),
+                          ] as { icon: LucideIcon; label: string; run: () => void }[]
+                        ).map((item) => (
+                          <button
+                            key={item.label}
+                            type="button"
+                            role="menuitem"
+                            onClick={() => {
+                              setAttachOpen(false)
+                              item.run()
+                            }}
+                            className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-sm transition-colors hover:bg-muted"
+                          >
+                            <item.icon className="h-4 w-4 shrink-0 text-primary" />
+                            <span className="min-w-0 truncate">{item.label}</span>
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
                   <div className="relative min-w-0 flex-1">
                     {mention && mentionCandidates.length > 0 && (
                       <div
@@ -2230,10 +2951,11 @@ export function CommunityView({
                       className="max-h-[132px] min-h-[40px] w-full resize-none rounded-xl border border-input bg-background px-3.5 py-2.5 text-sm outline-none ring-ring transition-shadow placeholder:text-muted-foreground focus-visible:ring-2 disabled:opacity-50"
                     />
                   </div>
-                  <Button type="submit" size="icon" disabled={!draft.trim() || sending} className="h-10 w-10 shrink-0 rounded-xl" aria-label="Send message">
+                  <Button type="submit" size="icon" disabled={(!draft.trim() && !pendingImage) || sending} className="h-10 w-10 shrink-0 rounded-xl" aria-label="Send message">
                     {sending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
                   </Button>
                 </form>
+                </>
                 )}
                 {draft.length > 1800 && (
                   <p className="mt-1 text-right text-[10px] text-muted-foreground">{draft.length}/2000</p>
@@ -2307,34 +3029,188 @@ export function CommunityView({
         </DialogContent>
       </Dialog>
 
-      <Dialog open={renameOpen} onOpenChange={setRenameOpen}>
+      {/* edit own message */}
+      <Dialog open={editTarget !== null} onOpenChange={(v) => !v && setEditTarget(null)}>
         <DialogContent className="max-w-sm">
           <DialogHeader>
-            <DialogTitle>Rename group</DialogTitle>
+            <DialogTitle>{t('comm.edit')}</DialogTitle>
           </DialogHeader>
-          <Input
-            value={renameValue}
-            onChange={(e) => setRenameValue(e.target.value)}
-            maxLength={60}
-            placeholder="Group name"
+          <textarea
+            value={editValue}
+            onChange={(e) => setEditValue(e.target.value)}
+            maxLength={2000}
+            rows={4}
             autoFocus
-            onKeyDown={(e) => {
-              if (e.key === 'Enter') {
-                e.preventDefault()
-                void renameGroup()
-              }
-            }}
+            aria-label={t('comm.edit')}
+            className="w-full resize-none rounded-xl border border-input bg-background px-3.5 py-2.5 text-sm outline-none ring-ring placeholder:text-muted-foreground focus-visible:ring-2"
           />
-          <p className="text-right text-[10px] text-muted-foreground">{renameValue.trim().length}/60</p>
           <div className="flex justify-end gap-2">
-            <Button variant="outline" size="sm" onClick={() => setRenameOpen(false)}>Cancel</Button>
-            <Button size="sm" onClick={() => void renameGroup()} disabled={renaming || !renameValue.trim() || renameValue.trim() === meta?.name}>
-              {renaming ? <Loader2 className="mr-2 h-3.5 w-3.5 animate-spin" /> : <Pencil className="mr-2 h-3.5 w-3.5" />}
-              Save name
+            <Button variant="outline" size="sm" onClick={() => setEditTarget(null)}>{t('comm.cancel')}</Button>
+            <Button size="sm" onClick={() => void saveEdit()} disabled={editSaving || !editValue.trim() || editValue.trim() === editTarget?.body}>
+              {editSaving && <Loader2 className="mr-2 h-3.5 w-3.5 animate-spin" />}
+              {t('comm.save')}
             </Button>
           </div>
         </DialogContent>
       </Dialog>
+
+      {/* report a message */}
+      <Dialog open={reportTarget !== null} onOpenChange={(v) => !v && setReportTarget(null)}>
+        <DialogContent className="max-w-sm">
+          <DialogHeader>
+            <DialogTitle>{t('comm.reportMessage')}</DialogTitle>
+          </DialogHeader>
+          {reportTarget && (
+            <p className="line-clamp-3 rounded-xl bg-muted px-3 py-2 text-xs text-muted-foreground">
+              <span className="font-semibold text-foreground">{reportTarget.senderName}: </span>
+              {reportTarget.body}
+            </p>
+          )}
+          <Input
+            value={reportReason}
+            onChange={(e) => setReportReason(e.target.value)}
+            maxLength={280}
+            placeholder={t('comm.reportReasonPh')}
+            aria-label={t('comm.reportMessage')}
+          />
+          <div className="flex justify-end gap-2">
+            <Button variant="outline" size="sm" onClick={() => setReportTarget(null)}>{t('comm.cancel')}</Button>
+            <Button variant="destructive" size="sm" onClick={() => void sendReport()} disabled={actionBusy === 'report'}>
+              {actionBusy === 'report' && <Loader2 className="mr-2 h-3.5 w-3.5 animate-spin" />}
+              {t('comm.sendReport')}
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* block a user */}
+      <Dialog open={blockTarget !== null} onOpenChange={(v) => !v && setBlockTarget(null)}>
+        <DialogContent className="max-w-sm">
+          <DialogHeader>
+            <DialogTitle>{blockTarget ? t('comm.blockUser', { name: blockTarget.name }) : ''}</DialogTitle>
+          </DialogHeader>
+          <p className="text-sm text-muted-foreground">{t('comm.blockHint')}</p>
+          <div className="flex justify-end gap-2">
+            <Button variant="outline" size="sm" onClick={() => setBlockTarget(null)}>{t('comm.cancel')}</Button>
+            <Button
+              variant="destructive"
+              size="sm"
+              disabled={actionBusy === 'block'}
+              onClick={() => blockTarget && void setBlocked(blockTarget, true)}
+            >
+              {actionBusy === 'block' && <Loader2 className="mr-2 h-3.5 w-3.5 animate-spin" />}
+              {t('comm.block')}
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* pinned messages list */}
+      <Dialog open={pinnedListOpen} onOpenChange={setPinnedListOpen}>
+        <DialogContent className="max-h-[85dvh] max-w-md overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2">
+              <Pin className="h-4 w-4 text-primary" /> {t('comm.pinnedMessages')}
+            </DialogTitle>
+          </DialogHeader>
+          {pinnedMessages.length === 0 ? (
+            <p className="text-sm text-muted-foreground">{t('comm.noPinned')}</p>
+          ) : (
+            <ul className="space-y-1">
+              {pinnedMessages.map((m) => (
+                <li key={m.id} className="flex items-start gap-1">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setPinnedListOpen(false)
+                      scrollToMessage(m.id)
+                    }}
+                    className="min-w-0 flex-1 rounded-xl px-2.5 py-2 text-left transition-colors hover:bg-muted"
+                  >
+                    <span className="block truncate text-xs font-semibold">{m.senderName}</span>
+                    <span className="mt-0.5 line-clamp-2 block break-words text-xs text-muted-foreground">{m.body}</span>
+                  </button>
+                  {loggedIn && (
+                    <button
+                      type="button"
+                      onClick={() => void togglePin(m)}
+                      className="mt-1.5 shrink-0 rounded p-1 text-muted-foreground hover:text-destructive"
+                      aria-label={t('comm.unpin')}
+                      title={t('comm.unpin')}
+                    >
+                      <PinOff className="h-3.5 w-3.5" />
+                    </button>
+                  )}
+                </li>
+              ))}
+            </ul>
+          )}
+        </DialogContent>
+      </Dialog>
+
+      {/* group info panel */}
+      {meta?.type === 'group' && (
+        <GroupInfoDialog
+          key={infoOpen ? `open-${meta.id}` : 'closed'}
+          open={infoOpen}
+          onOpenChange={setInfoOpen}
+          meta={meta}
+          meId={meId}
+          pinned={pinnedMessages}
+          busy={actionBusy}
+          onSaveSettings={saveGroupSettings}
+          onMemberAction={memberAction}
+          onAddMembers={() => {
+            setInfoOpen(false)
+            setAddMembersOpen(true)
+          }}
+          onLeave={() => {
+            setInfoOpen(false)
+            setConfirmLeave(true)
+          }}
+          onJumpTo={(id) => {
+            setInfoOpen(false)
+            scrollToMessage(id)
+          }}
+          onUnpin={(m) => void togglePin(m)}
+        />
+      )}
+
+      {/* composer creation shortcuts */}
+      <PollDialog
+        open={pollOpen}
+        onOpenChange={setPollOpen}
+        busy={sending}
+        onCreate={async (question, options) => {
+          const ok = await shareMessage(`📊 ${question}`, { type: 'poll', question, options })
+          if (ok) setPollOpen(false)
+          return ok
+        }}
+      />
+      <MockInviteDialog
+        open={inviteOpen}
+        onOpenChange={setInviteOpen}
+        busy={sending}
+        onCreate={async (title, roomCode) => {
+          const ok = await shareMessage(`⚔️ ${title} — join my mock room ${roomCode}`, {
+            type: 'mock_invite',
+            roomCode,
+            title,
+          })
+          if (ok) setInviteOpen(false)
+          return ok
+        }}
+      />
+      <ChallengeDialog
+        open={challengeOpen}
+        onOpenChange={setChallengeOpen}
+        busy={sending}
+        onCreate={async (title, metric, target) => {
+          const ok = await shareMessage(`🎯 ${title}`, { type: 'challenge', title, metric, target })
+          if (ok) setChallengeOpen(false)
+          return ok
+        }}
+      />
 
       {/* share menu: mock results + revision queue (DMs and groups only) */}
       {canShare && <ShareToChatDialog open={shareOpen} onOpenChange={setShareOpen} busy={sending} onShare={shareToChat} />}
@@ -2414,10 +3290,13 @@ function NewChatDialog({
   onOpened: (conversationId: string) => void
 }) {
   const { toast } = useToast()
+  const { t } = useLanguage()
   const [mode, setMode] = useState<'dm' | 'group'>('dm')
   const [query, setQuery] = useState('')
   const [selected, setSelected] = useState<{ id: string; name: string; email: string }[]>([])
   const [groupName, setGroupName] = useState('')
+  const [groupDesc, setGroupDesc] = useState('')
+  const [groupEmoji, setGroupEmoji] = useState(GROUP_EMOJIS[0])
   const [busy, setBusy] = useState(false)
   const { results, searching } = useUserSearch(query)
 
@@ -2426,6 +3305,8 @@ function NewChatDialog({
       setQuery('')
       setSelected([])
       setGroupName('')
+      setGroupDesc('')
+      setGroupEmoji(GROUP_EMOJIS[0])
       setMode('dm')
     }
   }, [open])
@@ -2448,6 +3329,8 @@ function NewChatDialog({
       const r = await api<{ conversationId: string }>('/api/chat/conversations', {
         type: 'group',
         name: groupName.trim(),
+        description: groupDesc.trim() || undefined,
+        emoji: groupEmoji || undefined,
         memberIds: selected.map((u) => u.id),
       })
       onOpened(r.conversationId)
@@ -2482,12 +3365,41 @@ function NewChatDialog({
         </div>
 
         {mode === 'group' && (
-          <Input
-            value={groupName}
-            onChange={(e) => setGroupName(e.target.value)}
-            maxLength={60}
-            placeholder="Group name (e.g. Mechanics Doubt Squad)"
-          />
+          <div className="space-y-2.5">
+            <Input
+              value={groupName}
+              onChange={(e) => setGroupName(e.target.value)}
+              maxLength={60}
+              placeholder="Group name (e.g. Mechanics Doubt Squad)"
+            />
+            <Input
+              value={groupDesc}
+              onChange={(e) => setGroupDesc(e.target.value)}
+              maxLength={200}
+              placeholder={t('comm.groupDescPh')}
+              aria-label={t('comm.description')}
+            />
+            <div>
+              <p className="mb-1.5 text-xs font-medium text-muted-foreground">{t('comm.groupEmoji')}</p>
+              <div className="flex flex-wrap gap-1" role="radiogroup" aria-label={t('comm.groupEmoji')}>
+                {GROUP_EMOJIS.map((e) => (
+                  <button
+                    key={e}
+                    type="button"
+                    role="radio"
+                    aria-checked={groupEmoji === e}
+                    onClick={() => setGroupEmoji(e)}
+                    className={cn(
+                      'flex h-9 w-9 items-center justify-center rounded-lg border text-lg leading-none transition-colors',
+                      groupEmoji === e ? 'border-primary/60 bg-primary/10' : 'border-border hover:bg-muted'
+                    )}
+                  >
+                    {e}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
         )}
 
         <div className="relative">
@@ -2807,6 +3719,488 @@ function ShareToChatDialog({
             ))
           )}
         </div>
+      </DialogContent>
+    </Dialog>
+  )
+}
+
+// ---------------------------------------------------------------- group info
+
+type MemberActionKind = 'promote' | 'demote' | 'remove' | 'mute' | 'unmute' | 'archive' | 'unarchive'
+
+/**
+ * Group info panel: identity (emoji/name/description — editable by admins),
+ * member list with roles + promote/demote/remove, pinned messages, and
+ * self actions (mute/archive/add/leave).
+ */
+function GroupInfoDialog({
+  open,
+  onOpenChange,
+  meta,
+  meId,
+  pinned,
+  busy,
+  onSaveSettings,
+  onMemberAction,
+  onAddMembers,
+  onLeave,
+  onJumpTo,
+  onUnpin,
+}: {
+  open: boolean
+  onOpenChange: (v: boolean) => void
+  meta: ConvMeta
+  meId: string
+  pinned: ChatMessage[]
+  busy: string | null
+  onSaveSettings: (values: { name: string; description: string; emoji: string }) => Promise<boolean>
+  onMemberAction: (action: MemberActionKind, target?: ChatUser) => Promise<void>
+  onAddMembers: () => void
+  onLeave: () => void
+  onJumpTo: (messageId: string) => void
+  onUnpin: (m: ChatMessage) => void
+}) {
+  const { t } = useLanguage()
+  const isAdmin = meta.myRole === 'admin'
+  // seeded from meta on mount; the parent remounts (key) on each open
+  const [name, setName] = useState(meta.name ?? '')
+  const [description, setDescription] = useState(meta.description ?? '')
+  const [emoji, setEmoji] = useState(meta.emoji ?? '')
+  const [removeTarget, setRemoveTarget] = useState<ChatUser | null>(null)
+
+  const dirty =
+    name.trim() !== (meta.name ?? '') ||
+    description.trim() !== (meta.description ?? '') ||
+    emoji !== (meta.emoji ?? '')
+
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent className="max-h-[88dvh] w-[calc(100vw-2rem)] max-w-md overflow-y-auto">
+        <DialogHeader>
+          <DialogTitle className="flex items-center gap-2">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/12 text-lg leading-none">
+              {meta.emoji || <Users className="h-4 w-4 text-primary" />}
+            </span>
+            <span className="min-w-0 truncate">{meta.name ?? 'Study group'}</span>
+          </DialogTitle>
+        </DialogHeader>
+
+        {isAdmin ? (
+          <div className="space-y-2.5">
+            <div>
+              <label className="mb-1 block text-xs font-medium text-muted-foreground" htmlFor="group-info-name">
+                {t('comm.groupName')}
+              </label>
+              <Input id="group-info-name" value={name} onChange={(e) => setName(e.target.value)} maxLength={60} />
+            </div>
+            <div>
+              <label className="mb-1 block text-xs font-medium text-muted-foreground" htmlFor="group-info-desc">
+                {t('comm.description')}
+              </label>
+              <textarea
+                id="group-info-desc"
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
+                maxLength={200}
+                rows={2}
+                placeholder={t('comm.groupDescPh')}
+                className="w-full resize-none rounded-xl border border-input bg-background px-3 py-2 text-sm outline-none ring-ring placeholder:text-muted-foreground focus-visible:ring-2"
+              />
+            </div>
+            <div>
+              <p className="mb-1.5 text-xs font-medium text-muted-foreground">{t('comm.groupEmoji')}</p>
+              <div className="flex flex-wrap gap-1" role="radiogroup" aria-label={t('comm.groupEmoji')}>
+                {GROUP_EMOJIS.map((e) => (
+                  <button
+                    key={e}
+                    type="button"
+                    role="radio"
+                    aria-checked={emoji === e}
+                    onClick={() => setEmoji(e)}
+                    className={cn(
+                      'flex h-9 w-9 items-center justify-center rounded-lg border text-lg leading-none transition-colors',
+                      emoji === e ? 'border-primary/60 bg-primary/10' : 'border-border hover:bg-muted'
+                    )}
+                  >
+                    {e}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <Button
+              size="sm"
+              className="w-full"
+              disabled={!dirty || !name.trim() || busy === 'group-settings'}
+              onClick={() =>
+                void onSaveSettings({ name: name.trim(), description: description.trim(), emoji })
+              }
+            >
+              {busy === 'group-settings' && <Loader2 className="mr-2 h-3.5 w-3.5 animate-spin" />}
+              {t('comm.saveGroup')}
+            </Button>
+          </div>
+        ) : (
+          meta.description && <p className="break-words text-sm text-muted-foreground">{meta.description}</p>
+        )}
+
+        {/* members + roles */}
+        <div>
+          <p className="mb-1.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+            {t('comm.members')} · {meta.members.length}
+          </p>
+          <ul className="max-h-56 space-y-0.5 overflow-y-auto">
+            {meta.members.map((m) => {
+              const memberIsAdmin = m.role === 'admin'
+              const isMe = m.id === meId
+              return (
+                <li key={m.id} className="flex min-w-0 items-center gap-2.5 rounded-xl px-2 py-1.5 hover:bg-muted/60">
+                  <span
+                    className={cn(
+                      'relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br text-[10px] font-bold text-foreground',
+                      gradientFor(m.id)
+                    )}
+                  >
+                    {initialsOf(m.name)}
+                    {isOnline(m.lastSeenAt) && (
+                      <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-emerald-500 ring-2 ring-card" />
+                    )}
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-sm font-medium">
+                      {m.name}
+                      {isMe && <span className="text-muted-foreground"> ({t('comm.you')})</span>}
+                    </span>
+                    <span className="flex items-center gap-1 text-[11px] text-muted-foreground">
+                      {memberIsAdmin && <Crown className="h-3 w-3 text-amber-500" />}
+                      {memberIsAdmin ? t('comm.admin') : t('comm.member')}
+                    </span>
+                  </span>
+                  {isAdmin && !isMe && (
+                    <span className="flex shrink-0 items-center gap-0.5">
+                      <button
+                        type="button"
+                        disabled={Boolean(busy)}
+                        onClick={() => void onMemberAction(memberIsAdmin ? 'demote' : 'promote', m)}
+                        className="rounded-lg px-2 py-1 text-[11px] font-medium text-primary transition-colors hover:bg-primary/10 disabled:opacity-50"
+                      >
+                        {memberIsAdmin ? t('comm.demote') : t('comm.promote')}
+                      </button>
+                      <button
+                        type="button"
+                        disabled={Boolean(busy)}
+                        onClick={() => setRemoveTarget(m)}
+                        className="rounded-lg p-1.5 text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive disabled:opacity-50"
+                        aria-label={`${t('comm.removeMember')}: ${m.name}`}
+                        title={t('comm.removeMember')}
+                      >
+                        <UserMinus className="h-3.5 w-3.5" />
+                      </button>
+                    </span>
+                  )}
+                </li>
+              )
+            })}
+          </ul>
+          {removeTarget && (
+            <div className="mt-2 flex flex-wrap items-center gap-2 rounded-xl border border-destructive/30 bg-destructive/[0.06] px-3 py-2">
+              <p className="min-w-0 flex-1 text-xs">{t('comm.confirmRemove', { name: removeTarget.name })}</p>
+              <Button variant="outline" size="sm" onClick={() => setRemoveTarget(null)}>
+                {t('comm.cancel')}
+              </Button>
+              <Button
+                variant="destructive"
+                size="sm"
+                disabled={Boolean(busy)}
+                onClick={() => {
+                  const target = removeTarget
+                  setRemoveTarget(null)
+                  void onMemberAction('remove', target)
+                }}
+              >
+                {t('comm.removeMember')}
+              </Button>
+            </div>
+          )}
+        </div>
+
+        {/* pinned messages */}
+        <div>
+          <p className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+            <Pin className="h-3 w-3" /> {t('comm.pinnedMessages')}
+          </p>
+          {pinned.length === 0 ? (
+            <p className="text-xs text-muted-foreground">{t('comm.noPinned')}</p>
+          ) : (
+            <ul className="space-y-0.5">
+              {pinned.map((m) => (
+                <li key={m.id} className="flex items-start gap-1">
+                  <button
+                    type="button"
+                    onClick={() => onJumpTo(m.id)}
+                    className="min-w-0 flex-1 rounded-xl px-2.5 py-1.5 text-left transition-colors hover:bg-muted"
+                  >
+                    <span className="block truncate text-xs font-semibold">{m.senderName}</span>
+                    <span className="line-clamp-2 block break-words text-xs text-muted-foreground">{m.body}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onUnpin(m)}
+                    className="mt-1 shrink-0 rounded p-1 text-muted-foreground hover:text-destructive"
+                    aria-label={t('comm.unpin')}
+                    title={t('comm.unpin')}
+                  >
+                    <PinOff className="h-3.5 w-3.5" />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+
+        {/* self actions */}
+        <div className="grid grid-cols-2 gap-2 border-t pt-3">
+          <Button variant="outline" size="sm" disabled={Boolean(busy)} onClick={() => void onMemberAction(meta.muted ? 'unmute' : 'mute')} className="gap-1.5">
+            {meta.muted ? <Bell className="h-3.5 w-3.5" /> : <BellOff className="h-3.5 w-3.5" />}
+            <span className="truncate">{meta.muted ? t('comm.unmute') : t('comm.mute')}</span>
+          </Button>
+          <Button variant="outline" size="sm" disabled={Boolean(busy)} onClick={() => void onMemberAction(meta.archived ? 'unarchive' : 'archive')} className="gap-1.5">
+            {meta.archived ? <ArchiveRestore className="h-3.5 w-3.5" /> : <Archive className="h-3.5 w-3.5" />}
+            <span className="truncate">{meta.archived ? t('comm.unarchive') : t('comm.archive')}</span>
+          </Button>
+          <Button variant="outline" size="sm" onClick={onAddMembers} className="gap-1.5">
+            <UserPlus className="h-3.5 w-3.5" /> Add
+          </Button>
+          <Button variant="outline" size="sm" onClick={onLeave} className="gap-1.5 text-destructive hover:text-destructive">
+            <ArrowLeft className="h-3.5 w-3.5" /> {t('comm.leaveGroup')}
+          </Button>
+        </div>
+      </DialogContent>
+    </Dialog>
+  )
+}
+
+// ---------------------------------------------------------------- composer shortcuts
+
+function PollDialog({
+  open,
+  onOpenChange,
+  onCreate,
+  busy,
+}: {
+  open: boolean
+  onOpenChange: (v: boolean) => void
+  onCreate: (question: string, options: string[]) => Promise<boolean>
+  busy: boolean
+}) {
+  const { t } = useLanguage()
+  const [question, setQuestion] = useState('')
+  const [options, setOptions] = useState<string[]>(['', ''])
+
+  const handleOpenChange = (v: boolean) => {
+    if (!v) {
+      setQuestion('')
+      setOptions(['', ''])
+    }
+    onOpenChange(v)
+  }
+
+  const filled = options.map((o) => o.trim()).filter(Boolean)
+  const valid = question.trim().length > 0 && filled.length >= 2
+
+  return (
+    <Dialog open={open} onOpenChange={handleOpenChange}>
+      <DialogContent className="w-[calc(100vw-2rem)] max-w-sm">
+        <DialogHeader>
+          <DialogTitle className="flex items-center gap-2">
+            <ListChecks className="h-4 w-4 text-primary" /> {t('comm.createPoll')}
+          </DialogTitle>
+        </DialogHeader>
+        <Input
+          value={question}
+          onChange={(e) => setQuestion(e.target.value)}
+          maxLength={200}
+          placeholder={t('comm.pollQuestionPh')}
+          aria-label={t('comm.poll')}
+          autoFocus
+        />
+        <div className="space-y-2">
+          {options.map((opt, i) => (
+            <div key={i} className="flex items-center gap-2">
+              <Input
+                value={opt}
+                onChange={(e) => setOptions((prev) => prev.map((o, j) => (j === i ? e.target.value : o)))}
+                maxLength={80}
+                placeholder={t('comm.pollOptionPh', { n: i + 1 })}
+                aria-label={t('comm.pollOptionPh', { n: i + 1 })}
+                className="min-w-0 flex-1"
+              />
+              {options.length > 2 && (
+                <button
+                  type="button"
+                  onClick={() => setOptions((prev) => prev.filter((_, j) => j !== i))}
+                  className="shrink-0 rounded p-1.5 text-muted-foreground hover:text-destructive"
+                  aria-label={`${t('comm.cancel')} ${i + 1}`}
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              )}
+            </div>
+          ))}
+          {options.length < 6 && (
+            <button
+              type="button"
+              onClick={() => setOptions((prev) => [...prev, ''])}
+              className="flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-xs font-medium text-primary transition-colors hover:bg-primary/10"
+            >
+              <Plus className="h-3.5 w-3.5" /> {t('comm.addOption')}
+            </button>
+          )}
+        </div>
+        <Button disabled={!valid || busy} onClick={() => void onCreate(question.trim(), filled)} className="gap-1.5">
+          {busy && <Loader2 className="h-4 w-4 animate-spin" />}
+          {t('comm.postPoll')}
+        </Button>
+      </DialogContent>
+    </Dialog>
+  )
+}
+
+function MockInviteDialog({
+  open,
+  onOpenChange,
+  onCreate,
+  busy,
+}: {
+  open: boolean
+  onOpenChange: (v: boolean) => void
+  onCreate: (title: string, roomCode: string) => Promise<boolean>
+  busy: boolean
+}) {
+  const { t } = useLanguage()
+  const [title, setTitle] = useState('')
+  const [roomCode, setRoomCode] = useState('')
+
+  const handleOpenChange = (v: boolean) => {
+    if (!v) {
+      setTitle('')
+      setRoomCode('')
+    }
+    onOpenChange(v)
+  }
+
+  const valid = roomCode.trim().length >= 3
+
+  return (
+    <Dialog open={open} onOpenChange={handleOpenChange}>
+      <DialogContent className="w-[calc(100vw-2rem)] max-w-sm">
+        <DialogHeader>
+          <DialogTitle className="flex items-center gap-2">
+            <Swords className="h-4 w-4 text-primary" /> {t('comm.mockInvite')}
+          </DialogTitle>
+        </DialogHeader>
+        <Input
+          value={title}
+          onChange={(e) => setTitle(e.target.value)}
+          maxLength={80}
+          placeholder={t('comm.mockTitlePh')}
+          aria-label={t('comm.mockInvite')}
+          autoFocus
+        />
+        <Input
+          value={roomCode}
+          onChange={(e) => setRoomCode(e.target.value.toUpperCase().replace(/[^A-Z0-9-]/g, ''))}
+          maxLength={16}
+          placeholder={t('comm.roomCodePh')}
+          aria-label={t('comm.roomCode')}
+          className="font-mono tracking-wider"
+        />
+        <Button
+          disabled={!valid || busy}
+          onClick={() => void onCreate(title.trim() || t('comm.mockInvite'), roomCode.trim())}
+          className="gap-1.5"
+        >
+          {busy && <Loader2 className="h-4 w-4 animate-spin" />}
+          {t('comm.sendInvite')}
+        </Button>
+      </DialogContent>
+    </Dialog>
+  )
+}
+
+function ChallengeDialog({
+  open,
+  onOpenChange,
+  onCreate,
+  busy,
+}: {
+  open: boolean
+  onOpenChange: (v: boolean) => void
+  onCreate: (title: string, metric: string, target: number) => Promise<boolean>
+  busy: boolean
+}) {
+  const { t } = useLanguage()
+  const [title, setTitle] = useState('')
+  const [metric, setMetric] = useState('questions')
+  const [target, setTarget] = useState('')
+
+  const handleOpenChange = (v: boolean) => {
+    if (!v) {
+      setTitle('')
+      setMetric('questions')
+      setTarget('')
+    }
+    onOpenChange(v)
+  }
+
+  const targetNum = Number.parseInt(target, 10)
+  const valid = title.trim().length > 0 && Number.isFinite(targetNum) && targetNum > 0
+
+  return (
+    <Dialog open={open} onOpenChange={handleOpenChange}>
+      <DialogContent className="w-[calc(100vw-2rem)] max-w-sm">
+        <DialogHeader>
+          <DialogTitle className="flex items-center gap-2">
+            <Target className="h-4 w-4 text-primary" /> {t('comm.shareChallenge')}
+          </DialogTitle>
+        </DialogHeader>
+        <Input
+          value={title}
+          onChange={(e) => setTitle(e.target.value)}
+          maxLength={100}
+          placeholder={t('comm.challengeTitlePh')}
+          aria-label={t('comm.challenge')}
+          autoFocus
+        />
+        <div className="flex gap-2">
+          <label className="min-w-0 flex-1">
+            <span className="mb-1 block text-xs font-medium text-muted-foreground">{t('comm.metric')}</span>
+            <select
+              value={metric}
+              onChange={(e) => setMetric(e.target.value)}
+              className="h-10 w-full rounded-xl border border-input bg-background px-2.5 text-sm outline-none ring-ring focus-visible:ring-2"
+            >
+              <option value="questions">{t('comm.metricQuestions')}</option>
+              <option value="marks">{t('comm.metricMarks')}</option>
+              <option value="minutes">{t('comm.metricMinutes')}</option>
+              <option value="streak">{t('comm.metricStreak')}</option>
+            </select>
+          </label>
+          <label className="w-28 shrink-0">
+            <span className="mb-1 block text-xs font-medium text-muted-foreground">{t('comm.target')}</span>
+            <Input
+              value={target}
+              onChange={(e) => setTarget(e.target.value.replace(/[^0-9]/g, ''))}
+              inputMode="numeric"
+              maxLength={6}
+              placeholder="100"
+              aria-label={t('comm.target')}
+            />
+          </label>
+        </div>
+        <Button disabled={!valid || busy} onClick={() => void onCreate(title.trim(), metric, targetNum)} className="gap-1.5">
+          {busy && <Loader2 className="h-4 w-4 animate-spin" />}
+          {t('comm.sendChallenge')}
+        </Button>
       </DialogContent>
     </Dialog>
   )

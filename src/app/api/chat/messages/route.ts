@@ -8,6 +8,11 @@ import {
   hydrateReplies, attachReplies, parseMentions,
 } from '@/lib/chat'
 import type { Prisma } from '@prisma/client'
+import {
+  CHAT_PLUS_LIMITS, CHAT_PLUS_ATTACHMENT_TYPES, validateChatPlusAttachment,
+  getBlockSets, isBlockedPair, pollVotesFor, pollOptionCount,
+  rawQuery, rawExec, toDateOrNull, notifyChat, unmutedMemberIds,
+} from '@/lib/chatPlus'
 
 /**
  * Structured share attachments (Part L, migration 0019) — the ONLY shapes
@@ -18,11 +23,21 @@ import type { Prisma } from '@prisma/client'
  *   revision: { type, count }                          — revision collection
  * Attachments are optional; the message body still carries the text.
  */
-async function validateAttachment(raw: unknown): Promise<Prisma.InputJsonValue | undefined> {
+async function validateAttachment(
+  raw: unknown,
+  ctx: { client: ReturnType<typeof dbClient>; userId: string | null }
+): Promise<Prisma.InputJsonValue | undefined> {
   if (raw === null || raw === undefined) return undefined
   if (typeof raw !== 'object') return undefined
   const a = raw as Record<string, unknown>
   const type = String(a.type ?? '')
+
+  // 0024 attachments (poll/image/mock_invite/challenge): signed-in only,
+  // hard 400 on bad input — never silently dropped (lib/chatPlus).
+  if ((CHAT_PLUS_ATTACHMENT_TYPES as readonly string[]).includes(type)) {
+    if (!ctx.userId) throw new HttpError(401, 'Sign in to send polls, images, mock invites or challenges')
+    return (await validateChatPlusAttachment(ctx.client, a)) as Prisma.InputJsonValue
+  }
 
   if (type === 'question') {
     const publicId = String(a.publicId ?? '').slice(0, 40)
@@ -55,7 +70,7 @@ async function validateAttachment(raw: unknown): Promise<Prisma.InputJsonValue |
     })
     if (!at || at.status === 'in_progress') return undefined
     // only the attempt's owner may share it — ownership check, server-side
-    if (at.userId !== (await getSessionUser())?.id) return undefined
+    if (at.userId !== ctx.userId) return undefined
     return {
       type: 'result',
       attemptId: at.id,
@@ -158,6 +173,16 @@ export async function GET(req: NextRequest) {
       if (conversation.type !== 'lobby') throw new HttpError(401, 'Not authenticated')
     }
 
+    // Blocked senders are hidden from the blocker (0024). Guests see all.
+    const blockSets = user ? await getBlockSets(client, user.id) : null
+    const hiddenSenderIds = blockSets ? [...blockSets.iBlocked] : []
+    // sender_id NOT IN (...) alone would also drop guest posts (NULL), so
+    // the filter is (guest OR sender not blocked).
+    const blockFilter =
+      hiddenSenderIds.length > 0
+        ? { OR: [{ senderId: null }, { senderId: { notIn: hiddenSenderIds } }] }
+        : {}
+
     const parseIso = (v: string | null): Date | null => {
       if (!v) return null
       const d = new Date(v)
@@ -177,7 +202,7 @@ export async function GET(req: NextRequest) {
     }> => {
       if (after) {
         const rows = await client.chatMessage.findMany({
-          where: { conversationId, createdAt: { gt: after } },
+          where: { conversationId, createdAt: { gt: after }, ...blockFilter },
           orderBy: [{ createdAt: 'asc' }, { id: 'asc' }],
           take: limit + 1,
           include: { sender: { select: { id: true, name: true } } },
@@ -187,7 +212,7 @@ export async function GET(req: NextRequest) {
       }
       if (before) {
         const page = await client.chatMessage.findMany({
-          where: { conversationId, createdAt: { lt: before } },
+          where: { conversationId, createdAt: { lt: before }, ...blockFilter },
           orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
           take: limit + 1,
           include: { sender: { select: { id: true, name: true } } },
@@ -196,7 +221,7 @@ export async function GET(req: NextRequest) {
         return { messages: ((more ? page.slice(0, limit) : page).reverse()) as MsgRow[], hasMore: more }
       }
       const page = await client.chatMessage.findMany({
-        where: { conversationId },
+        where: { conversationId, ...blockFilter },
         orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
         take: limit + 1,
         include: { sender: { select: { id: true, name: true } } },
@@ -258,15 +283,121 @@ export async function GET(req: NextRequest) {
       user?.id ?? ''
     )
 
+    // 0024 extras (raw SQL — worker client has no fields for these yet):
+    // conversation description/emoji, my mute/archive state, per-message
+    // edited/pinned markers for this page, and the pinned list (<=5).
+    const pageIds = messages.map((m) => m.id)
+    const [convExtraRows, msgExtraRows, pinnedRows] = await Promise.all([
+      rawQuery<{
+        description: string | null
+        emoji: string | null
+        muted_until: Date | string | null
+        archived_at: Date | string | null
+      }>(
+        client,
+        `select c.description, c.emoji, m.muted_until, m.archived_at
+           from chat_conversations c
+           left join chat_members m on m.conversation_id = c.id and m.user_id = $2
+          where c.id = $1`,
+        conversationId,
+        user?.id ?? ''
+      ),
+      pageIds.length > 0
+        ? rawQuery<{
+            id: string
+            edited_at: Date | string | null
+            pinned_at: Date | string | null
+            pinned_by: string | null
+          }>(
+            client,
+            `select id, edited_at, pinned_at, pinned_by from chat_messages where id = any($1::text[])`,
+            pageIds
+          )
+        : Promise.resolve([]),
+      rawQuery<{
+        id: string
+        body: string
+        created_at: Date | string
+        sender_id: string | null
+        sender_name: string | null
+        attachment: Record<string, unknown> | null
+        edited_at: Date | string | null
+        pinned_at: Date | string
+        pinned_by: string | null
+        live_name: string | null
+      }>(
+        client,
+        `select m.id, m.body, m.created_at, m.sender_id, m.sender_name, m.attachment,
+                m.edited_at, m.pinned_at, m.pinned_by, u.name as live_name
+           from chat_messages m
+           left join app_users u on u.id = m.sender_id
+          where m.conversation_id = $1 and m.pinned_at is not null and m.deleted_at is null
+            and (m.sender_id is null or not (m.sender_id = any($2::text[])))
+          order by m.pinned_at desc
+          limit ${CHAT_PLUS_LIMITS.pinnedMax}`,
+        conversationId,
+        hiddenSenderIds
+      ),
+    ])
+    const convExtra = convExtraRows[0]
+    const mutedUntil = toDateOrNull(convExtra?.muted_until)
+    const archivedAt = toDateOrNull(convExtra?.archived_at)
+    const msgExtras = new Map(msgExtraRows.map((r) => [r.id, r]))
+
+    const clientMessages = attachReplies(
+      messages.map((m) => {
+        const extra = msgExtras.get(m.id)
+        return toClientMessage({
+          ...m,
+          editedAt: toDateOrNull(extra?.edited_at),
+          pinnedAt: toDateOrNull(extra?.pinned_at),
+          pinnedBy: extra?.pinned_by ?? null,
+        })
+      }),
+      replyMap
+    )
+    const pinned = pinnedRows.map((r) =>
+      toClientMessage({
+        id: r.id,
+        body: r.body,
+        createdAt: toDateOrNull(r.created_at)!,
+        senderId: r.sender_id,
+        senderName: r.sender_name,
+        attachment: r.attachment,
+        editedAt: toDateOrNull(r.edited_at),
+        pinnedAt: toDateOrNull(r.pinned_at),
+        pinnedBy: r.pinned_by,
+        sender: r.sender_id ? { id: r.sender_id, name: r.live_name } : null,
+      })
+    )
+
+    // Poll tallies for every poll on the page or pinned (one query).
+    const pollRefs = [...clientMessages, ...pinned]
+      .map((m) => ({ id: m.id, optionCount: pollOptionCount(m.attachment) }))
+      .filter((p): p is { id: string; optionCount: number } => p.optionCount !== null)
+    const pollVoteMap = await pollVotesFor(client, pollRefs, user?.id ?? '')
+    for (const m of [...clientMessages, ...pinned]) {
+      const votes = pollVoteMap.get(m.id)
+      if (votes) (m as Record<string, unknown>).pollVotes = votes
+    }
+
     return Response.json({
       conversation: {
         id: conversation.id,
         type: conversation.type,
         name: conversation.name,
+        description: convExtra?.description ?? null,
+        emoji: convExtra?.emoji ?? null,
         myRole: membership?.role ?? 'guest',
+        muted: mutedUntil !== null && mutedUntil.getTime() > Date.now(),
+        mutedUntil,
+        archived: archivedAt !== null,
+        archivedAt,
+        pinnedCount: pinned.length,
         members: conversation.members.map(toClientMember),
       },
-      messages: attachReplies(messages.map(toClientMessage), replyMap),
+      messages: clientMessages,
+      pinned,
       hasMore,
       typing: typingRows.map((t) => ({ userId: t.userId, name: t.user.name ?? 'Student' })),
       reactions,
@@ -300,8 +431,14 @@ export async function POST(req: NextRequest) {
     }
     const conversationId = String(payload.conversationId ?? '')
     if (!conversationId) throw new HttpError(400, 'conversationId is required')
-    const body = sanitizeMessageBody(String(payload.body ?? ''))
-    const attachment = await validateAttachment(payload.attachment)
+    const attachment = await validateAttachment(payload.attachment, {
+      client,
+      userId: user?.id ?? null,
+    })
+    // Body may be empty when an attachment carries the content (poll
+    // question, image, invite); a bare empty message is still rejected.
+    const rawBody = String(payload.body ?? '')
+    const body = rawBody.trim() ? sanitizeMessageBody(rawBody) : attachment ? '' : sanitizeMessageBody(rawBody)
 
     // ---------- guest path (lobby only) ----------
     if (!user) {
@@ -333,6 +470,15 @@ export async function POST(req: NextRequest) {
       await ensureLobbyMembership(client, user.id)
     }
     const { conversation } = await requireMembership(client, conversationId, user.id)
+
+    // Blocks (0024): a blocked pair cannot DM each other, either direction.
+    // Group/lobby posting stays allowed; the blocker just doesn't see them.
+    if (conversation.type === 'dm') {
+      const other = conversation.members.find((m) => m.userId !== user.id)
+      if (other && (await isBlockedPair(client, user.id, other.userId))) {
+        throw new HttpError(403, 'You cannot message this user')
+      }
+    }
 
     // optional reply target: must exist AND belong to the same conversation
     let replyToId: string | null = null
@@ -394,6 +540,14 @@ export async function POST(req: NextRequest) {
     // hydrate the reply context so the sender's optimistic append renders the quote
     const replyMap = await hydrateReplies(client, [message])
     const mapped = attachReplies([toClientMessage(message)], replyMap)
+    const optionCount = pollOptionCount(mapped[0].attachment)
+    if (optionCount !== null) {
+      ;(mapped[0] as Record<string, unknown>).pollVotes = {
+        counts: Array(optionCount).fill(0),
+        total: 0,
+        myVote: null,
+      }
+    }
     return Response.json({ message: mapped[0], mentions: mentionCount })
   } catch (err) {
     return jsonError(err)
@@ -428,9 +582,152 @@ export async function DELETE(req: NextRequest) {
       where: { id: messageId },
       data: { deletedAt: new Date() },
     })
+    // a deleted message must not keep occupying a pin slot (0024)
+    await rawExec(
+      client,
+      `update chat_messages set pinned_at = null, pinned_by = null where id = $1`,
+      messageId
+    ).catch(() => {})
     await client.chatReaction.deleteMany({ where: { messageId } }).catch(() => {})
 
     return Response.json({ deleted: true })
+  } catch (err) {
+    return jsonError(err)
+  }
+}
+
+/**
+ * PATCH /api/chat/messages — two operations:
+ *   { messageId, body }              edit own message (15-min window)
+ *   { messageId, action: 'pin' }     pin (group: admin only; DM: either
+ *   { messageId, action: 'unpin' }   member; lobby: admins only, i.e.
+ *                                    effectively nobody; max 5 pinned)
+ *   { messageId, pinned: boolean }   alias for pin/unpin
+ */
+export async function PATCH(req: NextRequest) {
+  try {
+    const user = await requireUser()
+    const client = dbClient()
+    await rateLimit(`chat-edit:${user.id}`, 30, 60 * 1000, client)
+    const payload = (await req.json().catch(() => ({}))) as {
+      messageId?: string
+      body?: string
+      action?: string
+      pinned?: boolean
+    }
+    const messageId = String(payload.messageId ?? '')
+    if (!messageId) throw new HttpError(400, 'messageId is required')
+
+    const message = await client.chatMessage.findUnique({
+      where: { id: messageId },
+      include: { sender: { select: { id: true, name: true } } },
+    })
+    if (!message) throw new HttpError(404, 'Message not found')
+    const { conversation, membership } = await requireMembership(
+      client,
+      message.conversationId,
+      user.id
+    )
+    if (message.deletedAt) throw new HttpError(400, 'Message was deleted')
+
+    const pinAction =
+      payload.action === 'pin' || payload.pinned === true
+        ? 'pin'
+        : payload.action === 'unpin' || payload.pinned === false
+          ? 'unpin'
+          : null
+
+    if (pinAction) {
+      const canPin =
+        conversation.type === 'dm' ? true : membership.role === 'admin'
+      if (!canPin) {
+        throw new HttpError(403, 'Only group admins can pin messages')
+      }
+      if (pinAction === 'unpin') {
+        await rawExec(
+          client,
+          `update chat_messages set pinned_at = null, pinned_by = null where id = $1`,
+          messageId
+        )
+        return Response.json({ messageId, pinned: false, pinnedAt: null, pinnedBy: null })
+      }
+      // Advisory-locked count+update so two concurrent pins can't pass 5.
+      const pinnedAt = await client.$transaction(async (tx) => {
+        await tx.$executeRaw`select pg_advisory_xact_lock(hashtextextended(${message.conversationId}, 0))`
+        const rows = (await tx.$queryRawUnsafe(
+          `select count(*)::int as n, bool_or(id = $2) as already
+             from chat_messages
+            where conversation_id = $1 and pinned_at is not null and deleted_at is null`,
+          message.conversationId,
+          messageId
+        )) as { n: number; already: boolean | null }[]
+        if (!rows[0]?.already && (rows[0]?.n ?? 0) >= CHAT_PLUS_LIMITS.pinnedMax) {
+          throw new HttpError(409, `At most ${CHAT_PLUS_LIMITS.pinnedMax} messages can be pinned — unpin one first`)
+        }
+        const at = new Date()
+        await tx.$executeRawUnsafe(
+          `update chat_messages set pinned_at = $2::timestamptz, pinned_by = $3 where id = $1`,
+          messageId,
+          at.toISOString(),
+          user.id
+        )
+        return at
+      })
+      // Notify unmuted members (best-effort; pin already committed).
+      const recipients = await unmutedMemberIds(client, message.conversationId, user.id).catch(
+        () => [] as string[]
+      )
+      const where =
+        conversation.type === 'group' && conversation.name
+          ? ` in ${conversation.name}`
+          : ''
+      await notifyChat(
+        client,
+        recipients.slice(0, 20).map((userId) => ({
+          userId,
+          actorId: user.id,
+          type: 'chat_pin' as const,
+          title: 'Message pinned',
+          body: `${user.name ?? user.username} pinned a message${where}`,
+          entityId: message.conversationId,
+        }))
+      )
+      return Response.json({ messageId, pinned: true, pinnedAt, pinnedBy: user.id })
+    }
+
+    // ---- edit own message ----
+    if (message.senderId !== user.id) {
+      throw new HttpError(403, 'You can only edit your own messages')
+    }
+    if (Date.now() - message.createdAt.getTime() > CHAT_PLUS_LIMITS.editWindowMs) {
+      throw new HttpError(403, 'Messages can only be edited within 15 minutes of sending')
+    }
+    const body = sanitizeMessageBody(String(payload.body ?? ''))
+    const editedAt = new Date()
+    await rawExec(
+      client,
+      `update chat_messages set body = $2, edited_at = $3::timestamptz where id = $1`,
+      messageId,
+      body,
+      editedAt.toISOString()
+    )
+    const extras = await rawQuery<{
+      pinned_at: Date | string | null
+      pinned_by: string | null
+    }>(client, `select pinned_at, pinned_by from chat_messages where id = $1`, messageId)
+    const mapped = attachReplies(
+      [
+        toClientMessage({
+          ...message,
+          body,
+          editedAt,
+          pinnedAt: toDateOrNull(extras[0]?.pinned_at),
+          pinnedBy: extras[0]?.pinned_by ?? null,
+        }),
+      ],
+      await hydrateReplies(client, [message])
+    )
+    return Response.json({ message: mapped[0] })
   } catch (err) {
     return jsonError(err)
   }

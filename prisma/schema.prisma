@@ -98,6 +98,11 @@ model User {
   chatTypingStates  ChatTyping[]
   chatReactions     ChatReaction[]
   chatMentions      ChatMention[]      @relation("ChatMentionee")
+  chatPollVotes     ChatPollVote[]
+  chatBlocksMade    ChatBlock[]        @relation("ChatBlocker")
+  chatBlocksGot     ChatBlock[]        @relation("ChatBlocked")
+  chatReportsFiled  ChatReport[]       @relation("ChatReporter")
+  chatPinnedMsgs    ChatMessage[]      @relation("ChatPinner")
   weeklyWinners     WeeklyWinner[]     @relation("WeeklyWinnerUser")
   mistakeEntries    MistakeEntry[]
   revisionSchedules RevisionSchedule[]
@@ -668,6 +673,8 @@ model ChatConversation {
   id          String           @id @default(cuid())
   type        ConversationType
   name        String? // groups only (1-60 chars)
+  description String? // groups only (<=280 chars, migration 0024)
+  emoji       String? // group avatar emoji (<=32 chars, migration 0024)
   createdById String?          @map("created_by_id")
   createdBy   User?            @relation("ChatCreator", fields: [createdById], references: [id], onDelete: SetNull)
   createdAt   DateTime         @default(now()) @map("created_at") @db.Timestamptz(6)
@@ -676,6 +683,7 @@ model ChatConversation {
   members     ChatMember[]
   messages    ChatMessage[]
   typingState ChatTyping[]
+  reports     ChatReport[]
   // reactions hang off messages; no direct list needed on the conversation
 
   @@index([updatedAt])
@@ -690,6 +698,8 @@ model ChatMember {
   user           User             @relation(fields: [userId], references: [id], onDelete: Cascade)
   role           String           @default("member") // member | admin (creator)
   lastReadAt     DateTime?        @map("last_read_at") @db.Timestamptz(6)
+  mutedUntil     DateTime?        @map("muted_until") @db.Timestamptz(6) // 0024: notifications off until then
+  archivedAt     DateTime?        @map("archived_at") @db.Timestamptz(6) // 0024: hidden from main list
   joinedAt       DateTime         @default(now()) @map("joined_at") @db.Timestamptz(6)
 
   @@unique([conversationId, userId])
@@ -715,8 +725,14 @@ model ChatMessage {
   replyTo        ChatMessage?     @relation("ChatReplies", fields: [replyToId], references: [id], onDelete: SetNull)
   replies        ChatMessage[]    @relation("ChatReplies")
   deletedAt      DateTime?        @map("deleted_at") @db.Timestamptz(6)
+  editedAt       DateTime?        @map("edited_at") @db.Timestamptz(6) // 0024
+  pinnedAt       DateTime?        @map("pinned_at") @db.Timestamptz(6) // 0024, max 5/conversation (API)
+  pinnedById     String?          @map("pinned_by")
+  pinnedBy       User?            @relation("ChatPinner", fields: [pinnedById], references: [id], onDelete: SetNull)
   reactions      ChatReaction[]
   mentions       ChatMention[]
+  pollVotes      ChatPollVote[]
+  reports        ChatReport[]
 
   @@index([conversationId, createdAt])
   @@map("chat_messages")
@@ -767,6 +783,54 @@ model ChatReaction {
   @@id([messageId, userId, emoji])
   @@index([messageId])
   @@map("chat_reactions")
+}
+
+/// Poll votes (0024): the poll lives in chat_messages.attachment
+/// ({type:'poll',question,options[2..6]}); one changeable vote per user.
+model ChatPollVote {
+  messageId   String      @map("message_id")
+  message     ChatMessage @relation(fields: [messageId], references: [id], onDelete: Cascade)
+  userId      String      @map("user_id")
+  user        User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  optionIndex Int         @map("option_index") // 0-5, range-checked against the poll in the API
+  createdAt   DateTime    @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@id([messageId, userId])
+  @@index([userId])
+  @@map("chat_poll_votes")
+}
+
+/// Blocks (0024): directional row; DM/group-add enforcement is both-ways
+/// in the API, message hiding applies to the blocker only.
+model ChatBlock {
+  blockerId String   @map("blocker_id")
+  blocker   User     @relation("ChatBlocker", fields: [blockerId], references: [id], onDelete: Cascade)
+  blockedId String   @map("blocked_id")
+  blocked   User     @relation("ChatBlocked", fields: [blockedId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@id([blockerId, blockedId])
+  @@index([blockedId])
+  @@map("chat_blocks")
+}
+
+/// Message/conversation reports (0024). message/conversation SET NULL on
+/// delete so the report survives moderation cleanup.
+model ChatReport {
+  id             String            @id @default(cuid())
+  reporterId     String            @map("reporter_id")
+  reporter       User              @relation("ChatReporter", fields: [reporterId], references: [id], onDelete: Cascade)
+  messageId      String?           @map("message_id")
+  message        ChatMessage?      @relation(fields: [messageId], references: [id], onDelete: SetNull)
+  conversationId String?           @map("conversation_id")
+  conversation   ChatConversation? @relation(fields: [conversationId], references: [id], onDelete: SetNull)
+  reason         String // 1-500 chars
+  status         String            @default("open") // open | reviewed | dismissed
+  createdAt      DateTime          @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@index([status, createdAt])
+  @@index([messageId])
+  @@map("chat_reports")
 }
 
 /// Rate limiter state: one row per active key; a BEFORE trigger raises

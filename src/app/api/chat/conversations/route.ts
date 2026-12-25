@@ -2,6 +2,10 @@ import { NextRequest } from 'next/server'
 import { dbClient } from '@/lib/db'
 import { requireUser, jsonError, HttpError, rateLimit } from '@/lib/auth'
 import { CHAT_LIMITS, toClientMember, requireMembership, ensureLobbyMembership, LOBBY_CONVERSATION_ID } from '@/lib/chat'
+import {
+  rawQuery, rawExec, toDateOrNull, sanitizeDescription, sanitizeEmoji,
+  isBlockedPair, blockedAmong, notifyChat,
+} from '@/lib/chatPlus'
 
 /**
  * GET /api/chat/conversations — the caller's conversation list.
@@ -82,16 +86,67 @@ export async function GET() {
       for (const r of rows) unreadMap.set(r.cid, r.n)
     }
 
+    // 0024 extras (raw SQL): description/emoji, my mute/archive, pin count.
+    const extraMap = new Map<
+      string,
+      {
+        description: string | null
+        emoji: string | null
+        mutedUntil: Date | null
+        archivedAt: Date | null
+        pinnedCount: number
+      }
+    >()
+    if (ids.length > 0) {
+      const rows = await rawQuery<{
+        id: string
+        description: string | null
+        emoji: string | null
+        muted_until: Date | string | null
+        archived_at: Date | string | null
+        pinned_count: number
+      }>(
+        client,
+        `select c.id, c.description, c.emoji, m.muted_until, m.archived_at,
+                (select count(*)::int from chat_messages p
+                  where p.conversation_id = c.id and p.pinned_at is not null
+                    and p.deleted_at is null) as pinned_count
+           from chat_conversations c
+           join chat_members m on m.conversation_id = c.id and m.user_id = $1
+          where c.id = any($2::text[])`,
+        user.id,
+        ids
+      )
+      for (const r of rows) {
+        extraMap.set(r.id, {
+          description: r.description,
+          emoji: r.emoji,
+          mutedUntil: toDateOrNull(r.muted_until),
+          archivedAt: toDateOrNull(r.archived_at),
+          pinnedCount: r.pinned_count,
+        })
+      }
+    }
+
     return Response.json({
       conversations: memberships.map((m) => {
         const conv = m.conversation
         const last = conv.messages[0] ?? null
+        const extra = extraMap.get(conv.id)
         return {
           id: conv.id,
           type: conv.type,
           name: conv.name,
+          description: extra?.description ?? null,
+          emoji: extra?.emoji ?? null,
           updatedAt: conv.updatedAt,
           myRole: m.role,
+          muted:
+            extra?.mutedUntil != null && extra.mutedUntil.getTime() > Date.now(),
+          mutedUntil: extra?.mutedUntil ?? null,
+          archived: extra?.archivedAt != null,
+          archivedAt: extra?.archivedAt ?? null,
+          pinnedCount: extra?.pinnedCount ?? 0,
           members: conv.members.map(toClientMember),
           lastMessage: last
             ? {
@@ -125,6 +180,8 @@ export async function POST(req: NextRequest) {
       userId?: string
       name?: string
       memberIds?: unknown
+      description?: unknown
+      emoji?: unknown
     }
 
     if (payload.type === 'dm') {
@@ -143,6 +200,10 @@ export async function POST(req: NextRequest) {
       })
       if (existing && existing.members.length === 2) {
         return Response.json({ conversationId: existing.id, existing: true })
+      }
+      // Blocks (0024): no new DM between a blocked pair, either direction.
+      if (await isBlockedPair(client, user.id, targetId)) {
+        throw new HttpError(403, 'You cannot message this user')
       }
 
       const conv = await client.chatConversation.create({
@@ -173,6 +234,12 @@ export async function POST(req: NextRequest) {
       }
       const found = await client.user.findMany({ where: { id: { in: memberIds } }, select: { id: true } })
       if (found.length !== memberIds.length) throw new HttpError(400, 'Some selected users were not found')
+      // Blocks (0024): cannot add a user in a blocked pair with the creator.
+      if ((await blockedAmong(client, user.id, memberIds)).size > 0) {
+        throw new HttpError(403, 'Some selected users cannot be added to this group')
+      }
+      const description = sanitizeDescription(payload.description)
+      const emoji = sanitizeEmoji(payload.emoji)
 
       const conv = await client.chatConversation.create({
         data: {
@@ -187,7 +254,27 @@ export async function POST(req: NextRequest) {
           },
         },
       })
-      return Response.json({ conversationId: conv.id })
+      if (description !== null || emoji !== null) {
+        await rawExec(
+          client,
+          `update chat_conversations set description = $2, emoji = $3 where id = $1`,
+          conv.id,
+          description,
+          emoji
+        )
+      }
+      await notifyChat(
+        client,
+        memberIds.map((userId) => ({
+          userId,
+          actorId: user.id,
+          type: 'chat_group_invite' as const,
+          title: 'Added to a study group',
+          body: `${user.name ?? user.username} added you to ${name}`,
+          entityId: conv.id,
+        }))
+      )
+      return Response.json({ conversationId: conv.id, description, emoji })
     }
 
     throw new HttpError(400, 'type must be "dm" or "group"')
