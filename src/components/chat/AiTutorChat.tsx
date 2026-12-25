@@ -19,6 +19,7 @@ import {
 import { useToast } from '@/hooks/use-toast'
 import { cn } from '@/lib/utils'
 import { getAiContext } from '@/lib/aiContext'
+import { aiKeyHeaders, loadActiveAiKey, normalizeModel, saveAiKey, type AiProvider } from '@/lib/aiKeys'
 
 const HISTORY_KEY = 'jee_ai_tutor_history_v1'
 const MAX_HISTORY = 60
@@ -37,8 +38,8 @@ interface Byok {
 }
 
 const PROVIDERS: { value: string; label: string; hint: string; keyUrl: string; model: string }[] = [
-  { value: 'gemini', label: 'Google Gemini', hint: 'Free tier available from Google AI Studio', keyUrl: 'https://aistudio.google.com/apikey', model: 'gemini-2.0-flash' },
-  { value: 'openrouter', label: 'OpenRouter', hint: 'One key, many models (some free)', keyUrl: 'https://openrouter.ai/keys', model: 'google/gemini-2.0-flash-001' },
+  { value: 'gemini', label: 'Google Gemini', hint: 'Free tier available from Google AI Studio', keyUrl: 'https://aistudio.google.com/apikey', model: 'gemini-3.8-flash' },
+  { value: 'openrouter', label: 'OpenRouter', hint: 'One key, many models (some free)', keyUrl: 'https://openrouter.ai/keys', model: 'google/gemini-3.8-flash' },
   { value: 'openai', label: 'OpenAI', hint: 'Uses the Chat Completions API', keyUrl: 'https://platform.openai.com/api-keys', model: 'gpt-4o-mini' },
   { value: 'groq', label: 'Groq', hint: 'Very fast open models, free tier', keyUrl: 'https://console.groq.com/keys', model: 'llama-3.3-70b-versatile' },
   { value: 'custom', label: 'Custom (OpenAI-compatible)', hint: 'Any /v1/chat/completions endpoint', keyUrl: '', model: '' },
@@ -51,7 +52,7 @@ function loadByok(): Byok {
     return {
       provider: typeof v.provider === 'string' ? v.provider : '',
       apiKey: typeof v.apiKey === 'string' ? v.apiKey : '',
-      model: typeof v.model === 'string' ? v.model : '',
+      model: typeof v.model === 'string' && v.provider ? normalizeModel(v.provider as AiProvider, v.model) : '',
       baseUrl: typeof v.baseUrl === 'string' ? v.baseUrl : '',
     }
   } catch {
@@ -66,6 +67,11 @@ async function fetchTutorReply(
   onDelta: (partial: string) => void
 ): Promise<string> {
   const headers: Record<string, string> = { 'Content-Type': 'application/json' }
+  if (!byok.provider || !byok.apiKey.trim()) {
+    // Fall back to the active key from Settings (multi-provider store).
+    const active = await loadActiveAiKey().catch(() => null)
+    if (active) Object.assign(headers, aiKeyHeaders(active))
+  }
   if (byok.provider && byok.apiKey.trim()) {
     headers['x-ai-provider'] = byok.provider
     headers['x-ai-key'] = byok.apiKey.trim()
@@ -199,7 +205,11 @@ export function AiTutorChat({ onBack }: { onBack: () => void }) {
     setByok(next)
     byokRef.current = next
     try {
-      localStorage.setItem(BYOK_KEY, JSON.stringify(next))
+      // Key goes to the encrypted multi-provider store; legacy slot keeps no secret.
+      localStorage.setItem(BYOK_KEY, JSON.stringify({ ...next, apiKey: '' }))
+      if (next.provider && next.apiKey) {
+        void saveAiKey({ provider: next.provider as AiProvider, key: next.apiKey, model: next.model, baseUrl: next.baseUrl, makeActive: true })
+      }
     } catch { /* storage blocked */ }
     setShowSettings(false)
     if (next.provider && next.apiKey) {

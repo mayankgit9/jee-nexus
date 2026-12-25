@@ -108,8 +108,8 @@ function sseToText(source: ReadableStream<Uint8Array>): ReadableStream<Uint8Arra
 // ------------------------------------------------------------- BYO-key providers
 
 const PROVIDER_DEFAULTS: Record<string, { baseUrl: string; model: string; kind: 'openai' | 'gemini' }> = {
-  gemini: { baseUrl: 'https://generativelanguage.googleapis.com', model: 'gemini-2.0-flash', kind: 'gemini' },
-  openrouter: { baseUrl: 'https://openrouter.ai/api/v1', model: 'google/gemini-2.0-flash-001', kind: 'openai' },
+  gemini: { baseUrl: 'https://generativelanguage.googleapis.com', model: 'gemini-3.8-flash', kind: 'gemini' },
+  openrouter: { baseUrl: 'https://openrouter.ai/api/v1', model: 'google/gemini-3.8-flash', kind: 'openai' },
   openai: { baseUrl: 'https://api.openai.com/v1', model: 'gpt-4o-mini', kind: 'openai' },
   groq: { baseUrl: 'https://api.groq.com/openai/v1', model: 'llama-3.3-70b-versatile', kind: 'openai' },
   custom: { baseUrl: '', model: '', kind: 'openai' },
@@ -120,14 +120,11 @@ interface ByokConfig { provider: string; key: string; model: string; baseUrl: st
 function isPublicHttpsUrl(raw: string): boolean {
   try {
     const u = new URL(raw)
-    if (u.protocol !== 'https:' || u.username || u.password) return false
+    if (u.protocol !== 'https:' || u.username || u.password || (u.port !== '' && u.port !== '443')) return false
     const host = u.hostname.toLowerCase()
-    if (host === 'localhost' || host.endsWith('.local') || host.endsWith('.internal')) return false
-    if (/^\d+\.\d+\.\d+\.\d+$/.test(host)) {
-      const [a, b] = host.split('.').map(Number)
-      if (a === 10 || a === 127 || a === 0 || (a === 172 && b >= 16 && b <= 31) ||
-          (a === 192 && b === 168) || (a === 169 && b === 254) || a >= 224) return false
-    }
+    if (host === 'localhost' || host.endsWith('.local') || host.endsWith('.internal') ||
+        host.endsWith('.lan') || host.endsWith('.home') || host === 'metadata.google.internal') return false
+    if (/^\d+\.\d+\.\d+\.\d+$/.test(host)) return false // no IP literals
     if (host.includes(':')) return false // IPv6 literals: not a legit BYOK endpoint here
     return host.includes('.')
   } catch {
@@ -150,7 +147,8 @@ function readByok(req: NextRequest): ByokConfig | null {
     if (!isPublicHttpsUrl(requestedBase)) return null
     baseUrl = requestedBase
   }
-  const model = (req.headers.get('x-ai-model') ?? '').trim() || defaults.model
+  let model = (req.headers.get('x-ai-model') ?? '').trim() || defaults.model
+  if (provider === 'gemini' && /^gemini-(1\.5|2\.0|2\.5)-/.test(model)) model = defaults.model
   if (defaults.kind === 'openai') {
     baseUrl = baseUrl.replace(/\/+$/, '')
     if (!/\/chat\/completions$/.test(baseUrl) && !/\/v\d+(?:\/[^/]+)?$/.test(baseUrl)) baseUrl += '/v1'

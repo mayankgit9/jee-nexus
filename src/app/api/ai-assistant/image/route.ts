@@ -2,16 +2,15 @@ import { NextRequest } from 'next/server'
 import { getSessionUser, jsonError, HttpError, rateLimit, clientIp } from '@/lib/auth'
 import {
   assertNotInTest,
-  readGeminiKey,
-  resolveModel,
-  streamGeminiContents,
+  readAiConfig,
+  streamAiContents,
 } from '../_shared'
 
 /**
- * POST /api/ai-assistant/image — photo doubt solver (Gemini vision).
+ * POST /api/ai-assistant/image — photo doubt solver (vision model).
  *
- * Headers: x-gemini-key (student's own key from Settings, per-request,
- * never stored/logged), x-gemini-model (optional).
+ * Headers: x-ai-provider/x-ai-key/x-ai-model[/x-ai-base-url] (per-request,
+ * never stored/logged; legacy x-gemini-* accepted). Vision-capable model needed.
  * Body: { image: { mimeType: 'image/jpeg'|'image/png'|'image/webp',
  *                   data: <base64, no data: prefix> },
  *         prompt?: string, mode?: 'solve'|'hint',
@@ -47,7 +46,7 @@ function sniffMime(data: string): string | null {
 
 function buildImageSystemPrompt(mode: 'solve' | 'hint'): string {
   const lines = [
-    'You are the JEE NEXUS Photo Doubt Solver — a patient, expert JEE Main tutor for Physics, Chemistry and Mathematics, powered by the student\'s own Gemini key. The student uploaded a photo of a question (printed, handwritten, or a screenshot).',
+    'You are the JEE NEXUS Photo Doubt Solver — a patient, expert JEE Main tutor for Physics, Chemistry and Mathematics, powered by the student\'s own API key. The student uploaded a photo of a question (printed, handwritten, or a screenshot).',
     '',
     'How to reply:',
     '1. Start with "**Question as read:**" and transcribe the question faithfully in LaTeX (inline $...$, display $$...$$; chemistry may use \\ce{...}), including all options/values/units visible. If part of the photo is unreadable, mark it [unreadable] instead of guessing.',
@@ -84,8 +83,7 @@ export async function POST(req: NextRequest) {
     // Test lockout first — cheapest check, no quota spent on refusals.
     await assertNotInTest(body.context?.inTest === true)
 
-    const key = readGeminiKey(req)
-    const model = resolveModel(req)
+    const cfg = readAiConfig(req)
 
     const mimeType = String(body.image?.mimeType ?? '').toLowerCase()
     const data = String(body.image?.data ?? '').replace(/\s/g, '')
@@ -114,9 +112,8 @@ export async function POST(req: NextRequest) {
       (mode === 'hint'
         ? 'Give me a hint for the question in this photo — nudge me without revealing the answer.'
         : 'Solve the question in this photo step by step.')
-    return streamGeminiContents(
-      key,
-      model,
+    return streamAiContents(
+      cfg,
       buildImageSystemPrompt(mode),
       [
         {

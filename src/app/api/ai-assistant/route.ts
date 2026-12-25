@@ -3,20 +3,18 @@ import { getSessionUser, jsonError, rateLimit, clientIp } from '@/lib/auth'
 import {
   assertNotInTest,
   buildSystemPrompt,
-  readGeminiKey,
-  resolveModel,
+  readAiConfig,
   sanitizeContext,
-  streamGeminiChat,
+  streamAiChat,
   type AiAction,
   type ChatTurn,
 } from './_shared'
 
 /**
- * POST /api/ai-assistant — context-aware Gemini assistant (streaming).
+ * POST /api/ai-assistant — context-aware AI assistant (multi-provider BYOK) (streaming).
  *
- * Headers: x-gemini-key (student's own key, per-request, never stored or
- * logged), x-gemini-model (optional; default gemini-2.0-flash or
- * GEMINI_MODEL env).
+ * Headers: x-ai-provider/x-ai-key/x-ai-model[/x-ai-base-url] (student's
+ * own key, per-request, never stored/logged; legacy x-gemini-* accepted).
  * Body: { messages: [{role, content}], context: AiContextState,
  *         action?: 'chat'|'hint'|'explain'|'why-wrong'|'similar'|'formula' }
  * Response: text/plain token stream.
@@ -38,8 +36,7 @@ export async function POST(req: NextRequest) {
     // Test lockout first — cheapest check, and no quota spent on refusals.
     await assertNotInTest(context.inTest)
 
-    const key = readGeminiKey(req)
-    const model = resolveModel(req)
+    const cfg = readAiConfig(req)
 
     const turns = Array.isArray(body.messages) ? body.messages : []
     const history = turns
@@ -67,7 +64,7 @@ export async function POST(req: NextRequest) {
     }
 
     const systemPrompt = buildSystemPrompt(context, action)
-    return streamGeminiChat(key, model, systemPrompt, history)
+    return streamAiChat(cfg, systemPrompt, history)
   } catch (err) {
     return jsonError(err)
   }

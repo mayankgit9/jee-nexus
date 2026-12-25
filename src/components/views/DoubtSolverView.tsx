@@ -16,11 +16,8 @@ import { PageHeader } from '@/components/nexus/PageHeader'
 import { navigate } from '@/lib/client'
 import { useAiContext } from '@/lib/aiContext'
 import {
-  ensureGeminiKeyMigrated,
-  getGeminiKeyInfo,
-  loadGeminiKey,
-  subscribeGeminiKey,
-} from '@/lib/geminiKey'
+  aiKeyHeaders, ensureAiKeysMigrated, getActiveAiKeyInfo, loadActiveAiKey, subscribeAiKeys,
+} from '@/lib/aiKeys'
 import { cn } from '@/lib/utils'
 import { useLanguage } from '@/lib/i18n'
 
@@ -76,10 +73,10 @@ export function DoubtSolverView() {
   const abortRef = useRef<AbortController | null>(null)
 
   useEffect(() => {
-    const refresh = () => setHasKey(getGeminiKeyInfo().hasKey)
+    const refresh = () => setHasKey(!!getActiveAiKeyInfo())
     refresh()
-    void ensureGeminiKeyMigrated().then(refresh)
-    return subscribeGeminiKey(refresh)
+    void ensureAiKeysMigrated().then(refresh)
+    return subscribeAiKeys(refresh)
   }, [])
 
   useEffect(() => () => abortRef.current?.abort(), [])
@@ -107,10 +104,10 @@ export function DoubtSolverView() {
       return
     }
     setError(null)
-    const loaded = await loadGeminiKey()
+    const loaded = await loadActiveAiKey()
     if (!loaded) {
       setHasKey(false)
-      setError('No Gemini API key found on this device. Add one in Settings first.')
+      setError('No AI API key found on this device. Add one in Settings first.')
       return
     }
     setBusy(true)
@@ -123,8 +120,7 @@ export function DoubtSolverView() {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'x-gemini-key': loaded.key,
-          'x-gemini-model': loaded.model,
+          ...aiKeyHeaders(loaded),
         },
         signal: controller.signal,
         body: JSON.stringify({
@@ -152,7 +148,7 @@ export function DoubtSolverView() {
           }
         }
       }
-      if (!full.trim()) throw new Error('Gemini returned an empty reply — try a clearer photo.')
+      if (!full.trim()) throw new Error('AI returned an empty reply — try a clearer photo.')
       setAnswer(full)
       setStreaming('')
     } catch (e) {

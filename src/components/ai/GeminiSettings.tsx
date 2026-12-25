@@ -1,295 +1,288 @@
 'use client'
 
-// JEE NEXUS — Settings: Gemini API key for the AI assistant.
-// Local-only storage (AES-GCM encrypted in this browser — see
-// src/lib/geminiKey.ts). Rendered inside Profile/Settings for both
-// signed-in and guest students, since the key is per-device, not
-// per-account.
+// Settings: multiple BYO API keys (Gemini/OpenAI/Groq/OpenRouter/custom),
+// encrypted in this browser. Active key powers assistant + photo doubt.
 
 import { useEffect, useRef, useState } from 'react'
 import {
-  CheckCircle2, Eye, EyeOff, KeyRound, Loader2, PlugZap, Sparkles, Trash2, XCircle,
+  CheckCircle2, Eye, EyeOff, KeyRound, Loader2, Pencil, PlugZap, Plus, RefreshCw, Sparkles, Trash2, XCircle,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { toast } from '@/hooks/use-toast'
+import { useLanguage } from '@/lib/i18n'
 import { cn } from '@/lib/utils'
 import {
-  DEFAULT_GEMINI_MODEL,
-  ensureGeminiKeyMigrated,
-  getGeminiKeyInfo,
-  loadGeminiKey,
-  removeGeminiKey,
-  saveGeminiKey,
-  subscribeGeminiKey,
-  testGeminiKey,
-  type GeminiKeyInfo,
-} from '@/lib/geminiKey'
+  AI_PROVIDERS, ensureAiKeysMigrated, fetchAiModels, listAiKeys, loadAiKey,
+  normalizeModel, providerMeta, removeAiKey, saveAiKey, setActiveAiKey,
+  subscribeAiKeys, testAiKey, type AiKeyInfo, type AiProvider,
+} from '@/lib/aiKeys'
 
 type TestState = { status: 'idle' | 'testing' | 'ok' | 'error'; message?: string }
+const CUSTOM = '__custom__'
+const inputCls = 'h-12 rounded-2xl border-border/80 bg-background/65 px-4 text-[13px] backdrop-blur placeholder:text-muted-foreground/70'
+const labelCls = 'text-[11px] font-semibold uppercase tracking-[0.13em] text-muted-foreground'
 
 export function GeminiSettings() {
-  const [info, setInfo] = useState<GeminiKeyInfo | null>(null)
-  const [editing, setEditing] = useState(false)
+  const { t } = useLanguage()
+  const [keys, setKeys] = useState<AiKeyInfo[] | null>(null)
+  const [editingId, setEditingId] = useState<string | null>(null) // 'new' | id | null
+  const [provider, setProvider] = useState<AiProvider>('gemini')
+  const [label, setLabel] = useState('')
   const [draftKey, setDraftKey] = useState('')
-  const [draftModel, setDraftModel] = useState(DEFAULT_GEMINI_MODEL)
+  const [baseUrl, setBaseUrl] = useState('')
+  const [modelSel, setModelSel] = useState(providerMeta('gemini').defaultModel)
+  const [customModel, setCustomModel] = useState('')
+  const [fetched, setFetched] = useState<string[]>([])
+  const [fetching, setFetching] = useState(false)
   const [showDraft, setShowDraft] = useState(false)
-  const [revealed, setRevealed] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
   const [test, setTest] = useState<TestState>({ status: 'idle' })
   const rootRef = useRef<HTMLDivElement | null>(null)
 
+  const refresh = () => setKeys(listAiKeys())
   useEffect(() => {
-    let alive = true
-    const refresh = () => {
-      if (alive) setInfo(getGeminiKeyInfo())
-    }
     refresh()
-    void ensureGeminiKeyMigrated().then(refresh)
-    const unsub = subscribeGeminiKey(refresh)
-    // Arriving via the assistant's "Open Settings" CTA (#/settings):
-    // bring the card into view instead of leaving it below the fold.
+    void ensureAiKeysMigrated().then(refresh)
+    const unsub = subscribeAiKeys(refresh)
     if (window.location.hash.startsWith('#/settings')) {
-      const t = setTimeout(
-        () => rootRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' }),
-        350
-      )
-      return () => {
-        alive = false
-        unsub()
-        clearTimeout(t)
-      }
+      const timer = setTimeout(() => rootRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 350)
+      return () => { unsub(); clearTimeout(timer) }
     }
-    return () => {
-      alive = false
-      unsub()
-    }
+    return unsub
   }, [])
 
-  const startEdit = () => {
-    setDraftKey('')
-    setDraftModel(info?.model ?? DEFAULT_GEMINI_MODEL)
-    setShowDraft(false)
-    setTest({ status: 'idle' })
-    setEditing(true)
+  const meta = providerMeta(provider)
+  const modelOptions = [...new Set([...fetched, ...meta.models])]
+  const chosenModel = modelSel === CUSTOM ? customModel.trim() : modelSel
+
+  const startAdd = () => {
+    setEditingId('new'); setProvider('gemini'); setLabel(''); setDraftKey(''); setBaseUrl('')
+    setModelSel(providerMeta('gemini').defaultModel); setCustomModel(''); setFetched([]); setTest({ status: 'idle' })
+  }
+  const startEdit = (info: AiKeyInfo) => {
+    setEditingId(info.id); setProvider(info.provider); setLabel(info.label); setDraftKey('')
+    setBaseUrl(info.baseUrl); setFetched([]); setTest({ status: 'idle' })
+    if (providerMeta(info.provider).models.includes(info.model)) { setModelSel(info.model); setCustomModel('') }
+    else { setModelSel(CUSTOM); setCustomModel(info.model) }
+  }
+  const changeProvider = (p: AiProvider) => {
+    setProvider(p); setFetched([])
+    setModelSel(providerMeta(p).defaultModel || CUSTOM); setCustomModel('')
+  }
+
+  const draftConfig = async () => {
+    let key = draftKey.trim()
+    if (!key && editingId && editingId !== 'new') {
+      const loaded = await loadAiKey(editingId)
+      key = loaded?.key ?? ''
+    }
+    return { provider, key, model: normalizeModel(provider, chosenModel), baseUrl: baseUrl.trim() }
+  }
+
+  const runFetchModels = async () => {
+    if (fetching) return
+    const cfg = await draftConfig()
+    if (!cfg.key) { setTest({ status: 'error', message: t('ai.needKeyForModels') }); return }
+    setFetching(true)
+    try {
+      const models = await fetchAiModels(cfg)
+      setFetched(models)
+      if (models.length && !models.includes(chosenModel)) setModelSel(models[0])
+      setTest({ status: 'ok', message: t('ai.modelsFetched', { n: models.length }) })
+    } catch (e) {
+      setTest({ status: 'error', message: (e as Error).message })
+    } finally { setFetching(false) }
   }
 
   const save = async (thenTest: boolean) => {
-    const key = draftKey.trim()
-    if (!key || busy) return
+    if (busy) return
     setBusy(true)
     try {
-      const next = await saveGeminiKey(key, draftModel)
-      setInfo(next)
-      setEditing(false)
-      setDraftKey('')
-      setRevealed(null)
-      toast({ title: 'Gemini API key saved', description: `Stored encrypted in this browser (••••${next.last4}).` })
-      if (thenTest) await runTest(key, draftModel.trim() || DEFAULT_GEMINI_MODEL)
+      const saved = await saveAiKey({
+        id: editingId && editingId !== 'new' ? editingId : undefined,
+        provider, label, key: draftKey, model: chosenModel, baseUrl,
+        makeActive: editingId === 'new',
+      })
+      refresh(); setEditingId(null); setDraftKey('')
+      toast({ title: t('ai.saved'), description: t('ai.savedDesc', { last4: saved.last4 }) })
+      if (thenTest) {
+        const loaded = await loadAiKey(saved.id)
+        if (loaded) await runTest(loaded, saved.id)
+      }
     } catch (e) {
       toast({ title: 'Could not save key', description: (e as Error).message, variant: 'destructive' })
-    } finally {
-      setBusy(false)
-    }
+    } finally { setBusy(false) }
   }
 
-  const runTest = async (key: string, model: string) => {
+  const runTest = async (cfg: { provider: AiProvider; key: string; model: string; baseUrl?: string }, savedId?: string) => {
     setTest({ status: 'testing' })
     try {
-      const r = await testGeminiKey(key, model)
-      setTest(
-        r.ok
-          ? { status: 'ok', message: `Connected — ${r.model} responded.` }
-          : { status: 'error', message: r.error ?? 'Key test failed.' }
-      )
+      const r = await testAiKey(cfg)
+      if (r.ok) {
+        // Persist fallback model so the dead model never bites again.
+        if (savedId && r.model !== cfg.model) {
+          await saveAiKey({ id: savedId, provider: cfg.provider, model: r.model, baseUrl: cfg.baseUrl })
+          refresh()
+        }
+        setTest({
+          status: 'ok',
+          message: r.fallbackFrom
+            ? `${t('ai.fallback', { from: r.fallbackFrom, model: r.model })} ${t('ai.connected', { model: r.model })}`
+            : t('ai.connected', { model: r.model }),
+        })
+      } else setTest({ status: 'error', message: r.error ?? 'Key test failed.' })
     } catch {
       setTest({ status: 'error', message: 'Could not reach the server to test the key.' })
     }
   }
-
-  const testSaved = async () => {
-    if (busy) return
-    setBusy(true)
-    try {
-      const loaded = await loadGeminiKey()
-      if (!loaded) {
-        setTest({
-          status: 'error',
-          message: 'Saved key could not be decrypted on this device (browser storage was cleared?). Paste it again.',
-        })
-        return
-      }
-      await runTest(loaded.key, loaded.model)
-    } finally {
-      setBusy(false)
-    }
-  }
-
-  const toggleReveal = async () => {
-    if (revealed) {
-      setRevealed(null)
-      return
-    }
-    const loaded = await loadGeminiKey()
-    if (loaded) setRevealed(loaded.key)
-    else toast({ title: 'Could not decrypt the saved key', description: 'Paste it again to replace it.', variant: 'destructive' })
-  }
-
-  const remove = () => {
-    removeGeminiKey()
-    setInfo(getGeminiKeyInfo())
-    setRevealed(null)
-    setEditing(false)
-    setTest({ status: 'idle' })
-    toast({ title: 'Gemini API key removed', description: 'Deleted from this browser.' })
+  const testSaved = async (info: AiKeyInfo) => {
+    const loaded = await loadAiKey(info.id)
+    if (!loaded) { setTest({ status: 'error', message: 'Saved key could not be decrypted on this device. Paste it again.' }); return }
+    await runTest(loaded, info.id)
   }
 
   return (
-    <div
-      ref={rootRef}
-      id="gemini-settings"
-      className="relative overflow-hidden rounded-[1.75rem] border border-border/70 bg-gradient-to-br from-primary/[0.08] via-card/85 to-subj-physics/[0.06] p-5 text-sm shadow-[var(--shadow-card)] backdrop-blur-xl before:absolute before:inset-x-8 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-primary/60 before:to-transparent before:content-[''] sm:p-6"
-    >
+    <div ref={rootRef} id="gemini-settings"
+      className="relative overflow-hidden rounded-[1.75rem] border border-border/70 bg-gradient-to-br from-primary/[0.08] via-card/85 to-subj-physics/[0.06] p-5 text-sm shadow-[var(--shadow-card)] backdrop-blur-xl sm:p-6">
       <div className="flex flex-wrap items-center gap-2.5">
-        <span aria-hidden className="flex size-10 items-center justify-center rounded-2xl bg-[image:var(--nx-grad)] text-white shadow-[0_10px_24px_-10px] shadow-primary/70"><Sparkles className="h-4.5 w-4.5" /></span>
-        <span className="font-display text-base font-semibold tracking-tight">Settings · Gemini AI Assistant</span>
-        {info?.hasKey && !editing && (
+        <span aria-hidden className="flex size-10 items-center justify-center rounded-2xl bg-[image:var(--nx-grad)] text-white"><Sparkles className="h-4.5 w-4.5" /></span>
+        <span className="font-display text-base font-semibold tracking-tight">{t('ai.title')}</span>
+        {keys && keys.length > 0 && (
           <span className="ml-auto inline-flex items-center gap-1.5 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-3 py-1 text-[11px] font-semibold text-emerald-700 dark:text-emerald-200">
-            <CheckCircle2 className="h-3 w-3" /> Key saved
+            <CheckCircle2 className="h-3 w-3" /> {keys.length} key{keys.length > 1 ? 's' : ''}
           </span>
         )}
       </div>
-      <p className="mt-3 text-xs leading-[1.75] text-muted-foreground">
-        Powers the floating AI assistant (available everywhere except during a test). Get a free
-        key from{' '}
-        <a
-          href="https://aistudio.google.com/apikey"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="font-medium text-primary underline decoration-primary/40 underline-offset-2 transition hover:decoration-primary"
-        >
-          Google AI Studio
-        </a>
-        . Your key is stored <strong className="text-foreground">only in this browser</strong>{' '}
-        (encrypted at rest), sent per-request over HTTPS through the JEE NEXUS server to Google,
-        and never stored or logged on our server. It does not sync across devices.
-      </p>
+      <p className="mt-3 text-xs leading-[1.75] text-muted-foreground">{t('ai.sub')} {t('ai.visionNote')}</p>
 
-      {info === null ? (
-        <p className="mt-3 flex items-center gap-2 text-xs text-muted-foreground">
-          <Loader2 className="h-3.5 w-3.5 animate-spin" /> Loading…
-        </p>
-      ) : editing || !info.hasKey ? (
-        <div className="mt-5 space-y-4">
-          <div className="space-y-1.5">
-            <Label htmlFor="gemini-api-key" className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.13em] text-muted-foreground">
-              <KeyRound className="h-3.5 w-3.5 text-primary" /> Gemini API key
-            </Label>
-            <div className="relative">
-              <Input
-                id="gemini-api-key"
-                type={showDraft ? 'text' : 'password'}
-                value={draftKey}
-                onChange={(e) => setDraftKey(e.target.value)}
-                placeholder="Paste your Gemini API key (AIza…)"
-                autoComplete="off"
-                autoCapitalize="off"
-                spellCheck={false}
-                className="h-12 rounded-2xl border-border/80 bg-background/65 pl-4 pr-12 font-mono text-[13px] backdrop-blur placeholder:text-muted-foreground/70"
-              />
-              <button
-                type="button"
-                onClick={() => setShowDraft((s) => !s)}
-                className="absolute right-1.5 top-1/2 flex size-9 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground transition hover:bg-primary/10 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
-                aria-label={showDraft ? 'Hide API key' : 'Show API key'}
-              >
-                {showDraft ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-              </button>
-            </div>
-          </div>
-          <div className="space-y-1.5">
-            <Label htmlFor="gemini-model" className="text-[11px] font-semibold uppercase tracking-[0.13em] text-muted-foreground">Model (optional)</Label>
-            <Input
-              id="gemini-model"
-              value={draftModel}
-              onChange={(e) => setDraftModel(e.target.value)}
-              placeholder={DEFAULT_GEMINI_MODEL}
-              autoComplete="off"
-              autoCapitalize="off"
-              spellCheck={false}
-              className="h-12 rounded-2xl border-border/80 bg-background/65 px-4 font-mono text-[13px] backdrop-blur placeholder:text-muted-foreground/70"
-            />
-          </div>
-          <div className="flex flex-wrap gap-2.5 [&>button]:h-11 [&>button]:rounded-full [&>button]:px-5">
-            <Button size="sm" disabled={busy || !draftKey.trim()} onClick={() => void save(false)} className="bg-[image:var(--nx-grad)] text-white shadow-[0_12px_30px_-12px] shadow-primary/60 hover:brightness-110">
-              {busy ? <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" /> : null}
-              Save key
-            </Button>
-            <Button size="sm" variant="outline" disabled={busy || !draftKey.trim()} onClick={() => void save(true)} className="border-primary/40 bg-background/60 text-primary backdrop-blur hover:bg-primary/[0.09] hover:text-primary">
-              <PlugZap className="mr-1.5 h-3.5 w-3.5" /> Save &amp; test connection
-            </Button>
-            {info.hasKey && (
-              <Button size="sm" variant="ghost" disabled={busy} onClick={() => setEditing(false)}>
-                Cancel
-              </Button>
-            )}
-          </div>
-        </div>
+      {keys === null ? (
+        <p className="mt-3 flex items-center gap-2 text-xs text-muted-foreground"><Loader2 className="h-3.5 w-3.5 animate-spin" /> Loading…</p>
       ) : (
-        <div className="mt-5 space-y-4">
-          <div className="flex min-w-0 items-center gap-2.5 rounded-2xl border border-border/70 bg-background/60 py-2 pl-4 pr-2 backdrop-blur">
-            <KeyRound className="h-3.5 w-3.5 shrink-0 text-primary" />
-            <span className="min-w-0 flex-1 truncate font-mono text-[13px] tracking-wide" title={revealed ?? undefined}>
-              {revealed ?? `••••••••••••${info.last4 ?? ''}`}
-            </span>
-            <button
-              type="button"
-              onClick={() => void toggleReveal()}
-              className="flex size-9 shrink-0 items-center justify-center rounded-full text-muted-foreground transition hover:bg-primary/10 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
-              aria-label={revealed ? 'Hide API key' : 'Show API key'}
-            >
-              {revealed ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-            </button>
-          </div>
-          <p className="inline-flex flex-wrap items-center gap-1.5 rounded-full border border-border/70 bg-background/50 px-3 py-1.5 text-xs text-muted-foreground backdrop-blur">
-            Model: <span className="font-mono text-foreground">{info.model}</span>
-            {!info.encrypted && (
-              <span className="text-amber-700 dark:text-amber-400">
-                {' '}· stored unencrypted on this device (secure storage unavailable here)
-              </span>
-            )}
-          </p>
-          <div className="flex flex-wrap gap-2.5 [&>button]:h-11 [&>button]:rounded-full [&>button]:px-5">
-            <Button size="sm" variant="outline" disabled={busy || test.status === 'testing'} onClick={() => void testSaved()}>
-              {test.status === 'testing'
-                ? <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" />
-                : <PlugZap className="mr-1.5 h-3.5 w-3.5" />}
-              Test connection
+        <div className="mt-5 space-y-3">
+          {keys.length === 0 && !editingId && <p className="text-xs text-muted-foreground">{t('ai.noKeys')}</p>}
+          {keys.map((info) => (
+            <div key={info.id} className={cn('rounded-2xl border p-3.5 backdrop-blur', info.active ? 'border-primary/50 bg-primary/[0.07]' : 'border-border/70 bg-background/55')}>
+              <div className="flex flex-wrap items-center gap-2">
+                <KeyRound className="h-4 w-4 shrink-0 text-primary" />
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate font-semibold">{info.label}</span>
+                  <span className="block truncate font-mono text-[11px] text-muted-foreground">
+                    {providerMeta(info.provider).label} · ••••{info.last4} · {info.model}
+                    {!info.encrypted && ' · unencrypted on this device'}
+                  </span>
+                </span>
+                {info.active
+                  ? <span className="rounded-full bg-primary px-2.5 py-1 text-[11px] font-bold text-white">{t('ai.active')}</span>
+                  : <Button size="sm" variant="outline" className="h-9 rounded-full" onClick={() => { setActiveAiKey(info.id); refresh() }}>{t('ai.useThis')}</Button>}
+              </div>
+              <div className="mt-2.5 flex flex-wrap gap-2 [&>button]:h-9 [&>button]:rounded-full">
+                <Button size="sm" variant="outline" disabled={test.status === 'testing'} onClick={() => void testSaved(info)}>
+                  <PlugZap className="mr-1.5 h-3.5 w-3.5" /> {t('ai.test')}
+                </Button>
+                <Button size="sm" variant="outline" onClick={() => startEdit(info)}>
+                  <Pencil className="mr-1.5 h-3.5 w-3.5" /> {t('ai.edit')}
+                </Button>
+                <Button size="sm" variant="ghost" className="text-rose-600 hover:bg-rose-500/10 dark:text-rose-300"
+                  onClick={() => { removeAiKey(info.id); refresh(); toast({ title: t('ai.removed') }) }}>
+                  <Trash2 className="mr-1.5 h-3.5 w-3.5" /> {t('ai.remove')}
+                </Button>
+              </div>
+            </div>
+          ))}
+
+          {!editingId && (
+            <Button size="sm" onClick={startAdd} className="h-11 rounded-full bg-[image:var(--nx-grad)] px-5 text-white hover:brightness-110">
+              <Plus className="mr-1.5 h-4 w-4" /> {t('ai.addKey')}
             </Button>
-            <Button size="sm" variant="outline" disabled={busy} onClick={startEdit}>
-              Replace key
-            </Button>
-            <Button
-              size="sm"
-              variant="ghost"
-              disabled={busy}
-              onClick={remove}
-              className="text-rose-600 hover:bg-rose-500/10 hover:text-rose-700 dark:text-rose-300 dark:hover:text-rose-200"
-            >
-              <Trash2 className="mr-1.5 h-3.5 w-3.5" /> Remove
-            </Button>
-          </div>
+          )}
+
+          {editingId && (
+            <div className="space-y-4 rounded-2xl border border-border/70 bg-background/55 p-4 backdrop-blur">
+              <div className="grid gap-3 sm:grid-cols-2">
+                <div className="space-y-1.5">
+                  <Label className={labelCls}>{t('ai.provider')}</Label>
+                  <select value={provider} onChange={(e) => changeProvider(e.target.value as AiProvider)}
+                    className={cn(inputCls, 'w-full')} aria-label={t('ai.provider')}>
+                    {AI_PROVIDERS.map((p) => <option key={p.id} value={p.id}>{p.label}</option>)}
+                  </select>
+                  {meta.keyUrl && (
+                    <a href={meta.keyUrl} target="_blank" rel="noopener noreferrer" className="text-[11px] font-medium text-primary underline underline-offset-2">
+                      {t('ai.getKey')} — {meta.label}
+                    </a>
+                  )}
+                </div>
+                <div className="space-y-1.5">
+                  <Label className={labelCls}>{t('ai.label')}</Label>
+                  <Input value={label} onChange={(e) => setLabel(e.target.value)} placeholder={t('ai.labelPlaceholder')} className={inputCls} />
+                </div>
+              </div>
+              <div className="space-y-1.5">
+                <Label className={labelCls}>{t('ai.apiKey')}</Label>
+                <div className="relative">
+                  <Input type={showDraft ? 'text' : 'password'} value={draftKey} onChange={(e) => setDraftKey(e.target.value)}
+                    placeholder={editingId !== 'new' ? '•••••••• (leave blank to keep saved key)' : meta.keyPlaceholder}
+                    autoComplete="off" autoCapitalize="off" spellCheck={false} className={cn(inputCls, 'pr-12 font-mono')} />
+                  <button type="button" onClick={() => setShowDraft((s) => !s)} aria-label={showDraft ? 'Hide API key' : 'Show API key'}
+                    className="absolute right-1.5 top-1/2 flex size-9 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground hover:bg-primary/10 hover:text-primary">
+                    {showDraft ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                  </button>
+                </div>
+              </div>
+              {provider === 'custom' && (
+                <div className="space-y-1.5">
+                  <Label className={labelCls}>{t('ai.baseUrl')}</Label>
+                  <Input value={baseUrl} onChange={(e) => setBaseUrl(e.target.value)} placeholder={t('ai.baseUrlPlaceholder')}
+                    autoComplete="off" autoCapitalize="off" spellCheck={false} className={cn(inputCls, 'font-mono')} />
+                </div>
+              )}
+              <div className="space-y-1.5">
+                <Label className={labelCls}>{t('ai.model')}</Label>
+                <div className="flex gap-2">
+                  <select value={modelSel} onChange={(e) => setModelSel(e.target.value)}
+                    className={cn(inputCls, 'min-w-0 flex-1 font-mono')} aria-label={t('ai.model')}>
+                    {modelOptions.map((m) => <option key={m} value={m}>{m}</option>)}
+                    <option value={CUSTOM}>{t('ai.customModel')}…</option>
+                  </select>
+                  <Button type="button" size="sm" variant="outline" disabled={fetching} onClick={() => void runFetchModels()}
+                    className="h-12 shrink-0 rounded-2xl px-3.5">
+                    {fetching ? <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" /> : <RefreshCw className="mr-1.5 h-3.5 w-3.5" />}
+                    {fetching ? t('ai.fetching') : t('ai.fetchModels')}
+                  </Button>
+                </div>
+                {modelSel === CUSTOM && (
+                  <Input value={customModel} onChange={(e) => setCustomModel(e.target.value)} placeholder="model-name"
+                    autoComplete="off" autoCapitalize="off" spellCheck={false} className={cn(inputCls, 'font-mono')} />
+                )}
+              </div>
+              <div className="flex flex-wrap gap-2.5 [&>button]:h-11 [&>button]:rounded-full [&>button]:px-5">
+                <Button size="sm" disabled={busy || (editingId === 'new' && !draftKey.trim()) || !chosenModel} onClick={() => void save(false)}
+                  className="bg-[image:var(--nx-grad)] text-white hover:brightness-110">
+                  {busy ? <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" /> : null}{t('ai.saveKey')}
+                </Button>
+                <Button size="sm" variant="outline" disabled={busy || (editingId === 'new' && !draftKey.trim()) || !chosenModel} onClick={() => void save(true)}>
+                  <PlugZap className="mr-1.5 h-3.5 w-3.5" /> {t('ai.saveTest')}
+                </Button>
+                <Button size="sm" variant="ghost" disabled={busy} onClick={() => setEditingId(null)}>{t('ai.cancel')}</Button>
+              </div>
+            </div>
+          )}
         </div>
       )}
 
+      {test.status === 'testing' && (
+        <p className="mt-4 flex items-center gap-2 text-xs text-muted-foreground" role="status">
+          <Loader2 className="h-3.5 w-3.5 animate-spin" /> {t('ai.testing')}
+        </p>
+      )}
       {test.status === 'ok' && (
-        <p className="mt-4 flex items-start gap-2 rounded-2xl border border-emerald-500/30 bg-emerald-500/[0.09] px-4 py-3 text-xs font-medium leading-relaxed text-emerald-700 dark:text-emerald-200" role="status">
+        <p className="mt-4 flex items-start gap-2 rounded-2xl border border-emerald-500/30 bg-emerald-500/[0.09] px-4 py-3 text-xs font-medium text-emerald-700 dark:text-emerald-200" role="status">
           <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0" /> {test.message}
         </p>
       )}
       {test.status === 'error' && (
-        <p className={cn('mt-4 flex items-start gap-2 rounded-2xl border border-rose-500/30 bg-rose-500/[0.09] px-4 py-3 text-xs font-medium leading-relaxed text-rose-700 dark:text-rose-200')} role="alert">
+        <p className="mt-4 flex items-start gap-2 rounded-2xl border border-rose-500/30 bg-rose-500/[0.09] px-4 py-3 text-xs font-medium text-rose-700 dark:text-rose-200" role="alert">
           <XCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" /> {test.message}
         </p>
       )}

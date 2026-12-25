@@ -25,11 +25,8 @@ import { Button } from '@/components/ui/button'
 import { navigate } from '@/lib/client'
 import { getAiContext, setAiInTest, useAiContext } from '@/lib/aiContext'
 import {
-  ensureGeminiKeyMigrated,
-  getGeminiKeyInfo,
-  loadGeminiKey,
-  subscribeGeminiKey,
-} from '@/lib/geminiKey'
+  aiKeyHeaders, ensureAiKeysMigrated, getActiveAiKeyInfo, loadActiveAiKey, subscribeAiKeys,
+} from '@/lib/aiKeys'
 import { cn } from '@/lib/utils'
 
 interface Turn {
@@ -86,10 +83,10 @@ export function GeminiAssistant() {
 
   // key presence (metadata only — the key itself is loaded per request)
   useEffect(() => {
-    const refresh = () => setHasKey(getGeminiKeyInfo().hasKey)
+    const refresh = () => setHasKey(!!getActiveAiKeyInfo())
     refresh()
-    void ensureGeminiKeyMigrated().then(refresh)
-    return subscribeGeminiKey(refresh)
+    void ensureAiKeysMigrated().then(refresh)
+    return subscribeAiKeys(refresh)
   }, [])
 
   // session-scoped history
@@ -145,10 +142,10 @@ export function GeminiAssistant() {
       const snapshot = getAiContext()
       if (snapshot.inTest) return
       setError(null)
-      const loaded = await loadGeminiKey()
+      const loaded = await loadActiveAiKey()
       if (!loaded) {
         setHasKey(false)
-        setError('No Gemini API key found on this device. Add one in Settings to chat.')
+        setError('No AI API key found on this device. Add one in Settings to chat.')
         return
       }
       const history: Turn[] = [...turns, { role: 'user', content }]
@@ -163,8 +160,7 @@ export function GeminiAssistant() {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
-            'x-gemini-key': loaded.key,
-            'x-gemini-model': loaded.model,
+            ...aiKeyHeaders(loaded),
           },
           signal: controller.signal,
           body: JSON.stringify({
@@ -200,7 +196,7 @@ export function GeminiAssistant() {
           full = String(data.reply ?? '')
         }
         if (full.trim()) persist([...history, { role: 'assistant', content: full }])
-        else setError('Gemini returned an empty reply — try again.')
+        else setError('AI returned an empty reply — try again.')
       } catch (e) {
         if ((e as Error)?.name !== 'AbortError') {
           setError((e as Error).message || 'Something went wrong — try again.')
@@ -250,7 +246,7 @@ export function GeminiAssistant() {
     <div className="fixed bottom-[6.5rem] right-3 z-50 flex flex-col items-end gap-3 sm:right-4 lg:bottom-6 lg:right-6">
       {open && (
         <section
-          aria-label="Gemini AI assistant"
+          aria-label="AI assistant"
           className="flex h-[min(640px,calc(100dvh-10rem))] w-[min(410px,calc(100vw-2rem))] flex-col overflow-hidden rounded-[1.9rem] border border-border/80 bg-card/90 shadow-[0_36px_90px_-28px] shadow-black/70 ring-1 ring-inset ring-white/10 backdrop-blur-2xl"
         >
           {/* header */}
@@ -259,7 +255,7 @@ export function GeminiAssistant() {
               <Sparkles className="h-4.5 w-4.5" />
             </span>
             <div className="min-w-0 flex-1">
-              <p className="font-display text-[15px] font-semibold leading-tight tracking-tight">Gemini Assistant</p>
+              <p className="font-display text-[15px] font-semibold leading-tight tracking-tight">AI Assistant</p>
               <p className="truncate text-[11px] text-muted-foreground" title={q ? `${q.subject} · ${q.chapter}` : ctx.pageLabel}>
                 {q
                   ? `Seeing this question · ${q.subject}${q.chapter ? ` · ${q.chapter}` : ''}${q.submitted ? ' · submitted' : ''}`
@@ -303,9 +299,9 @@ export function GeminiAssistant() {
               <span className="relative flex size-16 items-center justify-center rounded-[1.4rem] bg-gradient-to-br from-primary/25 to-subj-physics/15 text-primary ring-1 ring-inset ring-primary/35">
                 <KeyRound className="h-6 w-6" />
               </span>
-              <p className="relative font-display text-lg font-semibold tracking-tight">Add your Gemini API key</p>
+              <p className="relative font-display text-lg font-semibold tracking-tight">Add your AI API key</p>
               <p className="relative text-xs leading-[1.75] text-muted-foreground">
-                The assistant runs on your own free Gemini key and can see the question
+                The assistant runs on your own API key (Gemini, OpenAI, Groq, OpenRouter…) and can see the question
                 you&apos;re on. It stays stored only in this browser — and it switches
                 itself off while you&apos;re giving a test.
               </p>
@@ -370,7 +366,7 @@ export function GeminiAssistant() {
                       {streaming?.trim() ? (
                         <MathText text={streaming} className="[&>*:first-child]:mt-0 [&>*:last-child]:mb-0" />
                       ) : (
-                        <span className="flex items-center gap-1 py-1" aria-label="Gemini is thinking">
+                        <span className="flex items-center gap-1 py-1" aria-label="AI is thinking">
                           <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-primary [animation-delay:0ms] motion-reduce:animate-none" />
                           <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-subj-physics [animation-delay:150ms] motion-reduce:animate-none" />
                           <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-amber-400 [animation-delay:300ms] motion-reduce:animate-none" />
@@ -418,7 +414,7 @@ export function GeminiAssistant() {
                     rows={Math.min(4, draft.split('\n').length)}
                     placeholder={q ? 'Ask about this question…' : 'Ask a doubt…'}
                     className="max-h-28 min-h-[44px] flex-1 resize-none rounded-[1.3rem] border-0 bg-transparent px-3.5 py-3 text-sm leading-relaxed outline-none placeholder:text-muted-foreground/70 focus:ring-0"
-                    aria-label="Message the Gemini assistant"
+                    aria-label="Message the AI assistant"
                   />
                   {sending ? (
                     <Button
@@ -443,7 +439,7 @@ export function GeminiAssistant() {
                   )}
                 </div>
                 <p className="mt-2 text-center text-[10px] tracking-wide text-muted-foreground">
-                  Powered by your Gemini key · off during tests · verify AI answers
+                  Powered by your selected API key · off during tests · verify AI answers
                 </p>
               </div>
             </>
@@ -455,7 +451,7 @@ export function GeminiAssistant() {
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
-        aria-label={open ? 'Close Gemini AI assistant' : 'Open Gemini AI assistant'}
+        aria-label={open ? 'Close AI assistant' : 'Open AI assistant'}
         aria-expanded={open}
         className="group relative flex size-12 items-center justify-center rounded-full lg:size-14 bg-[image:var(--nx-grad)] text-white shadow-[0_18px_40px_-14px] shadow-primary/80 ring-1 ring-inset ring-white/25 transition-transform duration-200 motion-safe:hover:scale-105 motion-safe:active:scale-95 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/40"
       >

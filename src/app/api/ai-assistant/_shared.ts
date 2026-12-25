@@ -20,9 +20,7 @@ import { NextRequest } from 'next/server'
 import { HttpError } from '@/lib/auth'
 export { assertNotInTest } from '@/lib/inTest'
 
-export const DEFAULT_MODEL = 'gemini-2.0-flash'
-const MODEL_RE = /^gemini-[a-z0-9][a-z0-9.\-]*$/i
-const GEMINI_BASE = 'https://generativelanguage.googleapis.com/v1beta'
+export const DEFAULT_MODEL = 'gemini-3.8-flash'
 
 export type AiAction = 'chat' | 'hint' | 'explain' | 'why-wrong' | 'similar' | 'formula'
 
@@ -115,32 +113,6 @@ export function sanitizeContext(raw: unknown): SanitizedContext {
   }
 }
 
-export function readGeminiKey(req: NextRequest): string {
-  const key = (req.headers.get('x-gemini-key') ?? '').trim()
-  if (!key) {
-    throw new HttpError(
-      400,
-      'No Gemini API key configured. Add your key in Settings to use the AI assistant.'
-    )
-  }
-  if (key.length < 20 || key.length > 200 || /\s/.test(key)) {
-    throw new HttpError(400, 'That Gemini API key does not look valid — check it in Settings.')
-  }
-  return key
-}
-
-export function resolveModel(req: NextRequest): string {
-  const requested = (req.headers.get('x-gemini-model') ?? '').trim()
-  if (requested) {
-    if (!MODEL_RE.test(requested)) {
-      throw new HttpError(400, `Unsupported Gemini model "${requested.slice(0, 60)}".`)
-    }
-    return requested
-  }
-  const envModel = (process.env.GEMINI_MODEL ?? '').trim()
-  return envModel && MODEL_RE.test(envModel) ? envModel : DEFAULT_MODEL
-}
-
 const OPTION_LABELS = ['A', 'B', 'C', 'D', 'E', 'F']
 
 const ACTION_INSTRUCTIONS: Record<AiAction, string> = {
@@ -159,7 +131,7 @@ const ACTION_INSTRUCTIONS: Record<AiAction, string> = {
 
 export function buildSystemPrompt(ctx: SanitizedContext, action: AiAction): string {
   const lines: string[] = [
-    'You are the JEE NEXUS AI Assistant — a patient, expert JEE Main tutor for Physics, Chemistry and Mathematics, powered by the student\'s own Gemini key.',
+    'You are the JEE NEXUS AI Assistant — a patient, expert JEE Main tutor for Physics, Chemistry and Mathematics, powered by the student\'s own API key.',
     '',
     'Style rules:',
     '- Clear step-by-step reasoning; use "**Step N — title**" for multi-step solutions.',
@@ -220,188 +192,288 @@ export function buildSystemPrompt(ctx: SanitizedContext, action: AiAction): stri
   return lines.join('\n')
 }
 
-interface GeminiChunk {
-  candidates?: { content?: { parts?: { text?: string }[] } }[]
-  error?: { message?: string; status?: string }
+// ---------------------------------------------------------- multi-provider BYOK
+// Providers: Gemini (native API) + OpenAI / Groq / OpenRouter / custom
+// OpenAI-compatible. Key arrives per-request, never stored/logged.
+// Known providers use fixed base URLs; only `custom` may set a base URL,
+// and only a public https host (SSRF guard below).
+
+export type AiProvider = 'gemini' | 'openai' | 'groq' | 'openrouter' | 'custom'
+export interface AiConfig { provider: AiProvider; key: string; model: string; baseUrl: string }
+
+const PROVIDERS: Record<AiProvider, { baseUrl: string; model: string }> = {
+  gemini: { baseUrl: 'https://generativelanguage.googleapis.com/v1beta', model: DEFAULT_MODEL },
+  openai: { baseUrl: 'https://api.openai.com/v1', model: 'gpt-4o-mini' },
+  groq: { baseUrl: 'https://api.groq.com/openai/v1', model: 'llama-3.3-70b-versatile' },
+  openrouter: { baseUrl: 'https://openrouter.ai/api/v1', model: 'google/gemini-3.8-flash' },
+  custom: { baseUrl: '', model: '' },
+}
+// Dead/rerouted Gemini models -> current default (gemini-2.0-flash shut
+// down 2026-06-01; 2.5 flash/pro rerouted 2026-12-01).
+const DEAD_GEMINI = new Set(['gemini-2.0-flash', 'gemini-2.0-flash-001', 'gemini-2.0-flash-lite', 'gemini-2.5-flash', 'gemini-2.5-pro', 'gemini-1.5-flash', 'gemini-1.5-pro'])
+const GEMINI_FALLBACKS = ['gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite']
+const MODEL_RE = /^[A-Za-z0-9][A-Za-z0-9._\-/:+]{0,119}$/
+
+export function normalizeAiModel(provider: AiProvider, model: string): string {
+  const m = model.trim()
+  if (provider === 'gemini' && (!m || DEAD_GEMINI.has(m.toLowerCase()))) return DEFAULT_MODEL
+  return m || PROVIDERS[provider].model
 }
 
-/** Map an upstream Google failure to a clean, key-free error response. */
-export async function geminiErrorResponse(upstream: Response, key: string): Promise<Response> {
-  const detail = (await upstream.text().catch(() => ''))
-    .split(key).join('[key]')
-    .replace(/\s+/g, ' ')
-    .slice(0, 220)
+/** SSRF guard for custom base URLs: public https hostname only, port 443,
+ *  no credentials, no IP literals, no localhost/internal/metadata hosts. */
+export function validateCustomBaseUrl(raw: string): string {
+  let u: URL
+  try { u = new URL(raw.trim()) } catch { throw new HttpError(400, 'Custom base URL is not a valid URL.') }
+  const host = u.hostname.toLowerCase()
+  const bad =
+    u.protocol !== 'https:' || !!u.username || !!u.password ||
+    (u.port !== '' && u.port !== '443') ||
+    host === 'localhost' || host.endsWith('.local') || host.endsWith('.internal') ||
+    host.endsWith('.lan') || host.endsWith('.home') || !host.includes('.') ||
+    /^\d+\.\d+\.\d+\.\d+$/.test(host) || host.includes(':') ||
+    host === 'metadata.google.internal' || host.startsWith('169.254.')
+  if (bad) throw new HttpError(400, 'Custom base URL must be a public https:// endpoint (e.g. https://api.example.com/v1).')
+  let path = u.pathname.replace(/\/+$/, '')
+  path = path.replace(/\/(chat\/completions|models)$/, '')
+  if (!path) path = '/v1'
+  return `https://${host}${path}`
+}
+
+export function readAiConfig(req: NextRequest): AiConfig {
+  const rawProvider = (req.headers.get('x-ai-provider') ?? '').trim().toLowerCase()
+  const legacyKey = (req.headers.get('x-gemini-key') ?? '').trim()
+  const provider = (rawProvider || (legacyKey ? 'gemini' : '')) as AiProvider
+  if (!(provider in PROVIDERS)) {
+    throw new HttpError(400, 'No AI provider/key configured. Add an API key in Settings.')
+  }
+  const key = ((req.headers.get('x-ai-key') ?? '') || legacyKey).trim()
+  if (!key) throw new HttpError(400, 'No API key configured. Add one in Settings to use the AI assistant.')
+  if (key.length < 10 || key.length > 500 || /\s/.test(key)) {
+    throw new HttpError(400, 'That API key does not look valid — check it in Settings.')
+  }
+  const requestedModel = ((req.headers.get('x-ai-model') ?? '') || (req.headers.get('x-gemini-model') ?? '')).trim()
+  if (requestedModel && !MODEL_RE.test(requestedModel)) {
+    throw new HttpError(400, `Unsupported model "${requestedModel.slice(0, 60)}".`)
+  }
+  const model = normalizeAiModel(provider, requestedModel)
+  if (!model) throw new HttpError(400, 'Choose a model in Settings for this provider.')
+  let baseUrl = PROVIDERS[provider].baseUrl
+  if (provider === 'custom') {
+    const rawBase = (req.headers.get('x-ai-base-url') ?? '').trim()
+    if (!rawBase) throw new HttpError(400, 'Custom provider needs a base URL in Settings.')
+    baseUrl = validateCustomBaseUrl(rawBase)
+  }
+  return { provider, key, model, baseUrl }
+}
+
+// Back-compat wrappers (old routes/clients).
+export function readGeminiKey(req: NextRequest): string { return readAiConfig(req).key }
+export function resolveModel(req: NextRequest): string { return readAiConfig(req).model }
+
+export interface ChatTurn { role: 'user' | 'assistant'; content: string }
+export type GeminiPart = { text: string } | { inlineData: { mimeType: string; data: string } }
+
+function scrub(text: string, key: string): string {
+  return text.split(key).join('[key]').replace(/\s+/g, ' ').slice(0, 220)
+}
+
+export async function aiErrorResponse(upstream: Response, cfg: AiConfig): Promise<Response> {
+  const detail = scrub(await upstream.text().catch(() => ''), cfg.key)
+  const name = cfg.provider === 'gemini' ? 'Gemini' : cfg.provider
   if (upstream.status === 400 || upstream.status === 401 || upstream.status === 403) {
-    return Response.json(
-      {
-        error:
-          'Google rejected your Gemini API key (invalid, revoked, or the Generative Language API is not enabled for it). Check the key in Settings.',
-        detail,
-      },
-      { status: 401 }
-    )
+    return Response.json({ error: `${name} rejected your API key (invalid, revoked, or no access to this model). Check the key/model in Settings.`, detail }, { status: 401 })
   }
   if (upstream.status === 404) {
-    return Response.json(
-      { error: 'That Gemini model was not found for your key. Try the default model in Settings.', detail },
-      { status: 400 }
-    )
+    return Response.json({ error: `Model "${cfg.model}" was not found for your ${name} key. Fetch models in Settings and pick one your key can use.`, detail }, { status: 400 })
   }
   if (upstream.status === 429) {
-    return Response.json(
-      { error: 'Gemini quota/rate limit hit for your key. Wait a bit or check your Google AI Studio quota.', detail },
-      { status: 429 }
-    )
+    return Response.json({ error: `${name} quota/rate limit hit for your key. Wait a bit, switch keys in Settings, or check your provider quota.`, detail }, { status: 429 })
   }
-  return Response.json(
-    { error: `Gemini request failed (HTTP ${upstream.status}). Try again in a moment.`, detail },
-    { status: 502 }
-  )
+  return Response.json({ error: `${name} request failed (HTTP ${upstream.status}). Try again in a moment.`, detail }, { status: 502 })
 }
+export const geminiErrorResponse = (u: Response, key: string) =>
+  aiErrorResponse(u, { provider: 'gemini', key, model: DEFAULT_MODEL, baseUrl: PROVIDERS.gemini.baseUrl })
 
-/** Normalize Gemini SSE to a plain-text token stream (same contract as
- *  /api/ai-chat, so clients append progressively). */
-function sseToText(source: ReadableStream<Uint8Array>): ReadableStream<Uint8Array> {
-  const decoder = new TextDecoder()
-  const encoder = new TextEncoder()
+interface StreamChunk {
+  candidates?: { content?: { parts?: { text?: string }[] } }[]
+  choices?: { delta?: { content?: string } }[]
+}
+function sseToText(source: ReadableStream<Uint8Array>, provider: AiProvider): ReadableStream<Uint8Array> {
+  const decoder = new TextDecoder(); const encoder = new TextEncoder()
   return new ReadableStream<Uint8Array>({
     async start(controller) {
-      const reader = source.getReader()
-      let buffer = ''
+      const reader = source.getReader(); let buffer = ''
       try {
         for (;;) {
-          const { done, value } = await reader.read()
-          if (done) break
+          const { done, value } = await reader.read(); if (done) break
           buffer += decoder.decode(value, { stream: true })
-          const lines = buffer.split('\n')
-          buffer = lines.pop() ?? ''
+          const lines = buffer.split('\n'); buffer = lines.pop() ?? ''
           for (const line of lines) {
-            const trimmed = line.trim()
-            if (!trimmed.startsWith('data:')) continue
-            const payload = trimmed.slice(5).trim()
-            if (!payload || payload === '[DONE]') continue
+            const t = line.trim(); if (!t.startsWith('data:')) continue
+            const payload = t.slice(5).trim(); if (!payload || payload === '[DONE]') continue
             try {
-              const chunk = JSON.parse(payload) as GeminiChunk
-              const delta =
-                chunk.candidates?.[0]?.content?.parts?.map((p) => p.text ?? '').join('') ?? ''
+              const chunk = JSON.parse(payload) as StreamChunk
+              const delta = provider === 'gemini'
+                ? chunk.candidates?.[0]?.content?.parts?.map((p) => p.text ?? '').join('') ?? ''
+                : chunk.choices?.[0]?.delta?.content ?? ''
               if (delta) controller.enqueue(encoder.encode(delta))
-            } catch { /* partial/malformed SSE line — skip */ }
+            } catch { /* partial line */ }
           }
         }
-      } catch {
-        // upstream dropped mid-stream: end the reply with what we have
-      } finally {
-        reader.releaseLock()
-        controller.close()
-      }
+      } catch { /* upstream dropped */ } finally { reader.releaseLock(); controller.close() }
     },
   })
 }
 
-export interface ChatTurn {
-  role: 'user' | 'assistant'
-  content: string
-}
+type AiContent = { role: string; parts: GeminiPart[] }
 
-export type GeminiPart =
-  | { text: string }
-  | { inlineData: { mimeType: string; data: string } }
-
-/** Streaming chat completion via the student's key. 45s to first byte;
- *  the stream itself is then allowed to run to completion. */
-export async function streamGeminiChat(
-  key: string,
-  model: string,
-  systemPrompt: string,
-  history: ChatTurn[]
-): Promise<Response> {
-  return streamGeminiContents(
-    key,
-    model,
-    systemPrompt,
-    history.map((t) => ({
-      role: t.role === 'assistant' ? 'model' : 'user',
-      parts: [{ text: t.content }],
-    }))
-  )
-}
-
-/** Streaming completion for explicit contents (text and/or inline image
- *  parts — the photo doubt solver). Same key handling, error mapping and
- *  plain-text token stream contract as streamGeminiChat. */
-export async function streamGeminiContents(
-  key: string,
-  model: string,
-  systemPrompt: string,
-  contents: { role: string; parts: GeminiPart[] }[],
-  maxOutputTokens = 2048
-): Promise<Response> {
-  const controller = new AbortController()
-  const timer = setTimeout(() => controller.abort(), 45_000)
-  let upstream: Response
-  try {
-    upstream = await fetch(
-      `${GEMINI_BASE}/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse`,
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-        signal: controller.signal,
-        body: JSON.stringify({
-          contents,
-          systemInstruction: { parts: [{ text: systemPrompt }] },
-          generationConfig: { temperature: 0.4, maxOutputTokens },
-        }),
-      }
-    )
-  } catch (err) {
-    clearTimeout(timer)
-    const aborted = (err as Error)?.name === 'AbortError'
-    return Response.json(
-      { error: aborted ? 'Gemini took too long to respond — try again.' : 'Could not reach Gemini — check your connection and try again.' },
-      { status: 504 }
-    )
-  }
-  clearTimeout(timer)
-  if (!upstream.ok || !upstream.body) return geminiErrorResponse(upstream, key)
-  return new Response(sseToText(upstream.body), {
-    headers: {
-      'Content-Type': 'text/plain; charset=utf-8',
-      'Cache-Control': 'no-store',
-      'X-Accel-Buffering': 'no',
-    },
-  })
-}
-
-/** Minimal non-streaming request to validate a key + model. */
-export async function testGeminiKey(key: string, model: string): Promise<Response> {
-  const controller = new AbortController()
-  const timer = setTimeout(() => controller.abort(), 15_000)
-  let upstream: Response
-  try {
-    upstream = await fetch(`${GEMINI_BASE}/models/${encodeURIComponent(model)}:generateContent`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-      signal: controller.signal,
-      body: JSON.stringify({
-        contents: [{ role: 'user', parts: [{ text: 'Reply with the single word: OK' }] }],
-        generationConfig: { temperature: 0, maxOutputTokens: 8 },
-      }),
+function upstreamRequest(cfg: AiConfig, model: string, systemPrompt: string, contents: AiContent[], maxOutputTokens: number, stream: boolean, signal: AbortSignal): Promise<Response> {
+  if (cfg.provider === 'gemini') {
+    return fetch(`${cfg.baseUrl}/models/${encodeURIComponent(model)}:${stream ? 'streamGenerateContent?alt=sse' : 'generateContent'}`, {
+      method: 'POST', redirect: cfg.provider === 'custom' ? 'manual' : 'follow', signal,
+      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': cfg.key },
+      body: JSON.stringify({ contents, systemInstruction: { parts: [{ text: systemPrompt }] }, generationConfig: { temperature: 0.4, maxOutputTokens } }),
     })
-  } catch (err) {
+  }
+  const messages = [
+    { role: 'system', content: systemPrompt },
+    ...contents.map((c) => ({
+      role: c.role === 'model' ? 'assistant' : c.role,
+      content: c.parts.map((p) =>
+        'text' in p ? { type: 'text', text: p.text }
+        : { type: 'image_url', image_url: { url: `data:${p.inlineData.mimeType};base64,${p.inlineData.data}` } }),
+    })),
+  ]
+  // Text-only turns: plain string content (some providers reject part arrays).
+  const normalized = messages.map((m) =>
+    Array.isArray(m.content) && m.content.every((p) => p.type === 'text')
+      ? { role: m.role, content: m.content.map((p) => (p as { text: string }).text).join('\n') }
+      : m)
+  return fetch(`${cfg.baseUrl}/chat/completions`, {
+    method: 'POST', redirect: cfg.provider === 'custom' ? 'manual' : 'follow', signal,
+    headers: {
+      'Content-Type': 'application/json', Authorization: `Bearer ${cfg.key}`,
+      ...(cfg.provider === 'openrouter' ? { 'HTTP-Referer': 'https://jee-nexus-app.jee-nexus.workers.dev', 'X-Title': 'JEE NEXUS' } : {}),
+    },
+    body: JSON.stringify({ model, messages: normalized, stream, temperature: 0.4, max_tokens: maxOutputTokens }),
+  })
+}
+
+/** Model candidates: chosen first; on 404 fall back to current defaults. */
+function modelCandidates(cfg: AiConfig): string[] {
+  const list = cfg.provider === 'gemini' ? [cfg.model, ...GEMINI_FALLBACKS] : [cfg.model, PROVIDERS[cfg.provider].model]
+  return [...new Set(list.filter(Boolean))]
+}
+
+export async function streamAiContents(cfg: AiConfig, systemPrompt: string, contents: AiContent[], maxOutputTokens = 2048): Promise<Response> {
+  let last404: Response | null = null
+  for (const model of modelCandidates(cfg)) {
+    const controller = new AbortController()
+    const timer = setTimeout(() => controller.abort(), 45_000)
+    let upstream: Response
+    try {
+      upstream = await upstreamRequest(cfg, model, systemPrompt, contents, maxOutputTokens, true, controller.signal)
+    } catch (err) {
+      clearTimeout(timer)
+      const aborted = (err as Error)?.name === 'AbortError'
+      return Response.json({ error: aborted ? 'AI took too long to respond — try again.' : 'Could not reach the AI provider — check the base URL/connection and try again.' }, { status: 504 })
+    }
     clearTimeout(timer)
-    const aborted = (err as Error)?.name === 'AbortError'
-    return Response.json(
-      { ok: false, model, error: aborted ? 'Gemini took too long to respond — try again.' : 'Could not reach Gemini — check your connection and try again.' },
-      { status: 504 }
-    )
+    if (upstream.status >= 300 && upstream.status < 400) {
+      return Response.json({ error: 'Custom base URL redirected — use the final https://…/v1 URL directly.' }, { status: 400 })
+    }
+    if (upstream.ok && upstream.body) {
+      return new Response(sseToText(upstream.body, cfg.provider), {
+        headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store', 'X-Accel-Buffering': 'no', 'X-Ai-Model': model },
+      })
+    }
+    if (upstream.status === 404) { last404 = upstream; continue }
+    return aiErrorResponse(upstream, { ...cfg, model })
+  }
+  return aiErrorResponse(last404!, cfg)
+}
+
+export function streamAiChat(cfg: AiConfig, systemPrompt: string, history: ChatTurn[]): Promise<Response> {
+  return streamAiContents(cfg, systemPrompt, history.map((t) => ({
+    role: t.role === 'assistant' ? 'model' : 'user', parts: [{ text: t.content }],
+  })))
+}
+// Back-compat
+export const streamGeminiChat = (key: string, model: string, sp: string, h: ChatTurn[]) =>
+  streamAiChat({ provider: 'gemini', key, model: normalizeAiModel('gemini', model), baseUrl: PROVIDERS.gemini.baseUrl }, sp, h)
+export const streamGeminiContents = (key: string, model: string, sp: string, c: AiContent[], max = 2048) =>
+  streamAiContents({ provider: 'gemini', key, model: normalizeAiModel('gemini', model), baseUrl: PROVIDERS.gemini.baseUrl }, sp, c, max)
+
+export async function testAiConfig(cfg: AiConfig): Promise<Response> {
+  let last404: Response | null = null
+  for (const model of modelCandidates(cfg)) {
+    const controller = new AbortController()
+    const timer = setTimeout(() => controller.abort(), 20_000)
+    let upstream: Response
+    try {
+      upstream = await upstreamRequest(cfg, model, 'Reply with the single word: OK',
+        [{ role: 'user', parts: [{ text: 'Reply with the single word: OK' }] }], 16, false, controller.signal)
+    } catch (err) {
+      clearTimeout(timer)
+      const aborted = (err as Error)?.name === 'AbortError'
+      return Response.json({ ok: false, model: cfg.model, error: aborted ? 'AI took too long to respond — try again.' : 'Could not reach the AI provider — check the base URL/connection.' }, { status: 504 })
+    }
+    clearTimeout(timer)
+    if (upstream.status >= 300 && upstream.status < 400) {
+      return Response.json({ ok: false, model: cfg.model, error: 'Custom base URL redirected — use the final https://…/v1 URL directly.' }, { status: 400 })
+    }
+    if (upstream.ok) {
+      await upstream.text().catch(() => '')
+      return Response.json({ ok: true, model, ...(model !== cfg.model ? { fallbackFrom: cfg.model } : {}) })
+    }
+    if (upstream.status === 404) { last404 = upstream; continue }
+    const errRes = await aiErrorResponse(upstream, { ...cfg, model })
+    const data = (await errRes.json().catch(() => ({}))) as { error?: string }
+    return Response.json({ ok: false, model: cfg.model, error: data.error ?? 'Key test failed.' }, { status: errRes.status })
+  }
+  const errRes = await aiErrorResponse(last404!, cfg)
+  const data = (await errRes.json().catch(() => ({}))) as { error?: string }
+  return Response.json({ ok: false, model: cfg.model, error: data.error ?? 'Model not found for this key.' }, { status: 400 })
+}
+export const testGeminiKey = (key: string, model: string) =>
+  testAiConfig({ provider: 'gemini', key, model: normalizeAiModel('gemini', model), baseUrl: PROVIDERS.gemini.baseUrl })
+
+/** List models the key can actually use (provider /models endpoint). */
+export async function listAiModels(cfg: AiConfig): Promise<Response> {
+  const controller = new AbortController()
+  const timer = setTimeout(() => controller.abort(), 20_000)
+  let upstream: Response
+  try {
+    upstream = cfg.provider === 'gemini'
+      ? await fetch(`${cfg.baseUrl}/models?pageSize=200`, { signal: controller.signal, headers: { 'x-goog-api-key': cfg.key } })
+      : await fetch(`${cfg.baseUrl}/models`, { redirect: cfg.provider === 'custom' ? 'manual' : 'follow', signal: controller.signal, headers: { Authorization: `Bearer ${cfg.key}` } })
+  } catch {
+    clearTimeout(timer)
+    return Response.json({ error: 'Could not reach the provider to fetch models — check the key/base URL.' }, { status: 504 })
   }
   clearTimeout(timer)
-  if (!upstream.ok) {
-    const errRes = await geminiErrorResponse(upstream, key)
-    const data = (await errRes.json().catch(() => ({}))) as { error?: string }
-    return Response.json({ ok: false, model, error: data.error ?? 'Key test failed.' }, { status: errRes.status })
+  if (upstream.status >= 300 && upstream.status < 400) {
+    return Response.json({ error: 'Custom base URL redirected — use the final https://…/v1 URL directly.' }, { status: 400 })
   }
-  // Drain the body so the connection can close cleanly.
-  await upstream.text().catch(() => '')
-  return Response.json({ ok: true, model })
+  if (!upstream.ok) return aiErrorResponse(upstream, cfg)
+  const data = (await upstream.json().catch(() => ({}))) as {
+    models?: { name?: string; supportedGenerationMethods?: string[] }[]
+    data?: { id?: string }[]
+  }
+  let models: string[]
+  if (cfg.provider === 'gemini') {
+    models = (data.models ?? [])
+      .filter((m) => !m.supportedGenerationMethods || m.supportedGenerationMethods.includes('generateContent'))
+      .map((m) => (m.name ?? '').replace(/^models\//, ''))
+      .filter((m) => m && !DEAD_GEMINI.has(m.toLowerCase()))
+    // Current defaults first, then the rest alphabetically.
+    models.sort((a, b) => {
+      const rank = (m: string) => { const i = GEMINI_FALLBACKS.indexOf(m); return i === -1 ? 99 : i }
+      return rank(a) - rank(b) || a.localeCompare(b)
+    })
+  } else {
+    models = (data.data ?? []).map((m) => m.id ?? '').filter(Boolean).sort((a, b) => a.localeCompare(b))
+  }
+  return Response.json({ models: [...new Set(models)].slice(0, 500), provider: cfg.provider })
 }
