@@ -118,6 +118,10 @@ export function AboutView() {
             {t('about.onTelegram')}
           </a>.
         </p>
+        <p className="mt-3 flex justify-center gap-5 text-xs font-semibold">
+          <a href="/privacy" className="text-indigo-600 hover:underline dark:text-cyan-300">Privacy Policy</a>
+          <a href="/terms" className="text-indigo-600 hover:underline dark:text-cyan-300">Terms of Service</a>
+        </p>
       </section>
     </div>
   )
