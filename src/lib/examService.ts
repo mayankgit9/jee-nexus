@@ -115,6 +115,7 @@ export interface GenerateExamInput {
   composition?: 'nta' | 'any'
   /** Extra fields merged into Exam.config (e.g. guest-mock token hash). */
   extraConfig?: Record<string, unknown>
+  publish?: boolean
 }
 
 /** Difficulty mix target for generated mocks (share of each type bucket). */
@@ -441,7 +442,7 @@ export async function generateExam(input: GenerateExamInput): Promise<{ examId: 
   // subrequest cap (50/invocation) for full-length 75-question exams —
   // "Too many subrequests by single Worker invocation".
   await db.examQuestion.createMany({ data: rows })
-  await db.exam.update({ where: { id: examId }, data: { isPublished: true } })
+  if (input.publish !== false) await db.exam.update({ where: { id: examId }, data: { isPublished: true } })
   return { examId, warnings }
 }
 

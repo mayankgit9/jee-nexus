@@ -37,6 +37,7 @@ export async function POST(req: NextRequest) {
       totalQuestions,
       durationMinutes,
       filters: { subjectKeys: subjects },
+      publish: false,
       extraConfig: {
         guest: true,
         guestTokenHash: tokenHash,

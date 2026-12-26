@@ -149,7 +149,7 @@ const SHIFT_CHIPS: { key: string; label: string }[] = [
 ]
 
 /** Multi-select chip in the builder form (same visual language as the practice filters). */
-function BuilderChip({ active, onClick, children }: { active: boolean; onClick: () => void; children: ReactNode }) {
+function BuilderChip({ active, muted=false, onClick, children }: { active: boolean; muted?: boolean; onClick: () => void; children: ReactNode }) {
   return (
     <button
       type="button"
@@ -157,7 +157,7 @@ function BuilderChip({ active, onClick, children }: { active: boolean; onClick: 
       onClick={onClick}
       className={cn(
         'min-h-11 max-w-full whitespace-normal break-words rounded-full border px-4 py-2 text-sm font-medium transition-[color,background-color,border-color,box-shadow,transform] duration-200 motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/80 focus-visible:ring-offset-2 focus-visible:ring-offset-background',
-        active ? 'border-transparent bg-gradient-to-r from-indigo-700 to-cyan-700 font-semibold text-white shadow-md shadow-indigo-500/25' : 'border-border/80 bg-background/40 text-muted-foreground backdrop-blur hover:-translate-y-px hover:border-indigo-400/50 hover:text-foreground motion-reduce:hover:translate-y-0'
+        muted ? 'border-border/70 bg-muted/50 font-semibold text-muted-foreground shadow-none hover:bg-muted/70' : active ? 'border-transparent bg-gradient-to-r from-indigo-700 to-cyan-700 font-semibold text-white shadow-md shadow-indigo-500/25' : 'border-border/80 bg-background/40 text-muted-foreground backdrop-blur hover:-translate-y-px hover:border-indigo-400/50 hover:text-foreground motion-reduce:hover:translate-y-0'
       )}
     >
       {children}
@@ -777,7 +777,7 @@ function PresetSection({ loggedIn, authChecked=true, onStart, onRequireAuth, onG
           <h3 className="font-display text-base font-bold tracking-tight">{t('mock.dppTitle')}</h3>
           <div className="mt-2 flex flex-wrap gap-2">
             {SUBJECT_CHIPS.map((s) => (
-              <BuilderChip key={s.key} active={dppSubject === s.key} onClick={() => { setDppSubject(s.key); setDppChapter('') }}>
+              <BuilderChip key={s.key} muted={locked} active={dppSubject === s.key} onClick={() => { setDppSubject(s.key); setDppChapter('') }}>
                 {s.label}
               </BuilderChip>
             ))}
@@ -816,7 +816,7 @@ function PresetSection({ loggedIn, authChecked=true, onStart, onRequireAuth, onG
             <p className="mt-1 text-xs text-muted-foreground">
               {t('mock.rankBoosterDesc')}
             </p>
-            <Button size="sm" className={cn("mt-3 h-auto min-h-11 whitespace-normal", locked ? lockedCls : "rounded-full border-0 bg-gradient-to-r from-indigo-700 via-indigo-600 to-cyan-700 font-semibold text-white shadow-lg shadow-indigo-500/25 hover:from-indigo-600 hover:to-cyan-700 focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background")} disabled={busy !== null} onClick={startRankBooster}>
+            <Button size="sm" variant={locked ? 'outline' : 'default'} className={cn("mt-3 h-auto min-h-11 whitespace-normal", locked ? lockedCls : "rounded-full border-0 bg-gradient-to-r from-indigo-700 via-indigo-600 to-cyan-700 font-semibold text-white shadow-lg shadow-indigo-500/25 hover:from-indigo-600 hover:to-cyan-700 focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background")} disabled={busy !== null} onClick={startRankBooster}>
               {busy === 'rank-booster' ? <><Loader2 className="mr-1.5 h-3.5 w-3.5 motion-safe:animate-spin" /> {t('mock.generating')}</> : (!authChecked ? t('mock.checking') : !loggedIn ? `🔒 ${t('mock.startRankBooster')}` : t('mock.startRankBooster'))}
             </Button>
           </div>
@@ -1891,7 +1891,7 @@ function ExamListView({ list, history, loggedIn, authChecked=true, onStart, onOp
   // Shared tests only on home — your own custom tests live on their screen.
   const otherExams = exams.filter(
     (e) => !e.title.startsWith('NTA Test Series · Mock ') &&
-      !(e.createdByMe && ['custom', 'chapter', 'subject'].includes(e.kind))
+      e.title !== 'Guest sample mock' && !(e.createdByMe && ['custom', 'chapter', 'subject'].includes(e.kind))
   )
 
   const openWizard = (seed: SavedConfig | null) => {

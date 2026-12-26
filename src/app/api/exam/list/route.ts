@@ -116,7 +116,7 @@ export async function GET() {
 
     return Response.json({
       myAttempts,
-      exams: exams.map((e) => {
+      exams: exams.filter((e) => !(e.config as {guest?:boolean}|null)?.guest && e.title !== 'Guest sample mock').map((e) => {
         // Custom-timed exams store their duration in config.durationMinutes
         // (same source the start route uses); the pattern value is only the
         // default for full-length attempts.
