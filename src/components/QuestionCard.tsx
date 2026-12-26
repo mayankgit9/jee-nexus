@@ -729,7 +729,7 @@ export function QuestionCard({
                   <span aria-hidden className={cn('flex size-7 shrink-0 items-center justify-center rounded-full border font-display text-xs font-bold transition-colors', isSelected && !result ? 'border-transparent bg-[image:var(--nx-grad)] text-white' : 'border-border bg-background/70 text-muted-foreground group-hover:border-primary/40 group-hover:text-primary', result && isCorrectOpt && 'border-emerald-600 bg-emerald-600 text-white', result && isSelected && !isCorrectOpt && result.isCorrect === false && 'border-rose-600 bg-rose-600 text-white')}>{OPTION_LABELS[opt.idx]}</span>
                   <span className="min-w-0 flex-1 leading-relaxed">
                     {/see diagram/i.test(opt.text)
-                      ? (() => { const img = question.images.find((im) => new RegExp(`^option\\s*${OPTION_LABELS[opt.idx]}$`, 'i').test(im.caption ?? '')); return img ? <img src={img.url} alt={img.altText} loading="lazy" className="max-h-40 w-auto max-w-full rounded-2xl border border-border/80 bg-white object-contain p-1.5 shadow-sm" /> : <MathText option text={opt.text} /> })()
+                      ? (() => { const img = question.images.find((im) => new RegExp(`^option\\s*${OPTION_LABELS[opt.idx]}$`, 'i').test(im.caption ?? '')); return img ? <img src={img.url} alt={img.altText} loading="lazy" className="max-h-28 w-auto max-w-[min(100%,20rem)] rounded-2xl border border-border/80 bg-white object-contain p-1.5 shadow-sm sm:max-h-36" /> : <MathText option text={opt.text} /> })()
                       : <MathText option text={opt.text} />}
                   </span>
                   {result && isCorrectOpt && <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />}
@@ -768,7 +768,7 @@ export function QuestionCard({
                   <span aria-hidden className={cn('flex size-7 shrink-0 items-center justify-center rounded-full border font-display text-xs font-bold transition-colors', isSelected && !result ? 'border-transparent bg-[image:var(--nx-grad)] text-white' : 'border-border bg-background/70 text-muted-foreground group-hover:border-primary/40 group-hover:text-primary', result && isCorrectOpt && 'border-emerald-600 bg-emerald-600 text-white', result && isSelected && !isCorrectOpt && result.isCorrect === false && 'border-rose-600 bg-rose-600 text-white')}>{OPTION_LABELS[opt.idx]}</span>
                   <span className="min-w-0 flex-1 leading-relaxed">
                     {/see diagram/i.test(opt.text)
-                      ? (() => { const img = question.images.find((im) => new RegExp(`^option\\s*${OPTION_LABELS[opt.idx]}$`, 'i').test(im.caption ?? '')); return img ? <img src={img.url} alt={img.altText} loading="lazy" className="max-h-40 w-auto max-w-full rounded-2xl border border-border/80 bg-white object-contain p-1.5 shadow-sm" /> : <MathText option text={opt.text} /> })()
+                      ? (() => { const img = question.images.find((im) => new RegExp(`^option\\s*${OPTION_LABELS[opt.idx]}$`, 'i').test(im.caption ?? '')); return img ? <img src={img.url} alt={img.altText} loading="lazy" className="max-h-28 w-auto max-w-[min(100%,20rem)] rounded-2xl border border-border/80 bg-white object-contain p-1.5 shadow-sm sm:max-h-36" /> : <MathText option text={opt.text} /> })()
                       : <MathText option text={opt.text} />}
                   </span>
                   {result && isCorrectOpt && <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />}

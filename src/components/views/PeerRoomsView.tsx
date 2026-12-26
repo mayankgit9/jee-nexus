@@ -619,7 +619,7 @@ export function PeerRoomsView({ user, initialCode }: { user: SessionUser | null;
                         )}>
                           {selected ? <Check className="h-4 w-4" /> : OPTION_LABELS[option.idx] ?? option.idx}
                         </span>
-                        {(()=>{const img=current.question.images.find((im)=>new RegExp(`^option\\s*${OPTION_LABELS[option.idx]}$`,'i').test(im.caption??''));return img?<img src={img.url} alt={img.altText} loading="lazy" className="max-h-40 w-auto max-w-full rounded-2xl border bg-white object-contain p-1.5"/>:<MathText text={option.text} className="min-w-0 flex-1 [&>*:first-child]:mt-0 [&>*:last-child]:mb-0"/>})()}
+                        {(()=>{const img=current.question.images.find((im)=>new RegExp(`^option\\s*${OPTION_LABELS[option.idx]}$`,'i').test(im.caption??''));return img?<img src={img.url} alt={img.altText} loading="lazy" className="max-h-28 w-auto max-w-[min(100%,20rem)] rounded-2xl border bg-white object-contain p-1.5 align-middle sm:max-h-36"/>:<MathText text={option.text} className="min-w-0 flex-1 [&>*:first-child]:mt-0 [&>*:last-child]:mb-0"/>})()}
                       </button>
                     )
                   })}

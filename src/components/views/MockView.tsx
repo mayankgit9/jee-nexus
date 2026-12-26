@@ -496,7 +496,7 @@ function GuestRunner({ data, onExit, onRequireAuth }: {
                           )}
                         >
                           <span className="mr-3 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-border/80 bg-background/60 align-middle font-mono text-xs font-bold text-muted-foreground">{String.fromCharCode(65 + o.idx)}</span>
-                          {(()=>{const img=q.question.images.find((im)=>new RegExp(`^option\\s*${String.fromCharCode(65+o.idx)}$`,'i').test(im.caption??''));return img?<img src={img.url} alt={img.altText} loading="lazy" className="max-h-40 w-auto max-w-full rounded-2xl border bg-white object-contain p-1.5"/>:<MathText option text={o.text}/>})()}
+                          {(()=>{const img=q.question.images.find((im)=>new RegExp(`^option\\s*${String.fromCharCode(65+o.idx)}$`,'i').test(im.caption??''));return img?<img src={img.url} alt={img.altText} loading="lazy" className="max-h-28 w-auto max-w-[min(100%,20rem)] rounded-2xl border bg-white object-contain p-1.5 align-middle sm:max-h-36"/>:<MathText option text={o.text}/>})()}
                         </button>
                       )
                     })}
@@ -510,7 +510,7 @@ function GuestRunner({ data, onExit, onRequireAuth }: {
 
       {!grade && (
         <div className="sticky bottom-3 z-10 mt-6 flex flex-wrap items-center justify-between gap-3 rounded-[1.5rem] border border-border/70 bg-card/85 p-3 shadow-[0_20px_50px_-20px_rgba(15,23,42,0.55)] backdrop-blur-xl sm:bottom-4 sm:p-4">
-          <span className="text-sm text-muted-foreground">{answered}/{data.questions.length} answered</span>
+          <span className="flex items-center gap-2 text-sm text-muted-foreground"><span>{answered}/{data.questions.length} answered</span><Badge variant="outline" role="timer" aria-label={`Time remaining ${Math.floor(secondsLeft/60)}:${String(secondsLeft%60).padStart(2,'0')}`} className={cn('rounded-full font-mono font-bold tabular-nums', secondsLeft<120 && 'border-rose-500/50 text-rose-600 dark:text-rose-400')}><Timer className="mr-1 h-3.5 w-3.5" />{Math.floor(secondsLeft/60)}:{String(secondsLeft%60).padStart(2,'0')}</Badge></span>
           <div className="flex flex-wrap gap-2">
             <Button variant="ghost" className="min-h-11 rounded-full" onClick={onExit}>Exit</Button>
             <Button className="h-auto min-h-11 whitespace-normal rounded-full border-0 bg-gradient-to-r from-indigo-700 via-indigo-600 to-cyan-700 font-semibold text-white shadow-lg shadow-indigo-500/25 hover:from-indigo-600 hover:to-cyan-700 focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background" onClick={submit} disabled={submitting}>
@@ -815,7 +815,7 @@ function PresetSection({ loggedIn, authChecked=true, onStart, onRequireAuth, onG
               {t('mock.rankBoosterDesc')}
             </p>
             <Button size="sm" className="mt-3 h-auto min-h-11 whitespace-normal rounded-full border-0 bg-gradient-to-r from-indigo-700 via-indigo-600 to-cyan-700 font-semibold text-white shadow-lg shadow-indigo-500/25 hover:from-indigo-600 hover:to-cyan-700 focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background" disabled={busy !== null} onClick={startRankBooster}>
-              {busy === 'rank-booster' ? <><Loader2 className="mr-1.5 h-3.5 w-3.5 motion-safe:animate-spin" /> Generating…</> : 'Start Rank Booster'}
+              {busy === 'rank-booster' ? <><Loader2 className="mr-1.5 h-3.5 w-3.5 motion-safe:animate-spin" /> {t('mock.generating')}</> : (!authChecked ? t('mock.checking') : !loggedIn ? `🔒 ${t('mock.startRankBooster')}` : t('mock.startRankBooster'))}
             </Button>
           </div>
           <div className="rounded-[1.25rem] border border-border/70 bg-background/30 p-3.5 backdrop-blur">
@@ -824,7 +824,7 @@ function PresetSection({ loggedIn, authChecked=true, onStart, onRequireAuth, onG
               {t('mock.importantDesc')}
             </p>
             <Button size="sm" variant="outline" className="mt-3 h-auto min-h-11 whitespace-normal rounded-full border-border/80 bg-background/40 backdrop-blur hover:border-indigo-400/50 hover:bg-indigo-500/[0.06] focus-visible:ring-2 focus-visible:ring-cyan-400/70" disabled={busy !== null || subjects.length === 0} onClick={startImportant}>
-              {busy === 'important' ? <><Loader2 className="mr-1.5 h-3.5 w-3.5 motion-safe:animate-spin" /> Generating…</> : 'Start Important test'}
+              {busy === 'important' ? <><Loader2 className="mr-1.5 h-3.5 w-3.5 motion-safe:animate-spin" /> {t('mock.generating')}</> : (!authChecked ? t('mock.checking') : !loggedIn ? `🔒 ${t('mock.startImportant')}` : t('mock.startImportant'))}
             </Button>
           </div>
         </div>
@@ -837,6 +837,7 @@ function PresetSection({ loggedIn, authChecked=true, onStart, onRequireAuth, onG
 
 // ---------- Guest sample entry card ----------
 function GuestSampleCard({ onGuestStart }: { onGuestStart: (data: GuestStart) => void }) {
+  const { t } = useLanguage()
   const [count, setCount] = useState(15)
   const [busy, setBusy] = useState(false)
   const start = async () => {
@@ -855,10 +856,10 @@ function GuestSampleCard({ onGuestStart }: { onGuestStart: (data: GuestStart) =>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="min-w-0">
           <h2 id="guest-title" className="flex items-center gap-2 text-lg font-semibold">
-            <Sparkles className="h-9 w-9 shrink-0 rounded-2xl bg-gradient-to-br from-indigo-500/20 to-cyan-500/15 p-2 text-indigo-600 ring-1 ring-indigo-400/25 dark:text-cyan-300" /> Try a sample mock — no account
+            <Sparkles className="h-9 w-9 shrink-0 rounded-2xl bg-gradient-to-br from-indigo-500/20 to-cyan-500/15 p-2 text-indigo-600 ring-1 ring-indigo-400/25 dark:text-cyan-300" /> {t('mock.guestTitle')}
           </h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            Real PYQs, NTA composition, graded instantly on the server. Nothing is saved until you sign up.
+            {t('mock.guestDesc')}
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -866,7 +867,7 @@ function GuestSampleCard({ onGuestStart }: { onGuestStart: (data: GuestStart) =>
             <BuilderChip key={n} active={count === n} onClick={() => setCount(n)}>{n} Q</BuilderChip>
           ))}
           <Button className="h-auto min-h-11 whitespace-normal rounded-full border-0 bg-gradient-to-r from-indigo-700 via-indigo-600 to-cyan-700 font-semibold text-white shadow-lg shadow-indigo-500/25 hover:from-indigo-600 hover:to-cyan-700 focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background" onClick={start} disabled={busy}>
-            {busy ? <><Loader2 className="mr-2 h-4 w-4 motion-safe:animate-spin" /> Preparing…</> : 'Start guest mock'}
+            {busy ? <><Loader2 className="mr-2 h-4 w-4 motion-safe:animate-spin" /> {t('mock.guestPreparing')}</> : t('mock.guestStart')}
           </Button>
         </div>
       </div>
@@ -912,7 +913,7 @@ export function MockView({ loggedIn, authChecked=true, onRequireAuth }: { logged
     return (
       <GuestRunner
         data={guestAttempt}
-        onExit={() => setGuestAttempt(null)}
+        onExit={() => { setGuestAttempt(null); window.scrollTo({top:0}) }}
         onRequireAuth={onRequireAuth}
       />
     )
@@ -924,6 +925,7 @@ export function MockView({ loggedIn, authChecked=true, onRequireAuth }: { logged
         data={activeAttempt}
         onFinish={async (attemptId?: string) => {
           setActiveAttempt(null)
+          window.scrollTo({top:0})
           list.reload()
           history.reload()
           if (attemptId) {
@@ -942,7 +944,7 @@ export function MockView({ loggedIn, authChecked=true, onRequireAuth }: { logged
     return (
       <ResultScreen
         data={viewingResult}
-        onBack={() => { setViewingResult(null); setLastAttemptId(null) }}
+        onBack={() => { setViewingResult(null); setLastAttemptId(null); window.scrollTo({top:0}) }}
         fresh={!!lastAttemptId && viewingResult.attempt.id === lastAttemptId}
       />
     )
@@ -957,7 +959,7 @@ export function MockView({ loggedIn, authChecked=true, onRequireAuth }: { logged
       onStart={startExam}
       onOpenResult={openResult}
       onRequireAuth={onRequireAuth}
-      onGuestStart={setGuestAttempt}
+      onGuestStart={(d)=>{setGuestAttempt(d); window.scrollTo({top:0})}}
     />
   )
 }

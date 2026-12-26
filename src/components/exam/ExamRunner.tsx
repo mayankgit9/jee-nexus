@@ -888,7 +888,7 @@ export function ExamRunner({ data, onFinish }: { data: StartResponse; onFinish: 
                         className="mt-1.5 h-4 w-4 shrink-0 accent-indigo-500"
                       />
                       <span className={cn('flex h-8 w-8 shrink-0 items-center justify-center rounded-full border font-mono text-sm font-bold', sel ? 'border-transparent bg-gradient-to-r from-indigo-700 to-cyan-700 text-white shadow-md shadow-indigo-500/25' : 'border-border/80 bg-background/60 text-muted-foreground')}>{OPTION_LABELS[opt.idx]}</span>
-                      <span className="min-w-0 flex-1 leading-relaxed">{(() => { const img = q.images.find((im) => new RegExp(`^option\\s*${OPTION_LABELS[opt.idx]}$`, 'i').test(im.caption ?? '')); return img ? <img src={img.url} alt={img.altText} loading="lazy" className="max-h-40 w-auto max-w-full rounded-2xl border border-border/80 bg-white object-contain p-1.5 shadow-sm" /> : <MathText option text={opt.text} /> })()}</span>
+                      <span className="min-w-0 flex-1 leading-relaxed">{(() => { const img = q.images.find((im) => new RegExp(`^option\\s*${OPTION_LABELS[opt.idx]}$`, 'i').test(im.caption ?? '')); return img ? <img src={img.url} alt={img.altText} loading="lazy" className="max-h-28 w-auto max-w-[min(100%,20rem)] rounded-2xl border border-border/80 bg-white object-contain p-1.5 shadow-sm sm:max-h-36" /> : <MathText option text={opt.text} /> })()}</span>
                     </label>
                   )
                 })}
@@ -927,7 +927,7 @@ export function ExamRunner({ data, onFinish }: { data: StartResponse; onFinish: 
             <Button variant="outline" className="h-auto min-h-11 flex-1 whitespace-normal break-words px-3 py-2 leading-tight sm:flex-none rounded-full border-border/80 bg-background/40 backdrop-blur hover:border-indigo-400/50 hover:bg-indigo-500/[0.06] focus-visible:ring-2 focus-visible:ring-cyan-400/70" onClick={clearResponse}>
               <Eraser className="mr-1 h-4 w-4" /> Clear Response
             </Button>
-            <div className="flex-1" />
+            <div role="timer" aria-label={`Time remaining ${timeLabel}`} className={cn('flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-2 font-mono text-sm font-bold tabular-nums', lowTime ? 'border-rose-500/60 bg-rose-500/15 text-rose-700 dark:text-rose-300' : 'border-border/80 bg-background/50')}><Timer className="h-4 w-4" />{timeLabel}</div>
             <Button className="h-auto min-h-11 flex-1 whitespace-normal break-words px-4 py-2 leading-tight sm:flex-none rounded-full border-0 bg-gradient-to-r from-indigo-700 via-indigo-600 to-cyan-700 font-semibold text-white shadow-lg shadow-indigo-500/25 hover:from-indigo-600 hover:to-cyan-700 focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background" onClick={saveAndNext}>
               <Save className="mr-1 h-4 w-4" /> {currentIndex === questions.length - 1 ? 'Save & Review Submit' : 'Save & Next'}
             </Button>
