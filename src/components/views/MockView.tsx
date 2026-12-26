@@ -488,15 +488,15 @@ function GuestRunner({ data, onExit, onRequireAuth }: {
                             })
                           }
                           className={cn(
-                            'min-h-12 rounded-[1.25rem] border px-4 py-3 text-left text-sm leading-relaxed transition-[color,background-color,border-color,box-shadow,transform] duration-200 motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/80 focus-visible:ring-offset-2 focus-visible:ring-offset-background',
+                            'flex w-full items-start gap-3 min-h-12 rounded-[1.25rem] border px-4 py-3 text-left text-sm leading-relaxed transition-[color,background-color,border-color,box-shadow,transform] duration-200 motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/80 focus-visible:ring-offset-2 focus-visible:ring-offset-background',
                             isSel && !g && 'border-indigo-400/70 bg-gradient-to-r from-indigo-500/[0.14] to-cyan-500/[0.08] font-medium shadow-md shadow-indigo-500/10 ring-1 ring-indigo-400/40',
                             g && isCorrectOpt && 'border-emerald-500/60 bg-emerald-500/10',
                             g && isSel && !isCorrectOpt && 'border-rose-500/60 bg-rose-500/10',
                             !isSel && !g && 'border-border/80 bg-background/30 hover:-translate-y-px hover:border-indigo-400/50 motion-reduce:hover:translate-y-0'
                           )}
                         >
-                          <span className="mr-3 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-border/80 bg-background/60 align-middle font-mono text-xs font-bold text-muted-foreground">{String.fromCharCode(65 + o.idx)}</span>
-                          {(()=>{const img=q.question.images.find((im)=>new RegExp(`^option\\s*${String.fromCharCode(65+o.idx)}$`,'i').test(im.caption??''));return img?<img src={img.url} alt={img.altText} loading="lazy" className="max-h-28 w-auto max-w-[min(100%,20rem)] rounded-2xl border bg-white object-contain p-1.5 align-middle sm:max-h-36"/>:<MathText option text={o.text}/>})()}
+                          <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-border/80 bg-background/60 align-middle font-mono text-xs font-bold text-muted-foreground">{String.fromCharCode(65 + o.idx)}</span>
+                          {(()=>{const img=q.question.images.find((im)=>new RegExp(`^option\\s*${String.fromCharCode(65+o.idx)}$`,'i').test(im.caption??''));return img?<img src={img.url} alt={img.altText} loading="lazy" className="max-h-28 w-auto max-w-[min(100%,20rem)] rounded-2xl border bg-white object-contain p-1.5 align-middle sm:max-h-36"/>:<span className="min-w-0 flex-1"><MathText option text={o.text}/></span>})()}
                         </button>
                       )
                     })}

@@ -25,6 +25,7 @@ type Segment =
   | { kind: 'text'; value: string }
   | { kind: 'inline'; value: string }
   | { kind: 'block'; value: string }
+  | { kind: 'break'; value: 'para' | 'line' }
 
 /** Read a brace-matched {...} group starting at s[i] === '{'. */
 function readGroup(s: string, i: number): { body: string; end: number } | null {
@@ -1222,6 +1223,14 @@ function normalizeMath(input: string, ctx?: MathContext): string {
     .replace(/\\mathrm\{ms\}(\^\{)/g, '\\mathrm{m\\,s}$1')
     .replace(/\\mathrm\{Jkg\}/g, '\\mathrm{J\\,kg}')
     .replace(/\\mathrm\{gmol\}/g, '\\mathrm{g\\,mol}')
+    .replace(/\\(mathrm|text)\{kJmol\}/g, '\\$1{kJ\\,mol}')
+    .replace(/\\(mathrm|text)\{Jmol\}/g, '\\$1{J\\,mol}')
+    .replace(/\\(mathrm|text)\{kgmol\}/g, '\\$1{kg\\,mol}')
+    // number glued to a unit: 2.83\text{BM}, 5\mathrm{kg} render as
+    // 2.83BM / 5kg (KaTeX eats plain spaces) — dictionary-scoped thin
+    // space, 4,555 occ; variables/orbitals (3s) are not in the list
+    .replace(/(\d)\s*\\(mathrm|text)\{(cm|mm|km|kg|mol|eV|mL|nm|kJ|atm|BM|mA|mH|Hz|Pa|rad|cal|kcal|mmHg|torr|rpm|dB|Wb|lm|lx|N|J|W|V|A|K|T|F|L|g|m|s|M)\}/g,
+      '$1\\,\\$2{$3}')
   // commands introduced above glued to a following letter are undefined
   // ("\lambdae" from λ_e flattened, "\ellB" from ℓB, "\mut" from μt)
   out = out.replace(
@@ -1396,11 +1405,124 @@ export function parseSegments(rawInput: string): Segment[] {
   return merged
 }
 
-/** Split a text segment on newlines so each line renders in its own block
- *  row — whitespace-pre-line alone collapses inside flex parents oddly.
- *  SINGLE-LINE segments must stay INLINE: multi-line blocks around inline
- *  math ($...$ between two text segments) would push the formula onto its
- *  own line and visually "break" the sentence (prod bug 2026-11-28). */
+/** Prose spacing normalization (spacing audit 2026-12-26). Corpus text
+ *  carries extraction spacing: "is equal to :", "$x$ .", "( $x$ )",
+ *  "sq.units", "5mH", double spaces and NBSPs. Fix at render so every
+ *  surface (practice/mock/results/library) benefits without a DB patch.
+ *  Math interiors are untouched — only text segments pass through here. */
+function normalizeProse(v: string): string {
+  return v
+    .replace(/\u00a0/g, ' ')
+    .replace(/\t/g, ' ')
+    .replace(/ {2,}/g, ' ')
+    // punctuation hugs the preceding word/formula: "is :" -> "is:",
+    // "$x$ ." (text chunk " .") -> ".", "99 %" -> "99%"
+    .replace(/ +([.,;:!?%\)\]])/g, '$1')
+    // opening bracket hugs what follows: "( $x$" -> "($x$"
+    .replace(/([\(\[]) +/g, '$1')
+    // missing space after sentence punctuation: "sq.units", "A.P.Then"
+    // (decimals/abbreviations with digits or lowercase are untouched)
+    .replace(/([.,;:])(?=[A-Z])/g, '$1 ')
+    .replace(/(\.{3,})(?=[A-Za-z])/g, '$1 ')
+    // glued number+unit: 5mH, 4cm, 6.28Ω, 2kg (single-letter units like
+    // 4s orbital / 10m are ambiguous and left alone)
+    .replace(/(\d(?:\.\d+)?)(mH|cm|mm|km|kg|mol|Hz|Pa|atm|Ω)\b/g, '$1 $2')
+    // spaced slash in units: "cm / min" -> "cm/min"
+    .replace(/([A-Za-z]) \/ ([A-Za-z])/g, '$1/$2')
+}
+
+const LINE_START = /^(#{1,6}\s|\*\*)?\s*(step\s+\d|statement|assertion|reason|list|column|given|where|then|hence|therefore|note|answer|solution|\(?[A-E][.)]|\(i{1,3}v?\)|\(vi{0,3}\)|\(ix\)|\(x\)|\d+[.)]|[-•])\b/i
+
+/** Turn corpus newlines into controlled breaks. Previously every \n was
+ *  a block row and every blank line an empty nbsp row, so \n\n (3,627
+ *  stems, 11,101 solutions) rendered as a full empty line at 1.85
+ *  leading — far too much gap — while wrapped mid-sentence single \n
+ *  (2,049 stems) forced a hard break mid-thought. Now: \n\n+ is one
+ *  paragraph gap, a single \n joins with a space unless the next line
+ *  starts a list/statement/step, and 3+ newlines collapse to one gap. */
+/** Standalone math-only paragraphs (35,406 in solutions) are derivations
+ *  isolated by blank lines; as inline math they render left-aligned with
+ *  cramped fractions. Promote equation-like ones to display math (tight
+ *  margins now) — never in options, where left alignment is the layout. */
+function promoteStandaloneMath(segments: Segment[]): Segment[] {
+  const paraEdgeBefore = (i: number) => {
+    if (i === 0) return true
+    const p = segments[i - 1]
+    return p.kind === 'text' && /(?:^|\n)[ \t]*\n[ \t]*$/.test(p.value)
+  }
+  const paraEdgeAfter = (i: number) => {
+    if (i === segments.length - 1) return true
+    const n = segments[i + 1]
+    return n.kind === 'text' && /^[ \t]*\n[ \t]*(?:\n|$)/.test(n.value)
+  }
+  return segments.map((seg, i) =>
+    seg.kind === 'inline' && paraEdgeBefore(i) && paraEdgeAfter(i) &&
+    (visibleLength(seg.value) >= 10 || seg.value.includes('='))
+      ? { kind: 'block' as const, value: seg.value }
+      : seg)
+}
+
+function expandSpacing(segments: Segment[]): Segment[] {
+  const out: Segment[] = []
+  for (const seg of segments) {
+    if (seg.kind !== 'text') { out.push(seg); continue }
+    const raw = seg.value.replace(/\r\n?/g, '\n')
+    const paras = raw.split(/\n[ \t]*\n(?:[ \t]*\n)*/)
+    paras.forEach((para, pi) => {
+      if (pi > 0) out.push({ kind: 'break', value: 'para' })
+      const lines = para.split('\n')
+      let buf = ''
+      const flush = () => { if (buf) { out.push({ kind: 'text', value: buf }); buf = '' } }
+      lines.forEach((line, li) => {
+        const clean = normalizeProse(line)
+        if (li === 0) { buf = clean; return }
+        const prev = lines[li - 1].trim()
+        const keepBreak = LINE_START.test(line.trim()) || /^#{1,6}\s/.test(prev) || /^\*\*[^*]+\*\*:?$/.test(prev) ||
+          (prev.endsWith(':') && /^[A-Z(]/.test(line.trim()))
+        if (keepBreak) {
+          flush()
+          out.push({ kind: 'break', value: 'line' })
+          buf = clean.trimStart()
+        } else {
+          // wrapped line: join with one space (none if either side
+          // already supplies it or punctuation must hug)
+          const needSpace = buf && !/[\s(\[]$/.test(buf) && clean && !/^[\s.,;:!?%\)\]]/.test(clean)
+          buf += (needSpace ? ' ' : '') + clean.trimStart()
+        }
+      })
+      flush()
+    })
+  }
+  // trim break runs at the edges and collapse para+line duplicates
+  const trimmed: Segment[] = []
+  for (const seg of out) {
+    if (seg.kind === 'break') {
+      if (!trimmed.length) continue
+      const prev = trimmed[trimmed.length - 1]
+      if (prev.kind === 'break') {
+        if (seg.value === 'para') trimmed[trimmed.length - 1] = seg
+        continue
+      }
+      if (prev.kind === 'block') continue // display math carries its own margin
+    }
+    if (seg.kind === 'block' && trimmed[trimmed.length - 1]?.kind === 'break') trimmed.pop()
+    trimmed.push(seg)
+  }
+  while (trimmed[trimmed.length - 1]?.kind === 'break') trimmed.pop()
+  // orphan transition paragraphs ("So," / "Hence," alone, 1,793 solutions)
+  // join the following step instead of costing a paragraph gap
+  for (let i = 0; i < trimmed.length - 1; i++) {
+    const seg = trimmed[i]
+    if (seg.kind === 'text' && /^(so|now|hence|thus|given|therefore|then)[,:]?$/i.test(seg.value.trim()) &&
+        trimmed[i + 1].kind === 'break') {
+      trimmed[i + 1] = { kind: 'text', value: ' ' }
+    }
+  }
+  // a text chunk that is only spaces between two formulas is one space;
+  // at the very start/end it is nothing
+  return trimmed.filter((seg, i) =>
+    !(seg.kind === 'text' && seg.value.trim() === '' && (i === 0 || i === trimmed.length - 1)))
+}
 /** Minimal inline markdown for corpus solution bodies: **bold** and *italic*
  *  (the corpus importers emit them; they used to render as literal
  *  asterisks — prod bug 2026-12-02). */
@@ -1424,22 +1546,9 @@ function renderLine(line: string): React.ReactNode {
 }
 
 function TextChunk({ value }: { value: string }) {
-  const lines = value.split('\n')
-  if (lines.length === 1) {
-    return <span className="inline whitespace-pre-wrap break-words">{renderLine(value)}</span>
-  }
-  return (
-    <>
-      {lines.map((line, li) => (
-        <span
-          key={li}
-          className={cn('block whitespace-pre-wrap break-words', li !== lines.length - 1 && 'min-h-[0.9em]')}
-        >
-          {renderLine(line)}
-        </span>
-      ))}
-    </>
-  )
+  // breaks are explicit segments now (expandSpacing); text stays inline
+  // so formulas never get pushed onto their own line
+  return <span className="inline whitespace-pre-wrap break-words">{renderLine(value)}</span>
 }
 
 
@@ -1623,15 +1732,17 @@ export function MathText({
 }) {
   const text = option ? stripLeakedAnswer(rawText) : rawText
   const table = useMemo(() => splitPipeTable(text), [text])
-  const segments = useMemo(() => (table ? [] : parseSegments(text)), [text, table])
+  const segments = useMemo(
+    () => (table ? [] : expandSpacing(option ? parseSegments(text) : promoteStandaloneMath(parseSegments(text)))),
+    [text, table, option])
   if (table) {
     const cols = Math.max(...table.rows.map(r => r.length))
     return (
       <span className={cn('math-text block', className)}>
         {table.before.trim() && <MathText text={table.before} />}
         <span
-          className="math-table-scroll my-2 grid gap-x-3 gap-y-1.5 overflow-x-auto rounded-lg border border-white/10 p-2"
-          style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}
+          className="math-table-scroll my-2.5 grid gap-x-3 gap-y-2.5 overflow-x-auto rounded-lg border border-border p-2.5"
+          style={{ gridTemplateColumns: `auto repeat(${Math.max(cols - 1, 0)}, minmax(7rem, 1fr))`, minWidth: cols > 2 ? `${cols * 7}rem` : undefined }}
         >
           {table.rows.map((row, ri) =>
             Array.from({ length: cols }, (_, ci) => (
@@ -1659,6 +1770,9 @@ export function MathText({
       )}
     >
       {segments.map((s, i) => {
+        if (s.kind === 'break') {
+          return <span key={i} aria-hidden className={s.value === 'para' ? 'math-break block h-[0.55em]' : 'math-break block h-[0.18em]'} />
+        }
         if (s.kind === 'text') return <TextChunk key={i} value={s.value} />
         if (s.kind === 'inline') {
           const len = visibleLength(s.value)

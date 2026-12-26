@@ -272,14 +272,14 @@
 }
 
 /* KaTeX rendering */
-.katex {
+.math-text .katex, .katex {
   font-size: 1.06em;
   /* keep tall fractions aligned with surrounding text without clipping */
   display: inline-block;
   line-height: 1.2;
 }
 .katex-display {
-  margin: 0.75rem 0;
+  margin: 0.45rem 0;
   overflow-x: auto;
   overflow-y: hidden;
   padding-bottom: 2px;
@@ -321,9 +321,10 @@
   white-space: nowrap;
 }
 .math-text .katex-display {
+  margin: 0.45rem 0;
   overflow-x: auto;
   overflow-y: hidden;
-  padding: 0.25rem 0.15rem 0.4rem;
+  padding: 0.15rem 0.15rem 0.25rem;
 }
 .math-text .katex-display > .katex {
   display: block;
@@ -750,3 +751,8 @@ button{ -webkit-tap-highlight-color:transparent; }
 /* Solid dark hero panel (PageHeader): no ambient shape behind text, guaranteed contrast in both themes */
 .nx-hero-panel{ background:#0f1220; color:#fff; }
 .nx-hero-panel .bg-clip-text{ background-image:linear-gradient(90deg,#a5b4fc,#67e8f9) !important; }
+
+/* display math flush at block edges; previews don't waste a clamped line on spacers */
+.math-text > :first-child .katex-display { margin-top: 0; }
+.math-text > :last-child .katex-display { margin-bottom: 0; }
+[class*='line-clamp'] .math-break { display: none; }

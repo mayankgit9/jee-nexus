@@ -72,7 +72,7 @@ function ZoomableImage({ src, alt, caption, attribution, tall }: { src: string; 
   const [failed, setFailed] = useState(false)
   const [loaded, setLoaded] = useState(false)
   return (
-    <figure className="my-4">
+    <figure className="my-3">
       {failed ? (
         // PART B: honest placeholder when an image fails to load — never a silent blank box
         <div className="flex flex-col items-center gap-2 rounded-[1.5rem] border border-dashed border-border bg-muted/30 px-4 py-8 text-center backdrop-blur">
@@ -249,7 +249,7 @@ export function SolutionView({ solution, result, questionId, loggedIn, onRequire
           <ul className="space-y-1.5">
             {(current.formulas ?? []).map((f, i) => (
               <li key={i} className="min-w-0 rounded-xl border-l-[3px] border-primary/50 bg-background/50 py-1.5 pl-3 pr-2 break-words text-sm">
-                <MathText text={`$${f}$`} />
+                <MathText text={f.includes('$') ? f.replace(/\n+/g, ' ') : `$${f}$`} />
               </li>
             ))}
           </ul>
@@ -270,7 +270,7 @@ export function SolutionView({ solution, result, questionId, loggedIn, onRequire
           </div>
         </details>
       ) : (
-        <div className="sol-body text-[15px] leading-[1.85]">
+        <div className="sol-body text-[15px] leading-[1.72]">
           <MathText text={current.body} />
         </div>
       )}
@@ -644,7 +644,7 @@ export function QuestionCard({
             </div>
           </details>
         ) : (
-          <div className="mt-4 break-words text-base leading-[1.85] sm:text-[1.05rem]">
+          <div className="mt-4 break-words text-base leading-[1.72] sm:text-[1.05rem]">
             <MathText text={question.text} />
           </div>
         )}

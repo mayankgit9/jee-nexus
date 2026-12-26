@@ -859,7 +859,7 @@ function EntryCard({
                   <ul className="space-y-1.5">
                     {(sol.formulas ?? []).map((f, i) => (
                       <li key={i} className="min-w-0 break-words border-l-2 border-violet-400/40 pl-3 text-sm">
-                        <MathText text={`$${f}$`} />
+                        <MathText text={f.includes('$') ? f.replace(/\n+/g, ' ') : `$${f}$`} />
                       </li>
                     ))}
                   </ul>

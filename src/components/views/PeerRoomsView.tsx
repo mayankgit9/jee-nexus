@@ -576,7 +576,7 @@ export function PeerRoomsView({ user, initialCode }: { user: SessionUser | null;
                 {current.question.type === 'mcq_multi' && ' · multiple correct'}
                 {current.question.type === 'numerical' && ' · numerical'}
               </p>
-              <div className="mt-3 rounded-[1.5rem] border border-border/70 bg-card/70 p-5">
+              <div className="mt-3 rounded-[1.5rem] border border-border/70 bg-card/70 p-5 text-[15px] leading-[1.72]">
                 <MathText text={current.question.text} />
                 {current.question.images.filter((img)=>!/^option\s*[a-d]$/i.test(img.caption??'')).map((img) => (
                    

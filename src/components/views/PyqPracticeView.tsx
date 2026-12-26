@@ -306,7 +306,7 @@ export function PyqPracticeView({ yearParam, subjectParam, chapterParam, loggedI
               <div className="h-full rounded-full bg-[image:var(--nx-grad)] transition-[width] duration-500 motion-reduce:transition-none" style={{ width: `${((idx + 1) / questions.length) * 100}%` }} />
             </div>
             <div className="surface relative mt-4 overflow-hidden rounded-[2rem] p-5 backdrop-blur-xl before:absolute before:inset-x-10 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-subj-physics/70 before:to-transparent before:content-[''] sm:p-7 md:p-8">
-              <div className="text-base leading-[1.85] sm:text-[1.05rem]"><MathText text={current.text} /></div>
+              <div className="text-base leading-[1.72] sm:text-[1.05rem]"><MathText text={current.text} /></div>
               {current.images.map((img, i) => (
                 <FigureImage key={i} src={img.url} alt={img.altText} caption={img.caption ?? undefined} />
               ))}
