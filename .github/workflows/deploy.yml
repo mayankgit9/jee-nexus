@@ -5,6 +5,12 @@ on:
   push:
     branches: [main]
 
+# Chunked syncs push several commits in a row; only the newest needs to
+# deploy, so cancel superseded runs instead of queueing a deploy per chunk.
+concurrency:
+  group: deploy-cloudflare-workers
+  cancel-in-progress: true
+
 jobs:
   deploy:
     runs-on: ubuntu-latest

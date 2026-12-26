@@ -38,5 +38,16 @@
   },
   "observability": {
     "enabled": true
+  },
+  // OpenNext Durable Object classes exported by .open-next/worker.js.
+  // These namespaces are already provisioned on the live Worker (the manual
+  // deploy helper declares the same exports); without this block
+  // `wrangler deploy` fails reconciliation with
+  // provisioned_class_missing_from_config, which broke GitHub Actions
+  // auto-deploy on every push.
+  "exports": {
+    "DOQueueHandler": { "type": "durable-object", "storage": "sqlite" },
+    "DOShardedTagCache": { "type": "durable-object", "storage": "sqlite" },
+    "BucketCachePurge": { "type": "durable-object", "storage": "sqlite" }
   }
 }
