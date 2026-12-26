@@ -343,6 +343,8 @@ type MathContext = {
   after: string
   /** whole field, for system/wavelength/etc. detection */
   field: string
+  /** rendering an answer option (bare digit-π forms are π there) */
+  option?: boolean
 }
 
 const UNI_SUB: Record<string, string> = {
@@ -826,7 +828,7 @@ function normalizeMath(input: string, ctx?: MathContext): string {
     // angle variable, sin p = 1/√5, and stays)
     .replace(/(\\(?:sin|cos|tan)(?:\s*\d)?\s*\(?\s*(?:\d+)?)\\mathit\{p\}(?=\\mathit\{x\})/g, '$1\\pi')
     // π − inverse trig: p − sin⁻¹(63/65) options (18 occ)
-    .replace(/\\mathit\{p\}(\s*-\s*\\(?:sin|cos|tan)(?:\\,)?\^\{-)/g, '\\pi$1')
+    .replace(/\\mathit\{p\}(\s*-\s*\\(?:sin|cos|tan)\s*(?:\\,)?\s*\^\{-)/g, '\\pi$1')
     // collapsed π-fraction: sin p\frac{2}{2} is sin(π/2), cos2p\frac{3}{3},
     // Area = p\frac{1}{6} + … — glyph only, structure is a data fix;
     // gated on trig/π/area in the segment so parameter p\frac{2}{4} stays
@@ -1175,6 +1177,41 @@ function normalizeMath(input: string, ctx?: MathContext): string {
       // same trig field (segment alone carries no π to gate on)
       .replace(/(\d+)\\mathit\{p\}(?=\s*[-+]\s*\\mathit\{a\}(?:\s*[,)\]]|$))/g, '$1\\pi')
   }
+  // π-as-p in answer options (audit 2026-12-26): a whole option
+  // "$2\mathit{p}$" / "$\mathit{p}$" is 2π/π in every corpus occurrence
+  // (54 options, maths+physics, none chemistry); fraction-coefficient
+  // $\frac{4}{3}\mathit{p}$, $(\mathit{p}-2)$, $(7\mathit{p}-5)$,
+  // $\frac{\mathit{p}-1}{4}$, $\sqrt{\mathit{p}}$ likewise. Guards keep
+  // subscripted p_1, the (p,q) parameter pair and orbital 2p_x.
+  if (ctx?.option && out.includes('\\mathit{p}') && !out.includes('\\mathit{q}')) {
+    out = out
+      .replace(/^(\s*-?\d*)\\mathit\{p\}(\s*)$/, '$1\\pi$2')
+      .replace(/(\\frac\{[^{}]*\}\{[^{}]*\})\\mathit\{p\}(?=\s*(?:$|[-+),;\]]))/g, '$1\\pi')
+      .replace(/\(\s*(-?\d*)\\mathit\{p\}(\s*[-+]\s*\d+\s*\))/g, '($1\\pi$2')
+      .replace(/\(\s*(\d+)(\s*[-+]\s*)\\mathit\{p\}(\s*\))/g, '($1$2\\pi$3')
+      .replace(/\{\s*(-?\d*)\\mathit\{p\}(\s*[-+]\s*\d+\s*\})/g, '{$1\\pi$2')
+      .replace(/\\sqrt\{(-?\d*)\\mathit\{p\}\}/g, '\\sqrt{$1\\pi}')
+      .replace(/\\mathit\{p\}\^\{2\}(?=\s*(?:$|[-+),;\]]))/g, '\\pi^{2}')
+      .replace(/\\frac\{\\mathit\{p\}2\}/g, '\\frac{\\pi^{2}}')
+      .replace(/\{\s*(\d+)(\s*[-+]\s*)\\mathit\{p\}(\s*\})/g, '{$1$2\\pi$3')
+      .replace(/([-+]\s*)\\mathit\{p\}(\s*)$/, '$1\\pi$2')
+      .replace(/(\\(?:sin|cos|tan)[^=]*?[-+]\s*)\\mathit\{p\}(\s*)$/, '$1\\pi$2')
+      .replace(/\\mathit\{e\}\^\{\\mathit\{p\}2\}/g, '\\mathit{e}^{\\pi^{2}}')
+      .replace(/(\d+)\\mathit\{p\}(\s*=\s*\d+\s*)$/, '$1\\pi$2')
+      .replace(/\\mathit\{p\}(?=\s*[-+]\s*\\sqrt)/g, '\\pi')
+      .replace(/(\))\s*\\mathit\{p\}(\s*)$/, '$1\\pi$2')
+      .replace(/\\frac\{\\mathit\{p\}\}\{(\d*\\sqrt)/g, '\\frac{\\pi}{$1')
+      .replace(/\\mathit\{p\}(\\frac\{\\sqrt)/g, '\\pi$1')
+    if (/\\(?:sin|cos|tan)\b/.test(out)) {
+      out = out.replace(/\{(\\mathit\{p\})\}/g, '{\\pi}')
+    }
+  }
+  // segment already contains π: a remaining bare \mathit{p} (not
+  // subscripted, no q-pair) is the same π (=\mathit{p}-\sqrt2 after
+  // y'(π/4), \frac{\pi}{2}-\frac{1}{\mathit{p}})
+  if (out.includes('\\pi') && out.includes('\\mathit{p}') && !out.includes('\\mathit{q}')) {
+    out = out.replace(/(?<!_\{)(?<!\^\{)\\mathit\{p\}(?![a-zA-Z0-9_^]|\\mathit\{|\\,[_^])/g, '\\pi')
+  }
   {
     const introduced = new Set<string>()
     for (const mm of field.matchAll(/(?:angle|amplitude|deflection|inclination|displacement|deviation)[^$]{0,40}\$\\mathit\{t\}_\{(\d)\}/gi)) {
@@ -1264,6 +1301,11 @@ function normalizeMath(input: string, ctx?: MathContext): string {
     // skip inside \text{}/\mathrm{} bodies
     .replace(/(?<![A-Za-z0-9.\[])(\d+(?:\.\d+)?)(m\/s|km\/h|rad\/s|cm\/s|kg\/m|J\/mol|g\/mol|kJ\/mol|mL\/mol|cm|mm|km|kg|mol|Hz|Pa|atm|eV|kJ|nm|mL|rad|rpm|mmHg|moles)(?![A-Za-z])/g,
       (m, num, unit, offset, str) => /\\(?:text|mathrm)\{[^{}]*$/.test(str.slice(Math.max(0, offset - 40), offset)) ? m : `${num}\\,\\mathrm{${unit}}`)
+    // ohm unit glued to a number: 6.28\Omega, 30k\Omega, 5\times10^3\Omega
+    // (Daily-10 Q1 2026-12-26 rendered "6.28Ω" with no gap)
+    .replace(/(\d)([kMG])\\Omega\b/g, '$1\\,\\mathrm{$2}\\Omega')
+    .replace(/(\d|\})\s*\\Omega\b/g, (m, pre: string, offset: number, str: string) =>
+      /\\mathrm\{[kMG]$/.test(str.slice(0, offset)) ? m : `${pre}\\,\\Omega`)
   // commands introduced above glued to a following letter are undefined
   // ("\lambdae" from λ_e flattened, "\ellB" from ℓB, "\mut" from μt)
   out = out.replace(
@@ -1273,11 +1315,14 @@ function normalizeMath(input: string, ctx?: MathContext): string {
 }
 
 /** Split raw text into text / inline math / display math segments */
-export function parseSegments(rawInput: string): Segment[] {
+export function parseSegments(rawInput: string, opts?: { option?: boolean }): Segment[] {
   // NBSP runs force overflow; bare \ce{...} in prose (1,461 occ) only
   // parses inside math, so wrap it
   const input = (() => {
     const src = rawInput.replace(/\u00a0{2,}/g, ' ').replace(/(?<![A-Za-z$])p\s*=\s*22\/7/g, '$\\pi = 22/7$')
+      // closing paren stranded outside math: "$V=260\sin (628t$ )" (Daily Q1)
+      .replace(/\$([^$\n]*)\$\s*\)/g, (m, inner: string) =>
+        (inner.match(/\(/g)?.length ?? 0) > (inner.match(/\)/g)?.length ?? 0) ? `$${inner})$` : m)
     let out = ''
     let inMath = false
     let mathStart = -1
@@ -1331,6 +1376,7 @@ export function parseSegments(rawInput: string): Segment[] {
         before: input.slice(Math.max(0, m.index - 200), m.index),
         after: input.slice(re.lastIndex, re.lastIndex + 80),
         field: input,
+        option: opts?.option,
       })
       // NTA blank placeholders ("$________ m$") are not math — typesetting
       // them yields subscript garbage. Render as plain text instead.
@@ -1803,7 +1849,7 @@ export function MathText({
   const text = option ? stripLeakedAnswer(rawText) : rawText
   const table = useMemo(() => splitPipeTable(text), [text])
   const segments = useMemo(
-    () => (table ? [] : expandSpacing(option ? parseSegments(text) : promoteStandaloneMath(parseSegments(text)))),
+    () => (table ? [] : expandSpacing(option ? parseSegments(text, { option: true }) : promoteStandaloneMath(parseSegments(text)))),
     [text, table, option])
   if (table) {
     const cols = Math.max(...table.rows.map(r => r.length))

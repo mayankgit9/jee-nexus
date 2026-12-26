@@ -256,24 +256,18 @@ export function SolutionView({ solution, result, questionId, loggedIn, onRequire
         </div>
       )}
 
-      {current.solutionImages.map((img, i) => (
-        <ZoomableImage key={i} src={img.url} alt={img.altText} caption={img.caption} tall />
-      ))}
-
-      {current.solutionImages.length > 0 ? (
-        <details className="sol-body mt-1">
-          <summary className="cursor-pointer select-none py-1 text-xs font-medium text-muted-foreground hover:text-foreground">
-            View text transcription of the solution
-          </summary>
-          <div className="mt-2 text-sm leading-relaxed text-muted-foreground">
-            <MathText text={current.body} />
-          </div>
-        </details>
-      ) : (
+      {/* Worked solution text is always shown — collapsing it behind a
+          "transcription" toggle when a solution diagram existed hid the
+          worked solution on 2,442 questions (regression 2026-12-26). */}
+      {current.body?.trim() && (
         <div className="sol-body text-[15px] leading-[1.72]">
           <MathText text={current.body} />
         </div>
       )}
+
+      {current.solutionImages.map((img, i) => (
+        <ZoomableImage key={i} src={img.url} alt={img.altText} caption={img.caption} tall />
+      ))}
 
       {current.commonMistakes && (
         <div className="mt-4 rounded-2xl border border-rose-500/25 bg-rose-500/[0.06] p-4 backdrop-blur">
@@ -367,6 +361,8 @@ export function QuestionCard({
   const [shareSending, setShareSending] = useState(false)
   const [savedOffline, setSavedOffline] = useState(false)
   const startedAt = useRef(Date.now())
+  const solutionFetchRef = useRef<string | null>(null)
+  const [solutionFetchFailed, setSolutionFetchFailed] = useState(false)
   const hintsUsedRef = useRef(0)
 
   useEffect(() => {
@@ -381,6 +377,8 @@ export function QuestionCard({
     setHintsAvailable(null)
     hintsUsedRef.current = 0
     setSavedOffline(false)
+    solutionFetchRef.current = null
+    setSolutionFetchFailed(false)
   }, [question.id, initialResult, question.bookmarked])
 
   const isMcq = question.type === 'mcq_single' || question.type === 'mcq_multi'
@@ -441,6 +439,28 @@ export function QuestionCard({
 
   /** Library browsing: fetch the solution WITHOUT grading or recording an
    *  attempt (the submit endpoint treats an answer-less request as a reveal). */
+  // Answered result without a solution (guest Daily-10 revisit seeds
+  // verdict-only results from local storage; offline queue likewise):
+  // fetch the worked solution instead of dead-ending on "not available".
+  useEffect(() => {
+    if (!result || result.solution || solutionFetchRef.current === question.id) return
+    solutionFetchRef.current = question.id
+    let cancelled = false
+    apiWithRetry<{ result: SubmittedResult }>('/api/questions/submit', { questionId: question.id, revealSolution: true })
+      .then((r) => {
+        if (cancelled || !r.result.solution) return
+        setResult((prev) => prev ? {
+          ...prev,
+          solution: r.result.solution,
+          correctOptions: prev.correctOptions ?? r.result.correctOptions,
+          numericalAnswer: prev.numericalAnswer ?? r.result.numericalAnswer,
+          numericalTolerance: prev.numericalTolerance ?? r.result.numericalTolerance,
+        } : prev)
+      })
+      .catch(() => { if (!cancelled) setSolutionFetchFailed(true) })
+    return () => { cancelled = true }
+  }, [result, question.id])
+
   const reveal = async () => {
     if (submitting) return
     setSubmitting(true)
@@ -448,7 +468,8 @@ export function QuestionCard({
       // Reveal records no attempt — safe to retry through a transient 503
       // instead of dead-ending on "Could not load solution".
       const r = await apiWithRetry<{ result: SubmittedResult }>('/api/questions/submit', { questionId: question.id, revealSolution: true })
-      setResult(r.result)
+      // preserve an existing verdict when reveal is a solution retry
+      setResult((prev) => prev && prev.isCorrect !== null ? { ...r.result, isCorrect: prev.isCorrect } : r.result)
     } catch (e) {
       toast({ title: 'Could not load solution', description: (e as Error).message, variant: 'destructive' })
     } finally {
@@ -850,8 +871,17 @@ export function QuestionCard({
         )}
 
         {result && !result.solution && (
-          <p className="mt-5 rounded-[1.5rem] border border-dashed border-border bg-background/40 p-5 text-sm leading-relaxed text-muted-foreground backdrop-blur">
-            Worked solution not available for this question yet{result.correctOptions ? <> — correct answer: <span className="font-semibold text-foreground">{result.correctOptions.map((i) => OPTION_LABELS[i]).join(', ')}</span></> : result.numericalAnswer !== undefined ? <> — correct answer: <span className="font-semibold text-foreground">{result.numericalAnswer}</span></> : ''}.
+          <p className="mt-5 flex flex-wrap items-center gap-3 rounded-[1.5rem] border border-dashed border-border bg-background/40 p-5 text-sm leading-relaxed text-muted-foreground backdrop-blur">
+            {solutionFetchFailed ? (
+              <>
+                <span>Could not load the worked solution{result.correctOptions ? <> — correct answer: <span className="font-semibold text-foreground">{result.correctOptions.map((i) => OPTION_LABELS[i]).join(', ')}</span></> : result.numericalAnswer !== undefined ? <> — correct answer: <span className="font-semibold text-foreground">{result.numericalAnswer}</span></> : ''}.</span>
+                <Button size="sm" variant="outline" className="rounded-full" onClick={() => { solutionFetchRef.current = null; setSolutionFetchFailed(false); reveal() }}>
+                  Retry solution
+                </Button>
+              </>
+            ) : (
+              <span className="inline-flex items-center gap-2"><Loader2 className="h-4 w-4 animate-spin" /> Loading worked solution…</span>
+            )}
           </p>
         )}
         {/* solution */}
