@@ -19,7 +19,7 @@ import { ResultScreen, type ResultView } from '@/components/exam/ResultScreen'
 import { api, useApi, formatDuration } from '@/lib/client'
 import type { SubjectKey } from '@/lib/types'
 import { toast } from '@/hooks/use-toast'
-import { cn } from '@/lib/utils'
+import { cn, displayTopicLabel } from '@/lib/utils'
 import { isOutOfSyllabusChapter, OUT_OF_SYLLABUS_NOTE } from '@/lib/syllabus'
 import { HyperGeometry } from '@/components/nexus/HyperGeometry'
 import { useLanguage } from '@/lib/i18n'
@@ -1560,12 +1560,12 @@ function CreateTestWizard({ seed, onCancel, onCreated }: {
                       <div className="max-h-44 overflow-y-auto rounded-[1.25rem] border border-border/70 bg-background/25 p-2.5">
                         <div className="flex flex-wrap gap-1.5">
                           {availableTopics
-                            .filter((t) => !topicSearch.trim() || t.name.toLowerCase().includes(topicSearch.trim().toLowerCase()))
+                            .filter((t) => !topicSearch.trim() || t.name.toLowerCase().includes(topicSearch.trim().toLowerCase()) || displayTopicLabel(t.name).toLowerCase().includes(topicSearch.trim().toLowerCase()))
                             .slice(0, 100)
                             .map((t) => (
                               <BuilderChip key={t.name} active={topics.includes(t.name)}
                                 onClick={() => setTopics((a) => a.includes(t.name) ? a.filter((x) => x !== t.name) : [...a, t.name])}>
-                                {t.name} <span className="ml-1 text-[11px] opacity-60">{t.questionCount}</span>
+                                {displayTopicLabel(t.name)} <span className="ml-1 text-[11px] opacity-60">{t.questionCount}</span>
                               </BuilderChip>
                             ))}
                         </div>

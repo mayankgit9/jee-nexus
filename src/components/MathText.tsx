@@ -761,6 +761,10 @@ function normalizeMath(input: string, ctx?: MathContext): string {
     // 4π ε0: \mathit{p}\mathit{e}0 is π·ε₀ in every corpus occurrence
     .replace(/\\mathit\{p\}\\mathit\{e\}0/g, '\\pi\\varepsilon_0')
     .replace(/\\mathit\{p\}\\mathit\{e\}_\{0\}/g, '\\pi\\varepsilon_0')
+    // 4π ε0 with ε already restored: 4\mathit{p}\varepsilon_0, q^2π ε0
+    .replace(/\\mathit\{p\}(?=\\mathit\{\\varepsilon|\\varepsilon)/g, '\\pi')
+    // Bohr angular momentum h/π (2h/π, 8h/π options)
+    .replace(/\\frac\{\\mathit\{h\}\}\{\\mathit\{p\}\}/g, '\\frac{\\mathit{h}}{\\pi}')
     // π bond vs 2p orbital: \mathit{p}2\mathit{p}_{x} is π2p_x
     .replace(/\\mathit\{p\}2\\mathit\{p\}_/g, '\\pi 2\\mathit{p}_')
     // area/circumference: pr^2, 2pr, 2pf (f = frequency)
@@ -793,6 +797,9 @@ function normalizeMath(input: string, ctx?: MathContext): string {
     // pendulum/SHM numerator over a radical: 2\frac{p}{\sqrt{L/g}} and
     // \frac{p}{\sqrt{2}} are π (176 occ, no momentum counterexample)
     .replace(/\\frac\{(\d*)\\mathit\{p\}\}\{\\sqrt/g, '\\frac{$1\\pi}{\\sqrt')
+    .replace(/(\d)\\frac\{\\mathit\{p\}\}\{\\frac/g, '$1\\frac{\\pi}{\\frac')
+    .replace(/\\mathit\{p\}3\\mathit\{e\}0/g, '\\pi^{3}\\varepsilon_{0}')
+    .replace(/(\d+)\\mathit\{p\}\^\{2\}(?=\\mathit\{\\varepsilon|\\varepsilon)/g, '$1\\pi^{2}')
     // \frac{2p}{T} / \frac{2p}{l} / \frac{2p}{o} is 2π/T, 2π/λ, 2π/ω
     // (2p/m momentum and 6p/a parameter are excluded by the letter set);
     // 2\frac{p}{o} is the same collapsed form, \frac{p}{o} is π/ω
@@ -874,6 +881,34 @@ function normalizeMath(input: string, ctx?: MathContext): string {
     .replace(/\\mathit\{o\}(?=\\mathit\{[LC]\}|[LC](?![a-zA-Z]))/g, '\\omega')
     .replace(/\\frac\{\\mathit\{o\}\}\{\\mathit\{k\}\}/g, '\\frac{\\omega}{\\mathit{k}}')
     .replace(/\\mathit\{A\}\\mathit\{o\}(?=\\(?:cos|sin))/g, '\\mathit{A}\\omega')
+    .replace(/\(\\mathit\{o\}1-\s*\\mathit\{o\}2\)/g, '(\\omega_{1}-\\omega_{2})')
+    // flattened ω scripts in options: I1ω1^2 (o21), ω1ω2 (o1o2),
+    // mω^2 (o2), Mω0 (o0) — extraction dropped the script markers
+    .replace(/\\mathit\{o\}21(?!\d)/g, '\\omega_{1}^{2}')
+    .replace(/\\mathit\{o\}1\\mathit\{o\}2(?!\d)/g, '\\omega_{1}\\omega_{2}')
+    .replace(/(?<!_\{)\\mathit\{o\}2(?!\d)/g, '\\omega^{2}')
+    .replace(/\\mathit\{o\}0(?!\d)/g, '\\omega_{0}')
+    // slash / bracket / fraction forms: 8ω/3, ω(R1+R2), ω(E×k),
+    // sin[ω(t-z/c)], ω·M/(M+m) written ω\frac{M}{M+m}
+    .replace(/(?<!\\mathit\{[A-Za-z]\})(?<!_\{)(?<!\^\{)\\mathit\{o\}(?=\s*(?:\/|\(|\[|\\frac))/g, '\\omega')
+    // amplitude/field times ω at a term end: aω (speed), Bω, πabBω/R
+    .replace(/\\mathit\{([aB])\}\\mathit\{o\}(?=\s*(?:$|[}\])]))/g, '\\mathit{$1}\\omega')
+    // ωk / ωE0 wave relations (E^o standard potential is superscript-guarded)
+    .replace(/(?<![A-Za-z}])\\mathit\{o\}(?=\\mathit\{[A-Z]\}|[kEB](?![a-z]))/g, '\\omega')
+    .replace(/\\mathit\{m\}\\mathit\{o\}(?=\s*(?:$|[}\])]))/g, '\\mathit{m}\\omega')
+    .replace(/\\mathit\{m\}\\mathit\{o\}(?=I|\\mathit\{I\})/g, '\\mu_{0}')
+    .replace(/\\mathit\{l\}\\mathit\{o\}(?![a-zA-Z])/g, '\\lambda_{0}')
+    .replace(/\\mathit\{l\}\\mathit\{i\}(?![a-zA-Z])/g, '\\lambda_{i}')
+    // subscript o is zero, not omega: B0, v0, T0, C0, I0, ε0
+    // (Δ_o octahedral splitting keeps its letter o)
+    .replace(/\\mathit\{E\}\^\{\\mathit\{o\}_/g, '\\mathit{E}^{\\circ}_')
+    .replace(/\\mathit\{m\}_\{\\mathit\{o\}\}/g, '\\mu_{0}')
+    .replace(/\\mathit\{e\}_\{\\mathit\{o\}\}/g, '\\varepsilon_{0}')
+    .replace(/\\mathit\{l\}_\{\\mathit\{o\}\}/g, '\\lambda_{0}')
+    .replace(/_\{\\mathit\{o\}([23])\}/g, '_{0}^{$1}')
+    .replace(/_\{\\mathit\{o\}\}([23])(?!\d)/g, '_{0}^{$1}')
+    .replace(/(?<!\\Delta)_\{\\mathit\{o\}\}/g, '_{0}')
+    .replace(/(?<!\\Delta)_\{o\}/g, '_{0}')
     // ---- θ (was \mathit{t}) in-segment contexts; bare t elsewhere is
     // time / a substitution variable and stays ----
     // θ = 30°, 0°<θ<90° (degree mark already normalized to ^\circ)
@@ -1206,6 +1241,45 @@ function normalizeMath(input: string, ctx?: MathContext): string {
       out = out.replace(/\{(\\mathit\{p\})\}/g, '{\\pi}')
     }
   }
+  if (ctx?.option && out.includes('\\mathit{p}') && !out.includes('\\mathit{q}')) {
+    out = out
+      // 2π/(3√3), 2π/√5-style radical denominators
+      .replace(/\\frac\{(\d+)\\mathit\{p\}\}\{(\d+)\\sqrt/g, '\\frac{$1\\pi}{$2\\sqrt')
+      // area/integral answers: 3π+8, 6π-16, 2+3π, 3π-50log, 0.128π N·m
+      .replace(/(\d+(?:\.\d+)?)\\mathit\{p\}(?=\s*(?:[-+]\s*(?:\d|\\frac|\\log)|\\mathrm\{|\\text\{|[,)\]]|$))/g, '$1\\pi')
+      .replace(/(^|[-+({\s])\\mathit\{p\}(?=\s*(?:[-+]\s*(?:\d|\\frac|\\tan)|\\tan\s*\^\{-|\\sqrt|\\mathit\{a\}0))/g, '$1\\pi')
+      // flattened π²: √2π²/8, ML²/π², 8π²ε0, 4π²r³, 24-π²
+      .replace(/(?<=[\d{+\-}])\\mathit\{p\}2(?=[}\s+\-]|\\mathit\{|\\varepsilon|[A-Z](?![a-z]))/g, '\\pi^{2}')
+      // 6πa0 de Broglie / orbit options
+      .replace(/(\d+)\\mathit\{p\}(?=\\mathit\{a\}(?:0|_\{0\}))/g, '$1\\pi')
+      // 2π over a nested fraction (pendulum/oscillation options)
+      .replace(/(\d)\\frac\{\\mathit\{p\}\}\{\\frac/g, '$1\\frac{\\pi}{\\frac')
+      .replace(/\\frac\{\\mathit\{p\}\}\{\\mathit\{k\}\}/g, '\\frac{\\pi}{\\mathit{k}}')
+      // π times a letter in a fraction: πabBω/R, πF/√(mk), πm/IB;
+      // denominator πd, πN, πb, πl, π√(mk), π(a²+b²), πeB
+      .replace(/\\frac\{\\mathit\{p\}(?=\\mathit\{[a-zA-Z]\})/g, '\\frac{\\pi')
+      .replace(/\}\{\\mathit\{p\}(?=\\mathit\{[a-zA-Z]\}|\\sqrt|\()/g, '}{\\pi')
+      .replace(/\}\{(\d+)\\mathit\{p\}(?=\()/g, '}{$1\\pi')
+      .replace(/^\\mathit\{p\}(?=\\mathit\{[a-z]\}\\mathit\{[a-z]\})/g, '\\pi')
+      .replace(/^\\mathit\{p\}(?=\\mathit\{a\}\^\{)/g, '\\pi')
+      // sin[200π(y+ct)] wave options
+      .replace(/(\d+)\\mathit\{p\}(?=\()/g, (m, coef: string, _o: number, str: string) =>
+        /\\(?:sin|cos)\b/.test(str) ? `${coef}\\pi` : m)
+      // e^π / e^-20π integral answers; 4π² unit, 3π²y DE options
+      .replace(/\\mathit\{e\}(?:_\{\\mathit\{p\}\}|\^\{\\mathit\{p\}\})/g, '\\mathit{e}^{\\pi}')
+      .replace(/\^\{(-\d+)\\mathit\{p\}\}/g, '^{$1\\pi}')
+      .replace(/(\d+)\\mathit\{p\}\^\{2\}(?=\\mathrm\{|\\mathit\{y\})/g, '$1\\pi^{2}')
+      .replace(/\\mathit\{p\}(?=L(?![a-z])|\\mathit\{l\}\})/g, '\\pi')
+      .replace(/(\d+)\\mathit\{p\}(?=\\hat)/g, '$1\\pi')
+      .replace(/(\\sin\s*\d*)\\mathit\{p\}(?=\[)/g, '$1\\pi')
+      .replace(/^\\mathit\{p\}(?=\\log)/g, '\\pi')
+      .replace(/\\mathit\{p\}\^\{2\}(?=\(1[+-]\\frac\{\\pi)/g, '\\pi^{2}')
+      .replace(/(\d+)\\mathit\{p\}(?:\\,)?\^\{2\}(?=\\mathit\{y\})/g, '$1\\pi^{2}')
+    // bare π denominator: μ/π, 1/π, √50/π (K_p pressure options keep p)
+    if (!out.includes('\\mathit{K}_{\\mathit{p}}')) {
+      out = out.replace(/\}\{\\mathit\{p\}\}/g, '}{\\pi}')
+    }
+  }
   // segment already contains π: a remaining bare \mathit{p} (not
   // subscripted, no q-pair) is the same π (=\mathit{p}-\sqrt2 after
   // y'(π/4), \frac{\pi}{2}-\frac{1}{\mathit{p}})
@@ -1303,6 +1377,8 @@ function normalizeMath(input: string, ctx?: MathContext): string {
       (m, num, unit, offset, str) => /\\(?:text|mathrm)\{[^{}]*$/.test(str.slice(Math.max(0, offset - 40), offset)) ? m : `${num}\\,\\mathrm{${unit}}`)
     // ohm unit glued to a number: 6.28\Omega, 30k\Omega, 5\times10^3\Omega
     // (Daily-10 Q1 2026-12-26 rendered "6.28Ω" with no gap)
+    // value+unit display: 0.128π N·m, 4π² m s^-2 (thin space, not glued)
+    .replace(/(\\pi|\\omega)(\^?\{?\d*\}?)(\\(?:mathrm|text)\{)/g, '$1$2\\,$3')
     .replace(/(\d)([kMG])\\Omega\b/g, '$1\\,\\mathrm{$2}\\Omega')
     .replace(/(\d|\})\s*\\Omega\b/g, (m, pre: string, offset: number, str: string) =>
       /\\mathrm\{[kMG]$/.test(str.slice(0, offset)) ? m : `${pre}\\,\\Omega`)
@@ -1371,8 +1447,8 @@ export function parseSegments(rawInput: string, opts?: { option?: boolean }): Se
     if (m[0] === '\\$') {
       segments.push({ kind: 'text', value: '$' })
     } else {
-      const kind = typeof m[1] === 'string' ? 'block' : 'inline'
-      const inner = normalizeMath(kind === 'block' ? m[1] : m[2], {
+      const kind = typeof m[1] === 'string' && !opts?.option ? 'block' : 'inline'
+      const inner = normalizeMath(m[1] ?? m[2], {
         before: input.slice(Math.max(0, m.index - 200), m.index),
         after: input.slice(re.lastIndex, re.lastIndex + 80),
         field: input,

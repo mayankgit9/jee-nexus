@@ -21,7 +21,7 @@ import { SUBJECT_COLORS, api, formatDuration } from '@/lib/client'
 import { dispatchStatsEvent } from '@/components/nexus/Progress'
 import { ExamRunner, type StartResponse } from '@/components/exam/ExamRunner'
 import { toast } from '@/hooks/use-toast'
-import { cn } from '@/lib/utils'
+import { cn, displayTopicLabel } from '@/lib/utils'
 import { estimateForCustom, estimateForPaper, identifyPaper, type DifficultyMix } from '@/lib/percentile'
 
 const OPTION_LABELS = ['A', 'B', 'C', 'D', 'E', 'F']
@@ -107,7 +107,7 @@ function buildResponseSheetHtml(data: ResultView): string {
       `<ol type="A">${r.question.options.map((o) =>
         `<li${o.isCorrect ? ' style="font-weight:bold"' : ''}>${escapeHtml(o.text)}${o.isCorrect ? ' ✓' : ''}${r.yourAnswer.selectedOptions.includes(o.idx) ? ' (your answer)' : ''}</li>`).join('')}</ol>`
     return `<section>
-      <h3>Q${r.order + 1} · ${escapeHtml(r.question.publicId)} · ${escapeHtml(r.section)} · ${escapeHtml(r.question.chapterName)}${r.question.subtopic ? ` · ${escapeHtml(r.question.subtopic)}` : ''} · ${escapeHtml(r.question.difficulty)}</h3>
+      <h3>Q${r.order + 1} · ${escapeHtml(r.question.publicId)} · ${escapeHtml(r.section)} · ${escapeHtml(r.question.chapterName)}${r.question.subtopic ? ` · ${escapeHtml(displayTopicLabel(r.question.subtopic))}` : ''} · ${escapeHtml(r.question.difficulty)}</h3>
       <p><strong>${outcome}</strong> · ${r.yourAnswer.marksAwarded > 0 ? '+' : ''}${r.yourAnswer.marksAwarded} marks · ${r.yourAnswer.timeSpentSeconds}s${r.yourAnswer.markedForReview ? ' · marked for review' : ''}</p>
       <p style="white-space:pre-wrap">${escapeHtml(r.question.text)}</p>
       ${opts}
@@ -534,7 +534,7 @@ export function ResultScreen({ data: initialData, onBack, fresh = false }: { dat
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
                   <span className="flex flex-wrap items-center gap-1.5">
                     <span>Q{r.order + 1} · {r.question.publicId} · {r.question.chapterName}
-                      {r.question.subtopic && ` · ${r.question.subtopic}`} · {r.question.difficulty}</span>
+                      {r.question.subtopic && ` · ${displayTopicLabel(r.question.subtopic)}`} · {r.question.difficulty}</span>
                     {outcome === 'partial' && (
                       <Badge variant="outline" className="border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-300">partial credit</Badge>
                     )}
@@ -1039,7 +1039,7 @@ function AnalyticsSection({ attemptId }: { attemptId: string }) {
               <TableBody>
                 {report.breakdowns.topics.slice(0, 15).map((t) => (
                   <TableRow key={t.key}>
-                    <TableCell className="max-w-[180px] truncate font-medium">{t.name}</TableCell>
+                    <TableCell className="max-w-[180px] truncate font-medium">{displayTopicLabel(t.name)}</TableCell>
                     <TableCell className="max-w-[160px] truncate text-muted-foreground">{t.chapterName}</TableCell>
                     <TableCell className="capitalize" style={{ color: SUBJECT_COLORS[t.subject] }}>{t.subject}</TableCell>
                     <TableCell className="text-center">{t.total - t.unattempted}<span className="text-muted-foreground"> / {t.total}</span></TableCell>
