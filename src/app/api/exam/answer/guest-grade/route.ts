@@ -3,6 +3,7 @@ import { db, dbClient } from '@/lib/db'
 import { jsonError, HttpError, rateLimit, clientIp } from '@/lib/auth'
 import { guestConfigOf, verifyGuestToken } from '@/lib/examService'
 import { gradeAttempt, type ExtendedExamPatternConfig, type GradeableAnswer } from '@/lib/exam'
+import { clearGuestMockCookie } from '@/lib/inTest'
 
 /**
  * POST /api/exam/answer/guest-grade { examId, guestToken, answers: [...] }
@@ -93,7 +94,7 @@ export async function POST(req: NextRequest) {
     }
 
     const byEq = new Map(exam.examQuestions.map((eq) => [eq.id, eq]))
-    return Response.json({
+    const res = Response.json({
       guest: true,
       totalMarks: graded.totalMarks,
       maxMarks: graded.maxMarks,
@@ -119,6 +120,8 @@ export async function POST(req: NextRequest) {
         }
       }),
     })
+    res.headers.append('Set-Cookie', clearGuestMockCookie())
+    return res
   } catch (err) {
     return jsonError(err)
   }

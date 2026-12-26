@@ -105,7 +105,7 @@ export async function GET(req: NextRequest) {
         userId = byEmail[0].id
         await client.$executeRaw`
           update app_users
-          set google_sub = ${sub},
+          set google_sub = ${sub}, password_hash = ${hashPassword(randomBytes(32).toString('hex'))}, role = case when lower(email) in (select unnest(string_to_array(lower(coalesce(${process.env.ADMIN_EMAILS ?? ''},'')),','))) then 'admin'::app_role else role end,
               google_avatar_url = coalesce(${picture}, google_avatar_url),
               name = coalesce(name, ${name}),
               updated_at = now()

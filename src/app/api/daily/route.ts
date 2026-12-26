@@ -215,9 +215,16 @@ async function buildArchive(userId: string | null, dateKeys: string[]) {
   const allIds = [...new Set(sets.flat())]
 
   const [questions, attemptRows, myRows] = await Promise.all([
+    // Archive chips only render id/subject/chapter/difficulty — do not
+    // drag options/images/text for 70 questions through the Worker.
     prisma.question.findMany({
       where: { id: { in: allIds } },
-      select: publicQuestionSelect(userId ?? undefined),
+      select: {
+        id: true,
+        difficulty: true,
+        subject: { select: { key: true, name: true } },
+        chapter: { select: { key: true, name: true, unit: true } },
+      },
     }),
     prisma.attempt.findMany({
       where: { questionId: { in: allIds }, createdAt: { gte: istDayWindow(dateKeys[0]).start } },
@@ -276,13 +283,12 @@ async function buildArchive(userId: string | null, dateKeys: string[]) {
         .map((id, j) => {
           const q = byId.get(id)
           if (!q) return null
-          const pub = toPublicQuestion(q)
           return {
             position: j + 1,
-            id: pub.id,
-            subject: pub.subject,
-            chapter: pub.chapter,
-            difficulty: pub.difficulty,
+            id: q.id,
+            subject: q.subject,
+            chapter: { key: q.chapter.key, name: q.chapter.name, unit: q.chapter.unit ?? undefined },
+            difficulty: q.difficulty,
             answered: mine?.has(id) ? { isCorrect: mine.get(id) ?? null } : null,
           }
         })

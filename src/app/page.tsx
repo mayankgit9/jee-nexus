@@ -209,8 +209,9 @@ function AppShell() {
     }
   }, [])
 
+  useEffect(() => { const s=localStorage.getItem('nx.theme'); if(s==='light'||s==='dark') setTheme(s) },[])
   useEffect(() => {
-    document.documentElement.className = theme
+    document.documentElement.className = theme; localStorage.setItem('nx.theme',theme)
   }, [theme])
 
   // PWA (Part H): service worker + offline attempt sync (idempotent)

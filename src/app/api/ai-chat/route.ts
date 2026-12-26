@@ -202,7 +202,7 @@ async function streamByok(cfg: ByokConfig, history: Turn[]): Promise<Response> {
       parts: [{ text: t.content }],
     }))
     upstream = await fetch(url, {
-      method: 'POST',
+      method: 'POST', redirect: 'manual', signal: AbortSignal.timeout(60000),
       headers: { 'Content-Type': 'application/json', 'x-goog-api-key': cfg.key },
       body: JSON.stringify({
         contents,
@@ -212,7 +212,7 @@ async function streamByok(cfg: ByokConfig, history: Turn[]): Promise<Response> {
     })
   } else {
     upstream = await fetch(`${cfg.baseUrl}/chat/completions`, {
-      method: 'POST',
+      method: 'POST', redirect: 'manual', signal: AbortSignal.timeout(60000),
       headers: {
         'Content-Type': 'application/json',
         Authorization: `Bearer ${cfg.key}`,

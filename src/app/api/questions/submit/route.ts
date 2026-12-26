@@ -5,7 +5,7 @@ import { toPublicSolution } from '@/lib/questions'
 import { dualAnswerTag } from '@/lib/exam'
 import { autoScheduleOnMistake, recordReview } from '@/lib/revision'
 import { Prisma } from '@prisma/client'
-import { assertNotInTest } from '@/lib/inTest'
+import { assertGuestNotInMock, assertNotInTest } from '@/lib/inTest'
 
 function isCorrectMcqSingle(selected: number[], correct: number[]): boolean {
   return selected.length === 1 && correct.length === 1 && selected[0] === correct[0]
@@ -84,8 +84,10 @@ export async function POST(req: NextRequest) {
     const user = await getSessionUser()
     // Anti-cheat: no practice grading / solution reveal during a live
     // test (exam payloads carry question ids — this was a direct answer
-    // oracle mid-mock). Guests have no attempt rows; client flag guards.
+    // oracle mid-mock). Guests are covered by the guest-mock cookie/IP
+    // guard for the questions in their live sample mock.
     if (user) await assertNotInTest()
+    else await assertGuestNotInMock(req, questionId)
 
     // OFFLINE SYNC IDEMPOTENCY: a client key already present means this exact
     // submission was synced before — return the graded result WITHOUT writing

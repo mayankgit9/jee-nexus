@@ -2,6 +2,7 @@ import { NextRequest } from 'next/server'
 import { db } from '@/lib/db'
 import { jsonError, HttpError, rateLimit, clientIp } from '@/lib/auth'
 import { generateExam, ensureDefaultPatterns, newGuestToken } from '@/lib/examService'
+import { guestMockCookie, hashGuestIp } from '@/lib/inTest'
 import type { SubjectKey } from '@/lib/types'
 
 /**
@@ -41,6 +42,9 @@ export async function POST(req: NextRequest) {
         guestTokenHash: tokenHash,
         guestEndsAt: endsAt.toISOString(),
         guestDurationMinutes: durationMinutes,
+        // lets practice/hints refuse answer reveal for this mock's
+        // questions from the same connection until graded/expired
+        guestIpHash: hashGuestIp(tokenHash, clientIp(req)),
       },
     })
 
@@ -70,7 +74,7 @@ export async function POST(req: NextRequest) {
     })
     if (!exam) throw new HttpError(500, 'Guest mock could not be created')
 
-    return Response.json({
+    const res = Response.json({
       guest: true,
       examId,
       guestToken: token,
@@ -98,6 +102,8 @@ export async function POST(req: NextRequest) {
         },
       })),
     })
+    res.headers.append('Set-Cookie', guestMockCookie(examId, token, durationMinutes * 60))
+    return res
   } catch (err) {
     return jsonError(err)
   }

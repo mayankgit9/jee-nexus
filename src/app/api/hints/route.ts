@@ -2,7 +2,7 @@ import { NextRequest } from 'next/server'
 import { db } from '@/lib/db'
 import { getSessionUser, jsonError, HttpError, rateLimit } from '@/lib/auth'
 import { deriveAndSaveHints } from '@/lib/hints'
-import { assertNotInTest } from '@/lib/inTest'
+import { assertGuestNotInMock, assertNotInTest } from '@/lib/inTest'
 
 /**
  * Progressive hints (Part K, migration 0019).
@@ -23,6 +23,7 @@ export async function GET(req: NextRequest) {
 
     const questionId = req.nextUrl.searchParams.get('questionId')
     if (!questionId) throw new HttpError(400, 'questionId is required')
+    if (!user) await assertGuestNotInMock(req, questionId)
     const level = Math.min(Math.max(Number(req.nextUrl.searchParams.get('level') ?? 3), 1), 3)
 
     let hints = await db.questionHint.findUnique({ where: { questionId } })

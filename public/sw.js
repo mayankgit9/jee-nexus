@@ -84,8 +84,7 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(req)
         .then((res) => {
-          const copy = res.clone()
-          caches.open(SHELL_CACHE).then((c) => c.put('/', copy)).catch(() => {})
+          if (res.ok && path === '/') { const copy = res.clone(); caches.open(SHELL_CACHE).then((c) => c.put('/', copy)).catch(() => {}) }
           return res
         })
         .catch(() => caches.match('/').then((r) => r || caches.match('/offline').then((o) => o || caches.match('/offline.html'))))

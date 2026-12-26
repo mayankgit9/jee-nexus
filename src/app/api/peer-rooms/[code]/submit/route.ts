@@ -89,7 +89,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ cod
         section: eq.section,
         type: eq.question.type,
         correctOptions: Array.isArray(eq.question.correctOptions) ? (eq.question.correctOptions as number[]) : null,
-        numericalAnswer: eq.question.numericalAnswer ?? null,
+        numericalAnswer: late ? eq.question.numericalAnswer ?? null : null,
         numericalTolerance: eq.question.numericalTolerance ?? 0.01,
         tags: eq.question.tags,
       })),
@@ -136,8 +136,8 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ cod
           selectedOptions: a?.selectedOptions ?? null,
           numericalValue: a?.numericalValue ?? null,
           // revealed only after submission, to this seat
-          correctOptions: Array.isArray(eq.question.correctOptions) ? eq.question.correctOptions : null,
-          numericalAnswer: eq.question.numericalAnswer ?? null,
+          correctOptions: late && Array.isArray(eq.question.correctOptions) ? eq.question.correctOptions : null,
+          numericalAnswer: late ? eq.question.numericalAnswer ?? null : null,
         }
       }),
     })

@@ -815,6 +815,7 @@ export interface GuestExamConfig {
   guestEndsAt: string
   guestDurationMinutes: number
   guestGradedAt?: string
+  guestIpHash?: string
 }
 
 export function newGuestToken(): { token: string; tokenHash: string } {
