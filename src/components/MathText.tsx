@@ -736,6 +736,17 @@ function normalizeMath(input: string, ctx?: MathContext): string {
   // genuine variable, so every rule below is a context where the Greek
   // reading is the only sensible one (verified against corpus samples).
   let out = rewritePiecewise(rewriteLimFraction(rewriteLimits(rewriteFracSqrt(s))))
+    // ---- function composition: f∘g degraded to \mathit{f}\mathit{o}\mathit{g}
+    // (also g∘f, f∘f; plain fog/gof inside a segment likewise). The o is
+    // the composition circle, never ω or a variable. ----
+    .replace(/\\mathit\{([fgh])\}\\mathit\{o\}\\mathit\{([fgh])\}/g,
+      '\\mathit{$1}\\circ\\mathit{$2}')
+    .replace(/\b([fg])o([fg])\b/g, '\\mathit{$1}\\circ\\mathit{$2}')
+    // ---- stem π forms the option rules missed: p = 22/7, p = 3.14,
+    // sin(100pt) with plain t, μ0 = 4p×10^-7 ----
+    .replace(/\\mathit\{p\}(\s*=\s*(?:3\.14|\\frac\{22\}\{7\}|22\s*\/\s*7))/g, '\\pi$1')
+    .replace(/(\\(?:sin|cos|tan)\s*\(?\s*\d+(?:\.\d+)?)\\mathit\{p\}(?=t(?![a-zA-Z]))/g, '$1\\pi')
+    .replace(/(\d+)\\mathit\{p\}(?=\\times\s*10\^\{-\s*7\})/g, '$1\\pi')
     // ---- π (was \mathit{p}); bare p stays (momentum/pressure/p orbital) ----
     // collapsed evaluation/integral limits: ^{\mathit{p}/40} is
     // ^{\pi/4}_{0} (53 occ, 2nd digit always 0; e^{\mathit{p}/12} is a
@@ -1113,6 +1124,20 @@ function normalizeMath(input: string, ctx?: MathContext): string {
   }
   // angle $a$ = 30° is α (37 occ / 33 q), same degradation as θ→t
   if (angleBefore && out.trim() === '\\mathit{a}') out = '\\alpha'
+  // ---- φ/Φ degraded to $p$ in stems: work function ($p$) is φ,
+  // magnetic flux $p$ is Φ (phase-difference values p/4 etc. are π and
+  // are handled by the π rules; para-$p$-hydroxy is genuine). ----
+  if (out.trim() === '\\mathit{p}') {
+    if (/work function\s*\(?\s*$/i.test(before) ||
+        /work function[^$]{0,30}(?:is|denoted by|represented by)\s*$/i.test(before)) {
+      out = '\\phi'
+    } else if (/(?:magnetic\s+)?flux\s*\(?\s*$/i.test(before) &&
+               !/flux density\s*\(?\s*$/i.test(before)) {
+      out = '\\Phi'
+    } else if (/(?:phase angle|phase constant|initial phase)\s*\(?\s*$/i.test(before)) {
+      out = '\\phi'
+    }
+  }
   // 50 $p$ rad/sec, 25×2$p$ rad/s: bare p before rad prose is π
   if (/^\s*rad\b/.test(after)) {
     if (out.trim() === '\\mathit{p}') out = '\\pi'
@@ -1491,6 +1516,25 @@ export function parseSegments(rawInput: string, opts?: { option?: boolean }): Se
   // Letter sub/superscripts in plain prose (Δₜ, Φₑ, Iₓ) are tofu in fonts
   // without U+2090-block glyphs; typeset base+script as inline math.
   // Digit subscripts (H₂O) render fine as text and stay untouched.
+  // plain-prose composition: "(fog) (x)", "function fog is", "(gof)-1"
+  // is f∘g / g∘f, not the English word fog
+  {
+    const comp: Segment[] = []
+    for (const seg of segments) {
+      if (seg.kind !== 'text' || !/\b[fg]o[fg]\b/.test(seg.value)) { comp.push(seg); continue }
+      const re = /\b([fg])o([fg])\b/g
+      let pos = 0
+      let cm: RegExpExecArray | null
+      while ((cm = re.exec(seg.value))) {
+        if (cm.index > pos) comp.push({ kind: 'text', value: seg.value.slice(pos, cm.index) })
+        comp.push({ kind: 'inline', value: `\\mathit{${cm[1]}}\\circ\\mathit{${cm[2]}}` })
+        pos = re.lastIndex
+      }
+      if (pos < seg.value.length) comp.push({ kind: 'text', value: seg.value.slice(pos) })
+    }
+    segments.length = 0
+    segments.push(...comp)
+  }
   const expanded: Segment[] = []
   const letterScript = /([A-Za-z0-9ΔΦΩ])([₀₁₂₃₄₅₆₇₈₉₊₋ₐₑₕᵢⱼₖₗₘₙₒₚᵣₛₜᵤᵥₓ]+)|([A-Za-z0-9ΔΦΩ])([⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ᵃᵇᶜᵈᵉᶠᵍʰⁱʲᵏˡᵐⁿᵒᵖʳˢᵗᵘᵛʷˣʸᶻ]+)/g
   for (const seg of segments) {
