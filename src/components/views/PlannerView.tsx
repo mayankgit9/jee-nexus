@@ -399,17 +399,12 @@ function WeakTab({
           <Target className="mx-auto h-10 w-10 text-primary" />
           <h2 className="mt-4 font-display text-xl font-bold">No weak chapters yet — good problem to have</h2>
           <p className="mx-auto mt-2 max-w-md text-sm text-muted-foreground">
-            Answer practice questions{loggedIn ? '' : ' (guests count too, on this device)'} and the chapters you
+            Answer practice questions and the chapters you
             miss will line up here with a revision schedule. Start with a heavyweight chapter below.
           </p>
           <Button className="mt-5 rounded-full" onClick={() => navigate('/practice')}>
             <Play className="h-4 w-4" /> Start practicing
           </Button>
-          {!loggedIn && (
-            <Button variant="outline" className="ml-2 mt-5 rounded-full" onClick={onRequireAuth}>
-              Sign in to sync
-            </Button>
-          )}
         </div>
       ) : (
         <ol className="space-y-3">

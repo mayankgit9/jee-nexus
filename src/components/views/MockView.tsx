@@ -679,6 +679,8 @@ function PresetSection({ loggedIn, authChecked=true, onStart, onRequireAuth, onG
   onGenerated: () => void
 }) {
   const { t } = useLanguage()
+  const locked = !authChecked || !loggedIn
+  const lockedCls = 'rounded-full border border-border/70 bg-muted/50 font-semibold text-muted-foreground shadow-none hover:bg-muted/70 focus-visible:ring-2 focus-visible:ring-cyan-400/70'
   const taxonomyApi = useApi<{ subjects: TaxonomySubject[] }>('/api/taxonomy')
   const [dppSubject, setDppSubject] = useState<SubjectKey>('physics')
   const [dppChapter, setDppChapter] = useState('')
@@ -797,8 +799,8 @@ function PresetSection({ loggedIn, authChecked=true, onStart, onRequireAuth, onG
               <Button
                 key={d}
                 size="sm"
-                variant={d === 'mixed' ? 'default' : 'outline'}
-                className={cn('h-auto min-h-11 whitespace-normal capitalize', d === 'mixed' ? 'rounded-full border-0 bg-gradient-to-r from-indigo-700 via-indigo-600 to-cyan-700 font-semibold text-white shadow-lg shadow-indigo-500/25 hover:from-indigo-600 hover:to-cyan-700 focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background' : 'rounded-full border-border/80 bg-background/40 backdrop-blur hover:border-indigo-400/50 hover:bg-indigo-500/[0.06] focus-visible:ring-2 focus-visible:ring-cyan-400/70')}
+                variant={locked ? 'outline' : d === 'mixed' ? 'default' : 'outline'}
+                className={cn('h-auto min-h-11 whitespace-normal capitalize', locked ? lockedCls : d === 'mixed' ? 'rounded-full border-0 bg-gradient-to-r from-indigo-700 via-indigo-600 to-cyan-700 font-semibold text-white shadow-lg shadow-indigo-500/25 hover:from-indigo-600 hover:to-cyan-700 focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background' : 'rounded-full border-border/80 bg-background/40 backdrop-blur hover:border-indigo-400/50 hover:bg-indigo-500/[0.06] focus-visible:ring-2 focus-visible:ring-cyan-400/70')}
                 disabled={busy !== null || !activeChapter}
                 onClick={() => startDpp(d)}
               >
@@ -814,7 +816,7 @@ function PresetSection({ loggedIn, authChecked=true, onStart, onRequireAuth, onG
             <p className="mt-1 text-xs text-muted-foreground">
               {t('mock.rankBoosterDesc')}
             </p>
-            <Button size="sm" className="mt-3 h-auto min-h-11 whitespace-normal rounded-full border-0 bg-gradient-to-r from-indigo-700 via-indigo-600 to-cyan-700 font-semibold text-white shadow-lg shadow-indigo-500/25 hover:from-indigo-600 hover:to-cyan-700 focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background" disabled={busy !== null} onClick={startRankBooster}>
+            <Button size="sm" className={cn("mt-3 h-auto min-h-11 whitespace-normal", locked ? lockedCls : "rounded-full border-0 bg-gradient-to-r from-indigo-700 via-indigo-600 to-cyan-700 font-semibold text-white shadow-lg shadow-indigo-500/25 hover:from-indigo-600 hover:to-cyan-700 focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background")} disabled={busy !== null} onClick={startRankBooster}>
               {busy === 'rank-booster' ? <><Loader2 className="mr-1.5 h-3.5 w-3.5 motion-safe:animate-spin" /> {t('mock.generating')}</> : (!authChecked ? t('mock.checking') : !loggedIn ? `🔒 ${t('mock.startRankBooster')}` : t('mock.startRankBooster'))}
             </Button>
           </div>
@@ -823,14 +825,13 @@ function PresetSection({ loggedIn, authChecked=true, onStart, onRequireAuth, onG
             <p className="mt-1 text-xs text-muted-foreground">
               {t('mock.importantDesc')}
             </p>
-            <Button size="sm" variant="outline" className="mt-3 h-auto min-h-11 whitespace-normal rounded-full border-border/80 bg-background/40 backdrop-blur hover:border-indigo-400/50 hover:bg-indigo-500/[0.06] focus-visible:ring-2 focus-visible:ring-cyan-400/70" disabled={busy !== null || subjects.length === 0} onClick={startImportant}>
+            <Button size="sm" variant="outline" className={cn("mt-3 h-auto min-h-11 whitespace-normal", locked ? lockedCls : "rounded-full border-border/80 bg-background/40 backdrop-blur hover:border-indigo-400/50 hover:bg-indigo-500/[0.06] focus-visible:ring-2 focus-visible:ring-cyan-400/70")} disabled={busy !== null || subjects.length === 0} onClick={startImportant}>
               {busy === 'important' ? <><Loader2 className="mr-1.5 h-3.5 w-3.5 motion-safe:animate-spin" /> {t('mock.generating')}</> : (!authChecked ? t('mock.checking') : !loggedIn ? `🔒 ${t('mock.startImportant')}` : t('mock.startImportant'))}
             </Button>
           </div>
         </div>
       </div>
       {taxonomyApi.error && <p className="mt-3 text-xs text-rose-600 dark:text-rose-400">{taxonomyApi.error} <button className="underline" onClick={()=>taxonomyApi.reload()}>{t('common.retry')}</button></p>}
-      {authChecked && !loggedIn && <p className="mt-3 text-xs text-muted-foreground">🔒 {t('mock.presetSignIn')}</p>}
     </section>
   )
 }
@@ -2110,7 +2111,7 @@ function ExamListView({ list, history, loggedIn, authChecked=true, onStart, onOp
       </div>
 
       {authChecked && !loggedIn && (
-        <div className="mb-8">
+        <div className="mb-6">
           <GuestSampleCard onGuestStart={onGuestStart} />
         </div>
       )}
@@ -2162,7 +2163,7 @@ function ExamListView({ list, history, loggedIn, authChecked=true, onStart, onOp
       )}
 
       {/* DPP chapter sets + Rank Booster / Important presets */}
-      <div className="mt-8">
+      <div className="mt-6">
         <PresetSection
           loggedIn={loggedIn}
           authChecked={authChecked}
