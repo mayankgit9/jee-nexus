@@ -496,7 +496,7 @@ function GuestRunner({ data, onExit, onRequireAuth }: {
                           )}
                         >
                           <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-border/80 bg-background/60 align-middle font-mono text-xs font-bold text-muted-foreground">{String.fromCharCode(65 + o.idx)}</span>
-                          {(()=>{const img=q.question.images.find((im)=>new RegExp(`^option\\s*${String.fromCharCode(65+o.idx)}$`,'i').test(im.caption??''));return img?<img src={img.url} alt={img.altText} loading="lazy" className="max-h-28 w-auto max-w-[min(100%,20rem)] rounded-2xl border bg-white object-contain p-1.5 align-middle sm:max-h-36"/>:<span className="min-w-0 flex-1"><MathText option text={o.text}/></span>})()}
+                          {(()=>{const img=q.question.images.find((im)=>new RegExp(`^option\\s*${String.fromCharCode(65+o.idx)}$`,'i').test(im.caption??''));return img?<img src={img.url} alt={img.altText} loading="lazy" className="h-28 w-full max-w-80 rounded-2xl border bg-white object-contain p-1.5 align-middle sm:h-36"/>:<span className="min-w-0 flex-1"><MathText option text={o.text}/></span>})()}
                         </button>
                       )
                     })}

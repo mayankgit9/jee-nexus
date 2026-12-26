@@ -888,7 +888,7 @@ export function ExamRunner({ data, onFinish }: { data: StartResponse; onFinish: 
                         className="mt-1.5 h-4 w-4 shrink-0 accent-indigo-500"
                       />
                       <span className={cn('flex h-8 w-8 shrink-0 items-center justify-center rounded-full border font-mono text-sm font-bold', sel ? 'border-transparent bg-gradient-to-r from-indigo-700 to-cyan-700 text-white shadow-md shadow-indigo-500/25' : 'border-border/80 bg-background/60 text-muted-foreground')}>{OPTION_LABELS[opt.idx]}</span>
-                      <span className="min-w-0 flex-1 leading-relaxed">{(() => { const img = q.images.find((im) => new RegExp(`^option\\s*${OPTION_LABELS[opt.idx]}$`, 'i').test(im.caption ?? '')); return img ? <img src={img.url} alt={img.altText} loading="lazy" className="max-h-28 w-auto max-w-[min(100%,20rem)] rounded-2xl border border-border/80 bg-white object-contain p-1.5 shadow-sm sm:max-h-36" /> : <MathText option text={opt.text} /> })()}</span>
+                      <span className="min-w-0 flex-1 leading-relaxed">{(() => { const img = q.images.find((im) => new RegExp(`^option\\s*${OPTION_LABELS[opt.idx]}$`, 'i').test(im.caption ?? '')); return img ? <img src={img.url} alt={img.altText} loading="lazy" className="h-28 w-full max-w-80 rounded-2xl border border-border/80 bg-white object-contain p-1.5 shadow-sm sm:h-36" /> : <MathText option text={opt.text} /> })()}</span>
                     </label>
                   )
                 })}

@@ -1196,6 +1196,20 @@ function normalizeMath(input: string, ctx?: MathContext): string {
   if (out.trim() === '\\mathit{o}' && /angular|frequency|rad\s*\/|cube root/i.test(field)) {
     out = '\\omega'
   }
+  // ω degraded to \mathit{o} in operator position (audit 2026-12-26:
+  // ~860 occ). Guards exclude spelled words (adjacent \mathit{letter}),
+  // script labels (_{o} octahedral, E^{o}) and Co cobalt.
+  out = out
+    .replace(/(?<!\\mathit\{[A-Za-z]\})(?<!_\{)(?<!\^\{)\\mathit\{o\}(?=\s*(?:=|[+\-)\]},.;]|\||\\times|\\text\{|\\mathrm\{|$)|[_^]\{(?:\\mathit\{[fi]\}|′|')\}|\\sqrt|\\cos|\\sin)/g, '\\omega')
+    .replace(/(?<![0-9A-Za-z}])\\mathit\{o\}\\mathit\{([Rr])\}(?![A-Za-z])/g, '\\omega\\mathit{$1}')
+    .replace(/\\mathit\{([mIaArMbx])\}\\mathit\{o\}(?=\^\{\d)/g, '\\mathit{$1}\\omega')
+    .replace(/\\mathit\{([AI])\}\\mathit\{o\}(?=\s*(?:$|[=+\-)\]},.;]|\/))/g, '\\mathit{$1}\\omega')
+  if (out.trim() === '\\mathit{o}' &&
+      (/^\s*(?:t(?![A-Za-z])|L(?![A-Za-z])|R(?![A-Za-z])|cos\b|sin\b|=)/.test(after) ||
+       /(?:cos|sin|tan)\s*\(?\s*$/.test(before) ||
+       /[A-Za-z0-9]$/.test(before))) {
+    out = '\\omega'
+  }
   out = out
     // dotted i/j under a hat looks displaced (4,868 occ): use dotless
     .replace(/\\hat\{(?:\\mathit\{i\}|i)\}/g, '\\hat{\\imath}')
@@ -1211,7 +1225,13 @@ function normalizeMath(input: string, ctx?: MathContext): string {
     // unescaped set braces are invisible grouping in KaTeX (527 occ):
     // {1,2,3} / {x : ...} where prev char is not a command/script/letter
     .replace(/(?<![\\^_A-Za-z}])\{([^{}]*[,:][^{}]*)\}/g, '\\{$1\\}')
-    // glued "and" between math tokens: R\mathrm{and}(... is R and (
+    // glued function words between math tokens: 1\text{or}t=3,
+    // \text{Let}I=..., \text{Moles of}Fe3O4 (audit: ~800 occ).
+    // Dictionary-scoped to \text{} only; subscript labels are safe
+    // (prev "{" / next "}" match neither side).
+    .replace(/\\text\{((?:and|or|For|for|Now|now|Let|let|is|at|in|of|to|if|If|then|Then|where|Where|Given|given|Hence|hence|So|so|but|But|as|are|by|with|from|when|When|than|per|all|each|Here|here|And|Or)[.,]?)\}(?=[A-Za-z0-9(]|\\[A-Za-z])/g, '\\text{$1}\\ ')
+    .replace(/(?<=[A-Za-z0-9})\]])\\text\{((?:and|or|For|for|Now|now|Let|let|is|at|in|of|to|if|If|then|Then|where|Where|Given|given|Hence|hence|So|so|but|But|as|are|by|with|from|when|When|than|per|all|each|Here|here|And|Or)[.,]?)\}/g, '\\ \\text{$1}')
+    .replace(/\\text\{([A-Za-z]+(?: [A-Za-z]+)* (?:of|in|at|to|for|all|is|are|and|or))\}(?=[A-Za-z0-9(]|\\[A-Za-z])/g, '\\text{$1}\\ ')
     .replace(/\\(?:mathrm|text)\{and\}(?=[\\(\[])/g, '\\ \\text{and}\\ ')
     .replace(/(?<=[A-Za-z0-9})])\\(?:mathrm|text)\{and\}/g, '\\ \\text{and}')
     // cramped glued units: kgm^-1, cms^-1, Nm^-1 (dictionary-scoped)
@@ -1226,11 +1246,24 @@ function normalizeMath(input: string, ctx?: MathContext): string {
     .replace(/\\(mathrm|text)\{kJmol\}/g, '\\$1{kJ\\,mol}')
     .replace(/\\(mathrm|text)\{Jmol\}/g, '\\$1{J\\,mol}')
     .replace(/\\(mathrm|text)\{kgmol\}/g, '\\$1{kg\\,mol}')
-    // number glued to a unit: 2.83\text{BM}, 5\mathrm{kg} render as
-    // 2.83BM / 5kg (KaTeX eats plain spaces) — dictionary-scoped thin
-    // space, 4,555 occ; variables/orbitals (3s) are not in the list
-    .replace(/(\d)\s*\\(mathrm|text)\{(cm|mm|km|kg|mol|eV|mL|nm|kJ|atm|BM|mA|mH|Hz|Pa|rad|cal|kcal|mmHg|torr|rpm|dB|Wb|lm|lx|N|J|W|V|A|K|T|F|L|g|m|s|M)\}/g,
-      '$1\\,\\$2{$3}')
+    .replace(/\\(mathrm|text)\{molL\}/g, '\\$1{mol\\,L}')
+    .replace(/\\(mathrm|text)\{Js\}/g, '\\$1{J\\,s}')
+    .replace(/\\(mathrm|text)\{Ns\}/g, '\\$1{N\\,s}')
+    .replace(/\\(mathrm|text)\{JK\}/g, '\\$1{J\\,K}')
+    .replace(/\\(mathrm|text)\{Kkgmol\}/g, '\\$1{K\\,kg\\,mol}')
+    .replace(/\\(mathrm|text)\{(ms|Nm)\}(\\,)?(\^\{)/g, (_, c, u, thin, sup) => `\\${c}{${u === 'ms' ? 'm\\,s' : 'N\\,m'}}${sup}`)
+    // number/close-brace glued to a unit: 2.83\text{BM}, 51\text{g mol}^-1,
+    // 10^{4}\text{J mol}^-1, \frac{1}{2}\text{m} (audit: ~5,700 occ).
+    // Dictionary/compound-scoped so chemical coefficients (2\mathrm{SO}2)
+    // and orbitals (3s) are untouched; subscript-close excluded.
+    .replace(/(\d)\s*(\\(?:mathrm|text)\{(?:cm|mm|km|kg|mol|eV|mL|nm|kJ|atm|BM|mA|mH|Hz|Pa|rad|cal|kcal|mmHg|torr|rpm|dB|Wb|lm|lx|MeV|mmol|pm|mg|min|moles?|kPa|MSD|VSD|bar|Å|u|D|N|J|W|V|A|K|T|F|L|g|m|s|M|[A-Za-z]+(?: [A-Za-z]+)+|[A-Za-z]+\/[A-Za-z]+|[A-Za-z]+\\,[A-Za-z]+)\})/g,
+      '$1\\,$2')
+    .replace(/(\}|\]|\))\s*(\\(?:mathrm|text)\{(?:cm|mm|km|kg|mol|eV|mL|nm|kJ|atm|BM|mA|mH|Hz|Pa|rad|cal|kcal|mmHg|torr|rpm|dB|Wb|lm|lx|MeV|mmol|pm|mg|min|moles?|kPa|MSD|VSD|bar|Å|u|D|N|J|W|V|A|K|T|F|L|g|m|s|M|[A-Za-z]+(?: [A-Za-z]+)+|[A-Za-z]+\/[A-Za-z]+)\})/g,
+      (m, close, unit, offset, str) => /_\{[^{}]*\}$/.test(str.slice(0, offset + 1)) ? m : `${close}\\,${unit}`)
+    // plain glued units in math: 328m/s, 13.6eV, 1000mL (487 occ);
+    // skip inside \text{}/\mathrm{} bodies
+    .replace(/(?<![A-Za-z0-9.\[])(\d+(?:\.\d+)?)(m\/s|km\/h|rad\/s|cm\/s|kg\/m|J\/mol|g\/mol|kJ\/mol|mL\/mol|cm|mm|km|kg|mol|Hz|Pa|atm|eV|kJ|nm|mL|rad|rpm|mmHg|moles)(?![A-Za-z])/g,
+      (m, num, unit, offset, str) => /\\(?:text|mathrm)\{[^{}]*$/.test(str.slice(Math.max(0, offset - 40), offset)) ? m : `${num}\\,\\mathrm{${unit}}`)
   // commands introduced above glued to a following letter are undefined
   // ("\lambdae" from λ_e flattened, "\ellB" from ℓB, "\mut" from μt)
   out = out.replace(
@@ -1247,14 +1280,30 @@ export function parseSegments(rawInput: string): Segment[] {
     const src = rawInput.replace(/\u00a0{2,}/g, ' ').replace(/(?<![A-Za-z$])p\s*=\s*22\/7/g, '$\\pi = 22/7$')
     let out = ''
     let inMath = false
+    let mathStart = -1
     for (let i = 0; i < src.length; i++) {
       if (src[i] === '$' && src[i - 1] !== '\\') {
+        if (src[i + 1] === '$') { inMath = !inMath; out += '$$'; i++; continue }
+        if (!inMath) {
+          mathStart = out.length
+        } else if (mathStart >= 0) {
+          // short math pair spanning a blank line ($T\n\n16 J = 1$) renders
+          // literal $ — join it. Guards keep stray-$ pairing shifts out:
+          // opening after prose punctuation/space, short pre-blank part.
+          const seg = out.slice(mathStart + 1)
+          const blank = seg.search(/\n[ \t]*\n/)
+          const beforeOpen = mathStart > 0 ? out[mathStart - 1] : ''
+          if (blank > 0 && blank <= 40 && seg.length <= 90 &&
+              (mathStart === 0 || /[\s(:=]/.test(beforeOpen))) {
+            out = out.slice(0, mathStart + 1) + seg.replace(/\n[ \t]*\n/g, ' ')
+          }
+          mathStart = -1
+        }
         inMath = !inMath
-        if (src[i + 1] === '$') { out += '$$'; i++; continue }
       }
       if (!inMath && src.startsWith('\\ce{', i)) {
         const g = readGroup(src, i + 3)
-        if (g && /^[A-Za-z0-9()+\- ^_{}\[\]<>=.*]{1,80}$/.test(g.body)) {
+        if (g && /^[A-Za-z0-9()+\- ^_{}\[\]<>=.*\\]{1,160}$/.test(g.body) && !g.body.includes('$')) {
           out += `$\\ce{${g.body}}$`
           i = g.end - 1
           continue
@@ -1267,7 +1316,8 @@ export function parseSegments(rawInput: string): Segment[] {
   const segments: Segment[] = []
   // $$...$$ first (display), then $...$ (inline); \$ escapes a literal
   // dollar, including inside math. Inline math may span a single newline
-  // (never a blank line, so a stray $ in prose cannot swallow a paragraph).
+  // (never a blank line, so a stray $ in prose cannot swallow a paragraph;
+  // short blank-line pairs are joined in the preprocessing scan above).
   const re = /\$\$((?:\\\$|[\s\S])+?)\$\$|\$((?:\\\$|[^$\n]|\n(?!\n))+?)\$|\\\$/g
   let last = 0
   let m: RegExpExecArray | null
@@ -1303,8 +1353,10 @@ export function parseSegments(rawInput: string): Segment[] {
         // "${}$" is often just an extraction artifact before labels such
         // as "Given"/"Let" or punctuation — drop it there. Elsewhere it
         // marks a lost inline value, so keep an honest blank.
-        const around = input.slice(Math.max(0, m.index - 24), m.index) + ' ' + input.slice(re.lastIndex, re.lastIndex + 24)
-        if (!/(?:^|\s)(?:Given|Let|where|and|then)\b|[.;:]\s*$/.test(around)) {
+        const beforeTxt = input.slice(Math.max(0, m.index - 24), m.index)
+        const afterTxt = input.slice(re.lastIndex, re.lastIndex + 24)
+        if (!(/[.;:]\s*$/.test(beforeTxt) || /^\s*[.;:,)]/.test(afterTxt) ||
+              /^\s*(?:then|given|let|where|and|the|this|it|find|calculate|hence|therefore)\b/i.test(afterTxt))) {
           segments.push({ kind: 'text', value: '____' })
         }
       } else {
@@ -1402,6 +1454,14 @@ export function parseSegments(rawInput: string): Segment[] {
       merged.push({ ...seg })
     }
   }
+  // "$\mu_1$and that of 2" — function word glued to a formula (~21 occ)
+  for (let i = 1; i < merged.length; i++) {
+    const seg = merged[i]
+    if (seg.kind === 'text' && (merged[i - 1].kind === 'inline' || merged[i - 1].kind === 'block') &&
+        /^(?:and|is|in|of|where|are|to|then|hence|therefore)\b/.test(seg.value)) {
+      seg.value = ' ' + seg.value
+    }
+  }
   return merged
 }
 
@@ -1412,6 +1472,16 @@ export function parseSegments(rawInput: string): Segment[] {
  *  Math interiors are untouched — only text segments pass through here. */
 function normalizeProse(v: string): string {
   return v
+    // raw LaTeX leaking into prose (audit: 176 occ): match-table
+    // \multicolumn, tabular wrappers, \textbf, \AA, \quad, \par
+    .replace(/\\multicolumn\{\d+\}\{[^{}]*\}\{([^{}]*)\}/g, '$1')
+    .replace(/\\begin\{tabular\}(?:\{[^{}]*\})?/g, ' ')
+    .replace(/\\end\{tabular\}/g, ' ')
+    .replace(/\\textbf\{([^{}]*)\}/g, '**$1**')
+    .replace(/\\AA\b/g, 'Å')
+    .replace(/\\(?:quad|qquad)\b/g, ' ')
+    .replace(/\\(?:par|newline)\b/g, '\n')
+    .replace(/\(figure in original paper; not recovered\)/gi, '(figure not available)')
     .replace(/\u00a0/g, ' ')
     .replace(/\t/g, ' ')
     .replace(/ {2,}/g, ' ')
@@ -1426,7 +1496,7 @@ function normalizeProse(v: string): string {
     .replace(/(\.{3,})(?=[A-Za-z])/g, '$1 ')
     // glued number+unit: 5mH, 4cm, 6.28Ω, 2kg (single-letter units like
     // 4s orbital / 10m are ambiguous and left alone)
-    .replace(/(\d(?:\.\d+)?)(mH|cm|mm|km|kg|mol|Hz|Pa|atm|Ω)\b/g, '$1 $2')
+    .replace(/(\d(?:\.\d+)?)(mH|cm|mm|km|kg|mol|Hz|Pa|atm|eV|kJ|nm|mL|mg|mmol|min|rad|rpm|kPa|MeV|pm|cal|kcal|Ω)\b/g, '$1 $2')
     // spaced slash in units: "cm / min" -> "cm/min"
     .replace(/([A-Za-z]) \/ ([A-Za-z])/g, '$1/$2')
 }

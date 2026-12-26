@@ -84,14 +84,14 @@ function ZoomableImage({ src, alt, caption, attribution, tall }: { src: string; 
         <button
           type="button"
           onClick={() => setZoom(true)}
-          className="group relative block w-full overflow-hidden rounded-[1.5rem] border border-border/80 bg-white/95 shadow-[var(--shadow-card)] ring-1 ring-inset ring-black/5 transition motion-safe:hover:shadow-[var(--shadow-pop)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
+          className="group relative mx-auto block w-fit max-w-full overflow-hidden rounded-[1.5rem] border border-border/80 bg-white/95 shadow-[var(--shadow-card)] ring-1 ring-inset ring-black/5 transition motion-safe:hover:shadow-[var(--shadow-pop)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
           aria-label={`Zoom image: ${alt}`}
         >
           {!loaded && <div className="absolute inset-0 animate-pulse bg-muted/40" />}
           {/* aspect ratio preserved via natural sizing (w-auto/h-auto + object-contain) */}
           <img
             src={src} alt={alt}
-            className={cn('mx-auto w-auto max-w-full object-contain p-2', tall ? 'max-h-[720px]' : 'max-h-[420px]')}
+            className={cn('mx-auto w-auto max-w-full object-contain p-2', tall ? 'max-h-[min(560px,70vh)]' : 'max-h-[420px]')}
             loading="lazy" decoding="async"
             onLoad={() => setLoaded(true)}
             onError={() => setFailed(true)}
@@ -116,7 +116,7 @@ function ZoomableImage({ src, alt, caption, attribution, tall }: { src: string; 
               <Maximize2 className="h-3.5 w-3.5" /> Tap or pinch to zoom in your browser
             </span>
           </div>
-          <img src={src} alt={alt} className="mx-auto max-h-[75vh] w-auto max-w-full rounded-2xl bg-white object-contain p-2" />
+          <img src={src} alt={alt} className="mx-auto max-h-[75vh] w-full max-w-full rounded-2xl bg-white object-contain p-2" />
           <DialogDescription>{caption ?? alt}</DialogDescription>
         </DialogContent>
       </Dialog>
@@ -729,7 +729,7 @@ export function QuestionCard({
                   <span aria-hidden className={cn('flex size-7 shrink-0 items-center justify-center rounded-full border font-display text-xs font-bold transition-colors', isSelected && !result ? 'border-transparent bg-[image:var(--nx-grad)] text-white' : 'border-border bg-background/70 text-muted-foreground group-hover:border-primary/40 group-hover:text-primary', result && isCorrectOpt && 'border-emerald-600 bg-emerald-600 text-white', result && isSelected && !isCorrectOpt && result.isCorrect === false && 'border-rose-600 bg-rose-600 text-white')}>{OPTION_LABELS[opt.idx]}</span>
                   <span className="min-w-0 flex-1 leading-relaxed">
                     {/see diagram/i.test(opt.text)
-                      ? (() => { const img = question.images.find((im) => new RegExp(`^option\\s*${OPTION_LABELS[opt.idx]}$`, 'i').test(im.caption ?? '')); return img ? <img src={img.url} alt={img.altText} loading="lazy" className="max-h-28 w-auto max-w-[min(100%,20rem)] rounded-2xl border border-border/80 bg-white object-contain p-1.5 shadow-sm sm:max-h-36" /> : <MathText option text={opt.text} /> })()
+                      ? (() => { const img = question.images.find((im) => new RegExp(`^option\\s*${OPTION_LABELS[opt.idx]}$`, 'i').test(im.caption ?? '')); return img ? <img src={img.url} alt={img.altText} loading="lazy" className="h-28 w-full max-w-80 rounded-2xl border border-border/80 bg-white object-contain p-1.5 shadow-sm sm:h-36" /> : <MathText option text={opt.text} /> })()
                       : <MathText option text={opt.text} />}
                   </span>
                   {result && isCorrectOpt && <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />}
@@ -768,7 +768,7 @@ export function QuestionCard({
                   <span aria-hidden className={cn('flex size-7 shrink-0 items-center justify-center rounded-full border font-display text-xs font-bold transition-colors', isSelected && !result ? 'border-transparent bg-[image:var(--nx-grad)] text-white' : 'border-border bg-background/70 text-muted-foreground group-hover:border-primary/40 group-hover:text-primary', result && isCorrectOpt && 'border-emerald-600 bg-emerald-600 text-white', result && isSelected && !isCorrectOpt && result.isCorrect === false && 'border-rose-600 bg-rose-600 text-white')}>{OPTION_LABELS[opt.idx]}</span>
                   <span className="min-w-0 flex-1 leading-relaxed">
                     {/see diagram/i.test(opt.text)
-                      ? (() => { const img = question.images.find((im) => new RegExp(`^option\\s*${OPTION_LABELS[opt.idx]}$`, 'i').test(im.caption ?? '')); return img ? <img src={img.url} alt={img.altText} loading="lazy" className="max-h-28 w-auto max-w-[min(100%,20rem)] rounded-2xl border border-border/80 bg-white object-contain p-1.5 shadow-sm sm:max-h-36" /> : <MathText option text={opt.text} /> })()
+                      ? (() => { const img = question.images.find((im) => new RegExp(`^option\\s*${OPTION_LABELS[opt.idx]}$`, 'i').test(im.caption ?? '')); return img ? <img src={img.url} alt={img.altText} loading="lazy" className="h-28 w-full max-w-80 rounded-2xl border border-border/80 bg-white object-contain p-1.5 shadow-sm sm:h-36" /> : <MathText option text={opt.text} /> })()
                       : <MathText option text={opt.text} />}
                   </span>
                   {result && isCorrectOpt && <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />}

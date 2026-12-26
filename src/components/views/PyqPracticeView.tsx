@@ -54,7 +54,7 @@ function FigureImage({ src, alt, caption }: { src: string; alt: string; caption?
           loading="lazy"
           className={cn(
             'rounded-[1.5rem] border border-border/80 bg-white object-contain p-2 shadow-[var(--shadow-card)] ring-1 ring-inset ring-black/5 transition-all',
-            zoom ? 'max-h-[80vh] w-auto' : 'max-h-72 w-auto max-w-full',
+            zoom ? 'mx-auto max-h-[80vh] w-auto max-w-full' : 'mx-auto max-h-72 w-auto max-w-full',
           )}
         />
       </button>
@@ -307,7 +307,7 @@ export function PyqPracticeView({ yearParam, subjectParam, chapterParam, loggedI
             </div>
             <div className="surface relative mt-4 overflow-hidden rounded-[2rem] p-5 backdrop-blur-xl before:absolute before:inset-x-10 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-subj-physics/70 before:to-transparent before:content-[''] sm:p-7 md:p-8">
               <div className="text-base leading-[1.72] sm:text-[1.05rem]"><MathText text={current.text} /></div>
-              {current.images.map((img, i) => (
+              {current.images.filter((img) => !/^option\s*[a-d]$/i.test(img.caption ?? '')).map((img, i) => (
                 <FigureImage key={i} src={img.url} alt={img.altText} caption={img.caption ?? undefined} />
               ))}
 
@@ -342,7 +342,9 @@ export function PyqPracticeView({ yearParam, subjectParam, chapterParam, loggedI
                         )}>
                           {OPTION_LABELS[opt.idx] ?? String(opt.idx + 1)}
                         </span>
-                        <span className="min-w-0 flex-1 pt-1 text-[15px] leading-relaxed"><MathText option text={opt.text} /></span>
+                        <span className="min-w-0 flex-1 pt-1 text-[15px] leading-relaxed">{/see diagram/i.test(opt.text)
+                          ? (() => { const img = current.images.find((im) => new RegExp(`^option\\s*${OPTION_LABELS[opt.idx]}$`, 'i').test(im.caption ?? '')); return img ? <img src={img.url} alt={img.altText} loading="lazy" className="h-28 w-full max-w-80 rounded-2xl border border-border/80 bg-white object-contain p-1.5 shadow-sm sm:h-36" /> : <MathText option text={opt.text} /> })()
+                          : <MathText option text={opt.text} />}</span>
                       </button>
                     )
                   })}
