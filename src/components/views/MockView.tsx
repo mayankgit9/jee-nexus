@@ -671,8 +671,9 @@ function ReminderSection() {
 }
 
 // ---------- Preset tests: DPP chapter sets + Rank Booster / Important ----------
-function PresetSection({ loggedIn, onStart, onRequireAuth, onGenerated }: {
+function PresetSection({ loggedIn, authChecked=true, onStart, onRequireAuth, onGenerated }: {
   loggedIn: boolean
+  authChecked?: boolean
   onStart: (examId: string) => void
   onRequireAuth: () => void
   onGenerated: () => void
@@ -766,12 +767,12 @@ function PresetSection({ loggedIn, onStart, onRequireAuth, onGenerated }: {
         <Badge variant="secondary" className="ml-1 rounded-full bg-amber-400/15 font-semibold text-amber-700 ring-1 ring-amber-400/30 dark:text-amber-300">DPP · rank booster</Badge>
       </div>
       <p className="mb-4 text-sm text-muted-foreground">
-        One-tap tests generated fresh from the PYQ bank. DPPs drill one chapter at one level; the boosters mix subjects at exam pressure.
+        {t('mock.presetDesc')}
       </p>
 
       <div className="grid gap-3 lg:grid-cols-2">
         <div className="rounded-[1.25rem] border border-border/70 bg-background/30 p-3.5 backdrop-blur">
-          <h3 className="font-display text-base font-bold tracking-tight">Daily Practice Problem (DPP) · 15 Q · 30 min</h3>
+          <h3 className="font-display text-base font-bold tracking-tight">{t('mock.dppTitle')}</h3>
           <div className="mt-2 flex flex-wrap gap-2">
             {SUBJECT_CHIPS.map((s) => (
               <BuilderChip key={s.key} active={dppSubject === s.key} onClick={() => { setDppSubject(s.key); setDppChapter('') }}>
@@ -782,13 +783,14 @@ function PresetSection({ loggedIn, onStart, onRequireAuth, onGenerated }: {
           <select
             aria-label="DPP chapter"
             value={activeChapter}
+            disabled={taxonomyApi.loading || !!taxonomyApi.error}
             onChange={(e) => setDppChapter(e.target.value)}
             className="mt-3 h-11 w-full min-w-0 rounded-2xl border border-input bg-background/60 px-3 text-base shadow-inner sm:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70"
           >
             {chapters.map((c) => (
               <option key={c.key} value={c.key}>{c.name} ({c.questionCount} PYQs)</option>
             ))}
-            {chapters.length === 0 && <option value="">Loading chapters…</option>}
+            {chapters.length === 0 && <option value="">{t('mock.loadingChapters')}</option>}
           </select>
           <div className="mt-3 grid grid-cols-2 gap-2 min-[420px]:grid-cols-4">
             {(['easy', 'medium', 'hard', 'mixed'] as const).map((d) => (
@@ -800,7 +802,7 @@ function PresetSection({ loggedIn, onStart, onRequireAuth, onGenerated }: {
                 disabled={busy !== null || !activeChapter}
                 onClick={() => startDpp(d)}
               >
-                {busy === `dpp-${d}` ? <Loader2 className="h-3.5 w-3.5 motion-safe:animate-spin" /> : d}
+                {busy === `dpp-${d}` ? <><Loader2 className="h-3.5 w-3.5 motion-safe:animate-spin" /> {t('mock.generating')}</> : (!authChecked ? t('mock.checking') : !loggedIn ? `🔒 ${d}` : d)}
               </Button>
             ))}
           </div>
@@ -808,18 +810,18 @@ function PresetSection({ loggedIn, onStart, onRequireAuth, onGenerated }: {
 
         <div className="flex flex-col gap-3">
           <div className="rounded-[1.25rem] border border-border/70 bg-background/30 p-3.5 backdrop-blur">
-            <h3 className="font-display text-base font-bold tracking-tight">Rank Booster · 30 Q · 60 min</h3>
+            <h3 className="font-display text-base font-bold tracking-tight">{t('mock.rankBoosterTitle')}</h3>
             <p className="mt-1 text-xs text-muted-foreground">
-              Medium + hard across all three subjects, NTA composition (MCQ + numerical). The test that separates 98 from 99.
+              {t('mock.rankBoosterDesc')}
             </p>
             <Button size="sm" className="mt-3 h-auto min-h-11 whitespace-normal rounded-full border-0 bg-gradient-to-r from-indigo-700 via-indigo-600 to-cyan-700 font-semibold text-white shadow-lg shadow-indigo-500/25 hover:from-indigo-600 hover:to-cyan-700 focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background" disabled={busy !== null} onClick={startRankBooster}>
               {busy === 'rank-booster' ? <><Loader2 className="mr-1.5 h-3.5 w-3.5 motion-safe:animate-spin" /> Generating…</> : 'Start Rank Booster'}
             </Button>
           </div>
           <div className="rounded-[1.25rem] border border-border/70 bg-background/30 p-3.5 backdrop-blur">
-            <h3 className="font-display text-base font-bold tracking-tight">Important chapters · 30 Q · 60 min</h3>
+            <h3 className="font-display text-base font-bold tracking-tight">{t('mock.importantTitle')}</h3>
             <p className="mt-1 text-xs text-muted-foreground">
-              The highest-weightage chapters by PYQ count in each subject, medium + hard.
+              {t('mock.importantDesc')}
             </p>
             <Button size="sm" variant="outline" className="mt-3 h-auto min-h-11 whitespace-normal rounded-full border-border/80 bg-background/40 backdrop-blur hover:border-indigo-400/50 hover:bg-indigo-500/[0.06] focus-visible:ring-2 focus-visible:ring-cyan-400/70" disabled={busy !== null || subjects.length === 0} onClick={startImportant}>
               {busy === 'important' ? <><Loader2 className="mr-1.5 h-3.5 w-3.5 motion-safe:animate-spin" /> Generating…</> : 'Start Important test'}
@@ -827,7 +829,8 @@ function PresetSection({ loggedIn, onStart, onRequireAuth, onGenerated }: {
           </div>
         </div>
       </div>
-      {!loggedIn && <p className="mt-3 text-xs text-muted-foreground">Sign in to start preset tests — or try the guest sample mock above, no account needed.</p>}
+      {taxonomyApi.error && <p className="mt-3 text-xs text-rose-600 dark:text-rose-400">{taxonomyApi.error} <button className="underline" onClick={()=>taxonomyApi.reload()}>{t('common.retry')}</button></p>}
+      {authChecked && !loggedIn && <p className="mt-3 text-xs text-muted-foreground">🔒 {t('mock.presetSignIn')}</p>}
     </section>
   )
 }
@@ -871,7 +874,7 @@ function GuestSampleCard({ onGuestStart }: { onGuestStart: (data: GuestStart) =>
   )
 }
 
-export function MockView({ loggedIn, onRequireAuth }: { loggedIn: boolean; onRequireAuth: () => void }) {
+export function MockView({ loggedIn, authChecked=true, onRequireAuth }: { loggedIn: boolean; authChecked?: boolean; onRequireAuth: () => void }) {
   const [activeAttempt, setActiveAttempt] = useState<StartResponse | null>(null)
   const [guestAttempt, setGuestAttempt] = useState<GuestStart | null>(null)
   const [viewingResult, setViewingResult] = useState<ResultView | null>(null)
@@ -950,6 +953,7 @@ export function MockView({ loggedIn, onRequireAuth }: { loggedIn: boolean; onReq
       list={list}
       history={history}
       loggedIn={loggedIn}
+      authChecked={authChecked}
       onStart={startExam}
       onOpenResult={openResult}
       onRequireAuth={onRequireAuth}
@@ -1850,10 +1854,11 @@ function CustomTestsScreen({ exams, loading, configs, configsLoading, onBack, on
   )
 }
 
-function ExamListView({ list, history, loggedIn, onStart, onOpenResult, onRequireAuth, onGuestStart }: {
+function ExamListView({ list, history, loggedIn, authChecked=true, onStart, onOpenResult, onRequireAuth, onGuestStart }: {
   list: { data: { exams: ExamListItem[]; myAttempts?: MyAttempt[] } | null; loading: boolean; error: string | null; reload: () => void }
   history: { data: { attempts: AttemptListItem[] } | null; loading: boolean; reload: () => void }
   loggedIn: boolean
+  authChecked?: boolean
   onStart: (examId: string) => void
   onOpenResult: (attemptId: string) => void
   onRequireAuth: () => void
@@ -2102,7 +2107,7 @@ function ExamListView({ list, history, loggedIn, onStart, onOpenResult, onRequir
         </button>
       </div>
 
-      {!loggedIn && (
+      {authChecked && !loggedIn && (
         <div className="mb-8">
           <GuestSampleCard onGuestStart={onGuestStart} />
         </div>
@@ -2158,6 +2163,7 @@ function ExamListView({ list, history, loggedIn, onStart, onOpenResult, onRequir
       <div className="mt-8">
         <PresetSection
           loggedIn={loggedIn}
+          authChecked={authChecked}
           onStart={onStart}
           onRequireAuth={onRequireAuth}
           onGenerated={() => list.reload()}

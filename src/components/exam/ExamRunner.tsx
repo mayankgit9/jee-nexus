@@ -331,6 +331,7 @@ export function ExamRunner({ data, onFinish }: { data: StartResponse; onFinish: 
     setAnswers((a) => (a[currentId]?.visited ? a : { ...a, [currentId]: { ...a[currentId], visited: true } }))
     questionStartRef.current = Date.now()
   }, [currentId, started])
+  useEffect(() => { document.querySelector('#exam-question-scroll [data-slot="scroll-area-viewport"]')?.scrollTo({top:0}) }, [currentId])
 
   // countdown — frozen while paused (server clock is frozen too; Resume
   // shifts endsAtMs by the paused duration, so no client-side faking).
@@ -704,7 +705,7 @@ export function ExamRunner({ data, onFinish }: { data: StartResponse; onFinish: 
   return (
     <div className="fixed inset-0 z-[60] flex flex-col overflow-hidden bg-background bg-[radial-gradient(70rem_34rem_at_15%_-10%,rgba(99,102,241,0.16),transparent_60%),radial-gradient(55rem_28rem_at_95%_0%,rgba(34,211,238,0.10),transparent_60%)]">
       {/* exam header */}
-      <header className="z-20 border-b border-border/70 bg-card/80 shadow-[0_14px_40px_-26px_rgba(15,23,42,0.55)] backdrop-blur-xl">
+      <header className="z-20 shrink-0 border-b border-border/70 bg-card/80 shadow-[0_14px_40px_-26px_rgba(15,23,42,0.55)] backdrop-blur-xl">
         <div className="mx-auto flex min-h-16 w-full max-w-7xl flex-wrap items-center justify-between gap-x-3 gap-y-2 px-3 py-2.5 sm:px-4">
           <div className="flex min-w-0 items-center gap-3">
             <span className="max-w-[180px] truncate font-display text-base font-bold tracking-tight min-[420px]:max-w-[260px] sm:max-w-none">{data.exam.title}</span>
@@ -774,7 +775,7 @@ export function ExamRunner({ data, onFinish }: { data: StartResponse; onFinish: 
               title={pausable ? 'Save progress and leave — pause first to freeze the clock' : 'Save progress and leave — the timer keeps running'}>
               <LogOut className="mr-1.5 h-4 w-4" /> Save &amp; Exit
             </Button>
-            <div role="timer" aria-label={`Time remaining ${timeLabel}`} className={cn('flex min-h-11 items-center gap-2 rounded-full border px-4 py-2 font-mono text-base font-bold tabular-nums shadow-md',
+            <div role="timer" aria-label={`Time remaining ${timeLabel}`} className={cn('flex min-h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-full border px-4 py-2 font-mono text-base font-bold tabular-nums shadow-md',
               lowTime ? 'motion-safe:animate-pulse border-rose-500/60 bg-rose-500/15 text-rose-700 shadow-rose-500/15 dark:text-rose-300' : 'border-transparent bg-gradient-to-r from-indigo-700 to-cyan-700 text-white shadow-indigo-500/25')}>
               <Timer className="h-4 w-4" />
               {timeLabel}
@@ -804,7 +805,7 @@ export function ExamRunner({ data, onFinish }: { data: StartResponse; onFinish: 
           </div>
 
           {/* question card */}
-          <ScrollArea className="min-h-0 flex-1 rounded-[1.75rem] border border-border/70 bg-card/70 bg-gradient-to-br from-indigo-500/[0.07] via-transparent to-cyan-500/[0.05] shadow-[0_20px_55px_-28px_rgba(15,23,42,0.55)] backdrop-blur-xl p-5 sm:p-7">
+          <ScrollArea id="exam-question-scroll" className="min-h-0 flex-1 rounded-[1.75rem] border border-border/70 bg-card/70 bg-gradient-to-br from-indigo-500/[0.07] via-transparent to-cyan-500/[0.05] shadow-[0_20px_55px_-28px_rgba(15,23,42,0.55)] backdrop-blur-xl p-5 sm:p-7">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
               <span className="rounded-full bg-gradient-to-r from-indigo-700 to-cyan-700 px-3 py-1 font-bold text-white shadow-md shadow-indigo-500/20">Question {currentIndex + 1} of {questions.length}</span>
               {/* subject/section + type only — chapter/source stay hidden in exam mode */}
@@ -848,7 +849,7 @@ export function ExamRunner({ data, onFinish }: { data: StartResponse; onFinish: 
                       </span>
                     </div>
                   )}
-                  {q.images.map((img, i) => (
+                  {q.images.filter((img) => !/^option\s*[a-d]$/i.test(img.caption ?? '')).map((img, i) => (
                     <figure key={i}>
                       <img src={img.url} alt={img.altText} className="mx-auto my-3 max-h-[560px] w-auto max-w-full rounded-2xl border border-border/70 bg-background/30 p-2" loading="lazy" />
                       {img.caption && <figcaption className="pb-1 text-center text-[11px] text-muted-foreground">{img.caption}</figcaption>}
@@ -887,7 +888,7 @@ export function ExamRunner({ data, onFinish }: { data: StartResponse; onFinish: 
                         className="mt-1.5 h-4 w-4 shrink-0 accent-indigo-500"
                       />
                       <span className={cn('flex h-8 w-8 shrink-0 items-center justify-center rounded-full border font-mono text-sm font-bold', sel ? 'border-transparent bg-gradient-to-r from-indigo-700 to-cyan-700 text-white shadow-md shadow-indigo-500/25' : 'border-border/80 bg-background/60 text-muted-foreground')}>{OPTION_LABELS[opt.idx]}</span>
-                      <span className="min-w-0 flex-1 leading-relaxed"><MathText option text={opt.text} /></span>
+                      <span className="min-w-0 flex-1 leading-relaxed">{(() => { const img = q.images.find((im) => new RegExp(`^option\\s*${OPTION_LABELS[opt.idx]}$`, 'i').test(im.caption ?? '')); return img ? <img src={img.url} alt={img.altText} loading="lazy" className="max-h-40 w-auto max-w-full rounded-2xl border border-border/80 bg-white object-contain p-1.5 shadow-sm" /> : <MathText option text={opt.text} /> })()}</span>
                     </label>
                   )
                 })}

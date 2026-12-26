@@ -29,6 +29,7 @@ import { dispatchStatsEvent } from '@/components/nexus/Progress'
 import { recordLocalChapterAttempt } from '@/lib/planner'
 import { buildQuestionContext, usePublishAiQuestion } from '@/lib/aiContext'
 import { cn } from '@/lib/utils'
+import { useLanguage } from '@/lib/i18n'
 import { toast } from '@/hooks/use-toast'
 
 const OPTION_LABELS = ['A', 'B', 'C', 'D', 'E', 'F']
@@ -330,7 +331,7 @@ interface QuestionCardProps {
   initialResult?: SubmittedResult | null
   /** hide submit controls (review mode after answering) */
   readOnly?: boolean
-  /** show a secondary "Just show solution" button (library/bookmark browsing) */
+  /** show a secondary "{t('question.showSolution')}" button (library/bookmark browsing) */
   allowReveal?: boolean
   /** practice flow mode (0019): practice | revision | notebook_retry — drives
    *  spaced-repetition grading + mistake-notebook bookkeeping on the server */
@@ -347,6 +348,7 @@ interface QuestionCardProps {
 export function QuestionCard({
   question, initialResult, readOnly, allowReveal, mode = 'practice', enableHints = true, onSubmit, loggedIn, onRequireAuth, index, total,
 }: QuestionCardProps) {
+  const { t } = useLanguage()
   const [selected, setSelected] = useState<number[]>([])
   const [numerical, setNumerical] = useState('')
   const [result, setResult] = useState<SubmittedResult | null>(initialResult ?? null)
@@ -811,9 +813,10 @@ export function QuestionCard({
         {/* submit */}
         {!readOnly && !result && (
           <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-border/50 pt-5">
-            <Button onClick={submit} disabled={!answered || submitting} className="h-12 min-w-[180px] rounded-full px-7 text-[15px] bg-[image:var(--nx-grad)] text-white shadow-[0_12px_30px_-12px] shadow-primary/60 hover:brightness-110">
-              {submitting ? 'Checking…' : 'Submit answer'}
+            <Button onClick={submit} disabled={!answered || submitting} aria-describedby={!answered && !submitting ? 'submit-hint' : undefined} className={cn("h-12 min-w-[180px] rounded-full px-7 text-[15px]", !answered && !submitting ? "bg-muted text-muted-foreground shadow-none" : "bg-[image:var(--nx-grad)] text-white shadow-[0_12px_30px_-12px] shadow-primary/60 hover:brightness-110")}>
+              {submitting ? t('question.checking') : t('question.submit')}
             </Button>
+            {!answered && !submitting && <span id="submit-hint" className="text-xs text-muted-foreground">{t('question.selectFirst')}</span>}
             {allowReveal && (
               <Button variant="ghost" onClick={reveal} disabled={submitting} className="h-12 rounded-full px-5 text-muted-foreground hover:bg-primary/[0.07] hover:text-primary">
                 Just show solution

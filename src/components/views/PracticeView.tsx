@@ -284,10 +284,12 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
       const open = session.findIndex((q, i) => i > qIndex && !(q.id in dailyResults))
       const wrap = session.findIndex((q) => !(q.id in dailyResults))
       setQIndex(open !== -1 ? open : wrap !== -1 && wrap !== qIndex ? wrap : session.length)
+      window.scrollTo({ top: 0 })
       return
     }
     if (qIndex + 1 < session.length) {
       setQIndex(qIndex + 1)
+      window.scrollTo({ top: 0 })
       return
     }
     if (exhausted) {

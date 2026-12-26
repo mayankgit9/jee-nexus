@@ -737,7 +737,7 @@ function AppShell() {
                   />
                 )}
                 {(view === 'login' || view === 'profile' || view === 'settings') && <ProfileView user={user} onUserChange={setUser} />}
-                {view === 'mock' && <MockView loggedIn={!!user} onRequireAuth={() => navigate('/login')} />}
+                {view === 'mock' && <MockView loggedIn={!!user} authChecked={authChecked} onRequireAuth={() => navigate('/login')} />}
                 {view === 'peer-rooms' && <PeerRoomsView key={`peer-rooms-${paramsKey}`} user={user} initialCode={route.params.code} />}
                 {view === 'peer-group' && <PeerGroupView user={user} onRequireAuth={() => navigate('/login')} />}
                 {view === 'doubt-solver' && <DoubtSolverView />}
