@@ -740,7 +740,7 @@ export function ExamRunner({ data, onFinish }: { data: StartResponse; onFinish: 
               </span>
             )}
           </div>
-          <div className="flex items-center gap-1.5">
+          <div className="flex min-w-0 flex-wrap items-center justify-end gap-1.5">
             <div className="flex items-center rounded-full border border-border/80 bg-background/40 p-0.5 backdrop-blur" role="group" aria-label="Question font size">
               <button type="button" className="flex h-9 w-9 items-center justify-center rounded-full text-xs font-bold text-muted-foreground hover:bg-indigo-500/10 hover:text-foreground disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/80 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                 disabled={fontScaleIdx === 0} aria-label="Decrease font size"

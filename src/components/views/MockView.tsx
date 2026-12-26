@@ -452,7 +452,7 @@ function GuestRunner({ data, onExit, onRequireAuth }: {
                   )}
                 </div>
                 <div className="text-sm leading-relaxed"><MathText text={q.question.text} /></div>
-                {q.question.images.map((img, j) => (
+                {q.question.images.filter((img)=>!/^option\s*[a-d]$/i.test(img.caption??'')).map((img, j) => (
                   <img key={j} src={img.url} alt={img.altText} className="mt-2 max-h-64 w-auto max-w-full rounded-2xl border border-border/70 bg-background/30" />
                 ))}
                 {q.question.type === 'numerical' ? (
@@ -496,7 +496,7 @@ function GuestRunner({ data, onExit, onRequireAuth }: {
                           )}
                         >
                           <span className="mr-3 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-border/80 bg-background/60 align-middle font-mono text-xs font-bold text-muted-foreground">{String.fromCharCode(65 + o.idx)}</span>
-                          <MathText option text={o.text} />
+                          {(()=>{const img=q.question.images.find((im)=>new RegExp(`^option\\s*${String.fromCharCode(65+o.idx)}$`,'i').test(im.caption??''));return img?<img src={img.url} alt={img.altText} loading="lazy" className="max-h-40 w-auto max-w-full rounded-2xl border bg-white object-contain p-1.5"/>:<MathText option text={o.text}/>})()}
                         </button>
                       )
                     })}
