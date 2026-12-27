@@ -1,7 +1,7 @@
 import { NextRequest } from 'next/server'
 import { db } from '@/lib/db'
 import { requireUser, jsonError, HttpError, rateLimit } from '@/lib/auth'
-import { toPublicQuestion } from '@/lib/questions'
+import { publicQuestionSelect, toPublicQuestion } from '@/lib/questions'
 
 /** List bookmarks (with question data) */
 export async function GET() {
@@ -10,10 +10,13 @@ export async function GET() {
     const bookmarks = await db.bookmark.findMany({
       where: { userId: user.id },
       orderBy: { createdAt: 'desc' },
-      include: {
-        question: {
-          include: { subject: true, chapter: true, options: true, images: { where: { hidden: false } } },
-        },
+      // Slim public select: the old include fetched option isCorrect and
+      // solution-kind images through the Worker on every list (stripped
+      // only at serialization). Answers never transit now.
+      select: {
+        id: true,
+        createdAt: true,
+        question: { select: publicQuestionSelect(user.id) },
       },
       take: 200,
     })
@@ -21,7 +24,7 @@ export async function GET() {
       bookmarks: bookmarks.map((b) => ({
         id: b.id,
         createdAt: b.createdAt,
-        question: toPublicQuestion({ ...b.question, bookmarks: [] }),
+        question: toPublicQuestion(b.question),
       })),
     })
   } catch (err) {

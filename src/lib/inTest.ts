@@ -65,12 +65,14 @@ export async function assertNotInTest(clientInTest = false): Promise<void> {
 
 export const GUEST_MOCK_COOKIE = 'jn_guest_mock'
 
+const secureAttr = () => (process.env.NODE_ENV === 'production' ? '; Secure' : '')
+
 export function guestMockCookie(examId: string, token: string, maxAgeSeconds: number): string {
-  return `${GUEST_MOCK_COOKIE}=${examId}.${token}; Path=/api; HttpOnly; SameSite=Lax; Max-Age=${maxAgeSeconds}`
+  return `${GUEST_MOCK_COOKIE}=${examId}.${token}; Path=/api; HttpOnly; SameSite=Lax${secureAttr()}; Max-Age=${maxAgeSeconds}`
 }
 
 export function clearGuestMockCookie(): string {
-  return `${GUEST_MOCK_COOKIE}=; Path=/api; HttpOnly; SameSite=Lax; Max-Age=0`
+  return `${GUEST_MOCK_COOKIE}=; Path=/api; HttpOnly; SameSite=Lax${secureAttr()}; Max-Age=0`
 }
 
 /** Salted with the guest token hash so the stored value is not a bare,

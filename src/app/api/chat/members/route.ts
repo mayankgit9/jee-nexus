@@ -18,7 +18,9 @@ export async function POST(req: NextRequest) {
     const conversationId = String(payload.conversationId ?? '')
     if (!conversationId) throw new HttpError(400, 'conversationId is required')
 
-    const { conversation } = await requireMembership(client, conversationId, user.id)
+    const { conversation } = await requireMembership(client, conversationId, user.id, {
+      memberLimit: CHAT_LIMITS.membersMax,
+    })
     if (conversation.type !== 'group') throw new HttpError(400, 'Members can only be added to group chats')
 
     const currentIds = new Set(conversation.members.map((m) => m.userId))
@@ -26,7 +28,7 @@ export async function POST(req: NextRequest) {
       new Set((Array.isArray(payload.userIds) ? payload.userIds : []).map((x) => String(x)))
     ).filter((id) => id && !currentIds.has(id))
     if (userIds.length === 0) throw new HttpError(400, 'Nothing to add — everyone selected is already a member')
-    if (conversation.members.length + userIds.length > CHAT_LIMITS.membersMax) {
+    if (conversation.memberCount + userIds.length > CHAT_LIMITS.membersMax) {
       throw new HttpError(400, `Groups are capped at ${CHAT_LIMITS.membersMax} members`)
     }
 

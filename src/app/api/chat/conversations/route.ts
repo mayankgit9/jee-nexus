@@ -29,13 +29,18 @@ export async function GET() {
       include: {
         conversation: {
           include: {
+            _count: { select: { members: true } },
             members: {
               select: {
                 userId: true,
                 role: true,
                 user: { select: { id: true, name: true, email: true, lastSeenAt: true } },
               },
+              // Sidebar poll (10s): the lobby roster is unbounded, so cap
+              // it (exact total rides as memberCount). Groups/DMs are
+              // <= 21 and unaffected.
               orderBy: { joinedAt: 'asc' },
+              take: CHAT_LIMITS.sidebarMembersTake,
             },
             messages: {
               take: 1,
@@ -147,7 +152,10 @@ export async function GET() {
           archived: extra?.archivedAt != null,
           archivedAt: extra?.archivedAt ?? null,
           pinnedCount: extra?.pinnedCount ?? 0,
-          members: conv.members.map(toClientMember),
+          memberCount: conv._count.members,
+          members: conv.members.map((m) =>
+            toClientMember(m, { publicLobby: conv.type === 'lobby' })
+          ),
           lastMessage: last
             ? {
                 body: last.deletedAt ? 'Message deleted' : last.body,

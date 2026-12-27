@@ -5,7 +5,7 @@ import { db } from '@/lib/db'
 import {
   CHAT_LIMITS, LOBBY_CONVERSATION_ID, ensureLobbyMembership, requireMembership, sanitizeMessageBody,
   sanitizeGuestName, toClientMember, toClientMessage,
-  hydrateReplies, attachReplies, parseMentions,
+  hydrateReplies, attachReplies, parseMentions, mentionNameCandidates,
 } from '@/lib/chat'
 import type { Prisma } from '@prisma/client'
 import {
@@ -148,16 +148,31 @@ export async function GET(req: NextRequest) {
     const conversationId = req.nextUrl.searchParams.get('conversationId') ?? ''
     if (!conversationId) throw new HttpError(400, 'conversationId is required')
 
+    // Incremental polls / load-earlier pages of the lobby carry no member
+    // list at all (the client keeps the roster from the initial load);
+    // the initial load caps it. DMs/groups are <= 21 members and keep
+    // sending theirs so presence/read receipts stay live.
+    const isCursorPage =
+      req.nextUrl.searchParams.has('after') || req.nextUrl.searchParams.has('before')
+    const memberLimit =
+      conversationId === LOBBY_CONVERSATION_ID && isCursorPage
+        ? 0
+        : CHAT_LIMITS.lobbyMembersTake
+
     let conversation
     let membership: { role: string; lastReadAt: Date | null } | null = null
     if (user) {
-      const m = await requireMembership(client, conversationId, user.id)
+      const m = await requireMembership(client, conversationId, user.id, { memberLimit })
       conversation = m.conversation
       membership = { role: String(m.membership.role), lastReadAt: m.membership.lastReadAt ?? null }
     } else {
-      conversation = await client.chatConversation.findUnique({
+      const found = await client.chatConversation.findUnique({
         where: { id: conversationId },
-        include: {
+        select: {
+          id: true,
+          type: true,
+          name: true,
+          _count: { select: { members: true } },
           members: {
             select: {
               userId: true,
@@ -165,12 +180,14 @@ export async function GET(req: NextRequest) {
               lastReadAt: true,
               user: { select: { id: true, name: true, email: true, lastSeenAt: true } },
             },
-            orderBy: { joinedAt: 'asc' },
+            orderBy: { joinedAt: 'desc' },
+            take: memberLimit,
           },
         },
       })
-      if (!conversation) throw new HttpError(404, 'Conversation not found')
-      if (conversation.type !== 'lobby') throw new HttpError(401, 'Not authenticated')
+      if (!found) throw new HttpError(404, 'Conversation not found')
+      if (found.type !== 'lobby') throw new HttpError(401, 'Not authenticated')
+      conversation = { ...found, memberCount: found._count.members }
     }
 
     // Blocked senders are hidden from the blocker (0024). Guests see all.
@@ -394,7 +411,10 @@ export async function GET(req: NextRequest) {
         archived: archivedAt !== null,
         archivedAt,
         pinnedCount: pinned.length,
-        members: conversation.members.map(toClientMember),
+        memberCount: conversation.memberCount,
+        members: conversation.members.map((m) =>
+          toClientMember(m, { publicLobby: conversation.type === 'lobby' })
+        ),
       },
       messages: clientMessages,
       pinned,
@@ -474,7 +494,10 @@ export async function POST(req: NextRequest) {
     // Blocks (0024): a blocked pair cannot DM each other, either direction.
     // Group/lobby posting stays allowed; the blocker just doesn't see them.
     if (conversation.type === 'dm') {
-      const other = conversation.members.find((m) => m.userId !== user.id)
+      const other = await client.chatMember.findFirst({
+        where: { conversationId, userId: { not: user.id } },
+        select: { userId: true },
+      })
       if (other && (await isBlockedPair(client, user.id, other.userId))) {
         throw new HttpError(403, 'You cannot message this user')
       }
@@ -519,14 +542,26 @@ export async function POST(req: NextRequest) {
     // mentions themselves; parseMentions caps at 10). DMs don't mention —
     // the toast already names the sender there.
     let mentionCount = 0
-    if (conversation.type === 'group' || conversation.type === 'lobby') {
-      const rows = await client.chatMember.findMany({
-        where: { conversationId },
-        select: { userId: true, user: { select: { name: true } } },
-      })
+    const mentionCandidates =
+      conversation.type === 'group' || conversation.type === 'lobby'
+        ? mentionNameCandidates(body)
+        : []
+    if (mentionCandidates.length > 0) {
+      // Only members whose display name could match an '@…' candidate —
+      // never the whole (unbounded, auto-joined) lobby roster per message.
+      const rows = (await client.$queryRawUnsafe(
+        `select cm.user_id as "userId", u.name as name
+           from chat_members cm
+           join app_users u on u.id = cm.user_id
+          where cm.conversation_id = $1
+            and lower(u.name) = any($2::text[])
+          limit 50`,
+        conversationId,
+        mentionCandidates
+      )) as { userId: string; name: string | null }[]
       const ids = parseMentions(
         body,
-        rows.map((r) => ({ id: r.userId, name: r.user.name })),
+        rows.map((r) => ({ id: r.userId, name: r.name })),
         user.id
       )
       if (ids.length > 0) {

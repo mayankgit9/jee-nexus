@@ -453,7 +453,7 @@ function GuestRunner({ data, onExit, onRequireAuth }: {
                 </div>
                 <div className="text-sm leading-relaxed"><MathText text={q.question.text} /></div>
                 {q.question.images.filter((img)=>!/^option\s*[a-d]$/i.test(img.caption??'')).map((img, j) => (
-                  <img key={j} src={img.url} alt={img.altText} className="mt-2 max-h-64 w-auto max-w-full rounded-2xl border border-border/70 bg-background/30" />
+                  <img key={j} src={img.url} alt={img.altText} loading="lazy" decoding="async" className="mt-2 max-h-64 w-auto max-w-full rounded-2xl border border-border/70 bg-background/30" />
                 ))}
                 {q.question.type === 'numerical' ? (
                   <div className="mt-3 flex flex-wrap items-center gap-2">

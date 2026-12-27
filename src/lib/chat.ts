@@ -14,6 +14,11 @@ export const CHAT_LIMITS = {
   inviteesMax: 20,
   conversationsTake: 50,
   messagesTake: 50,
+  // The lobby auto-joins every signed-in user, so its member list is
+  // unbounded. Payloads carry at most this many (most recent joiners)
+  // plus an exact memberCount — never the whole roster on every poll.
+  lobbyMembersTake: 100,
+  sidebarMembersTake: 50,
 } as const
 
 /** r***@gmail.com — enough to disambiguate people without leaking addresses */
@@ -54,43 +59,71 @@ export function sanitizeGuestName(raw: string): string {
 }
 
 /** Membership guard — 404s unknown conversations so ids can't be probed.
- *  Also carries the presence/read fields the client needs for receipts:
- *  member lastReadAt ("Seen") and user lastSeenAt (online dots).
  *  LOBBY BYPASS: the lobby is open to everyone — signed-in non-members get
  *  a viewer context without a membership row (auto-join happens lazily on
- *  interaction, not on read). */
+ *  interaction, not on read).
+ *
+ *  Member rows are loaded ONLY when the caller asks (memberLimit > 0):
+ *  the old shape fetched every member (with email + presence) on every
+ *  chat action, so each lobby poll/reaction/typing ping dragged the
+ *  entire auto-joined roster through the Worker and shipped it to the
+ *  client. Callers that need members pass a cap (groups/DMs are <= 21;
+ *  the lobby is capped at CHAT_LIMITS.lobbyMembersTake, most recent
+ *  joiners first). memberCount is always exact. */
 export async function requireMembership(
   client: PrismaClient,
   conversationId: string,
-  userId: string
+  userId: string,
+  opts: { memberLimit?: number } = {}
 ) {
-  const conversation = await client.chatConversation.findUnique({
-    where: { id: conversationId },
-    select: {
-      id: true,
-      type: true,
-      name: true,
-      createdById: true,
-      members: {
-        select: {
-          userId: true,
-          role: true,
-          lastReadAt: true,
-          user: { select: { id: true, name: true, email: true, lastSeenAt: true } },
-        },
-        orderBy: { joinedAt: 'asc' },
+  const memberLimit = Math.max(0, Math.trunc(opts.memberLimit ?? 0))
+  const [conversation, mine] = await Promise.all([
+    client.chatConversation.findUnique({
+      where: { id: conversationId },
+      select: {
+        id: true,
+        type: true,
+        name: true,
+        createdById: true,
+        _count: { select: { members: true } },
       },
-    },
-  })
+    }),
+    client.chatMember.findUnique({
+      where: { conversationId_userId: { conversationId, userId } },
+      select: { userId: true, role: true, lastReadAt: true },
+    }),
+  ])
   if (!conversation) throw new HttpError(404, 'Conversation not found')
-  const mine = conversation.members.find((m) => m.userId === userId)
-  if (!mine) {
-    if (conversation.type === 'lobby') {
-      return { conversation, membership: { role: 'guest', lastReadAt: null } }
-    }
+  if (!mine && conversation.type !== 'lobby') {
     throw new HttpError(403, 'You are not a member of this conversation')
   }
-  return { conversation, membership: mine }
+  const members =
+    memberLimit > 0
+      ? await client.chatMember.findMany({
+          where: { conversationId },
+          select: {
+            userId: true,
+            role: true,
+            lastReadAt: true,
+            user: { select: { id: true, name: true, email: true, lastSeenAt: true } },
+          },
+          // Most recent joiners first so the capped lobby list contains
+          // the people actually around; small groups keep join order.
+          orderBy: { joinedAt: conversation.type === 'lobby' ? 'desc' : 'asc' },
+          take: memberLimit,
+        })
+      : []
+  return {
+    conversation: {
+      id: conversation.id,
+      type: conversation.type,
+      name: conversation.name,
+      createdById: conversation.createdById,
+      memberCount: conversation._count.members,
+      members,
+    },
+    membership: mine ?? { userId, role: 'guest', lastReadAt: null },
+  }
 }
 
 export function toClientMessage(msg: {
@@ -178,12 +211,28 @@ export function attachReplies<
   return messages
 }
 
-export function toClientMember(m: {
-  userId: string
-  role: string
-  lastReadAt?: Date | null
-  user: { id: string; name: string | null; email: string | null; lastSeenAt?: Date | null }
-}) {
+export function toClientMember(
+  m: {
+    userId: string
+    role: string
+    lastReadAt?: Date | null
+    user: { id: string; name: string | null; email: string | null; lastSeenAt?: Date | null }
+  },
+  opts: { publicLobby?: boolean } = {}
+) {
+  // The lobby roster is visible to signed-out guests: no masked emails,
+  // no presence, no read receipts for the whole user base. DMs/groups
+  // (small, consented) keep the masked email + presence the UI shows.
+  if (opts.publicLobby) {
+    return {
+      id: m.user.id,
+      name: m.user.name ?? 'Student',
+      email: null,
+      role: m.role,
+      lastReadAt: null,
+      lastSeenAt: null,
+    }
+  }
   return {
     id: m.user.id,
     name: m.user.name ?? 'Student',
@@ -192,6 +241,36 @@ export function toClientMember(m: {
     lastReadAt: m.lastReadAt ?? null,
     lastSeenAt: m.user.lastSeenAt ?? null,
   }
+}
+
+/**
+ * Candidate display names after each '@' in a message body, lowercased:
+ * every 1–4 word prefix ("@Mayank Kumar hi" → "mayank", "mayank kumar",
+ * "mayank kumar hi", …). Lets the mention lookup query only members
+ * whose name could match instead of loading the whole conversation
+ * roster (the unbounded lobby) on every message. parseMentions still
+ * makes the final exact/boundary decision on the returned rows.
+ */
+export function mentionNameCandidates(body: string): string[] {
+  const out = new Set<string>()
+  for (const match of body.matchAll(/@([^\s@][^@]*)/g)) {
+    const words = match[1].trim().split(/\s+/).slice(0, 4)
+    let prefix = ''
+    for (const word of words) {
+      // Strip trailing punctuation a sentence would add ("@Mayank, …")
+      // but keep the raw form too — names may legitimately end in it.
+      const clean = word.replace(/[,;:!?.)\]]+$/, '')
+      for (const w of [word, clean]) {
+        if (!w) continue
+        const candidate = (prefix ? `${prefix} ${w}` : w).toLowerCase()
+        if (candidate.length >= 2) out.add(candidate)
+      }
+      if (!clean) break
+      prefix = prefix ? `${prefix} ${clean}` : clean
+    }
+    if (out.size >= 40) break
+  }
+  return [...out].slice(0, 40)
 }
 
 /** Rejects invisible control characters (everything except \n and \t). */

@@ -4,6 +4,8 @@
 // Design: labeled grouped sidebar on desktop, bottom tab bar on mobile.
 // The old icon-only header strip was unreadable for 12 destinations.
 import { useEffect, useRef, useState } from 'react'
+import dynamic from 'next/dynamic'
+import { useReducedMotion } from 'framer-motion'
 import { AnimatePresence, motion } from 'framer-motion'
 import {
   Home, Dice5, Library, BarChart3, BookMarked, User, LogIn, LogOut, Moon, Sun, Menu, X,
@@ -20,27 +22,43 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
 import { HomeView } from '@/components/views/HomeView'
-import { PracticeView } from '@/components/views/PracticeView'
-import { PyqView } from '@/components/views/PyqView'
-import { PyqPracticeView } from '@/components/views/PyqPracticeView'
-import { PerformanceView } from '@/components/views/PerformanceView'
-import { BookmarksView } from '@/components/views/BookmarksView'
-import { ProfileView } from '@/components/views/ProfileView'
-import { MockView } from '@/components/views/MockView'
-import { AdminView } from '@/components/views/AdminView'
-import { CommunityView } from '@/components/views/CommunityView'
-import { LeaderboardView } from '@/components/views/LeaderboardView'
-import { NotebookView } from '@/components/views/NotebookView'
-import { RevisionView } from '@/components/views/RevisionView'
-import { FormulasView } from '@/components/views/FormulasView'
-import { StudyView } from '@/components/views/StudyView'
-import { PlannerView } from '@/components/views/PlannerView'
-import { AboutView } from '@/components/views/AboutView'
-import { PeerRoomsView } from '@/components/views/PeerRoomsView'
-import { PeerGroupView } from '@/components/views/PeerGroupView'
-import { DoubtSolverView } from '@/components/views/DoubtSolverView'
-import { CommandPalette } from '@/components/CommandPalette'
-import { GeminiAssistant } from '@/components/ai/GeminiAssistant'
+// 2026-12-27 perf audit: every non-home view (plus the command palette and
+// the AI assistant) is code-split. Previously all 20 views were static
+// imports of this shell, so first load shipped ~2.7MB raw JS (Community,
+// Mock/Exam, Admin, recharts, KaTeX…) even for a guest who only saw Home.
+// Home stays eager (landing view); the rest load on first navigation.
+function ViewLoading() {
+  const { t } = useLanguage()
+  return (
+    <div role="status" aria-live="polite" className="mx-auto max-w-3xl space-y-3 py-10">
+      <span className="sr-only">{t('common.loading')}</span>
+      <div aria-hidden="true" className="nexus-shimmer h-9 w-56 max-w-full rounded-xl bg-muted/50" />
+      <div aria-hidden="true" className="nexus-shimmer h-44 rounded-[1.5rem] bg-muted/40" />
+      <div aria-hidden="true" className="nexus-shimmer h-44 rounded-[1.5rem] bg-muted/30" />
+    </div>
+  )
+}
+const PracticeView = dynamic(() => import('@/components/views/PracticeView').then((m) => m.PracticeView), { loading: ViewLoading })
+const PyqView = dynamic(() => import('@/components/views/PyqView').then((m) => m.PyqView), { loading: ViewLoading })
+const PyqPracticeView = dynamic(() => import('@/components/views/PyqPracticeView').then((m) => m.PyqPracticeView), { loading: ViewLoading })
+const PerformanceView = dynamic(() => import('@/components/views/PerformanceView').then((m) => m.PerformanceView), { loading: ViewLoading })
+const BookmarksView = dynamic(() => import('@/components/views/BookmarksView').then((m) => m.BookmarksView), { loading: ViewLoading })
+const ProfileView = dynamic(() => import('@/components/views/ProfileView').then((m) => m.ProfileView), { loading: ViewLoading })
+const MockView = dynamic(() => import('@/components/views/MockView').then((m) => m.MockView), { loading: ViewLoading })
+const AdminView = dynamic(() => import('@/components/views/AdminView').then((m) => m.AdminView), { loading: ViewLoading })
+const CommunityView = dynamic(() => import('@/components/views/CommunityView').then((m) => m.CommunityView), { loading: ViewLoading })
+const LeaderboardView = dynamic(() => import('@/components/views/LeaderboardView').then((m) => m.LeaderboardView), { loading: ViewLoading })
+const NotebookView = dynamic(() => import('@/components/views/NotebookView').then((m) => m.NotebookView), { loading: ViewLoading })
+const RevisionView = dynamic(() => import('@/components/views/RevisionView').then((m) => m.RevisionView), { loading: ViewLoading })
+const FormulasView = dynamic(() => import('@/components/views/FormulasView').then((m) => m.FormulasView), { loading: ViewLoading })
+const StudyView = dynamic(() => import('@/components/views/StudyView').then((m) => m.StudyView), { loading: ViewLoading })
+const PlannerView = dynamic(() => import('@/components/views/PlannerView').then((m) => m.PlannerView), { loading: ViewLoading })
+const AboutView = dynamic(() => import('@/components/views/AboutView').then((m) => m.AboutView), { loading: ViewLoading })
+const PeerRoomsView = dynamic(() => import('@/components/views/PeerRoomsView').then((m) => m.PeerRoomsView), { loading: ViewLoading })
+const PeerGroupView = dynamic(() => import('@/components/views/PeerGroupView').then((m) => m.PeerGroupView), { loading: ViewLoading })
+const DoubtSolverView = dynamic(() => import('@/components/views/DoubtSolverView').then((m) => m.DoubtSolverView), { loading: ViewLoading })
+const CommandPalette = dynamic(() => import('@/components/CommandPalette').then((m) => m.CommandPalette))
+const GeminiAssistant = dynamic(() => import('@/components/ai/GeminiAssistant').then((m) => m.GeminiAssistant))
 import { setAiPage } from '@/lib/aiContext'
 import { LevelUpCeremony, useLevelWatch, XPMeter } from '@/components/nexus/Progress'
 import type { SessionUser, SubjectKey } from '@/lib/types'
@@ -127,6 +145,9 @@ export default function App() {
 
 function AppShell() {
   const { t } = useLanguage()
+  const reduceMotion = useReducedMotion()
+  const tRef = useRef(t)
+  tRef.current = t
   const route = useHashRoute()
   const [user, setUser] = useState<SessionUser | null>(null)
   const [authChecked, setAuthChecked] = useState(false)
@@ -225,7 +246,9 @@ function AppShell() {
         .catch(() => {})
     }
     installOfflineSync((n) => {
-      toast({ title: 'Offline answers synced', description: `${n} attempt${n === 1 ? '' : 's'} saved to your account.` })
+      // tRef: this effect mounts once, but the toast must use the language
+      // selected when the sync actually happens, not the mount-time one.
+      toast({ title: tRef.current('nav.offlineSynced'), description: tRef.current('nav.offlineSyncedDesc', { n }) })
     })
   }, [])
 
@@ -329,7 +352,7 @@ function AppShell() {
           'flex h-4 min-w-4 items-center justify-center rounded-full bg-rose-500 px-1 text-[9px] font-bold tabular-nums leading-none text-white shadow-[0_4px_14px_-4px] shadow-rose-500/70 ring-2 ring-background',
           extra
         )}
-        title={`${chatUnread} unread message${chatUnread === 1 ? '' : 's'}`}
+        title={t('nav.unreadMessages', { n: chatUnread })}
       >
         {chatUnread > 99 ? '99+' : chatUnread}
       </span>
@@ -372,7 +395,7 @@ function AppShell() {
         'sticky top-3 z-30 m-3 mr-0 hidden h-[calc(100dvh-1.5rem)] shrink-0 flex-col overflow-hidden rounded-[1.4rem] border border-sidebar-border bg-sidebar/70 shadow-[0_24px_70px_-28px_rgb(0_0_0/0.55)] ring-1 ring-inset ring-foreground/[0.04] backdrop-blur-2xl transition-[width] duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)] motion-reduce:transition-none lg:flex',
         sidebarCollapsed ? 'w-[76px]' : 'w-[16.5rem]'
       )}
-      aria-label="Sidebar navigation"
+      aria-label={t('nav.sidebar')}
     >
       {/* brand */}
       <div className={cn('relative flex h-[4.5rem] shrink-0 items-center gap-3 px-4 after:absolute after:inset-x-4 after:bottom-0 after:h-px after:bg-gradient-to-r after:from-transparent after:via-primary/35 after:to-transparent', sidebarCollapsed && 'justify-center px-0 after:inset-x-3')}>
@@ -405,7 +428,7 @@ function AppShell() {
       </div>
 
       {/* grouped nav */}
-      <nav className={cn('min-h-0 flex-1 space-y-0.5 overflow-y-auto overscroll-contain px-3 pb-4 [scrollbar-width:thin]', sidebarCollapsed && 'px-2.5')} aria-label="Main navigation">
+      <nav className={cn('min-h-0 flex-1 space-y-0.5 overflow-y-auto overscroll-contain px-3 pb-4 [scrollbar-width:thin]', sidebarCollapsed && 'px-2.5')} aria-label={t('nav.mainNav')}>
         {NAV_GROUPS.map((group) => (
           <div key={group.labelKey}>
             {!sidebarCollapsed && <div className="nx-sidebar-label flex items-center gap-2 px-2.5 pb-1 pt-3 text-[10px] tracking-[0.2em] after:h-px after:flex-1 after:bg-gradient-to-r after:from-border after:to-transparent">{t(group.labelKey)}</div>}
@@ -424,6 +447,7 @@ function AppShell() {
                   sidebarCollapsed && 'justify-center px-0 motion-safe:hover:translate-x-0'
                 )}
                 title={sidebarCollapsed ? t(n.labelKey) : undefined}
+                aria-label={t(n.labelKey)}
                 aria-current={view === n.view ? 'page' : undefined}
               >
                 <span
@@ -458,6 +482,7 @@ function AppShell() {
                 sidebarCollapsed && 'justify-center px-0 motion-safe:hover:translate-x-0'
               )}
               title={sidebarCollapsed ? t(ADMIN_NAV.labelKey) : undefined}
+              aria-label={t(ADMIN_NAV.labelKey)}
               aria-current={view === 'admin' ? 'page' : undefined}
             >
               <span
@@ -493,19 +518,27 @@ function AppShell() {
 
   return (
     <div className="relative isolate flex min-h-dvh">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-[90] focus:rounded-full focus:bg-card focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:ring-2 focus:ring-ring"
+      >
+        {t('nav.skipToContent')}
+      </a>
       {sidebar}
 
       <div className="flex min-h-screen min-w-0 flex-1 flex-col">
         {/* top header */}
         <header className="sticky top-3 z-40 mx-3 mt-3 overflow-hidden rounded-[1.25rem] border border-border/70 bg-background/65 shadow-[0_18px_50px_-24px_rgb(0_0_0/0.5)] ring-1 ring-inset ring-foreground/[0.04] backdrop-blur-2xl supports-[backdrop-filter]:bg-background/55 sm:mx-4 lg:mx-6">
-          <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-1 px-2 min-[420px]:gap-2 sm:px-4 lg:px-5">
+          <div className="mx-auto flex min-h-14 max-w-6xl flex-wrap items-center justify-between gap-x-1 gap-y-1 px-2 py-2 min-[420px]:gap-x-2 sm:px-4 lg:px-5">
             {/* mobile brand + hamburger */}
             <div className="flex shrink-0 items-center gap-1 min-[420px]:gap-2 lg:hidden">
               <button
                 type="button"
                 onClick={() => setMobileNav(!mobileNav)}
                 className="flex h-10 w-9 shrink-0 items-center justify-center rounded-xl text-muted-foreground min-[420px]:w-10 ring-1 ring-inset ring-transparent transition-all duration-200 hover:bg-foreground/[0.05] hover:text-foreground hover:ring-border/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-95 motion-reduce:transition-none"
-                aria-label="Toggle menu"
+                aria-label={t('nav.toggleMenu')}
+                aria-expanded={mobileNav}
+                aria-controls="mobile-nav-sheet"
               >
                 {mobileNav ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
               </button>
@@ -539,7 +572,7 @@ function AppShell() {
                 type="button"
                 onClick={() => setPaletteOpen(true)}
                 className="group flex h-10 w-9 shrink-0 items-center justify-center gap-2.5 rounded-full border border-border/70 bg-card/60 py-0 px-0 min-[420px]:w-auto min-[420px]:pl-3.5 min-[420px]:pr-2 text-[13px] text-muted-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.06)] backdrop-blur transition-all duration-200 hover:-translate-y-px hover:border-primary/40 hover:bg-card hover:text-foreground hover:shadow-[0_12px_32px_-16px_var(--primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:translate-y-0 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
-                aria-label="Open command palette (Ctrl+K)"
+                aria-label={t('nav.openSearch')}
               >
                 <Search className="h-4 w-4 shrink-0 text-primary/80 transition-transform duration-200 motion-safe:group-hover:scale-110" />
                 <span className="hidden min-[420px]:inline">{t('nav.search')}</span>
@@ -547,7 +580,7 @@ function AppShell() {
               </button>
               <LanguageToggle />
               <Button variant="ghost" size="icon" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-                aria-label="Toggle theme" className="hidden h-10 w-9 shrink-0 rounded-full min-[420px]:flex min-[420px]:w-10 text-muted-foreground ring-1 ring-inset ring-transparent transition-all duration-200 hover:bg-foreground/[0.05] hover:text-foreground hover:ring-border/70 active:scale-95 motion-reduce:transition-none">
+                aria-label={t('nav.toggleTheme')} className="hidden h-10 w-9 shrink-0 rounded-full min-[420px]:flex min-[420px]:w-10 text-muted-foreground ring-1 ring-inset ring-transparent transition-all duration-200 hover:bg-foreground/[0.05] hover:text-foreground hover:ring-border/70 active:scale-95 motion-reduce:transition-none">
                 <motion.span
                   key={theme}
                   initial={{ rotate: -60, opacity: 0, scale: 0.7 }}
@@ -562,7 +595,7 @@ function AppShell() {
                 user ? (
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
-                      <Button variant="ghost" size="sm" className="h-10 gap-2 rounded-full border border-border/60 bg-card/50 py-0 pl-1.5 pr-2.5 backdrop-blur transition-all duration-200 hover:border-primary/35 hover:bg-card active:scale-[0.98] motion-reduce:transition-none" aria-label="Account menu">
+                      <Button variant="ghost" size="sm" className="h-10 gap-2 rounded-full border border-border/60 bg-card/50 py-0 pl-1.5 pr-2.5 backdrop-blur transition-all duration-200 hover:border-primary/35 hover:bg-card active:scale-[0.98] motion-reduce:transition-none" aria-label={t('nav.accountMenu')}>
                         <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-indigo-700 to-cyan-700 text-xs font-bold text-white shadow-[0_6px_18px_-6px_var(--primary)] ring-1 ring-white/25">
                           {(user.name ?? user.username)[0].toUpperCase()}
                         </span>
@@ -613,8 +646,9 @@ function AppShell() {
             <motion.nav
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: 'auto', opacity: 1 }}
+              id="mobile-nav-sheet"
               className="max-h-[70dvh] overflow-y-auto overscroll-contain border-t border-border/60 bg-background/40 lg:hidden"
-              aria-label="Mobile navigation"
+              aria-label={t('nav.mobileNav')}
             >
               <div className="space-y-0.5 px-3 py-3">
                 {NAV_GROUPS.map((group) => (
@@ -674,15 +708,15 @@ function AppShell() {
         </header>
 
         {/* main */}
-        <main className="relative w-full min-w-0 flex-1 overflow-x-clip px-3 pb-48 pt-5 sm:px-4 sm:pt-7 md:px-6 lg:px-6 lg:pb-10">
+        <main id="main-content" tabIndex={-1} className="relative w-full min-w-0 flex-1 overflow-x-clip outline-none px-3 pb-48 pt-5 sm:px-4 sm:pt-7 md:px-6 lg:px-6 lg:pb-10">
           <div className="mx-auto max-w-6xl">
             <AnimatePresence mode="wait">
               <motion.div
                 key={view}
-                initial={{ opacity: 0, y: 12 }}
+                initial={reduceMotion ? false : { opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.28, ease: [0.2, 0.8, 0.2, 1] }}
+                exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
+                transition={{ duration: reduceMotion ? 0 : 0.28, ease: [0.2, 0.8, 0.2, 1] }}
               >
                 {/* inner keys: param-only changes remount param-driven views
                     instantly (no exit dance) while view switches animate */}
@@ -790,6 +824,7 @@ function AppShell() {
       <GeminiAssistant />
 
       {/* command palette (Ctrl/Cmd+K) */}
+      {paletteOpen && (
       <CommandPalette
         open={paletteOpen}
         onOpenChange={setPaletteOpen}
@@ -798,6 +833,7 @@ function AppShell() {
         theme={theme}
         onToggleTheme={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
       />
+      )}
 
       {/* level-up ceremony */}
       <AnimatePresence>
@@ -809,7 +845,7 @@ function AppShell() {
       {/* mobile bottom tab bar */}
       <nav
         className="fixed inset-x-3 bottom-3 z-40 rounded-[1.6rem] border border-border bg-card shadow-[0_24px_60px_-20px_rgb(0_0_0/0.6)] ring-1 ring-inset ring-foreground/[0.05] sm:inset-x-4 lg:hidden"
-        aria-label="Bottom navigation"
+        aria-label={t('nav.bottomNav')}
         style={{ marginBottom: 'env(safe-area-inset-bottom)', backgroundColor: 'var(--card)', backdropFilter: 'none', WebkitBackdropFilter: 'none', opacity: 1 }}
       >
         <div className="grid h-[4.25rem] grid-cols-5 gap-1 p-1.5">

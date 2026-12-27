@@ -41,7 +41,9 @@ export async function GET(req: NextRequest) {
             id: true,
             type: true,
             name: true,
-            members: { select: { userId: true, user: { select: { id: true, name: true } } } },
+            // Only the DM partner's name is read; without a cap a lobby
+            // hit dragged the whole roster along per result row.
+            members: { select: { userId: true, user: { select: { id: true, name: true } } }, take: 2 },
           },
         },
       },

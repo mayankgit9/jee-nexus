@@ -55,6 +55,8 @@ interface Conversation {
   updatedAt: string
   myRole: string
   members: ChatUser[]
+  /** exact roster size; members may be capped (public lobby) */
+  memberCount?: number
   lastMessage: { body: string; createdAt: string; senderId: string | null; senderName: string } | null
   unread: number
 }
@@ -96,6 +98,8 @@ interface ConvMeta {
   pinned?: ChatMessage[]
   myRole: string
   members: ChatUser[]
+  /** exact roster size; members may be capped/omitted on lobby polls */
+  memberCount?: number
 }
 
 interface SearchResult {
@@ -971,7 +975,11 @@ export function CommunityView({
         prev
           ? {
               ...prev,
-              members: r.conversation.members,
+              // Lobby cursor polls omit the roster — keep the initial one.
+              members: r.conversation.members.length
+                ? r.conversation.members
+                : prev.members,
+              memberCount: r.conversation.memberCount ?? prev.memberCount,
               name: r.conversation.name ?? prev.name,
               description: r.conversation.description ?? prev.description,
               emoji: r.conversation.emoji ?? prev.emoji,
@@ -2146,10 +2154,10 @@ export function CommunityView({
                   ) : (
                     <p className="mt-px truncate text-xs leading-tight text-muted-foreground">
                       {isLobbyChat
-                        ? `${LOBBY_TAGLINE}${loggedIn && meta ? ` · ${meta.members.length} member${meta.members.length === 1 ? '' : 's'}` : ''}`
+                        ? `${LOBBY_TAGLINE}${loggedIn && meta ? ` · ${meta.memberCount ?? meta.members.length} member${(meta.memberCount ?? meta.members.length) === 1 ? '' : 's'}` : ''}`
                         : meta?.type === 'group'
                           ? meta.description ||
-                            `${meta.members.length} member${meta.members.length === 1 ? '' : 's'} · ${meta.members.slice(0, 3).map((m) => m.name.split(' ')[0]).join(', ')}${meta.members.length > 3 ? ` +${meta.members.length - 3}` : ''}`
+                            `${meta.memberCount ?? meta.members.length} member${(meta.memberCount ?? meta.members.length) === 1 ? '' : 's'} · ${meta.members.slice(0, 3).map((m) => m.name.split(' ')[0]).join(', ')}${(meta.memberCount ?? meta.members.length) > 3 ? ` +${(meta.memberCount ?? meta.members.length) - 3}` : ''}`
                           : meta
                             ? (() => {
                                 const other = meta.members.find((m) => m.id !== meId)
@@ -3897,7 +3905,7 @@ function GroupInfoDialog({
         {/* members + roles */}
         <div>
           <p className="mb-1.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-            {t('comm.members')} · {meta.members.length}
+            {t('comm.members')} · {meta.memberCount ?? meta.members.length}
           </p>
           <ul className="max-h-56 space-y-0.5 overflow-y-auto">
             {meta.members.map((m) => {

@@ -6,6 +6,7 @@ import { dualAnswerTag } from '@/lib/exam'
 import { autoScheduleOnMistake, recordReview } from '@/lib/revision'
 import { Prisma } from '@prisma/client'
 import { assertGuestNotInMock, assertNotInTest } from '@/lib/inTest'
+import { recordPracticeAttempt } from '@/lib/attempts'
 
 function isCorrectMcqSingle(selected: number[], correct: number[]): boolean {
   return selected.length === 1 && correct.length === 1 && selected[0] === correct[0]
@@ -172,19 +173,21 @@ export async function POST(req: NextRequest) {
     } as unknown as Prisma.InputJsonValue
 
     // Record attempt for logged-in users ONLY when an actual answer was submitted
-    // (browse-mode solution reveals pass no answer and must not pollute history)
+    // (browse-mode solution reveals pass no answer and must not pollute history).
+    // One counted attempt per question per IST day (lib/attempts): a same-day
+    // repeat still grades/reveals below and runs the revision hooks, it just
+    // mints no extra XP-bearing row.
+    let counted = false
     if (user && submittedSomething) {
-      await prisma.attempt.create({
-        data: {
-          userId: user.id,
-          questionId: question.id,
-          selectedOptions: selectedOptions ?? Prisma.DbNull,
-          numericalValue,
-          isCorrect: submittedSomething ? isCorrect : null,
-          timeSpentSeconds,
-          hintsUsed,
-          ...(clientKey ? { clientKey } : {}),
-        },
+      counted = await recordPracticeAttempt(prisma, {
+        userId: user.id,
+        questionId: question.id,
+        selectedOptions,
+        numericalValue,
+        isCorrect,
+        timeSpentSeconds,
+        hintsUsed,
+        clientKey,
       })
 
       // SPACED REPETITION: revision mode grades move the interval ladder for
@@ -239,6 +242,8 @@ export async function POST(req: NextRequest) {
     return Response.json({
       result: {
         isCorrect: submittedSomething ? isCorrect : null,
+        // false = same question already counted today (XP anti-farm) or guest
+        counted,
         ...(revealAnswers ? {
           correctOptions: Array.isArray(question.correctOptions) ? (question.correctOptions as number[]) : undefined,
           numericalAnswer: question.numericalAnswer ? Number(question.numericalAnswer) : undefined,

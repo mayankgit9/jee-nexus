@@ -580,7 +580,7 @@ export function PeerRoomsView({ user, initialCode }: { user: SessionUser | null;
                 <MathText text={current.question.text} />
                 {current.question.images.filter((img)=>!/^option\s*[a-d]$/i.test(img.caption??'')).map((img) => (
                    
-                  <img key={img.url} src={img.url} alt={img.altText} className="mt-4 max-h-72 w-auto max-w-full rounded-xl border border-border/60 bg-white object-contain" />
+                  <img key={img.url} src={img.url} alt={img.altText} loading="lazy" decoding="async" className="mt-4 max-h-72 w-auto max-w-full rounded-xl border border-border/60 bg-white object-contain" />
                 ))}
               </div>
 

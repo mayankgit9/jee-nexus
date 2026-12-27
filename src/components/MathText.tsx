@@ -78,6 +78,9 @@ function fracTokenSplit(num: string, den: string): string | null {
   if (mn && md) return `\\mathit{${mn[1]}}\\mathit{${md[1]}}`
   if (/^\d$/.test(n) && md) return `${n}\\mathit{${md[1]}}`
   if (mn && /^\d$/.test(d)) return `\\mathit{${mn[1]}}${d}`
+  // plain capital + digit is the same flattened subscript (I1, V1):
+  // \sqrt{\,}\frac{I}{1} is \sqrt{I1}, not a blank radicand over I/1
+  if (/^[A-Z]$/.test(n) && /^\d$/.test(d)) return `${n}${d}`
   const sub = scriptWrapper(d)
   if (mn && sub?.kind === '_') return `\\mathit{${mn[1]}}_{${rewriteFracSqrt(sub.body)}}`
   if (/^[a-zA-Z]$/.test(n) && sub?.kind === '_') return `${n}_{${rewriteFracSqrt(sub.body)}}`
@@ -199,6 +202,44 @@ function rewriteFracSqrt(s: string): string {
         if (b) {
           const numRaw = a.body.trim()
           const denRaw = b.body.trim()
+          // Numerator slot holds only a closing bracket or the vector/hat
+          // mark of the real numerator, which sits before the fraction:
+          // (6,2,3\frac{)}{7} is (6,2,3)/7, qE\frac{⃗}{m} is qE⃗/m,
+          // a·b|b\frac{⃗}{|} is a·b/|b| (158 occ). As written they render
+          // a blank/bracket numerator over the denominator.
+          if (/^(?:⃗|ˆ|\\to|\)|\])$/.test(numRaw) && denRaw) {
+            const den = rewriteFracSqrt(stripScriptWrapper(b.body))
+            if (denRaw === '|' || denRaw === '∣') {
+              const bar = out.lastIndexOf('|')
+              if (bar >= 0 && out[bar - 1] !== '/') out = `${out.slice(0, bar)}/${out.slice(bar)}`
+              out += '|'
+            } else {
+              if (numRaw === '⃗' || numRaw === '\\to' || numRaw === 'ˆ') {
+                const cmd = numRaw === 'ˆ' ? '\\hat' : '\\vec'
+                out = out.replace(/(\\mathit\{[a-zA-Z]\}|[a-zA-Z])$/,
+                  base => (out.endsWith('}') && !base.startsWith('\\mathit') ? base : `${cmd}{${base}}`))
+              } else {
+                out += numRaw
+              }
+              out += `/${/[+\-]/.test(den) && den.length > 1 ? `(${den})` : den}`
+            }
+            i = b.end
+            continue
+          }
+          // Baseline artifact: \frac{}{X} is just X (826 occ: options
+          // \frac{}{\sqrt{2}/a}, sin\frac{}{\theta}, \frac{}{\text{Option B}},
+          // a=\frac{}{6}); \frac{X}{} likewise (3 occ). As written they
+          // render a fraction with a blank numerator/denominator.
+          if (EMPTY_RADICAND.test(numRaw) && denRaw) {
+            out += rewriteFracSqrt(stripScriptWrapper(b.body))
+            i = b.end
+            continue
+          }
+          if (numRaw && EMPTY_RADICAND.test(denRaw)) {
+            out += rewriteFracSqrt(stripScriptWrapper(a.body))
+            i = b.end
+            continue
+          }
           const numSqrt = numRaw.match(/^\\sqrt\{([\s\S]*)\}$/)
           const denSqrt = denRaw.match(/^\\sqrt\{([\s\S]*)\}$/)
           // A: \frac{\sqrt{\,}}{R} = \sqrt{R}
@@ -390,15 +431,78 @@ function textGroupScripts(s: string): string {
 
 /** A math command inside \text{...} is an undefined-control-sequence hard
  *  failure ("\text{Force \times distance}", "\text{pE\theta}"). Split the
- *  group around the command: \text{Force }\times\text{ distance}. */
+ *  group around the command: \text{Force }\times\text{ distance}. A body
+ *  that is itself math with nested groups ("\text{\mathit{f}\circ\mathit{g}}"
+ *  from the letter-by-letter subscript rule, PYQ25-0123-M-M-29) unwraps. */
 function splitTextGroups(s: string): string {
-  return s.replace(/\\text\{([^{}]*)\}/g, (m, body: string) => {
-    if (!/\\[a-zA-Z]/.test(body)) return m
-    return body
-      .split(/(\\[a-zA-Z]+)/g)
-      .map(part => (!part ? '' : part.startsWith('\\') ? part : `\\text{${part}}`))
-      .join('')
-  })
+  let out = ''
+  let i = 0
+  while (i < s.length) {
+    if (s.startsWith('\\text{', i)) {
+      const g = readGroup(s, i + 5)
+      if (g && /\\[a-zA-Z]/.test(g.body)) {
+        // nested groups: unwrap only a body that is itself math
+        // ("\mathit{f}\circ\mathit{g}"); prose with a nested group
+        // ("\text{ upto $n^{\text{th}}$ term is }") is valid KaTeX
+        // text mode and must stay wrapped
+        out += g.body.includes('{')
+          ? (g.body.trim().startsWith('\\') ? g.body : `\\text{${g.body}}`)
+          : g.body
+              .split(/(\\[a-zA-Z]+)/g)
+              .map(part => (!part ? '' : part.startsWith('\\') ? part : `\\text{${part}}`))
+              .join('')
+        i = g.end
+        continue
+      }
+    }
+    out += s[i]
+    i++
+  }
+  return out
+}
+
+/** Standard-state mark with its subscript trapped inside the superscript:
+ *  E^{\mathit{o}_{cell}}, E^{\Theta_{Cu2+/Cu}}, E^{0_{\text{cell}}},
+ *  P^{\mathit{o}_{A}} are E^{\circ}_{cell} etc. The old regex for the
+ *  first form left the superscript's closing brace behind, so 39 segments
+ *  were KaTeX hard failures (rendered as raw text). Brace-matched here.
+ *  Marker 0 is restricted (word/couple subscripts, never e^{0_g} crystal
+ *  field or integral bounds ^{0_{v0}}); \Theta keeps \ominus. */
+function rewriteStandardState(s: string): string {
+  let out = ''
+  let i = 0
+  while (i < s.length) {
+    if (s[i] === '^' && s[i + 1] === '{') {
+      const g = readGroup(s, i + 1)
+      if (g) {
+        const m = g.body.match(/^(\\mathit\{o\}|\\Theta|∘|o|0)_\{/)
+        if (m) {
+          const sub = readGroup(g.body, m[0].length - 1)
+          if (sub && sub.end === g.body.length) {
+            const marker = m[1]
+            const wordSub = /\\text\{|\/|\+/.test(sub.body) ||
+              /^(?:cell|red|vap|fus|sub|cathode|anode)$/.test(sub.body.trim()) ||
+              /^(?:\\mathit\{[a-z]\}){3,}$/.test(sub.body.trim())
+            if (marker !== '0' || wordSub) {
+              out += `^{${marker === '\\Theta' ? '\\ominus' : '\\circ'}}_{${sub.body}}`
+              i = g.end
+              continue
+            }
+          }
+        }
+        // E^{\circ{}Fe3+/Fe2+} — subscript glued after an empty group
+        const glued = g.body.match(/^(∘|\\circ)\{\}([\s\S]+)$/)
+        if (glued && !/[{}]/.test(glued[2])) {
+          out += `^{\\circ}_{${glued[2]}}`
+          i = g.end
+          continue
+        }
+      }
+    }
+    out += s[i]
+    i++
+  }
+  return out
 }
 
 /** \lim_{x\to0+}^{num}_{den} is the corpus raised/lowered fraction encoding
@@ -524,7 +628,13 @@ function normalizeMath(input: string, ctx?: MathContext): string {
       run => `_{${[...run].map(c => UNI_SUB[c]).join('')}}`)
     .replace(new RegExp(`[${SUP_CHARS}]+`, 'g'),
       run => `^{${[...run].map(c => UNI_SUP[c]).join('')}}`)
-  const s = pre
+  const s = rewriteStandardState(pre)
+    // angstrom unit inside math: \text{\AA} / \AA is a text-mode accent
+    // in KaTeX (strict hard failure, 10 occ) — the glyph itself renders
+    .replace(/\\text\{\\AA\}/g, '\\text{Å}')
+    .replace(/\\AA\b/g, '\\text{Å}')
+    // escaped prime f\'(0) is f'(0), not a text accent (PYQ24-0131-M-M-48)
+    .replace(/\\'/g, "'")
     // ---- upstream dataset artifacts (SVG→text restoration leftovers) ----
     // Vector notation: "\mathit{A}\mathit{B}\to ←" / "b\to ←" is
     // \overrightarrow{AB} / \vec{b} mangled by the corpus's MathJax-SVG
@@ -911,8 +1021,8 @@ function normalizeMath(input: string, ctx?: MathContext): string {
     .replace(/\\mathit\{l\}\\mathit\{o\}(?![a-zA-Z])/g, '\\lambda_{0}')
     .replace(/\\mathit\{l\}\\mathit\{i\}(?![a-zA-Z])/g, '\\lambda_{i}')
     // subscript o is zero, not omega: B0, v0, T0, C0, I0, ε0
-    // (Δ_o octahedral splitting keeps its letter o)
-    .replace(/\\mathit\{E\}\^\{\\mathit\{o\}_/g, '\\mathit{E}^{\\circ}_')
+    // (Δ_o octahedral splitting keeps its letter o; E^{\mathit{o}_{...}}
+    // is rewriteStandardState above — a regex here left a stray brace)
     .replace(/\\mathit\{m\}_\{\\mathit\{o\}\}/g, '\\mu_{0}')
     .replace(/\\mathit\{e\}_\{\\mathit\{o\}\}/g, '\\varepsilon_{0}')
     .replace(/\\mathit\{l\}_\{\\mathit\{o\}\}/g, '\\lambda_{0}')
@@ -1975,7 +2085,7 @@ export function MathText({
     const cols = Math.max(...table.rows.map(r => r.length))
     return (
       <span className={cn('math-text block', className)}>
-        {table.before.trim() && <MathText text={table.before} />}
+        {table.before.trim() && <MathText text={table.before} option={option} />}
         <span
           className="math-table-scroll my-2.5 grid gap-x-3 gap-y-2.5 overflow-x-auto rounded-lg border border-border p-2.5"
           style={{ gridTemplateColumns: `auto repeat(${Math.max(cols - 1, 0)}, minmax(7rem, 1fr))`, minWidth: cols > 2 ? `${cols * 7}rem` : undefined }}
@@ -1983,14 +2093,95 @@ export function MathText({
           {table.rows.map((row, ri) =>
             Array.from({ length: cols }, (_, ci) => (
               <span key={`${ri}-${ci}`} className="min-w-0">
-                {row[ci] ? <MathText text={row[ci]} /> : null}
+                {row[ci] ? <MathText text={row[ci]} option={option} /> : null}
               </span>
             )),
           )}
         </span>
-        {table.after.trim() && <MathText text={table.after} />}
+        {table.after.trim() && <MathText text={table.after} option={option} />}
       </span>
     )
+  }
+  const renderSegment = (s: Segment, i: number) => {
+    if (s.kind === 'break') {
+      return <span key={i} aria-hidden className={s.value === 'para' ? 'math-break block h-[0.55em]' : 'math-break block h-[0.18em]'} />
+    }
+    if (s.kind === 'text') return <TextChunk key={i} value={s.value} />
+    if (s.kind === 'inline') {
+      const len = visibleLength(s.value)
+      const long = len > 32
+      // Only long formulas get the horizontal-scroll wrapper: putting
+      // every inline symbol in an overflow container painted a small
+      // white scrollbar pill (◀ ▶ arrows) under short symbols.
+      return (
+        <span key={i} className={cn(
+          long && 'katex-inline-scroll',
+          len > 60 ? 'math-xlong' : long ? 'math-long' : 'whitespace-nowrap',
+        )}>
+          <InlineMath
+            math={long ? allowBreaks(s.value) : s.value}
+            renderError={() => <span>{s.value.replace(/\\[a-zA-Z]+/g, ' ').replace(/[{}$\\]/g, '').trim() || '____'}</span>}
+          />
+        </span>
+      )
+    }
+    const blockLen = visibleLength(s.value)
+    return (
+      <span key={i} className={cn(
+        'block max-w-full',
+        blockLen > 60 ? 'math-xlong' : blockLen > 32 && 'math-long',
+      )}>
+        <BlockMath
+          math={blockLen > 32 ? allowBreaks(s.value) : s.value}
+          renderError={() => <span className="block">{s.value.replace(/\\[a-zA-Z]+/g, ' ').replace(/[{}$\\]/g, '').trim() || '____'}</span>}
+        />
+      </span>
+    )
+  }
+  // Solution/stem lists (442 solution bodies with "- " items, 96 numbered,
+  // 13 bulleted) rendered as literal markers flush-left with wrapped lines
+  // back at the margin. Group each item (up to the next break) into a
+  // hanging-indent block and normalize "-"/"*"/"•" to a bullet; "- 1. x"
+  // keeps its number. Never in options ("- 4" is a negative answer), and
+  // a lone numbered line is left alone (wrapped values like "11. Then…").
+  const listMarker = (seg: Segment | undefined): string | null => {
+    if (option || seg?.kind !== 'text') return null
+    const v = seg.value
+    const numberedDash = v.match(/^\s*[-•*]\s+(\d+[.)])\s+/)
+    if (numberedDash) return `${numberedDash[1]} `
+    if (/^\s*[-•*]\s+\S/.test(v) &&
+        !/^\s*-\s+\d/.test(v) &&
+        !/^\s*-\s+[a-z]\s*[-+=<>]/.test(v)) return '• '
+    return null
+  }
+  const numberedStarts = segments.filter((s, i) =>
+    (i === 0 || segments[i - 1].kind === 'break') &&
+    s.kind === 'text' && /^\s*\d+[.)]\s+\S/.test(s.value)).length
+  const rendered: React.ReactNode[] = []
+  for (let i = 0; i < segments.length; i++) {
+    const atRunStart = i === 0 || segments[i - 1].kind === 'break'
+    const seg = segments[i]
+    let marker = atRunStart ? listMarker(seg) : null
+    if (!marker && atRunStart && !option && numberedStarts >= 2 &&
+        seg.kind === 'text' && /^\s*\d+[.)]\s+\S/.test(seg.value)) {
+      marker = seg.value.match(/^\s*(\d+[.)])\s+/)![1] + ' '
+    }
+    if (!marker || seg.kind !== 'text') {
+      rendered.push(renderSegment(seg, i))
+      continue
+    }
+    let end = i
+    while (end + 1 < segments.length && segments[end + 1].kind !== 'break') end++
+    const first: Segment = {
+      kind: 'text',
+      value: marker + seg.value.replace(/^\s*(?:[-•*]\s+)?(?:\d+[.)]\s+)?/, ''),
+    }
+    rendered.push(
+      <span key={i} className="block pl-6 [text-indent:-1.15rem]">
+        {[first, ...segments.slice(i + 1, end + 1)].map((s, j) => renderSegment(s, i + j))}
+      </span>,
+    )
+    i = end
   }
   return (
     // .math-text sets overflow-wrap:anywhere for prose; inherited into
@@ -2005,42 +2196,7 @@ export function MathText({
         className,
       )}
     >
-      {segments.map((s, i) => {
-        if (s.kind === 'break') {
-          return <span key={i} aria-hidden className={s.value === 'para' ? 'math-break block h-[0.55em]' : 'math-break block h-[0.18em]'} />
-        }
-        if (s.kind === 'text') return <TextChunk key={i} value={s.value} />
-        if (s.kind === 'inline') {
-          const len = visibleLength(s.value)
-          const long = len > 32
-          // Only long formulas get the horizontal-scroll wrapper: putting
-          // every inline symbol in an overflow container painted a small
-          // white scrollbar pill (◀ ▶ arrows) under short symbols.
-          return (
-            <span key={i} className={cn(
-              long && 'katex-inline-scroll',
-              len > 60 ? 'math-xlong' : long ? 'math-long' : 'whitespace-nowrap',
-            )}>
-              <InlineMath
-                math={long ? allowBreaks(s.value) : s.value}
-                renderError={() => <span>{s.value.replace(/\\[a-zA-Z]+/g, ' ').replace(/[{}$\\]/g, '').trim() || '____'}</span>}
-              />
-            </span>
-          )
-        }
-        const blockLen = visibleLength(s.value)
-        return (
-          <span key={i} className={cn(
-            'block max-w-full',
-            blockLen > 60 ? 'math-xlong' : blockLen > 32 && 'math-long',
-          )}>
-            <BlockMath
-              math={blockLen > 32 ? allowBreaks(s.value) : s.value}
-              renderError={() => <span className="block">{s.value.replace(/\\[a-zA-Z]+/g, ' ').replace(/[{}$\\]/g, '').trim() || '____'}</span>}
-            />
-          </span>
-        )
-      })}
+      {rendered}
     </span>
   )
 }

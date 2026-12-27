@@ -1,6 +1,6 @@
 import { NextRequest } from 'next/server'
 import { db, dbClient } from '@/lib/db'
-import { clientIp,  hashPassword, createSession, rateLimit, jsonError, HttpError } from '@/lib/auth'
+import { clientIp, hashPassword, hashToken, createSession, rateLimit, jsonError, HttpError } from '@/lib/auth'
 
 export async function POST(req: NextRequest) {
   try {
@@ -11,7 +11,11 @@ export async function POST(req: NextRequest) {
     const password = String(body.password ?? '')
     if (password.length < 8 || password.length > 256) throw new HttpError(400, 'Password must be 8-256 characters')
 
-    const pr = await db.passwordReset.findUnique({ where: { token } })
+    // Stored hashed (see lib/auth hashToken); raw fallback covers reset
+    // rows created before hashing / by hand — they are single-use anyway.
+    const pr =
+      (await db.passwordReset.findUnique({ where: { token: hashToken(token) } })) ??
+      (await db.passwordReset.findUnique({ where: { token } }))
     if (!pr || pr.usedAt || pr.expiresAt.getTime() < Date.now()) {
       throw new HttpError(400, 'This reset link is invalid or has expired')
     }

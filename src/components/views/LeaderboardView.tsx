@@ -11,6 +11,7 @@ import { cn } from '@/lib/utils'
 import { useApi, navigate, formatDuration } from '@/lib/client'
 import { computeLevel } from '@/components/nexus/level'
 import type { SessionUser } from '@/lib/types'
+import { useLanguage, type TFunction } from '@/lib/i18n'
 
 interface Leader {
   userId: string
@@ -46,15 +47,15 @@ interface WinnersData {
 }
 
 const WEEK_OFFSET_MAX = 12
-const weekLabel = (offset: number): string =>
-  offset === 0 ? 'This week' : offset === 1 ? 'Last week' : `${offset} weeks ago`
+const weekLabel = (t: TFunction, offset: number): string =>
+  offset === 0 ? t('lb.thisWeek') : offset === 1 ? t('lb.lastWeek') : t('lb.weeksAgo', { n: offset })
 
 // Podium metals — deep-* tones keep gold/silver/bronze readable on light paper,
 // light-* dark: variants restore the luminous medal look in dark mode.
-const PODIUM_STYLES: Record<number, { ring: string; chip: string; label: string }> = {
-  1: { ring: 'border-amber-400/50 bg-amber-400/[0.07] dark:bg-amber-400/[0.09]', chip: 'border-amber-400/40 bg-amber-400/15 text-amber-700 dark:text-amber-400', label: 'Gold' },
-  2: { ring: 'border-zinc-400/50 bg-zinc-400/[0.07]', chip: 'border-zinc-400/40 bg-zinc-400/15 text-zinc-700 dark:text-zinc-300', label: 'Silver' },
-  3: { ring: 'border-orange-500/40 bg-orange-500/[0.06]', chip: 'border-orange-500/40 bg-orange-500/15 text-orange-700 dark:text-orange-400', label: 'Bronze' },
+const PODIUM_STYLES: Record<number, { ring: string; chip: string; labelKey: 'lb.gold' | 'lb.silver' | 'lb.bronze' }> = {
+  1: { ring: 'border-amber-400/50 bg-amber-400/[0.07] dark:bg-amber-400/[0.09]', chip: 'border-amber-400/40 bg-amber-400/15 text-amber-700 dark:text-amber-400', labelKey: 'lb.gold' as const },
+  2: { ring: 'border-zinc-400/50 bg-zinc-400/[0.07]', chip: 'border-zinc-400/40 bg-zinc-400/15 text-zinc-700 dark:text-zinc-300', labelKey: 'lb.silver' as const },
+  3: { ring: 'border-orange-500/40 bg-orange-500/[0.06]', chip: 'border-orange-500/40 bg-orange-500/15 text-orange-700 dark:text-orange-400', labelKey: 'lb.bronze' as const },
 }
 
 const initials = (name: string) =>
@@ -73,6 +74,7 @@ function accuracyBarClass(a: number) {
 }
 
 export function LeaderboardView({ user, onRequireAuth }: { user: SessionUser | null; onRequireAuth: () => void }) {
+  const { t } = useLanguage()
   const [period, setPeriod] = useState<'week' | 'all'>('week')
   const [weekOffset, setWeekOffset] = useState(0)
   const { data, loading, error, reload } = useApi<LeaderboardData>(
@@ -94,44 +96,44 @@ export function LeaderboardView({ user, onRequireAuth }: { user: SessionUser | n
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="flex items-center gap-2.5 text-2xl font-bold tracking-tight">
-            <Trophy className="h-6 w-6 text-primary" /> Leaderboard
+            <Trophy className="h-6 w-6 text-primary" /> {t('nav.leaderboard')}
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
             {period === 'week'
               ? weekOffset === 0
-                ? 'Practice attempts over the trailing 7 days — consistency beats cramming.'
-                : `Practice attempts in the ${weekLabel(weekOffset).toLowerCase()} window — browse the archive with the arrows.`
-              : 'All-time practice attempts since day one.'}
+                ? t('lb.subWeek')
+                : t('lb.subWeekPast', { label: weekLabel(t, weekOffset).toLowerCase() })
+              : t('lb.subAll')}
           </p>
         </div>
         {/* period switcher + week navigation (past weeks stay browsable) */}
         <div className="flex items-center gap-2">
           {period === 'week' && (
-            <div className="flex items-center rounded-lg border border-border bg-card" role="group" aria-label="Week navigation">
+            <div className="flex items-center rounded-lg border border-border bg-card" role="group" aria-label={t('lb.weekNav')}>
               <button
                 type="button"
                 onClick={() => setWeekOffset((w) => Math.min(WEEK_OFFSET_MAX, w + 1))}
                 disabled={weekOffset >= WEEK_OFFSET_MAX || loading}
                 className="flex h-11 w-10 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted/60 hover:text-foreground disabled:opacity-30"
-                aria-label="Previous week"
+                aria-label={t('lb.prevWeek')}
               >
                 <ChevronLeft className="h-4 w-4" />
               </button>
               <span className="min-w-[92px] text-center text-xs font-medium" aria-live="polite">
-                {weekLabel(weekOffset)}
+                {weekLabel(t, weekOffset)}
               </span>
               <button
                 type="button"
                 onClick={() => setWeekOffset((w) => Math.max(0, w - 1))}
                 disabled={weekOffset === 0 || loading}
                 className="flex h-11 w-10 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted/60 hover:text-foreground disabled:opacity-30"
-                aria-label="Next week"
+                aria-label={t('lb.nextWeek')}
               >
                 <ChevronRight className="h-4 w-4" />
               </button>
             </div>
           )}
-          <div className="flex rounded-lg border border-border bg-card p-1" role="tablist" aria-label="Leaderboard period">
+          <div className="flex rounded-lg border border-border bg-card p-1" role="tablist" aria-label={t('lb.period')}>
             {(['week', 'all'] as const).map((p) => (
               <button
                 key={p}
@@ -147,7 +149,7 @@ export function LeaderboardView({ user, onRequireAuth }: { user: SessionUser | n
                   period === p ? 'bg-primary/15 text-primary' : 'text-muted-foreground hover:text-foreground'
                 )}
               >
-                {p === 'week' ? 'This week' : 'All time'}
+                {p === 'week' ? t('lb.thisWeek') : t('lb.allTime')}
               </button>
             ))}
           </div>
@@ -157,8 +159,8 @@ export function LeaderboardView({ user, onRequireAuth }: { user: SessionUser | n
       {data && data.activeStudents > 0 && (
         <div className="mt-3 flex items-center gap-1.5 text-xs text-muted-foreground">
           <Users className="h-3.5 w-3.5 text-primary" />
-          {data.activeStudents.toLocaleString('en-IN')} aspirant{data.activeStudents === 1 ? '' : 's'} active{' '}
-          {period === 'week' ? (weekOffset === 0 ? 'this week' : weekOffset === 1 ? 'last week' : `${weekOffset} weeks ago`) : 'all time'}
+          {t('lb.active', { n: data.activeStudents.toLocaleString('en-IN') })} ·{' '}
+          {period === 'week' ? weekLabel(t, weekOffset) : t('lb.allTime')}
         </div>
       )}
 
@@ -173,7 +175,7 @@ export function LeaderboardView({ user, onRequireAuth }: { user: SessionUser | n
       {error && (
         <div className="mt-6 flex items-center gap-3">
           <p className="text-sm text-rose-600 dark:text-rose-400">{error}</p>
-          <Button variant="outline" size="sm" onClick={reload}>Try again</Button>
+          <Button variant="outline" size="sm" onClick={reload}>{t('common.tryAgain')}</Button>
         </div>
       )}
 
@@ -181,12 +183,12 @@ export function LeaderboardView({ user, onRequireAuth }: { user: SessionUser | n
       {!loading && !error && leaders.length === 0 && (
         <div className="mt-8 rounded-2xl border border-dashed border-border p-10 text-center">
           <Zap className="mx-auto h-10 w-10 text-primary" />
-          <h2 className="mt-4 text-lg font-semibold">A clean slate</h2>
+          <h2 className="mt-4 text-lg font-semibold">{t('lb.emptyTitle')}</h2>
           <p className="mt-2 text-sm text-muted-foreground">
-            No attempts recorded {period === 'week' ? 'in the last 7 days' : 'yet'} — the first question you answer puts you on the board.
+            {period === 'week' ? t('lb.emptyWeek') : t('lb.emptyAll')}
           </p>
           <Button className="mt-5" onClick={() => navigate(user ? '/practice' : '/login')}>
-            {user ? 'Be the first' : 'Sign in to compete'} <ArrowRight className="ml-1.5 h-4 w-4" />
+            {user ? t('lb.beFirst') : t('lb.signInCompete')} <ArrowRight className="ml-1.5 h-4 w-4" />
           </Button>
         </div>
       )}
@@ -220,11 +222,11 @@ export function LeaderboardView({ user, onRequireAuth }: { user: SessionUser | n
                 <div className="mt-2 line-clamp-1 max-w-full text-xs font-semibold sm:text-sm">
                   {l.displayName}
                 </div>
-                {l.isYou && <Badge className="mt-1 h-4 px-1.5 text-[9px]">You</Badge>}
+                {l.isYou && <Badge className="mt-1 h-4 px-1.5 text-[9px]">{t('common.you')}</Badge>}
                 <div className="mt-1 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Lv {lvl.level} · {lvl.title}</div>
                 <div className="mt-1.5 font-mono text-xl font-bold leading-none tabular-nums sm:text-2xl">{l.attempts.toLocaleString('en-IN')}</div>
-                <div className="text-[10px] text-muted-foreground">attempts</div>
-                <div className="mt-2 flex items-center gap-1.5 text-[10px] text-muted-foreground">
+                <div className="text-[10px] text-muted-foreground">{t('common.attempts')}</div>
+                <div className="mt-2 flex flex-wrap items-center justify-center gap-x-1.5 gap-y-0.5 text-[10px] text-muted-foreground">
                   <span className="flex items-center gap-0.5"><Target className="h-3 w-3" />{l.accuracy}%</span>
                   <span className="flex items-center gap-0.5"><Timer className="h-3 w-3" />{formatDuration(l.timeSeconds)}</span>
                 </div>
@@ -258,7 +260,7 @@ export function LeaderboardView({ user, onRequireAuth }: { user: SessionUser | n
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-1.5 text-sm font-medium">
                   <span className="truncate">{l.displayName}</span>
-                  {l.isYou && <Badge className="h-4 px-1.5 text-[9px]">You</Badge>}
+                  {l.isYou && <Badge className="h-4 px-1.5 text-[9px]">{t('common.you')}</Badge>}
                   <span className="ml-auto shrink-0 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Lv {computeLevel({ totalAttempts: l.attempts, correct: Math.round(l.attempts * l.accuracy / 100) }).level}</span>
                 </div>
                 <div className="mt-1 h-1.5 w-full max-w-[180px] overflow-hidden rounded-full bg-muted">
@@ -279,8 +281,8 @@ export function LeaderboardView({ user, onRequireAuth }: { user: SessionUser | n
         <div className="mt-8">
           <div className="flex items-center gap-2">
             <Crown className="h-4 w-4 text-amber-500 dark:text-amber-400" aria-hidden="true" />
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Hall of fame</h2>
-            <span className="text-xs text-muted-foreground">· pinned weekly champions</span>
+            <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t('lb.hallOfFame')}</h2>
+            <span className="text-xs text-muted-foreground">· {t('lb.hallSub')}</span>
           </div>
           <div className="mt-3 grid gap-3 sm:grid-cols-2">
             {hall.map((w) => (
@@ -302,7 +304,7 @@ export function LeaderboardView({ user, onRequireAuth }: { user: SessionUser | n
                             'flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-[10px] font-bold',
                             style.chip
                           )}
-                          aria-label={style.label}
+                          aria-label={t(style.labelKey)}
                         >
                           {r.rank}
                         </span>
@@ -330,20 +332,20 @@ export function LeaderboardView({ user, onRequireAuth }: { user: SessionUser | n
                 {(user.name ?? 'You')[0].toUpperCase()}
               </span>
               <div className="min-w-0 flex-1">
-                <div className="text-sm font-semibold">You</div>
+                <div className="text-sm font-semibold">{t('common.you')}</div>
                 <div className="text-[11px] text-muted-foreground">
-                  {you.attempts.toLocaleString('en-IN')} attempt{you.attempts === 1 ? '' : 's'} · {you.accuracy}% accuracy · {formatDuration(you.timeSeconds)}
+                  {t('lb.yourStats', { n: you.attempts.toLocaleString('en-IN'), acc: you.accuracy, time: formatDuration(you.timeSeconds) })}
                 </div>
               </div>
-              <Button size="sm" variant="outline" onClick={() => navigate('/practice')}>Climb up</Button>
+              <Button size="sm" variant="outline" onClick={() => navigate('/practice')}>{t('lb.climbUp')}</Button>
             </div>
           ) : (
             <div className="flex flex-wrap items-center gap-3">
               <Flame className="h-5 w-5 text-primary" />
               <p className="flex-1 text-sm text-muted-foreground">
-                You haven&apos;t attempted any questions {period === 'week' ? 'this week' : 'yet'} — one session is all it takes to get ranked.
+                {period === 'week' ? t('lb.notRankedWeek') : t('lb.notRankedYet')}
               </p>
-              <Button size="sm" onClick={() => navigate('/practice')}>Start now</Button>
+              <Button size="sm" onClick={() => navigate('/practice')}>{t('lb.startNow')}</Button>
             </div>
           )}
         </div>
@@ -353,8 +355,8 @@ export function LeaderboardView({ user, onRequireAuth }: { user: SessionUser | n
       {!loading && !user && leaders.length > 0 && (
         <div className="mt-4 flex flex-wrap items-center gap-3 rounded-2xl border border-dashed border-border px-4 py-3.5">
           <Trophy className="h-5 w-5 text-primary" />
-          <p className="flex-1 text-sm text-muted-foreground">Want your name up there? Sign in free — every attempt counts.</p>
-          <Button size="sm" onClick={onRequireAuth}>Sign in / Create account</Button>
+          <p className="flex-1 text-sm text-muted-foreground">{t('lb.wantName')}</p>
+          <Button size="sm" onClick={onRequireAuth}>{t('common.signInCreate')}</Button>
         </div>
       )}
     </div>

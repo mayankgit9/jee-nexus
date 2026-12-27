@@ -23,10 +23,25 @@ export function verifyPassword(password: string, stored: string): boolean {
   return timingSafeEqual(hash, keyBuf)
 }
 
+/** SHA-256 of a bearer token — only the hash is ever stored, so a DB /
+ *  backup leak does not hand out live sessions or reset links. */
+export function hashToken(token: string): string {
+  return createHash('sha256').update(token).digest('hex')
+}
+
 export async function createSession(userId: string): Promise<string> {
   const token = randomBytes(32).toString('hex')
   const expiresAt = new Date(Date.now() + SESSION_TTL_MS)
-  await db.session.create({ data: { token, userId, expiresAt } })
+  // Rotate: a session cookie already in this browser dies when a new one
+  // is issued (login/signup/reset/Google) — no fixation, and signing in
+  // as someone else on a shared device revokes the previous identity.
+  const prior = (await cookies()).get(COOKIE_NAME)?.value
+  if (prior) {
+    await db.session
+      .deleteMany({ where: { token: { in: [hashToken(prior), prior] } } })
+      .catch(() => {})
+  }
+  await db.session.create({ data: { token: hashToken(token), userId, expiresAt } })
   const jar = await cookies()
   jar.set(COOKIE_NAME, token, {
     httpOnly: true,
@@ -42,7 +57,7 @@ export async function destroySession(): Promise<void> {
   const jar = await cookies()
   const token = jar.get(COOKIE_NAME)?.value
   if (token) {
-    await db.session.deleteMany({ where: { token } })
+    await db.session.deleteMany({ where: { token: { in: [hashToken(token), token] } } })
   }
   jar.delete(COOKIE_NAME)
 }
@@ -55,14 +70,23 @@ export async function getSessionUser(): Promise<SessionUser | null> {
   // Slim select: this runs on EVERY authenticated request — the old
   // include:{user:true} dragged the full user row (password hash included)
   // through the Worker each time though only these fields are read.
-  const session = await db.session.findUnique({
-    where: { token },
-    select: {
-      id: true,
-      expiresAt: true,
-      user: { select: { id: true, username: true, email: true, name: true, role: true } },
-    },
-  })
+  const select = {
+    id: true,
+    expiresAt: true,
+    user: { select: { id: true, username: true, email: true, name: true, role: true } },
+  } as const
+  // Hashed lookup; the raw-token fallback exists only for sessions issued
+  // before hashing shipped — those rows are upgraded in place, so nobody
+  // is logged out by the change and plaintext drains away on next use.
+  let session = await db.session.findUnique({ where: { token: hashToken(token) }, select })
+  if (!session) {
+    session = await db.session.findUnique({ where: { token }, select })
+    if (session) {
+      await db.session
+        .update({ where: { id: session.id }, data: { token: hashToken(token) } })
+        .catch(() => {})
+    }
+  }
   if (!session) return null
   if (session.expiresAt.getTime() < Date.now()) {
     await db.session.delete({ where: { id: session.id } }).catch(() => {})

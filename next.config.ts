@@ -25,6 +25,40 @@ const nextConfig: NextConfig = {
   // stays alive; restarts reuse nothing but also corrupt nothing.
   experimental: {
     turbopackMemoryLimit: 1024 * 1024 * 1024,
+    // 2026-12-27 perf audit: barrel-import transforms for the two heavy
+    // client libs (lucide-react is already optimized by Next by default).
+    optimizePackageImports: ['recharts', 'framer-motion'],
+  },
+  poweredByHeader: false,
+  // Security headers on every response (pages + API). The CSP is the
+  // deliberately minimal, break-nothing subset: framing/base/form/object
+  // lockdown only. script-src/style-src/connect-src are NOT restricted —
+  // the app uses inline styles, KaTeX, external question images and
+  // user-key AI providers, and a guessed allowlist would break them;
+  // tighten only with a report-only trial first. HSTS has no
+  // includeSubDomains/preload (shared workers.dev parent).
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "X-Frame-Options", value: "DENY" },
+          {
+            key: "Content-Security-Policy",
+            value:
+              "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'",
+          },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          {
+            key: "Permissions-Policy",
+            value: "camera=(self), microphone=(), geolocation=(), payment=(), usb=()",
+          },
+          { key: "Cross-Origin-Opener-Policy", value: "same-origin-allow-popups" },
+          { key: "Strict-Transport-Security", value: "max-age=31536000" },
+        ],
+      },
+    ];
   },
   ...(useLiveApiProxy
     ? {

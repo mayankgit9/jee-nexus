@@ -120,7 +120,10 @@ export async function POST(req: NextRequest) {
       }
       const targetId = String(payload.userId ?? '')
       if (!targetId) throw new HttpError(400, 'userId is required')
-      const target = conversation.members.find((m) => m.userId === targetId)
+      const target = await client.chatMember.findUnique({
+        where: { conversationId_userId: { conversationId, userId: targetId } },
+        select: { userId: true, role: true },
+      })
       if (!target) throw new HttpError(404, 'That user is not a member of this group')
       if (conversation.createdById && targetId === conversation.createdById) {
         throw new HttpError(403, 'The group creator cannot be demoted or removed')
