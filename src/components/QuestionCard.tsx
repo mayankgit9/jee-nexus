@@ -355,6 +355,7 @@ export function QuestionCard({
   const [hintLevel, setHintLevel] = useState(0) // 0 = none, 1..3 revealed
   const [hints, setHints] = useState<{ hint1: string | null; hint2: string | null; hint3: string | null } | null>(null)
   const [hintsAvailable, setHintsAvailable] = useState<boolean | null>(null)
+  const [hintLoading, setHintLoading] = useState(false)
   // share-to-chat (Part L)
   const [shareOpen, setShareOpen] = useState(false)
   const [shareText, setShareText] = useState('')
@@ -375,6 +376,7 @@ export function QuestionCard({
     setHintLevel(0)
     setHints(null)
     setHintsAvailable(null)
+    setHintLoading(false)
     hintsUsedRef.current = 0
     setSavedOffline(false)
     solutionFetchRef.current = null
@@ -537,9 +539,11 @@ export function QuestionCard({
   // ---- progressive hints (Part K): each level fetched on demand so hints
   // never ship to the client before the student asks for them ----
   const revealHint = async () => {
+    if (hintLoading) return
     const next = hintLevel + 1
     if (next > 3) return
     if (next === 1 || !hints) {
+      setHintLoading(true)
       try {
         const r = await api<{ available: boolean; hints: { hint1: string | null; hint2: string | null; hint3: string | null } }>(
           `/api/hints?questionId=${encodeURIComponent(question.id)}&level=${next}`
@@ -550,6 +554,8 @@ export function QuestionCard({
       } catch {
         setHintsAvailable(false)
         return
+      } finally {
+        setHintLoading(false)
       }
     }
     setHintLevel(next)
@@ -676,30 +682,34 @@ export function QuestionCard({
             {hintsAvailable === false ? (
               // honest absence: no hints until the solution is enriched
               <p className="inline-flex items-center gap-1.5 rounded-full border border-dashed border-border px-3.5 py-2 text-xs text-muted-foreground">
-                <Lightbulb className="h-3.5 w-3.5" /> No hints for this question yet — they appear once its solution is enriched.
+                <Lightbulb className="h-3.5 w-3.5" /> {t('question.noHints')}
               </p>
             ) : hintLevel === 0 ? (
               <button
                 type="button"
                 onClick={revealHint}
-                className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-amber-500/35 bg-gradient-to-r from-amber-500/[0.12] to-amber-400/[0.06] px-4 text-xs font-semibold text-amber-700 shadow-[0_10px_24px_-16px] shadow-amber-500/80 transition motion-safe:hover:-translate-y-px hover:bg-amber-500/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500/60 dark:text-amber-200"
+                disabled={hintLoading}
+                aria-busy={hintLoading}
+                className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-amber-500/35 disabled:cursor-not-allowed disabled:opacity-60 bg-gradient-to-r from-amber-500/[0.12] to-amber-400/[0.06] px-4 text-xs font-semibold text-amber-700 shadow-[0_10px_24px_-16px] shadow-amber-500/80 transition motion-safe:hover:-translate-y-px hover:bg-amber-500/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500/60 dark:text-amber-200"
               >
                 <Lightbulb className="h-3.5 w-3.5" />
-                Need a hint?
+                {hintLoading ? t('question.hintLoading') : t('question.needHint')}
               </button>
             ) : (
               <div className="rounded-[1.5rem] border border-amber-500/30 bg-gradient-to-br from-amber-500/[0.09] to-transparent p-4 backdrop-blur sm:p-5">
                 <div className="mb-2 flex items-center justify-between gap-2">
                   <span className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-amber-700 dark:text-amber-300">
-                    <Lightbulb className="h-3.5 w-3.5" /> Hint {hintLevel} of 3
+                    <Lightbulb className="h-3.5 w-3.5" /> {t('question.hintOf', { n: hintLevel })}
                   </span>
                   {hintLevel < 3 && (
                     <button
                       type="button"
                       onClick={revealHint}
-                      className="inline-flex min-h-9 items-center rounded-full border border-amber-500/35 bg-background/50 px-3 text-xs font-semibold text-amber-700 transition hover:bg-amber-500/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500/60 dark:text-amber-200"
+                      disabled={hintLoading}
+                      aria-busy={hintLoading}
+                      className="inline-flex min-h-9 items-center rounded-full border border-amber-500/35 disabled:cursor-not-allowed disabled:opacity-60 bg-background/50 px-3 text-xs font-semibold text-amber-700 transition hover:bg-amber-500/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500/60 dark:text-amber-200"
                     >
-                      Another hint
+                      {hintLoading ? t('question.hintLoading') : t('question.anotherHint')}
                     </button>
                   )}
                 </div>
@@ -715,7 +725,7 @@ export function QuestionCard({
                   )}
                 </div>
                 {hintLevel >= 3 && (
-                  <p className="mt-2 text-[11px] text-muted-foreground">Still stuck? Submit an answer or reveal the full solution below — hints used are saved to your analytics.</p>
+                  <p className="mt-2 text-[11px] text-muted-foreground">{t('question.hintsDone')}</p>
                 )}
               </div>
             )}

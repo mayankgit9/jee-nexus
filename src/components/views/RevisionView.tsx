@@ -20,6 +20,7 @@ import { SUBJECT_META } from '@/lib/types'
 import { api, useApi, navigate, formatDuration, SUBJECT_COLORS } from '@/lib/client'
 import { cn } from '@/lib/utils'
 import { toast } from '@/hooks/use-toast'
+import { useLanguage } from '@/lib/i18n'
 
 const SUBJECT_KEYS: SubjectKey[] = ['physics', 'chemistry', 'mathematics']
 const SELF_RATINGS = ['easy', 'medium', 'difficult'] as const
@@ -77,6 +78,7 @@ interface Props {
 const parseDay = (iso: string) => new Date(`${iso}T12:00:00`)
 
 export function RevisionView({ loggedIn, onRequireAuth, taxonomy }: Props) {
+  const { t } = useLanguage()
   const dash = useApi<RevisionDashboard>(loggedIn === false ? null : '/api/revision')
 
   // source pickers ("By chapter" needs the taxonomy; "By subject" reads the dashboard)
@@ -98,6 +100,9 @@ export function RevisionView({ loggedIn, onRequireAuth, taxonomy }: Props) {
 
   const authed = loggedIn ?? !!dash.data
   const signIn = () => (onRequireAuth ? onRequireAuth() : navigate('/profile'))
+  const DUE_SOURCE: SessionSource = { source: 'due', label: t('revision.dueQuestions'), emptyHint: t('revision.emptyDue') }
+  const NOTEBOOK_SOURCE: SessionSource = { source: 'notebook', label: t('revision.notebookLabel'), emptyHint: t('revision.emptyNotebook') }
+  const BOOKMARKS_SOURCE: SessionSource = { source: 'bookmarks', label: t('revision.bookmarksLabel'), emptyHint: t('revision.emptyBookmarks') }
 
   const startSession = async (src: SessionSource) => {
     if (starting) return
@@ -108,7 +113,7 @@ export function RevisionView({ loggedIn, onRequireAuth, taxonomy }: Props) {
       if (src.source === 'subject') body.subjectKey = src.subjectKey
       const r = await api<StartPayload>('/api/revision', body)
       if (r.questions.length === 0) {
-        toast({ title: 'Nothing to revise yet', description: r.message ?? src.emptyHint })
+        toast({ title: t('revision.nothingYet'), description: r.message ?? src.emptyHint })
         return
       }
       setSession(r.questions)
@@ -118,7 +123,7 @@ export function RevisionView({ loggedIn, onRequireAuth, taxonomy }: Props) {
       setRatings({})
       setPicker(null)
     } catch (e) {
-      toast({ title: 'Could not start the session', description: (e as Error).message, variant: 'destructive' })
+      toast({ title: t('revision.startFailed'), description: (e as Error).message, variant: 'destructive' })
     } finally {
       setStarting(false)
     }
@@ -129,7 +134,7 @@ export function RevisionView({ loggedIn, onRequireAuth, taxonomy }: Props) {
     try {
       await api('/api/revision', { questionId, selfRating }, 'PATCH')
     } catch (e) {
-      toast({ title: 'Could not save the rating', description: (e as Error).message, variant: 'destructive' })
+      toast({ title: t('revision.ratingFailed'), description: (e as Error).message, variant: 'destructive' })
     }
   }
 
@@ -144,11 +149,11 @@ export function RevisionView({ loggedIn, onRequireAuth, taxonomy }: Props) {
     return (
       <div className="mx-auto max-w-lg rounded-2xl border border-dashed border-border p-10 text-center">
         <Repeat className="mx-auto h-10 w-10 text-muted-foreground" />
-        <h2 className="mt-4 text-lg font-semibold">Spaced repetition needs an account</h2>
+        <h2 className="mt-4 text-lg font-semibold">{t('revision.gateTitle')}</h2>
         <p className="mt-2 text-sm text-muted-foreground">
-          Sign in free — every wrong or skipped answer is rescheduled automatically, so it comes back right before you&apos;d forget it.
+          {t('revision.gateDesc')}
         </p>
-        <Button className="mt-5" onClick={signIn}>Sign in / Create account</Button>
+        <Button className="mt-5" onClick={signIn}>{t('revision.signIn')}</Button>
       </div>
     )
   }
@@ -158,14 +163,15 @@ export function RevisionView({ loggedIn, onRequireAuth, taxonomy }: Props) {
       return (
         <div className="mx-auto max-w-lg rounded-2xl border border-dashed border-border p-10 text-center">
           <AlertTriangle className="mx-auto h-10 w-10 text-muted-foreground" />
-          <h2 className="mt-4 text-lg font-semibold">Could not load your revision queue</h2>
+          <h2 className="mt-4 text-lg font-semibold">{t('revision.loadError')}</h2>
           <p className="mt-2 text-sm text-rose-700 dark:text-rose-300">{dash.error}</p>
-          <Button className="mt-5" onClick={() => dash.reload()}>Retry</Button>
+          <Button className="mt-5" onClick={() => dash.reload()}>{t('common.retry')}</Button>
         </div>
       )
     }
     return (
-      <div className="mx-auto max-w-4xl space-y-4">
+      <div className="mx-auto max-w-4xl space-y-4" role="status" aria-busy="true" aria-label={t('revision.loading')}>
+        <span className="sr-only">{t('revision.loading')}</span>
         <Skeleton className="h-8 w-64" />
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
           {Array.from({ length: 5 }).map((_, i) => <Skeleton key={i} className="h-24" />)}
@@ -194,18 +200,18 @@ export function RevisionView({ loggedIn, onRequireAuth, taxonomy }: Props) {
           <Card className="nexus-glow">
             <CardHeader className="text-center">
               <Trophy className="mx-auto h-10 w-10 text-primary" />
-              <CardTitle className="text-2xl">Revision session complete</CardTitle>
+              <CardTitle className="text-2xl">{t('revision.sessionComplete')}</CardTitle>
               <p className="text-sm text-muted-foreground">
-                {lastSource?.label ?? 'Revision'} · intervals updated — correct answers come back later, mistakes sooner
+                {lastSource?.label ?? t('revision.title')} · {t('revision.intervalsUpdated')}
               </p>
             </CardHeader>
             <CardContent>
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
                 {[
-                  { label: 'Questions', value: session.length, icon: ListChecks },
-                  { label: 'Attempted', value: answeredCount, icon: Repeat },
-                  { label: 'Correct', value: correct, icon: Trophy },
-                  { label: 'Accuracy', value: `${accuracy}%`, icon: Target },
+                  { label: t('revision.questions'), value: session.length, icon: ListChecks },
+                  { label: t('revision.attempted'), value: answeredCount, icon: Repeat },
+                  { label: t('revision.correct'), value: correct, icon: Trophy },
+                  { label: t('revision.accuracy'), value: `${accuracy}%`, icon: Target },
                 ].map((s) => (
                   <div key={s.label} className="rounded-xl border border-border bg-muted/40 p-4 text-center">
                     <s.icon className="mx-auto mb-1.5 h-4 w-4 text-primary" />
@@ -215,9 +221,9 @@ export function RevisionView({ loggedIn, onRequireAuth, taxonomy }: Props) {
                 ))}
               </div>
               <p className="mt-4 flex flex-wrap items-center justify-center gap-1.5 text-sm text-muted-foreground">
-                <Clock className="h-4 w-4" /> Time spent: {formatDuration(totalTime)}
-                {answeredCount > 0 && <> · avg {Math.round(totalTime / answeredCount)}s per question</>}
-                {skipped > 0 && <> · {skipped} skipped</>}
+                <Clock className="h-4 w-4" /> {t('revision.timeSpent', { time: formatDuration(totalTime) })}
+                {answeredCount > 0 && <>{t('revision.avgPerQ', { n: Math.round(totalTime / answeredCount) })}</>}
+                {skipped > 0 && <>{t('revision.skippedSuffix', { n: skipped })}</>}
               </p>
               <div className="mt-5 space-y-1.5">
                 {session.map((q) => {
@@ -240,7 +246,7 @@ export function RevisionView({ loggedIn, onRequireAuth, taxonomy }: Props) {
                         {rating && (
                           <span className="rounded border border-border px-1.5 py-0.5 text-[10px] capitalize">{rating}</span>
                         )}
-                        <span>{a ? `${a.time}s` : 'skipped'}</span>
+                        <span>{a ? `${a.time}s` : t('revision.skipped')}</span>
                       </div>
                     </div>
                   )
@@ -248,11 +254,11 @@ export function RevisionView({ loggedIn, onRequireAuth, taxonomy }: Props) {
               </div>
               <div className="mt-6 flex flex-wrap justify-center gap-3">
                 <Button variant="outline" onClick={endSession}>
-                  <Home className="mr-2 h-4 w-4" /> Back to dashboard
+                  <Home className="mr-2 h-4 w-4" /> {t('revision.backDashboard')}
                 </Button>
                 <Button onClick={() => lastSource && startSession(lastSource)} disabled={starting}>
                   {starting ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <RefreshCw className="mr-2 h-4 w-4" />}
-                  Revise again
+                  {t('revision.reviseAgain')}
                 </Button>
               </div>
             </CardContent>
@@ -269,11 +275,11 @@ export function RevisionView({ loggedIn, onRequireAuth, taxonomy }: Props) {
         <div className="mb-4 flex items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-2 text-sm">
             <Repeat className="h-4 w-4 shrink-0 text-primary" />
-            <span className="truncate font-medium text-primary">{lastSource?.label ?? 'Revision'}</span>
-            <span className="shrink-0 text-muted-foreground">{qIndex + 1} / {session.length} · {answeredCount} answered</span>
+            <span className="truncate font-medium text-primary">{lastSource?.label ?? t('revision.title')}</span>
+            <span className="shrink-0 text-muted-foreground">{qIndex + 1} / {session.length} · {t('revision.answeredCount', { n: answeredCount })}</span>
           </div>
           <Button variant="ghost" size="sm" onClick={endSession}>
-            End session
+            {t('revision.endSession')}
           </Button>
         </div>
         <div className="mb-5 h-1.5 overflow-hidden rounded-full bg-muted">
@@ -300,8 +306,8 @@ export function RevisionView({ loggedIn, onRequireAuth, taxonomy }: Props) {
         {answered && (
           <Card className="mt-4">
             <CardContent className="p-4 sm:p-5">
-              <p className="text-sm font-semibold">How did it feel?</p>
-              <p className="mt-0.5 text-xs text-muted-foreground">Optional — your rating tunes when this question comes back.</p>
+              <p className="text-sm font-semibold">{t('revision.howFelt')}</p>
+              <p className="mt-0.5 text-xs text-muted-foreground">{t('revision.ratingDesc')}</p>
               <div className="mt-3 flex flex-wrap gap-2">
                 {SELF_RATINGS.map((r) => (
                   <button
@@ -315,7 +321,7 @@ export function RevisionView({ loggedIn, onRequireAuth, taxonomy }: Props) {
                         : 'border-border hover:border-primary/40'
                     )}
                   >
-                    {r === 'easy' ? 'Easy' : r === 'medium' ? 'Medium' : 'Difficult'}
+                    {r === 'easy' ? t('revision.easy') : r === 'medium' ? t('revision.medium') : t('revision.difficult')}
                   </button>
                 ))}
               </div>
@@ -326,18 +332,20 @@ export function RevisionView({ loggedIn, onRequireAuth, taxonomy }: Props) {
         <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
           {!answered && (
             <Button variant="ghost" onClick={() => setQIndex((i) => Math.min(i + 1, session.length))} className="text-muted-foreground">
-              <SkipForward className="mr-2 h-4 w-4" /> Skip
+              <SkipForward className="mr-2 h-4 w-4" /> {t('revision.skip')}
             </Button>
           )}
           <Button
             onClick={() => setQIndex((i) => Math.min(i + 1, session.length))}
             disabled={!answered}
+            aria-describedby={!answered ? 'revision-next-hint' : undefined}
             size="lg"
             className="min-w-[180px]"
           >
-            {qIndex + 1 < session.length ? 'Next question' : 'Finish session'}
+            {qIndex + 1 < session.length ? t('revision.next') : t('revision.finish')}
             <ArrowRight className="ml-2 h-4 w-4" />
           </Button>
+          {!answered && <p id="revision-next-hint" className="w-full text-right text-xs text-muted-foreground">{t('revision.nextHint')}</p>}
         </div>
       </div>
     )
@@ -350,18 +358,18 @@ export function RevisionView({ loggedIn, onRequireAuth, taxonomy }: Props) {
 
   const stats = [
     {
-      label: 'Due today', value: d.dueToday, icon: CalendarClock,
+      label: t('revision.dueToday'), value: d.dueToday, icon: CalendarClock,
       className: 'border-primary/40 bg-primary/[0.06]',
     },
     {
-      label: 'Overdue', value: d.overdue, icon: AlertTriangle,
+      label: t('revision.overdue'), value: d.overdue, icon: AlertTriangle,
       className: d.overdue > 0 ? 'border-rose-400/40 bg-rose-400/[0.06]' : undefined,
       valueClassName: d.overdue > 0 ? 'text-rose-700 dark:text-rose-300' : undefined,
     },
-    { label: 'Scheduled', value: d.scheduled, icon: ListChecks },
-    { label: 'Revised this week', value: d.revisedThisWeek, icon: RefreshCw },
+    { label: t('revision.scheduled'), value: d.scheduled, icon: ListChecks },
+    { label: t('revision.revisedWeek'), value: d.revisedThisWeek, icon: RefreshCw },
     {
-      label: 'Revision accuracy', value: d.revisionAccuracy == null ? '—' : `${d.revisionAccuracy}%`,
+      label: t('revision.accuracy'), value: d.revisionAccuracy == null ? '—' : `${d.revisionAccuracy}%`,
       icon: Target, valueClassName: d.revisionAccuracy != null && d.revisionAccuracy >= 70 ? 'text-emerald-700 dark:text-emerald-300' : undefined,
     },
   ]
@@ -369,10 +377,10 @@ export function RevisionView({ loggedIn, onRequireAuth, taxonomy }: Props) {
   return (
     <div className="mx-auto max-w-4xl">
       <h1 className="flex items-center gap-2.5 text-2xl font-bold tracking-tight">
-        <Repeat className="h-6 w-6 text-primary" /> Today&apos;s Revision
+        <Repeat className="h-6 w-6 text-primary" /> {t('revision.title')}
       </h1>
       <p className="mt-1 text-sm text-muted-foreground">
-        Spaced repetition — wrong and skipped answers resurface here right before you&apos;d forget them.
+        {t('revision.sub')}
       </p>
 
       {/* headline stats */}
@@ -394,33 +402,34 @@ export function RevisionView({ loggedIn, onRequireAuth, taxonomy }: Props) {
           <CardContent className="flex flex-wrap items-center justify-between gap-4 p-5">
             <div className="min-w-0">
               <p className="text-sm font-semibold">
-                {d.scheduled} {d.scheduled === 1 ? 'question' : 'questions'} scheduled · {d.dueToday} due now
-                {d.overdue > 0 && <span className="text-rose-700 dark:text-rose-300"> · {d.overdue} overdue</span>}
+{t('revision.scheduledDue', { scheduled: d.scheduled, due: d.dueToday })}
+                {d.overdue > 0 && <span className="text-rose-700 dark:text-rose-300">{t('revision.overdueSuffix', { n: d.overdue })}</span>}
               </p>
               <p className="mt-0.5 text-xs text-muted-foreground">
                 {d.dueToday > 0
-                  ? 'Answer honestly — correct questions drift further away, mistakes come back sooner.'
-                  : 'Nothing due right now — the queue refills as intervals expire.'}
+? t('revision.answerHonestly')
+                  : t('revision.nothingDueNow')}
               </p>
             </div>
-            <Button size="lg" onClick={() => startSession(DUE_SOURCE)} disabled={starting || d.dueToday === 0} className="min-w-[200px]">
+            <Button size="lg" onClick={() => startSession(DUE_SOURCE)} disabled={starting || d.dueToday === 0} aria-describedby={d.dueToday === 0 ? 'revision-start-hint' : undefined} className="min-w-[200px]">
               {starting ? (
-                <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Preparing…</>
+                <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> {t('revision.preparing')}</>
               ) : (
-                <>Start revision session <ArrowRight className="ml-2 h-4 w-4" /></>
+                <>{t('revision.startSession')} <ArrowRight className="ml-2 h-4 w-4" /></>
               )}
             </Button>
+            {d.dueToday === 0 && <p id="revision-start-hint" className="w-full text-xs text-muted-foreground">{t('revision.startHint')}</p>}
           </CardContent>
         </Card>
       ) : (
         <div className="mt-4 rounded-xl border border-dashed border-border p-8 text-center">
           <CalendarClock className="mx-auto h-9 w-9 text-muted-foreground" />
-          <p className="mt-3 font-medium">Nothing due for revision</p>
+          <p className="mt-3 font-medium">{t('revision.nothingDue')}</p>
           <p className="mx-auto mt-1 max-w-md text-sm text-muted-foreground">
-            Mistakes and skipped questions collect here automatically — answer a few practice questions and they&apos;ll resurface at the right time.
+            {t('revision.nothingDueDesc')}
           </p>
           <Button variant="outline" className="mt-4" onClick={() => navigate('/practice')}>
-            Practice questions
+            {t('revision.practiceQuestions')}
           </Button>
         </div>
       )}
@@ -428,7 +437,7 @@ export function RevisionView({ loggedIn, onRequireAuth, taxonomy }: Props) {
       {/* subject progress */}
       <Card className="mt-4">
         <CardHeader className="pb-3">
-          <CardTitle className="flex items-center gap-2 text-sm"><Target className="h-4 w-4 text-primary" /> Subject progress</CardTitle>
+          <CardTitle className="flex items-center gap-2 text-sm"><Target className="h-4 w-4 text-primary" /> {t('revision.subjectProgress')}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-2">
           {SUBJECT_KEYS.map((k) => {
@@ -442,11 +451,11 @@ export function RevisionView({ loggedIn, onRequireAuth, taxonomy }: Props) {
                   </div>
                   <div className="flex flex-wrap items-center gap-1.5">
                     <Badge variant="outline" className={cn('font-normal', s.due > 0 && 'border-primary/40 bg-primary/10 text-primary')}>
-                      {s.due} due
+                      {t('revision.dueBadge', { n: s.due })}
                     </Badge>
-                    <Badge variant="outline" className="font-normal">{s.scheduled} scheduled</Badge>
-                    <Badge variant="outline" className="font-normal">{s.revised > 0 ? `${s.accuracy}%` : '—'} accuracy</Badge>
-                    <Badge variant="outline" className="font-normal">{s.revised} revised</Badge>
+                    <Badge variant="outline" className="font-normal">{t('revision.scheduledBadge', { n: s.scheduled })}</Badge>
+                    <Badge variant="outline" className="font-normal">{t('revision.accuracyBadge', { n: s.revised > 0 ? `${s.accuracy}%` : '—' })}</Badge>
+                    <Badge variant="outline" className="font-normal">{t('revision.revisedBadge', { n: s.revised })}</Badge>
                   </div>
                 </div>
                 {s.scheduled > 0 && (
@@ -467,9 +476,9 @@ export function RevisionView({ loggedIn, onRequireAuth, taxonomy }: Props) {
       <Card className="mt-4">
         <CardHeader className="pb-3">
           <CardTitle className="flex flex-wrap items-center gap-2 text-sm">
-            <CalendarClock className="h-4 w-4 text-primary" /> Coming up — next 7 days
+            <CalendarClock className="h-4 w-4 text-primary" /> {t('revision.comingUp')}
             {upcomingTotal === 0 && (
-              <span className="text-xs font-normal text-muted-foreground">nothing scheduled yet</span>
+              <span className="text-xs font-normal text-muted-foreground">{t('revision.nothingScheduled')}</span>
             )}
           </CardTitle>
         </CardHeader>
@@ -479,7 +488,7 @@ export function RevisionView({ loggedIn, onRequireAuth, taxonomy }: Props) {
               <div
                 key={u.day}
                 className="flex min-w-0 flex-1 flex-col items-center gap-1.5"
-                title={`${u.count} ${u.count === 1 ? 'question' : 'questions'} due ${parseDay(u.day).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}`}
+                title={t('revision.dueOn', { n: u.count, date: parseDay(u.day).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) })}
               >
                 <span className="text-[11px] font-semibold text-muted-foreground">{u.count > 0 ? u.count : ''}</span>
                 <div className="flex h-24 w-full items-end">
@@ -500,8 +509,8 @@ export function RevisionView({ loggedIn, onRequireAuth, taxonomy }: Props) {
       {/* session sources */}
       <Card className="mt-4">
         <CardHeader className="pb-3">
-          <CardTitle className="flex items-center gap-2 text-sm"><Layers className="h-4 w-4 text-primary" /> Start a session</CardTitle>
-          <p className="text-xs text-muted-foreground">Any pool works — picked questions join the queue and come due right away.</p>
+          <CardTitle className="flex items-center gap-2 text-sm"><Layers className="h-4 w-4 text-primary" /> {t('revision.startASession')}</CardTitle>
+          <p className="text-xs text-muted-foreground">{t('revision.startASessionDesc')}</p>
         </CardHeader>
         <CardContent>
           <div className={cn('grid gap-3 sm:grid-cols-2', starting && 'pointer-events-none opacity-60')}>
@@ -514,11 +523,11 @@ export function RevisionView({ loggedIn, onRequireAuth, taxonomy }: Props) {
               <CalendarClock className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
               <span className="min-w-0">
                 <span className="flex flex-wrap items-center gap-2 text-sm font-semibold">
-                  Due questions
-                  <Badge variant="outline" className="border-primary/40 bg-primary/10 text-primary">{d.dueToday} due</Badge>
+                  {t('revision.dueQuestions')}
+                  <Badge variant="outline" className="border-primary/40 bg-primary/10 text-primary">{t('revision.dueBadge', { n: d.dueToday })}</Badge>
                 </span>
                 <span className="mt-1 block text-xs leading-relaxed text-muted-foreground">
-                  Clear today&apos;s backlog — oldest-due first.
+                  {t('revision.dueQuestionsDesc')}
                 </span>
               </span>
             </button>
@@ -529,9 +538,9 @@ export function RevisionView({ loggedIn, onRequireAuth, taxonomy }: Props) {
             >
               <NotebookPen className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
               <span className="min-w-0">
-                <span className="block text-sm font-semibold">From Mistake Notebook</span>
+                <span className="block text-sm font-semibold">{t('revision.fromNotebook')}</span>
                 <span className="mt-1 block text-xs leading-relaxed text-muted-foreground">
-                  Your recent mistakes, resurfaced until they stick.
+                  {t('revision.fromNotebookDesc')}
                 </span>
               </span>
             </button>
@@ -542,9 +551,9 @@ export function RevisionView({ loggedIn, onRequireAuth, taxonomy }: Props) {
             >
               <BookMarked className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
               <span className="min-w-0">
-                <span className="block text-sm font-semibold">From Bookmarks</span>
+                <span className="block text-sm font-semibold">{t('revision.fromBookmarks')}</span>
                 <span className="mt-1 block text-xs leading-relaxed text-muted-foreground">
-                  Saved questions, back for another pass.
+                  {t('revision.fromBookmarksDesc')}
                 </span>
               </span>
             </button>
@@ -558,9 +567,9 @@ export function RevisionView({ loggedIn, onRequireAuth, taxonomy }: Props) {
             >
               <BookOpen className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
               <span className="min-w-0">
-                <span className="block text-sm font-semibold">By chapter</span>
+                <span className="block text-sm font-semibold">{t('revision.byChapter')}</span>
                 <span className="mt-1 block text-xs leading-relaxed text-muted-foreground">
-                  Pick a chapter — its questions join the queue.
+                  {t('revision.byChapterDesc')}
                 </span>
               </span>
             </button>
@@ -574,9 +583,9 @@ export function RevisionView({ loggedIn, onRequireAuth, taxonomy }: Props) {
             >
               <Layers className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
               <span className="min-w-0">
-                <span className="block text-sm font-semibold">By subject</span>
+                <span className="block text-sm font-semibold">{t('revision.bySubject')}</span>
                 <span className="mt-1 block text-xs leading-relaxed text-muted-foreground">
-                  Bulk-schedule a whole subject for daily passes.
+                  {t('revision.bySubjectDesc')}
                 </span>
               </span>
             </button>
@@ -586,8 +595,8 @@ export function RevisionView({ loggedIn, onRequireAuth, taxonomy }: Props) {
           {picker === 'chapter' && (
             <div className="mt-4 rounded-xl border border-border/70 p-4">
               <div className="flex items-center justify-between gap-2">
-                <p className="text-sm font-semibold">Choose a chapter</p>
-                <Button variant="ghost" size="icon" aria-label="Close chapter picker" onClick={() => setPicker(null)} className="h-7 w-7">
+                <p className="text-sm font-semibold">{t('revision.chooseChapter')}</p>
+                <Button variant="ghost" size="icon" aria-label={t('revision.closePicker')} onClick={() => setPicker(null)} className="h-7 w-7">
                   <X className="h-4 w-4" />
                 </Button>
               </div>
@@ -614,7 +623,7 @@ export function RevisionView({ loggedIn, onRequireAuth, taxonomy }: Props) {
                 )}
                 {taxonomyApi.error && subjects === null && (
                   <p className="py-4 text-center text-sm text-rose-700 dark:text-rose-300">
-                    Could not load chapters — <button type="button" className="underline" onClick={() => taxonomyApi.reload()}>retry</button>
+                    {t('revision.chaptersError')} <button type="button" className="underline" onClick={() => taxonomyApi.reload()}>{t('common.retry')}</button>
                   </p>
                 )}
                 {activeSubject && (
@@ -630,7 +639,7 @@ export function RevisionView({ loggedIn, onRequireAuth, taxonomy }: Props) {
                                 source: 'chapter',
                                 chapterKey: c.key,
                                 label: `${activeSubject.name} · ${c.name}`,
-                                emptyHint: 'This chapter has no questions yet.',
+                                emptyHint: t('revision.emptyChapter'),
                               })
                             }
                             className="rounded-lg border border-border px-3 py-2 text-left text-sm transition-colors hover:border-primary/50 hover:bg-primary/[0.04]"
@@ -642,7 +651,7 @@ export function RevisionView({ loggedIn, onRequireAuth, taxonomy }: Props) {
                       </div>
                     </div>
                     {activeSubject.chapters.filter((c) => c.questionCount > 0).length === 0 && (
-                      <p className="py-4 text-center text-sm text-muted-foreground">No chapters with questions in this subject yet.</p>
+                      <p className="py-4 text-center text-sm text-muted-foreground">{t('revision.noChapters')}</p>
                     )}
                   </>
                 )}
@@ -654,8 +663,8 @@ export function RevisionView({ loggedIn, onRequireAuth, taxonomy }: Props) {
           {picker === 'subject' && (
             <div className="mt-4 rounded-xl border border-border/70 p-4">
               <div className="flex items-center justify-between gap-2">
-                <p className="text-sm font-semibold">Choose a subject</p>
-                <Button variant="ghost" size="icon" aria-label="Close subject picker" onClick={() => setPicker(null)} className="h-7 w-7">
+                <p className="text-sm font-semibold">{t('revision.chooseSubject')}</p>
+                <Button variant="ghost" size="icon" aria-label={t('revision.closePicker')} onClick={() => setPicker(null)} className="h-7 w-7">
                   <X className="h-4 w-4" />
                 </Button>
               </div>
@@ -671,13 +680,13 @@ export function RevisionView({ loggedIn, onRequireAuth, taxonomy }: Props) {
                           source: 'subject',
                           subjectKey: k,
                           label: SUBJECT_META[k].name,
-                          emptyHint: 'No questions in this subject yet.',
+                          emptyHint: t('revision.emptySubject'),
                         })
                       }
                       className="rounded-xl border border-border p-4 text-left transition-colors hover:border-primary/50 hover:bg-primary/[0.04]"
                     >
                       <span className="text-sm font-semibold" style={{ color: SUBJECT_COLORS[k] }}>{SUBJECT_META[k].name}</span>
-                      <span className="mt-1.5 block text-xs text-muted-foreground">{s.due} due · {s.scheduled} in queue</span>
+                      <span className="mt-1.5 block text-xs text-muted-foreground">{t('revision.queueCount', { due: s.due, scheduled: s.scheduled })}</span>
                     </button>
                   )
                 })}
@@ -688,21 +697,4 @@ export function RevisionView({ loggedIn, onRequireAuth, taxonomy }: Props) {
       </Card>
     </div>
   )
-}
-
-// Session source descriptors (module-level: stable identities, no re-renders)
-const DUE_SOURCE: SessionSource = {
-  source: 'due',
-  label: 'Due questions',
-  emptyHint: 'Nothing due right now — the queue refills as intervals expire.',
-}
-const NOTEBOOK_SOURCE: SessionSource = {
-  source: 'notebook',
-  label: 'Mistake Notebook',
-  emptyHint: 'No mistakes saved yet — wrong answers land here automatically.',
-}
-const BOOKMARKS_SOURCE: SessionSource = {
-  source: 'bookmarks',
-  label: 'Bookmarks',
-  emptyHint: 'No bookmarks yet — save questions while practicing to revise them here.',
 }

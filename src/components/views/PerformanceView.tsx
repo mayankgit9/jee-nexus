@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button'
 import { Bar, BarChart, CartesianGrid, Cell, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { useApi, api, navigate, formatDuration, SUBJECT_COLORS } from '@/lib/client'
 import { cn } from '@/lib/utils'
+import { useLanguage } from '@/lib/i18n'
 
 interface StatsData {
   stats: {
@@ -313,6 +314,7 @@ const HISTORY_FILTERS = [
 ] as const
 
 function HistoryCard() {
+  const { t } = useLanguage()
   const [filter, setFilter] = useState<string>('all')
   const [items, setItems] = useState<HistoryItem[] | null>(null)
   const [total, setTotal] = useState(0)
@@ -405,7 +407,7 @@ function HistoryCard() {
                     </span>
                   </div>
                   <div className="flex shrink-0 items-center gap-2 text-xs text-muted-foreground">
-                    {new Date(a.createdAt).toLocaleDateString()}
+                    {new Date(a.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
                     <span className={cn('font-semibold',
                       a.isCorrect === true ? 'text-emerald-600 dark:text-emerald-400' : a.isCorrect === false ? 'text-rose-600 dark:text-rose-400' : 'text-muted-foreground')}>
                       {a.isCorrect === true ? '✓' : a.isCorrect === false ? '✗' : '—'}
@@ -416,7 +418,7 @@ function HistoryCard() {
             </div>
             {hasMore && (
               <Button variant="outline" size="sm" className="mt-3 w-full" onClick={loadMore} disabled={loadingMore}>
-                {loadingMore ? 'Loading…' : 'Load older attempts'}
+                {loadingMore ? t('common.loading') : t('common.loadOlder')}
               </Button>
             )}
           </>

@@ -510,7 +510,7 @@ function BookmarkCard({
       <button type="button" onClick={onOpen} className="w-full text-left">
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
           <span>{q.publicId} · {q.subject.name} · {q.chapter.name}{q.sourceYear ? ` · ${q.sourceYear}` : ''}</span>
-          <span>saved {new Date(bookmark.createdAt).toLocaleDateString()}</span>
+          <span>saved {new Date(bookmark.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
         </div>
         <div className="mt-2 line-clamp-2 pb-0.5 text-sm leading-relaxed [&_.katex]:text-[0.95em]">
           <MathText text={previewText(q.text)} />

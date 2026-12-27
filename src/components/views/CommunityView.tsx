@@ -240,9 +240,9 @@ function timeLabel(iso: string): string {
   yesterday.setDate(now.getDate() - 1)
   if (d.toDateString() === yesterday.toDateString()) return 'Yesterday'
   if (now.getTime() - d.getTime() < 6 * 24 * 3600 * 1000) {
-    return d.toLocaleDateString([], { weekday: 'short' })
+    return d.toLocaleDateString('en-IN', { weekday: 'short' })
   }
-  return d.toLocaleDateString([], { day: 'numeric', month: 'short' })
+  return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })
 }
 
 function dayLabel(iso: string): string {
@@ -252,7 +252,7 @@ function dayLabel(iso: string): string {
   const yesterday = new Date(now)
   yesterday.setDate(now.getDate() - 1)
   if (d.toDateString() === yesterday.toDateString()) return 'Yesterday'
-  return d.toLocaleDateString([], { weekday: 'long', day: 'numeric', month: 'short' })
+  return d.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'short' })
 }
 
 function clockLabel(iso: string): string {
@@ -314,7 +314,7 @@ function lastSeenLabel(lastSeenAt?: string | null): string {
   if (delta < 3_600_000) return `last seen ${Math.floor(delta / 60_000)}m ago`
   if (delta < 24 * 3_600_000) return `last seen ${Math.floor(delta / 3_600_000)}h ago`
   if (delta < 48 * 3_600_000) return 'last seen yesterday'
-  return `last seen ${new Date(lastSeenAt).toLocaleDateString([], { day: 'numeric', month: 'short' })}`
+  return `last seen ${new Date(lastSeenAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}`
 }
 
 /** window the body around the first case-insensitive match so the hit is visible */
@@ -2134,7 +2134,7 @@ export function CommunityView({
                       {activeTitle}
                     </button>
                   ) : (
-                    <p className="truncate text-[15px] font-semibold leading-tight">{messagesLoading && !meta ? 'Loading…' : activeTitle}</p>
+                    <p className="truncate text-[15px] font-semibold leading-tight">{messagesLoading && !meta ? t('common.loading') : activeTitle}</p>
                   )}
                   {typing.length > 0 ? (
                     <p className="mt-px flex items-center gap-1 truncate text-xs font-medium leading-tight text-primary">
@@ -2347,7 +2347,7 @@ export function CommunityView({
                                     'whitespace-pre-wrap break-words rounded-[18px] border border-dashed border-border bg-card/60 px-3 py-[7px] text-sm italic leading-relaxed text-muted-foreground',
                                     own ? (groupEnd ? 'rounded-br-[6px]' : 'rounded-br-[18px]') : groupEnd ? 'rounded-bl-[6px]' : 'rounded-bl-[18px]'
                                   )}
-                                  title={new Date(m.createdAt).toLocaleString()}
+                                  title={new Date(m.createdAt).toLocaleString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' })}
                                 >
                                   {showName && (
                                     <span className="mb-0.5 block truncate text-xs font-bold not-italic" style={{ color: `var(--chart-${(senderSeed.charCodeAt(0) % 5) + 1})` }}>
@@ -2367,7 +2367,7 @@ export function CommunityView({
                                       ? cn('bg-gradient-to-br from-primary to-primary/85 text-primary-foreground', groupEnd ? 'rounded-br-[6px]' : 'rounded-br-[18px]')
                                       : cn('border border-border/50 bg-card text-foreground', groupEnd ? 'rounded-bl-[6px]' : 'rounded-bl-[18px]')
                                   )}
-                                  title={new Date(m.createdAt).toLocaleString()}
+                                  title={new Date(m.createdAt).toLocaleString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' })}
                                 >
                                   {showName && (
                                     <p className="mb-0.5 flex items-center gap-1.5">
@@ -3651,6 +3651,7 @@ function ShareToChatDialog({
   onShare: (body: string, attachment: Record<string, unknown>) => Promise<boolean>
   busy: boolean
 }) {
+  const { t } = useLanguage()
   const [attempts, setAttempts] = useState<FinishedAttempt[] | null>(null)
   const [attemptsFailed, setAttemptsFailed] = useState(false)
   const [revision, setRevision] = useState<{ scheduled: number; due: number } | null>(null)
@@ -3691,7 +3692,7 @@ function ShareToChatDialog({
       ? revision.scheduled > 0
         ? `${revision.scheduled} question${revision.scheduled === 1 ? '' : 's'} scheduled · ${revision.due} due today`
         : 'Nothing scheduled yet — add questions from practice or bookmarks'
-      : 'Loading your revision queue…'
+      : t('revision.loading')
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>

@@ -972,7 +972,7 @@ function CountdownTab({
                   </div>
                   <input
                     id="planner-exam-date"
-                    type="date"
+                    type="date" lang="en-IN"
                     value={date}
                     min={todayKey}
                     onChange={(e) => setDate(e.target.value)}

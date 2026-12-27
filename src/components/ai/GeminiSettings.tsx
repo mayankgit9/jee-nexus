@@ -158,7 +158,7 @@ export function GeminiSettings() {
       <p className="mt-3 break-words text-xs leading-[1.75] text-muted-foreground [overflow-wrap:anywhere]">{t('ai.sub')} {t('ai.visionNote')}</p>
 
       {keys === null ? (
-        <p className="mt-3 flex items-center gap-2 text-xs text-muted-foreground"><Loader2 className="h-3.5 w-3.5 animate-spin" /> Loading…</p>
+        <p className="mt-3 flex items-center gap-2 text-xs text-muted-foreground"><Loader2 className="h-3.5 w-3.5 animate-spin" /> {t('common.loading')}</p>
       ) : (
         <div className="mt-5 min-w-0 space-y-3">
           {keys.length === 0 && !editingId && <p className="text-xs text-muted-foreground">{t('ai.noKeys')}</p>}

@@ -398,7 +398,7 @@ export function NotebookView() {
             </div>
             <FilterField label="From">
               <Input
-                type="date"
+                type="date" lang="en-IN"
                 value={dateFrom}
                 onChange={(e) => { setDateFrom(e.target.value); setPage(1) }}
                 aria-label="Mistakes from date"
@@ -407,7 +407,7 @@ export function NotebookView() {
             </FilterField>
             <FilterField label="To">
               <Input
-                type="date"
+                type="date" lang="en-IN"
                 value={dateTo}
                 onChange={(e) => { setDateTo(e.target.value); setPage(1) }}
                 aria-label="Mistakes to date"

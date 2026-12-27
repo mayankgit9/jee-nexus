@@ -317,7 +317,7 @@ export function ProfileView({ user, onUserChange }: { user: SessionUser | null; 
               </motion.div>
               {reportsOpen && (
                 <motion.div {...reveal(3)} className="rounded-[1.4rem] border border-border/70 bg-background/50 px-5 py-4 backdrop-blur">
-                  {myReports === null && <p className="text-xs text-muted-foreground">Loading…</p>}
+                  {myReports === null && <p className="text-xs text-muted-foreground" role="status">{t('common.loading')}</p>}
                   {myReports !== null && myReports.length === 0 && (
                     <p className="text-xs text-muted-foreground">
                       No reports yet. Spot a wrong answer or missing diagram? Use “Report an issue” on any question — you can track its status here.

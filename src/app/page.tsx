@@ -392,7 +392,7 @@ function AppShell() {
   const sidebar = (
     <aside
       className={cn(
-        'sticky top-3 z-30 m-3 mr-0 hidden h-[calc(100dvh-1.5rem)] shrink-0 flex-col overflow-hidden rounded-[1.4rem] border border-sidebar-border bg-sidebar/70 shadow-[0_24px_70px_-28px_rgb(0_0_0/0.55)] ring-1 ring-inset ring-foreground/[0.04] backdrop-blur-2xl transition-[width] duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)] motion-reduce:transition-none lg:flex',
+        'sticky top-3 z-30 m-3 mr-0 hidden h-[calc(100dvh-1.5rem)] shrink-0 flex-col overflow-hidden rounded-[1.4rem] border border-sidebar-border bg-sidebar/95 shadow-[0_24px_70px_-28px_rgb(0_0_0/0.55)] ring-1 ring-inset ring-foreground/[0.04] backdrop-blur-2xl transition-[width] duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)] motion-reduce:transition-none lg:flex',
         sidebarCollapsed ? 'w-[76px]' : 'w-[16.5rem]'
       )}
       aria-label={t('nav.sidebar')}
@@ -528,7 +528,7 @@ function AppShell() {
 
       <div className="flex min-h-screen min-w-0 flex-1 flex-col">
         {/* top header */}
-        <header className="sticky top-3 z-40 mx-3 mt-3 overflow-hidden rounded-[1.25rem] border border-border/70 bg-background/65 shadow-[0_18px_50px_-24px_rgb(0_0_0/0.5)] ring-1 ring-inset ring-foreground/[0.04] backdrop-blur-2xl supports-[backdrop-filter]:bg-background/55 sm:mx-4 lg:mx-6">
+        <header className="sticky top-3 z-40 mx-3 mt-3 overflow-hidden rounded-[1.25rem] border border-border/70 bg-background/95 shadow-[0_18px_50px_-24px_rgb(0_0_0/0.5)] ring-1 ring-inset ring-foreground/[0.04] backdrop-blur-2xl supports-[backdrop-filter]:bg-background/90 sm:mx-4 lg:mx-6">
           <div className="mx-auto flex min-h-14 max-w-6xl flex-wrap items-center justify-between gap-x-1 gap-y-1 px-2 py-2 min-[420px]:gap-x-2 sm:px-4 lg:px-5">
             {/* mobile brand + hamburger */}
             <div className="flex shrink-0 items-center gap-1 min-[420px]:gap-2 lg:hidden">

@@ -24,6 +24,7 @@ import { useApi } from '@/lib/client'
 import type { SessionUser } from '@/lib/types'
 import { cn } from '@/lib/utils'
 import { toast } from '@/hooks/use-toast'
+import { useLanguage } from '@/lib/i18n'
 
 interface PyqPaper {
   year: number
@@ -157,6 +158,7 @@ function loadSeat(): { code: string; token: string } | null {
 }
 
 export function PeerRoomsView({ user, initialCode }: { user: SessionUser | null; initialCode?: string }) {
+  const { t } = useLanguage()
   const papersApi = useApi<{ papers: PyqPaper[] }>('/api/exam/pyq-papers')
   const papers = useMemo(() => papersApi.data?.papers ?? [], [papersApi.data])
   const years = useMemo(() => [...new Set(papers.map((p) => p.year))].sort((a, b) => b - a), [papers])
@@ -782,7 +784,7 @@ export function PeerRoomsView({ user, initialCode }: { user: SessionUser | null;
                 </select>
               </div>
             </div>
-            {papersApi.loading && <p className="mt-2 text-xs text-muted-foreground">Loading papers…</p>}
+            {papersApi.loading && <p className="mt-2 text-xs text-muted-foreground" role="status">{t('common.loadingPapers')}</p>}
             <p className="mt-4 text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">Duration</p>
             <div className="mt-1.5 grid grid-cols-4 gap-2" role="group" aria-label="Test duration">
               {DURATIONS.map((d) => (
@@ -891,7 +893,7 @@ export function PeerRoomsView({ user, initialCode }: { user: SessionUser | null;
             {room.status !== 'lobby' && !result && room.me?.status !== 'submitted' && (
               <div className="mt-5 flex items-center gap-2.5 text-sm text-muted-foreground">
                 <Loader2 className="h-4 w-4 animate-spin" />
-                {questions ? 'Loading your paper…' : 'The test is live — loading your paper…'}
+                {questions ? t('common.loadingPaper') : t('common.liveLoadingPaper')}
               </div>
             )}
 

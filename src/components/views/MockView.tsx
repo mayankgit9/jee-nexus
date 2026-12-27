@@ -509,7 +509,7 @@ function GuestRunner({ data, onExit, onRequireAuth }: {
       </div>
 
       {!grade && (
-        <div className="sticky bottom-3 z-10 mt-6 flex flex-wrap items-center justify-between gap-3 rounded-[1.5rem] border border-border/70 bg-card/85 p-3 shadow-[0_20px_50px_-20px_rgba(15,23,42,0.55)] backdrop-blur-xl sm:bottom-4 sm:p-4">
+        <div className="sticky bottom-3 z-10 mt-6 flex flex-wrap items-center justify-between gap-3 rounded-[1.5rem] border border-border/70 bg-card/95 p-3 shadow-[0_20px_50px_-20px_rgba(15,23,42,0.55)] backdrop-blur-xl sm:bottom-4 sm:p-4">
           <span className="flex items-center gap-2 text-sm text-muted-foreground"><span>{answered}/{data.questions.length} answered</span><Badge variant="outline" role="timer" aria-label={`Time remaining ${Math.floor(secondsLeft/60)}:${String(secondsLeft%60).padStart(2,'0')}`} className={cn('rounded-full font-mono font-bold tabular-nums', secondsLeft<120 && 'border-rose-500/50 text-rose-600 dark:text-rose-400')}><Timer className="mr-1 h-3.5 w-3.5" />{Math.floor(secondsLeft/60)}:{String(secondsLeft%60).padStart(2,'0')}</Badge></span>
           <div className="flex flex-wrap gap-2">
             <Button variant="ghost" className="min-h-11 rounded-full" onClick={onExit}>Exit</Button>
@@ -568,7 +568,7 @@ function ReminderSection() {
   const [reminders, setReminders] = useState<MockReminder[]>(() =>
     typeof window === 'undefined' ? [] : loadReminders()
   )
-  const [title, setTitle] = useState('Full-length mock test')
+  const [title, setTitle] = useState(() => t('mock.scheduleDefaultTitle'))
   const [when, setWhen] = useState('')
 
   // Re-arm local notifications for stored reminders while the tab is open.
@@ -579,9 +579,9 @@ function ReminderSection() {
       if (ms <= 0 || ms > 2_147_000_000) return null
       return setTimeout(() => {
         if ('Notification' in window && Notification.permission === 'granted') {
-          new Notification('JEE Nexus mock time', { body: r.title })
+          new Notification(t('mock.scheduleTimeTitle'), { body: r.title })
         }
-        toast({ title: 'Mock test time', description: r.title })
+        toast({ title: t('mock.scheduleTimeTitle'), description: r.title })
       }, ms)
     })
     return () => timers.forEach((t) => t && clearTimeout(t))
@@ -590,12 +590,12 @@ function ReminderSection() {
   const add = async () => {
     const at = when ? new Date(when) : null
     if (!at || isNaN(at.getTime()) || at.getTime() <= Date.now()) {
-      toast({ title: 'Pick a future date & time', variant: 'destructive' })
+      toast({ title: t('mock.schedulePickFuture'), variant: 'destructive' })
       return
     }
     const reminder: MockReminder = {
       id: `mock-${at.getTime()}`,
-      title: title.trim() || 'Mock test',
+      title: title.trim() || t('mock.scheduleFallbackTitle'),
       at: at.toISOString(),
     }
     const next = [...reminders, reminder].sort((a, b) => a.at.localeCompare(b.at))
@@ -608,15 +608,15 @@ function ReminderSection() {
         notified = true
         const ms = at.getTime() - Date.now()
         if (ms <= 2_147_000_000) {
-          setTimeout(() => new Notification('JEE Nexus mock time', { body: reminder.title }), ms)
+          setTimeout(() => new Notification(t('mock.scheduleTimeTitle'), { body: reminder.title }), ms)
         }
       }
     }
     toast({
-      title: 'Reminder set',
+      title: t('mock.scheduleSet'),
       description: notified
-        ? 'We will notify you here if this tab stays open. Download the .ics for a calendar alarm that works anywhere.'
-        : 'Download the .ics to get a calendar alarm — browser notifications are off.',
+        ? t('mock.scheduleNotifyDesc')
+        : t('mock.scheduleIcsDesc'),
     })
   }
 
@@ -626,6 +626,8 @@ function ReminderSection() {
     try { localStorage.setItem(REMINDER_KEY, JSON.stringify(next)) } catch { /* ignore */ }
   }
 
+  const whenDate = when ? new Date(when) : null
+  const whenValid = !!whenDate && !isNaN(whenDate.getTime()) && whenDate.getTime() > Date.now()
   return (
     <section aria-labelledby="reminder-title" className="rounded-[1.75rem] border border-border/70 bg-card/70 bg-gradient-to-br from-indigo-500/[0.07] via-transparent to-cyan-500/[0.05] shadow-[0_20px_55px_-28px_rgba(15,23,42,0.55)] backdrop-blur-xl p-5 sm:p-6">
       <div className="mb-1 flex items-center gap-2">
@@ -633,19 +635,24 @@ function ReminderSection() {
         <h2 id="reminder-title" className="font-display text-xl font-bold tracking-tight">{t('mock.scheduleMock')}</h2>
       </div>
       <p className="mb-4 text-sm text-muted-foreground">
-        Book a slot like a real shift. We can notify you in this browser, and the calendar file adds a 15-minute alarm anywhere.
+        {t('mock.scheduleDesc')}
       </p>
       <div className="flex flex-wrap items-end gap-2">
         <div className="space-y-1.5">
-          <Label htmlFor="reminder-name">Test</Label>
+          <Label htmlFor="reminder-name">{t('mock.scheduleTest')}</Label>
           <Input id="reminder-name" value={title} onChange={(e) => setTitle(e.target.value)} className="h-11 w-full min-w-0 rounded-2xl border-border/80 bg-background/50 shadow-inner sm:w-52" />
         </div>
         <div className="space-y-1.5">
-          <Label htmlFor="reminder-when">Date &amp; time</Label>
-          <Input id="reminder-when" type="datetime-local" value={when} onChange={(e) => setWhen(e.target.value)} className="h-11 w-full min-w-0 rounded-2xl border-border/80 bg-background/50 shadow-inner sm:w-auto" />
+          <Label htmlFor="reminder-when">{t('mock.scheduleWhen')}</Label>
+          <Input id="reminder-when" type="datetime-local" lang="en-IN" value={when} onChange={(e) => setWhen(e.target.value)} aria-describedby="reminder-when-hint" className="h-11 w-full min-w-0 rounded-2xl border-border/80 bg-background/50 shadow-inner sm:w-auto" />
         </div>
-        <Button className="h-auto min-h-11 whitespace-normal rounded-full border-0 bg-gradient-to-r from-indigo-700 via-indigo-600 to-cyan-700 font-semibold text-white shadow-lg shadow-indigo-500/25 hover:from-indigo-600 hover:to-cyan-700 focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background" onClick={add}><Bell className="mr-2 h-4 w-4" /> Remind me</Button>
+        <Button className="h-auto min-h-11 whitespace-normal rounded-full border-0 bg-gradient-to-r from-indigo-700 via-indigo-600 to-cyan-700 font-semibold text-white shadow-lg shadow-indigo-500/25 hover:from-indigo-600 hover:to-cyan-700 focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background" onClick={add} disabled={!whenValid} aria-describedby={!whenValid ? 'reminder-when-hint' : undefined}><Bell className="mr-2 h-4 w-4" /> {t('mock.scheduleRemind')}</Button>
       </div>
+      <p id="reminder-when-hint" className="mt-2 text-xs text-muted-foreground">
+        {whenValid && whenDate
+          ? whenDate.toLocaleString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' })
+          : t('mock.scheduleHint')}
+      </p>
       {reminders.length > 0 && (
         <div className="mt-4 space-y-2">
           {reminders.map((r) => (
@@ -658,7 +665,7 @@ function ReminderSection() {
                 <Button size="sm" variant="outline" className="min-h-10 rounded-full border-border/80 bg-background/40 backdrop-blur hover:border-indigo-400/50 hover:bg-indigo-500/[0.06] focus-visible:ring-2 focus-visible:ring-cyan-400/70" onClick={() => downloadIcs(r)}>
                   <CalendarPlus className="mr-1.5 h-3.5 w-3.5" /> .ics
                 </Button>
-                <Button size="sm" variant="ghost" onClick={() => remove(r.id)} aria-label={`Remove reminder ${r.title}`}>
+                <Button size="sm" variant="ghost" onClick={() => remove(r.id)} aria-label={t('mock.scheduleRemove', { title: r.title })}>
                   <Trash2 className="h-3.5 w-3.5" />
                 </Button>
               </span>
@@ -1013,6 +1020,7 @@ function CreateTestWizard({ seed, onCancel, onCreated }: {
   onCancel: () => void
   onCreated: (examId: string, start: boolean, warnings: string[]) => void
 }) {
+  const { t } = useLanguage()
   const cfg = seed?.config ?? {}
   const [step, setStep] = useState(1)
   const [title, setTitle] = useState('')
@@ -1337,7 +1345,7 @@ function CreateTestWizard({ seed, onCancel, onCreated }: {
                           {active && <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gradient-to-r from-indigo-700 to-cyan-700 text-white shadow-md shadow-indigo-500/25"><Check className="h-3.5 w-3.5" /></span>}
                         </span>
                         <span className="mt-1 block text-xs text-muted-foreground">
-                          {count != null ? `${count.toLocaleString('en-IN')} PYQs in the bank` : 'Loading…'}
+                          {count != null ? t('mock.pyqsInBank', { n: count.toLocaleString('en-IN') }) : t('common.loading')}
                         </span>
                       </button>
                     )
@@ -1599,7 +1607,7 @@ function CreateTestWizard({ seed, onCancel, onCreated }: {
                         {y}
                       </BuilderChip>
                     ))}
-                    {yearsApi.loading && years.length === 0 && <span className="text-sm text-muted-foreground">Loading years…</span>}
+                    {yearsApi.loading && years.length === 0 && <span className="text-sm text-muted-foreground" role="status">{t('mock.loadingYears')}</span>}
                     {customYears.length === 0 && !yearsApi.loading && (
                       <p className="w-full text-xs text-muted-foreground">No years picked yet — that means all years.</p>
                     )}
@@ -1664,7 +1672,7 @@ function CreateTestWizard({ seed, onCancel, onCreated }: {
         </CardContent>
       </Card>
 
-      <div className="sticky bottom-3 z-10 mt-5 flex flex-wrap items-center justify-between gap-2 rounded-[1.5rem] border border-border/70 bg-card/85 p-2.5 shadow-[0_20px_50px_-22px_rgba(15,23,42,0.55)] backdrop-blur-xl sm:rounded-full">
+      <div className="sticky bottom-3 z-10 mt-5 flex flex-wrap items-center justify-between gap-2 rounded-[1.5rem] border border-border/70 bg-card/95 p-2.5 shadow-[0_20px_50px_-22px_rgba(15,23,42,0.55)] backdrop-blur-xl sm:rounded-full">
         <Button variant="ghost" className="min-h-11 rounded-full px-4 font-semibold" onClick={() => (step === 1 ? onCancel() : setStep(step - 1))}>
           <ArrowLeft className="mr-2 h-4 w-4" /> {step === 1 ? 'Cancel' : 'Back'}
         </Button>
@@ -1836,7 +1844,7 @@ function CustomTestsScreen({ exams, loading, configs, configsLoading, onBack, on
                     {c.config.perSubjectCount
                       ? `${c.config.perSubjectCount} per subject`
                       : `${c.config.totalQuestions ?? '—'} questions`}
-                    {' · '}{c.config.durationMinutes ?? '—'} min · updated {new Date(c.updatedAt).toLocaleDateString()}
+                    {' · '}{c.config.durationMinutes ?? '—'} min · updated {new Date(c.updatedAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
                   </div>
                 </div>
                 <div className="flex shrink-0 gap-1.5">
@@ -2193,7 +2201,7 @@ function ExamListView({ list, history, loggedIn, authChecked=true, onStart, onOp
                     <div className="min-w-0">
                       <div className="font-medium">{a.examTitle}</div>
                       <div className="text-xs text-muted-foreground">
-                        {new Date(a.startedAt).toLocaleString()} ·{' '}
+                        {new Date(a.startedAt).toLocaleString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' })} ·{' '}
                         {inProgress
                           ? live?.paused
                             ? t('mock.pausedClock')

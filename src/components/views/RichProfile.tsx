@@ -515,7 +515,7 @@ export function RichProfile({ user }: { user: SessionUser }) {
                   <Label htmlFor="rp-exam" className="text-[13px] font-medium">{t('profile.examDate')}</Label>
                   <Input
                     id="rp-exam"
-                    type="date"
+                    type="date" lang="en-IN"
                     min="2025-01-01"
                     max="2035-12-31"
                     value={draft.examDate}

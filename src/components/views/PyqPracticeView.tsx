@@ -277,7 +277,7 @@ export function PyqPracticeView({ yearParam, subjectParam, chapterParam, loggedI
     return (
       <div className="mx-auto max-w-6xl">
         {/* CBT-style exam header band */}
-        <div className="sticky top-0 z-20 -mx-4 mb-6 border-b border-border/70 bg-background/80 px-4 py-3 shadow-[0_18px_40px_-28px] shadow-black/60 backdrop-blur-2xl supports-[backdrop-filter]:bg-background/70 md:-mx-6 md:px-6">
+        <div className="sticky top-0 z-20 -mx-4 mb-6 border-b border-border/70 bg-background/95 px-4 py-3 shadow-[0_18px_40px_-28px] shadow-black/60 backdrop-blur-2xl supports-[backdrop-filter]:bg-background/90 md:-mx-6 md:px-6">
           <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-4 gap-y-2">
             <div className="flex min-w-0 items-center gap-2">
               <span aria-hidden className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[image:var(--nx-grad)] text-white shadow-[0_10px_24px_-10px] shadow-primary/70"><MonitorPlay className="h-4 w-4" /></span>

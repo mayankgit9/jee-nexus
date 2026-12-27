@@ -492,7 +492,7 @@ function ReportsTab() {
                 <Badge variant="outline" className="capitalize">{r.reason.replace('_', ' ')}</Badge>
                 <span className="font-mono">{r.question.publicId}</span>
               </span>
-              <span>{r.reporter} · {new Date(r.createdAt).toLocaleDateString()}</span>
+              <span>{r.reporter} · {new Date(r.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
             </div>
             <div className="mt-2 line-clamp-3 pb-0.5 text-sm text-muted-foreground"><MathText text={previewText(r.question.text, 200)} /></div>
             {r.details && <p className="mt-1.5 rounded-lg border border-border/60 p-2 text-xs">&ldquo;{r.details}&rdquo;</p>}
@@ -716,9 +716,9 @@ function SolutionsTab() {
                         <span>{r.bodyLength.toLocaleString()} chars</span>
                         {r.formulas.length > 0 && <span>{r.formulas.length} formulas</span>}
                         {r.reviewedBy && (
-                          <span>reviewed by {r.reviewedBy}{r.reviewedAt ? ` · ${new Date(r.reviewedAt).toLocaleDateString()}` : ''}</span>
+                          <span>reviewed by {r.reviewedBy}{r.reviewedAt ? ` · ${new Date(r.reviewedAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}` : ''}</span>
                         )}
-                        <span className="ml-auto">updated {new Date(r.updatedAt).toLocaleDateString()}</span>
+                        <span className="ml-auto">updated {new Date(r.updatedAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
                       </div>
                     </CardContent>
                   </Card>
@@ -905,7 +905,7 @@ function SolutionDetailDialog({ row, open, onOpenChange, onDone }: {
             {sol?.question.sourceExam ? <span>{sol.question.sourceExam}</span> : null}
             <span>{(sol?.isAiGenerated ?? row.isAiGenerated) ? 'AI-generated' : 'human-authored'}</span>
             {row.reviewedBy && (
-              <span>reviewed by {row.reviewedBy}{row.reviewedAt ? ` · ${new Date(row.reviewedAt).toLocaleDateString()}` : ''}</span>
+              <span>reviewed by {row.reviewedBy}{row.reviewedAt ? ` · ${new Date(row.reviewedAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}` : ''}</span>
             )}
           </DialogDescription>
         </DialogHeader>
@@ -1001,7 +1001,7 @@ function SolutionDetailDialog({ row, open, onOpenChange, onDone }: {
                           className="flex flex-wrap items-center justify-between gap-x-3 rounded-md border border-border/50 px-2.5 py-1.5 text-xs text-muted-foreground">
                           <span>v{rev.version} · {rev.editedBy ?? 'system'}</span>
                           <span className="min-w-0 truncate">{rev.note ?? ''}</span>
-                          <span className="shrink-0">{new Date(rev.createdAt).toLocaleDateString()}</span>
+                          <span className="shrink-0">{new Date(rev.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
                         </div>
                       ))}
                     </div>
@@ -1360,7 +1360,7 @@ function ImageRowCard({ row, onSaved, onToggleHidden, onPickFile }: {
               {row.reconstructed && <Badge variant="outline" className="border-amber-500/40 text-amber-700 dark:text-amber-300">AI reconstruction</Badge>}
               {row.isOriginalExamImage && <Badge variant="outline">original exam scan</Badge>}
               <span className="ml-auto whitespace-nowrap">
-                {row.lastCheckedAt ? `checked ${new Date(row.lastCheckedAt).toLocaleDateString()}` : 'never checked'}
+                {row.lastCheckedAt ? `checked ${new Date(row.lastCheckedAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}` : 'never checked'}
               </span>
             </div>
             {row.replacedFromUrl && (

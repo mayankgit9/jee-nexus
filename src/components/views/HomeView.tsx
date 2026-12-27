@@ -468,10 +468,10 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
       {/* ---------- 10 questions of the day ---------- */}
       <div className="mt-5 sm:mt-6">
         {daily.loading && dailyItems.length === 0 && (
-          <div className="surface flex w-full flex-col gap-4 rounded-[1.5rem] p-5 ring-1 ring-inset ring-foreground/[0.03] sm:p-6" role="status" aria-busy="true" aria-label="Loading today's 10 questions">
+          <div className="surface flex w-full flex-col gap-4 rounded-[1.5rem] p-5 ring-1 ring-inset ring-foreground/[0.03] sm:p-6" role="status" aria-busy="true" aria-label={t('common.loadingDaily')}>
             <Skeleton className="nexus-shimmer h-5 w-56" />
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">{[0,1,2,3,4,5,6,7,8,9].map((i) => <Skeleton key={i} className="nexus-shimmer h-14 rounded-[1rem]" />)}</div>
-            <span className="sr-only">Loading today&apos;s 10 questions…</span>
+            <span className="sr-only">{t('common.loadingDaily')}</span>
           </div>
         )}
         {dailyItems.length > 0 && daily.data && (
@@ -760,7 +760,7 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
             </div>
           )}
           {user && stats.loading && !st && (
-            <div className="mt-4 space-y-2" role="status" aria-busy="true" aria-label="Loading"><Skeleton className="nexus-shimmer h-14 rounded-[1rem]" /><Skeleton className="nexus-shimmer h-14 rounded-[1rem]" /><Skeleton className="nexus-shimmer h-14 rounded-[1rem]" /></div>
+            <div className="mt-4 space-y-2" role="status" aria-busy="true" aria-label={t('common.loading')}><Skeleton className="nexus-shimmer h-14 rounded-[1rem]" /><Skeleton className="nexus-shimmer h-14 rounded-[1rem]" /><Skeleton className="nexus-shimmer h-14 rounded-[1rem]" /></div>
           )}
           {user && st && focusChapters.length > 0 && (
             <div className="mt-4 space-y-2">
@@ -814,7 +814,7 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
               to track your attempts, accuracy and progress over time.
             </p>
           )}
-          {user && stats.loading && !st && <div className="mt-4 space-y-2" role="status" aria-busy="true" aria-label="Loading"><Skeleton className="nexus-shimmer h-12 rounded-[1rem]" /><Skeleton className="nexus-shimmer h-12 rounded-[1rem]" /><Skeleton className="nexus-shimmer h-12 rounded-[1rem]" /></div>}
+          {user && stats.loading && !st && <div className="mt-4 space-y-2" role="status" aria-busy="true" aria-label={t('common.loading')}><Skeleton className="nexus-shimmer h-12 rounded-[1rem]" /><Skeleton className="nexus-shimmer h-12 rounded-[1rem]" /><Skeleton className="nexus-shimmer h-12 rounded-[1rem]" /></div>}
           {user && st && st.recent.length === 0 && (
             <p className="mt-4 rounded-[1.25rem] border border-dashed border-border bg-background/30 p-5 text-center text-sm leading-relaxed text-muted-foreground">{t('home.noAttemptsHistory')}</p>
           )}
@@ -822,7 +822,7 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
             <div key={a.id} className="mt-2 flex min-h-12 items-center justify-between gap-2.5 rounded-[1rem] border border-border/50 bg-background/40 px-3.5 py-2.5 text-sm transition-all duration-200 hover:border-primary/30 hover:bg-primary/[0.04] motion-reduce:transition-none">
               <div className="min-w-0">
                 <div className="truncate font-medium" title={a.chapter}>{a.chapter}</div>
-                <div className="text-[11px] text-muted-foreground">{a.subject} · {new Date(a.createdAt).toLocaleDateString()}</div>
+                <div className="text-[11px] text-muted-foreground">{a.subject} · {new Date(a.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</div>
               </div>
               <Badge variant="outline" className={cn(
                 'shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-semibold',
