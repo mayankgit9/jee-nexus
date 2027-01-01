@@ -27,6 +27,12 @@ export async function POST(req: NextRequest) {
     const body = (await req.json().catch(() => ({}))) as { questionId?: string; force?: boolean }
     const questionId = String(body.questionId ?? '')
     if (!questionId) return Response.json({ error: 'questionId is required' }, { status: 400 })
+    // force regenerates even a rich solution (LLM + web-search spend and
+    // overwrites curated content) — admin-only. Students may still
+    // request enrichment of thin solutions within their rate limit.
+    if (body.force && user.role !== 'admin') {
+      return Response.json({ error: 'force is admin-only' }, { status: 403 })
+    }
 
     if (user.role === 'admin') {
       await rateLimit(`enrich-admin:${user.id}`, 300, 60 * 60 * 1000, client)

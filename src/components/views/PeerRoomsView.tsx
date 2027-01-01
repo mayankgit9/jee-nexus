@@ -108,7 +108,7 @@ interface SubmitResult {
     type: string
     attempted: boolean
     isCorrect: boolean | null
-    marks: number
+    marks: number | null
     maxMarks: number
     selectedOptions: number[] | null
     numericalValue: string | null
@@ -975,9 +975,11 @@ export function PeerRoomsView({ user, initialCode }: { user: SessionUser | null;
                           'flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold',
                           !g.attempted
                             ? 'bg-foreground/[0.06] text-muted-foreground'
-                            : g.isCorrect
-                              ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
-                              : 'bg-destructive/10 text-destructive'
+                            : g.isCorrect === null
+                              ? 'bg-foreground/[0.06] text-muted-foreground'
+                              : g.isCorrect
+                                ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
+                                : 'bg-destructive/10 text-destructive'
                         )}>
                           {i + 1}
                         </span>
@@ -985,8 +987,8 @@ export function PeerRoomsView({ user, initialCode }: { user: SessionUser | null;
                           {g.section} · {q.question.chapterName}
                         </span>
                         <span className="shrink-0 text-xs text-muted-foreground">You: {yours} · Key: {correct}</span>
-                        <span className={cn('shrink-0 font-display font-bold', g.marks > 0 ? 'text-emerald-600 dark:text-emerald-400' : g.marks < 0 ? 'text-destructive' : 'text-muted-foreground')}>
-                          {g.marks > 0 ? `+${g.marks}` : g.marks}
+                        <span className={cn('shrink-0 font-display font-bold', (g.marks ?? 0) > 0 ? 'text-emerald-600 dark:text-emerald-400' : (g.marks ?? 0) < 0 ? 'text-destructive' : 'text-muted-foreground')}>
+                          {g.marks === null ? '—' : g.marks > 0 ? `+${g.marks}` : g.marks}
                         </span>
                       </summary>
                       <div className="mt-3 border-t border-border/50 pt-3">

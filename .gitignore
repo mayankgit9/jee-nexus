@@ -20,3 +20,14 @@ scripts/ai_worker_*.log
 
 # local pre-migration export backup (old bank preserved in git history)
 data/backup-20261212/
+
+# secret / key / dump material — never commit (keep the example template)
+.env.*
+!.env.example
+.dev.vars*
+*.pem
+*.key
+*.jks
+*.keystore
+*.sql
+*.dump

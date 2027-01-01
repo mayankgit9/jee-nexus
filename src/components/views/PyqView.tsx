@@ -43,7 +43,13 @@ export function PyqView({ yearParam, subjectParam, chapterParam, loggedIn, onReq
   yearParam?: string; subjectParam?: string; chapterParam?: string
   loggedIn: boolean; onRequireAuth: () => void
 }) {
-  const year = yearParam ? Number(yearParam) : null
+  // NaN guard: #/pyq/abc used to yield year=NaN (truthy path, broken
+  // /api/pyq?year=NaN fetch, "JEE Main NaN" heading). Invalid -> grid.
+  const parsedYear = yearParam ? Number(yearParam) : null
+  const year =
+    parsedYear !== null && Number.isInteger(parsedYear) && parsedYear >= 2000 && parsedYear <= 2100
+      ? parsedYear
+      : null
   const [openedQuestion, setOpenedQuestion] = useState<PublicQuestion | null>(null)
   // full-text search across the whole bank (independent of the year browse flow)
   const [searchInput, setSearchInput] = useState('')

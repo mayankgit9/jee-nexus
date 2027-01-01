@@ -42,7 +42,13 @@ export async function GET(req: NextRequest) {
   const b = Buffer.from(handshake.state)
   if (a.length !== b.length || !timingSafeEqual(a, b)) return fail('google_failed')
 
-  await rateLimit(`google-callback:${clientIp(req)}`, 20, 60_000).catch(() => {})
+  // Propagate 429 (redirect, human flow) — swallowing it made the limit
+  // decorative. rateLimit itself still fails open on DB errors.
+  try {
+    await rateLimit(`google-callback:${clientIp(req)}`, 20, 60_000)
+  } catch {
+    return fail('google_rate_limited')
+  }
 
   try {
     const tokenRes = await fetch('https://oauth2.googleapis.com/token', {
@@ -99,17 +105,30 @@ export async function GET(req: NextRequest) {
     let userId = bySub[0]?.id
 
     if (!userId) {
-      const byEmail = await client.$queryRaw<Row[]>`
-        select id from app_users where lower(email) = ${email} limit 1`
+      const byEmail = await client.$queryRaw<{ id: string; googleSub: string | null }[]>`
+        select id, google_sub as "googleSub" from app_users where lower(email) = ${email} limit 1`
       if (byEmail[0]) {
+        // Email already linked to a DIFFERENT Google account: never
+        // silently re-link (account takeover / identity swap).
+        if (byEmail[0].googleSub && byEmail[0].googleSub !== sub) {
+          return fail('google_failed')
+        }
         userId = byEmail[0].id
-        await client.$executeRaw`
+        const linked = await client.$executeRaw`
           update app_users
           set google_sub = ${sub}, password_hash = ${hashPassword(randomBytes(32).toString('hex'))}, role = case when lower(email) in (select unnest(string_to_array(lower(coalesce(${process.env.ADMIN_EMAILS ?? ''},'')),','))) then 'admin'::app_role else role end,
               google_avatar_url = coalesce(${picture}, google_avatar_url),
               name = coalesce(name, ${name}),
               updated_at = now()
           where id = ${userId} and google_sub is null`
+        // Lost a race (concurrent link changed google_sub): do not sign
+        // in as an account this Google identity does not own.
+        if (linked !== 1) return fail('google_failed')
+        // Linking replaces the password with an unusable one, so every
+        // pre-existing session and reset token must die too — otherwise
+        // a hijacked password session survives the link.
+        await client.$executeRaw`delete from app_sessions where user_id = ${userId}`
+        await client.$executeRaw`delete from password_resets where user_id = ${userId}`
       }
     }
 
@@ -133,9 +152,14 @@ export async function GET(req: NextRequest) {
           // Unique race (username/email/sub): re-read by sub/email once.
           const msg = String((err as Error)?.message ?? err)
           if (!/unique|duplicate/i.test(msg)) throw err
-          const again = await client.$queryRaw<Row[]>`
-            select id from app_users where google_sub = ${sub} or lower(email) = ${email} limit 1`
-          if (again[0]) userId = again[0].id
+          const again = await client.$queryRaw<{ id: string; googleSub: string | null }[]>`
+            select id, google_sub as "googleSub" from app_users
+             where google_sub = ${sub} or lower(email) = ${email} limit 1`
+          // Only adopt the raced row if it is this Google identity (or
+          // unlinked); a different google_sub is someone else's account.
+          if (again[0] && (!again[0].googleSub || again[0].googleSub === sub)) {
+            userId = again[0].id
+          }
         }
       }
       if (!userId) return fail('google_failed')

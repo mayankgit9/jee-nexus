@@ -89,7 +89,10 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ cod
         section: eq.section,
         type: eq.question.type,
         correctOptions: Array.isArray(eq.question.correctOptions) ? (eq.question.correctOptions as number[]) : null,
-        numericalAnswer: late ? eq.question.numericalAnswer ?? null : null,
+        // Grade with the REAL numerical answer always — withholding it
+        // pre-deadline marked every numerical wrong (score + leaderboard
+        // were wrong until a late submit). Reveal stays late-only below.
+        numericalAnswer: eq.question.numericalAnswer ?? null,
         numericalTolerance: eq.question.numericalTolerance ?? 0.01,
         tags: eq.question.tags,
       })),
@@ -129,8 +132,12 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ cod
           section: g.section,
           type: g.type,
           attempted: g.attempted,
-          isCorrect: g.isCorrect,
-          marks: g.marks,
+          // Per-question verdict withheld until the room deadline passes:
+          // an early submitter must not be able to relay which answers
+          // were right to teammates still playing. Total/sections (the
+          // leaderboard score) still ship immediately.
+          isCorrect: late ? g.isCorrect : null,
+          marks: late ? g.marks : null,
           maxMarks: g.maxMarks,
           counted: g.counted,
           selectedOptions: a?.selectedOptions ?? null,

@@ -73,6 +73,13 @@ export async function GET() {
              join chapters c on c.id = q.chapter_id
             where ea.user_id = $1
               and ea.status in ('submitted', 'expired')
+              -- XP anti-farm: first submitted attempt per user+exam only
+              -- (retakes still show in mock history/activity below)
+              and ea.id = (select ea2.id from exam_attempts ea2
+                           where ea2.user_id = ea.user_id and ea2.exam_id = ea.exam_id
+                             and ea2.status in ('submitted', 'expired')
+                           order by coalesce(ea2.submitted_at, ea2.started_at) asc, ea2.id asc
+                           limit 1)
               and ${ANSWERED}
             group by s.key, s.name, s.sort_order, c.key, c.name
             order by s.sort_order, c.key`,

@@ -11,11 +11,9 @@ export async function POST(req: NextRequest) {
     const password = String(body.password ?? '')
     if (password.length < 8 || password.length > 256) throw new HttpError(400, 'Password must be 8-256 characters')
 
-    // Stored hashed (see lib/auth hashToken); raw fallback covers reset
-    // rows created before hashing / by hand — they are single-use anyway.
-    const pr =
-      (await db.passwordReset.findUnique({ where: { token: hashToken(token) } })) ??
-      (await db.passwordReset.findUnique({ where: { token } }))
+    // Hash-only lookup (see lib/auth hashToken): a raw fallback would let
+    // a leaked stored value be replayed as the reset link itself.
+    const pr = await db.passwordReset.findUnique({ where: { token: hashToken(token) } })
     if (!pr || pr.usedAt || pr.expiresAt.getTime() < Date.now()) {
       throw new HttpError(400, 'This reset link is invalid or has expired')
     }

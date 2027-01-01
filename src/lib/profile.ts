@@ -721,6 +721,12 @@ export async function getRichProfile(
          from exam_attempt_answers a
          join exam_attempts ea on ea.id = a.exam_attempt_id
         where ea.user_id = $1 and ea.status in ('submitted', 'expired')
+          -- XP anti-farm: first submitted attempt per user+exam only
+          and ea.id = (select ea2.id from exam_attempts ea2
+                           where ea2.user_id = ea.user_id and ea2.exam_id = ea.exam_id
+                             and ea2.status in ('submitted', 'expired')
+                           order by coalesce(ea2.submitted_at, ea2.started_at) asc, ea2.id asc
+                           limit 1)
           and ${ANSWERED}`,
       id
     ),
@@ -825,6 +831,12 @@ export async function getRichProfile(
              from exam_attempt_answers a
              join exam_attempts ea on ea.id = a.exam_attempt_id
             where ea.status in ('submitted', 'expired') and ${ANSWERED}
+              -- XP anti-farm: first submitted attempt per user+exam only
+              and ea.id = (select ea2.id from exam_attempts ea2
+                           where ea2.user_id = ea.user_id and ea2.exam_id = ea.exam_id
+                             and ea2.status in ('submitted', 'expired')
+                           order by coalesce(ea2.submitted_at, ea2.started_at) asc, ea2.id asc
+                           limit 1)
               and coalesce(ea.submitted_at, ea.started_at) >= $1
               and coalesce(ea.submitted_at, ea.started_at) < $2
          ) e group by user_id

@@ -680,9 +680,12 @@ function AttachmentCard({
 export function CommunityView({
   user,
   loggedIn,
+  initialConversationId,
 }: {
   user: SessionUser | null
   loggedIn: boolean
+  /** deep-link target (#/community?c=<id>); shell remounts on change */
+  initialConversationId?: string
   /** kept for API compatibility — guests are prompted to sign in via /profile */
   onRequireAuth?: () => void
 }) {
@@ -890,15 +893,16 @@ export function CommunityView({
   useEffect(() => {
     if (deepLinkDone.current || convLoading || !conversations) return
     deepLinkDone.current = true
-    const q = new URLSearchParams(window.location.hash.split('?')[1] ?? '')
-    const c = q.get('c')
+    const c =
+      initialConversationId ??
+      new URLSearchParams(window.location.hash.split('?')[1] ?? '').get('c')
     if (c && conversations.some((x) => x.id === c)) {
       void openConversation(c)
       return
     }
     // lobby-first: with no ?c= target, the public lobby opens by default
     void openConversation(LOBBY_ID)
-  }, [conversations, convLoading, openConversation])
+  }, [conversations, convLoading, openConversation, initialConversationId])
 
   // guests can only see the lobby — open it immediately on mount
   const guestOpenDone = useRef(false)

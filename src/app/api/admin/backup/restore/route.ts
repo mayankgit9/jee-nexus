@@ -1,5 +1,5 @@
 import { NextRequest } from 'next/server'
-import { requireAdmin, jsonError, HttpError } from '@/lib/auth'
+import { requireAdmin, jsonError, HttpError, rateLimit } from '@/lib/auth'
 import { restoreBackup } from '@/lib/backup'
 
 export const dynamic = 'force-dynamic'
@@ -20,7 +20,8 @@ export const dynamic = 'force-dynamic'
  */
 export async function POST(req: NextRequest) {
   try {
-    await requireAdmin()
+    const admin = await requireAdmin()
+    await rateLimit(`backup-restore:${admin.id}`, 6, 60 * 60_000)
     const body = (await req.json().catch(() => null)) as {
       key?: string
       dryRun?: boolean

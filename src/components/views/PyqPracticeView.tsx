@@ -70,7 +70,13 @@ export function PyqPracticeView({ yearParam, subjectParam, chapterParam, loggedI
   loggedIn: boolean
   onRequireAuth: () => void
 }) {
-  const year = yearParam ? Number(yearParam) : null
+  // NaN guard: #/pyq/abc used to yield year=NaN (truthy path, broken
+  // /api/pyq?year=NaN fetch, "JEE Main NaN" heading). Invalid -> grid.
+  const parsedYear = yearParam ? Number(yearParam) : null
+  const year =
+    parsedYear !== null && Number.isInteger(parsedYear) && parsedYear >= 2000 && parsedYear <= 2100
+      ? parsedYear
+      : null
   const [subject, setSubject] = useState<string | null>(subjectParam ?? null)
   const [chapters, setChapters] = useState<string[]>(chapterParam ? [chapterParam] : [])
   const [size, setSize] = useState(20)

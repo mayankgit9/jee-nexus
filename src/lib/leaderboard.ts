@@ -71,6 +71,8 @@ export async function computeRankedBoard(client: PrismaClient, window: BoardWind
     // graded CBT/mock answers count toward the board too — mirrors the
     // stats dashboard (a mock-only student must not be invisible here).
     // Window applies to the answer's updated_at, as the JS filter did.
+    // Anti-farm: only the FIRST submitted attempt per user+exam counts —
+    // retaking a known paper must not mint board attempts/XP.
     client.$queryRawUnsafe(
       `select ea.user_id as "userId",
               count(*)::int as attempts,
@@ -79,6 +81,11 @@ export async function computeRankedBoard(client: PrismaClient, window: BoardWind
          from exam_attempt_answers a
          join exam_attempts ea on ea.id = a.exam_attempt_id
         where ea.status in ('submitted', 'expired')
+          and ea.id = (select ea2.id from exam_attempts ea2
+                           where ea2.user_id = ea.user_id and ea2.exam_id = ea.exam_id
+                             and ea2.status in ('submitted', 'expired')
+                           order by coalesce(ea2.submitted_at, ea2.started_at) asc, ea2.id asc
+                           limit 1)
           and not ((a.selected_options is null or a.selected_options = 'null'::jsonb)
                    and a.numerical_value is null)
           and ($1::timestamptz is null or a.updated_at >= $1::timestamptz)

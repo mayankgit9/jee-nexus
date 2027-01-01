@@ -25,7 +25,11 @@ export async function GET(req: NextRequest) {
   if (!config) {
     return NextResponse.redirect(`${origin}/#/profile?authError=google_not_configured`)
   }
-  await rateLimit(`google-start:${clientIp(req)}`, 20, 60_000).catch(() => {})
+  try {
+    await rateLimit(`google-start:${clientIp(req)}`, 20, 60_000)
+  } catch {
+    return NextResponse.redirect(`${origin}/#/profile?authError=google_rate_limited`)
+  }
 
   const handshake = newHandshake()
   const jar = await cookies()

@@ -17,10 +17,19 @@ export function middleware(req: NextRequest) {
     // is only a fallback for local proxies (never trusted over Host).
     host: req.headers.get('host') ?? req.headers.get('x-forwarded-host'),
   })
+  const sensitive =
+    req.nextUrl.pathname.startsWith('/api/auth/') ||
+    req.nextUrl.pathname.startsWith('/api/admin/')
   if (crossSite) {
-    return NextResponse.json({ error: 'Cross-site request blocked' }, { status: 403 })
+    const res = NextResponse.json({ error: 'Cross-site request blocked' }, { status: 403 })
+    if (sensitive) res.headers.set('Cache-Control', 'no-store')
+    return res
   }
-  return NextResponse.next()
+  const res = NextResponse.next()
+  // Auth/admin responses carry session/account data — never let a shared
+  // or browser cache store them.
+  if (sensitive) res.headers.set('Cache-Control', 'no-store')
+  return res
 }
 
 export const config = {

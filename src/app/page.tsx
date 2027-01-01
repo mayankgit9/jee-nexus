@@ -518,12 +518,15 @@ function AppShell() {
 
   return (
     <div className="relative isolate flex min-h-dvh">
-      <a
-        href="#main-content"
+      {/* Button, not <a href="#main-content">: this is a hash-routed SPA,
+          so the anchor would replace #/<route> and destroy the route. */}
+      <button
+        type="button"
+        onClick={() => document.getElementById('main-content')?.focus()}
         className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-[90] focus:rounded-full focus:bg-card focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:ring-2 focus:ring-ring"
       >
         {t('nav.skipToContent')}
-      </a>
+      </button>
       {sidebar}
 
       <div className="flex min-h-screen min-w-0 flex-1 flex-col">
@@ -775,7 +778,7 @@ function AppShell() {
                 {view === 'peer-rooms' && <PeerRoomsView key={`peer-rooms-${paramsKey}`} user={user} initialCode={route.params.code} />}
                 {view === 'peer-group' && <PeerGroupView user={user} onRequireAuth={() => navigate('/login')} />}
                 {view === 'doubt-solver' && <DoubtSolverView />}
-                {view === 'community' && <CommunityView user={user} loggedIn={!!user} onRequireAuth={() => navigate('/login')} />}
+                {view === 'community' && <CommunityView key={`community-${route.params.c ?? 'lobby'}`} user={user} loggedIn={!!user} initialConversationId={route.params.c} onRequireAuth={() => navigate('/login')} />}
                 {view === 'leaderboard' && <LeaderboardView user={user} onRequireAuth={() => navigate('/login')} />}
                 {view === 'admin' && <AdminView isAdmin={user?.role === 'admin'} />}
                 {view === 'about' && <AboutView />}

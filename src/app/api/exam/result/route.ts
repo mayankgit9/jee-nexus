@@ -50,8 +50,8 @@ export async function GET(req: NextRequest) {
         endsAt: true, totalMarks: true, maxMarks: true, timeSpentSeconds: true,
         exam: {
           select: {
-            title: true, year: true, kind: true, durationMinutes: true,
-            pattern: { select: { name: true, config: true } },
+            title: true, year: true, kind: true, config: true,
+            pattern: { select: { name: true, config: true, durationMinutes: true } },
             examQuestions: {
               orderBy: { order: 'asc' },
               select: {
@@ -250,7 +250,9 @@ export async function GET(req: NextRequest) {
         examTitle: attempt.exam.title,
         patternName: attempt.exam.pattern.name,
         examKind: attempt.exam.kind,
-        durationMinutes: attempt.exam.durationMinutes,
+        durationMinutes:
+          ((attempt.exam.config ?? {}) as { durationMinutes?: number }).durationMinutes ??
+          attempt.exam.pattern.durationMinutes,
         status: attempt.status,
         startedAt: attempt.startedAt,
         submittedAt: attempt.submittedAt,

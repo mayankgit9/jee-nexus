@@ -161,15 +161,16 @@ export async function POST(req: NextRequest) {
       }
 
       // Empty items must not mint attempt rows (leaderboard/streak farm),
-      // and client createdAt is clamped to the last 7 days (no backdating
-      // into a past leaderboard week or future-dating a streak).
+      // and client createdAt is clamped to the last 48 hours (no
+      // backdating into a past leaderboard week or future-dating a
+      // streak; 48h still covers a legit offline weekend).
       if (selectedOptions === null && numericalValue === null) {
         results.push({ clientKey, status: 'invalid' })
         continue
       }
       const rawCreated = item.createdAt ? new Date(item.createdAt).getTime() : NaN
       const createdAt = Number.isFinite(rawCreated)
-        ? new Date(Math.min(Date.now(), Math.max(Date.now() - 7 * 86_400_000, rawCreated)))
+        ? new Date(Math.min(Date.now(), Math.max(Date.now() - 2 * 86_400_000, rawCreated)))
         : new Date()
 
       const counted = await recordPracticeAttempt(prisma, {

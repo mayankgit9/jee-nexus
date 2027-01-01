@@ -1,5 +1,5 @@
 import { NextRequest } from 'next/server'
-import { requireAdmin, jsonError, HttpError } from '@/lib/auth'
+import { requireAdmin, jsonError, HttpError, rateLimit, clientIp } from '@/lib/auth'
 import {
   bearerMatches,
   createBackup,
@@ -32,6 +32,8 @@ export async function POST(req: NextRequest) {
       const admin = await requireAdmin() // throws 401/403
       trigger = `admin:${admin.username}`
     }
+    // Backup creation is a full-DB scan + KV write: cap it hard.
+    await rateLimit(`backup-create:${trigger}:${clientIp(req)}`, 6, 60 * 60_000)
     const manifest = await createBackup(trigger)
     return Response.json({ ok: true, backup: manifest }, { status: 201 })
   } catch (err) {
@@ -39,9 +41,10 @@ export async function POST(req: NextRequest) {
   }
 }
 
-export async function GET() {
+export async function GET(req: NextRequest) {
   try {
-    await requireAdmin()
+    const admin = await requireAdmin()
+    await rateLimit(`backup-list:${admin.id}`, 30, 60_000)
     const backups = await listBackups()
     return Response.json({ backups, count: backups.length })
   } catch (err) {
@@ -51,7 +54,8 @@ export async function GET() {
 
 export async function DELETE(req: NextRequest) {
   try {
-    await requireAdmin()
+    const admin = await requireAdmin()
+    await rateLimit(`backup-delete:${admin.id}`, 10, 60 * 60_000)
     const key = req.nextUrl.searchParams.get('key')
     if (!key) throw new HttpError(400, 'key query parameter is required')
     await deleteBackupByKey(key)

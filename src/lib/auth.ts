@@ -37,9 +37,7 @@ export async function createSession(userId: string): Promise<string> {
   // as someone else on a shared device revokes the previous identity.
   const prior = (await cookies()).get(COOKIE_NAME)?.value
   if (prior) {
-    await db.session
-      .deleteMany({ where: { token: { in: [hashToken(prior), prior] } } })
-      .catch(() => {})
+    await db.session.deleteMany({ where: { token: hashToken(prior) } }).catch(() => {})
   }
   await db.session.create({ data: { token: hashToken(token), userId, expiresAt } })
   const jar = await cookies()
@@ -57,7 +55,7 @@ export async function destroySession(): Promise<void> {
   const jar = await cookies()
   const token = jar.get(COOKIE_NAME)?.value
   if (token) {
-    await db.session.deleteMany({ where: { token: { in: [hashToken(token), token] } } })
+    await db.session.deleteMany({ where: { token: hashToken(token) } })
   }
   jar.delete(COOKIE_NAME)
 }
@@ -75,18 +73,10 @@ export async function getSessionUser(): Promise<SessionUser | null> {
     expiresAt: true,
     user: { select: { id: true, username: true, email: true, name: true, role: true } },
   } as const
-  // Hashed lookup; the raw-token fallback exists only for sessions issued
-  // before hashing shipped — those rows are upgraded in place, so nobody
-  // is logged out by the change and plaintext drains away on next use.
-  let session = await db.session.findUnique({ where: { token: hashToken(token) }, select })
-  if (!session) {
-    session = await db.session.findUnique({ where: { token }, select })
-    if (session) {
-      await db.session
-        .update({ where: { id: session.id }, data: { token: hashToken(token) } })
-        .catch(() => {})
-    }
-  }
+  // Hash-only lookup: a raw-token fallback would let anyone holding a
+  // leaked DB row's stored value replay it as a live cookie. Pre-hashing
+  // sessions are simply dead (one re-login), never replayable.
+  const session = await db.session.findUnique({ where: { token: hashToken(token) }, select })
   if (!session) return null
   if (session.expiresAt.getTime() < Date.now()) {
     await db.session.delete({ where: { id: session.id } }).catch(() => {})

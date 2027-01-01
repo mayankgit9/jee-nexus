@@ -1,6 +1,6 @@
 import { NextRequest } from 'next/server'
 import { dbClient } from '@/lib/db'
-import { jsonError } from '@/lib/auth'
+import { jsonError, rateLimit, clientIp } from '@/lib/auth'
 import { bearerMatches } from '@/lib/backup'
 import { computeRankedBoard, WEEK_MS, WINNER_WINDOW_MAX_AGE } from '@/lib/leaderboard'
 
@@ -41,6 +41,8 @@ function snapshotToken(): string | undefined {
 
 export async function POST(req: NextRequest) {
   try {
+    // Blunt token guessing / cron-retry storms before the bearer check.
+    await rateLimit(`leaderboard-snapshot:${clientIp(req)}`, 30, 60 * 60_000)
     const expected = snapshotToken()
     if (!expected) return Response.json({ error: 'SNAPSHOT_TOKEN not configured' }, { status: 503 })
     if (!(await bearerMatches(req.headers.get('authorization'), expected))) {
