@@ -305,7 +305,7 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
       </motion.section>
 
       {/* ---------- today's focus (Part N: the five most important actions) ---------- */}
-      <motion.section variants={item} aria-label="Today's focus" className="mt-5 sm:mt-6">
+      <motion.section variants={item} aria-label={t('home.todaysFocus')} className="mt-5 sm:mt-6">
         <div className="grid grid-cols-2 gap-3 sm:gap-3.5 md:grid-cols-3 xl:grid-cols-5">
           <button
             type="button"
@@ -377,7 +377,7 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
       </motion.section>
 
       {/* ---------- stat strip ---------- */}
-      <motion.section variants={item} aria-label="Stat strip" className="mt-5 sm:mt-6">
+      <motion.section variants={item} aria-label={t('home.statStrip')} className="mt-5 sm:mt-6">
         <div className="grid grid-cols-2 gap-3 sm:gap-3.5 lg:grid-cols-4">
           {user && stats.loading && !st ? (
             [0, 1, 2, 3].map((i) => <Skeleton key={i} className="nexus-shimmer h-[7.25rem] rounded-[1.25rem]" />)
@@ -497,7 +497,7 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
                 <ChevronRight className="h-4 w-4" />
               </button>
             </div>
-            <div className="relative mt-4 h-2 overflow-hidden rounded-full bg-muted/80" role="progressbar" aria-valuenow={dailyAttempted} aria-valuemin={0} aria-valuemax={dailyItems.length} aria-label="Daily 10 progress">
+            <div className="relative mt-4 h-2 overflow-hidden rounded-full bg-muted/80" role="progressbar" aria-valuenow={dailyAttempted} aria-valuemin={0} aria-valuemax={dailyItems.length} aria-label={t('home.dailyProgressAria')}>
               <div className="h-full rounded-full bg-gradient-to-r from-amber-500 to-emerald-500 transition-all duration-500" style={{ width: `${(dailyAttempted / dailyItems.length) * 100}%` }} />
             </div>
             <ol className="relative mt-4 grid grid-cols-2 gap-2 sm:grid-cols-5">
@@ -505,13 +505,13 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
                 const status = dailyStatuses[i]
                 return (
                   <li key={it.question.id}>
-                    <button type="button" onClick={() => navigate('/practice?daily=1')} aria-label={`Daily question ${it.position}: ${subjectName(it.question.subject.name)}, ${it.question.chapter.name}${status === true ? ', correct' : status === false ? ', wrong' : status === null ? ', revealed' : ', not attempted'}`} className={cn('flex min-h-14 w-full flex-col items-start gap-0.5 rounded-[1rem] border p-2.5 text-left outline-none transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/50 focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none', status === true ? 'border-emerald-500/40 bg-emerald-500/[0.07]' : status === false ? 'border-rose-500/40 bg-rose-500/[0.07]' : 'border-border/60 bg-background/40')}>
+                    <button type="button" onClick={() => navigate('/practice?daily=1')} aria-label={t('home.dailyQuestionAria', { n: it.position, subject: subjectName(it.question.subject.name), chapter: it.question.chapter.name, status: status === true ? t('common.correct') : status === false ? t('common.wrong') : status === null ? t('home.statusRevealed') : t('home.statusNotAttempted') })} className={cn('flex min-h-14 w-full flex-col items-start gap-0.5 rounded-[1rem] border p-2.5 text-left outline-none transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/50 focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none', status === true ? 'border-emerald-500/40 bg-emerald-500/[0.07]' : status === false ? 'border-rose-500/40 bg-rose-500/[0.07]' : 'border-border/60 bg-background/40')}>
                       <span className="flex w-full items-center justify-between text-[11px] font-bold">
                         Q{it.position}
                         {status === true ? <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" /> : status === false ? <XCircle className="h-3.5 w-3.5 text-rose-600 dark:text-rose-400" /> : status === null ? <BookOpen className="h-3.5 w-3.5 text-muted-foreground" /> : <span className="h-3.5 w-3.5 rounded-full border border-dashed border-muted-foreground/50" aria-hidden="true" />}
                       </span>
                       <span className="line-clamp-2 text-[10px] leading-tight text-muted-foreground">{subjectName(it.question.subject.name)} · {it.question.chapter.name}</span>
-                      <span className="text-[10px] capitalize text-muted-foreground">{it.question.difficulty}</span>
+                      <span className="text-[10px] capitalize text-muted-foreground">{it.question.difficulty === 'easy' ? t('common.easy') : it.question.difficulty === 'hard' ? t('common.hard') : it.question.difficulty === 'medium' ? t('common.medium') : it.question.difficulty}</span>
                     </button>
                   </li>
                 )
@@ -522,11 +522,11 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
       </div>
 
       {/* ---------- daily goal, streak & points + daily-10 archive ---------- */}
-      <motion.section variants={item} aria-label="Daily goal and 10 questions of the day archive" className="mt-5 grid gap-3.5 sm:mt-6 sm:gap-4 lg:grid-cols-5">
+      <motion.section variants={item} aria-label={t('home.dailyGoalArchiveAria')} className="mt-5 grid gap-3.5 sm:mt-6 sm:gap-4 lg:grid-cols-5">
         <div className="surface relative overflow-hidden rounded-[1.5rem] p-5 ring-1 ring-inset ring-foreground/[0.03] sm:p-6 lg:col-span-2">
           <div className="flex items-center gap-4">
             {/* progress ring */}
-            <div className="relative h-24 w-24 shrink-0 drop-shadow-[0_10px_24px_color-mix(in_oklab,var(--primary)_35%,transparent)]" role="img" aria-label={`Daily goal: ${todayCount} of ${goal} questions done`}>
+            <div className="relative h-24 w-24 shrink-0 drop-shadow-[0_10px_24px_color-mix(in_oklab,var(--primary)_35%,transparent)]" role="img" aria-label={t('home.dailyGoalAria', { done: todayCount, goal })}>
               <svg viewBox="0 0 80 80" className="h-24 w-24 -rotate-90">
                 <circle cx="40" cy="40" r="34" fill="none" strokeWidth="8" className="stroke-muted" />
                 <circle
@@ -592,7 +592,7 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
                   if (e.key === 'Enter' && customGoal) { saveGoal(Number(customGoal)); setCustomGoal('') }
                 }}
                 placeholder={t('home.custom')}
-                aria-label="Custom daily goal"
+                aria-label={t('home.customGoalAria')}
                 className="h-8 w-20 rounded-full border border-border bg-background/60 px-3 text-xs tabular-nums outline-none transition-all duration-200 placeholder:text-muted-foreground/70 focus:border-primary/60 focus:ring-2 focus:ring-ring/40"
               />
               <Button
@@ -642,7 +642,7 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
                     type="button"
                     disabled={d.total === 0}
                     onClick={() => navigate(d.isToday ? '/practice?daily=1' : `/practice?daily=${d.date}`)}
-                    aria-label={`${d.isToday ? "Today's" : formatDailyDate(d.date)} 10 questions of the day, ${attempted} of ${d.total} attempted, score ${score} of ${d.total}`}
+                    aria-label={t('home.archiveDayAria', { label: d.isToday ? t('home.todaysDaily') : formatDailyDate(d.date), attempted, total: d.total, score })}
                     className={cn(
                       'group/day flex min-h-[5.5rem] flex-col items-start gap-1 rounded-[1rem] border p-2.5 text-left outline-none transition-all duration-200 focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.97] motion-reduce:transition-none',
                       d.isToday ? 'border-amber-500/50 bg-gradient-to-b from-amber-500/[0.12] to-amber-500/[0.04] shadow-[0_12px_30px_-18px_rgb(245_158_11/0.7)]' : 'border-border/60 bg-background/40',
@@ -664,8 +664,8 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
                     <span className="text-[10px] text-muted-foreground">
                       {new Date(`${d.date}T12:00:00+05:30`).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}
                     </span>
-                    <span className="text-[11px] font-bold tabular-nums">{attempted}/{d.total} done</span>
-                    <span className="text-[10px] font-semibold text-amber-700 dark:text-amber-300">score {score}/{d.total}</span>
+                    <span className="text-[11px] font-bold tabular-nums">{t('home.archiveDone', { attempted, total: d.total })}</span>
+                    <span className="text-[10px] font-semibold text-amber-700 dark:text-amber-300">{t('home.archiveScore', { score, total: d.total })}</span>
                   </button>
                 )
               })}
@@ -686,7 +686,7 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
             onClick={() => navigate('/practice')}
             className="group flex shrink-0 items-center gap-1 rounded-full border border-primary/25 bg-primary/[0.07] px-3.5 py-2 text-xs font-semibold text-primary outline-none transition-all duration-200 hover:-translate-y-px hover:border-primary/45 hover:bg-primary/[0.13] focus-visible:ring-2 focus-visible:ring-ring active:translate-y-0 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
           >
-            Mixed practice <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 motion-safe:group-hover:translate-x-0.5" />
+            {t('home.mixedPractice')} <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 motion-safe:group-hover:translate-x-0.5" />
           </button>
         </motion.div>
         <div className="mt-5 grid gap-3.5 sm:gap-4 md:grid-cols-3">
@@ -712,7 +712,7 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
                     >
                       <Icon className="h-6 w-6" style={{ color: SUBJECT_COLORS[s.key] }} />
                     </span>
-                    <span className="rounded-full border border-border/60 bg-background/40 px-2.5 py-1 font-mono text-[11px] font-medium tabular-nums text-muted-foreground">{s.questionCount.toLocaleString('en-IN')} Qs</span>
+                    <span className="rounded-full border border-border/60 bg-background/40 px-2.5 py-1 font-mono text-[11px] font-medium tabular-nums text-muted-foreground">{t('home.questionCountShort', { n: s.questionCount.toLocaleString('en-IN') })}</span>
                   </div>
                   <div className="mt-4 font-display text-xl font-bold tracking-tight" style={{ color: SUBJECT_COLORS[s.key] }}>{subjectName(s.name)}</div>
                   <div className="mt-1 text-[13px] text-muted-foreground">
@@ -728,7 +728,7 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
                     />
                   </div>
                   <div className="mt-4 flex items-center gap-1 text-[13px] font-semibold" style={{ color: SUBJECT_COLORS[s.key] }}>
-                    Practice now <ChevronRight className="h-4 w-4 transition-transform duration-200 motion-safe:group-hover:translate-x-1" />
+                    {t('home.practiceNow')} <ChevronRight className="h-4 w-4 transition-transform duration-200 motion-safe:group-hover:translate-x-1" />
                   </div>
                 </button>
               </motion.div>
@@ -739,12 +739,12 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
       </motion.section>
 
       {/* ---------- continue practicing + recent activity ---------- */}
-      <motion.section variants={item} aria-label="Continue practicing" className="mt-5 grid gap-3.5 sm:mt-6 sm:gap-4 lg:grid-cols-2">
+      <motion.section variants={item} aria-label={t('home.continuePracticing')} className="mt-5 grid gap-3.5 sm:mt-6 sm:gap-4 lg:grid-cols-2">
         {/* weak-chapter launcher */}
         <div className="surface relative overflow-hidden rounded-[1.5rem] p-5 ring-1 ring-inset ring-foreground/[0.03] sm:p-6">
           <div className="flex items-center justify-between gap-2">
             <h3 className="flex items-center gap-2 font-display text-[15px] font-semibold tracking-tight">
-              <Target className="h-4 w-4 text-primary" /> Continue practicing
+              <Target className="h-4 w-4 text-primary" /> {t('home.continuePracticing')}
             </h3>
             {user && <Button variant="ghost" size="sm" className="h-8 shrink-0 rounded-full px-3 text-xs font-semibold text-primary transition-colors hover:bg-primary/10 hover:text-primary" onClick={() => navigate('/performance')}>{t('home.allAnalytics')}</Button>}
           </div>
@@ -752,10 +752,10 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
             <div className="mt-4">
               <p className="text-sm text-muted-foreground">
                 <button className="rounded font-semibold text-primary underline-offset-4 outline-none transition-colors hover:text-chart-2 hover:underline focus-visible:ring-2 focus-visible:ring-ring" onClick={() => navigate('/login')}>{t('nav.signIn')}</button>{' '}
-                to unlock weak-chapter drills, accuracy trends and your personal practice map.
+                {t('home.signInUnlockWeak')}
               </p>
               <Button className="group mt-5 h-11 w-full gap-2 rounded-full bg-gradient-to-r from-indigo-700 to-cyan-700 font-semibold text-white shadow-[0_14px_34px_-14px_var(--primary)] transition-all duration-200 hover:-translate-y-px hover:shadow-[0_18px_40px_-14px_var(--primary)] active:translate-y-0 active:scale-[0.98] motion-reduce:transition-none motion-reduce:hover:translate-y-0" onClick={() => navigate('/practice')}>
-                <Dice5 className="h-4 w-4" /> Start mixed practice
+                <Dice5 className="h-4 w-4" /> {t('home.startMixedPractice')}
               </Button>
             </div>
           )}
@@ -776,14 +776,14 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
                 >
                   <div className="min-w-0">
                     <div className="truncate text-sm font-semibold" title={c.name}>{c.name}</div>
-                    <div className="truncate text-[11px] text-muted-foreground">{c.subject} · {c.attempted} attempted</div>
+                    <div className="truncate text-[11px] text-muted-foreground">{t('home.attemptedCount', { subject: subjectName(c.subject), n: c.attempted })}</div>
                   </div>
                   <Badge variant="outline" className={cn('shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-bold tabular-nums', accuracyTone(c.accuracy))}>{c.accuracy}%</Badge>
                   <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200 group-hover:translate-x-0.5" />
                 </button>
               ))}
               <Button className="group mt-2 h-11 w-full gap-2 rounded-full bg-gradient-to-r from-indigo-700 to-cyan-700 font-semibold text-white shadow-[0_14px_34px_-14px_var(--primary)] transition-all duration-200 hover:-translate-y-px hover:shadow-[0_18px_40px_-14px_var(--primary)] active:translate-y-0 active:scale-[0.98] motion-reduce:transition-none motion-reduce:hover:translate-y-0" onClick={() => navigate(`/practice?chapters=${encodeURIComponent(focusChapters.map((c) => c.key).join(','))}`)}>
-                <Dice5 className="h-4 w-4" /> Drill these {focusChapters.length} chapters
+                <Dice5 className="h-4 w-4" /> {t('home.drillChapters', { n: focusChapters.length })}
               </Button>
             </div>
           )}
@@ -796,7 +796,7 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
                   : t('home.noAttemptsWeak')}
               </p>
               <Button className="group mt-4 h-11 w-full gap-2 rounded-full bg-gradient-to-r from-indigo-700 to-cyan-700 font-semibold text-white shadow-[0_14px_34px_-14px_var(--primary)] transition-all duration-200 hover:-translate-y-px hover:shadow-[0_18px_40px_-14px_var(--primary)] active:translate-y-0 active:scale-[0.98] motion-reduce:transition-none motion-reduce:hover:translate-y-0" onClick={() => navigate('/practice')}>
-                <Dice5 className="h-4 w-4" /> Start mixed practice
+                <Dice5 className="h-4 w-4" /> {t('home.startMixedPractice')}
               </Button>
             </div>
           )}
@@ -805,13 +805,13 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
         {/* recent activity */}
         <div className="surface relative overflow-hidden rounded-[1.5rem] p-5 ring-1 ring-inset ring-foreground/[0.03] sm:p-6">
           <div className="flex items-center justify-between">
-            <h3 className="flex items-center gap-2 font-display text-[15px] font-semibold tracking-tight"><Activity className="h-4 w-4 text-primary" /> Recent activity</h3>
+            <h3 className="flex items-center gap-2 font-display text-[15px] font-semibold tracking-tight"><Activity className="h-4 w-4 text-primary" /> {t('home.recentActivity')}</h3>
             {user && <Button variant="ghost" size="sm" className="h-8 shrink-0 rounded-full px-3 text-xs font-semibold text-primary transition-colors hover:bg-primary/10 hover:text-primary" onClick={() => navigate('/performance')}>{t('common.viewAll')}</Button>}
           </div>
           {!user && (
             <p className="mt-4 text-sm text-muted-foreground">
               <button className="rounded font-semibold text-primary underline-offset-4 outline-none transition-colors hover:text-chart-2 hover:underline focus-visible:ring-2 focus-visible:ring-ring" onClick={() => navigate('/login')}>{t('nav.signIn')}</button>{' '}
-              to track your attempts, accuracy and progress over time.
+              {t('home.signInTrackSuffix')}
             </p>
           )}
           {user && stats.loading && !st && <div className="mt-4 space-y-2" role="status" aria-busy="true" aria-label={t('common.loading')}><Skeleton className="nexus-shimmer h-12 rounded-[1rem]" /><Skeleton className="nexus-shimmer h-12 rounded-[1rem]" /><Skeleton className="nexus-shimmer h-12 rounded-[1rem]" /></div>}
@@ -822,7 +822,7 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
             <div key={a.id} className="mt-2 flex min-h-12 items-center justify-between gap-2.5 rounded-[1rem] border border-border/50 bg-background/40 px-3.5 py-2.5 text-sm transition-all duration-200 hover:border-primary/30 hover:bg-primary/[0.04] motion-reduce:transition-none">
               <div className="min-w-0">
                 <div className="truncate font-medium" title={a.chapter}>{a.chapter}</div>
-                <div className="text-[11px] text-muted-foreground">{a.subject} · {new Date(a.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</div>
+                <div className="text-[11px] text-muted-foreground">{subjectName(a.subject)} · {new Date(a.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</div>
               </div>
               <Badge variant="outline" className={cn(
                 'shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-semibold',
@@ -849,7 +849,7 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
         <div className="relative flex flex-col gap-5 lg:flex-row lg:items-center">
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-muted-foreground">
-              <Library className="h-3.5 w-3.5 text-primary" /> PYQ Spotlight
+              <Library className="h-3.5 w-3.5 text-primary" /> {t('home.pyqSpotlight')}
               {latestYear && (
                 <Badge variant="outline" className="rounded-full border-primary/40 bg-primary/10 px-2.5 py-0.5 text-[10px] font-bold normal-case tracking-normal text-primary">{t('common.latest')}</Badge>
               )}
@@ -872,7 +872,7 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
                       return (
                         <span key={sk} className="flex items-center gap-1.5 rounded-full border border-border/60 bg-background/45 px-3 py-1.5 text-[11px] font-medium tabular-nums text-muted-foreground backdrop-blur transition-colors duration-200 hover:border-primary/35 hover:text-foreground">
                           <span className="h-2 w-2 rounded-full shadow-[0_0_8px_0_currentColor]" style={{ background: SUBJECT_COLORS[sk], color: SUBJECT_COLORS[sk] }} aria-hidden="true" />
-                          {n.toLocaleString('en-IN')} {sk === 'mathematics' ? 'maths' : sk}
+                          {t('home.subjectCount', { n: n.toLocaleString('en-IN'), subject: subjectName(sk) })}
                         </span>
                       )
                     })}
@@ -885,11 +885,11 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
           </div>
           <div className="flex shrink-0 flex-col gap-2 sm:flex-row lg:flex-col">
             <Button onClick={() => navigate('/pyq')} className="group h-11 gap-2 rounded-full bg-gradient-to-r from-indigo-700 to-cyan-700 px-5 font-semibold text-white shadow-[0_14px_34px_-14px_var(--primary)] transition-all duration-200 hover:-translate-y-px hover:shadow-[0_18px_40px_-14px_var(--primary)] active:translate-y-0 active:scale-[0.98] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
-              <Library className="h-4 w-4" /> Browse PYQ Library
+              <Library className="h-4 w-4" /> {t('home.browsePyqLibrary')}
             </Button>
             {latestYear && (
               <Button variant="outline" onClick={() => navigate(`/pyq/${latestYear.year}`)} className="h-11 rounded-full border-border/80 bg-background/40 px-5 font-semibold backdrop-blur transition-all duration-200 hover:-translate-y-px hover:border-primary/45 hover:bg-primary/[0.07] hover:text-primary active:translate-y-0 active:scale-[0.98] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
-                Practice {latestYear.year} paper
+                {t('home.practiceYearPaper', { year: latestYear.year })}
               </Button>
             )}
           </div>
@@ -912,39 +912,39 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
         </div>
         <p className="relative mt-5 flex items-start gap-2 text-xs leading-relaxed text-muted-foreground">
           <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" />
-          Every year listed has real imported questions — no fabricated counts, no placeholder years.
+          {t('home.pyqRealNote')}
         </p>
       </motion.section>
 
       {/* ---------- feature strip ---------- */}
-      <motion.section variants={groupItem} aria-label="Explore the arena" className="mb-2 mt-5 grid min-w-0 gap-3.5 sm:mt-6 sm:gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <motion.section variants={groupItem} aria-label={t('home.exploreArena')} className="mb-2 mt-5 grid min-w-0 gap-3.5 sm:mt-6 sm:gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {[
           {
             icon: MessageSquare,
-            title: 'Community chat',
-            body: 'DM batchmates and build study groups — doubt solving is faster together.',
-            cta: 'Open Community',
+            title: t('home.featCommunityTitle'),
+            body: t('home.featCommunityBody'),
+            cta: t('home.featCommunityCta'),
             onClick: () => navigate('/community'),
           },
           {
             icon: Trophy,
-            title: 'Leaderboard',
-            body: 'Weekly and all-time rankings — see where you stand among serious aspirants.',
-            cta: 'See rankings',
+            title: t('home.featLeaderboardTitle'),
+            body: t('home.featLeaderboardBody'),
+            cta: t('home.featLeaderboardCta'),
             onClick: () => navigate('/leaderboard'),
           },
           {
             icon: ClipboardList,
-            title: 'Mock tests (CBT)',
-            body: 'Full-length NTA-style papers with server-authoritative timers and review filters.',
-            cta: 'Take a mock',
+            title: t('home.featMockTitle'),
+            body: t('home.featMockBody'),
+            cta: t('home.featMockCta'),
             onClick: () => navigate('/mock'),
           },
           {
             icon: BarChart3,
-            title: 'Deep analytics',
-            body: 'Accuracy by subject and chapter, weak-spot detection, 14-day activity trends.',
-            cta: 'See performance',
+            title: t('home.featAnalyticsTitle'),
+            body: t('home.featAnalyticsBody'),
+            cta: t('home.featAnalyticsCta'),
             onClick: () => navigate('/performance'),
           },
         ].map((f) => (

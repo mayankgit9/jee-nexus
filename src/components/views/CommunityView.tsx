@@ -30,7 +30,7 @@ import type { SessionUser } from '@/lib/types'
 import { api, navigate, SUBJECT_COLORS } from '@/lib/client'
 import { cn } from '@/lib/utils'
 import { AiTutorChat } from '@/components/chat/AiTutorChat'
-import { useLanguage } from '@/lib/i18n'
+import { useLanguage, type TFunction } from '@/lib/i18n'
 
 // ---------------------------------------------------------------- types
 
@@ -187,7 +187,6 @@ async function compressImageToDataUrl(file: File): Promise<string> {
 /** the permanent public lobby — readable and postable by EVERYONE */
 const LOBBY_ID = 'lobby'
 /** identity line shown in the lobby header + pinned sidebar card */
-const LOBBY_TAGLINE = 'General Chat — open to everyone'
 /** Pinned pseudo-conversation id for the AI Doubt Solver. */
 const AI_TUTOR_ID = 'ai-tutor'
 /** localStorage key for the guest display name in the lobby */
@@ -222,14 +221,14 @@ function initialsOf(name: string): string {
   return ((parts[0]?.[0] ?? '?') + (parts.length > 1 ? parts[parts.length - 1][0] : '')).toUpperCase()
 }
 
-function conversationTitle(c: Conversation, meId: string): string {
-  if (c.type === 'lobby') return 'Lobby'
-  if (c.type === 'group') return c.name ?? 'Study group'
+function conversationTitle(c: Conversation, meId: string, t: TFunction): string {
+  if (c.type === 'lobby') return t('comm.lobby')
+  if (c.type === 'group') return c.name ?? t('comm.studyGroup')
   const other = c.members.find((m) => m.id !== meId)
-  return other?.name ?? 'Direct message'
+  return other?.name ?? t('comm.directMessage')
 }
 
-function timeLabel(iso: string): string {
+function timeLabel(iso: string, t: TFunction): string {
   const d = new Date(iso)
   const now = new Date()
   const sameDay = d.toDateString() === now.toDateString()
@@ -238,20 +237,20 @@ function timeLabel(iso: string): string {
   }
   const yesterday = new Date(now)
   yesterday.setDate(now.getDate() - 1)
-  if (d.toDateString() === yesterday.toDateString()) return 'Yesterday'
+  if (d.toDateString() === yesterday.toDateString()) return t('comm.yesterday')
   if (now.getTime() - d.getTime() < 6 * 24 * 3600 * 1000) {
     return d.toLocaleDateString('en-IN', { weekday: 'short' })
   }
   return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })
 }
 
-function dayLabel(iso: string): string {
+function dayLabel(iso: string, t: TFunction): string {
   const d = new Date(iso)
   const now = new Date()
-  if (d.toDateString() === now.toDateString()) return 'Today'
+  if (d.toDateString() === now.toDateString()) return t('common.today')
   const yesterday = new Date(now)
   yesterday.setDate(now.getDate() - 1)
-  if (d.toDateString() === yesterday.toDateString()) return 'Yesterday'
+  if (d.toDateString() === yesterday.toDateString()) return t('comm.yesterday')
   return d.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'short' })
 }
 
@@ -259,9 +258,9 @@ function clockLabel(iso: string): string {
   return new Date(iso).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
 }
 
-function previewOf(c: Conversation, meId: string): string {
-  if (!c.lastMessage) return c.type === 'group' ? 'Group created' : 'Say hello'
-  const prefix = c.lastMessage.senderId === meId ? 'You: ' : c.type === 'group' ? `${c.lastMessage.senderName.split(' ')[0]}: ` : ''
+function previewOf(c: Conversation, meId: string, t: TFunction): string {
+  if (!c.lastMessage) return c.type === 'group' ? t('comm.groupCreated') : t('comm.sayHello')
+  const prefix = c.lastMessage.senderId === meId ? t('comm.youPrefix') : c.type === 'group' ? `${c.lastMessage.senderName.split(' ')[0]}: ` : ''
   const body = c.lastMessage.body.replace(/\s+/g, ' ')
   return `${prefix}${body.length > 60 ? body.slice(0, 60) + '…' : body}`
 }
@@ -307,14 +306,14 @@ function isOnline(lastSeenAt?: string | null): boolean {
   return Date.now() - new Date(lastSeenAt).getTime() < ONLINE_WINDOW_MS
 }
 
-function lastSeenLabel(lastSeenAt?: string | null): string {
-  if (!lastSeenAt) return 'offline'
+function lastSeenLabel(lastSeenAt: string | null | undefined, t: TFunction): string {
+  if (!lastSeenAt) return t('comm.offline')
   const delta = Date.now() - new Date(lastSeenAt).getTime()
-  if (delta < 60_000) return 'last seen just now'
-  if (delta < 3_600_000) return `last seen ${Math.floor(delta / 60_000)}m ago`
-  if (delta < 24 * 3_600_000) return `last seen ${Math.floor(delta / 3_600_000)}h ago`
-  if (delta < 48 * 3_600_000) return 'last seen yesterday'
-  return `last seen ${new Date(lastSeenAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}`
+  if (delta < 60_000) return t('comm.lastSeenJustNow')
+  if (delta < 3_600_000) return t('comm.lastSeenMinutes', { n: Math.floor(delta / 60_000) })
+  if (delta < 24 * 3_600_000) return t('comm.lastSeenHours', { n: Math.floor(delta / 3_600_000) })
+  if (delta < 48 * 3_600_000) return t('comm.lastSeenYesterday')
+  return t('comm.lastSeenDate', { date: new Date(lastSeenAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) })
 }
 
 /** window the body around the first case-insensitive match so the hit is visible */
@@ -361,7 +360,7 @@ function AttachmentCard({
   voting?: boolean
   canVote?: boolean
 }) {
-  const { t } = useLanguage()
+  const { t, subjectName } = useLanguage()
   const type = typeof att.type === 'string' ? att.type : ''
 
   /** shared card chrome: rounded-xl border + a subtle 10% tint wash */
@@ -379,9 +378,9 @@ function AttachmentCard({
     const tint = SUBJECT_COLORS[subject] ?? 'var(--primary)'
     const statusChip =
       solutionStatus === 'ai_generated'
-        ? 'AI solution'
+        ? t('comm.aiSolution')
         : solutionStatus === 'expert_verified'
-          ? 'Verified solution'
+          ? t('comm.verifiedSolution')
           : ''
     return (
       <div className={cardClass} style={{ background: `color-mix(in oklab, ${tint} 10%, transparent)` }}>
@@ -396,7 +395,7 @@ function AttachmentCard({
             <Icon className="h-3.5 w-3.5" />
           </span>
           <div className="min-w-0 flex-1">
-            <p className={titleClass}>{year ? `JEE Main ${year} question` : 'JEE Main question'}</p>
+            <p className={titleClass}>{year ? t('comm.jeeQuestionYear', { year }) : t('comm.jeeQuestion')}</p>
             {chapter && <p className={subClass}>{chapter}</p>}
             <div className="mt-1 flex flex-wrap items-center gap-1">
               <span
@@ -406,7 +405,7 @@ function AttachmentCard({
                 )}
                 style={own ? undefined : { color: tint, background: `color-mix(in oklab, ${tint} 12%, transparent)` }}
               >
-                {subject || 'question'}
+                {subject ? subjectName(subject) : t('comm.questionWord')}
               </span>
               {statusChip && (
                 <span
@@ -434,7 +433,7 @@ function AttachmentCard({
           onClick={() => navigate('/pyq')}
           className="mt-2.5 h-8 gap-1 rounded-full px-3 text-xs"
         >
-          Open question
+          {t('comm.openQuestion')}
           <ArrowUpRight className="size-3" />
         </Button>
       </div>
@@ -443,12 +442,12 @@ function AttachmentCard({
 
   // ---------- result share: finished mock attempt card ----------
   if (type === 'result') {
-    const examTitle = typeof att.examTitle === 'string' ? att.examTitle : 'Mock test'
+    const examTitle = typeof att.examTitle === 'string' ? att.examTitle : t('comm.mockTestFallback')
     const score = typeof att.score === 'number' ? att.score : null
     const maxMarks = typeof att.maxMarks === 'number' ? att.maxMarks : null
     const percentage = typeof att.percentage === 'number' ? att.percentage : null
     const scoreLine = [
-      maxMarks !== null ? `score ${score ?? 0} / ${maxMarks}` : score !== null ? `score ${score}` : 'score pending',
+      maxMarks !== null ? t('comm.scoreOf', { score: score ?? 0, max: maxMarks }) : score !== null ? t('comm.scoreOnly', { score }) : t('comm.scorePending'),
       percentage !== null ? `${percentage}%` : null,
     ]
       .filter(Boolean)
@@ -479,7 +478,7 @@ function AttachmentCard({
           onClick={() => navigate('/mock')}
           className="mt-2.5 h-8 gap-1 rounded-full px-3 text-xs"
         >
-          View analytics
+          {t('comm.viewAnalytics')}
           <ArrowUpRight className="size-3" />
         </Button>
       </div>
@@ -509,9 +508,9 @@ function AttachmentCard({
             <RefreshCw className="h-3.5 w-3.5" />
           </span>
           <div className="min-w-0 flex-1">
-            <p className={titleClass}>Revision collection</p>
+            <p className={titleClass}>{t('comm.revisionCollection')}</p>
             <p className={subClass}>
-              {count} question{count === 1 ? '' : 's'} · {due} due
+              {count === 1 ? t('comm.revisionCountOne', { count, due }) : t('comm.revisionCount', { count, due })}
             </p>
           </div>
         </div>
@@ -522,7 +521,7 @@ function AttachmentCard({
           onClick={() => navigate('/revision')}
           className="mt-2.5 h-8 gap-1 rounded-full px-3 text-xs"
         >
-          Open revision
+          {t('comm.openRevision')}
           <ArrowUpRight className="size-3" />
         </Button>
       </div>
@@ -954,7 +953,7 @@ export function CommunityView({
         if (el) el.scrollTop = el.scrollHeight - prevHeight + el.scrollTop
       })
     } catch (e) {
-      toast({ title: 'Could not load earlier messages', description: (e as Error).message })
+      toast({ title: t('comm.couldNotLoadEarlier'), description: (e as Error).message })
     } finally {
       setLoadingEarlier(false)
     }
@@ -1187,7 +1186,7 @@ export function CommunityView({
           return next
         })
       } catch (e) {
-        toast({ title: 'Could not react', description: (e as Error).message })
+        toast({ title: t('comm.couldNotReact'), description: (e as Error).message })
       } finally {
         setReacting(false)
       }
@@ -1225,7 +1224,7 @@ export function CommunityView({
         )
         return true
       } catch (e) {
-        toast({ title: 'Message not sent', description: (e as Error).message })
+        toast({ title: t('comm.messageNotSent'), description: (e as Error).message })
         return false
       }
     },
@@ -1267,7 +1266,7 @@ export function CommunityView({
       if (name.length < 2 || name.length > 24) {
         setGuestDraft(guestName)
         setGuestEditing(true)
-        toast({ title: 'Add a display name', description: 'Your guest name must be 2-24 characters.' })
+        toast({ title: t('comm.addDisplayName'), description: t('comm.guestNameLength') })
         return
       }
       setSending(true)
@@ -1291,7 +1290,7 @@ export function CommunityView({
             : prev
         )
       } catch (e) {
-        toast({ title: 'Message not sent', description: (e as Error).message })
+        toast({ title: t('comm.messageNotSent'), description: (e as Error).message })
       } finally {
         setSending(false)
       }
@@ -1321,7 +1320,7 @@ export function CommunityView({
   const saveGuestName = useCallback(() => {
     const name = guestDraft.replace(/\s+/g, ' ').trim().slice(0, 24)
     if (name.length < 2) {
-      toast({ title: 'Name too short', description: 'Your guest name needs 2-24 characters.' })
+      toast({ title: t('comm.nameTooShort'), description: t('comm.guestNameLength2') })
       return
     }
     setGuestName(name)
@@ -1363,13 +1362,13 @@ export function CommunityView({
         prev
           ? prev.map((c) =>
               c.id === activeId && c.lastMessage
-                ? { ...c, lastMessage: { ...c.lastMessage, body: 'Message deleted' } }
+                ? { ...c, lastMessage: { ...c.lastMessage, body: t('comm.messageDeletedPreview') } }
                 : c
             )
           : prev
       )
     } catch (e) {
-      toast({ title: 'Could not delete message', description: (e as Error).message })
+      toast({ title: t('comm.couldNotDelete'), description: (e as Error).message })
     } finally {
       setDeleting(false)
       setConfirmDelete(null)
@@ -1623,7 +1622,7 @@ export function CommunityView({
   const scrollToMessage = useCallback((id: string) => {
     const el = listRef.current?.querySelector(`[data-mid="${id}"]`) as HTMLElement | null
     if (!el) {
-      toast({ title: 'Original message is not loaded', description: 'Scroll up and load earlier messages to see it.' })
+      toast({ title: t('comm.originalNotLoaded'), description: t('comm.originalNotLoadedSub') })
       return
     }
     el.scrollIntoView({ behavior: 'smooth', block: 'center' })
@@ -1637,15 +1636,15 @@ export function CommunityView({
     try {
       await api('/api/chat/leave', { conversationId: activeId })
       toast({
-        title: meta?.type === 'dm' ? 'Chat deleted' : 'Left the group',
-        description: meta?.type === 'dm' ? 'The conversation was removed for both members.' : undefined,
+        title: meta?.type === 'dm' ? t('comm.chatDeleted') : t('comm.leftGroup'),
+        description: meta?.type === 'dm' ? t('comm.chatDeletedSub') : undefined,
       })
       setActiveId(null)
       setMeta(null)
       setMessages([])
       await refreshConversations()
     } catch (e) {
-      toast({ title: 'Could not leave chat', description: (e as Error).message })
+      toast({ title: t('comm.couldNotLeave'), description: (e as Error).message })
     } finally {
       setLeaving(false)
       setConfirmLeave(false)
@@ -1720,10 +1719,10 @@ export function CommunityView({
 
   const activeTitle = meta
     ? meta.type === 'lobby'
-      ? 'Lobby'
+      ? t('comm.lobby')
       : meta.type === 'group'
-        ? meta.name ?? 'Study group'
-        : meta.members.find((m) => m.id !== meId)?.name ?? 'Direct message'
+        ? meta.name ?? t('comm.studyGroup')
+        : meta.members.find((m) => m.id !== meId)?.name ?? t('comm.directMessage')
     : ''
   const rollingOut = (convError ?? messagesError ?? '').includes('not active on the live database')
 
@@ -1734,22 +1733,22 @@ export function CommunityView({
       {/* page heading */}
       <div className="mb-3 flex flex-wrap items-end justify-between gap-3 sm:mb-4">
         <div>
-          <h1 className="text-[22px] font-bold leading-tight tracking-tight sm:text-2xl">Community</h1>
+          <h1 className="text-[22px] font-bold leading-tight tracking-tight sm:text-2xl">{t('comm.title')}</h1>
           <p className="mt-0.5 text-[13px] text-muted-foreground sm:text-sm">
-            The open lobby, direct messages and study groups{' '}
-            {totalUnread > 0 && <span className="ml-1 inline-flex translate-y-[-1px] items-center rounded-full bg-primary px-2 py-px align-middle text-[11px] font-bold text-primary-foreground">{totalUnread} unread</span>}
+            {t('comm.subtitle')}{' '}
+            {totalUnread > 0 && <span className="ml-1 inline-flex translate-y-[-1px] items-center rounded-full bg-primary px-2 py-px align-middle text-[11px] font-bold text-primary-foreground">{t('comm.unreadCount', { n: totalUnread })}</span>}
           </p>
         </div>
         {loggedIn && (
           <Button onClick={() => setNewChatOpen(true)} className="glow-primary h-10 gap-1.5 rounded-full px-4 active:scale-95">
-            <MessageSquarePlus className="h-4 w-4" /> New chat
+            <MessageSquarePlus className="h-4 w-4" /> {t('comm.newChat')}
           </Button>
         )}
       </div>
 
       {rollingOut && (
         <div className="mb-4 rounded-xl border border-amber-400/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-700 dark:text-amber-300">
-          Community chat is rolling out to the live database — the tables are being migrated. Everything else keeps working; check back shortly.
+          {t('comm.rollingOut')}
         </div>
       )}
 
@@ -1764,7 +1763,7 @@ export function CommunityView({
               <input
                 value={searchQ}
                 onChange={(e) => setSearchQ(e.target.value)}
-                placeholder="Search messages…"
+                placeholder={t('comm.searchMessagesPh')}
                 className="h-10 w-full rounded-full border border-transparent bg-muted/70 pl-10 pr-9 text-sm outline-none transition-all placeholder:text-muted-foreground/80 focus:border-primary/40 focus:bg-background focus:ring-4 focus:ring-primary/10"
               />
               {searchQ && (
@@ -1772,7 +1771,7 @@ export function CommunityView({
                   type="button"
                   onClick={() => setSearchQ('')}
                   className="absolute right-2 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full bg-muted-foreground/15 text-muted-foreground transition-colors hover:text-foreground"
-                  aria-label="Clear search"
+                  aria-label={t('comm.clearSearch')}
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>
@@ -1789,7 +1788,7 @@ export function CommunityView({
                     filter === f ? 'bg-primary text-primary-foreground shadow-md shadow-primary/25' : 'bg-muted/70 text-muted-foreground hover:bg-muted hover:text-foreground'
                   )}
                 >
-                  {f === 'all' ? 'All' : f === 'dm' ? 'Direct' : 'Groups'}
+                  {f === 'all' ? t('comm.filterAll') : f === 'dm' ? t('comm.filterDirect') : t('comm.filterGroups')}
                 </button>
               ))}
             </div>
@@ -1797,7 +1796,7 @@ export function CommunityView({
           ) : (
             <div className="px-4 pb-1 pt-3.5">
               <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                <MessagesSquare className="h-3.5 w-3.5" /> Community chat
+                <MessagesSquare className="h-3.5 w-3.5" /> {t('comm.communityChat')}
               </p>
             </div>
           )}
@@ -1817,7 +1816,7 @@ export function CommunityView({
                   ? 'border-primary/50 bg-primary/10 shadow-[0_0_20px_-8px_var(--primary)]'
                   : 'border-emerald-400/25 bg-emerald-400/[0.06] hover:border-emerald-400/50'
               )}
-              aria-label="Open the public lobby"
+              aria-label={t('comm.openLobby')}
             >
               <span className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-emerald-400/90 to-teal-500/90 text-white shadow-md shadow-emerald-500/25 ring-1 ring-inset ring-white/25 dark:from-emerald-600/90 dark:to-teal-700/90">
                 <Globe2 className="h-5 w-5" />
@@ -1835,28 +1834,28 @@ export function CommunityView({
               <span className="min-w-0 flex-1">
                 <span className="flex items-baseline justify-between gap-2">
                   <span className="flex min-w-0 items-center gap-1.5 text-[15px] font-semibold leading-tight">
-                    <span className="truncate">Lobby</span>
+                    <span className="truncate">{t('comm.lobby')}</span>
                     <span
                       className="h-2 w-2 shrink-0 rounded-full bg-emerald-500 shadow-[0_0_0_2px_var(--card)] dark:bg-emerald-400"
-                      title="Live — open to everyone"
-                      aria-label="Live"
+                      title={t('comm.liveOpen')}
+                      aria-label={t('comm.live')}
                     />
                   </span>
                   <span className={cn('flex shrink-0 items-center gap-1 text-[11px]', lobbyConv && lobbyConv.unread > 0 ? 'font-bold text-primary' : 'text-muted-foreground')}>
-                    <Pin className="h-3 w-3 rotate-45 opacity-70" aria-label="Pinned" />
-                    {lobbyConv?.lastMessage ? timeLabel(lobbyConv.lastMessage.createdAt) : 'always on'}
+                    <Pin className="h-3 w-3 rotate-45 opacity-70" aria-label={t('comm.pinned')} />
+                    {lobbyConv?.lastMessage ? timeLabel(lobbyConv.lastMessage.createdAt, t) : t('comm.alwaysOn')}
                   </span>
                 </span>
                 <span className="mt-[3px] flex min-w-0 items-center gap-1.5 text-[13px] leading-snug">
                   {mentionedConvIds.has(LOBBY_ID) && (
                     <span
                       className="shrink-0 rounded bg-rose-500/15 px-1 py-px text-[10px] font-bold text-rose-600 dark:text-rose-400"
-                      title="You were mentioned in the latest lobby message"
+                      title={t('comm.mentionedLobby')}
                     >
-                      @ you
+                      {t('comm.youMention')}
                     </span>
                   )}
-                  <span className="min-w-0 truncate text-emerald-700 dark:text-emerald-400">{LOBBY_TAGLINE}</span>
+                  <span className="min-w-0 truncate text-emerald-700 dark:text-emerald-400">{t('comm.lobbyTagline')}</span>
                 </span>
               </span>
             </motion.button>
@@ -1875,18 +1874,18 @@ export function CommunityView({
                   ? 'border-violet-400/60 bg-violet-500/10'
                   : 'border-violet-400/25 bg-violet-500/[0.06] hover:border-violet-400/50'
               )}
-              aria-label="Open the AI Doubt Solver"
+              aria-label={t('comm.openAiSolver')}
             >
               <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-violet-400/90 to-fuchsia-500/90 text-white shadow-md shadow-violet-500/25 ring-1 ring-inset ring-white/25 dark:from-violet-600/90 dark:to-fuchsia-700/90">
                 <Bot className="h-5 w-5" />
               </span>
               <span className="min-w-0 flex-1">
                 <span className="flex min-w-0 items-center gap-1.5 text-[15px] font-semibold leading-tight">
-                  <span className="truncate">AI Doubt Solver</span>
-                  <Pin className="ml-auto h-3 w-3 shrink-0 rotate-45 text-muted-foreground opacity-70" aria-label="Pinned" />
-                  <span className="h-2 w-2 shrink-0 rounded-full bg-violet-500 shadow-[0_0_0_2px_var(--card)] dark:bg-violet-400" title="AI tutor" aria-label="AI tutor" />
+                  <span className="truncate">{t('comm.aiDoubtSolver')}</span>
+                  <Pin className="ml-auto h-3 w-3 shrink-0 rotate-45 text-muted-foreground opacity-70" aria-label={t('comm.pinned')} />
+                  <span className="h-2 w-2 shrink-0 rounded-full bg-violet-500 shadow-[0_0_0_2px_var(--card)] dark:bg-violet-400" title={t('comm.aiTutor')} aria-label={t('comm.aiTutor')} />
                 </span>
-                <span className="mt-[3px] block truncate text-[13px] leading-snug text-violet-700 dark:text-violet-400">Step-by-step JEE tutor — ask anything</span>
+                <span className="mt-[3px] block truncate text-[13px] leading-snug text-violet-700 dark:text-violet-400">{t('comm.aiTutorSub')}</span>
               </span>
             </motion.button>
 
@@ -1901,16 +1900,16 @@ export function CommunityView({
                 </div>
               ) : !searchResults || searchResults.length === 0 ? (
                 <div className="p-6 text-center text-xs text-muted-foreground">
-                  No messages matching “{searchQ.trim()}”
+                  {t('comm.noMessagesMatching', { q: searchQ.trim() })}
                 </div>
               ) : (
                 <ul className="space-y-0.5">
                   {searchResults.map((r) => {
                     const label = r.conversation.type === 'lobby'
-                      ? 'Lobby'
+                      ? t('comm.lobby')
                       : r.conversation.type === 'group'
-                        ? r.conversation.name ?? 'Study group'
-                        : r.conversation.otherName ?? 'Direct message'
+                        ? r.conversation.name ?? t('comm.studyGroup')
+                        : r.conversation.otherName ?? t('comm.directMessage')
                     return (
                       <li key={r.id}>
                         <button
@@ -1926,7 +1925,7 @@ export function CommunityView({
                               {r.conversation.type === 'group' && <Hash className="mr-0.5 inline h-3 w-3 text-muted-foreground" />}
                               {label}
                             </span>
-                            <span className="shrink-0 text-[10px] text-muted-foreground">{timeLabel(r.createdAt)}</span>
+                            <span className="shrink-0 text-[10px] text-muted-foreground">{timeLabel(r.createdAt, t)}</span>
                           </div>
                           <p className="mt-0.5 line-clamp-2 text-[13px] leading-snug text-muted-foreground">
                             <span className="font-medium text-foreground/80">{r.senderName}: </span>
@@ -1958,17 +1957,17 @@ export function CommunityView({
                   <MessageSquare className="h-7 w-7 text-primary" />
                 </div>
                 <div>
-                  <p className="text-[15px] font-semibold">{filter === 'all' ? 'No chats yet' : `No ${filter === 'dm' ? 'direct messages' : 'groups'} yet`}</p>
-                  <p className="mx-auto mt-1 max-w-[240px] text-[13px] leading-relaxed text-muted-foreground">The Lobby above is always open — start a DM or create a study group.</p>
+                  <p className="text-[15px] font-semibold">{filter === 'all' ? t('comm.noChatsYet') : filter === 'dm' ? t('comm.noDirectYet') : t('comm.noGroupsYet')}</p>
+                  <p className="mx-auto mt-1 max-w-[240px] text-[13px] leading-relaxed text-muted-foreground">{t('comm.noChatsSub')}</p>
                 </div>
                 <Button size="sm" onClick={() => setNewChatOpen(true)} className="glow-primary h-10 gap-1.5 rounded-full px-4 active:scale-95">
-                  <MessageSquarePlus className="h-3.5 w-3.5" /> New chat
+                  <MessageSquarePlus className="h-3.5 w-3.5" /> {t('comm.newChat')}
                 </Button>
               </div>
             ) : (
               <ul className="space-y-0.5">
                 {filtered.map((c) => {
-                  const title = conversationTitle(c, meId)
+                  const title = conversationTitle(c, meId, t)
                   const isActive = c.id === activeId
                   const dmOther = c.type === 'dm' ? c.members.find((m) => m.id !== meId) : null
                   const dmOnline = dmOther ? isOnline(dmOther.lastSeenAt) : false
@@ -1997,8 +1996,8 @@ export function CommunityView({
                           {dmOnline && (
                             <span
                               className="absolute bottom-0 right-0 h-3.5 w-3.5 rounded-full bg-emerald-500 ring-[2.5px] ring-card dark:bg-emerald-400"
-                              title="Online"
-                              aria-label="Online"
+                              title={t('comm.onlineTitle')}
+                              aria-label={t('comm.onlineTitle')}
                             />
                           )}
                         </span>
@@ -2018,17 +2017,17 @@ export function CommunityView({
                             {mentionedConvIds.has(c.id) && (
                               <span
                                 className="shrink-0 rounded-md bg-rose-500/15 px-1 py-px text-[10px] font-bold text-rose-600 dark:text-rose-400"
-                                title="You were mentioned in the latest message"
+                                title={t('comm.mentionedLatest')}
                               >
-                                @ you
+                                {t('comm.youMention')}
                               </span>
                             )}
-                            <span className="min-w-0 truncate">{c.lastMessage ? previewOf(c, meId) : c.description || previewOf(c, meId)}</span>
+                            <span className="min-w-0 truncate">{c.lastMessage ? previewOf(c, meId, t) : c.description || previewOf(c, meId, t)}</span>
                           </span>
                         </span>
                         <span className="flex shrink-0 flex-col items-end gap-1 self-start pt-0.5">
                           <span className={cn('text-[11px] leading-none', c.unread > 0 ? 'font-bold text-primary' : 'text-muted-foreground')}>
-                            {c.lastMessage ? timeLabel(c.lastMessage.createdAt) : ''}
+                            {c.lastMessage ? timeLabel(c.lastMessage.createdAt, t) : ''}
                           </span>
                           <span className="flex items-center gap-1">
                             {c.muted && <BellOff className="h-3.5 w-3.5 text-muted-foreground/80" aria-label={t('comm.muted')} />}
@@ -2058,16 +2057,16 @@ export function CommunityView({
                   transition={{ duration: 0.25 }}
                   className="rounded-2xl border border-primary/25 bg-primary/[0.06] p-4"
                 >
-                  <p className="text-sm font-semibold text-foreground">Sign in to unlock DMs, groups &amp; mentions</p>
+                  <p className="text-sm font-semibold text-foreground">{t('comm.guestGateTitle')}</p>
                   <p className="mt-1 text-[13px] leading-relaxed text-muted-foreground">
-                    The lobby above is open to everyone. A free account adds reactions, typing indicators, @mentions and private chats.
+                    {t('comm.guestGateSub')}
                   </p>
                   <Button size="sm" className="glow-primary mt-3 h-10 w-full gap-1.5 rounded-full active:scale-[0.98]" onClick={() => navigate('/profile')}>
-                    <LogIn className="h-3.5 w-3.5" /> Sign in / Create account
+                    <LogIn className="h-3.5 w-3.5" /> {t('common.signInCreate')}
                   </Button>
                 </motion.div>
                 <p className="mt-3 px-1 text-[11px] leading-relaxed text-muted-foreground">
-                  Guest posting is rate-limited to a few messages a minute — keep it friendly.
+                  {t('comm.guestRateLimit')}
                 </p>
               </div>
             )}
@@ -2084,9 +2083,9 @@ export function CommunityView({
                 <MessageSquare className="h-9 w-9 text-primary" />
               </div>
               <div>
-                <p className="text-lg font-semibold">Your conversations</p>
+                <p className="text-lg font-semibold">{t('comm.yourConversations')}</p>
                 <p className="mx-auto mt-1 max-w-xs text-sm text-muted-foreground">
-                  Pick a chat on the left, or start a new one — discuss doubts, share strategies, build a group.
+                  {t('comm.pickChatSub')}
                 </p>
               </div>
             </div>
@@ -2098,7 +2097,7 @@ export function CommunityView({
                   type="button"
                   onClick={() => setActiveId(null)}
                   className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-foreground transition-colors hover:bg-muted active:bg-muted md:hidden"
-                  aria-label="Back to conversations"
+                  aria-label={t('comm.backToConversations')}
                 >
                   <ArrowLeft className="h-5 w-5" />
                 </button>
@@ -2120,7 +2119,7 @@ export function CommunityView({
                   {isLobbyChat ? (
                     <span
                       className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full bg-emerald-500 ring-2 ring-card dark:bg-emerald-400"
-                      title="Live — open to everyone"
+                      title={t('comm.liveOpen')}
                     />
                   ) : (
                     meta?.type === 'dm' &&
@@ -2143,8 +2142,8 @@ export function CommunityView({
                   {typing.length > 0 ? (
                     <p className="mt-px flex items-center gap-1 truncate text-xs font-medium leading-tight text-primary">
                       {meta?.type === 'group'
-                        ? `${typing.map((t) => t.name.split(' ')[0]).slice(0, 2).join(', ')}${typing.length > 2 ? ` +${typing.length - 2}` : ''} typing`
-                        : 'typing'}
+                        ? t('comm.typingNames', { names: `${typing.map((u) => u.name.split(' ')[0]).slice(0, 2).join(', ')}${typing.length > 2 ? ` +${typing.length - 2}` : ''}` })
+                        : t('comm.typing')}
                       <span className="inline-flex items-end gap-[2px] pb-[3px]" aria-hidden>
                         {[0, 1, 2].map((i) => (
                           <span
@@ -2158,14 +2157,14 @@ export function CommunityView({
                   ) : (
                     <p className="mt-px truncate text-xs leading-tight text-muted-foreground">
                       {isLobbyChat
-                        ? `${LOBBY_TAGLINE}${loggedIn && meta ? ` · ${meta.memberCount ?? meta.members.length} member${(meta.memberCount ?? meta.members.length) === 1 ? '' : 's'}` : ''}`
+                        ? `${t('comm.lobbyTagline')}${loggedIn && meta ? ` · ${(meta.memberCount ?? meta.members.length) === 1 ? t('comm.memberCountOne', { n: meta.memberCount ?? meta.members.length }) : t('comm.memberCount', { n: meta.memberCount ?? meta.members.length })}` : ''}`
                         : meta?.type === 'group'
                           ? meta.description ||
-                            `${meta.memberCount ?? meta.members.length} member${(meta.memberCount ?? meta.members.length) === 1 ? '' : 's'} · ${meta.members.slice(0, 3).map((m) => m.name.split(' ')[0]).join(', ')}${(meta.memberCount ?? meta.members.length) > 3 ? ` +${(meta.memberCount ?? meta.members.length) - 3}` : ''}`
+                            `${(meta.memberCount ?? meta.members.length) === 1 ? t('comm.memberCountOne', { n: meta.memberCount ?? meta.members.length }) : t('comm.memberCount', { n: meta.memberCount ?? meta.members.length })} · ${meta.members.slice(0, 3).map((m) => m.name.split(' ')[0]).join(', ')}${(meta.memberCount ?? meta.members.length) > 3 ? ` +${(meta.memberCount ?? meta.members.length) - 3}` : ''}`
                           : meta
                             ? (() => {
                                 const other = meta.members.find((m) => m.id !== meId)
-                                return isOnline(other?.lastSeenAt) ? 'online' : lastSeenLabel(other?.lastSeenAt)
+                                return isOnline(other?.lastSeenAt) ? t('comm.online') : lastSeenLabel(other?.lastSeenAt, t)
                               })()
                             : ''}
                     </p>
@@ -2173,7 +2172,7 @@ export function CommunityView({
                 </div>
                 {meta?.type === 'group' && (
                   <Button variant="ghost" size="sm" onClick={() => setAddMembersOpen(true)} className="h-10 gap-1.5 rounded-full px-2.5 text-muted-foreground hover:text-foreground sm:px-3">
-                    <UserPlus className="h-4 w-4" /> <span className="hidden sm:inline">Add</span>
+                    <UserPlus className="h-4 w-4" /> <span className="hidden sm:inline">{t('comm.add')}</span>
                   </Button>
                 )}
                 {meta?.type === 'group' && (
@@ -2227,7 +2226,7 @@ export function CommunityView({
                 {meta && meta.type !== 'lobby' && (
                   <Button variant="ghost" size="sm" onClick={() => setConfirmLeave(true)} className="h-10 rounded-full px-2.5 text-muted-foreground hover:text-destructive sm:px-3">
                     {meta?.type === 'dm' ? <X className="h-4 w-4" /> : <ArrowLeft className="h-4 w-4" />}
-                    <span className="hidden sm:inline">{meta?.type === 'dm' ? 'Delete' : 'Leave'}</span>
+                    <span className="hidden sm:inline">{meta?.type === 'dm' ? t('comm.delete') : t('comm.leave')}</span>
                   </Button>
                 )}
               </header>
@@ -2275,7 +2274,7 @@ export function CommunityView({
                       <div className="mb-3 flex justify-center">
                         <Button variant="outline" size="sm" onClick={() => void loadEarlier()} disabled={loadingEarlier} className="h-9 gap-1.5 rounded-full bg-card px-4 text-xs shadow-sm">
                           {loadingEarlier ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <ArrowDownToLine className="h-3.5 w-3.5 rotate-180" />}
-                          Load earlier messages
+                          {t('comm.loadEarlier')}
                         </Button>
                       </div>
                     )}
@@ -2284,8 +2283,8 @@ export function CommunityView({
                         <div className="flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-primary/20 to-primary/5 ring-1 ring-inset ring-primary/15">
                           <MessageSquare className="h-7 w-7 text-primary" />
                         </div>
-                        <p className="text-[15px] font-semibold">No messages yet</p>
-                        <p className="text-[13px] text-muted-foreground">Be the first to say hello 👋</p>
+                        <p className="text-[15px] font-semibold">{t('comm.noMessagesYet')}</p>
+                        <p className="text-[13px] text-muted-foreground">{t('comm.beFirstHello')}</p>
                       </div>
                     )}
                     {messages.map((m, i) => {
@@ -2321,7 +2320,7 @@ export function CommunityView({
                           {newDay && (
                             <div className="mb-3 mt-4 flex justify-center first:mt-1">
                               <span className="rounded-full border border-border/60 bg-card px-3 py-1 text-[11px] font-semibold text-muted-foreground shadow-sm">
-                                {dayLabel(m.createdAt)}
+                                {dayLabel(m.createdAt, t)}
                               </span>
                             </div>
                           )}
@@ -2360,7 +2359,7 @@ export function CommunityView({
                                   )}
                                   <span className="flex items-center gap-1.5">
                                     <Ban className="h-3.5 w-3.5 shrink-0" />
-                                    This message was deleted
+                                    {t('comm.messageDeletedThis')}
                                   </span>
                                 </div>
                               ) : (
@@ -2381,9 +2380,9 @@ export function CommunityView({
                                       {m.isGuest && (
                                         <span
                                           className="shrink-0 rounded-full bg-muted-foreground/15 px-1.5 py-px text-[9px] font-bold uppercase tracking-wider text-muted-foreground"
-                                          title="Posted without an account"
+                                          title={t('comm.guestBadgeTitle')}
                                         >
-                                          Guest
+                                          {t('comm.guestBadge')}
                                         </span>
                                       )}
                                     </p>
@@ -2396,7 +2395,7 @@ export function CommunityView({
                                         'mb-1.5 flex w-full items-stretch gap-2 overflow-hidden rounded-[10px] text-left transition-opacity hover:opacity-90',
                                         own ? 'bg-primary-foreground/15' : 'bg-background/70'
                                       )}
-                                      aria-label={`Jump to the message from ${m.replyTo.senderName}`}
+                                      aria-label={t('comm.jumpToMessageFrom', { name: m.replyTo.senderName })}
                                     >
                                       <span className={cn('w-[3px] shrink-0 rounded-full', own ? 'bg-primary-foreground/70' : 'bg-primary')} />
                                       <span className="min-w-0 py-1.5 pr-2.5">
@@ -2405,9 +2404,9 @@ export function CommunityView({
                                         </span>
                                         <span className={cn('block truncate text-xs', own ? 'text-primary-foreground/70' : 'text-muted-foreground')}>
                                           {m.replyTo.deleted ? (
-                                            'Message deleted'
+                                            t('comm.messageDeletedPreview')
                                           ) : (
-                                            renderMentionText(m.replyTo.body || '(no text)', own, true)
+                                            renderMentionText(m.replyTo.body || t('comm.noText'), own, true)
                                           )}
                                         </span>
                                       </span>
@@ -2437,7 +2436,7 @@ export function CommunityView({
                                       (seen ? (
                                         <>
                                           <CheckCheck className="h-4 w-4 text-sky-300" aria-hidden />
-                                          <span className="sr-only">Seen</span>
+                                          <span className="sr-only">{t('comm.seen')}</span>
                                         </>
                                       ) : meta?.type === 'dm' ? (
                                         <CheckCheck className="h-4 w-4 opacity-70" aria-hidden />
@@ -2455,7 +2454,7 @@ export function CommunityView({
                                   )}
                                   style={{ top: '-0.4rem' }}
                                   role="menu"
-                                  aria-label="Pick a reaction"
+                                  aria-label={t('comm.pickReaction')}
                                 >
                                   {REACTION_EMOJIS.map((e) => (
                                     <button
@@ -2463,7 +2462,7 @@ export function CommunityView({
                                       type="button"
                                       onClick={() => void toggleReaction(m.id, e)}
                                       className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-xl leading-none transition-transform hover:scale-125 hover:bg-muted active:scale-110"
-                                      aria-label={`React ${e}`}
+                                      aria-label={t('comm.reactEmoji', { emoji: e })}
                                     >
                                       {e}
                                     </button>
@@ -2478,8 +2477,8 @@ export function CommunityView({
                                       <span
                                         key={chip.emoji}
                                         className="flex items-center gap-1 rounded-full border border-border/70 bg-card px-2 py-[3px] text-[11px] leading-none text-muted-foreground shadow-sm"
-                                        aria-label={`${chip.emoji} ${chip.count} reactions`}
-                                        title="Sign in to react"
+                                        aria-label={t('comm.reactionsCount', { emoji: chip.emoji, count: chip.count })}
+                                        title={t('comm.signInToReact')}
                                       >
                                         <span className="text-xs leading-none">{chip.emoji}</span>
                                         <span className="font-medium">{chip.count}</span>
@@ -2495,7 +2494,7 @@ export function CommunityView({
                                             ? 'border-primary/60 bg-primary/10 text-foreground'
                                             : 'border-border/70 bg-card text-muted-foreground hover:border-primary/40'
                                         )}
-                                        aria-label={`${chip.emoji} ${chip.count} — ${chip.mine ? 'remove your reaction' : 'react too'}`}
+                                        aria-label={chip.mine ? t('comm.removeReactionAria', { emoji: chip.emoji, count: chip.count }) : t('comm.reactTooAria', { emoji: chip.emoji, count: chip.count })}
                                       >
                                         <span className="text-xs leading-none">{chip.emoji}</span>
                                         <span className={cn('font-medium', chip.mine && 'text-primary')}>{chip.count}</span>
@@ -2515,7 +2514,7 @@ export function CommunityView({
                                         composerRef.current?.focus()
                                       }}
                                       className="rounded-full p-[3px] text-muted-foreground opacity-60 transition hover:bg-card hover:text-foreground focus-visible:opacity-100 md:opacity-0 md:group-hover/msg:opacity-100"
-                                      aria-label={`Reply to ${m.senderName}`}
+                                      aria-label={t('comm.replyTo', { name: m.senderName })}
                                     >
                                       <CornerUpLeft className="h-3 w-3" />
                                     </button>
@@ -2525,7 +2524,7 @@ export function CommunityView({
                                       type="button"
                                       onClick={() => setPickerFor((p) => (p === m.id ? null : m.id))}
                                       className="rounded-full p-[3px] text-muted-foreground opacity-60 transition hover:bg-card hover:text-foreground focus-visible:opacity-100 md:opacity-0 md:group-hover/msg:opacity-100"
-                                      aria-label="Add reaction"
+                                      aria-label={t('comm.addReaction')}
                                     >
                                       <Smile className="h-3 w-3" />
                                     </button>
@@ -2534,10 +2533,10 @@ export function CommunityView({
                                     type="button"
                                     onClick={() => {
                                       void navigator.clipboard.writeText(m.body)
-                                      toast({ title: 'Message copied' })
+                                      toast({ title: t('comm.messageCopied') })
                                     }}
                                     className="rounded-full p-[3px] text-muted-foreground opacity-60 transition hover:bg-card hover:text-foreground focus-visible:opacity-100 md:opacity-0 md:group-hover/msg:opacity-100"
-                                    aria-label="Copy message"
+                                    aria-label={t('comm.copyMessage')}
                                   >
                                     <Copy className="h-3 w-3" />
                                   </button>
@@ -2605,7 +2604,7 @@ export function CommunityView({
                                       type="button"
                                       onClick={() => setConfirmDelete(m.id)}
                                       className="rounded-full p-[3px] text-muted-foreground opacity-60 transition hover:bg-card hover:text-destructive focus-visible:opacity-100 md:opacity-0 md:group-hover/msg:opacity-100"
-                                      aria-label="Delete message"
+                                      aria-label={t('comm.deleteMessage')}
                                     >
                                       <Trash2 className="h-3 w-3" />
                                     </button>
@@ -2636,7 +2635,7 @@ export function CommunityView({
                         >
                           {initialsOf(typing[0].name)}
                         </span>
-                        <div className="flex items-center gap-1 rounded-[18px] rounded-bl-[6px] border border-border/50 bg-card px-4 py-3.5 shadow-[0_1px_2px_rgb(0_0_0/0.10)]" aria-label={`${typing[0].name} is typing`}>
+                        <div className="flex items-center gap-1 rounded-[18px] rounded-bl-[6px] border border-border/50 bg-card px-4 py-3.5 shadow-[0_1px_2px_rgb(0_0_0/0.10)]" aria-label={t('comm.isTyping', { name: typing[0].name })}>
                           {[0, 1, 2].map((i) => (
                             <span
                               key={i}
@@ -2662,7 +2661,7 @@ export function CommunityView({
                     if (el) el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' })
                   }}
                   className="absolute bottom-28 right-4 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-border/60 bg-card text-foreground shadow-xl transition-transform hover:scale-105 active:scale-95 sm:right-6"
-                  aria-label="Jump to latest messages"
+                  aria-label={t('comm.jumpLatest')}
                 >
                   <ArrowDown className="h-4 w-4" />
                 </button>
@@ -2677,8 +2676,8 @@ export function CommunityView({
                       value={guestDraft}
                       onChange={(e) => setGuestDraft(e.target.value)}
                       maxLength={24}
-                      placeholder="Your display name (2-24 characters)"
-                      aria-label="Your guest display name"
+                      placeholder={t('comm.guestNamePh')}
+                      aria-label={t('comm.guestNameAria')}
                       autoFocus
                       onKeyDown={(e) => {
                         if (e.key === 'Enter') {
@@ -2690,7 +2689,7 @@ export function CommunityView({
                       className="h-11 min-h-[44px] flex-1 rounded-full bg-card px-4 shadow-sm"
                     />
                     <span className="shrink-0 text-[10px] text-muted-foreground">{guestDraft.trim().length}/24</span>
-                    <Button type="button" variant="outline" size="icon" onClick={() => setGuestEditing(false)} aria-label="Cancel name edit" className="h-11 w-11 shrink-0 rounded-full shadow-sm">
+                    <Button type="button" variant="outline" size="icon" onClick={() => setGuestEditing(false)} aria-label={t('comm.cancelNameEdit')} className="h-11 w-11 shrink-0 rounded-full shadow-sm">
                       <X className="h-4 w-4" />
                     </Button>
                     <Button
@@ -2698,7 +2697,7 @@ export function CommunityView({
                       size="icon"
                       onClick={saveGuestName}
                       disabled={guestDraft.trim().length < 2}
-                      aria-label="Save guest name"
+                      aria-label={t('comm.saveGuestName')}
                       className="h-11 w-11 shrink-0 rounded-full shadow-sm"
                     >
                       <Check className="h-4 w-4" />
@@ -2713,20 +2712,20 @@ export function CommunityView({
                       type="button"
                       onClick={() => scrollToMessage(replyTo.id)}
                       className="min-w-0 flex-1 text-left"
-                      aria-label="Jump to the message you are replying to"
+                      aria-label={t('comm.jumpReplying')}
                     >
                       <span className="block text-[11px] font-semibold text-primary">
-                        Replying to {replyTo.senderId === meId ? 'yourself' : replyTo.senderName}
+                        {t('comm.replyingTo', { name: replyTo.senderId === meId ? t('comm.yourself') : replyTo.senderName })}
                       </span>
                       <span className="block truncate text-xs text-muted-foreground">
-                        {replyTo.deleted ? 'Message deleted' : replyTo.body}
+                        {replyTo.deleted ? t('comm.messageDeletedPreview') : replyTo.body}
                       </span>
                     </button>
                     <button
                       type="button"
                       onClick={() => setReplyTo(null)}
                       className="flex h-7 w-7 shrink-0 items-center justify-center self-center rounded-full bg-muted text-muted-foreground transition-colors hover:text-foreground"
-                      aria-label="Cancel reply"
+                      aria-label={t('comm.cancelReply')}
                     >
                       <X className="h-3.5 w-3.5" />
                     </button>
@@ -2748,16 +2747,16 @@ export function CommunityView({
                         setGuestEditing(true)
                       }}
                       className="flex min-h-[48px] shrink-0 items-center gap-1.5 rounded-full border border-border/70 bg-card px-2.5 text-xs font-medium text-foreground shadow-sm transition-colors hover:border-primary/50"
-                      title="Edit your guest name"
-                      aria-label="Edit your guest name"
+                      title={t('comm.editGuestName')}
+                      aria-label={t('comm.editGuestName')}
                     >
                       <span
                         className={cn(
                           'flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gradient-to-br text-[9px] font-bold text-foreground',
-                          gradientFor(guestName || 'Guest')
+                          gradientFor(guestName || t('comm.guestFallback'))
                         )}
                       >
-                        {initialsOf(guestName || 'Guest')}
+                        {initialsOf(guestName || t('comm.guestFallback'))}
                       </span>
                       <span className="max-w-[88px] truncate sm:max-w-[140px]">{guestName || 'Guest'}</span>
                       <Pencil className="h-3 w-3 shrink-0 text-muted-foreground" />
@@ -2779,8 +2778,8 @@ export function CommunityView({
                       }}
                       rows={1}
                       maxLength={2000}
-                      placeholder={`Say hi as ${guestName || 'Guest'}…`}
-                      aria-label="Message the lobby as a guest"
+                      placeholder={t('comm.sayHiAs', { name: guestName || t('comm.guestFallback') })}
+                      aria-label={t('comm.messageLobbyGuest')}
                       className="max-h-[132px] min-h-[48px] w-full resize-none rounded-[26px] border border-border/70 bg-card px-4 py-[13px] text-[15px] leading-snug shadow-[0_2px_10px_rgb(0_0_0/0.06)] outline-none transition-colors placeholder:text-muted-foreground/80 focus:border-primary/40 disabled:opacity-50"
                     />
                     <Button
@@ -2790,7 +2789,7 @@ export function CommunityView({
                         'h-12 min-h-[48px] w-12 shrink-0 rounded-full transition-all',
                         !draft.trim() || sending ? 'scale-95 bg-muted text-muted-foreground shadow-none' : 'glow-primary hover:scale-105 active:scale-95'
                       )}
-                      aria-label="Send message"
+                      aria-label={t('comm.sendMessage')}
                     >
                       {sending ? <Loader2 className="h-5 w-5 animate-spin" /> : <Send className="h-5 w-5 translate-x-px" />}
                     </Button>
@@ -2840,7 +2839,7 @@ export function CommunityView({
                         setEmojiOpen((v) => !v)
                         setAttachOpen(false)
                       }}
-                      aria-label="Insert emoji"
+                      aria-label={t('comm.insertEmoji')}
                       aria-expanded={emojiOpen}
                       className="h-11 w-10 shrink-0 rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
                     >
@@ -2850,7 +2849,7 @@ export function CommunityView({
                       <div
                         className="absolute bottom-14 left-0 z-30 w-[19rem] max-w-[calc(100vw-2rem)] rounded-3xl border border-border/60 bg-popover p-2.5 shadow-xl"
                         role="menu"
-                        aria-label="Pick an emoji"
+                        aria-label={t('comm.pickEmoji')}
                       >
                         <div className="grid grid-cols-8 gap-0.5">
                           {COMPOSER_EMOJIS.map((e) => (
@@ -2862,7 +2861,7 @@ export function CommunityView({
                                 composerRef.current?.focus()
                               }}
                               className="flex h-9 items-center justify-center rounded-full text-xl leading-none transition-transform hover:scale-125 hover:bg-muted active:scale-110"
-                              aria-label={`Insert ${e}`}
+                              aria-label={t('comm.insertEmojiAria', { emoji: e })}
                             >
                               {e}
                             </button>
@@ -2873,7 +2872,7 @@ export function CommunityView({
                           onClick={() => setEmojiOpen(false)}
                           className="mt-1.5 w-full rounded-full py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
                         >
-                          Close
+                          {t('comm.close')}
                         </button>
                       </div>
                     )}
@@ -2933,7 +2932,7 @@ export function CommunityView({
                       <div
                         className="absolute bottom-full left-0 z-30 mb-2 w-64 max-w-[calc(100vw-2rem)] overflow-hidden rounded-2xl border border-border/60 bg-popover p-1 shadow-xl"
                         role="listbox"
-                        aria-label="Mention a member"
+                        aria-label={t('comm.mentionMember')}
                       >
                         {mentionCandidates.map((m, i) => (
                           <button
@@ -2998,7 +2997,7 @@ export function CommunityView({
                       }}
                       rows={1}
                       maxLength={2000}
-                      placeholder={canMention ? `Message ${activeTitle}… (@ to mention)` : 'Type a message…'}
+                      placeholder={canMention ? t('comm.messageTitlePh', { title: activeTitle }) : t('comm.typeMessagePh')}
                       className="max-h-[132px] min-h-[44px] w-full resize-none bg-transparent px-1.5 py-[11px] text-[15px] leading-snug outline-none placeholder:text-muted-foreground/80 disabled:opacity-50"
                     />
                   </div>
@@ -3013,7 +3012,7 @@ export function CommunityView({
                         ? 'scale-95 bg-muted text-muted-foreground shadow-none'
                         : 'glow-primary hover:scale-105 active:scale-95'
                     )}
-                    aria-label="Send message"
+                    aria-label={t('comm.sendMessage')}
                   >
                     {sending ? <Loader2 className="h-5 w-5 animate-spin" /> : <Send className="h-5 w-5 translate-x-px" />}
                   </Button>
@@ -3047,7 +3046,7 @@ export function CommunityView({
           conversation={meta}
           onAdded={(n) => {
             setAddMembersOpen(false)
-            toast({ title: `${n} member${n === 1 ? '' : 's'} added` })
+            toast({ title: n === 1 ? t('comm.membersAddedOne', { n }) : t('comm.membersAdded', { n }) })
             void refreshConversations()
             void openConversation(meta.id)
           }}
@@ -3057,18 +3056,16 @@ export function CommunityView({
       <Dialog open={confirmLeave} onOpenChange={setConfirmLeave}>
         <DialogContent className="max-w-sm">
           <DialogHeader>
-            <DialogTitle>{meta?.type === 'dm' ? 'Delete this chat?' : 'Leave this group?'}</DialogTitle>
+            <DialogTitle>{meta?.type === 'dm' ? t('comm.deleteChatQ') : t('comm.leaveGroupQ')}</DialogTitle>
           </DialogHeader>
           <p className="text-sm text-muted-foreground">
-            {meta?.type === 'dm'
-              ? 'The conversation and its messages will be removed for both members. This cannot be undone.'
-              : 'You will stop receiving messages from this group. Other members keep the chat.'}
+            {meta?.type === 'dm' ? t('comm.deleteChatSub') : t('comm.leaveGroupSub')}
           </p>
           <div className="mt-4 flex justify-end gap-2">
-            <Button variant="outline" size="sm" onClick={() => setConfirmLeave(false)}>Cancel</Button>
+            <Button variant="outline" size="sm" onClick={() => setConfirmLeave(false)}>{t('comm.cancel')}</Button>
             <Button variant="destructive" size="sm" onClick={() => void leaveConversation()} disabled={leaving}>
               {leaving && <Loader2 className="mr-2 h-3.5 w-3.5 animate-spin" />}
-              {meta?.type === 'dm' ? 'Delete chat' : 'Leave group'}
+              {meta?.type === 'dm' ? t('comm.deleteChat') : t('comm.leaveGroup')}
             </Button>
           </div>
         </DialogContent>
@@ -3077,16 +3074,16 @@ export function CommunityView({
       <Dialog open={confirmDelete !== null} onOpenChange={(v) => !v && setConfirmDelete(null)}>
         <DialogContent className="max-w-sm">
           <DialogHeader>
-            <DialogTitle>Delete this message?</DialogTitle>
+            <DialogTitle>{t('comm.deleteMessageQ')}</DialogTitle>
           </DialogHeader>
           <p className="text-sm text-muted-foreground">
-            It will be removed for everyone in this chat. Others will see “This message was deleted”.
+            {t('comm.deleteMessageSub')}
           </p>
           <div className="mt-4 flex justify-end gap-2">
-            <Button variant="outline" size="sm" onClick={() => setConfirmDelete(null)}>Cancel</Button>
+            <Button variant="outline" size="sm" onClick={() => setConfirmDelete(null)}>{t('comm.cancel')}</Button>
             <Button variant="destructive" size="sm" onClick={() => void deleteMessage()} disabled={deleting}>
               {deleting && <Loader2 className="mr-2 h-3.5 w-3.5 animate-spin" />}
-              Delete for everyone
+              {t('comm.deleteForEveryone')}
             </Button>
           </div>
         </DialogContent>
@@ -3255,7 +3252,7 @@ export function CommunityView({
         onOpenChange={setInviteOpen}
         busy={sending}
         onCreate={async (title, roomCode) => {
-          const ok = await shareMessage(`⚔️ ${title} — join my mock room ${roomCode}`, {
+          const ok = await shareMessage(t('comm.shareInviteBody', { title, code: roomCode }), {
             type: 'mock_invite',
             roomCode,
             title,
@@ -3380,7 +3377,7 @@ function NewChatDialog({
       const r = await api<{ conversationId: string }>('/api/chat/conversations', { type: 'dm', userId })
       onOpened(r.conversationId)
     } catch (e) {
-      toast({ title: 'Could not start chat', description: (e as Error).message })
+      toast({ title: t('comm.couldNotStartChat'), description: (e as Error).message })
     } finally {
       setBusy(false)
     }
@@ -3398,7 +3395,7 @@ function NewChatDialog({
       })
       onOpened(r.conversationId)
     } catch (e) {
-      toast({ title: 'Could not create group', description: (e as Error).message })
+      toast({ title: t('comm.couldNotCreateGroup'), description: (e as Error).message })
     } finally {
       setBusy(false)
     }
@@ -3408,7 +3405,7 @@ function NewChatDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-md">
         <DialogHeader>
-          <DialogTitle>New chat</DialogTitle>
+          <DialogTitle>{t('comm.newChat')}</DialogTitle>
         </DialogHeader>
 
         <div className="flex gap-1 rounded-full bg-muted p-1">
@@ -3422,7 +3419,7 @@ function NewChatDialog({
                 mode === m ? 'bg-background text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'
               )}
             >
-              {m === 'dm' ? 'Direct message' : 'Study group'}
+              {m === 'dm' ? t('comm.directMessage') : t('comm.studyGroup')}
             </button>
           ))}
         </div>
@@ -3433,7 +3430,7 @@ function NewChatDialog({
               value={groupName}
               onChange={(e) => setGroupName(e.target.value)}
               maxLength={60}
-              placeholder="Group name (e.g. Mechanics Doubt Squad)"
+              placeholder={t('comm.groupNamePh')}
             />
             <Input
               value={groupDesc}
@@ -3470,7 +3467,7 @@ function NewChatDialog({
           <Input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search students by name or email…"
+            placeholder={t('comm.searchStudentsEmailPh')}
             className="pl-9"
             autoFocus
           />
@@ -3484,7 +3481,7 @@ function NewChatDialog({
                   {initialsOf(u.name)}
                 </span>
                 {u.name.split(' ')[0]}
-                <button type="button" onClick={() => setSelected((s) => s.filter((x) => x.id !== u.id))} aria-label={`Remove ${u.name}`}>
+                <button type="button" onClick={() => setSelected((s) => s.filter((x) => x.id !== u.id))} aria-label={t('comm.removeUser', { name: u.name })}>
                   <X className="h-3 w-3" />
                 </button>
               </span>
@@ -3494,11 +3491,11 @@ function NewChatDialog({
 
         <div className="max-h-64 space-y-0.5 overflow-y-auto">
           {query.trim().length < 2 ? (
-            <p className="py-6 text-center text-sm text-muted-foreground">Type at least 2 characters to search.</p>
+            <p className="py-6 text-center text-sm text-muted-foreground">{t('comm.type2Chars')}</p>
           ) : searching ? (
             <div className="flex justify-center py-6"><Loader2 className="h-5 w-5 animate-spin text-muted-foreground" /></div>
           ) : results.length === 0 ? (
-            <p className="py-6 text-center text-sm text-muted-foreground">No students found.</p>
+            <p className="py-6 text-center text-sm text-muted-foreground">{t('comm.noStudentsFound')}</p>
           ) : (
             results.map((u) => (
               <UserResultRow
@@ -3520,7 +3517,7 @@ function NewChatDialog({
         {mode === 'group' && (
           <Button onClick={() => void createGroup()} disabled={busy || !groupName.trim() || selected.length === 0} className="gap-1.5">
             {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Users className="h-4 w-4" />}
-            Create group {selected.length > 0 && `(${selected.length + 1})`}
+            {selected.length > 0 ? t('comm.createGroupCount', { n: selected.length + 1 }) : t('comm.createGroup')}
           </Button>
         )}
       </DialogContent>
@@ -3542,6 +3539,7 @@ function AddMembersDialog({
   onAdded: (count: number) => void
 }) {
   const { toast } = useToast()
+  const { t } = useLanguage()
   const [query, setQuery] = useState('')
   const [selected, setSelected] = useState<{ id: string; name: string; email: string }[]>([])
   const [busy, setBusy] = useState(false)
@@ -3566,7 +3564,7 @@ function AddMembersDialog({
       })
       onAdded(r.added)
     } catch (e) {
-      toast({ title: 'Could not add members', description: (e as Error).message })
+      toast({ title: t('comm.couldNotAddMembers'), description: (e as Error).message })
     } finally {
       setBusy(false)
     }
@@ -3576,18 +3574,18 @@ function AddMembersDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-md">
         <DialogHeader>
-          <DialogTitle>Add members</DialogTitle>
+          <DialogTitle>{t('comm.addMembers')}</DialogTitle>
         </DialogHeader>
         <div className="relative">
           <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-          <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search students…" className="pl-9" autoFocus />
+          <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t('comm.searchStudentsPh')} className="pl-9" autoFocus />
         </div>
         {selected.length > 0 && (
           <div className="flex flex-wrap gap-1.5">
             {selected.map((u) => (
               <span key={u.id} className="flex items-center gap-1.5 rounded-full bg-primary/12 py-1 pl-1.5 pr-2.5 text-xs font-medium text-primary">
                 {u.name.split(' ')[0]}
-                <button type="button" onClick={() => setSelected((s) => s.filter((x) => x.id !== u.id))} aria-label={`Remove ${u.name}`}>
+                <button type="button" onClick={() => setSelected((s) => s.filter((x) => x.id !== u.id))} aria-label={t('comm.removeUser', { name: u.name })}>
                   <X className="h-3 w-3" />
                 </button>
               </span>
@@ -3596,12 +3594,12 @@ function AddMembersDialog({
         )}
         <div className="max-h-64 space-y-0.5 overflow-y-auto">
           {query.trim().length < 2 ? (
-            <p className="py-6 text-center text-sm text-muted-foreground">Type at least 2 characters to search.</p>
+            <p className="py-6 text-center text-sm text-muted-foreground">{t('comm.type2Chars')}</p>
           ) : searching ? (
             <div className="flex justify-center py-6"><Loader2 className="h-5 w-5 animate-spin text-muted-foreground" /></div>
           ) : candidates.length === 0 ? (
             <p className="py-6 text-center text-sm text-muted-foreground">
-              {results.length === 0 ? 'No students found.' : 'Everyone found is already in this group.'}
+              {results.length === 0 ? t('comm.noStudentsFound') : t('comm.everyoneInGroup')}
             </p>
           ) : (
             candidates.map((u) => (
@@ -3616,8 +3614,7 @@ function AddMembersDialog({
         </div>
         <Button onClick={() => void add()} disabled={busy || selected.length === 0} className="gap-1.5">
           {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <UserPlus className="h-4 w-4" />}
-          Add {selected.length > 0 && `${selected.length} `}
-          {selected.length === 1 ? 'member' : 'members'}
+          {selected.length === 1 ? t('comm.addMemberBtn') : selected.length > 1 ? t('comm.addMembersBtn', { n: selected.length }) : t('comm.addMembersBtnEmpty')}
         </Button>
       </DialogContent>
     </Dialog>
@@ -3691,18 +3688,20 @@ function ShareToChatDialog({
 
   const revisionDisabled = busy || revisionFailed || !revision || revision.scheduled === 0
   const revisionHint = revisionFailed
-    ? 'Could not load your revision queue — try again in a moment'
+    ? t('comm.revisionLoadFailed')
     : revision
       ? revision.scheduled > 0
-        ? `${revision.scheduled} question${revision.scheduled === 1 ? '' : 's'} scheduled · ${revision.due} due today`
-        : 'Nothing scheduled yet — add questions from practice or bookmarks'
+        ? revision.scheduled === 1
+          ? t('comm.revisionScheduledOne', { n: revision.scheduled, due: revision.due })
+          : t('comm.revisionScheduled', { n: revision.scheduled, due: revision.due })
+        : t('comm.revisionNothing')
       : t('revision.loading')
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-sm">
         <DialogHeader>
-          <DialogTitle>Share to chat</DialogTitle>
+          <DialogTitle>{t('comm.shareToChat')}</DialogTitle>
         </DialogHeader>
 
         {/* quick action: revision queue summary */}
@@ -3712,7 +3711,7 @@ function ShareToChatDialog({
           onClick={() => {
             if (!revision) return
             void onShare(
-              `My revision queue — ${revision.scheduled} questions scheduled, ${revision.due} due today`,
+              t('comm.shareRevisionBody', { n: revision.scheduled, due: revision.due }),
               { type: 'revision', count: revision.scheduled, due: revision.due }
             )
           }}
@@ -3727,14 +3726,14 @@ function ShareToChatDialog({
             <RefreshCw className="h-4 w-4" />
           </span>
           <span className="min-w-0 flex-1">
-            <span className="block text-sm font-medium">Share revision queue</span>
+            <span className="block text-sm font-medium">{t('comm.shareRevisionQueue')}</span>
             <span className="block text-xs text-muted-foreground">{revisionHint}</span>
           </span>
         </button>
 
         <div className="flex items-center gap-2.5" aria-hidden>
           <span className="h-px flex-1 bg-border" />
-          <span className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground">Mock results</span>
+          <span className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground">{t('comm.mockResults')}</span>
           <span className="h-px flex-1 bg-border" />
         </div>
 
@@ -3746,14 +3745,14 @@ function ShareToChatDialog({
               ))}
             </div>
           ) : attemptsFailed ? (
-            <p className="py-5 text-center text-xs text-muted-foreground">Could not load your mock attempts.</p>
+            <p className="py-5 text-center text-xs text-muted-foreground">{t('comm.couldNotLoadMocks')}</p>
           ) : (attempts?.length ?? 0) === 0 ? (
             <div className="flex flex-col items-center gap-1.5 py-5 text-center">
               <span className="flex h-9 w-9 items-center justify-center rounded-full bg-muted">
                 <Trophy className="h-4 w-4 text-muted-foreground" />
               </span>
-              <p className="text-sm font-medium">No finished attempts yet</p>
-              <p className="text-xs text-muted-foreground">Finish a mock test and share its result here.</p>
+              <p className="text-sm font-medium">{t('comm.noFinishedAttempts')}</p>
+              <p className="text-xs text-muted-foreground">{t('comm.finishMockShare')}</p>
             </div>
           ) : (
             (attempts ?? []).map((a) => (
@@ -3763,7 +3762,7 @@ function ShareToChatDialog({
                 disabled={busy}
                 onClick={() => {
                   void onShare(
-                    `Check out my mock result — ${a.examTitle} (${a.totalMarks ?? 0}/${a.maxMarks ?? 0})`,
+                    t('comm.shareMockBody', { title: a.examTitle, score: a.totalMarks ?? 0, max: a.maxMarks ?? 0 }),
                     { type: 'result', attemptId: a.id }
                   )
                 }}
@@ -3775,7 +3774,7 @@ function ShareToChatDialog({
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-sm font-medium">{a.examTitle}</span>
                   <span className="block truncate text-xs text-muted-foreground">
-                    {a.totalMarks ?? 0}/{a.maxMarks ?? 0} marks{a.submittedAt ? ` · ${timeLabel(a.submittedAt)}` : ''}
+                    {t('comm.marksLine', { score: a.totalMarks ?? 0, max: a.maxMarks ?? 0 })}{a.submittedAt ? ` · ${timeLabel(a.submittedAt, t)}` : ''}
                   </span>
                 </span>
                 <Send className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
@@ -3845,7 +3844,7 @@ function GroupInfoDialog({
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/12 text-lg leading-none">
               {meta.emoji || <Users className="h-4 w-4 text-primary" />}
             </span>
-            <span className="min-w-0 truncate">{meta.name ?? 'Study group'}</span>
+            <span className="min-w-0 truncate">{meta.name ?? t('comm.studyGroup')}</span>
           </DialogTitle>
         </DialogHeader>
 
@@ -4032,7 +4031,7 @@ function GroupInfoDialog({
             <span className="truncate">{meta.archived ? t('comm.unarchive') : t('comm.archive')}</span>
           </Button>
           <Button variant="outline" size="sm" onClick={onAddMembers} className="gap-1.5">
-            <UserPlus className="h-3.5 w-3.5" /> Add
+            <UserPlus className="h-3.5 w-3.5" /> {t('comm.add')}
           </Button>
           <Button variant="outline" size="sm" onClick={onLeave} className="gap-1.5 text-destructive hover:text-destructive">
             <ArrowLeft className="h-3.5 w-3.5" /> {t('comm.leaveGroup')}

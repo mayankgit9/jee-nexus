@@ -156,8 +156,16 @@ function BuilderChip({ active, muted=false, onClick, children }: { active: boole
       aria-pressed={active}
       onClick={onClick}
       className={cn(
-        'min-h-11 max-w-full whitespace-normal break-words rounded-full border px-4 py-2 text-sm font-medium transition-[color,background-color,border-color,box-shadow,transform] duration-200 motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/80 focus-visible:ring-offset-2 focus-visible:ring-offset-background',
-        muted ? 'border-border/70 bg-muted/50 font-semibold text-muted-foreground shadow-none hover:bg-muted/70' : active ? 'border-transparent bg-gradient-to-r from-indigo-700 to-cyan-700 font-semibold text-white shadow-md shadow-indigo-500/25' : 'border-border/80 bg-background/40 text-muted-foreground backdrop-blur hover:-translate-y-px hover:border-indigo-400/50 hover:text-foreground motion-reduce:hover:translate-y-0'
+        'min-h-11 max-w-full whitespace-normal break-words rounded-full border px-4 py-2 text-sm font-medium transition-[color,background-color,border-color,box-shadow,transform] duration-200 motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2 focus-visible:ring-offset-background dark:focus-visible:ring-cyan-300',
+        // Active wins over muted: a guest's selected preset subject must stay
+        // unmistakably selected. Inactive/muted chips use opaque surfaces and
+        // explicit foregrounds (translucent bg + muted text washed out to
+        // near-blank over the glass preset cards, especially for guests).
+        active
+          ? 'border-transparent bg-gradient-to-r from-indigo-700 to-cyan-700 font-semibold text-white shadow-md shadow-indigo-500/25'
+          : muted
+            ? 'border-slate-400 bg-slate-100 font-semibold text-slate-800 shadow-none hover:bg-slate-200 dark:border-slate-500 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700'
+            : 'border-slate-300 bg-white text-slate-800 hover:-translate-y-px hover:border-indigo-500 hover:text-slate-950 motion-reduce:hover:translate-y-0 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-cyan-400 dark:hover:text-white'
       )}
     >
       {children}
@@ -562,6 +570,59 @@ function downloadIcs(reminder: MockReminder) {
   URL.revokeObjectURL(url)
 }
 
+/**
+ * Custom DD/MM/YYYY + HH:MM (24-hour) entry helpers. The native date-time input
+ * renders mm/dd/yyyy in some locales despite lang="en-IN", so the schedule
+ * form uses plain text fields that always display day-first. The parsed
+ * Date is a local-time instant, exactly what the native input produced, so
+ * storage (ISO), notifications and .ics export are unchanged.
+ */
+function formatDateEntry(raw: string, prev: string): string {
+  const digits = raw.replace(/\D/g, '').slice(0, 8)
+  if (digits.length === 8) return `${digits.slice(0, 2)}/${digits.slice(2, 4)}/${digits.slice(4)}`
+  const cleaned = raw.replace(/[^\d/]/g, '').slice(0, 10)
+  // Auto-insert separators only while typing forward, so backspacing over
+  // a "/" or ":" deletes it instead of instantly re-adding it.
+  if (cleaned.length > prev.length && /^\d{2}$/.test(cleaned)) return `${cleaned}/`
+  if (cleaned.length > prev.length && /^\d{2}\/\d{2}$/.test(cleaned)) return `${cleaned}/`
+  return cleaned
+}
+
+function formatTimeEntry(raw: string, prev: string): string {
+  const digits = raw.replace(/\D/g, '').slice(0, 4)
+  if (digits.length === 4) return `${digits.slice(0, 2)}:${digits.slice(2)}`
+  const cleaned = raw.replace(/[^\d:]/g, '').slice(0, 5)
+  if (cleaned.length > prev.length && /^\d{2}$/.test(cleaned)) return `${cleaned}:`
+  return cleaned
+}
+
+/** Pad single-digit parts on blur: 5/1/2027 -> 05/01/2027, 9:5 -> 09:05. */
+function padDateEntry(value: string): string {
+  const m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(value.trim())
+  return m ? `${m[1].padStart(2, '0')}/${m[2].padStart(2, '0')}/${m[3]}` : value
+}
+function padTimeEntry(value: string): string {
+  const m = /^(\d{1,2}):(\d{1,2})$/.exec(value.trim())
+  return m ? `${m[1].padStart(2, '0')}:${m[2].padStart(2, '0')}` : value
+}
+
+/**
+ * Strictly parse DD/MM/YYYY + HH:MM as local time. Returns null for
+ * incomplete input, impossible calendar dates (31/02, 29/02 on non-leap
+ * years — caught by round-tripping the components) and bad times.
+ */
+function parseReminderDateTime(dateText: string, timeText: string): Date | null {
+  const d = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(dateText.trim())
+  const t = /^(\d{2}):(\d{2})$/.exec(timeText.trim())
+  if (!d || !t) return null
+  const day = Number(d[1]); const month = Number(d[2]); const year = Number(d[3])
+  const hour = Number(t[1]); const minute = Number(t[2])
+  if (month < 1 || month > 12 || day < 1 || day > 31 || hour > 23 || minute > 59) return null
+  const at = new Date(year, month - 1, day, hour, minute, 0, 0)
+  if (at.getFullYear() !== year || at.getMonth() !== month - 1 || at.getDate() !== day) return null
+  return at
+}
+
 function ReminderSection() {
   const { t } = useLanguage()
   // Lazy init from localStorage (client-only view; guarded for SSR).
@@ -569,7 +630,8 @@ function ReminderSection() {
     typeof window === 'undefined' ? [] : loadReminders()
   )
   const [title, setTitle] = useState(() => t('mock.scheduleDefaultTitle'))
-  const [when, setWhen] = useState('')
+  const [dateText, setDateText] = useState('')
+  const [timeText, setTimeText] = useState('')
 
   // Re-arm local notifications for stored reminders while the tab is open.
   useEffect(() => {
@@ -588,8 +650,8 @@ function ReminderSection() {
   }, [])
 
   const add = async () => {
-    const at = when ? new Date(when) : null
-    if (!at || isNaN(at.getTime()) || at.getTime() <= Date.now()) {
+    const at = parseReminderDateTime(padDateEntry(dateText), padTimeEntry(timeText))
+    if (!at || at.getTime() <= Date.now()) {
       toast({ title: t('mock.schedulePickFuture'), variant: 'destructive' })
       return
     }
@@ -626,46 +688,83 @@ function ReminderSection() {
     try { localStorage.setItem(REMINDER_KEY, JSON.stringify(next)) } catch { /* ignore */ }
   }
 
-  const whenDate = when ? new Date(when) : null
-  const whenValid = !!whenDate && !isNaN(whenDate.getTime()) && whenDate.getTime() > Date.now()
+  const whenDate = parseReminderDateTime(padDateEntry(dateText), padTimeEntry(timeText))
+  const whenValid = !!whenDate && whenDate.getTime() > Date.now()
+  // Only flag an error once both fields look complete, so typing the first
+  // digits doesn't flash a warning; the hint then reuses the existing
+  // "pick a future date & time" copy for impossible/past values.
+  const whenComplete = dateText.trim().length >= 8 && timeText.trim().length >= 4
+  const whenInvalid = whenComplete && !whenValid
   return (
-    <section aria-labelledby="reminder-title" className="rounded-[1.75rem] border border-border/70 bg-card/70 bg-gradient-to-br from-indigo-500/[0.07] via-transparent to-cyan-500/[0.05] shadow-[0_20px_55px_-28px_rgba(15,23,42,0.55)] backdrop-blur-xl p-5 sm:p-6">
+    <section aria-labelledby="reminder-title" className="rounded-[1.75rem] border border-border bg-card bg-gradient-to-br from-indigo-500/[0.07] via-transparent to-cyan-500/[0.05] text-card-foreground shadow-[0_20px_55px_-28px_rgba(15,23,42,0.55)] p-5 sm:p-6">
       <div className="mb-1 flex items-center gap-2">
-        <Bell className="h-9 w-9 shrink-0 rounded-2xl bg-gradient-to-br from-indigo-500/20 to-cyan-500/15 p-2 text-indigo-600 ring-1 ring-indigo-400/25 dark:text-cyan-300" />
-        <h2 id="reminder-title" className="font-display text-xl font-bold tracking-tight">{t('mock.scheduleMock')}</h2>
+        <Bell className="h-9 w-9 shrink-0 rounded-2xl bg-gradient-to-br from-indigo-500/20 to-cyan-500/15 p-2 text-indigo-700 ring-1 ring-indigo-400/40 dark:text-cyan-300" />
+        <h2 id="reminder-title" className="font-display text-xl font-bold tracking-tight text-slate-950 dark:text-slate-50">{t('mock.scheduleMock')}</h2>
       </div>
-      <p className="mb-4 text-sm text-muted-foreground">
+      <p className="mb-4 text-sm text-slate-700 dark:text-slate-300">
         {t('mock.scheduleDesc')}
       </p>
       <div className="flex flex-wrap items-end gap-2">
         <div className="space-y-1.5">
-          <Label htmlFor="reminder-name">{t('mock.scheduleTest')}</Label>
-          <Input id="reminder-name" value={title} onChange={(e) => setTitle(e.target.value)} className="h-11 w-full min-w-0 rounded-2xl border-border/80 bg-background/50 shadow-inner sm:w-52" />
+          <Label htmlFor="reminder-name" className="text-slate-900 dark:text-slate-100">{t('mock.scheduleTest')}</Label>
+          <Input id="reminder-name" value={title} onChange={(e) => setTitle(e.target.value)} className="h-11 w-full min-w-0 rounded-2xl border-slate-300 bg-white text-slate-950 shadow-inner placeholder:text-slate-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2 focus-visible:ring-offset-background dark:border-slate-600 dark:bg-slate-900 dark:text-slate-50 dark:placeholder:text-slate-400 dark:focus-visible:ring-cyan-300 sm:w-52" />
         </div>
         <div className="space-y-1.5">
-          <Label htmlFor="reminder-when">{t('mock.scheduleWhen')}</Label>
-          <Input id="reminder-when" type="datetime-local" lang="en-IN" value={when} onChange={(e) => setWhen(e.target.value)} aria-describedby="reminder-when-hint" className="h-11 w-full min-w-0 rounded-2xl border-border/80 bg-background/50 shadow-inner sm:w-auto" />
+          <Label htmlFor="reminder-date" className="text-slate-900 dark:text-slate-100">{t('mock.scheduleWhen')}</Label>
+          <Input
+            id="reminder-date"
+            type="text"
+            inputMode="numeric"
+            autoComplete="off"
+            placeholder="DD/MM/YYYY"
+            value={dateText}
+            onChange={(e) => setDateText((prev) => formatDateEntry(e.target.value, prev))}
+            onBlur={() => setDateText((prev) => padDateEntry(prev))}
+            aria-describedby="reminder-when-format reminder-when-hint"
+            aria-invalid={whenInvalid || undefined}
+            className="h-11 w-40 min-w-0 rounded-2xl border-slate-300 bg-white font-mono text-slate-950 shadow-inner placeholder:text-slate-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2 focus-visible:ring-offset-background dark:border-slate-600 dark:bg-slate-900 dark:text-slate-50 dark:placeholder:text-slate-400 dark:focus-visible:ring-cyan-300"
+          />
         </div>
-        <Button className="h-auto min-h-11 whitespace-normal rounded-full border-0 bg-gradient-to-r from-indigo-700 via-indigo-600 to-cyan-700 font-semibold text-white shadow-lg shadow-indigo-500/25 hover:from-indigo-600 hover:to-cyan-700 focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background" onClick={add} disabled={!whenValid} aria-describedby={!whenValid ? 'reminder-when-hint' : undefined}><Bell className="mr-2 h-4 w-4" /> {t('mock.scheduleRemind')}</Button>
+        <div className="space-y-1.5">
+          <Label htmlFor="reminder-time" className="text-slate-900 dark:text-slate-100">HH:MM</Label>
+          <Input
+            id="reminder-time"
+            type="text"
+            inputMode="numeric"
+            autoComplete="off"
+            placeholder="HH:MM"
+            value={timeText}
+            onChange={(e) => setTimeText((prev) => formatTimeEntry(e.target.value, prev))}
+            onBlur={() => setTimeText((prev) => padTimeEntry(prev))}
+            aria-label="Time (HH:MM, 24-hour)"
+            aria-describedby="reminder-when-format reminder-when-hint"
+            aria-invalid={whenInvalid || undefined}
+            className="h-11 w-28 min-w-0 rounded-2xl border-slate-300 bg-white font-mono text-slate-950 shadow-inner placeholder:text-slate-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2 focus-visible:ring-offset-background dark:border-slate-600 dark:bg-slate-900 dark:text-slate-50 dark:placeholder:text-slate-400 dark:focus-visible:ring-cyan-300"
+          />
+        </div>
+        <Button className="h-auto min-h-11 whitespace-normal rounded-full border-0 bg-gradient-to-r from-indigo-700 via-indigo-600 to-cyan-700 font-semibold text-white shadow-lg shadow-indigo-500/25 hover:from-indigo-600 hover:to-cyan-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2 focus-visible:ring-offset-background dark:focus-visible:ring-cyan-300 disabled:opacity-80 disabled:saturate-100" onClick={add} disabled={!whenValid} aria-describedby={!whenValid ? 'reminder-when-hint' : undefined}><Bell className="mr-2 h-4 w-4" /> {t('mock.scheduleRemind')}</Button>
       </div>
-      <p id="reminder-when-hint" className="mt-2 text-xs text-muted-foreground">
+      <p id="reminder-when-format" className="mt-2 font-mono text-xs font-semibold text-slate-700 dark:text-slate-300">DD/MM/YYYY · HH:MM (24-hour)</p>
+      <p id="reminder-when-hint" className={cn('mt-1 text-xs', whenInvalid ? 'font-semibold text-rose-700 dark:text-rose-300' : 'text-slate-700 dark:text-slate-300')}>
         {whenValid && whenDate
           ? whenDate.toLocaleString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' })
-          : t('mock.scheduleHint')}
+          : whenInvalid
+            ? t('mock.schedulePickFuture')
+            : t('mock.scheduleHint')}
       </p>
       {reminders.length > 0 && (
         <div className="mt-4 space-y-2">
           {reminders.map((r) => (
-            <div key={r.id} className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-border/70 bg-background/40 px-3.5 py-2.5 backdrop-blur text-sm">
+            <div key={r.id} className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-border bg-background px-3.5 py-2.5 text-sm text-foreground">
               <span>
                 <strong>{r.title}</strong>{' '}
-                <span className="text-muted-foreground">· {new Date(r.at).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })}</span>
+                <span className="text-slate-700 dark:text-slate-300">· {new Date(r.at).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })}</span>
               </span>
               <span className="flex gap-1.5">
-                <Button size="sm" variant="outline" className="min-h-10 rounded-full border-border/80 bg-background/40 backdrop-blur hover:border-indigo-400/50 hover:bg-indigo-500/[0.06] focus-visible:ring-2 focus-visible:ring-cyan-400/70" onClick={() => downloadIcs(r)}>
+                <Button size="sm" variant="outline" className="min-h-11 rounded-full border-slate-300 bg-white text-slate-900 hover:border-indigo-500 hover:bg-indigo-50 hover:text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2 focus-visible:ring-offset-background dark:border-slate-600 dark:bg-slate-900 dark:text-slate-50 dark:hover:border-cyan-400 dark:hover:bg-slate-800 dark:hover:text-white dark:focus-visible:ring-cyan-300" onClick={() => downloadIcs(r)}>
                   <CalendarPlus className="mr-1.5 h-3.5 w-3.5" /> .ics
                 </Button>
-                <Button size="sm" variant="ghost" onClick={() => remove(r.id)} aria-label={t('mock.scheduleRemove', { title: r.title })}>
+                <Button size="sm" variant="ghost" className="min-h-11 min-w-11 text-slate-800 hover:bg-slate-200 hover:text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2 focus-visible:ring-offset-background dark:text-slate-100 dark:hover:bg-slate-800 dark:hover:text-white dark:focus-visible:ring-cyan-300" onClick={() => remove(r.id)} aria-label={t('mock.scheduleRemove', { title: r.title })}>
                   <Trash2 className="h-3.5 w-3.5" />
                 </Button>
               </span>
@@ -687,7 +786,19 @@ function PresetSection({ loggedIn, authChecked=true, onStart, onRequireAuth, onG
 }) {
   const { t } = useLanguage()
   const locked = !authChecked || !loggedIn
-  const lockedCls = 'rounded-full border border-border/70 bg-muted/50 font-semibold text-muted-foreground shadow-none hover:bg-muted/70 focus-visible:ring-2 focus-visible:ring-cyan-400/70'
+  const isGuest = authChecked && !loggedIn
+  // Preset surfaces are opaque with explicit foregrounds in both themes.
+  // The old translucent bg-background/30 + bg-muted/50 + text-muted-foreground
+  // stack (plus Button's disabled:opacity-60/saturate-50 while taxonomy
+  // loaded) washed guest cards out to near-blank.
+  const focusCls = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2 focus-visible:ring-offset-background dark:focus-visible:ring-cyan-300'
+  const lockedCls = `rounded-full border border-amber-500 bg-amber-100 font-semibold text-amber-950 shadow-none hover:bg-amber-200 dark:border-amber-400 dark:bg-amber-950 dark:text-amber-50 dark:hover:bg-amber-900 disabled:opacity-100 disabled:saturate-100 ${focusCls}`
+  const outlineCls = `rounded-full border border-slate-300 bg-white font-semibold text-slate-900 hover:border-indigo-500 hover:bg-indigo-50 hover:text-slate-950 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-50 dark:hover:border-cyan-400 dark:hover:bg-slate-800 dark:hover:text-white disabled:opacity-80 disabled:saturate-100 ${focusCls}`
+  const primaryCls = `rounded-full border-0 bg-gradient-to-r from-indigo-700 via-indigo-600 to-cyan-700 font-semibold text-white shadow-lg shadow-indigo-500/25 hover:from-indigo-600 hover:to-cyan-700 disabled:opacity-80 disabled:saturate-100 ${focusCls}`
+  const presetCardCls = 'rounded-[1.25rem] border border-border bg-background p-3.5 text-foreground shadow-sm'
+  const presetTitleCls = 'font-display text-base font-bold tracking-tight text-slate-950 dark:text-slate-50'
+  const presetDescCls = 'mt-1 text-sm leading-relaxed text-slate-700 dark:text-slate-300'
+  const lockedNoteId = 'preset-sign-in-note'
   const taxonomyApi = useApi<{ subjects: TaxonomySubject[] }>('/api/taxonomy')
   const [dppSubject, setDppSubject] = useState<SubjectKey>('physics')
   const [dppChapter, setDppChapter] = useState('')
@@ -769,19 +880,25 @@ function PresetSection({ loggedIn, authChecked=true, onStart, onRequireAuth, onG
   }
 
   return (
-    <section aria-labelledby="presets-title" className="rounded-[1.75rem] border border-border/70 bg-card/70 bg-gradient-to-br from-indigo-500/[0.07] via-transparent to-cyan-500/[0.05] shadow-[0_20px_55px_-28px_rgba(15,23,42,0.55)] backdrop-blur-xl p-5 sm:p-6">
-      <div className="mb-1 flex items-center gap-2">
-        <Zap className="h-9 w-9 shrink-0 rounded-2xl bg-gradient-to-br from-indigo-500/20 to-cyan-500/15 p-2 text-indigo-600 ring-1 ring-indigo-400/25 dark:text-cyan-300" />
-        <h2 id="presets-title" className="font-display text-xl font-bold tracking-tight">{t('mock.presetTests')}</h2>
-        <Badge variant="secondary" className="ml-1 rounded-full bg-amber-400/15 font-semibold text-amber-700 ring-1 ring-amber-400/30 dark:text-amber-300">DPP · rank booster</Badge>
+    <section aria-labelledby="presets-title" className="rounded-[1.75rem] border border-border bg-card bg-gradient-to-br from-indigo-500/[0.07] via-transparent to-cyan-500/[0.05] text-card-foreground shadow-[0_20px_55px_-28px_rgba(15,23,42,0.55)] p-5 sm:p-6">
+      <div className="mb-1 flex flex-wrap items-center gap-2">
+        <Zap className="h-9 w-9 shrink-0 rounded-2xl bg-gradient-to-br from-indigo-500/20 to-cyan-500/15 p-2 text-indigo-700 ring-1 ring-indigo-400/40 dark:text-cyan-300" />
+        <h2 id="presets-title" className="font-display text-xl font-bold tracking-tight text-slate-950 dark:text-slate-50">{t('mock.presetTests')}</h2>
+        <Badge variant="secondary" className="ml-1 rounded-full border border-amber-500/60 bg-amber-100 font-semibold text-amber-900 dark:border-amber-400/50 dark:bg-amber-950 dark:text-amber-200">DPP · rank booster</Badge>
       </div>
-      <p className="mb-4 text-sm text-muted-foreground">
+      <p className="mb-4 text-sm text-slate-700 dark:text-slate-300">
         {t('mock.presetDesc')}
       </p>
+      {isGuest && (
+        <p id={lockedNoteId} role="note" className="mb-4 flex items-start gap-2 rounded-2xl border border-amber-500/70 bg-amber-50 px-3.5 py-2.5 text-sm font-medium text-amber-950 dark:border-amber-400/60 dark:bg-amber-950 dark:text-amber-50">
+          <span aria-hidden="true">🔒</span>
+          <span>{t('mock.presetSignIn')}</span>
+        </p>
+      )}
 
       <div className="grid gap-3 lg:grid-cols-2">
-        <div className="rounded-[1.25rem] border border-border/70 bg-background/30 p-3.5 backdrop-blur">
-          <h3 className="font-display text-base font-bold tracking-tight">{t('mock.dppTitle')}</h3>
+        <div className={presetCardCls}>
+          <h3 className={presetTitleCls}>{t('mock.dppTitle')}</h3>
           <div className="mt-2 flex flex-wrap gap-2">
             {SUBJECT_CHIPS.map((s) => (
               <BuilderChip key={s.key} muted={locked} active={dppSubject === s.key} onClick={() => { setDppSubject(s.key); setDppChapter('') }}>
@@ -789,26 +906,43 @@ function PresetSection({ loggedIn, authChecked=true, onStart, onRequireAuth, onG
               </BuilderChip>
             ))}
           </div>
+          {/* Not disabled while loading: a disabled native select greys its
+              label to near-invisible in some browsers/themes. The visible
+              status line below also guarantees the loading label is seen
+              even if the native control renders blank. */}
           <select
             aria-label="DPP chapter"
+            aria-busy={taxonomyApi.loading || undefined}
             value={activeChapter}
-            disabled={taxonomyApi.loading || !!taxonomyApi.error}
             onChange={(e) => setDppChapter(e.target.value)}
-            className="mt-3 h-11 w-full min-w-0 rounded-2xl border border-input bg-background/60 px-3 text-base shadow-inner sm:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70"
+            className={`mt-3 h-11 w-full min-w-0 rounded-2xl border border-slate-400 bg-white px-3 text-base font-medium text-slate-950 shadow-inner dark:border-slate-500 dark:bg-slate-900 dark:text-slate-50 sm:text-sm ${focusCls}`}
           >
             {chapters.map((c) => (
-              <option key={c.key} value={c.key}>{c.name} ({c.questionCount} PYQs)</option>
+              <option key={c.key} value={c.key} className="bg-white text-slate-950 dark:bg-slate-900 dark:text-slate-50">{c.name} ({c.questionCount} PYQs)</option>
             ))}
-            {chapters.length === 0 && <option value="">{t('mock.loadingChapters')}</option>}
+            {chapters.length === 0 && (
+              <option value="" className="bg-white text-slate-950 dark:bg-slate-900 dark:text-slate-50">
+                {taxonomyApi.error ? t('common.retry') : t('mock.loadingChapters')}
+              </option>
+            )}
           </select>
+          {taxonomyApi.loading && chapters.length === 0 && (
+            <p role="status" className="mt-2 flex items-center gap-1.5 text-sm font-medium text-slate-700 dark:text-slate-200">
+              <Loader2 className="h-4 w-4 motion-safe:animate-spin" aria-hidden="true" /> {t('mock.loadingChapters')}
+            </p>
+          )}
           <div className="mt-3 grid grid-cols-2 gap-2 min-[420px]:grid-cols-4">
             {(['easy', 'medium', 'hard', 'mixed'] as const).map((d) => (
               <Button
                 key={d}
                 size="sm"
                 variant={locked ? 'outline' : d === 'mixed' ? 'default' : 'outline'}
-                className={cn('h-auto min-h-11 whitespace-normal capitalize', locked ? lockedCls : d === 'mixed' ? 'rounded-full border-0 bg-gradient-to-r from-indigo-700 via-indigo-600 to-cyan-700 font-semibold text-white shadow-lg shadow-indigo-500/25 hover:from-indigo-600 hover:to-cyan-700 focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background' : 'rounded-full border-border/80 bg-background/40 backdrop-blur hover:border-indigo-400/50 hover:bg-indigo-500/[0.06] focus-visible:ring-2 focus-visible:ring-cyan-400/70')}
-                disabled={busy !== null || !activeChapter}
+                className={cn('h-auto min-h-11 whitespace-normal capitalize', locked ? lockedCls : d === 'mixed' ? primaryCls : outlineCls)}
+                // Guests must stay clickable (routes to auth) even before
+                // taxonomy loads; only logged-in users wait for a chapter.
+                disabled={busy !== null || (loggedIn && !activeChapter)}
+                aria-describedby={isGuest ? lockedNoteId : undefined}
+                title={isGuest ? t('mock.presetSignIn') : undefined}
                 onClick={() => startDpp(d)}
               >
                 {busy === `dpp-${d}` ? <><Loader2 className="h-3.5 w-3.5 motion-safe:animate-spin" /> {t('mock.generating')}</> : (!authChecked ? t('mock.checking') : !loggedIn ? `🔒 ${d}` : d)}
@@ -818,27 +952,27 @@ function PresetSection({ loggedIn, authChecked=true, onStart, onRequireAuth, onG
         </div>
 
         <div className="flex flex-col gap-3">
-          <div className="rounded-[1.25rem] border border-border/70 bg-background/30 p-3.5 backdrop-blur">
-            <h3 className="font-display text-base font-bold tracking-tight">{t('mock.rankBoosterTitle')}</h3>
-            <p className="mt-1 text-xs text-muted-foreground">
+          <div className={presetCardCls}>
+            <h3 className={presetTitleCls}>{t('mock.rankBoosterTitle')}</h3>
+            <p className={presetDescCls}>
               {t('mock.rankBoosterDesc')}
             </p>
-            <Button size="sm" variant={locked ? 'outline' : 'default'} className={cn("mt-3 h-auto min-h-11 whitespace-normal", locked ? lockedCls : "rounded-full border-0 bg-gradient-to-r from-indigo-700 via-indigo-600 to-cyan-700 font-semibold text-white shadow-lg shadow-indigo-500/25 hover:from-indigo-600 hover:to-cyan-700 focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background")} disabled={busy !== null} onClick={startRankBooster}>
+            <Button size="sm" variant={locked ? 'outline' : 'default'} className={cn('mt-3 h-auto min-h-11 whitespace-normal', locked ? lockedCls : primaryCls)} disabled={busy !== null} aria-describedby={isGuest ? lockedNoteId : undefined} title={isGuest ? t('mock.presetSignIn') : undefined} onClick={startRankBooster}>
               {busy === 'rank-booster' ? <><Loader2 className="mr-1.5 h-3.5 w-3.5 motion-safe:animate-spin" /> {t('mock.generating')}</> : (!authChecked ? t('mock.checking') : !loggedIn ? `🔒 ${t('mock.startRankBooster')}` : t('mock.startRankBooster'))}
             </Button>
           </div>
-          <div className="rounded-[1.25rem] border border-border/70 bg-background/30 p-3.5 backdrop-blur">
-            <h3 className="font-display text-base font-bold tracking-tight">{t('mock.importantTitle')}</h3>
-            <p className="mt-1 text-xs text-muted-foreground">
+          <div className={presetCardCls}>
+            <h3 className={presetTitleCls}>{t('mock.importantTitle')}</h3>
+            <p className={presetDescCls}>
               {t('mock.importantDesc')}
             </p>
-            <Button size="sm" variant="outline" className={cn("mt-3 h-auto min-h-11 whitespace-normal", locked ? lockedCls : "rounded-full border-border/80 bg-background/40 backdrop-blur hover:border-indigo-400/50 hover:bg-indigo-500/[0.06] focus-visible:ring-2 focus-visible:ring-cyan-400/70")} disabled={busy !== null || subjects.length === 0} onClick={startImportant}>
+            <Button size="sm" variant="outline" className={cn('mt-3 h-auto min-h-11 whitespace-normal', locked ? lockedCls : outlineCls)} disabled={busy !== null || (loggedIn && subjects.length === 0)} aria-describedby={isGuest ? lockedNoteId : undefined} title={isGuest ? t('mock.presetSignIn') : undefined} onClick={startImportant}>
               {busy === 'important' ? <><Loader2 className="mr-1.5 h-3.5 w-3.5 motion-safe:animate-spin" /> {t('mock.generating')}</> : (!authChecked ? t('mock.checking') : !loggedIn ? `🔒 ${t('mock.startImportant')}` : t('mock.startImportant'))}
             </Button>
           </div>
         </div>
       </div>
-      {taxonomyApi.error && <p className="mt-3 text-xs text-rose-600 dark:text-rose-400">{taxonomyApi.error} <button className="underline" onClick={()=>taxonomyApi.reload()}>{t('common.retry')}</button></p>}
+      {taxonomyApi.error && <p className="mt-3 text-sm font-medium text-rose-700 dark:text-rose-300">{taxonomyApi.error} <button type="button" className={`min-h-11 rounded-full px-2 font-semibold underline underline-offset-2 ${focusCls}`} onClick={() => taxonomyApi.reload()}>{t('common.retry')}</button></p>}
     </section>
   )
 }

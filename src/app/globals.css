@@ -756,3 +756,10 @@ button{ -webkit-tap-highlight-color:transparent; }
 .math-text > :first-child .katex-display { margin-top: 0; }
 .math-text > :last-child .katex-display { margin-bottom: 0; }
 [class*='line-clamp'] .math-break { display: none; }
+
+/* Native controls (select dropdowns, scrollbars) must follow the app theme:
+   without color-scheme, dark-mode selects can render light-on-light and
+   look blank (e.g. the DPP chapter picker). */
+:root { color-scheme: light; }
+.dark { color-scheme: dark; }
+select option { background-color: var(--popover); color: var(--popover-foreground); }
