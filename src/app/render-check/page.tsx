@@ -10,6 +10,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { QuestionCard } from '@/components/QuestionCard'
 import { MathText } from '@/components/MathText'
 import type { PublicQuestion } from '@/lib/types'
+import { isAdminUser } from '@/lib/adminAccess'
 
 interface Issue { pid: string; kind: string; detail?: string }
 
@@ -67,9 +68,9 @@ export default function RenderCheckPage() {
     ;(async () => {
       for (let attempt = 0; attempt < 5; attempt++) {
         try {
-          const r = await api<{ user: { role: string } | null }>('/api/auth/me')
-          setAuth(r.user?.role === 'admin' ? 'admin' : 'denied')
-          if (r.user?.role === 'admin') return
+          const r = await api<{ user: { role: string; email: string | null } | null }>('/api/auth/me')
+          setAuth(isAdminUser(r.user) ? 'admin' : 'denied')
+          if (isAdminUser(r.user)) return
           return // non-admin: stop retrying
         } catch {
           await new Promise((res) => setTimeout(res, 8000 + attempt * 6000))

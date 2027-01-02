@@ -3,6 +3,7 @@ import { cookies } from 'next/headers'
 import { randomBytes, timingSafeEqual } from 'crypto'
 import { dbClient } from '@/lib/db'
 import { clientIp, createSession, hashPassword, rateLimit } from '@/lib/auth'
+import { ADMIN_EMAIL, isAdminEmail } from '@/lib/adminAccess'
 import {
   OAUTH_COOKIE,
   decodeHandshake,
@@ -116,7 +117,7 @@ export async function GET(req: NextRequest) {
         userId = byEmail[0].id
         const linked = await client.$executeRaw`
           update app_users
-          set google_sub = ${sub}, password_hash = ${hashPassword(randomBytes(32).toString('hex'))}, role = case when lower(email) in (select unnest(string_to_array(lower(coalesce(${process.env.ADMIN_EMAILS ?? ''},'')),','))) then 'admin'::app_role else role end,
+          set google_sub = ${sub}, password_hash = ${hashPassword(randomBytes(32).toString('hex'))}, role = case when lower(email) = ${ADMIN_EMAIL} then 'admin'::app_role else 'student'::app_role end,
               google_avatar_url = coalesce(${picture}, google_avatar_url),
               name = coalesce(name, ${name}),
               updated_at = now()
@@ -133,9 +134,8 @@ export async function GET(req: NextRequest) {
     }
 
     if (!userId) {
-      const adminEmails = (process.env.ADMIN_EMAILS ?? '')
-        .split(',').map((e) => e.trim().toLowerCase()).filter(Boolean)
-      const role = adminEmails.includes(email) ? 'admin' : 'student'
+      // Single-owner admin: only this Google-verified email is admin.
+      const role = isAdminEmail(email) ? 'admin' : 'student'
       const base = usernameBase(email)
       // Random unusable password: Google is the credential. The user can
       // still set a password later via admin-assisted recovery.
@@ -163,11 +163,18 @@ export async function GET(req: NextRequest) {
         }
       }
       if (!userId) return fail('google_failed')
-    } else if (picture) {
-      await client.$executeRaw`
-        update app_users set google_avatar_url = ${picture}, updated_at = now()
-        where id = ${userId}`.catch(() => {})
     }
+    // Keep the stored role in sync with the single-owner rule on every
+    // Google sign-in: the owner is admin, everyone else is a student
+    // (this also demotes any legacy admin row). Session role is derived
+    // independently in getSessionUser, so this is bookkeeping, and a
+    // failure here must not block sign-in.
+    await client.$executeRaw`
+      update app_users
+      set role = case when lower(email) = ${ADMIN_EMAIL} and ${isAdminEmail(email)} then 'admin'::app_role else 'student'::app_role end,
+          google_avatar_url = coalesce(${picture}, google_avatar_url),
+          updated_at = now()
+      where id = ${userId}`.catch(() => {})
 
     await createSession(userId)
     return NextResponse.redirect(`${origin}/#/profile?google=1`)

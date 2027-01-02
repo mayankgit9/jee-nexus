@@ -67,6 +67,7 @@ import { installOfflineSync } from '@/lib/offline'
 import { toast } from '@/hooks/use-toast'
 import { ToastAction } from '@/components/ui/toast'
 import { cn } from '@/lib/utils'
+import { isAdminUser } from '@/lib/adminAccess'
 import { LanguageProvider, LanguageToggle, useLanguage, type I18nKey } from '@/lib/i18n'
 
 interface TaxonomySubject {
@@ -478,7 +479,7 @@ function AppShell() {
             ))}
           </div>
         ))}
-        {user?.role === 'admin' && (
+        {isAdminUser(user) && (
           <div>
             {sidebarCollapsed && <div className="mx-auto my-2.5 h-px w-7 bg-gradient-to-r from-transparent via-sidebar-border to-transparent" aria-hidden="true" />}
             <button
@@ -635,7 +636,7 @@ function AppShell() {
                       <DropdownMenuItem onClick={() => navigate('/leaderboard')}>
                         <Trophy className="h-4 w-4" /> {t('nav.leaderboard')}
                       </DropdownMenuItem>
-                      {user.role === 'admin' && (
+                      {isAdminUser(user) && (
                         <DropdownMenuItem onClick={() => navigate('/admin')}>
                           <ShieldCheck className="h-4 w-4" /> {t('nav.adminConsole')}
                         </DropdownMenuItem>
@@ -690,7 +691,7 @@ function AppShell() {
                     ))}
                   </div>
                 ))}
-                {user?.role === 'admin' && (
+                {isAdminUser(user) && (
                   <button
                     type="button"
                     onClick={() => navigate('/admin')}
@@ -793,7 +794,7 @@ function AppShell() {
                 {view === 'doubt-solver' && <DoubtSolverView />}
                 {view === 'community' && <CommunityView key={`community-${route.params.c ?? 'lobby'}`} user={user} loggedIn={!!user} initialConversationId={route.params.c} onRequireAuth={requireAuth} />}
                 {view === 'leaderboard' && <LeaderboardView user={user} onRequireAuth={requireAuth} />}
-                {view === 'admin' && <AdminView isAdmin={user?.role === 'admin'} />}
+                {view === 'admin' && <AdminView isAdmin={isAdminUser(user)} />}
                 {view === 'about' && <AboutView />}
                 {view !== 'home' && view !== 'practice' && view !== 'pyq' && view !== 'pyq-practice' && view !== 'mock' && view !== 'performance' && view !== 'bookmarks' && view !== 'login' && view !== 'profile' && view !== 'settings' && view !== 'admin' && view !== 'community' && view !== 'leaderboard' && view !== 'notebook' && view !== 'revision' && view !== 'formulas' && view !== 'study' && view !== 'planner' && view !== 'peer-rooms' && view !== 'peer-group' && view !== 'doubt-solver' && view !== 'about' && (
                   <div className="surface relative mx-auto max-w-lg overflow-hidden rounded-[1.6rem] border-dashed p-10 text-center sm:p-14">

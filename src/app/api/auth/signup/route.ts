@@ -40,14 +40,11 @@ export async function POST(req: NextRequest) {
       if (byEmail) throw new HttpError(409, 'An account with this email already exists')
     }
 
-    // Admin ONLY via whitelisted email. First-user-becomes-admin was
-    // removed (2026-12-25 audit): after any DB wipe/reset the first
-    // stranger to sign up silently became admin. A fresh deployment can
-    // opt in explicitly with BOOTSTRAP_FIRST_ADMIN=1 for the first signup.
-    const adminEmails = (process.env.ADMIN_EMAILS ?? '').split(',').map((e) => e.trim().toLowerCase()).filter(Boolean)
-    const bootstrapFirst =
-      process.env.BOOTSTRAP_FIRST_ADMIN === '1' && (await db.user.count()) === 0
-    const role = bootstrapFirst ? 'admin' : 'student' // unverified email never grants admin
+    // Password signup NEVER grants admin — the email here is unverified,
+    // so anyone could type the owner's address. The single admin
+    // account (src/lib/adminAccess.ts) gets the panel only by signing
+    // in with Google, which proves ownership of that email.
+    const role = 'student'
 
     const user = await db.user.create({
       data: { username, email, passwordHash: hashPassword(password), name, role },

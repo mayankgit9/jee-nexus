@@ -39,6 +39,7 @@ import { RichProfile } from '@/components/views/RichProfile'
 import { toast } from '@/hooks/use-toast'
 import { useLanguage } from '@/lib/i18n'
 import { cn } from '@/lib/utils'
+import { isAdminUser } from '@/lib/adminAccess'
 
 type AuthMode = 'login' | 'signup' | 'recover' | 'reset'
 
@@ -282,7 +283,7 @@ export function ProfileView({ user, onUserChange }: { user: SessionUser | null; 
                   <AtSign className="h-3 w-3" />
                   {user.username}
                 </Badge>
-                {user.role === 'admin' && (
+                {isAdminUser(user) && (
                   <Badge className="gap-1 rounded-full border-amber-500/45 bg-amber-500/[0.13] px-3 py-1 text-amber-700 backdrop-blur dark:text-amber-200">
                     <ShieldCheck className="h-3 w-3" /> Administrator
                   </Badge>

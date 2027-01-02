@@ -22,6 +22,7 @@ import { MathText, previewText } from '@/components/MathText'
 import { api, useApi, SUBJECT_COLORS } from '@/lib/client'
 import { toast } from '@/hooks/use-toast'
 import { cn } from '@/lib/utils'
+import { ADMIN_EMAIL } from '@/lib/adminAccess'
 
 interface AdminStats {
   pipeline: Record<string, number>
@@ -61,8 +62,8 @@ export function AdminView({ isAdmin }: { isAdmin: boolean }) {
         <ShieldCheck className="mx-auto h-10 w-10 text-muted-foreground" />
         <h2 className="mt-4 text-lg font-semibold">Administrator access required</h2>
         <p className="mt-2 text-sm text-muted-foreground">
-          This area is restricted. Admin role is assigned server-side — the first registered account
-          or a whitelisted ADMIN_EMAILS entry.
+          This panel belongs to the site owner only. Sign in with Google using the
+          owner account to open it — no other account can access this area.
         </p>
       </div>
     )
@@ -70,8 +71,11 @@ export function AdminView({ isAdmin }: { isAdmin: boolean }) {
 
   return (
     <div className="mx-auto max-w-5xl">
-      <h1 className="flex items-center gap-2.5 text-2xl font-bold tracking-tight">
+      <h1 className="flex flex-wrap items-center gap-2.5 text-2xl font-bold tracking-tight">
         <ShieldCheck className="h-6 w-6 text-primary" /> Admin Dashboard
+        <Badge variant="outline" className="border-amber-500/45 bg-amber-500/10 text-amber-700 dark:text-amber-300">
+          Owner only · {ADMIN_EMAIL}
+        </Badge>
       </h1>
       <div className="mt-5 flex flex-wrap gap-2">
         {[

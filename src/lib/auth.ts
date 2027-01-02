@@ -5,6 +5,7 @@ import { db, dbClient } from '@/lib/db'
 import type { PrismaClient } from '@prisma/client'
 import type { SessionUser } from '@/lib/types'
 import { MalformedJsonError } from '@/lib/jsonBody'
+import { effectiveRole, isAdminEmail } from '@/lib/adminAccess'
 
 const COOKIE_NAME = 'jee_nexus_session'
 const SESSION_TTL_MS = 1000 * 60 * 60 * 24 * 30 // 30 days
@@ -72,7 +73,7 @@ export async function getSessionUser(): Promise<SessionUser | null> {
   const select = {
     id: true,
     expiresAt: true,
-    user: { select: { id: true, username: true, email: true, name: true, role: true } },
+    user: { select: { id: true, username: true, email: true, name: true } },
   } as const
   // Hash-only lookup: a raw-token fallback would let anyone holding a
   // leaked DB row's stored value replay it as a live cookie. Pre-hashing
@@ -88,7 +89,30 @@ export async function getSessionUser(): Promise<SessionUser | null> {
     username: session.user.username,
     email: session.user.email,
     name: session.user.name,
-    role: session.user.role === 'admin' ? 'admin' : 'student',
+    // Single-owner admin: effective role from the Google-verified
+    // identity, never the stored role column (legacy admin rows for
+    // any other account are students from this deploy on). The
+    // google_sub lookup is raw SQL and only runs for the owner email,
+    // so the hot session path is unchanged for everyone else and does
+    // not depend on the generated Prisma client knowing the column.
+    role: effectiveRole(
+      session.user.email,
+      isAdminEmail(session.user.email) && (await hasGoogleIdentity(session.user.id))
+        ? 'google'
+        : null
+    ),
+  }
+}
+
+/** True when the account is linked to a Google identity — set only
+ *  after Google verified the email (see google callback). */
+export async function hasGoogleIdentity(userId: string): Promise<boolean> {
+  try {
+    const rows = await dbClient().$queryRaw<{ googleSub: string | null }[]>`
+      select google_sub as "googleSub" from app_users where id = ${userId} limit 1`
+    return !!rows[0]?.googleSub
+  } catch {
+    return false // fail closed: no proof of ownership, no admin
   }
 }
 
@@ -120,10 +144,15 @@ export async function requireUser(): Promise<SessionUser> {
   return user
 }
 
-/** Guard: admin only (server-side role check, never frontend-only) */
+/** Guard: the single owner account only (server-side, never
+ *  frontend-only). getSessionUser already derives role from the
+ *  Google-verified email; the email pin here is defence in depth so
+ *  no future role-assignment bug can widen admin access. */
 export async function requireAdmin(): Promise<SessionUser> {
   const user = await requireUser()
-  if (user.role !== 'admin') throw new HttpError(403, 'Admin access required')
+  if (user.role !== 'admin' || !isAdminEmail(user.email)) {
+    throw new HttpError(403, 'Admin access required')
+  }
   return user
 }
 

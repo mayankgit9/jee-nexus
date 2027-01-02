@@ -12,6 +12,7 @@ import {
 import type { SessionUser, SubjectKey } from '@/lib/types'
 import { navigate } from '@/lib/client'
 import { cn } from '@/lib/utils'
+import { isAdminUser } from '@/lib/adminAccess'
 
 export interface TaxonomySubjectLite {
   key: SubjectKey
@@ -93,7 +94,7 @@ function PaletteInner({
       { id: 'bookmarks', label: 'Bookmarks', group: 'Navigate', icon: BookMarked, run: go('/bookmarks'), keywords: 'saved' },
       { id: 'profile', label: user ? 'Profile' : 'Sign in / Create account', group: 'Navigate', icon: User, run: go(user ? '/profile' : '/login'), keywords: 'account login signup' },
     ]
-    if (user?.role === 'admin') {
+    if (isAdminUser(user)) {
       nav.push({ id: 'admin', label: 'Admin dashboard', group: 'Navigate', icon: ShieldCheck, run: go('/admin'), keywords: 'import questions' })
     }
     const subjects: Action[] = (taxonomy ?? []).map((s) => ({

@@ -1,7 +1,8 @@
 import { NextRequest } from 'next/server'
 import { readJsonBody } from '@/lib/jsonBody'
 import { db } from '@/lib/db'
-import { clientIp, createSession, verifyPassword, rateLimit, jsonError, HttpError } from '@/lib/auth'
+import { clientIp, createSession, hasGoogleIdentity, verifyPassword, rateLimit, jsonError, HttpError } from '@/lib/auth'
+import { effectiveRole, isAdminEmail } from '@/lib/adminAccess'
 
 /**
  * POST /api/auth/login — username + password (2026-11-28 auth rework).
@@ -29,7 +30,7 @@ export async function POST(req: NextRequest) {
     }
     await createSession(user.id)
     return Response.json({
-      user: { id: user.id, username: user.username, email: user.email, name: user.name, role: user.role },
+      user: { id: user.id, username: user.username, email: user.email, name: user.name, role: effectiveRole(user.email, isAdminEmail(user.email) && (await hasGoogleIdentity(user.id)) ? 'google' : null) },
     })
   } catch (err) {
     return jsonError(err)
