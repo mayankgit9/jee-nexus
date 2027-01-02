@@ -11,8 +11,23 @@ const SUBJECTS = [
 ]
 export function MindMapsView({ chapterParam, topicParam }: { chapterParam?: string; topicParam?: string }) {
   const selected = mindmapForChapter(chapterParam)
-  const [subject, setSubject] = useState(selected?.chapterKey.split(':')[0] ?? 'chemistry')
+  const selectedSubject = selected?.chapterKey.split(':')[0]
+  const [browsedSubject, setSubject] = useState(selectedSubject ?? 'chemistry')
   const [q, setQ] = useState('')
+  // The open chapter's subject always wins, so the highlighted tab can
+  // never disagree with the chapter shown (URL/back/deep-link changes).
+  const subject = selectedSubject ?? browsedSubject
+  const chooseSubject = (key: string) => {
+    if (key === subject) return
+    setSubject(key)
+    setQ('')
+    // Switching subject must not leave the previous subject's chapter open
+    // below the new subject's chips: open the new subject's first chapter.
+    if (selected && selectedSubject !== key) {
+      const first = ALL_MINDMAPS.find((c) => c.chapterKey.startsWith(key + ':'))
+      if (first) navigate(`/mindmaps?chapter=${encodeURIComponent(first.chapterKey)}`)
+    }
+  }
   const list = useMemo(() => ALL_MINDMAPS.filter((c) =>
     c.chapterKey.startsWith(subject + ':') &&
     (!q || (c.title + ' ' + c.branches.map((b) => b.title).join(' ')).toLowerCase().includes(q.toLowerCase()))),
@@ -26,7 +41,7 @@ export function MindMapsView({ chapterParam, topicParam }: { chapterParam?: stri
       <p className="mt-2 text-sm text-muted-foreground">Every JEE Main chapter, topic-wise and crisp — {ALL_MINDMAPS.length} chapters. Tap a branch on the web to open its notes.</p>
       <div className="mt-5 flex flex-wrap items-center gap-2">
         {SUBJECTS.map((s) => (
-          <button key={s.key} type="button" onClick={() => setSubject(s.key)}
+          <button key={s.key} type="button" onClick={() => chooseSubject(s.key)} aria-pressed={subject === s.key}
             className={cn('min-h-10 rounded-full border px-4 text-sm font-semibold transition',
               subject === s.key ? 'border-transparent bg-[image:var(--nx-grad)] text-white' : 'border-border bg-card hover:border-primary/40')}>
             {s.label} ({ALL_MINDMAPS.filter((c) => c.chapterKey.startsWith(s.key + ':')).length})
