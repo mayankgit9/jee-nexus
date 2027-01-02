@@ -98,7 +98,7 @@ export function AppDownload({ className }: { className?: string }) {
           asChild
           className="h-11 rounded-full bg-gradient-to-r from-indigo-700 to-cyan-700 px-5 font-semibold text-white shadow-lg shadow-indigo-500/25 hover:brightness-110"
         >
-          <a href="/jee-nexus.apk" download="jee-nexus.apk">
+          <a href="/jee-nexus.apk?v=1.1" download="jee-nexus.apk">
             <Download className="h-4 w-4" /> {t('profile.downloadApk')}
           </a>
         </Button>
