@@ -66,7 +66,7 @@ export async function GET(req: NextRequest) {
                       where: { hidden: false },
                       select: { url: true, altText: true, kind: true },
                     },
-                    chapter: { select: { name: true } },
+                    chapter: { select: { name: true, key: true } },
                     solution: {
                       select: {
                         keyConcept: true, formulas: true, body: true,
@@ -215,6 +215,7 @@ export async function GET(req: NextRequest) {
           options: [...q.options].sort((a, b) => a.idx - b.idx).map((o) => ({ idx: o.idx, text: o.text, isCorrect: o.isCorrect })),
           images: q.images.filter((i) => i.kind === 'question').map((i) => ({ url: i.url, altText: i.altText })),
           chapterName: q.chapter.name,
+          chapterKey: q.chapter.key,
           subtopic: q.subtopic,
           difficulty: q.difficulty,
           sourceYear: q.sourceYear,

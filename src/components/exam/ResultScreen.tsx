@@ -17,7 +17,9 @@ import { Line, LineChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YA
 import { MathText } from '@/components/MathText'
 import { SolutionView } from '@/components/QuestionCard'
 import type { QuestionSolution } from '@/lib/types'
-import { SUBJECT_COLORS, api, formatDuration } from '@/lib/client'
+import { SUBJECT_COLORS, api, formatDuration, navigate } from '@/lib/client'
+import { useLanguage } from '@/lib/i18n'
+import { buildMockLoop } from '@/lib/mockAnalysisLoop'
 import { dispatchStatsEvent } from '@/components/nexus/Progress'
 import { ExamRunner, type StartResponse } from '@/components/exam/ExamRunner'
 import { toast } from '@/hooks/use-toast'
@@ -38,7 +40,7 @@ export interface ResultView {
       id?: string; publicId: string; type: string; text: string
       options: { idx: number; text: string; isCorrect: boolean }[]
       images: { url: string; altText: string }[]
-      chapterName: string; subtopic?: string | null; difficulty: string; sourceYear: number | null
+      chapterName: string; chapterKey?: string | null; subtopic?: string | null; difficulty: string; sourceYear: number | null
       numericalAnswer: string | null; numericalTolerance: string | null
     }
     yourAnswer: {
@@ -199,6 +201,143 @@ interface HistoryTrends {
 }
 
 
+// ---------- Marks-style improvement loop ----------
+// 1) where marks went  2) classify errors  3) revisit weak chapters  4) re-test
+function ImprovementLoopPanel({ data, tagState, busyKey, onTagCta, onRetest }: {
+  data: ResultView
+  tagState: Record<string, string>
+  busyKey: string | null
+  onTagCta: () => void
+  onRetest: () => void
+}) {
+  const { t } = useLanguage()
+  const loop = buildMockLoop(data.review.map((r) => ({
+    section: r.section,
+    chapterName: r.question.chapterName,
+    chapterKey: r.question.chapterKey ?? null,
+    difficulty: r.question.difficulty,
+    outcome: outcomeOf(r),
+    marksAwarded: r.yourAnswer.marksAwarded,
+    timeSpentSeconds: r.yourAnswer.timeSpentSeconds,
+    visited: r.yourAnswer.visited,
+    markedForReview: r.yourAnswer.markedForReview,
+    mistakeCategory: r.question.id ? (tagState[r.question.id] ?? r.mistakeCategory ?? null) : r.mistakeCategory ?? null,
+  })))
+  const leverKey = {
+    tag_errors: 'loop.leverTag', easy_skipped: 'loop.leverEasy', negative: 'loop.leverNegative',
+    slow_wrong: 'loop.leverSlow', weak_chapter: 'loop.leverChapter', clean: 'loop.leverClean',
+  }[loop.topLever] as Parameters<typeof t>[0]
+  const card = 'rounded-2xl border border-border/70 bg-background/40 px-4 py-3 backdrop-blur'
+  return (
+    <section aria-label={t('loop.title')} className="mt-6 overflow-hidden rounded-[1.75rem] border border-emerald-400/25 bg-card/70 bg-gradient-to-br from-emerald-500/[0.08] via-card/60 to-indigo-500/[0.07] p-5 shadow-[0_24px_60px_-32px_rgba(15,23,42,0.6)] backdrop-blur-xl sm:p-7">
+      <h2 className="flex items-center gap-2.5 font-display text-xl font-bold tracking-tight">
+        <Crosshair className="h-9 w-9 shrink-0 rounded-2xl bg-gradient-to-br from-emerald-700 to-teal-700 p-2 text-white shadow-lg shadow-emerald-500/25" />
+        {t('loop.title')}
+      </h2>
+      <p className="mt-1 text-sm text-muted-foreground">{t('loop.sub')}</p>
+      <p className="mt-1 text-xs font-semibold text-muted-foreground">
+        {t('loop.attemptAccuracy', { attemptRate: loop.attemptRate, accuracy: loop.accuracy })}
+      </p>
+      <p className="mt-3 rounded-2xl border border-emerald-500/30 bg-emerald-500/[0.08] px-4 py-3 text-sm font-semibold">
+        {t(leverKey)}
+      </p>
+
+      <div className="mt-4 grid gap-3 sm:grid-cols-3">
+        <div className={card}>
+          <p className="text-xs font-medium text-muted-foreground">{t('loop.negative')}</p>
+          <p className="mt-1 font-mono text-3xl font-bold tabular-nums text-rose-600 dark:text-rose-300">−{loop.negativeMarks}</p>
+          <p className="mt-0.5 text-[11px] text-muted-foreground">{t('loop.negativeNote', { n: loop.scoreIfWrongSkippedGain })}</p>
+        </div>
+        <div className={card}>
+          <p className="text-xs font-medium text-muted-foreground">{t('loop.easySkipped')}</p>
+          <p className="mt-1 font-mono text-3xl font-bold tabular-nums text-amber-600 dark:text-amber-300">{loop.easySkipped}</p>
+          <p className="mt-0.5 text-[11px] text-muted-foreground">{t('loop.easySkippedNote', { n: loop.easySkippedMarks })}</p>
+        </div>
+        <div className={card}>
+          <p className="text-xs font-medium text-muted-foreground">{t('loop.slowWrong')}</p>
+          <p className="mt-1 font-mono text-3xl font-bold tabular-nums">{loop.slowWrong}</p>
+          <p className="mt-0.5 text-[11px] text-muted-foreground">{t('loop.slowWrongNote', { n: loop.slowWrong, time: formatDuration(loop.slowWrongSeconds) })}</p>
+        </div>
+      </div>
+
+      {loop.wrong > 0 && (
+        <div className={`mt-3 ${card}`}>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="text-sm font-bold">{t('loop.tagTitle')}</p>
+            <span className="font-mono text-xs tabular-nums text-muted-foreground">
+              {t('loop.tagProgress', { tagged: loop.taggedWrong, total: loop.wrong })}
+            </span>
+          </div>
+          <div className="mt-2 h-2 overflow-hidden rounded-full bg-muted/70" role="progressbar" aria-valuenow={loop.taggedWrong} aria-valuemin={0} aria-valuemax={loop.wrong} aria-label={t('loop.tagTitle')}>
+            <div className="h-full rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 transition-all duration-500" style={{ width: `${loop.wrong > 0 ? (loop.taggedWrong / loop.wrong) * 100 : 100}%` }} />
+          </div>
+          {loop.categoryCounts.length > 0 && (
+            <div className="mt-2 flex flex-wrap gap-1.5">
+              {loop.categoryCounts.map((c) => (
+                <Badge key={c.key} variant="outline" className="rounded-full border-rose-500/30 bg-rose-500/10 font-semibold text-rose-700 dark:text-rose-300">
+                  {MISTAKE_CATEGORIES.find((m) => m.key === c.key)?.label ?? c.key} × {c.count}
+                </Badge>
+              ))}
+            </div>
+          )}
+          {loop.untaggedWrong > 0 ? (
+            <Button size="sm" variant="outline" className="mt-3 min-h-11 rounded-full px-4 font-semibold" onClick={onTagCta}>
+              {t('loop.tagCta')} ({loop.untaggedWrong})
+            </Button>
+          ) : (
+            <p className="mt-2 text-xs text-muted-foreground">{t('loop.tagDone')}</p>
+          )}
+        </div>
+      )}
+
+      {loop.weakChapters.length > 0 && (
+        <div className="mt-4">
+          <p className="text-sm font-bold">{t('loop.weakChapters')}</p>
+          <div className="mt-2 grid gap-3 sm:grid-cols-3">
+            {loop.weakChapters.map((c) => (
+              <div key={`${c.section}-${c.chapterKey ?? c.chapterName}`} className={card}>
+                <p className="text-sm font-bold leading-snug">{c.chapterName}</p>
+                <p className="mt-0.5 text-[11px] capitalize text-muted-foreground" style={{ color: SUBJECT_COLORS[c.section] }}>{c.section}</p>
+                <p className="mt-1 text-xs text-muted-foreground">
+                  {t('loop.chapterLoss', { wrong: c.wrong, skipped: c.skipped, lost: c.marksLost })}
+                </p>
+                <div className="mt-2 flex flex-wrap gap-1.5">
+                  {c.chapterKey && (
+                    <Button size="sm" className="min-h-10 rounded-full px-3 text-xs font-semibold" onClick={() => navigate(`/practice?chapters=${encodeURIComponent(c.chapterKey!)}`)}>
+                      {t('loop.practiceChapter')}
+                    </Button>
+                  )}
+                  <Button size="sm" variant="outline" className="min-h-10 rounded-full px-3 text-xs font-semibold" onClick={() => navigate('/formulas')}>
+                    {t('loop.formulas')}
+                  </Button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <div className="mt-4 flex flex-wrap gap-2">
+        <Button
+          size="sm"
+          className="min-h-11 rounded-full border-0 bg-gradient-to-r from-emerald-700 to-teal-700 px-4 font-semibold text-white shadow-lg shadow-emerald-500/25"
+          disabled={loop.wrong + loop.skipped === 0 || !!busyKey}
+          onClick={onRetest}
+        >
+          <RotateCcw className="mr-1.5 h-3.5 w-3.5" />
+          {busyKey === 'reattempt-wrongSkipped' ? 'Creating…' : `${t('loop.retest')} (${loop.wrong + loop.skipped})`}
+        </Button>
+        <Button size="sm" variant="outline" className="min-h-11 rounded-full px-4 font-semibold" onClick={() => navigate('/revision')}>
+          {t('loop.revision')}
+        </Button>
+        <Button size="sm" variant="outline" className="min-h-11 rounded-full px-4 font-semibold" onClick={() => navigate('/notebook')}>
+          Mistake Notebook
+        </Button>
+      </div>
+    </section>
+  )
+}
+
 // ---------- per-mock percentile (attempted mock analysis only) ----------
 function PercentilePanel({ data }: { data: ResultView }) {
   const a = data.attempt
@@ -308,9 +447,11 @@ export function ResultScreen({ data: initialData, onBack, fresh = false }: { dat
    * The pool is bank-wide (all your incorrect/bookmarked questions), not
    * only this mock's — the UI note under the buttons says exactly that.
    */
-  const reattempt = async (kind: 'wrong' | 'skipped' | 'marked') => {
+  const reattempt = async (kind: 'wrong' | 'skipped' | 'marked' | 'wrongSkipped') => {
     const rows = data.review.filter((r) =>
-      kind === 'marked' ? r.yourAnswer.markedForReview : outcomeOf(r) === kind)
+      kind === 'marked' ? r.yourAnswer.markedForReview
+        : kind === 'wrongSkipped' ? outcomeOf(r) === 'wrong' || outcomeOf(r) === 'skipped'
+          : outcomeOf(r) === kind)
     if (rows.length === 0 || busyKey) return
     setBusyKey(`reattempt-${kind}`)
     try {
@@ -325,7 +466,7 @@ export function ResultScreen({ data: initialData, onBack, fresh = false }: { dat
       }
       const subjectCounts: Record<string, number> = {}
       for (const r of rows) subjectCounts[r.section] = (subjectCounts[r.section] ?? 0) + 1
-      const label = kind === 'wrong' ? 'incorrect' : kind
+      const label = kind === 'wrong' ? 'incorrect' : kind === 'wrongSkipped' ? 'wrong + skipped' : kind
       const created = await api<{ examId: string; warnings: string[] }>('/api/exam/list', {
         title: `Reattempt ${label} — ${a.examTitle}`.slice(0, 120),
         kind: 'custom',
@@ -440,6 +581,16 @@ export function ResultScreen({ data: initialData, onBack, fresh = false }: { dat
       </motion.div>
 
       <PercentilePanel data={data} />
+      <ImprovementLoopPanel
+        data={data}
+        tagState={tagState}
+        busyKey={busyKey}
+        onTagCta={() => {
+          setFilter('wrong')
+          document.getElementById('question-review')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        }}
+        onRetest={() => reattempt('wrongSkipped')}
+      />
 
       {/* ---------- reattempt + response sheet ---------- */}
       <div className="mt-6 rounded-[1.5rem] border border-border/70 bg-card/60 bg-gradient-to-br from-indigo-500/[0.05] via-transparent to-cyan-500/[0.04] shadow-[0_14px_40px_-24px_rgba(15,23,42,0.5)] backdrop-blur-xl p-4 sm:p-5">
@@ -491,7 +642,7 @@ export function ResultScreen({ data: initialData, onBack, fresh = false }: { dat
         </div>
       </div>
 
-      <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
+      <div id="question-review" className="mt-8 flex scroll-mt-24 flex-wrap items-center justify-between gap-3">
         <h2 className="font-display text-2xl font-bold tracking-tight">Question-wise review</h2>
         <div className="flex max-w-full flex-wrap gap-1.5 rounded-[1.5rem] border border-border/60 bg-muted/25 p-1.5 backdrop-blur sm:rounded-full">
           {([
