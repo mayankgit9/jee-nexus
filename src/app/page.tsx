@@ -9,7 +9,7 @@ import { useReducedMotion } from 'framer-motion'
 import { AnimatePresence, motion } from 'framer-motion'
 import {
   Home, Dice5, Library, BarChart3, BookMarked, User, LogIn, LogOut, Moon, Sun, Menu, X,
-  ClipboardList, ShieldCheck, MessageSquare, MoreHorizontal, Search, Trophy, ChevronDown,
+  ClipboardList, ShieldCheck, Network, MessageSquare, MoreHorizontal, Search, Trophy, ChevronDown,
   RefreshCw, NotebookPen, Sigma, CalendarCheck, Compass, Users, UsersRound, Camera, ChevronsLeft, ChevronsRight, MonitorPlay, Settings, Info,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -50,6 +50,7 @@ const CommunityView = dynamic(() => import('@/components/views/CommunityView').t
 const LeaderboardView = dynamic(() => import('@/components/views/LeaderboardView').then((m) => m.LeaderboardView), { loading: ViewLoading })
 const NotebookView = dynamic(() => import('@/components/views/NotebookView').then((m) => m.NotebookView), { loading: ViewLoading })
 const RevisionView = dynamic(() => import('@/components/views/RevisionView').then((m) => m.RevisionView), { loading: ViewLoading })
+const MindMapsView = dynamic(() => import('@/components/views/MindMapsView').then((m) => m.MindMapsView), { loading: ViewLoading })
 const FormulasView = dynamic(() => import('@/components/views/FormulasView').then((m) => m.FormulasView), { loading: ViewLoading })
 const StudyView = dynamic(() => import('@/components/views/StudyView').then((m) => m.StudyView), { loading: ViewLoading })
 const PlannerView = dynamic(() => import('@/components/views/PlannerView').then((m) => m.PlannerView), { loading: ViewLoading })
@@ -99,6 +100,7 @@ const NAV_GROUPS: { labelKey: I18nKey; items: { view: string; labelKey: I18nKey;
       { view: 'revision', labelKey: 'nav.revision', icon: RefreshCw },
       { view: 'notebook', labelKey: 'nav.notebook', icon: NotebookPen },
       { view: 'formulas', labelKey: 'nav.formulas', icon: Sigma },
+      { view: 'mindmaps', labelKey: 'nav.mindmaps', icon: Network },
       { view: 'study', labelKey: 'nav.studyPlanner', icon: CalendarCheck },
       { view: 'planner', labelKey: 'nav.planner', icon: Compass },
     ],
@@ -777,6 +779,7 @@ function AppShell() {
                 {view === 'notebook' && <NotebookView />}
                 {view === 'revision' && <RevisionView />}
                 {view === 'formulas' && <FormulasView taxonomy={taxonomy} />}
+                {view === 'mindmaps' && <MindMapsView key={`mindmaps-${paramsKey}`} chapterParam={route.params.chapter} topicParam={route.params.topic} />}
                 {view === 'study' && <StudyView />}
                 {view === 'planner' && (
                   <PlannerView
@@ -796,7 +799,7 @@ function AppShell() {
                 {view === 'leaderboard' && <LeaderboardView user={user} onRequireAuth={requireAuth} />}
                 {view === 'admin' && <AdminView isAdmin={isAdminUser(user)} />}
                 {view === 'about' && <AboutView />}
-                {view !== 'home' && view !== 'practice' && view !== 'pyq' && view !== 'pyq-practice' && view !== 'mock' && view !== 'performance' && view !== 'bookmarks' && view !== 'login' && view !== 'profile' && view !== 'settings' && view !== 'admin' && view !== 'community' && view !== 'leaderboard' && view !== 'notebook' && view !== 'revision' && view !== 'formulas' && view !== 'study' && view !== 'planner' && view !== 'peer-rooms' && view !== 'peer-group' && view !== 'doubt-solver' && view !== 'about' && (
+                {view !== 'home' && view !== 'practice' && view !== 'pyq' && view !== 'pyq-practice' && view !== 'mock' && view !== 'performance' && view !== 'bookmarks' && view !== 'login' && view !== 'profile' && view !== 'settings' && view !== 'admin' && view !== 'community' && view !== 'leaderboard' && view !== 'notebook' && view !== 'revision' && view !== 'formulas' && view !== 'mindmaps' && view !== 'study' && view !== 'planner' && view !== 'peer-rooms' && view !== 'peer-group' && view !== 'doubt-solver' && view !== 'about' && (
                   <div className="surface relative mx-auto max-w-lg overflow-hidden rounded-[1.6rem] border-dashed p-10 text-center sm:p-14">
                     <div aria-hidden="true" className="pointer-events-none absolute -top-20 left-1/2 h-44 w-72 -translate-x-1/2 rounded-full bg-primary/15 blur-3xl" />
                     <h2 className="relative font-display text-2xl font-bold tracking-tight">{t('nav.pageNotFound')}</h2>

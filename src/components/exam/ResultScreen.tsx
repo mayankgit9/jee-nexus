@@ -17,6 +17,7 @@ import { Line, LineChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YA
 import { MathText } from '@/components/MathText'
 import { SolutionView } from '@/components/QuestionCard'
 import { DifficultyTag } from '@/components/DifficultyTag'
+import { TopicRevisionCard } from '@/components/TopicRevision'
 import type { QuestionSolution } from '@/lib/types'
 import { SUBJECT_COLORS, api, formatDuration, navigate } from '@/lib/client'
 import { useLanguage } from '@/lib/i18n'
@@ -314,6 +315,11 @@ function ImprovementLoopPanel({ data, tagState, busyKey, onTagCta, onRetest, onW
                   <Button size="sm" variant="outline" className="min-h-10 rounded-full px-3 text-xs font-semibold" onClick={() => navigate('/formulas')}>
                     {t('loop.formulas')}
                   </Button>
+                  {c.chapterKey && (
+                    <Button size="sm" variant="outline" className="min-h-10 rounded-full border-violet-400/50 px-3 text-xs font-semibold text-violet-700 dark:text-violet-300" onClick={() => navigate(`/mindmaps?chapter=${encodeURIComponent(c.chapterKey!)}`)}>
+                      Mind map
+                    </Button>
+                  )}
                 </div>
               </div>
             ))}
@@ -881,6 +887,7 @@ export function ResultScreen({ data: initialData, onBack, fresh = false }: { dat
                     <span className="font-mono font-bold text-indigo-600 dark:text-cyan-300">{r.question.numericalAnswer}</span>
                   </p>
                 )}
+                {outcome === 'wrong' && <TopicRevisionCard chapterKey={r.question.chapterKey} subtopic={r.question.subtopic} />}
                 {outcome === 'wrong' && r.question.id && (
                   <div className="mt-4 rounded-[1.25rem] border border-amber-400/25 bg-amber-400/[0.05] p-4 backdrop-blur">
                     <p className="text-xs font-medium text-muted-foreground">

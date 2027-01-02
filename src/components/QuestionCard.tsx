@@ -24,6 +24,7 @@ import { MathText } from '@/components/MathText'
 import type { PublicQuestion, QuestionSolution, SubmittedResult } from '@/lib/types'
 import { TYPE_META, SUBJECT_META } from '@/lib/types'
 import { DifficultyTag } from '@/components/DifficultyTag'
+import { TopicRevisionCard } from '@/components/TopicRevision'
 import { api, apiWithRetry, SUBJECT_COLORS } from '@/lib/client'
 import { offlineAttempt, isOffline, newClientKey } from '@/lib/offline'
 import { dispatchStatsEvent } from '@/components/nexus/Progress'
@@ -1189,6 +1190,9 @@ export function QuestionCard({
               </p>
             )}
           </div>
+        )}
+        {finalResult?.isCorrect === false && (
+          <TopicRevisionCard chapterKey={question.chapter.key} subtopic={question.subtopic} />
         )}
         {finalResult?.solution && (
           <SolutionView
