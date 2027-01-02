@@ -19,7 +19,7 @@ import { SolutionView } from '@/components/QuestionCard'
 import type { QuestionSolution } from '@/lib/types'
 import { SUBJECT_COLORS, api, formatDuration, navigate } from '@/lib/client'
 import { useLanguage } from '@/lib/i18n'
-import { buildMockLoop } from '@/lib/mockAnalysisLoop'
+import { buildMockLoop, planWeakFocus, WEAK_FOCUS_DEFAULT, WEAK_FOCUS_MAX, WEAK_FOCUS_MIN, type WeakFocusPlan } from '@/lib/mockAnalysisLoop'
 import { dispatchStatsEvent } from '@/components/nexus/Progress'
 import { ExamRunner, type StartResponse } from '@/components/exam/ExamRunner'
 import { toast } from '@/hooks/use-toast'
@@ -203,13 +203,16 @@ interface HistoryTrends {
 
 // ---------- Marks-style improvement loop ----------
 // 1) where marks went  2) classify errors  3) revisit weak chapters  4) re-test
-function ImprovementLoopPanel({ data, tagState, busyKey, onTagCta, onRetest }: {
+function ImprovementLoopPanel({ data, tagState, busyKey, onTagCta, onRetest, onWeakFocus }: {
   data: ResultView
   tagState: Record<string, string>
   busyKey: string | null
   onTagCta: () => void
   onRetest: () => void
+  onWeakFocus: (plan: WeakFocusPlan) => void
 }) {
+  const [focusCount, setFocusCount] = useState<number>(WEAK_FOCUS_DEFAULT)
+  const [focusCustom, setFocusCustom] = useState('')
   const { t } = useLanguage()
   const loop = buildMockLoop(data.review.map((r) => ({
     section: r.section,
@@ -316,6 +319,81 @@ function ImprovementLoopPanel({ data, tagState, busyKey, onTagCta, onRetest }: {
           </div>
         </div>
       )}
+
+      {/* Focus on weak areas — adjustable-size set from the weakest chapters */}
+      <div className={`mt-4 ${card}`}>
+        <p className="flex items-center gap-2 text-sm font-bold">
+          <Target className="h-4 w-4 text-emerald-600 dark:text-emerald-300" />
+          {t('loop.focusTitle')}
+        </p>
+        {(() => {
+          const plan = planWeakFocus(loop.focusChapters, focusCount)
+          if (!plan) return <p className="mt-1 text-xs text-muted-foreground">{t('loop.focusNone')}</p>
+          const split = Object.entries(plan.subjectCounts)
+            .map(([sk, n]) => `${sk.charAt(0).toUpperCase()}${sk.slice(1)} ${n}`)
+            .join(' · ')
+          const mins = Math.min(240, Math.max(10, Math.ceil(plan.total * 2.4)))
+          return (
+            <>
+              <p className="mt-1 text-xs text-muted-foreground">{t('loop.focusSub')}</p>
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                {plan.chapters.map((c) => (
+                  <Badge key={`${c.section}-${c.chapterKey}`} variant="outline" className="rounded-full font-semibold" style={{ color: SUBJECT_COLORS[c.section] }}>
+                    {c.chapterName} · −{c.marksLost}
+                  </Badge>
+                ))}
+              </div>
+              <div className="mt-3 flex flex-wrap items-center gap-2" role="group" aria-label={t('loop.focusTitle')}>
+                {[20, 30, 40].map((n) => (
+                  <Button
+                    key={n}
+                    size="sm"
+                    variant={focusCount === n && !focusCustom ? 'default' : 'outline'}
+                    aria-pressed={focusCount === n && !focusCustom}
+                    className="min-h-11 rounded-full px-4 font-semibold"
+                    onClick={() => { setFocusCount(n); setFocusCustom('') }}
+                  >
+                    {n}
+                  </Button>
+                ))}
+                <label className="flex min-h-11 items-center gap-2 rounded-full border border-border/80 bg-background/40 px-3 text-xs font-semibold">
+                  {t('loop.focusCustom')}
+                  <input
+                    type="number"
+                    inputMode="numeric"
+                    min={WEAK_FOCUS_MIN}
+                    max={WEAK_FOCUS_MAX}
+                    value={focusCustom}
+                    placeholder={String(WEAK_FOCUS_DEFAULT)}
+                    aria-label={t('loop.focusCustom')}
+                    className="w-16 rounded-lg border border-border/70 bg-background px-2 py-1.5 text-sm font-bold tabular-nums outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/60"
+                    onChange={(e) => {
+                      setFocusCustom(e.target.value)
+                      const n = Number(e.target.value)
+                      if (Number.isFinite(n) && n > 0) setFocusCount(n)
+                    }}
+                  />
+                </label>
+                <span className="text-xs font-semibold text-muted-foreground">
+                  {plan.total} {t('loop.focusQuestions')}
+                </span>
+              </div>
+              <p className="mt-2 text-[11px] text-muted-foreground">
+                {t('loop.focusSplit', { split, mins })}
+              </p>
+              <Button
+                size="sm"
+                className="mt-3 min-h-11 rounded-full border-0 bg-gradient-to-r from-emerald-700 to-teal-700 px-4 font-semibold text-white shadow-lg shadow-emerald-500/25"
+                disabled={!!busyKey}
+                onClick={() => onWeakFocus(plan)}
+              >
+                <Crosshair className="mr-1.5 h-3.5 w-3.5" />
+                {busyKey === 'weak-focus' ? t('loop.focusCreating') : `${t('loop.focusStart')} (${plan.total})`}
+              </Button>
+            </>
+          )
+        })()}
+      </div>
 
       <div className="mt-4 flex flex-wrap gap-2">
         <Button
@@ -491,6 +569,45 @@ export function ResultScreen({ data: initialData, onBack, fresh = false }: { dat
     }
   }
 
+  /**
+   * Focus on weak areas: a fresh custom set drawn only from this mock's
+   * weakest chapters, sized by the user (20/30/40/any, clamped 5–90 by
+   * planWeakFocus) and split across subjects by marks lost. Fresh
+   * questions only (attemptState 'unattempted') so it tests the chapter,
+   * not memory of this paper.
+   */
+  const weakFocus = async (plan: WeakFocusPlan) => {
+    if (busyKey) return
+    setBusyKey('weak-focus')
+    try {
+      const subjectFilters = Object.fromEntries(
+        Object.entries(plan.chaptersBySubject).map(([sk, chapterKeys]) => [sk, { chapterKeys }]),
+      )
+      const created = await api<{ examId: string; warnings: string[] }>('/api/exam/list', {
+        title: `Focus on weak areas (${plan.total}Q) — ${a.examTitle}`.slice(0, 120),
+        kind: 'custom',
+        totalQuestions: plan.total,
+        subjectCounts: plan.subjectCounts,
+        durationMinutes: Math.min(240, Math.max(10, Math.ceil(plan.total * 2.4))),
+        filters: {
+          attemptState: 'unattempted',
+          subjectKeys: Object.keys(plan.subjectCounts),
+          chapterKeys: [...new Set(Object.values(plan.chaptersBySubject).flat())],
+          subjectFilters,
+        },
+      })
+      if (created.warnings.length) {
+        toast({ title: 'Focus set created with warnings', description: created.warnings.join(' ') })
+      }
+      const started = await api<StartResponse>('/api/exam/start', { examId: created.examId })
+      setActiveReattempt(started)
+    } catch (e) {
+      toast({ title: 'Could not create focus set', description: (e as Error).message, variant: 'destructive' })
+    } finally {
+      setBusyKey(null)
+    }
+  }
+
   const toggleBookmark = async (r: ReviewRow) => {
     if (!r.question.id || busyKey) return
     setBusyKey(`bookmark-${r.question.id}`)
@@ -590,6 +707,7 @@ export function ResultScreen({ data: initialData, onBack, fresh = false }: { dat
           document.getElementById('question-review')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
         }}
         onRetest={() => reattempt('wrongSkipped')}
+        onWeakFocus={weakFocus}
       />
 
       {/* ---------- reattempt + response sheet ---------- */}

@@ -71,6 +71,8 @@ export interface MockLoopReport {
   categoryCounts: { key: string; count: number }[]
   /** weakest chapters by marks lost (wrong + skipped), top 3 with any loss */
   weakChapters: WeakChapterFocus[]
+  /** wider weak set (top 6) used to build the Focus on weak areas set */
+  focusChapters: WeakChapterFocus[]
   /** subject with the worst accuracy among attempted (null if none attempted) */
   weakestSubject: { section: string; accuracy: number; attempted: number } | null
   /** the single biggest lever, in priority order */
@@ -129,10 +131,11 @@ export function buildMockLoop(rows: LoopReviewRow[]): MockLoopReport {
     c.timeSpentSeconds += r.timeSpentSeconds
     byChapter.set(key, c)
   }
-  const weakChapters = [...byChapter.values()]
+  const rankedWeak = [...byChapter.values()]
     .filter((c) => c.wrong + c.skipped > 0)
     .sort((a, b) => b.marksLost - a.marksLost || b.wrong - a.wrong)
-    .slice(0, 3)
+  const weakChapters = rankedWeak.slice(0, 3)
+  const focusChapters = rankedWeak.slice(0, 6)
 
   // Weakest subject by accuracy (only subjects actually attempted).
   const bySubject = new Map<string, { attempted: number; correct: number }>()
@@ -186,7 +189,80 @@ export function buildMockLoop(rows: LoopReviewRow[]): MockLoopReport {
       .map(([key, count]) => ({ key, count }))
       .sort((a, b) => b.count - a.count),
     weakChapters,
+    focusChapters,
     weakestSubject,
     topLever,
   }
+}
+
+// ---------- Focus on weak areas set planner ----------
+
+export const WEAK_FOCUS_MIN = 5
+export const WEAK_FOCUS_MAX = 90
+export const WEAK_FOCUS_DEFAULT = 30
+
+export interface WeakFocusPlan {
+  /** clamped total actually requested */
+  total: number
+  /** exact per-subject question counts (sum === total) */
+  subjectCounts: Record<string, number>
+  /** weak chapter keys to draw from, per subject */
+  chaptersBySubject: Record<string, string[]>
+  /** chapters included, weakest first */
+  chapters: WeakChapterFocus[]
+}
+
+/**
+ * Plan a "Focus on weak areas" set: `total` fresh questions drawn only
+ * from the weakest chapters of this mock, split across subjects in
+ * proportion to the marks each subject's weak chapters lost. The user
+ * picks the size (20 / 30 / 40 / any number); it is clamped to 5–90,
+ * the exam generator's own cap. Chapters without a chapterKey cannot
+ * be filtered on, so they are left out honestly rather than widening
+ * the pool to the whole subject. Returns null when nothing is weak.
+ */
+export function planWeakFocus(
+  focusChapters: WeakChapterFocus[],
+  requestedTotal: number,
+): WeakFocusPlan | null {
+  const usable = focusChapters.filter((c) => c.chapterKey)
+  if (usable.length === 0) return null
+  const total = Math.min(
+    WEAK_FOCUS_MAX,
+    Math.max(WEAK_FOCUS_MIN, Math.round(requestedTotal) || WEAK_FOCUS_DEFAULT),
+  )
+  const weightBySubject = new Map<string, number>()
+  const chaptersBySubject: Record<string, string[]> = {}
+  for (const c of usable) {
+    weightBySubject.set(c.section, (weightBySubject.get(c.section) ?? 0) + Math.max(1, c.marksLost))
+    ;(chaptersBySubject[c.section] ??= []).push(c.chapterKey!)
+  }
+  const subjects = [...weightBySubject.keys()]
+  const weightSum = subjects.reduce((a, s) => a + (weightBySubject.get(s) ?? 0), 0)
+  // Largest-remainder split so the counts sum to exactly `total`.
+  const exact = subjects.map((s) => ({ s, v: (total * (weightBySubject.get(s) ?? 0)) / weightSum }))
+  const subjectCounts: Record<string, number> = {}
+  let assigned = 0
+  for (const { s, v } of exact) {
+    subjectCounts[s] = Math.floor(v)
+    assigned += subjectCounts[s]
+  }
+  const byRemainder = [...exact].sort((a, b) => (b.v % 1) - (a.v % 1))
+  for (let i = 0; assigned < total; i++, assigned++) {
+    subjectCounts[byRemainder[i % byRemainder.length].s]++
+  }
+  // Every weak subject gets at least one question when the set is big
+  // enough to cover them all — steal from the largest allocation.
+  if (total >= subjects.length) {
+    for (const s of subjects) {
+      if (subjectCounts[s] > 0) continue
+      const donor = subjects.reduce((a, b) => (subjectCounts[b] > subjectCounts[a] ? b : a))
+      if (subjectCounts[donor] > 1) {
+        subjectCounts[donor]--
+        subjectCounts[s] = 1
+      }
+    }
+  }
+  for (const s of subjects) if (subjectCounts[s] === 0) delete subjectCounts[s]
+  return { total, subjectCounts, chaptersBySubject, chapters: usable }
 }

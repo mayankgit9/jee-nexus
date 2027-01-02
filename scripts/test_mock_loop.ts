@@ -1,5 +1,5 @@
 // Marks-style mock analysis loop tests. Run: npx tsx scripts/test_mock_loop.ts
-import { buildMockLoop, type LoopReviewRow } from '../src/lib/mockAnalysisLoop'
+import { buildMockLoop, planWeakFocus, type LoopReviewRow } from '../src/lib/mockAnalysisLoop'
 
 let pass = 0
 let fail = 0
@@ -49,6 +49,27 @@ check('clean paper', clean.topLever === 'clean' && clean.weakChapters.length ===
 // Empty attempt does not crash or divide by zero.
 const empty = buildMockLoop([])
 check('empty attempt safe', empty.attemptRate === 0 && empty.accuracy === 0 && empty.weakestSubject === null)
+
+// Focus on weak areas planner: default 30, adjustable 20/40/any, clamped.
+const focus = r.focusChapters
+check('focus chapters wider than top-3 display', focus.length >= r.weakChapters.length && focus[0]?.chapterName === 'Mole Concept')
+const plan30 = planWeakFocus(focus, 30)
+check('focus default-size plan sums to 30', !!plan30 && plan30.total === 30 &&
+  Object.values(plan30.subjectCounts).reduce((a, b) => a + b, 0) === 30)
+check('focus split weighted to biggest loss (physics 10 > chemistry 8)', !!plan30 &&
+  (plan30.subjectCounts.physics ?? 0) > (plan30.subjectCounts.chemistry ?? 0))
+check('focus chapters only from weak chapters', !!plan30 &&
+  Object.values(plan30.chaptersBySubject).flat().every((k) => focus.some((c) => c.chapterKey === k)))
+for (const n of [20, 40, 37]) {
+  const plan = planWeakFocus(focus, n)
+  check(`focus adjustable to ${n}`, !!plan && plan.total === n &&
+    Object.values(plan.subjectCounts).reduce((a, b) => a + b, 0) === n)
+}
+check('focus clamps tiny/huge requests', planWeakFocus(focus, 1)?.total === 5 && planWeakFocus(focus, 500)?.total === 90)
+check('focus every weak subject represented at 30', !!plan30 &&
+  ['physics', 'chemistry', 'mathematics'].every((sk) => (plan30.subjectCounts[sk] ?? 0) >= 1))
+check('focus null on clean paper', planWeakFocus(clean.focusChapters, 30) === null)
+check('focus null when no chapter keys', planWeakFocus(focus.map((c) => ({ ...c, chapterKey: null })), 30) === null)
 
 console.log(`\n${pass} passed, ${fail} failed`)
 process.exit(fail ? 1 : 0)
