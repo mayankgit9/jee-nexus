@@ -31,7 +31,7 @@ function ViewLoading() {
   const { t } = useLanguage()
   return (
     <div role="status" aria-live="polite" className="mx-auto max-w-3xl space-y-3 py-10">
-      <span className="sr-only">{t('common.loading')}</span>
+      <p className="text-sm font-medium text-muted-foreground">{t('common.loading')}</p>
       <div aria-hidden="true" className="nexus-shimmer h-9 w-56 max-w-full rounded-xl bg-muted/50" />
       <div aria-hidden="true" className="nexus-shimmer h-44 rounded-[1.5rem] bg-muted/40" />
       <div aria-hidden="true" className="nexus-shimmer h-44 rounded-[1.5rem] bg-muted/30" />
@@ -158,6 +158,17 @@ function AppShell() {
   const [paletteOpen, setPaletteOpen] = useState(false)
   const [chatUnread, setChatUnread] = useState(0)
   const taxonomyApi = useApi<{ subjects: TaxonomySubject[] }>('/api/taxonomy')
+  // Sign-in detour must not lose context: remember the exact hash (incl.
+  // ?qid= question state) and return there after login/signup.
+  const requireAuth = () => {
+    try {
+      const h = window.location.hash
+      if (h && !h.startsWith('#/login') && !h.startsWith('#/profile')) {
+        sessionStorage.setItem('nx.returnTo', h)
+      }
+    } catch { /* private mode */ }
+    navigate('/login')
+  }
 
   // Poll personal stats (XP source of truth) and watch level transitions.
   const statsApi = useApi<{ stats: { totalAttempts: number; correct: number } | null }>(
@@ -531,7 +542,7 @@ function AppShell() {
 
       <div className="flex min-h-screen min-w-0 flex-1 flex-col">
         {/* top header */}
-        <header className="sticky top-3 z-40 mx-3 mt-3 overflow-hidden rounded-[1.25rem] border border-border/70 bg-background/95 shadow-[0_18px_50px_-24px_rgb(0_0_0/0.5)] ring-1 ring-inset ring-foreground/[0.04] backdrop-blur-2xl supports-[backdrop-filter]:bg-background/90 sm:mx-4 lg:mx-6">
+        <header className="sticky top-3 z-40 mx-3 mt-3 overflow-hidden rounded-[1.25rem] border border-border/70 bg-background shadow-[0_18px_50px_-24px_rgb(0_0_0/0.5)] ring-1 ring-inset ring-foreground/[0.04] sm:mx-4 lg:mx-6">
           <div className="mx-auto flex min-h-14 max-w-6xl flex-wrap items-center justify-between gap-x-1 gap-y-1 px-2 py-2 min-[420px]:gap-x-2 sm:px-4 lg:px-5">
             {/* mobile brand + hamburger */}
             <div className="flex shrink-0 items-center gap-1 min-[420px]:gap-2 lg:hidden">
@@ -636,7 +647,7 @@ function AppShell() {
                     </DropdownMenuContent>
                   </DropdownMenu>
                 ) : (
-                  <Button size="sm" onClick={() => navigate('/login')} className="h-10 shrink-0 gap-1.5 whitespace-nowrap rounded-full bg-gradient-to-r from-indigo-700 to-cyan-700 px-3 text-[13px] font-semibold min-[420px]:px-4 min-[420px]:text-sm text-white shadow-[0_12px_32px_-12px_var(--primary)] transition-all duration-200 hover:-translate-y-px hover:shadow-[0_16px_38px_-12px_var(--primary)] active:translate-y-0 active:scale-[0.98] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+                  <Button size="sm" onClick={requireAuth} className="h-10 shrink-0 gap-1.5 whitespace-nowrap rounded-full bg-gradient-to-r from-indigo-700 to-cyan-700 px-3 text-[13px] font-semibold min-[420px]:px-4 min-[420px]:text-sm text-white shadow-[0_12px_32px_-12px_var(--primary)] transition-all duration-200 hover:-translate-y-px hover:shadow-[0_16px_38px_-12px_var(--primary)] active:translate-y-0 active:scale-[0.98] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
                     <LogIn className="hidden h-4 w-4 min-[420px]:block" /> {t('nav.signIn')}
                   </Button>
                 )
@@ -716,7 +727,7 @@ function AppShell() {
             <AnimatePresence mode="wait">
               <motion.div
                 key={view}
-                initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+                initial={reduceMotion ? false : { opacity: 1, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
                 transition={{ duration: reduceMotion ? 0 : 0.28, ease: [0.2, 0.8, 0.2, 1] }}
@@ -729,7 +740,7 @@ function AppShell() {
                     key={`practice-${paramsKey}`}
                     taxonomy={taxonomy}
                     loggedIn={!!user}
-                    onRequireAuth={() => navigate('/login')}
+                    onRequireAuth={requireAuth}
                     initialSubject={route.params.subject}
                     initialChapters={
                       route.params.chapters ? route.params.chapters.split(',').filter(Boolean) : undefined
@@ -744,8 +755,10 @@ function AppShell() {
                     yearParam={route.params.year}
                     subjectParam={route.params.subject}
                     chapterParam={route.params.chapter}
+                    qidParam={route.params.qid}
+                    searchParam={route.params.search}
                     loggedIn={!!user}
-                    onRequireAuth={() => navigate('/login')}
+                    onRequireAuth={requireAuth}
                   />
                 )}
                 {view === 'pyq-practice' && (
@@ -755,11 +768,11 @@ function AppShell() {
                     subjectParam={route.params.subject}
                     chapterParam={route.params.chapter}
                     loggedIn={!!user}
-                    onRequireAuth={() => navigate('/login')}
+                    onRequireAuth={requireAuth}
                   />
                 )}
-                {view === 'performance' && <PerformanceView onRequireAuth={() => navigate('/login')} />}
-                {view === 'bookmarks' && <BookmarksView loggedIn={!!user} onRequireAuth={() => navigate('/login')} />}
+                {view === 'performance' && <PerformanceView onRequireAuth={requireAuth} />}
+                {view === 'bookmarks' && <BookmarksView loggedIn={!!user} onRequireAuth={requireAuth} />}
                 {view === 'notebook' && <NotebookView />}
                 {view === 'revision' && <RevisionView />}
                 {view === 'formulas' && <FormulasView taxonomy={taxonomy} />}
@@ -770,16 +783,16 @@ function AppShell() {
                     taxonomy={taxonomy}
                     loggedIn={!!user}
                     initialTab={route.params.tab}
-                    onRequireAuth={() => navigate('/login')}
+                    onRequireAuth={requireAuth}
                   />
                 )}
                 {(view === 'login' || view === 'profile' || view === 'settings') && <ProfileView user={user} onUserChange={setUser} />}
-                {view === 'mock' && <MockView loggedIn={!!user} authChecked={authChecked} onRequireAuth={() => navigate('/login')} />}
+                {view === 'mock' && <MockView loggedIn={!!user} authChecked={authChecked} onRequireAuth={requireAuth} />}
                 {view === 'peer-rooms' && <PeerRoomsView key={`peer-rooms-${paramsKey}`} user={user} initialCode={route.params.code} />}
-                {view === 'peer-group' && <PeerGroupView user={user} onRequireAuth={() => navigate('/login')} />}
+                {view === 'peer-group' && <PeerGroupView user={user} onRequireAuth={requireAuth} />}
                 {view === 'doubt-solver' && <DoubtSolverView />}
-                {view === 'community' && <CommunityView key={`community-${route.params.c ?? 'lobby'}`} user={user} loggedIn={!!user} initialConversationId={route.params.c} onRequireAuth={() => navigate('/login')} />}
-                {view === 'leaderboard' && <LeaderboardView user={user} onRequireAuth={() => navigate('/login')} />}
+                {view === 'community' && <CommunityView key={`community-${route.params.c ?? 'lobby'}`} user={user} loggedIn={!!user} initialConversationId={route.params.c} onRequireAuth={requireAuth} />}
+                {view === 'leaderboard' && <LeaderboardView user={user} onRequireAuth={requireAuth} />}
                 {view === 'admin' && <AdminView isAdmin={user?.role === 'admin'} />}
                 {view === 'about' && <AboutView />}
                 {view !== 'home' && view !== 'practice' && view !== 'pyq' && view !== 'pyq-practice' && view !== 'mock' && view !== 'performance' && view !== 'bookmarks' && view !== 'login' && view !== 'profile' && view !== 'settings' && view !== 'admin' && view !== 'community' && view !== 'leaderboard' && view !== 'notebook' && view !== 'revision' && view !== 'formulas' && view !== 'study' && view !== 'planner' && view !== 'peer-rooms' && view !== 'peer-group' && view !== 'doubt-solver' && view !== 'about' && (

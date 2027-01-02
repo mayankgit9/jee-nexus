@@ -56,6 +56,7 @@ const gradingSelect = {
       sourceReferences: true,
       question: {
         select: {
+          publicId: true,
           images: {
             where: { hidden: false, kind: 'solution' },
             select: { kind: true, url: true, altText: true, caption: true },
@@ -65,6 +66,45 @@ const gradingSelect = {
     },
   },
 } satisfies Prisma.QuestionSelect
+
+
+const PEER_MIN_SAMPLE = 10
+
+/** Real peer distribution from recorded practice attempts. Percentages are
+ *  only computed at/above the minimum sample — below it the client shows an
+ *  honest "not enough attempts yet" instead of invented numbers. */
+async function peerStatsFor(prisma: ReturnType<typeof dbClient>, questionId: string, optionCount: number) {
+  const attempts = await prisma.attempt.findMany({
+    where: { questionId, isCorrect: { not: null } },
+    orderBy: { createdAt: 'desc' },
+    take: 2000,
+    select: { selectedOptions: true, isCorrect: true, timeSpentSeconds: true },
+  }).catch(() => [])
+  const total = attempts.length
+  const enoughData = total >= PEER_MIN_SAMPLE
+  if (!enoughData) {
+    return { totalAttempts: total, enoughData: false, optionPercents: null, correctPercent: null, avgTimeSeconds: null }
+  }
+  const counts = new Array(Math.max(optionCount, 0)).fill(0)
+  let correct = 0
+  const times: number[] = []
+  for (const a of attempts) {
+    if (a.isCorrect) correct++
+    if (Array.isArray(a.selectedOptions)) {
+      for (const i of a.selectedOptions as number[]) if (i >= 0 && i < counts.length) counts[i]++
+    }
+    if (a.timeSpentSeconds > 0 && a.timeSpentSeconds <= 1800) times.push(a.timeSpentSeconds)
+  }
+  return {
+    totalAttempts: total,
+    enoughData: true,
+    optionPercents: counts.map((c) => Math.round((c / total) * 100)),
+    correctPercent: Math.round((correct / total) * 100),
+    avgTimeSeconds: times.length >= PEER_MIN_SAMPLE
+      ? Math.round(times.reduce((x, y) => x + y, 0) / times.length)
+      : null,
+  }
+}
 
 /** Submit an answer for a practice question: grade it server-side, record attempt, return solution.
  *  0019 additions: hintsUsed tracking, offline sync idempotency (clientKey),
@@ -109,6 +149,7 @@ export async function POST(req: NextRequest) {
               numericalAnswer: question.numericalAnswer ? Number(question.numericalAnswer) : undefined,
               numericalTolerance: question.numericalTolerance ? Number(question.numericalTolerance) : undefined,
               solution: question.solution ? toPublicSolution(question.solution) : null,
+              peerStats: await peerStatsFor(prisma, question.id, question._count.options),
             },
             alreadySynced: true,
           })
@@ -239,6 +280,19 @@ export async function POST(req: NextRequest) {
     // Guests get the answer + solution AFTER submitting an answer (or an
     // explicit library "Just show solution" reveal) — never before, so the
     // question payload itself stays leak-free. Rate limit above caps scraping.
+    //
+    // Retry-before-reveal (Marks-style, practice/PYQ/daily only — exam flows
+    // never call this route): when the client asks to defer and the first
+    // answer is wrong, return ONLY the verdict. No correct option, no
+    // solution, no peer distribution in the payload until the student
+    // retries correctly or explicitly reveals.
+    const deferReveal =
+      body.deferReveal === true && submittedSomething && isCorrect === false && body.revealSolution !== true
+    if (deferReveal) {
+      return Response.json({
+        result: { isCorrect: false, counted, retryAvailable: true, solution: null, peerStats: null },
+      })
+    }
     const revealAnswers = submittedSomething || body.revealSolution === true
     return Response.json({
       result: {
@@ -250,7 +304,8 @@ export async function POST(req: NextRequest) {
           numericalAnswer: question.numericalAnswer ? Number(question.numericalAnswer) : undefined,
           numericalTolerance: question.numericalTolerance ? Number(question.numericalTolerance) : undefined,
           solution: question.solution ? toPublicSolution(question.solution) : null,
-        } : { solution: null }),
+          peerStats: await peerStatsFor(prisma, question.id, question._count.options),
+        } : { solution: null, peerStats: null }),
       },
     })
   } catch (err) {

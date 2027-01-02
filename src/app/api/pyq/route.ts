@@ -11,6 +11,7 @@ import {
   isCanonicalPyqId,
 } from '@/lib/canonicalPyq'
 import { CANONICAL_CHAPTER_YEAR_COUNTS } from '@/lib/canonicalChapterCounts'
+import { searchTokens } from '@/lib/questionExperience'
 
 // Every mode of this route is count-bearing and/or personalised (progress,
 // bookmarks, attempt status): never let an HTTP/edge/SW cache serve a
@@ -86,11 +87,23 @@ export async function GET(req: NextRequest) {
           sIds = []
           sTotal = 0
         } else if (spec !== null) {
-          // literal substring match: escape LIKE wildcards in the term
-          const pattern = `%${search.replace(/[\\%_]/g, '\\$&')}%`
+          // Token AND-search (2027-01-02): an exact-phrase substring search
+          // returned 0 for "monochlorination of n-butane" because the stem
+          // reads "n-Butane on monochlorination …". Every meaningful token
+          // must appear (stem, subtopic or chapter name); exact-phrase hits
+          // rank first. If AND finds nothing, fall back to ranked OR.
+          const tokens = searchTokens(search)
+          const like = (t: string) => `%${t.replace(/[\\%_]/g, '\\$&')}%`
+          const tokenCond = (t: string) => Prisma.sql`(
+            q.text ILIKE ${like(t)} ESCAPE '\'
+            OR COALESCE(q.subtopic, '') ILIKE ${like(t)} ESCAPE '\'
+            OR EXISTS (SELECT 1 FROM chapters ch WHERE ch.id = q.chapter_id AND ch.name ILIKE ${like(t)} ESCAPE '\')
+          )`
           const conditions: Prisma.Sql[] = [
             Prisma.sql`q.verification_status <> 'rejected'`,
-            Prisma.sql`q.text ILIKE ${pattern} ESCAPE '\'`,
+            ...(tokens.length > 1
+              ? tokens.map(tokenCond)
+              : [Prisma.sql`q.text ILIKE ${like(search)} ESCAPE '\'`]),
           ]
           if (sYear !== null) conditions.push(Prisma.sql`q.source_year = ${sYear}`)
           if (sSubject) {
@@ -116,16 +129,33 @@ export async function GET(req: NextRequest) {
               ON c.prefix = left(q.public_id, 14)
              AND length(q.public_id) = 17
              AND substring(q.public_id FROM '-([0-9][0-9])$')::int BETWEEN c.lo AND c.hi`
-          const rows = await prisma.$queryRaw<{ id: string; total: bigint }[]>(Prisma.sql`
-            WITH ${canonCte}
-            SELECT q.id, count(*) OVER () AS total
-            FROM questions q
-            ${canonJoin}
-            WHERE ${Prisma.join(conditions, ' AND ')}
-            ORDER BY q.source_year DESC, q.source_date ASC, q.source_shift ASC,
-                     q.source_question_number ASC, q.public_id ASC
-            LIMIT ${pageSize} OFFSET ${(sPage - 1) * pageSize}
-          `)
+          const exactPattern = like(search)
+          const runSearch = (conds: Prisma.Sql[], rankByMatches: boolean) =>
+            prisma.$queryRaw<{ id: string; total: bigint }[]>(Prisma.sql`
+              WITH ${canonCte}
+              SELECT q.id, count(*) OVER () AS total
+              FROM questions q
+              ${canonJoin}
+              WHERE ${Prisma.join(conds, ' AND ')}
+              ORDER BY
+                CASE WHEN q.text ILIKE ${exactPattern} ESCAPE '\' THEN 0 ELSE 1 END,
+                ${rankByMatches && tokens.length > 1
+                  ? Prisma.sql`(${Prisma.join(tokens.map((t) => Prisma.sql`CASE WHEN q.text ILIKE ${like(t)} ESCAPE '\' THEN 1 ELSE 0 END`), ' + ')}) DESC,`
+                  : Prisma.empty}
+                q.source_year DESC, q.source_date ASC, q.source_shift ASC,
+                q.source_question_number ASC, q.public_id ASC
+              LIMIT ${pageSize} OFFSET ${(sPage - 1) * pageSize}
+            `)
+          let rows = await runSearch(conditions, false)
+          if (rows.length === 0 && sPage === 1 && tokens.length > 1) {
+            // fuzzy fallback: any token, best matches first
+            const orConds: Prisma.Sql[] = [
+              Prisma.sql`q.verification_status <> 'rejected'`,
+              Prisma.sql`(${Prisma.join(tokens.map(tokenCond), ' OR ')})`,
+              ...conditions.filter((_, i) => i > tokens.length),
+            ]
+            rows = await runSearch(orConds, true)
+          }
           sIds = rows.map((r) => r.id)
           if (rows.length > 0) {
             sTotal = Number(rows[0].total)

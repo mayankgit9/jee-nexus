@@ -1,7 +1,7 @@
 'use client'
 
 // JEE NEXUS — year-wise PYQ library
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import { Library, Calendar, ChevronRight, ChevronLeft, ArrowLeft, Search, X, FileStack } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -16,6 +16,7 @@ import { useApi, navigate, SUBJECT_COLORS } from '@/lib/client'
 import type { PublicQuestion } from '@/lib/types'
 import { toast } from '@/hooks/use-toast'
 import { cn } from '@/lib/utils'
+import { formatSourceLabel } from '@/lib/questionExperience'
 
 
 
@@ -39,8 +40,9 @@ const STATUS_META: Record<AttemptStatus, { label: string; className: string }> =
   unattempted: { label: 'unattempted', className: 'text-muted-foreground' },
 }
 
-export function PyqView({ yearParam, subjectParam, chapterParam, loggedIn, onRequireAuth }: {
+export function PyqView({ yearParam, subjectParam, chapterParam, qidParam, searchParam, loggedIn, onRequireAuth }: {
   yearParam?: string; subjectParam?: string; chapterParam?: string
+  qidParam?: string; searchParam?: string
   loggedIn: boolean; onRequireAuth: () => void
 }) {
   // NaN guard: #/pyq/abc used to yield year=NaN (truthy path, broken
@@ -50,10 +52,9 @@ export function PyqView({ yearParam, subjectParam, chapterParam, loggedIn, onReq
     parsedYear !== null && Number.isInteger(parsedYear) && parsedYear >= 2000 && parsedYear <= 2100
       ? parsedYear
       : null
-  const [openedQuestion, setOpenedQuestion] = useState<PublicQuestion | null>(null)
   // full-text search across the whole bank (independent of the year browse flow)
-  const [searchInput, setSearchInput] = useState('')
-  const [searchQuery, setSearchQuery] = useState('')
+  const [searchInput, setSearchInput] = useState(searchParam ?? '')
+  const [searchQuery, setSearchQuery] = useState(searchParam ?? '')
   const [searchPage, setSearchPage] = useState(1)
 
   const yearsData = useApi<{ years: YearData[] }>(year == null && !searchQuery ? '/api/pyq' : null)
@@ -87,27 +88,85 @@ export function PyqView({ yearParam, subjectParam, chapterParam, loggedIn, onReq
     : null
   const list = useApi<QuestionList>(listKey ? `${listKey}&page=${page}` : null, [page])
 
-  const openQuestion = async (q: PublicQuestion) => {
-    // Attempt-first: open the card fresh so the student can try it before
-    // seeing the answer. "Just show solution" (allowReveal) covers readers
-    // who only want the reference-book experience — it fetches the solution
-    // without grading and without recording an attempt.
-    setOpenedQuestion(q)
+  // Question state lives in the hash (?qid=PUBLICID) so browser Back,
+  // refresh and the sign-in detour all restore the exact question.
+  const basePath = year != null
+    ? `/pyq/${year}${subjectParam ? `/${subjectParam}` : ''}`
+    : '/pyq'
+  const openQuestion = (q: PublicQuestion, siblings?: PublicQuestion[]) => {
+    if (siblings?.length) {
+      try { sessionStorage.setItem('nx.pyqList', JSON.stringify(siblings.map((x) => x.publicId))) } catch { /* noop */ }
+    }
+    const qs = new URLSearchParams()
+    if (searchQuery && year == null) qs.set('search', searchQuery)
+    if (chapterFilter !== 'all' && subjectParam) qs.set('chapter', chapterFilter)
+    qs.set('qid', q.publicId)
+    navigate(`${basePath}?${qs.toString()}`)
   }
+  const [qidQuestion, setQidQuestion] = useState<PublicQuestion | null>(null)
+  const [qidError, setQidError] = useState<string | null>(null)
+  useEffect(() => {
+    if (!qidParam) return
+    let alive = true
+    fetch(`/api/questions/detail?publicId=${encodeURIComponent(qidParam)}`)
+      .then(async (r) => {
+        const d = await r.json().catch(() => ({}))
+        if (!r.ok) throw new Error(d.error ?? 'Question not found')
+        return d as { question: PublicQuestion }
+      })
+      .then((d) => { if (alive) setQidQuestion(d.question) })
+      .catch((e) => { if (alive) setQidError((e as Error).message) })
+    return () => { alive = false }
+  }, [qidParam])
 
   // ---------- single question browse ----------
-  if (openedQuestion) {
+  if (qidParam) {
+    let siblings: string[] = []
+    try { siblings = JSON.parse(sessionStorage.getItem('nx.pyqList') ?? '[]') as string[] } catch { siblings = [] }
+    const pos = siblings.indexOf(qidParam)
+    const goSibling = (delta: number) => {
+      const target = siblings[pos + delta]
+      if (!target) return
+      const qs = new URLSearchParams()
+      if (searchQuery && year == null) qs.set('search', searchQuery)
+      if (chapterFilter !== 'all' && subjectParam) qs.set('chapter', chapterFilter)
+      qs.set('qid', target)
+      navigate(`${basePath}?${qs.toString()}`)
+    }
+    const backQs = new URLSearchParams()
+    if (searchQuery && year == null) backQs.set('search', searchQuery)
+    if (chapterFilter !== 'all' && subjectParam) backQs.set('chapter', chapterFilter)
     return (
       <div className="mx-auto max-w-3xl">
-        <Button variant="ghost" size="sm" onClick={() => setOpenedQuestion(null)} className="mb-5 rounded-full border border-border/70 bg-card/70 px-4 backdrop-blur hover:bg-primary/[0.08] hover:text-primary">
+        <Button variant="ghost" size="sm" onClick={() => navigate(backQs.toString() ? `${basePath}?${backQs.toString()}` : basePath)} className="mb-5 rounded-full border border-border bg-card px-4 text-card-foreground hover:bg-primary/[0.08] hover:text-primary">
           <ArrowLeft className="mr-2 h-4 w-4" /> Back to list
         </Button>
-        <QuestionCard
-          question={openedQuestion}
-          allowReveal
-          loggedIn={loggedIn}
-          onRequireAuth={onRequireAuth}
-        />
+        {qidError && (
+          <p className="rounded-[1.5rem] border border-dashed border-border bg-card p-8 text-center text-sm text-muted-foreground">
+            {qidError} — it may have been removed from the bank.
+          </p>
+        )}
+        {(!qidQuestion || qidQuestion.publicId !== qidParam) && !qidError && (
+          <div className="space-y-3" role="status" aria-label="Loading question">
+            <p className="text-sm font-medium text-muted-foreground">Loading question…</p>
+            <Skeleton className="h-40" /><Skeleton className="h-28" />
+          </div>
+        )}
+        {qidQuestion && qidQuestion.publicId === qidParam && (
+          <QuestionCard
+            key={qidQuestion.id}
+            question={qidQuestion}
+            allowReveal
+            loggedIn={loggedIn}
+            onRequireAuth={onRequireAuth}
+            index={pos >= 0 ? pos : undefined}
+            total={pos >= 0 ? siblings.length : undefined}
+            onPrev={() => goSibling(-1)}
+            onNext={() => goSibling(1)}
+            hasPrev={pos > 0}
+            hasNext={pos >= 0 && pos < siblings.length - 1}
+          />
+        )}
       </div>
     )
   }
@@ -116,7 +175,7 @@ export function PyqView({ yearParam, subjectParam, chapterParam, loggedIn, onReq
   if (year == null) {
     return (
       <div className="mx-auto max-w-4xl">
-        <div className="relative overflow-hidden rounded-[2rem] border border-border/70 bg-gradient-to-br from-primary/[0.12] via-card/80 to-subj-physics/[0.08] p-6 shadow-[var(--shadow-pop)] backdrop-blur-xl sm:p-8">
+        <div className="relative overflow-hidden rounded-[2rem] border border-border/70 bg-gradient-to-br from-primary/[0.12] via-card to-subj-physics/[0.08] p-6 shadow-[var(--shadow-pop)] backdrop-blur-xl sm:p-8">
           <div aria-hidden className="pointer-events-none absolute -right-16 -top-20 size-56 rounded-full bg-subj-physics/15 blur-3xl" />
           <div aria-hidden className="pointer-events-none absolute -bottom-24 left-1/3 size-48 rounded-full bg-amber-400/10 blur-3xl" />
           <div className="relative">
@@ -141,6 +200,7 @@ export function PyqView({ yearParam, subjectParam, chapterParam, loggedIn, onReq
               }
               setSearchPage(1)
               setSearchQuery(t)
+              navigate(`/pyq?search=${encodeURIComponent(t)}`)
             }}
           >
             <div className="relative flex-1">
@@ -167,7 +227,7 @@ export function PyqView({ yearParam, subjectParam, chapterParam, loggedIn, onReq
               <Button
                 variant="ghost"
                 size="sm"
-                onClick={() => { setSearchQuery(''); setSearchInput('') }}
+                onClick={() => { setSearchQuery(''); setSearchInput(''); navigate('/pyq') }}
               >
                 <X className="mr-1.5 h-3.5 w-3.5" /> Clear
               </Button>
@@ -189,7 +249,7 @@ export function PyqView({ yearParam, subjectParam, chapterParam, loggedIn, onReq
               </p>
             )}
             {searchResults.data && searchResults.data.questions.length === 0 && (
-              <div className="mt-6 rounded-[2rem] border border-dashed border-border bg-card/60 p-12 text-center text-sm leading-relaxed text-muted-foreground backdrop-blur-xl">
+              <div className="mt-6 rounded-[2rem] border border-dashed border-border bg-card text-card-foreground p-12 text-center text-sm leading-relaxed text-muted-foreground backdrop-blur-xl">
                 No question mentions “{searchQuery}” yet. Try a shorter or more common keyword.
               </div>
             )}
@@ -201,7 +261,7 @@ export function PyqView({ yearParam, subjectParam, chapterParam, loggedIn, onReq
                     <button
                       key={q.id}
                       type="button"
-                      onClick={() => setOpenedQuestion(q)}
+                      onClick={() => openQuestion(q, searchResults.data?.questions)}
                       className="surface surface-hover group relative w-full overflow-hidden rounded-[1.75rem] p-5 text-left backdrop-blur-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 sm:p-6"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
@@ -211,7 +271,7 @@ export function PyqView({ yearParam, subjectParam, chapterParam, loggedIn, onReq
                           </span>
                           {q.chapter.name}
                         </span>
-                        <span>{q.sourceShift ?? ''} {q.sourceQuestionNumber != null ? `· Q${q.sourceQuestionNumber}` : ''}</span>
+                        <span>{formatSourceLabel(q)}</span>
                       </div>
                       <div className="mt-3 line-clamp-3 pb-0.5 text-[15px] leading-[1.75] opacity-95 [&_.katex]:text-[0.95em]">
                         {/* math renders properly — raw-stripped formulas ("frac{V}{I}") read as broken text */}
@@ -225,7 +285,7 @@ export function PyqView({ yearParam, subjectParam, chapterParam, loggedIn, onReq
                     <Button variant="outline" size="sm" disabled={searchPage <= 1} onClick={() => setSearchPage(searchPage - 1)}>
                       <ChevronLeft className="h-4 w-4" /> Prev
                     </Button>
-                    <span className="rounded-full border border-border/70 bg-card/70 px-3.5 py-1.5 font-mono text-sm tabular-nums backdrop-blur">{searchPage} / {searchResults.data.pageCount}</span>
+                    <span className="rounded-full border border-border/70 bg-card text-card-foreground px-3.5 py-1.5 font-mono text-sm tabular-nums backdrop-blur">{searchPage} / {searchResults.data.pageCount}</span>
                     <Button variant="outline" size="sm" disabled={searchPage >= searchResults.data.pageCount} onClick={() => setSearchPage(searchPage + 1)}>
                       Next <ChevronRight className="h-4 w-4" />
                     </Button>
@@ -260,7 +320,7 @@ export function PyqView({ yearParam, subjectParam, chapterParam, loggedIn, onReq
                     onClick={() => navigate(`/pyq/${y}`)}
                     className={cn(
                       'group relative w-full overflow-hidden rounded-[1.75rem] p-6 text-left backdrop-blur-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60',
-                      total > 0 ? 'surface surface-hover' : 'border border-dashed border-border/60 bg-card/40 opacity-70'
+                      total > 0 ? 'surface surface-hover' : 'border border-dashed border-border/60 bg-card text-card-foreground opacity-70'
                     )}
                   >
                     <div className="flex items-center justify-between">
@@ -310,7 +370,7 @@ export function PyqView({ yearParam, subjectParam, chapterParam, loggedIn, onReq
   if (!subjectParam) {
     return (
       <div className="mx-auto max-w-4xl">
-        <Button variant="ghost" size="sm" onClick={() => navigate('/pyq')} className="mb-5 rounded-full border border-border/70 bg-card/70 px-4 backdrop-blur hover:bg-primary/[0.08] hover:text-primary">
+        <Button variant="ghost" size="sm" onClick={() => navigate('/pyq')} className="mb-5 rounded-full border border-border/70 bg-card text-card-foreground px-4 backdrop-blur hover:bg-primary/[0.08] hover:text-primary">
           <ArrowLeft className="mr-2 h-4 w-4" /> All years
         </Button>
         <h1 className="font-display text-4xl font-bold tracking-tight sm:text-5xl">JEE Main <span className="text-gradient-nexus">{year}</span></h1>
@@ -330,7 +390,7 @@ export function PyqView({ yearParam, subjectParam, chapterParam, loggedIn, onReq
               const totalQ = s.chapters.reduce((a, c) => a + c.questionCount, 0)
               const attempted = s.chapters.reduce((a, c) => a + c.attempted, 0)
               return (
-                <Card key={s.key} className="overflow-hidden rounded-[2rem] border-border/70 bg-card/85 shadow-[var(--shadow-pop)] backdrop-blur-xl">
+                <Card key={s.key} className="overflow-hidden rounded-[2rem] border-border/70 bg-card text-card-foreground shadow-[var(--shadow-pop)]">
                   <CardContent className="p-5 sm:p-7">
                     <button type="button" className="group flex w-full items-center justify-between gap-3 rounded-2xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
                       onClick={() => navigate(`/pyq/${year}/${s.key}`)}>
@@ -377,7 +437,7 @@ export function PyqView({ yearParam, subjectParam, chapterParam, loggedIn, onReq
   // ---------- question list ----------
   return (
     <div className="mx-auto max-w-3xl">
-      <Button variant="ghost" size="sm" onClick={() => navigate(`/pyq/${year}`)} className="mb-5 rounded-full border border-border/70 bg-card/70 px-4 backdrop-blur hover:bg-primary/[0.08] hover:text-primary">
+      <Button variant="ghost" size="sm" onClick={() => navigate(`/pyq/${year}`)} className="mb-5 rounded-full border border-border/70 bg-card text-card-foreground px-4 backdrop-blur hover:bg-primary/[0.08] hover:text-primary">
         <ArrowLeft className="mr-2 h-4 w-4" /> {year} breakdown
       </Button>
       <h1 className="font-display text-4xl font-bold tracking-tight capitalize sm:text-[2.6rem]">
@@ -385,7 +445,7 @@ export function PyqView({ yearParam, subjectParam, chapterParam, loggedIn, onReq
       </h1>
       {chapterFilter !== 'all' && <p className="mt-1 text-sm text-muted-foreground">Chapter filter: {chapterFilter.split(':')[1]?.replace(/-/g, ' ')}</p>}
 
-      <div className="mt-6 flex flex-wrap items-center gap-2 rounded-[1.75rem] border border-border/70 bg-card/70 p-3 shadow-[var(--shadow-card)] backdrop-blur-xl [&_[data-slot=select-trigger]]:h-11 [&_[data-slot=select-trigger]]:rounded-full [&_[data-slot=select-trigger]]:border-border/80 [&_[data-slot=select-trigger]]:bg-background/60 [&_[data-slot=select-trigger]]:px-4">
+      <div className="mt-6 flex flex-wrap items-center gap-2 rounded-[1.75rem] border border-border/70 bg-card text-card-foreground p-3 shadow-[var(--shadow-card)] backdrop-blur-xl [&_[data-slot=select-trigger]]:h-11 [&_[data-slot=select-trigger]]:rounded-full [&_[data-slot=select-trigger]]:border-border/80 [&_[data-slot=select-trigger]]:bg-background/60 [&_[data-slot=select-trigger]]:px-4">
         <Select value={shiftFilter} onValueChange={(v) => { setShiftFilter(v); setPage(1) }}>
           <SelectTrigger className="h-9 w-[150px] text-xs"><SelectValue placeholder="Shift" /></SelectTrigger>
           <SelectContent>
@@ -476,7 +536,7 @@ export function PyqView({ yearParam, subjectParam, chapterParam, loggedIn, onReq
         </p>
       )}
       {list.data && list.data.questions.length === 0 && (
-        <div className="mt-8 rounded-[2rem] border border-dashed border-border bg-card/60 p-12 text-center text-sm leading-relaxed text-muted-foreground backdrop-blur-xl">
+        <div className="mt-8 rounded-[2rem] border border-dashed border-border bg-card text-card-foreground p-12 text-center text-sm leading-relaxed text-muted-foreground backdrop-blur-xl">
           {statusFilter === 'incorrect'
             ? 'No incorrect questions here — nice. Try the unattempted filter for fresh ones.'
             : statusFilter === 'correct'
@@ -492,12 +552,12 @@ export function PyqView({ yearParam, subjectParam, chapterParam, loggedIn, onReq
               <button
                 key={q.id}
                 type="button"
-                onClick={() => openQuestion(q)}
+                onClick={() => openQuestion(q, list.data?.questions)}
                 className="surface surface-hover group relative w-full overflow-hidden rounded-[1.75rem] p-5 text-left backdrop-blur-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 sm:p-6"
               >
                 <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
                   <span>{q.publicId} · {q.chapter.name}</span>
-                  <span>{q.sourceShift ?? ''} {q.sourceQuestionNumber != null ? `· Q${q.sourceQuestionNumber}` : ''}</span>
+                  <span>{formatSourceLabel(q)}</span>
                 </div>
                 <div className="mt-3 line-clamp-3 pb-0.5 text-[15px] leading-[1.75] opacity-95 [&_.katex]:text-[0.95em]">
                   <MathText text={previewText(q.text)} />
@@ -520,7 +580,7 @@ export function PyqView({ yearParam, subjectParam, chapterParam, loggedIn, onReq
               <Button variant="outline" size="sm" disabled={page <= 1} onClick={() => setPage(page - 1)}>
                 <ChevronLeft className="h-4 w-4" /> Prev
               </Button>
-              <span className="rounded-full border border-border/70 bg-card/70 px-3.5 py-1.5 font-mono text-sm tabular-nums backdrop-blur">{page} / {list.data.pageCount}</span>
+              <span className="rounded-full border border-border/70 bg-card text-card-foreground px-3.5 py-1.5 font-mono text-sm tabular-nums backdrop-blur">{page} / {list.data.pageCount}</span>
               <Button variant="outline" size="sm" disabled={page >= list.data.pageCount} onClick={() => setPage(page + 1)}>
                 Next <ChevronRight className="h-4 w-4" />
               </Button>

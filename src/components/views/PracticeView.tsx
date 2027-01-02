@@ -271,8 +271,9 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
     setResults((r) => [...r, { result, time }])
     if (result.isCorrect !== null) bumpLocalActivity()
     if (isDaily && daily && session?.[qIndex]) {
-      recordDailyLocal(daily.date, session[qIndex].id, result.isCorrect)
-      setDailyResults((m) => ({ ...m, [session[qIndex].id]: result }))
+      const first = result.firstAttemptCorrect ?? result.isCorrect
+      recordDailyLocal(daily.date, session[qIndex].id, first)
+      setDailyResults((m) => ({ ...m, [session[qIndex].id]: { ...result, isCorrect: first } }))
     }
   }
 
@@ -330,7 +331,7 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
   }
   if (isDaily && dailyError) {
     return (
-      <div className="mx-auto max-w-lg rounded-[2rem] border border-dashed border-border bg-card/60 p-10 text-center shadow-[var(--shadow-card)] backdrop-blur-xl">
+      <div className="mx-auto max-w-lg rounded-[2rem] border border-dashed border-border bg-card text-card-foreground p-10 text-center shadow-[var(--shadow-card)] backdrop-blur-xl">
         <CalendarCheck className="mx-auto size-14 rounded-[1.3rem] bg-primary/10 p-3.5 text-primary ring-1 ring-inset ring-primary/25" />
         <h2 className="mt-5 font-display text-xl font-semibold tracking-tight">{t('practice.couldNotLoadChallenge')}</h2>
         <p className="mt-2 text-sm text-muted-foreground">{t('practice.checkConnection')}</p>
@@ -350,7 +351,7 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
   // ---------- retry: failure states ----------
   if (retryParam && retryError) {
     return (
-      <div className="mx-auto max-w-lg rounded-[2rem] border border-dashed border-border bg-card/60 p-10 text-center shadow-[var(--shadow-card)] backdrop-blur-xl">
+      <div className="mx-auto max-w-lg rounded-[2rem] border border-dashed border-border bg-card text-card-foreground p-10 text-center shadow-[var(--shadow-card)] backdrop-blur-xl">
         <NotebookPen className="mx-auto size-14 rounded-[1.3rem] bg-primary/10 p-3.5 text-primary ring-1 ring-inset ring-primary/25" />
         <h2 className="mt-5 font-display text-xl font-semibold tracking-tight">{t('practice.couldNotLoadQuestion')}</h2>
         <p className="mt-2 text-sm text-muted-foreground">{t('practice.mayBeRemoved')}</p>
@@ -383,7 +384,7 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
       : null
     return (
       <div className="mx-auto max-w-3xl">
-        <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-full border border-border/70 bg-card/70 py-1.5 pl-4 pr-1.5 shadow-[var(--shadow-card)] backdrop-blur-xl">
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-full border border-border/70 bg-card text-card-foreground py-1.5 pl-4 pr-1.5 shadow-[var(--shadow-card)] backdrop-blur-xl">
           <div className="flex items-center gap-2 text-sm font-medium">
             <NotebookPen className="h-4 w-4 text-amber-500" />
             <span>Mistake retry — attempt it cleanly, no peeking</span>
@@ -439,7 +440,7 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
     const totalTime = results.reduce((a, r) => a + r.time, 0)
     return (
       <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mx-auto max-w-2xl">
-        <Card className="overflow-hidden rounded-[2rem] border-border/70 bg-card/85 shadow-[var(--shadow-pop)] backdrop-blur-xl">
+        <Card className="overflow-hidden rounded-[2rem] border-border/70 bg-card text-card-foreground shadow-[var(--shadow-pop)]">
           <CardHeader className="text-center">
             {isDaily ? (
               <>
@@ -516,7 +517,7 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
     return (
       <div className="mx-auto max-w-3xl">
         {isDaily ? (
-          <div className="mb-5 rounded-[1.5rem] border border-border/70 bg-card/70 p-3 shadow-[var(--shadow-card)] backdrop-blur-xl">
+          <div className="mb-5 rounded-[1.5rem] border border-border/70 bg-card text-card-foreground p-3 shadow-[var(--shadow-card)] backdrop-blur-xl">
             <div className="flex flex-wrap items-center justify-between gap-3 pl-1">
               <div className="flex items-center gap-2 text-sm font-medium">
                 <CalendarCheck className="h-4 w-4 text-amber-500" />
@@ -545,7 +546,7 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
           </div>
         ) : (
           <>
-            <div className="mb-3 flex flex-wrap items-center justify-between gap-3 rounded-full border border-border/70 bg-card/70 py-1.5 pl-4 pr-1.5 shadow-[var(--shadow-card)] backdrop-blur-xl">
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-3 rounded-full border border-border/70 bg-card text-card-foreground py-1.5 pl-4 pr-1.5 shadow-[var(--shadow-card)] backdrop-blur-xl">
               <div className="flex items-center gap-2.5 text-sm">
                 <span className="flex size-8 items-center justify-center rounded-full bg-[image:var(--nx-grad)] text-white"><Dice5 className="h-4 w-4" /></span>
                 <span className="font-medium">Question {qIndex + 1}</span>
@@ -570,9 +571,17 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
           onSubmit={recordResult}
           loggedIn={loggedIn}
           onRequireAuth={onRequireAuth}
+          onPrev={() => { if (qIndex > 0) { setQIndex(qIndex - 1); window.scrollTo({ top: 0 }) } }}
+          onNext={next}
+          hasPrev={qIndex > 0}
+          hasNext
         />
 
-        <div className="mt-5 flex justify-end">
+        <div className="mt-5 flex justify-between gap-3">
+          <Button variant="outline" size="lg" className="h-12 rounded-full px-6" disabled={qIndex === 0}
+            onClick={() => { setQIndex(qIndex - 1); window.scrollTo({ top: 0 }) }}>
+            Previous
+          </Button>
           <Button onClick={next} size="lg" className="h-12 min-w-[200px] rounded-full px-7 bg-[image:var(--nx-grad)] text-white shadow-[0_12px_30px_-12px] shadow-primary/60 hover:brightness-110" disabled={loading}>
             {loading ? t('practice.loadingMore') : t('practice.nextQuestion')}
             <ArrowRight className="ml-2 h-4 w-4" />
@@ -585,7 +594,7 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
   // ---------- filter / setup screen ----------
   return (
     <div className="mx-auto max-w-3xl">
-      <div className="relative overflow-hidden rounded-[2rem] border border-border/70 bg-gradient-to-br from-primary/[0.12] via-card/80 to-subj-physics/[0.08] p-6 shadow-[var(--shadow-pop)] backdrop-blur-xl sm:p-8">
+      <div className="relative overflow-hidden rounded-[2rem] border border-border/70 bg-gradient-to-br from-primary/[0.12] via-card to-subj-physics/[0.08] p-6 shadow-[var(--shadow-pop)] backdrop-blur-xl sm:p-8">
         <div aria-hidden className="pointer-events-none absolute -right-16 -top-20 size-56 rounded-full bg-subj-physics/15 blur-3xl" />
         <div aria-hidden className="pointer-events-none absolute -bottom-24 left-1/3 size-48 rounded-full bg-amber-400/10 blur-3xl" />
         <div className="relative">
@@ -601,7 +610,7 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
         </div>
       </div>
 
-      <Card className="mt-5 overflow-hidden rounded-[2rem] border-border/70 bg-card/85 shadow-[var(--shadow-pop)] backdrop-blur-xl">
+      <Card className="mt-5 overflow-hidden rounded-[2rem] border-border/70 bg-card text-card-foreground shadow-[var(--shadow-pop)]">
         <CardHeader className="pb-2 pt-6 sm:px-7">
           <CardTitle className="flex items-center gap-2.5 font-display text-lg tracking-tight"><span aria-hidden className="flex size-9 items-center justify-center rounded-2xl bg-[image:var(--nx-grad)] text-white shadow-[0_10px_24px_-10px] shadow-primary/70"><Filter className="size-4" /></span> {t('practice.sessionSetup')}</CardTitle>
         </CardHeader>

@@ -5,6 +5,7 @@ import { Prisma } from '@prisma/client'
 import type { Difficulty, QuestionType } from '@prisma/client'
 import type { PublicQuestion, QuestionSolution } from '@/lib/types'
 import { canonicalPyqIdsFiltered } from '@/lib/canonicalPyq'
+import { CURATED_SOLUTIONS, CURATED_PUBLIC_META } from '@/lib/curatedSolutions'
 
 /** Json columns (jsonb) already arrive parsed — coerce safely to string[] */
 function asStringArray(v: Prisma.JsonValue | null | undefined): string[] {
@@ -114,12 +115,13 @@ export function publicQuestionSelect(userId?: string): Prisma.QuestionSelect {
 
 export function toPublicQuestion(q: PublicQuestionInput): PublicQuestion {
   const bookmarked = Array.isArray(q.bookmarks) ? q.bookmarks.length > 0 : false
+  const curatedMeta = CURATED_PUBLIC_META[q.publicId]
   return {
     id: q.id,
     publicId: q.publicId,
     subject: { key: q.subject.key as PublicQuestion['subject']['key'], name: q.subject.name },
     chapter: { key: q.chapter.key, name: q.chapter.name, unit: q.chapter.unit ?? undefined },
-    subtopic: q.subtopic ?? undefined,
+    subtopic: curatedMeta?.subtopic ?? q.subtopic ?? undefined,
     type: q.type as PublicQuestion['type'],
     text: cleanDisplayText(q.text),
     // Options WITHOUT isCorrect — the answer never ships to the client
@@ -135,9 +137,12 @@ export function toPublicQuestion(q: PublicQuestionInput): PublicQuestion {
     verificationStatus: q.verificationStatus as PublicQuestion['verificationStatus'],
     // dual-answer tags encode the accepted answer(s) for grading — they
     // must never ship pre-submit (2026-12-25 audit answer leak).
-    tags: asStringArray(q.tags).filter(
-      (t) => !t.startsWith('dual-answer:') && !t.startsWith('dual-answer-options:')
-    ),
+    tags: [
+      ...asStringArray(q.tags).filter(
+        (t) => !t.startsWith('dual-answer:') && !t.startsWith('dual-answer-options:')
+      ),
+      ...(curatedMeta?.tags ?? []),
+    ],
     images: [...q.images]
       .filter((i) => i.kind === 'question')
       .sort((a, b) => a.order - b.order)
@@ -165,11 +170,33 @@ type SolutionWithImages = {
   reviewStatus: string
   sourceReferences: Prisma.JsonValue
   question: {
+    publicId?: string
     images: { kind: string; url: string; altText: string; caption: string | null }[]
   }
 }
 
 export function toPublicSolution(s: SolutionWithImages): QuestionSolution {
+  // Hand-curated structured solution wins while the stored body is thin.
+  const curated =
+    s.question.publicId && (s.body ?? '').trim().length < 240
+      ? CURATED_SOLUTIONS[s.question.publicId]
+      : undefined
+  if (curated) {
+    return {
+      keyConcept: curated.keyConcept,
+      formulas: curated.formulas ?? [],
+      body: curated.body ?? cleanDisplayText(s.body),
+      commonMistakes: curated.commonMistakes,
+      alternativeMethod: curated.alternativeMethod,
+      verification: curated.verification,
+      isAiGenerated: curated.isAiGenerated ?? s.isAiGenerated,
+      reviewStatus: curated.reviewStatus ?? s.reviewStatus,
+      sourceReferences: asStringArray(s.sourceReferences),
+      solutionImages: s.question.images
+        .filter((i) => i.kind === 'solution')
+        .map((i) => ({ url: i.url, altText: i.altText, caption: i.caption ?? undefined })),
+    }
+  }
   return {
     keyConcept: s.keyConcept ? cleanDisplayText(s.keyConcept) : undefined,
     formulas: asStringArray(s.formulas),

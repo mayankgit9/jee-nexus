@@ -45,6 +45,14 @@ export default function RootLayout({
     // 9.0 "Midnight Atelier" is dark-first — the app shell toggles .light
     // only when the student switches themes.
     <html lang="en" className="dark" suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{var t=localStorage.getItem('nx.theme');if(t==='light'||t==='dark')document.documentElement.className=t}catch(e){}",
+          }}
+        />
+      </head>
       <body
         className={"antialiased bg-background text-foreground"}
       >

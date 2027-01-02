@@ -130,7 +130,7 @@
   --secondary: oklch(0.955 0.008 110);
   --secondary-foreground: oklch(0.3 0.019 250);
   --muted: oklch(0.952 0.008 110);
-  --muted-foreground: oklch(0.5 0.02 250);
+  --muted-foreground: oklch(0.42 0.025 250);
   --accent: oklch(0.94 0.03 272);
   --accent-foreground: oklch(0.36 0.12 272);
   --destructive: oklch(0.555 0.21 27);
@@ -675,14 +675,14 @@ input[type="date"]::-webkit-date-and-time-value{ text-align:left; }
 /* gradient text & primary surfaces */
 .text-gradient-nexus{ background:linear-gradient(115deg,var(--foreground) 5%,color-mix(in oklab,var(--primary) 85%,white) 52%,var(--subj-physics) 88%); -webkit-background-clip:text; background-clip:text; color:transparent; }
 .glow-primary{ box-shadow:0 10px 32px -10px color-mix(in oklab,var(--primary) 75%,transparent), inset 0 1px 0 oklch(1 0 0/25%); }
-.surface{ background:linear-gradient(165deg,color-mix(in oklab,var(--card) 92%,white 3%),var(--card) 55%); border:1px solid var(--border); border-radius:calc(var(--radius) + 6px); box-shadow:var(--shadow-card); }
-.dark .surface{ background:linear-gradient(165deg,oklch(1 0 0/4.5%),transparent 42%),var(--card); }
+.surface{ background:var(--card); color:var(--card-foreground); border:1px solid var(--border); border-radius:calc(var(--radius) + 6px); box-shadow:var(--shadow-card); }
+.dark .surface{ background:var(--card); color:var(--card-foreground); }
 .surface-hover{ transition:transform .35s var(--nx-ease),border-color .25s,box-shadow .35s var(--nx-ease); }
 .surface-hover:hover{ transform:translateY(-3px); border-color:color-mix(in oklab,var(--primary) 42%,var(--border)); box-shadow:var(--shadow-pop),0 18px 44px -22px color-mix(in oklab,var(--primary) 55%,transparent); }
 .surface-hover:active{ transform:translateY(-1px) scale(.995); }
 
 /* primitives via data-slot: cards, buttons, badges, inputs, dialogs */
-[data-slot="card"]{ border-radius:calc(var(--radius) + 6px); box-shadow:var(--shadow-card); background:linear-gradient(165deg,oklch(1 0 0/3.5%),transparent 45%),var(--card); }
+[data-slot="card"]{ border-radius:calc(var(--radius) + 6px); box-shadow:var(--shadow-card); background:var(--card); color:var(--card-foreground); }
 [data-slot="button"]{ border-radius:9999px; font-weight:600; letter-spacing:-0.01em; transition:transform .22s var(--nx-ease),box-shadow .25s,background-color .2s,border-color .2s,color .2s,opacity .2s; }
 [data-slot="button"]:active{ transform:scale(.97); }
 [data-slot="button"].bg-primary,button.bg-primary{ background-image:var(--nx-grad); box-shadow:0 10px 28px -12px color-mix(in oklab,var(--primary) 80%,transparent),inset 0 1px 0 oklch(1 0 0/28%); }
@@ -697,7 +697,10 @@ input[type="date"]::-webkit-date-and-time-value{ text-align:left; }
   outline:none;
 }
 [data-slot="dialog-content"],[data-slot="alert-dialog-content"],[data-slot="popover-content"],[data-slot="dropdown-menu-content"],[data-slot="select-content"]{
-  border-radius:calc(var(--radius) + 8px); box-shadow:var(--shadow-pop); backdrop-filter:blur(18px) saturate(1.3);
+  border-radius:calc(var(--radius) + 8px); box-shadow:var(--shadow-pop);
+  /* opaque + pinned foreground: translucent glass over aurora/orbs was the
+     pale-text-on-white-card defect in modals, practice setup and sign-in */
+  background:var(--popover); color:var(--popover-foreground);
 }
 [data-slot="tabs-list"]{ border-radius:9999px; padding:4px; background:color-mix(in oklab,var(--muted) 82%,transparent); border:1px solid var(--border); }
 [data-slot="tabs-trigger"]{ border-radius:9999px; font-weight:600; transition:all .25s var(--nx-ease); }
@@ -749,7 +752,8 @@ button{ -webkit-tap-highlight-color:transparent; }
 }
 
 /* Solid dark hero panel (PageHeader): no ambient shape behind text, guaranteed contrast in both themes */
-.nx-hero-panel{ background:#0f1220; color:#fff; }
+.nx-hero-panel{ background:oklch(0.3 0.09 272); color:#fff; }
+.dark .nx-hero-panel{ background:#0f1220; color:#fff; }
 .nx-hero-panel .bg-clip-text{ background-image:linear-gradient(90deg,#a5b4fc,#67e8f9) !important; }
 
 /* display math flush at block edges; previews don't waste a clamped line on spacers */
@@ -763,3 +767,14 @@ button{ -webkit-tap-highlight-color:transparent; }
 :root { color-scheme: light; }
 .dark { color-scheme: dark; }
 select option { background-color: var(--popover); color: var(--popover-foreground); }
+
+
+/* ---- Question experience (2027-01-02 Marks-comparison fixes) ---- */
+/* sticky app header must never cover option A when scrolled/anchored to */
+[data-question-card]{ scroll-margin-top:7rem; }
+/* user text-size preference for question + solution */
+.nx-q-text-large{ font-size:1.125rem; line-height:1.75; }
+.nx-q-text-xlarge{ font-size:1.25rem; line-height:1.8; }
+.nx-q-text-large .sol-body, .nx-q-text-xlarge .sol-body{ font-size:1em; }
+/* readable muted text inside cards in both themes */
+.surface .text-muted-foreground, [data-slot="card"] .text-muted-foreground{ color:var(--muted-foreground); }

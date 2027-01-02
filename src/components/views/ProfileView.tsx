@@ -46,7 +46,7 @@ type AuthMode = 'login' | 'signup' | 'recover' | 'reset'
 // in dark mode the same tokens resolve to the elevated blue-slate card.
 // (globals.css owns the token values; the Card component supplies bg-card.)
 const SURFACE =
-  "relative overflow-hidden rounded-[2rem] border-border/70 bg-card/85 shadow-[var(--shadow-pop)] backdrop-blur-xl before:absolute before:inset-x-10 before:top-0 before:z-10 before:h-px before:bg-gradient-to-r before:from-transparent before:via-subj-physics/70 before:to-transparent before:content-['']"
+  "relative overflow-hidden rounded-[2rem] border-border/70 bg-card text-card-foreground shadow-[var(--shadow-pop)] before:absolute before:inset-x-10 before:top-0 before:z-10 before:h-px before:bg-gradient-to-r before:from-transparent before:via-subj-physics/70 before:to-transparent before:content-['']"
 const CTA_GLOW = 'bg-[image:var(--nx-grad)] text-white shadow-[0_14px_34px_-14px] shadow-primary/70 hover:brightness-110'
 
 // Mirrors the backend's signup rules so the live hint fires before submit.
@@ -178,6 +178,20 @@ export function ProfileView({ user, onUserChange }: { user: SessionUser | null; 
     setMode(m)
   }
 
+  // After a sign-in detour (e.g. "Generate detailed solution" on a PYQ),
+  // return to the exact question instead of stranding the user on profile.
+  const returnToSaved = () => {
+    try {
+      const h = sessionStorage.getItem('nx.returnTo')
+      sessionStorage.removeItem('nx.returnTo')
+      if (h && h.startsWith('#/') && !h.startsWith('#/login') && !h.startsWith('#/profile')) {
+        window.location.hash = h
+        return true
+      }
+    } catch { /* private mode */ }
+    return false
+  }
+
   const fail = (msg: string, doShake = false) => {
     setAuthError(msg)
     if (doShake && !reduce) {
@@ -200,7 +214,13 @@ export function ProfileView({ user, onUserChange }: { user: SessionUser | null; 
       window.history.replaceState(null, '', '#/profile')
     } else if (q.get('google') === '1') {
       toast({ title: t('auth.googleWelcome') })
-      window.history.replaceState(null, '', '#/profile')
+      let saved: string | null = null
+      try {
+        saved = sessionStorage.getItem('nx.returnTo')
+        sessionStorage.removeItem('nx.returnTo')
+      } catch { /* private mode */ }
+      window.history.replaceState(null, '', saved && saved.startsWith('#/') ? saved : '#/profile')
+      if (saved) window.dispatchEvent(new HashChangeEvent('hashchange'))
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
@@ -369,6 +389,7 @@ export function ProfileView({ user, onUserChange }: { user: SessionUser | null; 
       onUserChange(r.user)
       const display = r.user.name?.split(' ')[0] || r.user.username
       toast({ title: `Welcome back, ${display}!` })
+      returnToSaved()
       setLgPassword('')
       setShowPw(false)
     } catch (err) {
@@ -397,6 +418,7 @@ export function ProfileView({ user, onUserChange }: { user: SessionUser | null; 
       const r = await api<{ user: SessionUser }>('/api/auth/signup', payload)
       onUserChange(r.user)
       toast({ title: 'Account created', description: `Signed in as @${r.user.username} — your attempts and progress are now tracked.` })
+      returnToSaved()
       setSuPassword('')
       setShowPw(false)
     } catch (err) {
@@ -457,6 +479,7 @@ export function ProfileView({ user, onUserChange }: { user: SessionUser | null; 
       const me = await api<{ user: SessionUser | null }>('/api/auth/me')
       onUserChange(me.user)
       toast({ title: 'Password updated', description: 'You are signed in.' })
+      returnToSaved()
       setRsPassword('')
       setShowPw(false)
     } catch (err) {

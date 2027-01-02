@@ -1,7 +1,8 @@
 import { NextRequest } from 'next/server'
 import { db } from '@/lib/db'
 import { getSessionUser, jsonError, HttpError, rateLimit } from '@/lib/auth'
-import { deriveAndSaveHints } from '@/lib/hints'
+import { deriveAndSaveHints, deriveHintsFromSolution } from '@/lib/hints'
+import { CURATED_SOLUTIONS } from '@/lib/curatedSolutions'
 import { assertGuestNotInMock, assertNotInTest } from '@/lib/inTest'
 
 /**
@@ -26,19 +27,44 @@ export async function GET(req: NextRequest) {
     if (!user) await assertGuestNotInMock(req, questionId)
     const level = Math.min(Math.max(Number(req.nextUrl.searchParams.get('level') ?? 3), 1), 3)
 
-    let hints = await db.questionHint.findUnique({ where: { questionId } })
-
-    // Lazy derive once (idempotent) if a rich solution exists but hints don't.
+    // Always re-derive in memory from the current solution: stored rows from
+    // the old derivation could repeat the concept line at every level or
+    // leak a one-line solution's answer. Persist only when missing/stale.
+    const q = await db.question.findUnique({
+      where: { id: questionId },
+      select: {
+        publicId: true, type: true, subtopic: true,
+        chapter: { select: { name: true } },
+        solution: { select: { keyConcept: true, formulas: true, body: true, commonMistakes: true } },
+      },
+    })
+    const curated = q && (q.solution?.body ?? '').trim().length < 240 ? CURATED_SOLUTIONS[q.publicId] : undefined
+    let hints = q?.solution
+      ? deriveHintsFromSolution(
+          curated
+            ? { keyConcept: curated.keyConcept ?? null, formulas: curated.formulas ?? [], body: curated.body ?? '', commonMistakes: curated.commonMistakes }
+            : q.solution,
+          { chapterName: q.chapter.name, subtopic: q.subtopic, type: q.type }
+        )
+      : null
     if (!hints) {
-      const derived = await deriveAndSaveHints(questionId)
-      if (derived) hints = await db.questionHint.findUnique({ where: { questionId } })
+      const stored = await db.questionHint.findUnique({ where: { questionId } })
+      hints = stored ? { hint1: stored.hint1, hint2: stored.hint2 ?? '', hint3: stored.hint3 ?? '' } : null
+    } else {
+      // refresh the stored row in the background of this request when it
+      // differs (keeps analytics/admin views consistent, no extra latency
+      // on the common path beyond one indexed read)
+      const stored = await db.questionHint.findUnique({ where: { questionId }, select: { hint1: true, source: true } })
+      if (!stored || stored.source !== 'derived-v2') {
+        await deriveAndSaveHints(questionId).catch(() => false)
+      }
     }
 
     if (!hints) {
       return Response.json({
         hints: { hint1: null, hint2: null, hint3: null },
         available: false,
-        message: 'Hints become available once this solution is enriched',
+        message: 'No hints for this question yet',
       })
     }
 

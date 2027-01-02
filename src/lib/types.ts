@@ -46,12 +46,29 @@ export interface QuestionSolution {
   solutionImages: { url: string; altText: string; caption?: string }[]
 }
 
+export interface PeerStats {
+  /** real recorded practice attempts for this question (never fabricated) */
+  totalAttempts: number
+  /** false below the minimum sample — percentages are then null, not invented */
+  enoughData: boolean
+  /** per-option share of attempts, only when enoughData */
+  optionPercents: (number | null)[] | null
+  correctPercent: number | null
+  avgTimeSeconds: number | null
+}
+
 export interface SubmittedResult {
   isCorrect: boolean | null
   correctOptions?: number[]
   numericalAnswer?: number
   numericalTolerance?: number
   solution: QuestionSolution | null
+  /** wrong first attempt with retry-before-reveal: no answer/solution yet */
+  retryAvailable?: boolean
+  /** verdict of the very first attempt when a retry followed (daily scoring) */
+  firstAttemptCorrect?: boolean | null
+  /** peer distribution — only sent after reveal/correct, never before */
+  peerStats?: PeerStats | null
 }
 
 export interface SessionUser {
