@@ -88,6 +88,15 @@ export async function GET() {
         prisma.$queryRawUnsafe(
           `select
              (select count(*)::int from bookmarks where user_id = $1) as "bookmarkCount",
+             (select count(*)::int from (
+                select question_id from attempts where user_id = $1 and is_correct = false
+                union
+                select eq.question_id
+                  from exam_attempt_answers a
+                  join exam_attempts ea on ea.id = a.exam_attempt_id
+                  join exam_questions eq on eq.id = a.exam_question_id
+                 where ea.user_id = $1 and a.is_correct = false
+              ) w) as "incorrectQuestions",
              (select count(*)::int from exam_attempts
                where user_id = $1 and status in ('submitted', 'expired')) as "examAttempts",
              (select count(distinct question_id)::int from (
@@ -102,7 +111,7 @@ export async function GET() {
                    and ${ANSWERED}
               ) d) as "distinctQuestions"`,
           user.id
-        ) as Promise<{ bookmarkCount: number; examAttempts: number; distinctQuestions: number }[]>,
+        ) as Promise<{ bookmarkCount: number; incorrectQuestions: number; examAttempts: number; distinctQuestions: number }[]>,
         // per-mock breakdown: the 20 most recent finished CBT attempts;
         // answered/correct/total per attempt aggregated below by attempt id
         prisma.examAttempt.findMany({
@@ -334,6 +343,7 @@ export async function GET() {
         answeredCount: answeredCount + examAnswered,
         totalTimeSeconds: totalTime,
         bookmarkCount: scalars[0]?.bookmarkCount ?? 0,
+        incorrectQuestions: scalars[0]?.incorrectQuestions ?? 0,
         distinctQuestions: scalars[0]?.distinctQuestions ?? 0,
         subjects: subjectStats,
         chapters: chapterStats,

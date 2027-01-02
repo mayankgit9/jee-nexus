@@ -32,6 +32,7 @@ import { cn } from '@/lib/utils'
 import { useLanguage } from '@/lib/i18n'
 import { formatSourceLabel, structureSolution } from '@/lib/questionExperience'
 import { toast } from '@/hooks/use-toast'
+import { loadQuestionNote, saveQuestionNote, MAX_QUESTION_NOTE } from '@/lib/questionNotes'
 
 const OPTION_LABELS = ['A', 'B', 'C', 'D', 'E', 'F']
 
@@ -381,6 +382,88 @@ export function SolutionView({ solution, result, questionId, loggedIn, onRequire
         </p>
       )}
     </motion.div>
+  )
+}
+
+/**
+ * Personal note on this question (Marks-style question notes, free here).
+ * Stored on-device in the shared bookmark-meta map, so it shows in
+ * Bookmarks → Notes whether or not the question is bookmarked, and works
+ * for guests too. Keyed by question id at the call site.
+ */
+function QuestionNoteEditor({ questionId }: { questionId: string }) {
+  const { t } = useLanguage()
+  const [note, setNote] = useState('')
+  const [draft, setDraft] = useState('')
+  const [open, setOpen] = useState(false)
+  const [loaded, setLoaded] = useState(false)
+  useEffect(() => {
+    // defer: localStorage is client-only; load after mount (SSR-safe)
+    const t = setTimeout(() => {
+      const existing = loadQuestionNote(questionId)
+      setNote(existing)
+      setDraft(existing)
+      setLoaded(true)
+    }, 0)
+    return () => clearTimeout(t)
+  }, [questionId])
+  if (!loaded) return null
+  const save = () => {
+    if (!saveQuestionNote(questionId, draft)) {
+      toast({ title: t('question.noteSaveFailed'), variant: 'destructive' })
+      return
+    }
+    setNote(draft.trim())
+    setOpen(false)
+    toast({ title: t('question.noteSaved'), description: t('question.noteDeviceOnly') })
+  }
+  return (
+    <div className="mt-5 rounded-[1.5rem] border border-border bg-muted/30 p-4 sm:p-5">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="flex items-center gap-1.5 text-sm font-semibold">
+          <NotebookPen className="h-4 w-4 text-primary" /> {t('question.myNote')}
+        </span>
+        <Button
+          type="button"
+          size="sm"
+          variant="outline"
+          aria-expanded={open}
+          className="min-h-10 rounded-full px-4"
+          onClick={() => { setDraft(note); setOpen((o) => !o) }}
+        >
+          {note ? t('question.editNote') : t('question.addNote')}
+        </Button>
+      </div>
+      {!open && note && (
+        <p className="mt-2 line-clamp-3 whitespace-pre-wrap text-sm leading-relaxed text-muted-foreground">{note}</p>
+      )}
+      {open && (
+        <div className="mt-3">
+          <Textarea
+            aria-label={t('question.myNote')}
+            value={draft}
+            maxLength={MAX_QUESTION_NOTE}
+            onChange={(e) => setDraft(e.target.value)}
+            placeholder={t('question.notePlaceholder')}
+            rows={3}
+            className="resize-y rounded-2xl bg-background text-sm"
+          />
+          <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
+            <span className="text-[11px] text-muted-foreground">
+              {draft.length}/{MAX_QUESTION_NOTE} · {t('question.noteDeviceOnly')}
+            </span>
+            <span className="flex gap-2">
+              <Button type="button" size="sm" variant="ghost" className="min-h-10 rounded-full px-4" onClick={() => setOpen(false)}>
+                Cancel
+              </Button>
+              <Button type="button" size="sm" className="min-h-10 rounded-full px-4" disabled={draft.trim() === note} onClick={save}>
+                {t('question.saveNote')}
+              </Button>
+            </span>
+          </div>
+        </div>
+      )}
+    </div>
   )
 }
 
@@ -1127,6 +1210,7 @@ export function QuestionCard({
             conceptLabel={question.subtopic ?? question.chapter.name}
           />
         )}
+        <QuestionNoteEditor key={question.id} questionId={question.id} />
         {(onPrev || onNext) && (
           <div className="mt-6 flex items-center justify-between gap-3 border-t border-border pt-5">
             <Button variant="outline" onClick={onPrev} disabled={!hasPrev} className="h-11 rounded-full px-5">

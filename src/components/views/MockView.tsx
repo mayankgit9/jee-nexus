@@ -114,6 +114,7 @@ interface SavedConfig {
     perSubjectCount?: number
     durationMinutes?: number
     subjectCounts?: Partial<Record<SubjectKey, number>>
+    pattern?: string
   }
   createdAt: string
   updatedAt: string
@@ -802,6 +803,7 @@ function PresetSection({ loggedIn, authChecked=true, onStart, onRequireAuth, onG
   const taxonomyApi = useApi<{ subjects: TaxonomySubject[] }>('/api/taxonomy')
   const [dppSubject, setDppSubject] = useState<SubjectKey>('physics')
   const [dppChapter, setDppChapter] = useState('')
+  const [dppCount, setDppCount] = useState(15)
   const [busy, setBusy] = useState<string | null>(null)
 
   const subjects = taxonomyApi.data?.subjects ?? []
@@ -831,12 +833,12 @@ function PresetSection({ loggedIn, authChecked=true, onStart, onRequireAuth, onG
     generate(
       `dpp-${difficulty}`,
       {
-        title: `DPP · ${activeChapterName} (${difficulty})`,
+        title: `DPP · ${activeChapterName} (${difficulty}) · ${dppCount} Q`,
         kind: 'chapter',
         subjectKey: dppSubject,
         chapterKey: activeChapter,
-        totalQuestions: 15,
-        durationMinutes: 30,
+        totalQuestions: dppCount,
+        durationMinutes: dppCount * 2,
         filters: {
           subjectKeys: [dppSubject],
           chapterKeys: [activeChapter],
@@ -885,9 +887,10 @@ function PresetSection({ loggedIn, authChecked=true, onStart, onRequireAuth, onG
         <Zap className="h-9 w-9 shrink-0 rounded-2xl bg-gradient-to-br from-indigo-500/20 to-cyan-500/15 p-2 text-indigo-700 ring-1 ring-indigo-400/40 dark:text-cyan-300" />
         <h2 id="presets-title" className="font-display text-xl font-bold tracking-tight text-slate-950 dark:text-slate-50">{t('mock.presetTests')}</h2>
         <Badge variant="secondary" className="ml-1 rounded-full border border-amber-500/60 bg-amber-100 font-semibold text-amber-900 dark:border-amber-400/50 dark:bg-amber-950 dark:text-amber-200">DPP · rank booster</Badge>
+        <Badge variant="secondary" className="rounded-full border border-emerald-500/60 bg-emerald-100 font-semibold text-emerald-900 dark:border-emerald-400/50 dark:bg-emerald-950 dark:text-emerald-200">{t('mock.everythingFreeBadge')}</Badge>
       </div>
       <p className="mb-4 text-sm text-slate-700 dark:text-slate-300">
-        {t('mock.presetDesc')}
+        {t('mock.presetDesc')} {t('mock.everythingFreeDesc')}
       </p>
       {isGuest && (
         <p id={lockedNoteId} role="note" className="mb-4 flex items-start gap-2 rounded-2xl border border-amber-500/70 bg-amber-50 px-3.5 py-2.5 text-sm font-medium text-amber-950 dark:border-amber-400/60 dark:bg-amber-950 dark:text-amber-50">
@@ -931,6 +934,13 @@ function PresetSection({ loggedIn, authChecked=true, onStart, onRequireAuth, onG
               <Loader2 className="h-4 w-4 motion-safe:animate-spin" aria-hidden="true" /> {t('mock.loadingChapters')}
             </p>
           )}
+          <div className="mt-3 flex flex-wrap items-center gap-2">
+            <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">{t('mock.dppCount')}</span>
+            {[10, 15, 20, 30].map((n) => (
+              <BuilderChip key={n} muted={locked} active={dppCount === n} onClick={() => setDppCount(n)}>{n} Q</BuilderChip>
+            ))}
+            <span className="text-xs text-slate-700 dark:text-slate-300">{t('mock.dppMinutes', { n: dppCount * 2 })}</span>
+          </div>
           <div className="mt-3 grid grid-cols-2 gap-2 min-[420px]:grid-cols-4">
             {(['easy', 'medium', 'hard', 'mixed'] as const).map((d) => (
               <Button
@@ -1168,6 +1178,13 @@ function CreateTestWizard({ seed, onCancel, onCreated }: {
   const [perSubject, setPerSubject] = useState(
     cfg.perSubjectCount ?? (cfg.totalQuestions ? Math.max(1, Math.round(cfg.totalQuestions / Math.max(1, subjects.length))) : 10)
   )
+  // Unequal per-subject counts (e.g. Physics 25 · Chemistry 15 · Maths 10).
+  // Seeded from a saved setup's subjectCounts; the equal-count chips below
+  // reset every subject to one number, the steppers tweak one subject.
+  const [subjectCounts, setSubjectCounts] = useState<Partial<Record<SubjectKey, number>>>(
+    () => ({ ...(cfg.subjectCounts ?? {}) })
+  )
+  const [activePattern, setActivePattern] = useState<string | null>(cfg.pattern ?? null)
   const [minutes, setMinutes] = useState(cfg.durationMinutes ?? 72)
   const [minutesTouched, setMinutesTouched] = useState(!!cfg.durationMinutes)
   const [difficulties, setDifficulties] = useState<string[]>(cfg.difficulties ?? [])
@@ -1219,7 +1236,14 @@ function CreateTestWizard({ seed, onCancel, onCreated }: {
   }, [taxonomy])
 
   const selectedChapters = chapters ?? []
-  const totalQuestions = perSubject * subjects.length
+  const countFor = (k: SubjectKey) => subjectCounts[k] ?? perSubject
+  const totalQuestions = subjects.reduce((a, k) => a + countFor(k), 0)
+  const totalMarks = totalQuestions * 4
+  const equalCount = subjects.length && subjects.every((k) => countFor(k) === countFor(subjects[0]))
+    ? countFor(subjects[0]) : null
+  /** Counts actually sent to the server (selected subjects only). */
+  const effectiveCounts = (): Partial<Record<SubjectKey, number>> =>
+    Object.fromEntries(subjects.map((k) => [k, countFor(k)]))
   const recommendedMinutes = Math.max(5, Math.round((totalQuestions * MINUTES_PER_QUESTION) / 5) * 5)
 
   useEffect(() => {
@@ -1227,6 +1251,7 @@ function CreateTestWizard({ seed, onCancel, onCreated }: {
   }, [recommendedMinutes, minutesTouched])
 
   const toggleSubject = (k: SubjectKey) => {
+    setActivePattern(null)
     if (subjects.includes(k)) {
       if (subjects.length > 1) setSubjects(subjects.filter((x) => x !== k))
       return
@@ -1298,13 +1323,14 @@ function CreateTestWizard({ seed, onCancel, onCreated }: {
         dryRun: true,
         filters: buildFilters(),
         perSubjectCount: perSubject,
+        subjectCounts: effectiveCounts(),
       })
         .then((r) => alive && setEstimate(r.estimate))
         .catch(() => alive && setEstimate(null))
         .finally(() => alive && setEstimating(false))
     }, 350)
     return () => { alive = false; clearTimeout(t) }
-  }, [step, buildFilters, perSubject])
+  }, [step, buildFilters, perSubject, subjectCounts, subjects])
 
   const availableTopics = useMemo(() => {
     if (!taxonomy) return []
@@ -1328,7 +1354,7 @@ function CreateTestWizard({ seed, onCancel, onCreated }: {
   const canNext =
     step === 1 ? subjects.length > 0
     : step === 2 ? !!taxonomy && !chaptersMissingSubject
-    : step === 3 ? perSubject > 0 && minutes >= 5
+    : step === 3 ? totalQuestions > 0 && minutes >= 5
     : true
 
   const autoTitle = () => {
@@ -1344,6 +1370,11 @@ function CreateTestWizard({ seed, onCancel, onCreated }: {
         kind: 'custom',
         durationMinutes: minutes,
         perSubjectCount: perSubject,
+        subjectCounts: effectiveCounts(),
+        totalQuestions,
+        // Pattern presets use true NTA composition (20 MCQ + 5 numerical
+        // per subject at full length, scaled for half/sprint).
+        ...(activePattern && activePattern !== 'weak' ? { composition: 'nta' } : {}),
         filters: buildFilters(),
       })
       onCreated(r.examId, start, r.warnings ?? [])
@@ -1361,7 +1392,7 @@ function CreateTestWizard({ seed, onCancel, onCreated }: {
     try {
       await api('/api/exam/configs', {
         name,
-        config: { ...buildFilters(), perSubjectCount: perSubject, totalQuestions, durationMinutes: minutes },
+        config: { ...buildFilters(), perSubjectCount: perSubject, subjectCounts: effectiveCounts(), totalQuestions, durationMinutes: minutes, ...(activePattern ? { pattern: activePattern } : {}) },
       })
       toast({ title: 'Configuration saved', description: `Load "${name}" any time from Custom Tests.` })
       setSaveName('')
@@ -1372,26 +1403,75 @@ function CreateTestWizard({ seed, onCancel, onCreated }: {
     }
   }
 
-  const pickWeakest = async () => {
+  const pickWeakest = async (): Promise<number> => {
     setPickingWeak(true)
     try {
-      const s = await api<{ chapters: { key: string; attempted: number; accuracy: number }[] }>('/api/stats')
+      // /api/stats wraps everything in { stats: { chapters } } — reading
+      // s.chapters directly always found nothing ("not enough history").
+      const s = await api<{ stats?: { chapters?: { key: string; attempted: number; accuracy: number }[] } }>('/api/stats')
       const weak = new Set(
-        (s.chapters ?? []).filter((c) => c.attempted >= 3)
+        (s.stats?.chapters ?? []).filter((c) => c.attempted >= 3)
           .sort((a, b) => a.accuracy - b.accuracy).slice(0, 5).map((c) => c.key)
       )
-      const pick = allSelectedChapterKeys.filter((k) => weak.has(k))
+      // Weak chapters may sit in subjects not currently selected — widen to
+      // every subject that owns one so the drill is never silently empty.
+      const allKeys = (taxonomy ?? []).flatMap((sub) => sub.chapters.map((c) => c.key))
+      const pick = allKeys.filter((k) => weak.has(k))
       if (pick.length) {
+        const owners = (taxonomy ?? [])
+          .filter((sub) => sub.chapters.some((c) => pick.includes(c.key)))
+          .map((sub) => sub.key)
+        if (owners.length) setSubjects(owners)
         setChapters(pick)
         toast({ title: `Selected your ${pick.length} weakest chapters`, description: 'Based on your practice and mock accuracy.' })
-      } else {
-        toast({ title: 'Not enough history yet', description: 'Attempt a few questions first, then this builds a drill from your weakest chapters.' })
+        return owners.length || subjects.length
       }
+      toast({ title: 'Not enough history yet', description: 'Attempt a few questions first, then this builds a drill from your weakest chapters.' })
+      return 0
     } catch (e) {
       toast({ title: 'Could not load your weak chapters', description: (e as Error).message, variant: 'destructive' })
+      return 0
     } finally {
       setPickingWeak(false)
     }
+  }
+
+  // ---------- one-tap pattern presets (set wizard state, still tweakable) ----------
+  const applyPattern = async (key: 'full' | 'half' | 'sprint' | 'weak') => {
+    const all: SubjectKey[] = ['physics', 'chemistry', 'mathematics']
+    const selectAllChapters = () => {
+      if (!taxonomy) return
+      setChapters(
+        taxonomy.flatMap((sub) => sub.chapters.filter((c) => c.questionCount > 0))
+          .filter((c) => !(excludeOos && isOutOfSyllabusChapter(c.key, c.name)))
+          .map((c) => c.key)
+      )
+    }
+    if (key === 'weak') {
+      setPerSubject(10)
+      setSubjectCounts({})
+      setMinutesTouched(true)
+      setSource('all')
+      const ownerCount = await pickWeakest()
+      // 10 questions/subject at JEE pace (2.4 min/Q) for the subjects
+      // that actually own a weak chapter — 72 min when all three do.
+      if (ownerCount > 0) setMinutes(ownerCount * 24)
+      setActivePattern(ownerCount > 0 ? 'weak' : null)
+      return
+    }
+    const spec = {
+      full: { per: 25, minutes: 180 },
+      half: { per: 12, minutes: 90 },
+      sprint: { per: 5, minutes: 30 },
+    }[key]
+    setSubjects(all)
+    selectAllChapters()
+    setPerSubject(spec.per)
+    setSubjectCounts({})
+    setMinutesTouched(true)
+    setMinutes(spec.minutes)
+    setSource('all')
+    setActivePattern(key)
   }
 
   const stepLabels = ['Subjects', 'Chapters', 'Questions', 'Years & preview']
@@ -1399,7 +1479,7 @@ function CreateTestWizard({ seed, onCancel, onCreated }: {
     'JEE Main',
     ...subjects.map((k) => SUBJECT_CHIPS.find((s) => s.key === k)?.label ?? k),
     ...(step >= 2 && taxonomy ? [`${selectedChapters.filter((k) => allSelectedChapterKeys.includes(k)).length} chapters`] : []),
-    ...(step >= 3 ? [`${totalQuestions} questions`, `${minutes} min`] : []),
+    ...(step >= 3 ? [`${totalQuestions} questions`, `${totalMarks} marks`, `${minutes} min`] : []),
   ]
 
   return (
@@ -1449,6 +1529,38 @@ function CreateTestWizard({ seed, onCancel, onCreated }: {
         <CardContent className="p-5 sm:p-7">
           {step === 1 && (
             <div className="space-y-5">
+              <div>
+                <Label className="mb-1 block text-sm font-bold tracking-tight">{t('mock.patternPresets')}</Label>
+                <p className="mb-2.5 text-xs text-muted-foreground">{t('mock.patternPresetsDesc')} {t('mock.everythingFreeDesc')}</p>
+                <div className="grid gap-2 sm:grid-cols-2">
+                  {([
+                    { key: 'full', title: t('mock.presetFullLength'), desc: t('mock.presetFullLengthDesc') },
+                    { key: 'half', title: t('mock.presetHalf'), desc: t('mock.presetHalfDesc') },
+                    { key: 'sprint', title: t('mock.presetSprint'), desc: t('mock.presetSprintDesc') },
+                    { key: 'weak', title: t('mock.presetWeakDrill'), desc: t('mock.presetWeakDrillDesc') },
+                  ] as const).map((preset) => (
+                    <button
+                      key={preset.key}
+                      type="button"
+                      aria-pressed={activePattern === preset.key}
+                      disabled={preset.key === 'weak' && (pickingWeak || !taxonomy)}
+                      onClick={() => void applyPattern(preset.key)}
+                      className={cn(
+                        'min-h-20 rounded-[1.5rem] border p-4 text-left transition-[color,background-color,border-color,box-shadow,transform] duration-200 motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/80 focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:opacity-70',
+                        activePattern === preset.key ? 'border-indigo-400/70 bg-gradient-to-br from-indigo-500/[0.16] to-cyan-500/[0.08] shadow-lg shadow-indigo-500/10 ring-1 ring-indigo-400/40' : 'border-border/80 bg-background/30 backdrop-blur hover:-translate-y-0.5 hover:border-indigo-400/50 motion-reduce:hover:translate-y-0'
+                      )}
+                    >
+                      <span className="flex items-center justify-between text-sm font-semibold">
+                        {preset.title}
+                        {preset.key === 'weak' && pickingWeak
+                          ? <Loader2 className="h-4 w-4 motion-safe:animate-spin" />
+                          : activePattern === preset.key && <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gradient-to-r from-indigo-700 to-cyan-700 text-white shadow-md shadow-indigo-500/25"><Check className="h-3.5 w-3.5" /></span>}
+                      </span>
+                      <span className="mt-0.5 block text-xs text-muted-foreground">{preset.desc}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
               <div>
                 <Label className="mb-2.5 block text-sm font-bold tracking-tight">Exam</Label>
                 <div className="flex flex-wrap gap-2">
@@ -1616,14 +1728,41 @@ function CreateTestWizard({ seed, onCancel, onCreated }: {
               </div>
 
               <div>
-                <Label className="mb-2.5 block text-sm font-bold tracking-tight">Questions per subject</Label>
+                <Label className="mb-2.5 block text-sm font-bold tracking-tight">{t('mock.perSubjectCounts')}</Label>
+                <p className="mb-2 text-xs text-muted-foreground">{t('mock.equalForAll')}</p>
                 <div className="flex flex-wrap gap-2">
                   {PER_SUBJECT_CHIPS.map((n) => (
-                    <BuilderChip key={n} active={perSubject === n} onClick={() => setPerSubject(n)}>{n}</BuilderChip>
+                    <BuilderChip key={n} active={equalCount === n} onClick={() => { setPerSubject(n); setSubjectCounts({}); setActivePattern(null) }}>{n}</BuilderChip>
                   ))}
                 </div>
-                <p className="mt-1.5 text-xs text-muted-foreground">
-                  {perSubject} × {subjects.length} subject{subjects.length > 1 ? 's' : ''} = <strong className="text-foreground">{totalQuestions} questions</strong>
+                <div className="mt-3 grid gap-2 sm:grid-cols-3">
+                  {subjects.map((k) => {
+                    const label = SUBJECT_CHIPS.find((x) => x.key === k)?.label ?? k
+                    const count = countFor(k)
+                    const setCount = (n: number) => {
+                      setSubjectCounts((m) => ({ ...m, [k]: Math.min(30, Math.max(1, n)) }))
+                      setActivePattern(null)
+                    }
+                    return (
+                      <div key={k} className="rounded-[1.25rem] border border-border/70 bg-background/30 p-3 backdrop-blur">
+                        <p className="text-xs font-semibold">{label}</p>
+                        <div className="mt-2 flex items-center justify-between gap-1">
+                          <Button variant="outline" size="icon" className="h-10 w-10 shrink-0 rounded-full" aria-label={`One less ${label} question`} disabled={count <= 1} onClick={() => setCount(count - 1)}>
+                            <Minus className="h-4 w-4" />
+                          </Button>
+                          <span className="min-w-10 text-center font-mono text-xl font-bold tabular-nums" aria-label={`${label}: ${count} questions`}>{count}</span>
+                          <Button variant="outline" size="icon" className="h-10 w-10 shrink-0 rounded-full" aria-label={`One more ${label} question`} disabled={count >= 30} onClick={() => setCount(count + 1)}>
+                            <Plus className="h-4 w-4" />
+                          </Button>
+                        </div>
+                        <p className="mt-1 text-center text-[11px] text-muted-foreground">{count * 4} marks</p>
+                      </div>
+                    )
+                  })}
+                </div>
+                <p className="mt-2 text-xs text-muted-foreground">
+                  {subjects.map((k) => `${SUBJECT_CHIPS.find((x) => x.key === k)?.label ?? k} ${countFor(k)}`).join(' · ')}
+                  {' = '}<strong className="text-foreground">{totalQuestions} questions · {totalMarks} marks</strong> (+4 per question)
                 </p>
               </div>
 
@@ -1753,7 +1892,7 @@ function CreateTestWizard({ seed, onCancel, onCreated }: {
 
               <div aria-live="polite">
                 <h3 className="mb-3 break-words font-display text-xl font-bold tracking-tight">{title.trim() || autoTitle()}</h3>
-                <div className="grid gap-2 sm:grid-cols-3">
+                <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
                   <div className="rounded-2xl border border-border/70 bg-background/40 px-3.5 py-2.5 backdrop-blur">
                     <p className="text-xs text-muted-foreground">Questions</p>
                     <p className="mt-1 bg-gradient-to-r from-indigo-700 to-cyan-700 bg-clip-text font-mono text-3xl font-bold tabular-nums text-transparent dark:from-indigo-300 dark:to-cyan-300">
@@ -1766,6 +1905,12 @@ function CreateTestWizard({ seed, onCancel, onCreated }: {
                   <div className="rounded-2xl border border-border/70 bg-background/40 px-3.5 py-2.5 backdrop-blur">
                     <p className="text-xs text-muted-foreground">Duration</p>
                     <p className="mt-1 bg-gradient-to-r from-indigo-700 to-cyan-700 bg-clip-text font-mono text-3xl font-bold tabular-nums text-transparent dark:from-indigo-300 dark:to-cyan-300">{minutes} <span className="text-sm font-normal text-muted-foreground">min</span></p>
+                  </div>
+                  <div className="rounded-2xl border border-border/70 bg-background/40 px-3.5 py-2.5 backdrop-blur">
+                    <p className="text-xs text-muted-foreground">{t('mock.maxMarks')}</p>
+                    <p className="mt-1 bg-gradient-to-r from-indigo-700 to-cyan-700 bg-clip-text font-mono text-3xl font-bold tabular-nums text-transparent dark:from-indigo-300 dark:to-cyan-300">
+                      {estimating ? '…' : (estimate ? estimate.requestedTotal : totalQuestions) * 4}
+                    </p>
                   </div>
                   <div className="rounded-2xl border border-border/70 bg-background/40 px-3.5 py-2.5 backdrop-blur">
                     <p className="text-xs text-muted-foreground">Matching pool</p>
@@ -1975,9 +2120,12 @@ function CustomTestsScreen({ exams, loading, configs, configsLoading, onBack, on
                 <div className="min-w-0">
                   <div className="truncate text-sm font-medium">{c.name}</div>
                   <div className="text-xs text-muted-foreground">
-                    {c.config.perSubjectCount
-                      ? `${c.config.perSubjectCount} per subject`
-                      : `${c.config.totalQuestions ?? '—'} questions`}
+                    {c.config.subjectCounts && Object.keys(c.config.subjectCounts).length
+                      ? SUBJECT_CHIPS.filter((x) => c.config.subjectCounts?.[x.key] != null)
+                          .map((x) => `${x.label} ${c.config.subjectCounts?.[x.key]}`).join(' · ')
+                      : c.config.perSubjectCount
+                        ? `${c.config.perSubjectCount} per subject`
+                        : `${c.config.totalQuestions ?? '—'} questions`}
                     {' · '}{c.config.durationMinutes ?? '—'} min · updated {new Date(c.updatedAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
                   </div>
                 </div>
@@ -2022,6 +2170,26 @@ function ExamListView({ list, history, loggedIn, authChecked=true, onStart, onOp
   const configsApi = useApi<{ configs: SavedConfig[] }>(
     loggedIn && screen === 'custom' ? '/api/exam/configs' : null
   )
+
+  // Smart-notebook deep link: #/mock?source=incorrect|unattempted|bookmarked
+  // opens the wizard pre-set to that question source (once per mount).
+  useEffect(() => {
+    if (!loggedIn) return
+    const q = window.location.hash.split('?')[1] ?? ''
+    const source = new URLSearchParams(q).get('source')
+    if (source === 'incorrect' || source === 'unattempted' || source === 'bookmarked') {
+      setWizardSeed({
+        id: `smart-${source}`,
+        name: source,
+        config: { attemptState: source },
+        createdAt: '',
+        updatedAt: '',
+        lastUsedAt: null,
+      })
+      setWizardNonce((n) => n + 1)
+      setScreen('wizard')
+    }
+  }, [loggedIn])
 
   const exams = list.data?.exams ?? []
   const myCustomExams = exams.filter(
@@ -2210,6 +2378,10 @@ function ExamListView({ list, history, loggedIn, authChecked=true, onStart, onOp
         </h1>
         <p className="relative mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
           {t('mock.testsSub')}
+        </p>
+        <p className="relative mt-4 flex flex-wrap items-center gap-2 text-sm">
+          <Badge variant="secondary" className="rounded-full border border-emerald-500/60 bg-emerald-100 px-3 py-1 font-semibold text-emerald-900 dark:border-emerald-400/50 dark:bg-emerald-950 dark:text-emerald-200">{t('mock.everythingFreeBadge')}</Badge>
+          <span className="text-muted-foreground">{t('mock.everythingFreeDesc')}</span>
         </p>
       </div>
 

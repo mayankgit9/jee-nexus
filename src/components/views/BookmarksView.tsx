@@ -20,21 +20,22 @@ import { MathText, previewText } from '@/components/MathText'
 import type { PublicQuestion, SubmittedResult } from '@/lib/types'
 import { useApi, navigate } from '@/lib/client'
 import { cn } from '@/lib/utils'
+import { useLanguage } from '@/lib/i18n'
+import {
+  BOOKMARK_META_KEY, MAX_QUESTION_NOTE, QUESTION_NOTE_EVENT,
+  notedQuestionIds, type QuestionMeta, type QuestionMetaMap,
+} from '@/lib/questionNotes'
 
 interface BookmarksData {
   bookmarks: { id: string; createdAt: string; question: PublicQuestion }[]
 }
 
-interface BookmarkMeta {
-  folder?: string
-  tags?: string[]
-  note?: string
-}
-type MetaMap = Record<string, BookmarkMeta>
+type BookmarkMeta = QuestionMeta
+type MetaMap = QuestionMetaMap
 
-const META_KEY = 'jee-nexus:bookmark-meta:v1'
+const META_KEY = BOOKMARK_META_KEY
 const FOLDERS_KEY = 'jee-nexus:bookmark-folders:v1'
-const MAX_NOTE = 2000
+const MAX_NOTE = MAX_QUESTION_NOTE
 const MAX_TAGS = 8
 
 function loadJson<T>(key: string, fallback: T): T {
@@ -49,8 +50,15 @@ function loadJson<T>(key: string, fallback: T): T {
 const parseTags = (s: string): string[] =>
   [...new Set(s.split(',').map((t) => t.trim().toLowerCase()).filter(Boolean))].slice(0, MAX_TAGS)
 
+type BookmarkRow = BookmarksData['bookmarks'][number] & { notedOnly?: boolean }
+
 export function BookmarksView({ loggedIn, onRequireAuth }: { loggedIn: boolean; onRequireAuth: () => void }) {
+  const { t } = useLanguage()
   const { data, loading, error, reload } = useApi<BookmarksData>(loggedIn ? '/api/bookmarks' : null)
+  // Real distinct incorrect-question count for the smart notebook chip
+  // (same definition as the wizard's Incorrect source).
+  const statsApi = useApi<{ stats?: { incorrectQuestions?: number } }>(loggedIn ? '/api/stats' : null)
+  const incorrectCount = statsApi.data?.stats?.incorrectQuestions
   const [opened, setOpened] = useState<PublicQuestion | null>(null)
 
   // ---- local organisation metadata (folders / tags / notes) ----
@@ -81,15 +89,28 @@ export function BookmarksView({ loggedIn, onRequireAuth }: { loggedIn: boolean; 
       const next = { ...m[qid], ...patch }
       if (!next.folder) delete next.folder
       if (!next.tags?.length) delete next.tags
-      if (!next.note?.trim()) delete next.note
+      if (!next.note?.trim()) { delete next.note; delete next.noteUpdatedAt }
+      else if (patch.note !== undefined && patch.note.trim() !== (m[qid]?.note ?? '')) {
+        next.noteUpdatedAt = new Date().toISOString()
+      }
       const copy = { ...m }
       if (Object.keys(next).length === 0) delete copy[qid]
       else copy[qid] = next
       return copy
     })
 
+  useEffect(() => {
+    const onNote = (e: Event) => {
+      const detail = (e as CustomEvent<{ questionId: string; note: string }>).detail
+      if (detail?.questionId) patchMeta(detail.questionId, { note: detail.note })
+    }
+    window.addEventListener(QUESTION_NOTE_EVENT, onNote)
+    return () => window.removeEventListener(QUESTION_NOTE_EVENT, onNote)
+  }, [])
+
   // ---- filters ----
   const [search, setSearch] = useState('')
+  const [smart, setSmart] = useState<'all' | 'noted'>('all') // smart notebook
   const [folderFilter, setFolderFilter] = useState('all') // all | unfiled | <folder>
   const [tagFilter, setTagFilter] = useState<string | null>(null)
   const [subjectFilter, setSubjectFilter] = useState('all')
@@ -98,11 +119,37 @@ export function BookmarksView({ loggedIn, onRequireAuth }: { loggedIn: boolean; 
   const [shuffle, setShuffle] = useState(true)
 
   const bookmarks = useMemo(() => data?.bookmarks ?? [], [data])
+  const notedIds = useMemo(() => notedQuestionIds(meta), [meta])
+  // Guests have no server bookmarks — their Notes notebook is the view.
+  const effectiveSmart: 'all' | 'noted' = !loggedIn && notedIds.length > 0 ? 'noted' : smart
+  // Noted-but-not-bookmarked questions are fetched by id in one batch;
+  // bookmarked ones already carry their question data.
+  const missingNotedIds = useMemo(() => {
+    const bookmarked = new Set(bookmarks.map((b) => b.question.id))
+    return notedIds.filter((id) => !bookmarked.has(id)).slice(0, 100)
+  }, [bookmarks, notedIds])
+  const notedApi = useApi<{ questions: PublicQuestion[] }>(
+    metaLoaded && !(loggedIn && loading) && missingNotedIds.length > 0
+      ? `/api/questions/detail?ids=${missingNotedIds.map(encodeURIComponent).join(',')}`
+      : null
+  )
+  const notedQuestions = notedApi.data?.questions ?? []
+  const notedLoading = notedApi.loading && missingNotedIds.length > 0
+  const notedError = !!notedApi.error
+
+  const notedRows = useMemo<BookmarkRow[]>(() => {
+    const byId = new Map<string, BookmarkRow>()
+    for (const b of bookmarks) byId.set(b.question.id, b)
+    for (const q of notedQuestions) {
+      if (!byId.has(q.id)) byId.set(q.id, { id: `note-${q.id}`, createdAt: '', question: q, notedOnly: true })
+    }
+    return notedIds.flatMap((id) => byId.get(id) ?? [])
+  }, [bookmarks, notedQuestions, notedIds])
   const allTags = useMemo(() => {
     const counts = new Map<string, number>()
-    for (const b of bookmarks) for (const t of meta[b.question.id]?.tags ?? []) counts.set(t, (counts.get(t) ?? 0) + 1)
+    for (const v of Object.values(meta)) for (const t of v.tags ?? []) counts.set(t, (counts.get(t) ?? 0) + 1)
     return [...counts.entries()].sort((a, b) => b[1] - a[1])
-  }, [bookmarks, meta])
+  }, [meta])
   const folderCounts = useMemo(() => {
     const counts = new Map<string, number>()
     let unfiled = 0
@@ -121,7 +168,8 @@ export function BookmarksView({ loggedIn, onRequireAuth }: { loggedIn: boolean; 
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase()
-    const rows = bookmarks.filter((b) => {
+    const base = effectiveSmart === 'noted' ? notedRows : bookmarks
+    const rows = base.filter((b) => {
       const m = meta[b.question.id]
       if (folderFilter === 'unfiled' && m?.folder) return false
       if (folderFilter !== 'all' && folderFilter !== 'unfiled' && m?.folder !== folderFilter) return false
@@ -136,11 +184,16 @@ export function BookmarksView({ loggedIn, onRequireAuth }: { loggedIn: boolean; 
       }
       return true
     })
-    if (sort === 'oldest') rows.sort((a, b) => a.createdAt.localeCompare(b.createdAt))
-    else if (sort === 'chapter') rows.sort((a, b) => a.question.chapter.name.localeCompare(b.question.chapter.name))
+    if (sort === 'chapter') rows.sort((a, b) => a.question.chapter.name.localeCompare(b.question.chapter.name))
+    else if (effectiveSmart === 'noted') {
+      // notedRows arrive most-recently-noted first; oldest flips that order
+      const at = (r: BookmarkRow) => meta[r.question.id]?.noteUpdatedAt ?? ''
+      rows.sort((a, b) => (sort === 'oldest' ? at(a).localeCompare(at(b)) : at(b).localeCompare(at(a))))
+    }
+    else if (sort === 'oldest') rows.sort((a, b) => a.createdAt.localeCompare(b.createdAt))
     else rows.sort((a, b) => b.createdAt.localeCompare(a.createdAt))
     return rows
-  }, [bookmarks, meta, search, folderFilter, tagFilter, subjectFilter, sort])
+  }, [bookmarks, notedRows, effectiveSmart, meta, search, folderFilter, tagFilter, subjectFilter, sort])
 
   // ---- one-tap practice set from the current filter ----
   const [session, setSession] = useState<PublicQuestion[] | null>(null)
@@ -178,14 +231,15 @@ export function BookmarksView({ loggedIn, onRequireAuth }: { loggedIn: boolean; 
     if (folderFilter === name) setFolderFilter('all')
   }
 
-  if (!loggedIn) {
+  if (!loggedIn && metaLoaded && notedIds.length === 0 && !session && !opened) {
     return (
       <div className="mx-auto max-w-lg rounded-2xl border border-dashed border-border p-10 text-center">
         <BookMarked className="mx-auto h-10 w-10 text-muted-foreground" />
         <h2 className="mt-4 text-lg font-semibold">Bookmarks need an account</h2>
         <p className="mt-2 text-sm text-muted-foreground">
-          Sign in free to save questions, organise them into folders with tags and personal notes,
-          and turn any folder into a practice set.
+          Sign in free to save questions and organise them into folders with tags —
+          or just add a note on any question, no account needed, and it will
+          appear here under Notes.
         </p>
         <Button className="mt-5" onClick={onRequireAuth}>Sign in / Create account</Button>
       </div>
@@ -217,7 +271,6 @@ export function BookmarksView({ loggedIn, onRequireAuth }: { loggedIn: boolean; 
       )
     }
     const q = session[qIndex]
-    const note = meta[q.id]?.note
     return (
       <div className="mx-auto max-w-3xl">
         <div className="mb-4 flex items-center justify-between gap-3">
@@ -239,14 +292,6 @@ export function BookmarksView({ loggedIn, onRequireAuth }: { loggedIn: boolean; 
           onRequireAuth={onRequireAuth}
           onSubmit={(r) => setResults((rs) => [...rs, r])}
         />
-        {note && (
-          <details className="mt-4 rounded-xl border border-border bg-card p-4">
-            <summary className="cursor-pointer text-sm font-medium">
-              <NotebookPen className="mr-1.5 inline h-4 w-4 text-primary" /> Your note on this question
-            </summary>
-            <p className="mt-2 whitespace-pre-wrap text-sm text-muted-foreground">{note}</p>
-          </details>
-        )}
         <div className="mt-5 flex justify-end">
           <Button size="lg" className="min-w-[180px]" onClick={() => setQIndex(qIndex + 1)}>
             {qIndex + 1 >= session.length ? 'Finish set' : 'Next question'}
@@ -265,11 +310,6 @@ export function BookmarksView({ loggedIn, onRequireAuth }: { loggedIn: boolean; 
           <ArrowLeft className="mr-2 h-4 w-4" /> Back to bookmarks
         </Button>
         <QuestionCard question={opened} allowReveal loggedIn={loggedIn} onRequireAuth={onRequireAuth} />
-        <NoteEditor
-          key={opened.id}
-          note={meta[opened.id]?.note ?? ''}
-          onSave={(note) => patchMeta(opened.id, { note })}
-        />
       </div>
     )
   }
@@ -290,21 +330,29 @@ export function BookmarksView({ loggedIn, onRequireAuth }: { loggedIn: boolean; 
         then turn any selection into a practice set. Folders, tags and notes are stored on this device.
       </p>
 
-      {loading && <div className="mt-6 space-y-3"><Skeleton className="h-20" /><Skeleton className="h-20" /><Skeleton className="h-20" /></div>}
+      {(!metaLoaded || loading) && <div className="mt-6 space-y-3"><Skeleton className="h-20" /><Skeleton className="h-20" /><Skeleton className="h-20" /></div>}
       {error && (
         <p className="mt-6 text-sm text-rose-600 dark:text-rose-400">
           {error}{' '}
           <button type="button" className="underline underline-offset-2" onClick={() => reload()}>Retry</button>
         </p>
       )}
-      {data && bookmarks.length === 0 && (
+      {!loggedIn && notedIds.length > 0 && (
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-dashed border-border p-4">
+          <p className="text-sm text-muted-foreground">
+            Your notes live on this device. Sign in free to also bookmark questions into folders.
+          </p>
+          <Button variant="outline" onClick={onRequireAuth}>Sign in / Create account</Button>
+        </div>
+      )}
+      {loggedIn && data && bookmarks.length === 0 && notedIds.length === 0 && effectiveSmart === 'all' && (
         <div className="mt-8 rounded-xl border border-dashed border-border p-10 text-center">
           <p className="text-sm text-muted-foreground">No bookmarks yet.</p>
           <Button variant="outline" className="mt-4" onClick={() => navigate('/practice')}>Find questions to save</Button>
         </div>
       )}
 
-      {data && bookmarks.length > 0 && (
+      {((loggedIn && data) || effectiveSmart === 'noted') && (
         <>
           {/* search + practice-set launcher */}
           <div className="mt-5 flex flex-wrap items-center gap-2">
@@ -332,7 +380,53 @@ export function BookmarksView({ loggedIn, onRequireAuth }: { loggedIn: boolean; 
             </Button>
           </div>
 
+          {/* smart notebooks: auto collections, no manual filing */}
+          <div className="mt-4 flex flex-wrap items-center gap-1.5" aria-label={t('bookmarks.smartNotebooks')}>
+            <span className="text-xs font-semibold text-muted-foreground">{t('bookmarks.smartNotebooks')}</span>
+            {loggedIn && (
+              <button type="button" className={chip(effectiveSmart === 'all')} onClick={() => setSmart('all')}>
+                All ({bookmarks.length})
+              </button>
+            )}
+            <button
+              type="button"
+              className={chip(effectiveSmart === 'noted')}
+              onClick={() => { setSmart('noted'); setFolderFilter('all') }}
+            >
+              <NotebookPen className="mr-1 inline h-3.5 w-3.5" />
+              {t('bookmarks.notesNotebook')} ({notedIds.length})
+            </button>
+            {loggedIn && (
+              <>
+                <button
+                  type="button"
+                  className={chip(false)}
+                  disabled={incorrectCount === 0}
+                  title={incorrectCount === 0 ? 'No incorrect questions yet' : undefined}
+                  onClick={() => navigate('mock?source=incorrect')}
+                >
+                  {t('bookmarks.incorrectDrill')}{incorrectCount != null ? ` (${incorrectCount})` : ''}
+                </button>
+                <button type="button" className={chip(false)} onClick={() => navigate('mock?source=unattempted')}>
+                  {t('bookmarks.unattemptedDrill')}
+                </button>
+              </>
+            )}
+          </div>
+          {effectiveSmart === 'noted' && notedLoading && (
+            <p role="status" className="mt-3 text-sm text-muted-foreground">{t('bookmarks.notesLoading')}</p>
+          )}
+          {effectiveSmart === 'noted' && notedError && (
+            <p className="mt-3 text-sm text-rose-600 dark:text-rose-400">{t('bookmarks.notesLoadFailed')}</p>
+          )}
+          {effectiveSmart === 'noted' && metaLoaded && notedIds.length === 0 && (
+            <div className="mt-4 rounded-xl border border-dashed border-border p-10 text-center text-sm text-muted-foreground">
+              {t('bookmarks.notesEmpty')}
+            </div>
+          )}
+
           {/* folder chips + new folder */}
+          {loggedIn && effectiveSmart === 'all' && (
           <div className="mt-4 flex flex-wrap items-center gap-1.5" aria-label="Folder filter">
             <button type="button" className={chip(folderFilter === 'all')} onClick={() => setFolderFilter('all')}>
               All ({bookmarks.length})
@@ -374,6 +468,7 @@ export function BookmarksView({ loggedIn, onRequireAuth }: { loggedIn: boolean; 
             </span>
           </div>
 
+          )}
           {/* subject + tag + sort row */}
           <div className="mt-3 flex flex-wrap items-center gap-1.5">
             {['all', 'physics', 'chemistry', 'mathematics'].map((s) => (
@@ -414,7 +509,9 @@ export function BookmarksView({ loggedIn, onRequireAuth }: { loggedIn: boolean; 
           )}
 
           <p className="mt-4 text-xs text-muted-foreground">
-            {filtered.length} of {bookmarks.length} bookmark{bookmarks.length === 1 ? '' : 's'} shown
+            {effectiveSmart === 'noted'
+              ? `${filtered.length} of ${notedIds.length} noted question${notedIds.length === 1 ? '' : 's'} shown`
+              : `${filtered.length} of ${bookmarks.length} bookmark${bookmarks.length === 1 ? '' : 's'} shown`}
           </p>
 
           {filtered.length === 0 && (
@@ -423,7 +520,7 @@ export function BookmarksView({ loggedIn, onRequireAuth }: { loggedIn: boolean; 
               <button
                 type="button"
                 className="ml-1 underline underline-offset-2"
-                onClick={() => { setSearch(''); setFolderFilter('all'); setTagFilter(null); setSubjectFilter('all') }}
+                onClick={() => { setSearch(''); setFolderFilter('all'); setTagFilter(null); setSubjectFilter('all'); if (loggedIn) setSmart('all') }}
               >
                 Clear all
               </button>
@@ -486,13 +583,14 @@ function NoteEditor({ note, onSave }: { note: string; onSave: (note: string) => 
 function BookmarkCard({
   bookmark, meta, folders, onOpen, onPatch, onTagClick,
 }: {
-  bookmark: BookmarksData['bookmarks'][number]
+  bookmark: BookmarkRow
   meta: BookmarkMeta
   folders: string[]
   onOpen: () => void
   onPatch: (patch: Partial<BookmarkMeta>) => void
   onTagClick: (tag: string) => void
 }) {
+  const { t } = useLanguage()
   const q = bookmark.question
   const [showNote, setShowNote] = useState(false)
   const tagsJoined = (meta.tags ?? []).join(', ')
@@ -510,7 +608,9 @@ function BookmarkCard({
       <button type="button" onClick={onOpen} className="w-full text-left">
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
           <span>{q.publicId} · {q.subject.name} · {q.chapter.name}{q.sourceYear ? ` · ${q.sourceYear}` : ''}</span>
-          <span>saved {new Date(bookmark.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
+          <span>{bookmark.notedOnly
+            ? t('bookmarks.notBookmarked')
+            : `saved ${new Date(bookmark.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}`}</span>
         </div>
         <div className="mt-2 line-clamp-2 pb-0.5 text-sm leading-relaxed [&_.katex]:text-[0.95em]">
           <MathText text={previewText(q.text)} />
