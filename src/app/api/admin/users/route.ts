@@ -10,7 +10,10 @@ import { effectiveRole } from '@/lib/adminAccess'
  * NEVER returns password_hash, google_sub, preferences (may hold AI-key
  * metadata), or session data. Raw SQL because the generated clients lag
  * the schema (google_*, user_profiles, friendships — same pattern as
- * lib/auth.ts).
+ * lib/auth.ts). NOTE: pass Prisma.sql`...` as the $queryRaw ARGUMENT —
+ * interpolating Sql fragments into a $queryRaw template tag binds them
+ * as parameters on the worker client (prod 42601 syntax error at $1,
+ * 2027-01-02); every working route uses the argument form.
  */
 interface UserRow {
   id: string
@@ -62,8 +65,8 @@ export async function GET(req: Request) {
           : Prisma.sql`order by u.created_at desc`
 
     const [countRows, users] = await Promise.all([
-      db.$queryRaw<{ total: number }[]>`select count(*)::int as total from app_users u ${where}`,
-      db.$queryRaw<UserRow[]>`
+      db.$queryRaw<{ total: number }[]>(Prisma.sql`select count(*)::int as total from app_users u ${where}`),
+      db.$queryRaw<UserRow[]>(Prisma.sql`
         select
           u.id, u.username, u.email, u.name,
           (u.google_sub is not null) as google_linked,
@@ -98,7 +101,7 @@ export async function GET(req: Request) {
         ) e on e.user_id = u.id
         ${where}
         ${order}
-        limit ${take} offset ${offset}`,
+        limit ${take}::int offset ${offset}::int`),
     ])
     const total = countRows[0]?.total ?? 0
 
@@ -106,12 +109,12 @@ export async function GET(req: Request) {
     const recent = ids.length
       ? await db.$queryRaw<
           { user_id: string; title: string; total_marks: number | null; max_marks: number | null; submitted_at: Date | null }[]
-        >`
+        >(Prisma.sql`
           select ea.user_id, ex.title, ea.total_marks, ea.max_marks, ea.submitted_at
           from exam_attempts ea join exams ex on ex.id = ea.exam_id
           where ea.status = 'submitted' and ea.user_id in (${Prisma.join(ids)})
           order by ea.submitted_at desc
-          limit ${ids.length * 3}`
+          limit ${ids.length * 3}::int`)
       : []
     const recentMap = new Map<string, typeof recent>()
     for (const r of recent) {
