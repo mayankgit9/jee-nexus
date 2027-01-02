@@ -1,4 +1,5 @@
 import { NextRequest } from 'next/server'
+import { readJsonBody } from '@/lib/jsonBody'
 import { db } from '@/lib/db'
 import { requireUser, jsonError, HttpError, rateLimit } from '@/lib/auth'
 import { PAUSE_CONFIG_PREFIX } from '@/lib/examService'
@@ -31,7 +32,7 @@ export async function POST(req: NextRequest) {
   try {
     const user = await requireUser()
     await rateLimit(`exam-config:${user.id}`, 30, 60_000)
-    const body = await req.json()
+    const body = await readJsonBody(req)
     const name = String(body.name ?? '').trim().slice(0, 80)
     if (!name) throw new HttpError(400, 'name is required')
     if (name.startsWith(PAUSE_CONFIG_PREFIX)) throw new HttpError(400, 'That name is reserved')
@@ -48,7 +49,7 @@ export async function POST(req: NextRequest) {
 export async function PATCH(req: NextRequest) {
   try {
     const user = await requireUser()
-    const body = await req.json()
+    const body = await readJsonBody(req)
     const id = String(body.id ?? '')
     if (!id) throw new HttpError(400, 'id is required')
     const data: { name?: string; config?: Prisma.InputJsonValue; updatedAt: Date } = { updatedAt: new Date() }

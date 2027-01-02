@@ -1,4 +1,5 @@
 import { NextRequest } from 'next/server'
+import { readJsonBody } from '@/lib/jsonBody'
 import { db } from '@/lib/db'
 import { jsonError, HttpError, rateLimit } from '@/lib/auth'
 import { gradeAttempt, type ExtendedExamPatternConfig, type GradeableAnswer } from '@/lib/exam'
@@ -39,7 +40,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ cod
       throw new HttpError(410, 'The submission window for this room has closed.')
     }
     await rateLimit(`peer-room-submit:${seat.id}`, 6, 60_000)
-    const body = await req.json().catch(() => ({}))
+    const body = await readJsonBody(req, { allowEmpty: true })
 
     const exam = await db.exam.findUnique({
       where: { id: room.exam_id },

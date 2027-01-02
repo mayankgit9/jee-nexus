@@ -1,4 +1,5 @@
 import { NextRequest } from 'next/server'
+import { readJsonBody } from '@/lib/jsonBody'
 import { db } from '@/lib/db'
 import { requireUser, jsonError, HttpError, rateLimit } from '@/lib/auth'
 import { publicQuestionSelect, toPublicQuestion } from '@/lib/questions'
@@ -37,7 +38,7 @@ export async function POST(req: NextRequest) {
   try {
     const user = await requireUser()
     await rateLimit(`bookmarks:${user.id}`, 60, 60_000)
-    const { questionId } = await req.json()
+    const { questionId } = await readJsonBody(req)
     if (!questionId) throw new HttpError(400, 'questionId is required')
 
     const question = await db.question.findUnique({ where: { id: String(questionId) } })

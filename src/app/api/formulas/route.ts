@@ -1,4 +1,5 @@
 import { NextRequest } from 'next/server'
+import { readJsonBody } from '@/lib/jsonBody'
 import { db } from '@/lib/db'
 import { getSessionUser, requireUser, jsonError, HttpError, rateLimit } from '@/lib/auth'
 import { Prisma } from '@prisma/client'
@@ -86,7 +87,7 @@ export async function POST(req: NextRequest) {
   try {
     const user = await requireUser()
     await rateLimit(`formulas-progress:${user.id}`, 120, 60_000)
-    const body = await req.json()
+    const body = await readJsonBody(req)
     const cardId = String(body.cardId ?? '')
     const action = String(body.action ?? '')
     if (!cardId || !['favorite', 'unfavorite', 'learned', 'unlearned', 'note', 'quiz'].includes(action)) {

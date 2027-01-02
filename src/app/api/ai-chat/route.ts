@@ -1,4 +1,5 @@
 import { NextRequest } from 'next/server'
+import { readJsonBody } from '@/lib/jsonBody'
 import { getSessionUser, jsonError, rateLimit, clientIp } from '@/lib/auth'
 import { assertNotInTest } from '@/lib/inTest'
 
@@ -249,7 +250,7 @@ async function streamByok(cfg: ByokConfig, history: Turn[]): Promise<Response> {
 
 export async function POST(req: NextRequest) {
   try {
-    const body = (await req.json().catch(() => ({}))) as { messages?: Turn[]; context?: { inTest?: boolean } }
+    const body = (await readJsonBody(req, { allowEmpty: true })) as { messages?: Turn[]; context?: { inTest?: boolean } }
     // Doubt solver lockout — same rule as /api/ai-assistant (this route
     // previously had NO in-test check at all).
     await assertNotInTest(body.context?.inTest === true)

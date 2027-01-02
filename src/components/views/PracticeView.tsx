@@ -111,6 +111,9 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
   const dailyDateParam =
     dailyParam && /^\d{4}-\d{2}-\d{2}$/.test(dailyParam) ? dailyParam : null
   const dailyUrl = dailyDateParam ? `/api/daily?date=${dailyDateParam}` : '/api/daily'
+  // Past archive day: heading must name that date, not say "today"/"Aaj ke".
+  // Known from the URL before the payload lands; payload isToday confirms.
+  const dailyIsPast = dailyDateParam !== null && dailyDateParam !== istTodayKey()
   const [daily, setDaily] = useState<DailyPayload | null>(null)
   const [dailyError, setDailyError] = useState(false)
   // per-question results for the daily set (server answers + guest local + this session)
@@ -441,7 +444,7 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
             {isDaily ? (
               <>
                 <CalendarCheck className="mx-auto size-14 rounded-full bg-gradient-to-br from-primary/25 to-subj-physics/15 p-3 text-primary ring-1 ring-inset ring-primary/35" />
-                <CardTitle className="font-display text-3xl tracking-tight">{t('practice.dailyComplete')}</CardTitle>
+                <CardTitle className="font-display text-3xl tracking-tight">{daily && (daily.isToday === false || dailyIsPast) ? t('practice.dailyCompleteOnDate', { date: formatDailyDate(daily.date) }) : t('practice.dailyComplete')}</CardTitle>
                 {daily && (
                   <p className="text-sm text-muted-foreground">
                     {formatDailyDate(daily.date)} · {t('practice.dailyScore', { score: correct, total: session.length })} · {daily.attemptedCount.toLocaleString('en-IN')}{' '}
@@ -517,7 +520,7 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
             <div className="flex flex-wrap items-center justify-between gap-3 pl-1">
               <div className="flex items-center gap-2 text-sm font-medium">
                 <CalendarCheck className="h-4 w-4 text-amber-500" />
-                <span>{t('home.dailyChallenge')}{daily ? ` · ${formatDailyDate(daily.date)}` : ''}</span>
+                <span>{dailyIsPast ? t('practice.dailyOnDate', { date: formatDailyDate(daily?.date ?? dailyDateParam!) }) : t('home.dailyChallenge')}{daily && !dailyIsPast ? ` · ${formatDailyDate(daily.date)}` : ''}</span>
                 <span className="rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-semibold tabular-nums text-primary">
                   {t('practice.dailyOf', { n: qIndex + 1, total: session.length })} · {t('practice.dailyScore', { score: session.filter((x) => dailyResults[x.id]?.isCorrect === true).length, total: session.length })}
                 </span>

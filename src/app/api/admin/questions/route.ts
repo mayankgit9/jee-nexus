@@ -1,4 +1,5 @@
 import { NextRequest } from 'next/server'
+import { readJsonBody } from '@/lib/jsonBody'
 import { db } from '@/lib/db'
 import { requireAdmin, jsonError, HttpError } from '@/lib/auth'
 import type { Prisma, VerificationStatus } from '@prisma/client'
@@ -132,7 +133,7 @@ const EDITABLE_STATUSES = ['imported', 'needs_review', 'verified', 'rejected']
 export async function PATCH(req: NextRequest) {
   try {
     await requireAdmin()
-    const body = await req.json()
+    const body = await readJsonBody(req)
     const id = String(body.id ?? '')
     if (!id) throw new HttpError(400, 'id is required')
 
@@ -282,7 +283,7 @@ export async function PATCH(req: NextRequest) {
 export async function DELETE(req: NextRequest) {
   try {
     await requireAdmin()
-    const body = (await req.json()) as { confirm?: string; prefix?: string; sourceYear?: number }
+    const body = (await readJsonBody(req)) as { confirm?: string; prefix?: string; sourceYear?: number }
     if (body.confirm !== 'DELETE' && body.confirm !== 'DELETE ALL QUESTIONS') {
       throw new HttpError(400, 'confirm phrase missing — send { confirm: "DELETE ALL QUESTIONS" }')
     }

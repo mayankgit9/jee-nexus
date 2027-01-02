@@ -1,4 +1,5 @@
 import { NextRequest } from 'next/server'
+import { readJsonBody } from '@/lib/jsonBody'
 import { db } from '@/lib/db'
 import { requireAdmin, jsonError, HttpError } from '@/lib/auth'
 import type { VerificationStatus } from '@prisma/client'
@@ -21,7 +22,7 @@ const STATUSES = ['imported', 'needs_review', 'verified', 'rejected'] as const
 export async function POST(req: NextRequest) {
   try {
     await requireAdmin()
-    const body = (await req.json()) as { from?: string; to?: string; prefix?: string }
+    const body = (await readJsonBody(req)) as { from?: string; to?: string; prefix?: string }
     const { from, to, prefix } = body
 
     if (!from || !STATUSES.includes(from as VerificationStatus)) {

@@ -1,4 +1,5 @@
 import { NextRequest } from 'next/server'
+import { readJsonBody } from '@/lib/jsonBody'
 import { db } from '@/lib/db'
 import { jsonError, HttpError, rateLimit, clientIp } from '@/lib/auth'
 import { generateExam, ensureDefaultPatterns, newGuestToken } from '@/lib/examService'
@@ -19,7 +20,7 @@ export async function POST(req: NextRequest) {
   try {
     await rateLimit(`guest-mock:${clientIp(req)}`, 6, 60_000)
     await ensureDefaultPatterns()
-    const body = await req.json().catch(() => ({}))
+    const body = await readJsonBody(req, { allowEmpty: true })
 
     const totalQuestions = Math.min(Math.max(Math.round(Number(body.totalQuestions ?? 15)) || 15, 5), 30)
     const subjectKeys = (Array.isArray(body.subjectKeys) ? body.subjectKeys : [])

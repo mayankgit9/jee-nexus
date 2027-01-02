@@ -30,13 +30,18 @@ const nextConfig: NextConfig = {
     optimizePackageImports: ['recharts', 'framer-motion'],
   },
   poweredByHeader: false,
-  // Security headers on every response (pages + API). The CSP is the
-  // deliberately minimal, break-nothing subset: framing/base/form/object
-  // lockdown only. script-src/style-src/connect-src are NOT restricted —
-  // the app uses inline styles, KaTeX, external question images and
-  // user-key AI providers, and a guessed allowlist would break them;
-  // tighten only with a report-only trial first. HSTS has no
-  // includeSubDomains/preload (shared workers.dev parent).
+  // Security headers on every response (pages + API). CSP: framing/base/
+  // form/object lockdown plus script-src (2027-01-02 bug hunt). The app
+  // loads no external scripts (no CDN/analytics/OAuth JS — Google sign-in
+  // is a redirect flow), so script-src 'self' holds; 'unsafe-inline' is
+  // required for Next's inline bootstrap/flight scripts, and dev needs
+  // 'unsafe-eval' for HMR. A nonce-based policy would force dynamic
+  // rendering of the shell, so inline-script XSS is NOT closed by this —
+  // what it closes is injected/external script loading. style-src/
+  // connect-src/img-src stay unrestricted: inline styles, KaTeX,
+  // external question images and user-key AI providers would break on a
+  // guessed allowlist. HSTS has no includeSubDomains/preload (shared
+  // workers.dev parent).
   async headers() {
     return [
       {
@@ -47,7 +52,7 @@ const nextConfig: NextConfig = {
           {
             key: "Content-Security-Policy",
             value:
-              "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'",
+              `frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""}`,
           },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           {

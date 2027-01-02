@@ -1,4 +1,5 @@
 import { NextRequest } from 'next/server'
+import { readJsonBody } from '@/lib/jsonBody'
 import { db, dbClient } from '@/lib/db'
 import { jsonError, HttpError, rateLimit, clientIp } from '@/lib/auth'
 import { guestConfigOf, verifyGuestToken } from '@/lib/examService'
@@ -17,7 +18,7 @@ import { clearGuestMockCookie } from '@/lib/inTest'
 export async function POST(req: NextRequest) {
   try {
     await rateLimit(`guest-grade:${clientIp(req)}`, 12, 60_000)
-    const body = await req.json()
+    const body = await readJsonBody(req)
     const examId = String(body.examId ?? '')
     const token = String(body.guestToken ?? '')
     if (!examId || !token) throw new HttpError(400, 'examId and guestToken are required')

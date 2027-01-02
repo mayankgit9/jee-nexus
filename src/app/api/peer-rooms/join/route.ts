@@ -1,4 +1,5 @@
 import { NextRequest } from 'next/server'
+import { readJsonBody } from '@/lib/jsonBody'
 import { db } from '@/lib/db'
 import { getSessionUser, jsonError, HttpError, rateLimit, clientIp } from '@/lib/auth'
 import {
@@ -20,7 +21,7 @@ import {
 export async function POST(req: NextRequest) {
   try {
     await rateLimit(`peer-room-join:${clientIp(req)}`, 20, 60_000)
-    const body = await req.json().catch(() => ({}))
+    const body = await readJsonBody(req, { allowEmpty: true })
     const code = normalizeRoomCode(body.code)
     if (code.length !== 6) throw new HttpError(400, 'Enter the 6-character room code.')
     const room = await getRoomByCode(code)

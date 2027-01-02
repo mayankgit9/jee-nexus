@@ -1,4 +1,5 @@
 import { NextRequest } from 'next/server'
+import { readJsonBody } from '@/lib/jsonBody'
 import { dbClient } from '@/lib/db'
 import { requireUser, jsonError, HttpError, rateLimit } from '@/lib/auth'
 import { dualAnswerTag } from '@/lib/exam'
@@ -61,7 +62,7 @@ export async function POST(req: NextRequest) {
     // Client flushes a max-200 queue as 4 chunks; 10/min leaves headroom
     // for retries without letting sync become a bulk XP hose.
     await rateLimit(`attempts-sync:${user.id}`, 10, 60_000)
-    const body = await req.json()
+    const body = await readJsonBody(req)
     const items: SyncItem[] = Array.isArray(body.attempts) ? body.attempts.slice(0, MAX_BATCH) : []
     if (items.length === 0) throw new HttpError(400, 'attempts array is required')
 

@@ -593,7 +593,7 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
                 }}
                 placeholder={t('home.custom')}
                 aria-label={t('home.customGoalAria')}
-                className="h-8 w-20 rounded-full border border-border bg-background/60 px-3 text-xs tabular-nums outline-none transition-all duration-200 placeholder:text-muted-foreground/70 focus:border-primary/60 focus:ring-2 focus:ring-ring/40"
+                className="h-8 w-32 rounded-full border border-border bg-background/60 px-3 text-xs tabular-nums outline-none transition-all duration-200 placeholder:text-muted-foreground/70 focus:border-primary/60 focus:ring-2 focus:ring-ring/40"
               />
               <Button
                 variant="ghost" size="sm" className="h-8 rounded-full px-3 text-xs font-semibold text-primary hover:bg-primary/10 hover:text-primary"

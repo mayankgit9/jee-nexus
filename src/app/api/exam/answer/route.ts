@@ -1,4 +1,5 @@
 import { NextRequest } from 'next/server'
+import { readJsonBody } from '@/lib/jsonBody'
 import { db } from '@/lib/db'
 import { requireUser, jsonError, HttpError, rateLimit } from '@/lib/auth'
 import { getPauseState } from '@/lib/examService'
@@ -11,7 +12,7 @@ export async function POST(req: NextRequest) {
   try {
     const user = await requireUser()
     await rateLimit(`exam-answer:${user.id}`, 240, 60_000)
-    const body = await req.json()
+    const body = await readJsonBody(req)
     const attemptId = String(body.attemptId ?? '')
     const examQuestionId = String(body.examQuestionId ?? '')
 

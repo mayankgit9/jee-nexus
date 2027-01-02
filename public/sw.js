@@ -2,17 +2,24 @@
  * Offline-first PWA tuned for low-RAM Android devices:
  *  - preCACHED shell (/, /offline.html, icons) → app opens offline
  *  - cache-first for static assets (/_next/static, /pyq exam diagrams)
- *  - NETWORK-FIRST for count-bearing / personalised data (taxonomy, PYQ,
- *    formula cards, paper catalog): v3 stale-while-revalidate served the
- *    pre-canonical taxonomy, so the hero showed 14,673 while the footer /
- *    library showed 13,950. Online, counts now always come from the
- *    network; the cache copy is only an offline fallback.
- *  - stale-while-revalidate for question detail only (no counts in it)
- *  - NEVER caches POSTs (answers go through the localStorage sync queue),
- *    and never caches private/auth endpoints (chat, stats, admin, auth…)
+ *  - NETWORK-FIRST for the two PUBLIC count-bearing GETs only (taxonomy,
+ *    paper catalog — identical for every visitor): v3 stale-while-
+ *    revalidate served the pre-canonical taxonomy, so the hero showed
+ *    14,673 while the footer / library showed 13,950. Online, counts now
+ *    always come from the network; the cache copy is only an offline
+ *    fallback.
+ *  - NEVER caches authenticated/personalised API GETs (2027-01-02 bug
+ *    hunt): /api/pyq, /api/formulas and /api/questions/detail carry the
+ *    signed-in user's progress/bookmarks, and v4 kept them in the data
+ *    cache as an offline fallback — on a shared device the next person
+ *    could be served the previous user's state offline. Every other
+ *    /api/* GET goes straight to the network, uncached.
+ *  - NEVER caches POSTs (answers go through the localStorage sync queue)
  *  - bounded, trimmed caches so storage stays small
  */
-const VERSION = 'jee-nexus-v4'
+// v5: purge v4 caches on activate so already-cached personalised API
+// responses are deleted from shared devices, not just stopped.
+const VERSION = 'jee-nexus-v5'
 const SHELL_CACHE = `${VERSION}-shell`
 const STATIC_CACHE = `${VERSION}-static`
 const DATA_CACHE = `${VERSION}-data`
@@ -43,13 +50,10 @@ self.addEventListener('install', (event) => {
   )
 })
 
-// Count-bearing or personalised GETs: network-first, cache = offline
-// fallback only. /api/pyq and /api/formulas also carry per-user progress /
-// bookmarks, so serving a cached copy online could show another session's
-// state as well as stale totals.
-const NETWORK_FIRST_API = [/^\/api\/taxonomy\/?$/, /^\/api\/pyq\/?$/, /^\/api\/formulas\/?$/, /^\/api\/exam\/pyq-papers\/?$/]
-// Only these public, non-sensitive GET endpoints may be SWR-cached offline.
-const CACHEABLE_API = [/^\/api\/questions\/detail/]
+// The ONLY API GETs that may be cached: public, identical for every
+// visitor, no session data in the payload. Everything else under /api/
+// is authenticated and/or personalised and is never stored.
+const NETWORK_FIRST_API = [/^\/api\/taxonomy\/?$/, /^\/api\/exam\/pyq-papers\/?$/]
 
 const CACHE_LIMITS = { [STATIC_CACHE]: 300, [DATA_CACHE]: 250 }
 
@@ -92,6 +96,10 @@ self.addEventListener('fetch', (event) => {
     return
   }
 
+  // API: only the public allowlist above is handled (below); every other
+  // API GET is personalised/authenticated — network only, never cached.
+  if (path.startsWith('/api/') && !NETWORK_FIRST_API.some((re) => re.test(path))) return
+
   // static build assets + exam diagrams: cache-first
   if (path.startsWith('/_next/static/') || path.startsWith('/pyq/') || /\.(png|jpg|jpeg|svg|webp|woff2?|css|js|ico)$/.test(path)) {
     event.respondWith(
@@ -111,15 +119,15 @@ self.addEventListener('fetch', (event) => {
     return
   }
 
-  // count-bearing / personalised data: network-first (no-store so the
-  // HTTP/edge cache cannot resurrect a stale total either), falling back
-  // to the last good copy only when the network request itself fails.
+  // public count-bearing data: network-first (no-store so the HTTP/edge
+  // cache cannot resurrect a stale total either), falling back to the
+  // last good copy only when the network request itself fails.
   if (NETWORK_FIRST_API.some((re) => re.test(path))) {
     event.respondWith(
       caches.open(DATA_CACHE).then(async (cache) => {
         try {
           const res = await fetch(req, { cache: 'no-store' })
-          if (res.ok) {
+          if (res.ok && !res.headers.get('set-cookie')) {
             cache.put(req, res.clone())
             trimCache(DATA_CACHE, CACHE_LIMITS[DATA_CACHE])
           }
@@ -134,22 +142,5 @@ self.addEventListener('fetch', (event) => {
     return
   }
 
-  // public question data: stale-while-revalidate
-  if (CACHEABLE_API.some((re) => re.test(path))) {
-    event.respondWith(
-      caches.open(DATA_CACHE).then(async (cache) => {
-        const cached = await cache.match(req)
-        const network = fetch(req)
-          .then((res) => {
-            if (res.ok) {
-              cache.put(req, res.clone())
-              trimCache(DATA_CACHE, CACHE_LIMITS[DATA_CACHE])
-            }
-            return res
-          })
-          .catch(() => cached)
-        return cached || network
-      })
-    )
-  }
+
 })

@@ -1,4 +1,5 @@
 import { NextRequest } from 'next/server'
+import { readJsonBody } from '@/lib/jsonBody'
 import { db } from '@/lib/db'
 import { requireUser, jsonError, HttpError, rateLimit } from '@/lib/auth'
 import { Prisma } from '@prisma/client'
@@ -183,7 +184,7 @@ export async function PATCH(req: NextRequest) {
   try {
     const user = await requireUser()
     await rateLimit(`study-update:${user.id}`, 60, 60_000)
-    const body = await req.json()
+    const body = await readJsonBody(req)
 
     // daily target
     if (body.targetQuestions !== undefined) {

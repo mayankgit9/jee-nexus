@@ -1,4 +1,5 @@
 import { NextRequest } from 'next/server'
+import { readJsonBody } from '@/lib/jsonBody'
 import { dbClient } from '@/lib/db'
 import { clientIp, getSessionUser, jsonError, HttpError, rateLimit } from '@/lib/auth'
 import { toPublicSolution } from '@/lib/questions'
@@ -74,7 +75,7 @@ export async function POST(req: NextRequest) {
     const ip = clientIp(req)
     await rateLimit(`submit:${ip}`, 60, 60_000, prisma)
 
-    const body = await req.json()
+    const body = await readJsonBody(req)
     const questionId = String(body.questionId ?? '')
     const timeSpentSeconds = Math.max(0, Math.min(3600, Number(body.timeSpentSeconds ?? 0)))
     const hintsUsed = Math.max(0, Math.min(10, Number(body.hintsUsed ?? 0)))

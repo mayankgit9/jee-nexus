@@ -1,4 +1,5 @@
 import { NextRequest } from 'next/server'
+import { readJsonBody } from '@/lib/jsonBody'
 import { dbClient } from '@/lib/db'
 import { requireUser, jsonError, HttpError, rateLimit } from '@/lib/auth'
 import { CHAT_LIMITS, requireMembership } from '@/lib/chat'
@@ -15,7 +16,7 @@ export async function PATCH(req: NextRequest) {
     const user = await requireUser()
     const client = dbClient()
     await rateLimit(`chat-group-settings:${user.id}`, 10, 60 * 1000, client)
-    const payload = (await req.json().catch(() => ({}))) as {
+    const payload = (await readJsonBody(req, { allowEmpty: true })) as {
       conversationId?: string
       name?: unknown
       description?: unknown

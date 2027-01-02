@@ -1,4 +1,5 @@
 import { NextRequest } from 'next/server'
+import { readJsonBody } from '@/lib/jsonBody'
 import { getSessionUser, jsonError, HttpError, rateLimit, clientIp } from '@/lib/auth'
 import { selectRandomQuestions } from '@/lib/questions'
 
@@ -13,7 +14,7 @@ export async function POST(req: NextRequest) {
     const user = await getSessionUser()
     await rateLimit(`random:${user?.id ?? clientIp(req)}`, 30, 60_000)
 
-    const body = await req.json().catch(() => ({}))
+    const body = await readJsonBody(req, { allowEmpty: true })
     if (body.count !== undefined && (!Number.isFinite(Number(body.count)) || Number(body.count) < 1)) {
       throw new HttpError(400, 'count must be a positive number')
     }

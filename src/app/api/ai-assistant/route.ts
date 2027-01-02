@@ -1,4 +1,5 @@
 import { NextRequest } from 'next/server'
+import { readJsonBody } from '@/lib/jsonBody'
 import { getSessionUser, jsonError, rateLimit, clientIp } from '@/lib/auth'
 import {
   assertNotInTest,
@@ -26,7 +27,7 @@ const ACTIONS: AiAction[] = ['chat', 'hint', 'explain', 'why-wrong', 'similar', 
 
 export async function POST(req: NextRequest) {
   try {
-    const body = (await req.json().catch(() => ({}))) as {
+    const body = (await readJsonBody(req, { allowEmpty: true })) as {
       messages?: ChatTurn[]
       context?: unknown
       action?: string

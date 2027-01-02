@@ -1,4 +1,5 @@
 import { NextRequest } from 'next/server'
+import { readJsonBody } from '@/lib/jsonBody'
 import { db, dbClient } from '@/lib/db'
 import { requireAdmin, jsonError, HttpError, rateLimit } from '@/lib/auth'
 import { enrichSolution, isThinSolution } from '@/lib/enrich'
@@ -152,7 +153,7 @@ export async function GET(req: NextRequest) {
 export async function PATCH(req: NextRequest) {
   try {
     const admin = await requireAdmin()
-    const body = await req.json()
+    const body = await readJsonBody(req)
     const solutionId = String(body.solutionId ?? '')
     const action = String(body.action ?? '')
     if (!solutionId || !['edit', 'approve_independent', 'approve_expert', 'reject', 'mark_reviewed'].includes(action)) {
@@ -229,10 +230,10 @@ export async function PATCH(req: NextRequest) {
 export async function POST(req: NextRequest) {
   try {
     const admin = await requireAdmin()
-    const peek = (await req.clone().json().catch(() => ({}))) as { create?: boolean }
+    const peek = (await readJsonBody(req.clone(), { allowEmpty: true })) as { create?: boolean }
     if (peek?.create) return createMissing(req, admin)
     await rateLimit(`admin-gen:${admin.id}`, 6, 60_000)
-    const body = await req.json().catch(() => ({}))
+    const body = await readJsonBody(req, { allowEmpty: true })
     const count = Math.min(Math.max(Number(body.count ?? 3), 1), 10)
     const priority = body.priority === 'oldest' ? 'oldest' : 'usage'
 
@@ -271,7 +272,7 @@ export async function POST(req: NextRequest) {
 async function createMissing(req: NextRequest, admin: { username: string; id: string }): Promise<Response> {
   try {
     await rateLimit(`solutions-create:${admin.id}`, 60, 60_000, dbClient())
-    const body = (await req.json().catch(() => ({}))) as {
+    const body = (await readJsonBody(req, { allowEmpty: true })) as {
       questionId?: string
       fields?: Record<string, unknown>
     }

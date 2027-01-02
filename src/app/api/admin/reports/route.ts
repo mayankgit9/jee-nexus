@@ -1,4 +1,5 @@
 import { NextRequest } from 'next/server'
+import { readJsonBody } from '@/lib/jsonBody'
 import { db } from '@/lib/db'
 import { requireAdmin, jsonError, HttpError } from '@/lib/auth'
 
@@ -45,7 +46,7 @@ export async function GET() {
 export async function PATCH(req: NextRequest) {
   try {
     await requireAdmin()
-    const body = await req.json()
+    const body = await readJsonBody(req)
     const id = String(body.id ?? '')
     const action = String(body.action ?? '')
     if (!id) throw new HttpError(400, 'id is required')

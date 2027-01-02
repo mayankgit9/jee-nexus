@@ -1,4 +1,5 @@
 import { NextRequest } from 'next/server'
+import { readJsonBody } from '@/lib/jsonBody'
 import { db } from '@/lib/db'
 import { requireUser, jsonError, HttpError, rateLimit } from '@/lib/auth'
 import { autoGradeExpiredAttempts, resumePausedAttempt, isPausableExam } from '@/lib/examService'
@@ -12,7 +13,7 @@ export async function POST(req: NextRequest) {
   try {
     const user = await requireUser()
     await rateLimit(`exam-start:${user.id}`, 30, 60_000)
-    const { examId } = await req.json()
+    const { examId } = await readJsonBody(req)
     if (!examId) throw new HttpError(400, 'examId is required')
 
     const exam = await loadExam(String(examId))

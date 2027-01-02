@@ -1,4 +1,5 @@
 import { NextRequest } from 'next/server'
+import { readJsonBody } from '@/lib/jsonBody'
 import { dbClient } from '@/lib/db'
 import { requireAdmin, jsonError, HttpError, rateLimit } from '@/lib/auth'
 import { importQuestions, type ImportQuestionInput } from '@/lib/import'
@@ -21,7 +22,7 @@ export async function POST(req: NextRequest) {
     // 45596846827 died at chunk 21 with 429s). 30 covers the fastest
     // legitimate chunk rate with headroom; login/signup limits stay strict.
     await rateLimit(`import:${admin.id}`, 30, 60_000, client)
-    const body = await req.json()
+    const body = await readJsonBody(req)
     const questions = body.questions
     if (!Array.isArray(questions) || questions.length === 0) {
       throw new HttpError(400, 'Body must contain a non-empty "questions" array')

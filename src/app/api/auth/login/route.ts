@@ -1,4 +1,5 @@
 import { NextRequest } from 'next/server'
+import { readJsonBody } from '@/lib/jsonBody'
 import { db } from '@/lib/db'
 import { clientIp, createSession, verifyPassword, rateLimit, jsonError, HttpError } from '@/lib/auth'
 
@@ -10,7 +11,7 @@ export async function POST(req: NextRequest) {
   try {
     const ip = clientIp(req)
     await rateLimit(`login:${ip}`, 10, 60_000)
-    const body = await req.json()
+    const body = await readJsonBody(req)
     const username = String(body.username ?? '').trim().toLowerCase().slice(0, 64)
     const password = String(body.password ?? '')
     if (password.length > 256) throw new HttpError(401, 'Invalid username or password')

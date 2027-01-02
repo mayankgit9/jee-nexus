@@ -1,4 +1,5 @@
 import { NextRequest } from 'next/server'
+import { readJsonBody } from '@/lib/jsonBody'
 import { requireAdmin, jsonError, HttpError, rateLimit } from '@/lib/auth'
 import { restoreBackup } from '@/lib/backup'
 
@@ -22,7 +23,7 @@ export async function POST(req: NextRequest) {
   try {
     const admin = await requireAdmin()
     await rateLimit(`backup-restore:${admin.id}`, 6, 60 * 60_000)
-    const body = (await req.json().catch(() => null)) as {
+    const body = (await readJsonBody(req, { allowEmpty: true })) as {
       key?: string
       dryRun?: boolean
       mode?: string

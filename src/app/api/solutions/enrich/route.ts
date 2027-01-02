@@ -1,4 +1,5 @@
 import { NextRequest } from 'next/server'
+import { readJsonBody } from '@/lib/jsonBody'
 import { db, dbClient } from '@/lib/db'
 import { requireUser, requireAdmin, jsonError, rateLimit, clientIp } from '@/lib/auth'
 import { enrichSolution, isThinSolution } from '@/lib/enrich'
@@ -24,7 +25,7 @@ export async function POST(req: NextRequest) {
     const user = await requireUser()
     if (user.role !== 'admin') await assertNotInTest() // returns the solution — no mid-test reveal
     const client = dbClient()
-    const body = (await req.json().catch(() => ({}))) as { questionId?: string; force?: boolean }
+    const body = (await readJsonBody(req, { allowEmpty: true })) as { questionId?: string; force?: boolean }
     const questionId = String(body.questionId ?? '')
     if (!questionId) return Response.json({ error: 'questionId is required' }, { status: 400 })
     // force regenerates even a rich solution (LLM + web-search spend and

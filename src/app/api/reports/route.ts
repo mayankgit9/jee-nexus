@@ -1,4 +1,5 @@
 import { NextRequest } from 'next/server'
+import { readJsonBody } from '@/lib/jsonBody'
 import { db } from '@/lib/db'
 import { clientIp,  requireUser, jsonError, HttpError, rateLimit } from '@/lib/auth'
 
@@ -42,7 +43,7 @@ export async function POST(req: NextRequest) {
     const ip = clientIp(req)
     await rateLimit(`report:${user.id}:${ip}`, 10, 60_000)
 
-    const body = await req.json()
+    const body = await readJsonBody(req)
     const questionId = String(body.questionId ?? '')
     const reason = String(body.reason ?? '')
     const details = String(body.details ?? '').slice(0, 2000)

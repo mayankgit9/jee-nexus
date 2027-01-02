@@ -1,4 +1,5 @@
 import { NextRequest } from 'next/server'
+import { readJsonBody } from '@/lib/jsonBody'
 import { jsonError, HttpError, rateLimit } from '@/lib/auth'
 import {
   effectiveRoomStatus,
@@ -28,7 +29,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ cod
       throw new HttpError(409, 'The test is not live.')
     }
     await rateLimit(`peer-room-progress:${seat.id}`, 30, 60_000)
-    const body = await req.json().catch(() => ({}))
+    const body = await readJsonBody(req, { allowEmpty: true })
     const clamp = (v: unknown) => Math.min(Math.max(Math.round(Number(v)) || 0, 0), 200)
     await updateSeatProgress(seat.id, {
       answeredCount: clamp(body.answeredCount),

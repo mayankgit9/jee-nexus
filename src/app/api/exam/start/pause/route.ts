@@ -1,4 +1,5 @@
 import { NextRequest } from 'next/server'
+import { readJsonBody } from '@/lib/jsonBody'
 import { db } from '@/lib/db'
 import { requireUser, jsonError, HttpError, rateLimit } from '@/lib/auth'
 import {
@@ -26,7 +27,7 @@ export async function POST(req: NextRequest) {
   try {
     const user = await requireUser()
     await rateLimit(`exam-pause:${user.id}`, 30, 60_000)
-    const body = await req.json()
+    const body = await readJsonBody(req)
     const attemptId = String(body.attemptId ?? '')
     const action = body.action === 'resume' ? 'resume' : body.action === 'pause' ? 'pause' : null
     if (!attemptId || !action) throw new HttpError(400, 'attemptId and action (pause|resume) are required')

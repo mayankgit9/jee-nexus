@@ -1,4 +1,5 @@
 import { NextRequest } from 'next/server'
+import { readJsonBody } from '@/lib/jsonBody'
 import { db } from '@/lib/db'
 import { requireUser, jsonError, HttpError, rateLimit } from '@/lib/auth'
 import { toPublicQuestion } from '@/lib/questions'
@@ -142,7 +143,7 @@ export async function POST(req: NextRequest) {
   try {
     const user = await requireUser()
     await rateLimit(`revision-start:${user.id}`, 20, 60_000)
-    const body = await req.json()
+    const body = await readJsonBody(req)
     const source = String(body.source ?? 'due')
     // Unlimited revision sessions — no question-count selection. Everything due
     // (or everything in the chosen pool) is served in one go.
@@ -238,7 +239,7 @@ export async function POST(req: NextRequest) {
 export async function PATCH(req: NextRequest) {
   try {
     const user = await requireUser()
-    const body = await req.json()
+    const body = await readJsonBody(req)
     const questionId = String(body.questionId ?? '')
     if (!questionId) throw new HttpError(400, 'questionId is required')
     const data: Prisma.RevisionScheduleUpdateInput = { updatedAt: new Date() }

@@ -1,4 +1,5 @@
 import { NextRequest } from 'next/server'
+import { readJsonBody } from '@/lib/jsonBody'
 import { db, dbClient } from '@/lib/db'
 import { requireUser, jsonError, HttpError, rateLimit } from '@/lib/auth'
 import { gradeAttempt } from '@/lib/exam'
@@ -14,7 +15,7 @@ export async function POST(req: NextRequest) {
   try {
     const user = await requireUser()
     await rateLimit(`exam-submit:${user.id}`, 10, 60_000)
-    const { attemptId } = await req.json()
+    const { attemptId } = await readJsonBody(req)
 
     // Slim select: grading reads only these fields. The old include pulled
     // full question rows (text, tags, hashes…) for all 75–90 questions.

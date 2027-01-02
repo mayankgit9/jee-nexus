@@ -1,4 +1,5 @@
 import { NextRequest } from 'next/server'
+import { readJsonBody } from '@/lib/jsonBody'
 import { getSessionUser, jsonError, HttpError, rateLimit, clientIp } from '@/lib/auth'
 import {
   assertNotInTest,
@@ -73,7 +74,7 @@ function buildImageSystemPrompt(mode: 'solve' | 'hint'): string {
 
 export async function POST(req: NextRequest) {
   try {
-    const body = (await req.json().catch(() => ({}))) as {
+    const body = (await readJsonBody(req, { allowEmpty: true })) as {
       image?: { mimeType?: string; data?: string }
       prompt?: string
       mode?: string

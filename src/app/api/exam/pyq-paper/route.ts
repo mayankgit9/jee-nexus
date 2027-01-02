@@ -1,4 +1,5 @@
 import { NextRequest } from 'next/server'
+import { readJsonBody } from '@/lib/jsonBody'
 import { requireUser, jsonError, rateLimit } from '@/lib/auth'
 import { ensurePyqPaperExam } from '@/lib/pyqPaper'
 
@@ -14,7 +15,7 @@ export async function POST(req: NextRequest) {
     const user = await requireUser()
     // creating a paper writes Exam + N examQuestions rows — bound per user
     await rateLimit(`pyq-paper:${user.id}`, 12, 60_000)
-    const body = await req.json()
+    const body = await readJsonBody(req)
     const result = await ensurePyqPaperExam({
       year: Number(body.year),
       date: String(body.date ?? ''),

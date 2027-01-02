@@ -1,4 +1,5 @@
 import { NextRequest } from 'next/server'
+import { readJsonBody } from '@/lib/jsonBody'
 import { db } from '@/lib/db'
 import { getSessionUser, jsonError, HttpError, rateLimit, clientIp } from '@/lib/auth'
 import { ensurePyqPaperExam } from '@/lib/pyqPaper'
@@ -23,7 +24,7 @@ export async function POST(req: NextRequest) {
   try {
     const user = await getSessionUser().catch(() => null)
     await rateLimit(`peer-room-create:${user?.id ?? clientIp(req)}`, 6, 60_000)
-    const body = await req.json().catch(() => ({}))
+    const body = await readJsonBody(req, { allowEmpty: true })
 
     const durationMinutes = (ROOM_DURATIONS as readonly number[]).includes(Number(body.durationMinutes))
       ? Number(body.durationMinutes)

@@ -1,4 +1,5 @@
 import { NextRequest } from 'next/server'
+import { readJsonBody } from '@/lib/jsonBody'
 import { dbClient } from '@/lib/db'
 import { requireUser, jsonError, HttpError, rateLimit } from '@/lib/auth'
 import { CHAT_LIMITS, requireMembership } from '@/lib/chat'
@@ -14,7 +15,7 @@ export async function POST(req: NextRequest) {
     const user = await requireUser()
     const client = dbClient()
     await rateLimit(`chat-invite:${user.id}`, 20, 60 * 60 * 1000, client)
-    const payload = (await req.json().catch(() => ({}))) as { conversationId?: string; userIds?: unknown }
+    const payload = (await readJsonBody(req, { allowEmpty: true })) as { conversationId?: string; userIds?: unknown }
     const conversationId = String(payload.conversationId ?? '')
     if (!conversationId) throw new HttpError(400, 'conversationId is required')
 

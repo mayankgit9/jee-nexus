@@ -1,4 +1,5 @@
 import { NextRequest } from 'next/server'
+import { readJsonBody } from '@/lib/jsonBody'
 import { dbClient } from '@/lib/db'
 import { requireUser, jsonError, HttpError, rateLimit } from '@/lib/auth'
 import {
@@ -76,7 +77,7 @@ export async function POST(req: NextRequest) {
   try {
     const user = await requireUser()
     const client = dbClient()
-    const body = (await req.json().catch(() => null)) as Record<string, unknown> | null
+    const body = (await readJsonBody(req, { allowEmpty: true })) as Record<string, unknown> | null
     if (!body || typeof body.action !== 'string') {
       throw new HttpError(400, 'action is required')
     }

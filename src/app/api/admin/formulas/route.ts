@@ -1,4 +1,5 @@
 import { NextRequest } from 'next/server'
+import { readJsonBody } from '@/lib/jsonBody'
 import { db } from '@/lib/db'
 import { requireAdmin, jsonError, HttpError } from '@/lib/auth'
 
@@ -32,7 +33,7 @@ const STATUSES = new Set(['published', 'needs_review', 'rejected'])
 export async function POST(req: NextRequest) {
   try {
     await requireAdmin()
-    const body = (await req.json().catch(() => ({}))) as { cards?: CardInput[] }
+    const body = (await readJsonBody(req, { allowEmpty: true })) as { cards?: CardInput[] }
     const cards = Array.isArray(body.cards) ? body.cards : []
     if (cards.length === 0) throw new HttpError(400, 'cards array is required')
     if (cards.length > 500) throw new HttpError(400, 'max 500 cards per request')

@@ -4,6 +4,7 @@ import { cookies } from 'next/headers'
 import { db, dbClient } from '@/lib/db'
 import type { PrismaClient } from '@prisma/client'
 import type { SessionUser } from '@/lib/types'
+import { MalformedJsonError } from '@/lib/jsonBody'
 
 const COOKIE_NAME = 'jee_nexus_session'
 const SESSION_TTL_MS = 1000 * 60 * 60 * 24 * 30 // 30 days
@@ -127,6 +128,15 @@ export async function requireAdmin(): Promise<SessionUser> {
 }
 
 export function jsonError(err: unknown) {
+  // Malformed / non-object JSON body: a client error, never a 500.
+  // (Bare `req.json()` SyntaxErrors from any route that still parses
+  // directly land here too.)
+  if (err instanceof MalformedJsonError || err instanceof SyntaxError) {
+    return Response.json(
+      { error: err instanceof MalformedJsonError ? err.message : 'Request body must be valid JSON' },
+      { status: 400 }
+    )
+  }
   if (err instanceof HttpError) {
     return Response.json({ error: err.message }, { status: err.status })
   }

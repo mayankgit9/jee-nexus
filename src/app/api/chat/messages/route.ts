@@ -1,4 +1,5 @@
 import { NextRequest } from 'next/server'
+import { readJsonBody } from '@/lib/jsonBody'
 import { dbClient } from '@/lib/db'
 import { getSessionUser, requireUser, jsonError, HttpError, rateLimit, clientIp } from '@/lib/auth'
 import { db } from '@/lib/db'
@@ -442,7 +443,7 @@ export async function POST(req: NextRequest) {
   try {
     const client = dbClient()
     const user = await getSessionUser()
-    const payload = (await req.json().catch(() => ({}))) as {
+    const payload = (await readJsonBody(req, { allowEmpty: true })) as {
       conversationId?: string
       body?: string
       replyToId?: string
@@ -599,7 +600,7 @@ export async function DELETE(req: NextRequest) {
     const user = await requireUser()
     const client = dbClient()
     await rateLimit(`chat-del:${user.id}`, 30, 60 * 1000, client)
-    const payload = (await req.json().catch(() => ({}))) as { messageId?: string }
+    const payload = (await readJsonBody(req, { allowEmpty: true })) as { messageId?: string }
     const messageId = String(payload.messageId ?? '')
     if (!messageId) throw new HttpError(400, 'messageId is required')
 
@@ -644,7 +645,7 @@ export async function PATCH(req: NextRequest) {
     const user = await requireUser()
     const client = dbClient()
     await rateLimit(`chat-edit:${user.id}`, 30, 60 * 1000, client)
-    const payload = (await req.json().catch(() => ({}))) as {
+    const payload = (await readJsonBody(req, { allowEmpty: true })) as {
       messageId?: string
       body?: string
       action?: string

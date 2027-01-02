@@ -1,4 +1,5 @@
 import { NextRequest } from 'next/server'
+import { readJsonBody } from '@/lib/jsonBody'
 import { db } from '@/lib/db'
 import { requireUser, jsonError, HttpError, rateLimit } from '@/lib/auth'
 import { cleanDisplayText } from '@/lib/questions'
@@ -172,7 +173,7 @@ export async function POST(req: NextRequest) {
     const user = await requireUser()
     await assertNotInTest() // adding an exam question then reading it back was a leak
     await rateLimit(`mistakes-add:${user.id}`, 30, 60_000)
-    const body = await req.json()
+    const body = await readJsonBody(req)
     const questionId = String(body.questionId ?? '')
     const category = CATEGORIES.includes(body.category) ? (body.category as Category) : 'other'
     const personalNote = typeof body.personalNote === 'string' ? body.personalNote.slice(0, 2000) : null
@@ -195,7 +196,7 @@ export async function POST(req: NextRequest) {
 export async function PATCH(req: NextRequest) {
   try {
     const user = await requireUser()
-    const body = await req.json()
+    const body = await readJsonBody(req)
     const id = String(body.id ?? '')
     if (!id) throw new HttpError(400, 'id is required')
     const data: Prisma.MistakeEntryUpdateInput = { updatedAt: new Date() }

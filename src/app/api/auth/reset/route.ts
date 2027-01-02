@@ -1,4 +1,5 @@
 import { NextRequest } from 'next/server'
+import { readJsonBody } from '@/lib/jsonBody'
 import { db, dbClient } from '@/lib/db'
 import { clientIp, hashPassword, hashToken, createSession, rateLimit, jsonError, HttpError } from '@/lib/auth'
 
@@ -6,7 +7,7 @@ export async function POST(req: NextRequest) {
   try {
     const ip = clientIp(req)
     await rateLimit(`reset:${ip}`, 5, 60_000)
-    const body = await req.json()
+    const body = await readJsonBody(req)
     const token = String(body.token ?? '')
     const password = String(body.password ?? '')
     if (password.length < 8 || password.length > 256) throw new HttpError(400, 'Password must be 8-256 characters')

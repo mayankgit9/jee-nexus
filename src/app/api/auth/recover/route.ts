@@ -1,4 +1,5 @@
 import { NextRequest } from 'next/server'
+import { readJsonBody } from '@/lib/jsonBody'
 import { clientIp, rateLimit, jsonError, HttpError } from '@/lib/auth'
 
 /**
@@ -17,7 +18,7 @@ export async function POST(req: NextRequest) {
   try {
     const ip = clientIp(req)
     await rateLimit(`recover:${ip}`, 10, 60_000)
-    const body = await req.json().catch(() => ({}))
+    const body = await readJsonBody(req, { allowEmpty: true })
     const email = String(body.email ?? '').trim().toLowerCase()
     if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       throw new HttpError(400, 'Enter the email you registered with (or would have registered with)')

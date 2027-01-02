@@ -1,4 +1,5 @@
 import { NextRequest } from 'next/server'
+import { readJsonBody } from '@/lib/jsonBody'
 import { db, dbClient } from '@/lib/db'
 import { jsonError, requireUser, rateLimit, getSessionUser, HttpError } from '@/lib/auth'
 import {
@@ -174,7 +175,7 @@ export async function POST(req: Request) {
     // exam generation writes an Exam + N examQuestion rows — abuse guard
     // (unlimited generation would flood the shared exam list)
     const user = await requireUser()
-    const body = await req.json()
+    const body = await readJsonBody(req)
     const dryRun = body.dryRun === true || body.estimate === true
     await rateLimit(dryRun ? `exam-estimate:${user.id}` : `exam-gen:${user.id}`, dryRun ? 60 : 10, 60_000)
     await ensureDefaultPatterns()

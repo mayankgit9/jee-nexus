@@ -1,4 +1,5 @@
 import { NextRequest } from 'next/server'
+import { readJsonBody } from '@/lib/jsonBody'
 import { db } from '@/lib/db'
 import { requireAdmin, jsonError, HttpError, rateLimit } from '@/lib/auth'
 import { createHash } from 'crypto'
@@ -172,7 +173,7 @@ export async function POST(req: NextRequest) {
     }
 
     // ---- JSON audit run ----
-    const body = await req.json().catch(() => ({}))
+    const body = await readJsonBody(req, { allowEmpty: true })
     if (body.action !== 'audit') throw new HttpError(400, 'Unknown action')
     await rateLimit(`admin-image-audit:${admin.id}`, 6, 60_000)
     const sample = Math.min(Math.max(Number(body.sample ?? 500), 1), 2000)
@@ -223,7 +224,7 @@ export async function POST(req: NextRequest) {
 export async function PATCH(req: NextRequest) {
   try {
     await requireAdmin()
-    const body = await req.json()
+    const body = await readJsonBody(req)
     const imageId = String(body.imageId ?? '')
     if (!imageId) throw new HttpError(400, 'imageId is required')
     const img = await db.questionImage.findUnique({ where: { id: imageId } })

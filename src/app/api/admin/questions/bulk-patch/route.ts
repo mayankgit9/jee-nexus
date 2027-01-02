@@ -1,4 +1,5 @@
 import { NextRequest } from 'next/server'
+import { readJsonBody } from '@/lib/jsonBody'
 import { db } from '@/lib/db'
 import { requireAdmin, jsonError, HttpError } from '@/lib/auth'
 import { Prisma } from '@prisma/client'
@@ -11,7 +12,7 @@ import { Prisma } from '@prisma/client'
 export async function POST(req: NextRequest) {
   try {
     await requireAdmin()
-    const body = await req.json()
+    const body = await readJsonBody(req)
     const items = body.items
     if (!Array.isArray(items) || items.length === 0 || items.length > 250)
       throw new HttpError(400, 'items must be an array of 1-250')

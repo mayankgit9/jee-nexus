@@ -1,4 +1,5 @@
 import { NextRequest } from 'next/server'
+import { readJsonBody } from '@/lib/jsonBody'
 import { dbClient } from '@/lib/db'
 import { requireUser, jsonError, HttpError, rateLimit } from '@/lib/auth'
 import { getRichProfile, updateOwnProfile } from '@/lib/profile'
@@ -52,7 +53,7 @@ export async function PATCH(req: NextRequest) {
     const user = await requireUser()
     const client = dbClient()
     await rateLimit(`profile-patch:${user.id}`, 20, 60_000, client)
-    const body = (await req.json().catch(() => null)) as unknown
+    const body = (await readJsonBody(req, { allowEmpty: true })) as unknown
     if (!body || typeof body !== 'object' || Array.isArray(body)) {
       throw new HttpError(400, 'JSON object body is required')
     }

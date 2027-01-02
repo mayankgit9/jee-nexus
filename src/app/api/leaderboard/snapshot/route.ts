@@ -1,4 +1,5 @@
 import { NextRequest } from 'next/server'
+import { readJsonBody } from '@/lib/jsonBody'
 import { dbClient } from '@/lib/db'
 import { jsonError, rateLimit, clientIp } from '@/lib/auth'
 import { bearerMatches } from '@/lib/backup'
@@ -49,7 +50,7 @@ export async function POST(req: NextRequest) {
       return Response.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
-    const body = (await req.json().catch(() => null)) as { windowStart?: string; windowEnd?: string } | null
+    const body = (await readJsonBody(req, { allowEmpty: true })) as { windowStart?: string; windowEnd?: string } | null
     if (!body?.windowStart || !body?.windowEnd) {
       return Response.json({ error: 'windowStart and windowEnd are required (ISO strings)' }, { status: 400 })
     }

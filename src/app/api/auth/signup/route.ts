@@ -1,4 +1,5 @@
 import { NextRequest } from 'next/server'
+import { readJsonBody } from '@/lib/jsonBody'
 import { db } from '@/lib/db'
 import { clientIp, createSession, hashPassword, rateLimit, jsonError, HttpError } from '@/lib/auth'
 
@@ -16,7 +17,7 @@ export async function POST(req: NextRequest) {
   try {
     const ip = clientIp(req)
     await rateLimit(`signup:${ip}`, 5, 60_000)
-    const body = await req.json()
+    const body = await readJsonBody(req)
 
     const username = String(body.username ?? '').trim().toLowerCase()
     const password = String(body.password ?? '')
