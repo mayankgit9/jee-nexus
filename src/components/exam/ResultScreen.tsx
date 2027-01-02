@@ -434,7 +434,7 @@ function PercentilePanel({ data }: { data: ResultView }) {
     else if (d.includes('med')) mix.medium++
     else mix.unknown++
   }
-  const paper = identifyPaper(data.review.map((r) => r.question.publicId))
+  const paper = data.sections.length > 1 ? identifyPaper(data.review.map((r) => r.question.publicId)) : null
   const attempted = data.review.filter((r) => outcomeOf(r) !== 'skipped').length
   const correct = data.review.filter((r) => outcomeOf(r) === 'correct').length
   const est = paper

@@ -199,7 +199,8 @@ const SUBJECT_SPLIT: { key: SubjectKey; label: string }[] = [
 ]
 
 /** Card for one original paper: subject split + the two start formats. */
-function PaperCard({ paper, busyKey, onTake }: { paper: PyqPaper; busyKey: string | null; onTake: (mode: 'simulated' | 'full') => void }) {
+function PaperCard({ paper, busyKey, onTake }: { paper: PyqPaper; busyKey: string | null; onTake: (mode: 'simulated' | 'full', subjectKey?: SubjectKey) => void }) {
+  const { t } = useLanguage()
   const busy = `${paper.year}-${paper.date}-${paper.shift}`
   return (
     <Card className="rounded-[1.5rem] border border-border/70 bg-card/60 bg-gradient-to-br from-indigo-500/[0.05] via-transparent to-cyan-500/[0.04] shadow-[0_14px_40px_-24px_rgba(15,23,42,0.5)] backdrop-blur-xl py-0 transition-[color,background-color,border-color,box-shadow,transform] duration-200 motion-reduce:transition-none hover:border-indigo-400/50">
@@ -248,6 +249,27 @@ function PaperCard({ paper, busyKey, onTake }: { paper: PyqPaper; busyKey: strin
               : 'Self-paced'}
           </Button>
         </div>
+        <div className="rounded-2xl border border-cyan-400/30 bg-cyan-400/[0.06] p-3">
+          <p className="text-xs font-bold text-foreground">{t('mock.subjectOnlyShift')}</p>
+          <p className="mt-0.5 text-[11px] leading-snug text-muted-foreground">{t('mock.subjectOnlyShiftDesc')}</p>
+          <div className="mt-2.5 grid grid-cols-3 gap-2">
+            {SUBJECT_CHIPS.map((subject) => (
+              <Button
+                key={subject.key}
+                size="sm"
+                variant="outline"
+                className="h-auto min-h-11 min-w-0 whitespace-normal break-words rounded-full border-cyan-500/40 bg-background/70 px-2 py-2 text-center text-xs font-bold leading-tight hover:border-cyan-500 hover:bg-cyan-400/10 focus-visible:ring-2 focus-visible:ring-cyan-400/70"
+                onClick={() => onTake('simulated', subject.key)}
+                disabled={busyKey !== null && busyKey.startsWith(busy)}
+                aria-label={`${subject.label} only from ${paperLabel(paper)}`}
+              >
+                {busyKey === `${busy}::sim-${subject.key}`
+                  ? <Loader2 className="h-3.5 w-3.5 motion-safe:animate-spin" />
+                  : subject.key === 'mathematics' ? 'Maths' : subject.label}
+              </Button>
+            ))}
+          </div>
+        </div>
         <p className="text-[11px] leading-snug text-muted-foreground">
           The complete original paper — {paper.total} authentic questions in original order. Timed: 180 min · +4/−1.
         </p>
@@ -259,7 +281,7 @@ function PaperCard({ paper, busyKey, onTake }: { paper: PyqPaper; busyKey: strin
 /** Section listing every original year+session paper as a startable mock test. */
 function PyqPapersSection({ loggedIn, onTakePaper, startingKey }: {
   loggedIn: boolean
-  onTakePaper: (paper: PyqPaper, mode: 'simulated' | 'full') => void
+  onTakePaper: (paper: PyqPaper, mode: 'simulated' | 'full', subjectKey?: SubjectKey) => void
   startingKey: string | null
 }) {
   const { t } = useLanguage()
@@ -315,7 +337,7 @@ function PyqPapersSection({ loggedIn, onTakePaper, startingKey }: {
                 key={`${p.year}-${p.date}-${p.shift}`}
                 paper={p}
                 busyKey={startingKey}
-                onTake={(mode) => onTakePaper(p, mode)}
+                onTake={(mode, subjectKey) => onTakePaper(p, mode, subjectKey)}
               />
             ))}
           </div>
@@ -2499,31 +2521,33 @@ function ExamListView({ list, history, loggedIn, authChecked=true, onStart, onOp
   }
 
   /** Materialise an original paper as an Exam, then start it through the normal flow. */
-  const takePaper = async (paper: PyqPaper, mode: 'simulated' | 'full') => {
+  const takePaper = async (paper: PyqPaper, mode: 'simulated' | 'full', subjectKey?: SubjectKey) => {
     if (!loggedIn) { onRequireAuth(); return }
-    const key = `${paper.year}-${paper.date}-${paper.shift}::${mode}`
+    const key = `${paper.year}-${paper.date}-${paper.shift}::${mode === 'simulated' ? 'sim' : 'full'}${subjectKey ? `-${subjectKey}` : ''}`
     setStartingPaperKey(key)
     try {
-      type PaperResponse = { examId: string; questionCount: number; mode: string; warnings?: string[] }
+      type PaperResponse = { examId: string; questionCount: number; mode: string; subjectKey?: SubjectKey | null; durationMinutes?: number; warnings?: string[] }
       let r: PaperResponse
       try {
         r = await api<PaperResponse>('/api/exam/pyq-paper', {
-          year: paper.year, date: paper.date, shift: paper.shift, mode,
+          year: paper.year, date: paper.date, shift: paper.shift, mode, subjectKey,
         })
       } catch (e) {
         const msg = (e as Error).message
         if (!msg.includes('more than any real JEE Main paper')) throw e
         if (!window.confirm(`${msg}\n\nStart it anyway with all questions included?`)) return
         r = await api<PaperResponse>('/api/exam/pyq-paper', {
-          year: paper.year, date: paper.date, shift: paper.shift, mode, allowInflated: true,
+          year: paper.year, date: paper.date, shift: paper.shift, mode, subjectKey, allowInflated: true,
         })
       }
       toast({
         title: `${paperLabel(paper)} ready`,
         description: [
-          mode === 'simulated'
-            ? `The real ${r.questionCount}-question paper · 180 minutes · +4/−1 marking.`
-            : `The real ${r.questionCount}-question paper · self-paced (240-minute ceiling, pausable).`,
+          subjectKey
+            ? `Only ${SUBJECT_CHIPS.find((x) => x.key === subjectKey)?.label ?? subjectKey} from this exact shift · ${r.questionCount} questions · ${r.durationMinutes ?? 60} minutes · max 100 marks.`
+            : mode === 'simulated'
+              ? `The real ${r.questionCount}-question paper · 180 minutes · +4/−1 marking.`
+              : `The real ${r.questionCount}-question paper · self-paced (240-minute ceiling, pausable).`,
           ...(r.warnings ?? []),
         ].join(' '),
       })

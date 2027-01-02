@@ -21,11 +21,15 @@ import type { Prisma } from '@prisma/client'
 const SUBJECT_ORDER = ['physics', 'chemistry', 'mathematics']
 const SIM_DURATION = 180
 const FULL_DURATION = 240
+const SUBJECT_SIM_DURATION = 60
+const SUBJECT_FULL_DURATION = 80
+export type PyqPaperSubject = 'physics' | 'chemistry' | 'mathematics'
+const SUBJECT_LABELS: Record<PyqPaperSubject, string> = { physics: 'Physics', chemistry: 'Chemistry', mathematics: 'Mathematics' }
 
-export function paperExamId(year: number, date: string, shift: string, mode: 'simulated' | 'full'): string {
+export function paperExamId(year: number, date: string, shift: string, mode: 'simulated' | 'full', subjectKey?: PyqPaperSubject | null): string {
   const dateSlug = (date || 'na').replace(/[^0-9]+/g, '')
   const slug = shift.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')
-  return `pyq-${year}${dateSlug}-${slug}-${mode === 'simulated' ? 'sim' : 'full'}`.slice(0, 60)
+  return `pyq-${year}${dateSlug}-${slug}-${mode === 'simulated' ? 'sim' : 'full'}${subjectKey ? `-${subjectKey}` : ''}`.slice(0, 60)
 }
 
 export interface EnsurePyqPaperInput {
@@ -33,6 +37,8 @@ export interface EnsurePyqPaperInput {
   date: string
   shift: string
   mode?: 'simulated' | 'full'
+  /** Optional: only this subject's questions from the exact shift. */
+  subjectKey?: PyqPaperSubject | null
   /** Inflated papers (>90q, duplicates) need explicit confirmation. */
   allowInflated?: boolean
   /** Null for guest-created (peer room host without an account). */
@@ -45,6 +51,8 @@ export interface EnsurePyqPaperResult extends PaperAssessment {
   questionCount: number
   reused: boolean
   mode: 'simulated' | 'full'
+  subjectKey: PyqPaperSubject | null
+  durationMinutes: number
 }
 
 export async function ensurePyqPaperExam(input: EnsurePyqPaperInput): Promise<EnsurePyqPaperResult> {
@@ -53,15 +61,19 @@ export async function ensurePyqPaperExam(input: EnsurePyqPaperInput): Promise<En
   const date = String(input.date ?? '').trim().slice(0, 10)
   const shift = String(input.shift ?? '').trim()
   const mode: 'simulated' | 'full' = input.mode === 'full' ? 'full' : 'simulated'
+  const subjectKey = input.subjectKey && SUBJECT_ORDER.includes(input.subjectKey) ? input.subjectKey : null
+  const subjectLabel = subjectKey ? SUBJECT_LABELS[subjectKey] : null
   const allowInflated = input.allowInflated === true
   if (!Number.isInteger(year) || year < 2015 || year > 2100) throw new HttpError(400, 'Valid year is required')
   if (!shift || shift.length > 40) throw new HttpError(400, 'Valid shift is required')
 
   const dateLabel = date || year
-  const title = mode === 'simulated'
-    ? `JEE Main ${dateLabel} · ${shift} — Real Paper Mock`
-    : `JEE Main ${dateLabel} · ${shift} — Full Paper (self-paced)`
-  const examId = paperExamId(year, date, shift, mode)
+  const title = subjectLabel
+    ? `JEE Main ${dateLabel} · ${shift} — ${subjectLabel} Only${mode === 'full' ? ' (self-paced)' : ''}`
+    : mode === 'simulated'
+      ? `JEE Main ${dateLabel} · ${shift} — Real Paper Mock`
+      : `JEE Main ${dateLabel} · ${shift} — Full Paper (self-paced)`
+  const examId = paperExamId(year, date, shift, mode, subjectKey)
 
   const existing = await db.exam.findUnique({
     where: { id: examId },
@@ -93,7 +105,20 @@ export async function ensurePyqPaperExam(input: EnsurePyqPaperInput): Promise<En
     const sk = keyById.get(q.subjectId) ?? 'other'
     subjectCounts[sk] = (subjectCounts[sk] ?? 0) + 1
   }
-  const assessment = assessPaper(year, all.length, subjectCounts)
+  const fullAssessment = assessPaper(year, all.length, subjectCounts)
+  const assessment: PaperAssessment = subjectKey
+    ? {
+        completeness: (subjectCounts[subjectKey] ?? 0) > fullAssessment.expectedTotal / 3
+          ? 'inflated'
+          : (subjectCounts[subjectKey] ?? 0) < fullAssessment.expectedTotal / 3
+            ? 'incomplete'
+            : 'complete',
+        expectedTotal: Math.round(fullAssessment.expectedTotal / 3),
+        optionalNumerical: fullAssessment.optionalNumerical,
+        maxMarks: 100,
+        warnings: fullAssessment.warnings.filter((w) => w.startsWith(subjectKey) || w.startsWith('Optional numerical')),
+      }
+    : fullAssessment
   if (all.length > 90 && !allowInflated) {
     throw new HttpError(
       422,
@@ -130,6 +155,9 @@ export async function ensurePyqPaperExam(input: EnsurePyqPaperInput): Promise<En
     return a.id.localeCompare(b.id)
   })
 
+  const selected = subjectKey ? all.filter((q) => keyById.get(q.subjectId) === subjectKey) : all
+  if (selected.length === 0) throw new HttpError(404, `No ${subjectLabel} questions found for ${dateLabel} ${shift}`)
+
   // 2021–2024 papers carry the optional-numerical rule in their pattern
   // (attempt any 5 of 10 numericals per subject, max 300).
   const patternKey = yearHasOptionalNumerical(year) ? 'jee-main-pre2025' : 'jee-main-2025'
@@ -138,8 +166,10 @@ export async function ensurePyqPaperExam(input: EnsurePyqPaperInput): Promise<En
     (await db.examPattern.findUnique({ where: { key: 'jee-main-2025' } }))
   if (!pattern) throw new HttpError(500, 'Exam pattern missing')
 
-  const durationMinutes = mode === 'simulated' ? SIM_DURATION : FULL_DURATION
-  const questionRows = all.map((q, i) => ({
+  const durationMinutes = subjectKey
+    ? (mode === 'simulated' ? SUBJECT_SIM_DURATION : SUBJECT_FULL_DURATION)
+    : (mode === 'simulated' ? SIM_DURATION : FULL_DURATION)
+  const questionRows = selected.map((q, i) => ({
     examId,
     questionId: q.id,
     order: i,
@@ -154,10 +184,13 @@ export async function ensurePyqPaperExam(input: EnsurePyqPaperInput): Promise<En
         data: {
           id: examId,
           title,
-          description: mode === 'simulated'
-            ? `The REAL original JEE Main ${dateLabel} ${shift} paper — ${all.length} authentic questions in original order, 180 minutes, +4/−1.`
-            : `The REAL original JEE Main ${dateLabel} ${shift} paper — ${all.length} authentic questions, self-paced.`,
+          description: subjectLabel
+            ? `Only the ${subjectLabel} questions from the REAL JEE Main ${dateLabel} ${shift} shift — ${selected.length} authentic questions in original order, ${durationMinutes} minutes, +4/−1.`
+            : mode === 'simulated'
+              ? `The REAL original JEE Main ${dateLabel} ${shift} paper — ${all.length} authentic questions in original order, 180 minutes, +4/−1.`
+              : `The REAL original JEE Main ${dateLabel} ${shift} paper — ${all.length} authentic questions, self-paced.`,
           kind: 'pyq_year',
+          subjectKey,
           patternId: pattern.id,
           year,
           config: {
@@ -166,6 +199,7 @@ export async function ensurePyqPaperExam(input: EnsurePyqPaperInput): Promise<En
             date,
             shift,
             mode,
+            subjectKey,
             durationMinutes,
             authentic: true,
             completeness: assessment.completeness,
@@ -214,6 +248,8 @@ export async function ensurePyqPaperExam(input: EnsurePyqPaperInput): Promise<En
         questionCount: haveRows.length,
         reused: true,
         mode,
+        subjectKey,
+        durationMinutes,
         ...assessPaper(year, haveRows.length),
       }
     }
@@ -225,6 +261,8 @@ export async function ensurePyqPaperExam(input: EnsurePyqPaperInput): Promise<En
     questionCount: questionRows.length,
     reused: !created,
     mode,
+    subjectKey,
+    durationMinutes,
     ...assessment,
   }
 }
