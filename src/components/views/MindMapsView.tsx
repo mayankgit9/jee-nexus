@@ -32,10 +32,10 @@ export function MindMapsView({ chapterParam, topicParam }: { chapterParam?: stri
             {s.label} ({ALL_MINDMAPS.filter((c) => c.chapterKey.startsWith(s.key + ':')).length})
           </button>
         ))}
-        <label className="relative ml-auto">
+        <label className="relative w-full sm:ml-auto sm:w-auto">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search chapter or topic…"
-            className="h-10 w-56 max-w-[70vw] rounded-full border border-border bg-card pl-9 pr-3 text-sm outline-none focus:border-primary/50" />
+            className="h-10 w-full sm:w-56 rounded-full border border-border bg-card pl-9 pr-3 text-sm outline-none focus:border-primary/50" />
         </label>
       </div>
       <div className="mt-4 flex flex-wrap gap-1.5">
