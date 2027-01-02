@@ -298,7 +298,7 @@ export function buildDailyPlan(opts: {
       push({ id: 'cards', kind: 'flashcards', label: 'Formula flashcards', detail: 'Due cards only, keep it light.', minutes: 25, href: '/planner?tab=flashcards' })
       push({ id: 'mistakes', kind: 'mistakes', label: 'Mistake notebook sweep', detail: 'Re-read your repeated errors, not new theory.', minutes: 40, href: '/notebook' })
       if (daysLeft === 3) push({ id: 'mock', kind: 'mock', label: 'One calm full mock', detail: 'Same time slot as the real exam, then stop.', minutes: 180, href: '/mock' })
-      else push({ id: 'pyq', kind: 'pyq', label: 'One previous-year paper section', detail: 'Timed, single subject, then review.', minutes: 60, href: '/pyq-practice' })
+      else push({ id: 'pyq', kind: 'pyq', label: 'One previous-year paper section', detail: 'Timed, single subject, then review.', minutes: 60, href: '/practice?mode=timed' })
     } else {
       const chapterBlocks = budget >= 360 ? 3 : budget >= 240 ? 2 : 1
       const blockMinutes = Math.max(45, Math.floor((budget * 0.55) / chapterBlocks))
@@ -329,7 +329,7 @@ export function buildDailyPlan(opts: {
       if (daysLeft % mockEvery === 0) {
         push({ id: 'mock', kind: 'mock', label: 'Full-length mock (CBT)', detail: '3 hours, NTA pattern. Analyse every mistake after.', minutes: 180, href: '/mock' })
       } else {
-        push({ id: 'pyq', kind: 'pyq', label: 'Timed PYQ set', detail: '25 questions, mixed chapters, exam pace.', minutes: Math.max(40, budget - blockMinutes * chapterBlocks - 50), href: '/pyq-practice' })
+        push({ id: 'pyq', kind: 'pyq', label: 'Timed PYQ set', detail: '25 questions, mixed chapters, exam pace.', minutes: Math.max(40, budget - blockMinutes * chapterBlocks - 50), href: '/practice?mode=timed' })
       }
     }
 

@@ -3,7 +3,7 @@
 // JEE NEXUS — random practice engine view (+ 10 questions of the day mode)
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
-import { Dice5, Filter, Layers, RefreshCw, ArrowRight, Trophy, Target, Clock, CalendarCheck, CheckCircle2, XCircle, Home, NotebookPen } from 'lucide-react'
+import { Dice5, Filter, Layers, RefreshCw, ArrowRight, Trophy, Target, Clock, CalendarCheck, CheckCircle2, XCircle, Home, NotebookPen, Search, ChevronDown, X, Timer, Infinity as InfinityIcon, ListChecks } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
@@ -13,7 +13,8 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { Separator } from '@/components/ui/separator'
 import { QuestionCard } from '@/components/QuestionCard'
 import type { PublicQuestion, QuestionSolution, SubmittedResult, SubjectKey } from '@/lib/types'
-import { api, navigate, useApi } from '@/lib/client'
+import { api, navigate, useApi, SUBJECT_COLORS } from '@/lib/client'
+import { Input } from '@/components/ui/input'
 import { cn } from '@/lib/utils'
 import { toast } from '@/hooks/use-toast'
 import { useLanguage } from '@/lib/i18n'
@@ -22,8 +23,17 @@ import { loadDailyLocal, recordDailyLocal } from '@/lib/dailyLocal'
 interface TaxonomySubject {
   key: SubjectKey
   name: string
-  chapters: { key: string; name: string; unit: string | null; questionCount: number }[]
+  questionCount?: number
+  chapters: {
+    key: string; name: string; unit: string | null; questionCount: number
+    subtopics?: { name: string; questionCount: number }[]
+  }[]
 }
+
+const SUBJECT_KEYS = ['physics', 'chemistry', 'mathematics'] as const
+type PracticeMode = 'unlimited' | 'timed'
+type StatusFilter = 'all' | 'fresh' | 'correct' | 'incorrect'
+const topicId = (chapterKey: string, subtopic: string) => `${chapterKey}::${subtopic}`
 
 interface DailyPayload {
   date: string
@@ -75,9 +85,15 @@ interface Props {
   dailyParam?: string
   /** <questionId> → Mistake-Notebook retry flow (Part C) */
   retryParam?: string
+  /** legacy PYQ-library / PYQ-CBT deep links land here prefilled */
+  initialYears?: number[]
+  initialSearch?: string
+  initialMode?: PracticeMode
+  /** legacy ?qid= single-question link */
+  qidParam?: string
 }
 
-export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject, initialChapters, dailyParam, retryParam }: Props) {
+export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject, initialChapters, dailyParam, retryParam, initialYears, initialSearch, initialMode, qidParam }: Props) {
   const { t, subjectName } = useLanguage()
   // Only offer years that actually have imported questions (the PYQ overview
   // is the source of truth; hardcoded chips offered empty years like 2026).
@@ -86,23 +102,30 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
     () => (pyqYears.data?.years ?? []).map((y) => y.year).sort((a, b) => b - a),
     [pyqYears.data]
   )
-  const [subject, setSubject] = useState<string>(() => {
-    // validate against the known subject keys, not taxonomy: on a deep link
-    // taxonomy is still loading at mount and the prefill was silently lost
-    if (initialSubject && ['all', 'physics', 'chemistry', 'mathematics'].includes(initialSubject)) {
-      return initialSubject
-    }
-    // chapter keys carry the subject prefix ("physics:gravitation") — when the
-    // prefill chapters all share one subject, select it so the chapter picker
-    // (and the pre-checked boxes) are visible immediately
+  // Unified Practice selection: any mix of subjects, whole chapters and
+  // exact topics. Nothing ticked in chapters/topics = all of the subjects.
+  const [subjects, setSubjects] = useState<string[]>(() => {
+    if (initialSubject && (SUBJECT_KEYS as readonly string[]).includes(initialSubject)) return [initialSubject]
     if (initialChapters?.length) {
       const prefixes = [...new Set(initialChapters.map((k) => k.split(':')[0]))]
-      const key = prefixes.length === 1 ? prefixes[0] : undefined
-      if (key && ['physics', 'chemistry', 'mathematics'].includes(key)) return key
+        .filter((k) => (SUBJECT_KEYS as readonly string[]).includes(k))
+      if (prefixes.length) return prefixes
     }
-    return 'all'
+    return [...SUBJECT_KEYS]
   })
   const [chapters, setChapters] = useState<string[]>(initialChapters ?? [])
+  const [topics, setTopics] = useState<string[]>([])
+  const [expandedSubjects, setExpandedSubjects] = useState<string[]>(() =>
+    initialChapters?.length ? [...new Set(initialChapters.map((k) => k.split(':')[0]))] : ['physics']
+  )
+  const [expandedChapters, setExpandedChapters] = useState<string[]>([])
+  const [pickerSearch, setPickerSearch] = useState('')
+  const [mode, setMode] = useState<PracticeMode>(initialMode ?? 'unlimited')
+  const [timedCount, setTimedCount] = useState(20)
+  const [deadline, setDeadline] = useState<number | null>(null)
+  const [nowTick, setNowTick] = useState(0)
+  const [poolCount, setPoolCount] = useState<number | null>(null)
+  const [poolCounting, setPoolCounting] = useState(false)
 
   // ---------- daily-10 mode ----------
   // daily=1 -> today; daily=YYYY-MM-DD -> that day from the archive.
@@ -141,7 +164,10 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
     loadDaily().catch(() => setDailyError(true))
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isDaily, dailyUrl])
-  const [years, setYears] = useState<number[]>([])
+  const [years, setYears] = useState<number[]>(initialYears ?? [])
+  const [shifts, setShifts] = useState<string[]>([])
+  const [keyword, setKeyword] = useState(initialSearch ?? '')
+  const [status, setStatus] = useState<StatusFilter>('all')
   const [difficulties, setDifficulties] = useState<string[]>([])
   const [types, setTypes] = useState<string[]>([])
   // Unlimited practice: no question-count selection. Sessions stream
@@ -177,6 +203,16 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
       .catch(() => setRetryError(true))
   }, [retryParam])
 
+  const [qidQuestion, setQidQuestion] = useState<PublicQuestion | null>(null)
+  const [qidError, setQidError] = useState(false)
+  useEffect(() => {
+    if (!qidParam) return
+    let alive = true
+    api<{ question: PublicQuestion }>(`/api/questions/detail?publicId=${encodeURIComponent(qidParam)}`)
+      .then((d) => { if (alive) setQidQuestion(d.question) })
+      .catch(() => { if (alive) setQidError(true) })
+    return () => { alive = false }
+  }, [qidParam])
   const [session, setSession] = useState<PublicQuestion[] | null>(null)
   const [qIndex, setQIndex] = useState(0)
   const [results, setResults] = useState<{ result: SubmittedResult; time: number }[]>([])
@@ -186,32 +222,65 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
   const [exhausted, setExhausted] = useState(false)
   const servedIds = useRef<Set<string>>(new Set())
 
-  const activeSubject = taxonomy?.find((s) => s.key === subject)
-
-  const availableChapters = useMemo(
-    () => activeSubject?.chapters.filter((c) => c.questionCount > 0) ?? [],
-    [activeSubject]
-  )
-
-  /** Build the /api/questions/random body from the current filters. */
+  /** Build the /api/questions/random body from the current selection. */
   const randomBody = (batch: number): Record<string, unknown> => {
     const body: Record<string, unknown> = {
-      subject,
+      subjects,
       count: batch,
       excludeQuestionIds: [...servedIds.current].slice(-400),
       includeAttempted,
     }
     if (chapters.length) body.chapterKeys = chapters
+    if (topics.length) {
+      body.topics = topics.map((id) => {
+        const at = id.indexOf('::')
+        return { chapterKey: id.slice(0, at), subtopic: id.slice(at + 2) }
+      })
+    }
     if (years.length) body.years = years
+    if (shifts.length) body.shifts = shifts
     if (difficulties.length) body.difficulties = difficulties
     if (types.length) body.types = types
+    if (keyword.trim().length >= 3) body.search = keyword.trim()
+    if (status !== 'all') body.status = status
     return body
   }
+
+  // Live pool size for the selection (debounced; same server conditions as
+  // the draw itself, so the number can never lie about Start).
+  const selectionKey = JSON.stringify([subjects, chapters, topics, years, shifts, difficulties, types, keyword.trim(), status, includeAttempted])
+  useEffect(() => {
+    if (isDaily || retryParam || qidParam || !showFilters) return
+    let alive = true
+    setPoolCounting(true)
+    const timer = setTimeout(() => {
+      api<{ poolCount: number }>('/api/questions/random', { ...randomBody(1), preview: true, excludeQuestionIds: [] })
+        .then((r) => { if (alive) setPoolCount(r.poolCount) })
+        .catch(() => { if (alive) setPoolCount(null) })
+        .finally(() => { if (alive) setPoolCounting(false) })
+    }, 650)
+    return () => { alive = false; clearTimeout(timer) }
+  }, [selectionKey, isDaily, retryParam, qidParam, showFilters])
+
+  // Timed-set countdown; expiry lands on the summary.
+  useEffect(() => {
+    if (!deadline) return
+    const iv = setInterval(() => setNowTick(Date.now()), 1000)
+    return () => clearInterval(iv)
+  }, [deadline])
+  useEffect(() => {
+    if (deadline && nowTick >= deadline && session && qIndex < session.length) {
+      setDeadline(null)
+      setQIndex(session.length)
+      toast({ title: 'Time up — set ended' })
+    }
+  }, [nowTick, deadline])
 
   const start = async () => {
     setLoading(true)
     try {
-      const r = await api<{ questions: PublicQuestion[]; message?: string }>('/api/questions/random', randomBody(PRACTICE_BATCH))
+      const want = mode === 'timed' ? timedCount : PRACTICE_BATCH
+      const r = await api<{ questions: PublicQuestion[]; message?: string }>('/api/questions/random', randomBody(want))
       if (!r.questions.length) {
         toast({
           title: 'No questions found',
@@ -223,7 +292,10 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
       setSession(r.questions)
       setQIndex(0)
       setResults([])
-      setExhausted(false)
+      setExhausted(mode === 'timed')
+      // 2.4 min/question — the NTA pace (180 min / 75 questions)
+      setDeadline(mode === 'timed' ? Date.now() + Math.round(r.questions.length * 2.4 * 60_000) : null)
+      setNowTick(Date.now())
       setShowFilters(false)
     } catch (e) {
       toast({ title: 'Failed to load questions', description: (e as Error).message, variant: 'destructive' })
@@ -430,6 +502,28 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
     )
   }
 
+  // ---------- single question (legacy ?qid= library link) ----------
+  if (qidParam) {
+    return (
+      <div className="mx-auto max-w-3xl">
+        <Button variant="ghost" size="sm" onClick={() => navigate('/practice')} className="mb-5 rounded-full border border-border bg-card px-4 text-card-foreground hover:bg-primary/[0.08] hover:text-primary">
+          ← Practice
+        </Button>
+        {qidError && (
+          <p className="rounded-[1.5rem] border border-dashed border-border bg-card p-8 text-center text-sm text-muted-foreground">
+            {t('practice.couldNotLoadQuestion')} — {t('practice.mayBeRemoved')}
+          </p>
+        )}
+        {!qidQuestion && !qidError && (
+          <div className="space-y-3" role="status"><Skeleton className="h-40" /><Skeleton className="h-28" /></div>
+        )}
+        {qidQuestion && qidQuestion.publicId === qidParam && (
+          <QuestionCard key={qidQuestion.id} question={qidQuestion} allowReveal loggedIn={loggedIn} onRequireAuth={onRequireAuth} />
+        )}
+      </div>
+    )
+  }
+
   // ---------- summary ----------
   if (session && qIndex >= session.length) {
     const dailyVals = isDaily ? session.map((q) => dailyResults[q.id]).filter(Boolean) : []
@@ -490,12 +584,12 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
                   <Button variant="outline" onClick={() => navigate('/home')}>
                     <Home className="mr-2 h-4 w-4" /> Back to home
                   </Button>
-                  <Button onClick={() => { setSession(null); setShowFilters(true) }}>
+                  <Button onClick={() => { setSession(null); setDeadline(null); setShowFilters(true) }}>
                     <Dice5 className="mr-2 h-4 w-4" /> Practice more
                   </Button>
                 </>
               ) : (
-                <Button onClick={() => { setSession(null); setShowFilters(true) }}>
+                <Button onClick={() => { setSession(null); setDeadline(null); setShowFilters(true) }}>
                   <RefreshCw className="mr-2 h-4 w-4" /> New session
                 </Button>
               )}
@@ -552,13 +646,37 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
                 <span className="font-medium">Question {qIndex + 1}</span>
                 <span className="rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-semibold tabular-nums text-primary">{results.length} answered</span>
               </div>
-              <Button variant="ghost" size="sm" className="rounded-full" onClick={() => setQIndex(session.length)}>
-                End session
+              <Button variant="ghost" size="sm" className="rounded-full" onClick={() => { setDeadline(null); setQIndex(session.length) }}>
+                {mode === 'timed' ? t('practice.endSet') : 'End session'}
               </Button>
             </div>
-            <p className="mb-5 px-2 text-xs text-muted-foreground">
-              {t('practice.unlimitedNote')}
-            </p>
+            {mode === 'timed' ? (
+              <div className="mb-5 rounded-[1.5rem] border border-border/70 bg-card text-card-foreground p-3 shadow-[var(--shadow-card)]">
+                <div className="flex flex-wrap items-center justify-between gap-2 px-1">
+                  <span className="flex items-center gap-2 text-sm font-medium">
+                    <Timer className="h-4 w-4 text-primary" /> {t('practice.modeTimed')} · {qIndex + 1}/{session.length}
+                  </span>
+                  {deadline && (
+                    <span className={cn('rounded-full px-3 py-1 font-mono text-sm font-bold tabular-nums', deadline - nowTick < 60_000 ? 'bg-rose-500/15 text-rose-700 dark:text-rose-300' : 'bg-primary/10 text-primary')} aria-label={t('practice.timeLeft')}>
+                      {Math.max(0, Math.floor((deadline - nowTick) / 60000))}:{String(Math.max(0, Math.floor(((deadline - nowTick) % 60000) / 1000))).padStart(2, '0')}
+                    </span>
+                  )}
+                </div>
+                <div className="mt-3 flex flex-wrap gap-1.5" role="list" aria-label={t('practice.palette')}>
+                  {session.map((x, i) => (
+                    <button key={x.id} type="button" onClick={() => { setQIndex(i); window.scrollTo({ top: 0 }) }}
+                      aria-current={i === qIndex ? 'true' : undefined} aria-label={`Question ${i + 1}`}
+                      className={cn('flex h-9 min-w-9 items-center justify-center rounded-full border px-2 text-xs font-bold tabular-nums outline-none transition-all focus-visible:ring-2 focus-visible:ring-ring',
+                        i === qIndex && 'ring-2 ring-primary/60',
+                        i < results.length ? 'border-primary/40 bg-primary/10 text-primary' : 'border-border/70 bg-background/50 text-muted-foreground hover:border-primary/50')}>
+                      {i + 1}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ) : (
+              <p className="mb-5 px-2 text-xs text-muted-foreground">{t('practice.unlimitedNote')}</p>
+            )}
           </>
         )}
 
@@ -566,7 +684,7 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
           key={q.id}
           question={q}
           index={qIndex}
-          total={isDaily ? session.length : undefined}
+          total={isDaily || mode === 'timed' ? session.length : undefined}
           initialResult={isDaily ? dailyResults[q.id] ?? null : null}
           onSubmit={recordResult}
           loggedIn={loggedIn}
@@ -591,121 +709,290 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
     )
   }
 
-  // ---------- filter / setup screen ----------
+  // ---------- unified builder / setup screen ----------
+  const pickerQuery = pickerSearch.trim().toLowerCase()
+  const chapterVisible = (c: TaxonomySubject['chapters'][number]) =>
+    !pickerQuery ||
+    c.name.toLowerCase().includes(pickerQuery) ||
+    (c.subtopics ?? []).some((x) => x.name.toLowerCase().includes(pickerQuery))
+  const toggleIn = (list: string[], v: string) => (list.includes(v) ? list.filter((x) => x !== v) : [...list, v])
+  const toggleSubject = (key: string) => {
+    setSubjects((prev) => {
+      if (prev.includes(key)) {
+        if (prev.length === 1) return prev // keep at least one subject
+        setChapters((cs) => cs.filter((c) => !c.startsWith(`${key}:`)))
+        setTopics((ts) => ts.filter((x) => !x.startsWith(`${key}:`)))
+        return prev.filter((k) => k !== key)
+      }
+      return [...prev, key]
+    })
+    setExpandedSubjects((prev) => (prev.includes(key) ? prev : [...prev, key]))
+  }
+  const toggleChapter = (key: string) => {
+    setChapters((prev) => toggleIn(prev, key))
+    // whole chapter supersedes its individual topics
+    setTopics((prev) => prev.filter((x) => !x.startsWith(`${key}::`)))
+  }
+  const toggleTopic = (chapterKey: string, subtopic: string) => {
+    setTopics((prev) => toggleIn(prev, topicId(chapterKey, subtopic)))
+    setChapters((prev) => prev.filter((c) => c !== chapterKey))
+  }
+  const clearSelection = () => {
+    setChapters([]); setTopics([]); setYears([]); setShifts([])
+    setDifficulties([]); setTypes([]); setKeyword(''); setStatus('all')
+  }
+  const chipCls = (active: boolean) =>
+    `min-h-11 rounded-full border px-4 py-2 text-sm backdrop-blur transition-all duration-200 motion-safe:hover:-translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 ${active ? 'border-primary/60 bg-gradient-to-r from-primary/20 to-subj-physics/15 font-semibold text-primary shadow-[0_10px_26px_-14px] shadow-primary/70 dark:text-cyan-100' : 'border-border/80 bg-background/50 text-muted-foreground hover:border-primary/45 hover:text-foreground'}`
+  const labelCls = 'text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground'
+
   return (
-    <div className="mx-auto max-w-3xl">
+    <div className="mx-auto max-w-4xl pb-28">
       <div className="relative overflow-hidden rounded-[2rem] border border-border/70 bg-gradient-to-br from-primary/[0.12] via-card to-subj-physics/[0.08] p-6 shadow-[var(--shadow-pop)] backdrop-blur-xl sm:p-8">
         <div aria-hidden className="pointer-events-none absolute -right-16 -top-20 size-56 rounded-full bg-subj-physics/15 blur-3xl" />
         <div aria-hidden className="pointer-events-none absolute -bottom-24 left-1/3 size-48 rounded-full bg-amber-400/10 blur-3xl" />
         <div className="relative">
           <span className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-background/50 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-primary backdrop-blur">
-            <Dice5 className="size-3.5" /> {t('practice.unlimited')}
+            <Dice5 className="size-3.5" /> {t('nav.practice')}
           </span>
-          <h1 className="mt-4 font-display text-4xl font-bold tracking-tight sm:text-5xl">
-            {t('practice.random')} <span className="text-gradient-nexus">{t('practice.practiceWord')}</span>
-          </h1>
-          <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-[15px]">
-            {t('practice.configure')}
-          </p>
+          <h1 className="mt-4 font-display text-4xl font-bold tracking-tight sm:text-5xl">{t('practice.builderTitle')}</h1>
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-[15px]">{t('practice.builderSub')}</p>
+          {/* mode switch */}
+          <div className="mt-6 grid gap-3 sm:grid-cols-2" role="radiogroup" aria-label={t('practice.sessionLength')}>
+            {([
+              { key: 'unlimited' as PracticeMode, icon: InfinityIcon, title: t('practice.modeUnlimited'), desc: t('practice.modeUnlimitedDesc') },
+              { key: 'timed' as PracticeMode, icon: Timer, title: t('practice.modeTimed'), desc: t('practice.modeTimedDesc') },
+            ]).map((m) => (
+              <button key={m.key} type="button" role="radio" aria-checked={mode === m.key} onClick={() => setMode(m.key)}
+                className={cn('rounded-[1.5rem] border p-4 text-left backdrop-blur transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60',
+                  mode === m.key ? 'border-primary/60 bg-gradient-to-r from-primary/[0.16] to-subj-physics/[0.08] shadow-[0_14px_34px_-18px] shadow-primary/70' : 'border-border/80 bg-background/50 hover:border-primary/45')}>
+                <span className="flex items-center gap-2 font-display text-base font-semibold"><m.icon className="h-4 w-4 text-primary" />{m.title}</span>
+                <span className="mt-1 block text-xs leading-relaxed text-muted-foreground">{m.desc}</span>
+              </button>
+            ))}
+          </div>
+          {mode === 'timed' && (
+            <div className="mt-4 flex flex-wrap items-center gap-2">
+              <span className={labelCls}>{t('practice.timedCount')}</span>
+              {[10, 15, 20, 30, 45, 75].map((n) => (
+                <button key={n} type="button" aria-pressed={timedCount === n} onClick={() => setTimedCount(n)} className={chipCls(timedCount === n)}>
+                  {n} · {t('practice.timedMinutes', { n: Math.round(n * 2.4) })}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
       </div>
 
       <Card className="mt-5 overflow-hidden rounded-[2rem] border-border/70 bg-card text-card-foreground shadow-[var(--shadow-pop)]">
         <CardHeader className="pb-2 pt-6 sm:px-7">
-          <CardTitle className="flex items-center gap-2.5 font-display text-lg tracking-tight"><span aria-hidden className="flex size-9 items-center justify-center rounded-2xl bg-[image:var(--nx-grad)] text-white shadow-[0_10px_24px_-10px] shadow-primary/70"><Filter className="size-4" /></span> {t('practice.sessionSetup')}</CardTitle>
+          <CardTitle className="flex items-center gap-2.5 font-display text-lg tracking-tight">
+            <span aria-hidden className="flex size-9 items-center justify-center rounded-2xl bg-[image:var(--nx-grad)] text-white shadow-[0_10px_24px_-10px] shadow-primary/70"><Filter className="size-4" /></span>
+            {t('practice.sessionSetup')}
+          </CardTitle>
         </CardHeader>
         <CardContent className="space-y-7 pb-7 sm:px-7">
+          {/* subjects — multi-select */}
           <div>
-            <Label className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">{t('common.subject')}</Label>
-            <div className="mt-3 flex flex-wrap gap-2">
-              {[{ key: 'all', name: t('common.allSubjects') }, ...(taxonomy ?? [])].map((s) => (
-                <button
-                  key={s.key}
-                  type="button"
-                  onClick={() => { setSubject(s.key); setChapters([]) }}
-                  className={`min-h-11 rounded-full border px-4 py-2 text-sm backdrop-blur transition-all duration-200 motion-safe:hover:-translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 ${subject === s.key ? 'border-primary/60 bg-gradient-to-r from-primary/20 to-subj-physics/15 font-semibold text-primary shadow-[0_10px_26px_-14px] shadow-primary/70 dark:text-cyan-100' : 'border-border/80 bg-background/50 text-muted-foreground hover:border-primary/45 hover:text-foreground'}`}
-                >
-                  {subjectName(s.name)}
-                </button>
-              ))}
+            <Label className={labelCls}>{t('practice.pickSubjects')}</Label>
+            <div className="mt-3 grid gap-2 sm:grid-cols-3">
+              {(taxonomy ?? []).map((s) => {
+                const active = subjects.includes(s.key)
+                const selCh = chapters.filter((c) => c.startsWith(`${s.key}:`)).length
+                const selTop = topics.filter((x) => x.startsWith(`${s.key}:`)).length
+                return (
+                  <button key={s.key} type="button" aria-pressed={active} onClick={() => toggleSubject(s.key)}
+                    className={cn('min-h-14 rounded-[1.25rem] border px-4 py-3 text-left backdrop-blur transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60',
+                      active ? 'border-primary/60 bg-gradient-to-r from-primary/[0.14] to-subj-physics/[0.07] shadow-[0_12px_30px_-16px] shadow-primary/70' : 'border-border/80 bg-background/50 opacity-70 hover:opacity-100')}>
+                    <span className="flex items-center justify-between gap-2">
+                      <span className="font-display text-base font-semibold" style={{ color: SUBJECT_COLORS[s.key] }}>{subjectName(s.name)}</span>
+                      <span aria-hidden className={cn('flex size-5 items-center justify-center rounded-md border text-[11px] font-bold', active ? 'border-transparent bg-[image:var(--nx-grad)] text-white' : 'border-border text-transparent')}>✓</span>
+                    </span>
+                    <span className="mt-0.5 block text-xs tabular-nums text-muted-foreground">
+                      {(s.questionCount ?? s.chapters.reduce((a, c) => a + c.questionCount, 0)).toLocaleString('en-IN')} {t('common.questions')}
+                      {active && (selCh > 0 || selTop > 0) ? ` · ${selCh} ch · ${selTop} topics` : ''}
+                    </span>
+                  </button>
+                )
+              })}
+              {!taxonomy && <Skeleton className="h-14 w-full sm:col-span-3" />}
             </div>
           </div>
 
-          {subject !== 'all' && availableChapters.length > 0 && (
-            <div>
-              <div className="flex items-center justify-between">
-                <Label className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">{t('common.chapters')} <span className="font-normal text-muted-foreground">{t('practice.chaptersOptional')}</span></Label>
-                {chapters.length > 0 && (
-                  <Button variant="ghost" size="sm" onClick={() => setChapters([])}>{t('common.clear')}</Button>
-                )}
-              </div>
-              <div className="mt-3 max-h-56 overflow-y-auto rounded-[1.5rem] border border-border/70 bg-background/45 p-2.5 backdrop-blur">
-                <div className="grid grid-cols-1 gap-1 sm:grid-cols-2">
-                  {availableChapters.map((c) => (
-                    <label key={c.key} className={cn('flex min-h-11 cursor-pointer items-start gap-2.5 rounded-2xl px-3 py-2.5 text-sm transition-colors hover:bg-primary/[0.06]', chapters.includes(c.key) && 'bg-gradient-to-r from-primary/[0.13] to-subj-physics/[0.07] ring-1 ring-inset ring-primary/35')}>
-                      <Checkbox
-                        checked={chapters.includes(c.key)}
-                        onCheckedChange={(v) =>
-                          setChapters((cs) => (v ? [...cs, c.key] : cs.filter((k) => k !== c.key)))
-                        }
-                        className="mt-0.5"
-                      />
-                      <span className="leading-tight">
-                        {c.name}
-                        <span className="ml-1.5 rounded-full bg-muted px-1.5 py-0.5 text-[11px] font-medium tabular-nums text-muted-foreground">{c.questionCount}</span>
-                      </span>
-                    </label>
-                  ))}
-                </div>
-              </div>
+          {/* chapters & topics — multi-select across subjects */}
+          <div>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <Label className={labelCls}>{t('practice.pickChaptersTopics')}</Label>
+              {(chapters.length > 0 || topics.length > 0) && (
+                <Button variant="ghost" size="sm" onClick={() => { setChapters([]); setTopics([]) }}>{t('common.clear')}</Button>
+              )}
             </div>
-          )}
+            <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">{t('practice.chaptersTopicsHint')}</p>
+            <div className="relative mt-3">
+              <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-primary" />
+              <Input value={pickerSearch} onChange={(e) => setPickerSearch(e.target.value)}
+                placeholder={t('practice.searchChaptersTopics')} aria-label={t('practice.searchChaptersTopics')}
+                className="h-11 rounded-full border-border/80 bg-background/60 pl-11" />
+            </div>
+            <div className="mt-3 space-y-3">
+              {(taxonomy ?? []).filter((s) => subjects.includes(s.key)).map((s) => {
+                const visible = s.chapters.filter((c) => c.questionCount > 0 && chapterVisible(c))
+                const open = expandedSubjects.includes(s.key) || Boolean(pickerQuery)
+                const selCh = chapters.filter((c) => c.startsWith(`${s.key}:`)).length
+                const selTop = topics.filter((x) => x.startsWith(`${s.key}:`)).length
+                return (
+                  <div key={s.key} className="overflow-hidden rounded-[1.5rem] border border-border/70 bg-background/40">
+                    <div className="flex flex-wrap items-center gap-2 px-4 py-3">
+                      <button type="button" aria-expanded={open}
+                        onClick={() => setExpandedSubjects((prev) => toggleIn(prev, s.key))}
+                        className="flex min-h-11 flex-1 items-center gap-2 rounded-xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60">
+                        <ChevronDown className={cn('h-4 w-4 shrink-0 text-muted-foreground transition-transform', open && 'rotate-180')} />
+                        <span className="font-display text-base font-semibold" style={{ color: SUBJECT_COLORS[s.key] }}>{subjectName(s.name)}</span>
+                        <span className="text-xs tabular-nums text-muted-foreground">
+                          {s.chapters.length} {t('common.chapters')}{selCh || selTop ? ` · ${selCh} ch · ${selTop} topics ✓` : ''}
+                        </span>
+                      </button>
+                      <Button variant="ghost" size="sm" className="rounded-full text-xs"
+                        onClick={() => {
+                          const keys = s.chapters.filter((c) => c.questionCount > 0).map((c) => c.key)
+                          setChapters((prev) => [...new Set([...prev, ...keys])])
+                          setTopics((prev) => prev.filter((x) => !x.startsWith(`${s.key}:`)))
+                        }}>
+                        {t('practice.selectAllChapters')}
+                      </Button>
+                    </div>
+                    {open && (
+                      <div className="max-h-[26rem] space-y-1 overflow-y-auto border-t border-border/60 p-2.5">
+                        {visible.length === 0 && <p className="px-2 py-3 text-sm text-muted-foreground">—</p>}
+                        {visible.map((c) => {
+                          const whole = chapters.includes(c.key)
+                          const selTopics = (c.subtopics ?? []).filter((x) => topics.includes(topicId(c.key, x.name)))
+                          const cOpen = expandedChapters.includes(c.key) || (Boolean(pickerQuery) && (c.subtopics ?? []).some((x) => x.name.toLowerCase().includes(pickerQuery)))
+                          return (
+                            <div key={c.key} className={cn('rounded-2xl', (whole || selTopics.length > 0) && 'bg-gradient-to-r from-primary/[0.10] to-subj-physics/[0.05] ring-1 ring-inset ring-primary/30')}>
+                              <div className="flex items-center gap-1 px-2 py-1">
+                                <label className="flex min-h-11 flex-1 cursor-pointer items-center gap-2.5 rounded-xl px-1.5 py-1.5 text-sm">
+                                  <Checkbox checked={whole} onCheckedChange={() => toggleChapter(c.key)} aria-label={`${t('practice.wholeChapter')}: ${c.name}`} />
+                                  <span className="leading-tight">
+                                    {c.name}
+                                    <span className="ml-1.5 rounded-full bg-muted px-1.5 py-0.5 text-[11px] font-medium tabular-nums text-muted-foreground">{c.questionCount}</span>
+                                    {selTopics.length > 0 && <span className="ml-1.5 text-[11px] font-semibold text-primary">{selTopics.length} topics ✓</span>}
+                                  </span>
+                                </label>
+                                {(c.subtopics?.length ?? 0) > 0 && (
+                                  <button type="button" aria-expanded={cOpen}
+                                    onClick={() => setExpandedChapters((prev) => toggleIn(prev, c.key))}
+                                    className="flex min-h-11 shrink-0 items-center gap-1 rounded-full px-3 text-xs font-medium text-muted-foreground transition hover:bg-primary/[0.07] hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60">
+                                    {t('practice.topicsCount', { n: c.subtopics!.length })}
+                                    <ChevronDown className={cn('h-3.5 w-3.5 transition-transform', cOpen && 'rotate-180')} />
+                                  </button>
+                                )}
+                              </div>
+                              {cOpen && (c.subtopics?.length ?? 0) > 0 && (
+                                <div className="flex flex-wrap gap-1.5 px-3 pb-3 pt-1">
+                                  {c.subtopics!.map((x) => {
+                                    const active = topics.includes(topicId(c.key, x.name))
+                                    return (
+                                      <button key={x.name} type="button" aria-pressed={active}
+                                        onClick={() => toggleTopic(c.key, x.name)}
+                                        className={cn('min-h-10 rounded-full border px-3 py-1.5 text-xs transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60',
+                                          active ? 'border-primary/60 bg-primary/[0.16] font-semibold text-primary dark:text-cyan-100' : 'border-border/80 bg-background/60 text-muted-foreground hover:border-primary/45 hover:text-foreground')}>
+                                        {active ? '✓ ' : ''}{x.name} <span className="tabular-nums opacity-70">{x.questionCount}</span>
+                                      </button>
+                                    )
+                                  })}
+                                </div>
+                              )}
+                            </div>
+                          )
+                        })}
+                      </div>
+                    )}
+                  </div>
+                )
+              })}
+            </div>
+          </div>
 
           <Separator className="bg-gradient-to-r from-transparent via-border to-transparent" />
 
-          <div>
-            <Label className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">{t('common.years')} <span className="font-normal text-muted-foreground">{t('common.optional')}</span></Label>
-            <div className="mt-3 flex flex-wrap gap-2">
-              {YEARS.length === 0 && <span className="text-sm text-muted-foreground">{t('practice.loadingYears')}</span>}
-              {YEARS.map((y) => (
-                <button
-                  key={y}
-                  type="button"
-                  onClick={() => setYears((ys) => (ys.includes(y) ? ys.filter((x) => x !== y) : [...ys, y]))}
-                  className={`min-h-11 rounded-full border px-4 py-2 text-sm backdrop-blur transition-all duration-200 motion-safe:hover:-translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 tabular-nums ${years.includes(y) ? 'border-primary/60 bg-gradient-to-r from-primary/20 to-subj-physics/15 font-semibold text-primary shadow-[0_10px_26px_-14px] shadow-primary/70 dark:text-cyan-100' : 'border-border/80 bg-background/50 text-muted-foreground hover:border-primary/45 hover:text-foreground'}`}
-                >
-                  {y}
-                </button>
-              ))}
+          {/* keyword + status */}
+          <div className="grid gap-5 sm:grid-cols-2">
+            <div>
+              <Label className={labelCls}>{t('practice.keyword')} <span className="font-normal">{t('common.optional')}</span></Label>
+              <Input value={keyword} onChange={(e) => setKeyword(e.target.value)} placeholder={t('practice.keywordHint')}
+                aria-label={t('practice.keyword')} className="mt-3 h-11 rounded-full border-border/80 bg-background/60 px-4" />
+            </div>
+            <div>
+              <Label className={labelCls}>{t('practice.status')}</Label>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {([
+                  { key: 'all' as StatusFilter, label: t('practice.statusAll') },
+                  { key: 'fresh' as StatusFilter, label: t('practice.statusFresh') },
+                  { key: 'incorrect' as StatusFilter, label: t('practice.statusIncorrect') },
+                  { key: 'correct' as StatusFilter, label: t('practice.statusCorrect') },
+                ]).map((o) => (
+                  <button key={o.key} type="button" aria-pressed={status === o.key}
+                    disabled={!loggedIn && (o.key === 'incorrect' || o.key === 'correct')}
+                    title={!loggedIn && (o.key === 'incorrect' || o.key === 'correct') ? t('practice.statusSignIn') : undefined}
+                    onClick={() => setStatus(o.key)}
+                    className={cn(chipCls(status === o.key), 'disabled:cursor-not-allowed disabled:opacity-45')}>
+                    {o.label}
+                  </button>
+                ))}
+              </div>
+              {!loggedIn && <p className="mt-2 text-xs text-muted-foreground">{t('practice.statusSignIn')}</p>}
             </div>
           </div>
 
+          {/* years + shift */}
+          <div className="grid gap-5 sm:grid-cols-[1fr_auto]">
+            <div>
+              <Label className={labelCls}>{t('common.years')} <span className="font-normal">{t('common.optional')}</span></Label>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {YEARS.length === 0 && <span className="text-sm text-muted-foreground">{t('practice.loadingYears')}</span>}
+                {YEARS.map((y) => (
+                  <button key={y} type="button" aria-pressed={years.includes(y)}
+                    onClick={() => setYears((ys) => (ys.includes(y) ? ys.filter((x) => x !== y) : [...ys, y]))}
+                    className={cn(chipCls(years.includes(y)), 'tabular-nums')}>
+                    {y}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div>
+              <Label className={labelCls}>{t('practice.shift')}</Label>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {['Morning', 'Evening'].map((sh) => (
+                  <button key={sh} type="button" aria-pressed={shifts.includes(sh)}
+                    onClick={() => setShifts((prev) => toggleIn(prev, sh))} className={chipCls(shifts.includes(sh))}>
+                    {sh === 'Morning' ? t('practice.morning') : t('practice.evening')}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* difficulty + type */}
           <div className="grid gap-5 sm:grid-cols-2">
             <div>
-              <Label className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">{t('common.difficulty')}</Label>
+              <Label className={labelCls}>{t('common.difficulty')}</Label>
               <div className="mt-3 flex flex-wrap gap-2">
                 {['easy', 'medium', 'hard'].map((d) => (
-                  <button
-                    key={d}
-                    type="button"
+                  <button key={d} type="button" aria-pressed={difficulties.includes(d)}
                     onClick={() => setDifficulties((ds) => (ds.includes(d) ? ds.filter((x) => x !== d) : [...ds, d]))}
-                    className={`min-h-11 rounded-full border px-4 py-2 text-sm backdrop-blur transition-all duration-200 motion-safe:hover:-translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 capitalize ${difficulties.includes(d) ? 'border-primary/60 bg-gradient-to-r from-primary/20 to-subj-physics/15 font-semibold text-primary shadow-[0_10px_26px_-14px] shadow-primary/70 dark:text-cyan-100' : 'border-border/80 bg-background/50 text-muted-foreground hover:border-primary/45 hover:text-foreground'}`}
-                  >
+                    className={cn(chipCls(difficulties.includes(d)), 'capitalize')}>
                     {t(d === 'easy' ? 'common.easy' : d === 'medium' ? 'common.medium' : 'common.hard')}
                   </button>
                 ))}
               </div>
             </div>
             <div>
-              <Label className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">{t('common.questionType')}</Label>
+              <Label className={labelCls}>{t('common.questionType')}</Label>
               <div className="mt-3 flex flex-wrap gap-2">
                 {[{ k: 'mcq_single', l: t('common.singleMcq') }, { k: 'mcq_multi', l: t('common.multiMcq') }, { k: 'numerical', l: t('common.numerical') }].map((opt) => (
-                  <button
-                    key={opt.k}
-                    type="button"
+                  <button key={opt.k} type="button" aria-pressed={types.includes(opt.k)}
                     onClick={() => setTypes((ts) => (ts.includes(opt.k) ? ts.filter((x) => x !== opt.k) : [...ts, opt.k]))}
-                    className={`min-h-11 rounded-full border px-4 py-2 text-sm backdrop-blur transition-all duration-200 motion-safe:hover:-translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 ${types.includes(opt.k) ? 'border-primary/60 bg-gradient-to-r from-primary/20 to-subj-physics/15 font-semibold text-primary shadow-[0_10px_26px_-14px] shadow-primary/70 dark:text-cyan-100' : 'border-border/80 bg-background/50 text-muted-foreground hover:border-primary/45 hover:text-foreground'}`}
-                  >
+                    className={chipCls(types.includes(opt.k))}>
                     {opt.l}
                   </button>
                 ))}
@@ -713,40 +1000,46 @@ export function PracticeView({ taxonomy, loggedIn, onRequireAuth, initialSubject
             </div>
           </div>
 
-          <Separator className="bg-gradient-to-r from-transparent via-border to-transparent" />
-
-          <div>
-            <Label className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">{t('practice.sessionLength')}</Label>
-            <p className="mt-3 rounded-2xl border border-primary/20 bg-gradient-to-r from-primary/[0.08] to-subj-physics/[0.05] px-4 py-3 text-sm leading-relaxed text-muted-foreground">
-              {t('practice.unlimitedDesc')}
-            </p>
-          </div>
-
           <label className={cn('flex min-h-12 cursor-pointer items-center gap-3 rounded-2xl border px-4 py-3 text-sm transition-colors', includeAttempted ? 'border-amber-500/45 bg-amber-500/[0.09]' : 'border-border/70 bg-background/45 hover:border-amber-500/35')}>
             <Checkbox checked={includeAttempted} onCheckedChange={(v) => setIncludeAttempted(!!v)} />
-            <span>
-              {t('practice.revisionMode')} <span className="text-muted-foreground">{t('practice.revisionModeDesc')}</span>
-            </span>
+            <span>{t('practice.revisionMode')} <span className="text-muted-foreground">{t('practice.revisionModeDesc')}</span></span>
           </label>
-
-          <div className="flex flex-wrap gap-3 pt-1">
-            <Button size="lg" onClick={start} disabled={loading} className="h-13 min-w-[220px] flex-1 rounded-full px-8 text-base sm:flex-none bg-[image:var(--nx-grad)] text-white shadow-[0_12px_30px_-12px] shadow-primary/60 hover:brightness-110">
-              {loading ? t('practice.preparing') : t('practice.startPracticing')}
-              <ArrowRight className="ml-2 h-4 w-4" />
-            </Button>
-            <Button size="lg" variant="outline" onClick={randomSingle} disabled={loading} className="h-13 flex-1 rounded-full border-amber-500/40 bg-amber-500/[0.07] px-7 text-amber-700 backdrop-blur hover:bg-amber-500/[0.14] hover:text-amber-800 sm:flex-none dark:text-amber-200 dark:hover:text-amber-100">
-              <Dice5 className="mr-2 h-4 w-4" /> {t('practice.surpriseMe')}
-            </Button>
-          </div>
         </CardContent>
       </Card>
 
-      {!taxonomy && (
-        <div className="mt-4 space-y-2">
-          <Skeleton className="h-8 w-full" />
-          <Skeleton className="h-8 w-3/4" />
+      {/* sticky start bar — selection summary + live pool count */}
+      <div className="fixed inset-x-3 bottom-24 z-30 mx-auto max-w-4xl rounded-[1.6rem] border border-border bg-card p-3 shadow-[0_24px_60px_-20px_rgb(0_0_0/0.6)] ring-1 ring-inset ring-foreground/[0.05] sm:inset-x-4 lg:bottom-6">
+        <div className="flex flex-wrap items-center gap-3">
+          <div className="min-w-0 flex-1 px-1">
+            <p className="truncate text-sm font-semibold tabular-nums" aria-live="polite">
+              {poolCounting && poolCount === null
+                ? t('practice.poolCounting')
+                : poolCount === 0
+                  ? t('practice.poolNone')
+                  : poolCount !== null
+                    ? t('practice.poolMatch', { n: poolCount.toLocaleString('en-IN') })
+                    : t('practice.selectedSummary', { subjects: subjects.length, chapters: chapters.length, topics: topics.length })}
+            </p>
+            <p className="truncate text-xs tabular-nums text-muted-foreground">
+              {t('practice.selectedSummary', { subjects: subjects.length, chapters: chapters.length, topics: topics.length })}
+              {years.length ? ` · ${years.slice().sort().join(', ')}` : ''}
+              {mode === 'timed' ? ` · ${timedCount} Q · ${t('practice.timedMinutes', { n: Math.round(timedCount * 2.4) })}` : ''}
+            </p>
+          </div>
+          <Button variant="ghost" size="sm" className="rounded-full" onClick={clearSelection}>
+            <X className="mr-1 h-3.5 w-3.5" />{t('practice.clearAll')}
+          </Button>
+          <Button size="lg" variant="outline" onClick={randomSingle} disabled={loading}
+            className="h-12 rounded-full border-amber-500/40 bg-amber-500/[0.07] px-5 text-amber-700 hover:bg-amber-500/[0.14] hover:text-amber-800 dark:text-amber-200 dark:hover:text-amber-100">
+            <Dice5 className="mr-2 h-4 w-4" /> {t('practice.surpriseMe')}
+          </Button>
+          <Button size="lg" onClick={start} disabled={loading || poolCount === 0}
+            className="h-12 min-w-[200px] flex-1 rounded-full px-7 text-base sm:flex-none bg-[image:var(--nx-grad)] text-white shadow-[0_12px_30px_-12px] shadow-primary/60 hover:brightness-110">
+            {loading ? t('practice.preparing') : mode === 'timed' ? t('practice.startTimed') : t('practice.startPracticing')}
+            <ArrowRight className="ml-2 h-4 w-4" />
+          </Button>
         </div>
-      )}
+      </div>
     </div>
   )
 }

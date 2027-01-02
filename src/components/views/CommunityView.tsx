@@ -430,7 +430,7 @@ function AttachmentCard({
           type="button"
           variant="outline"
           size="sm"
-          onClick={() => navigate('/pyq')}
+          onClick={() => navigate('/practice')}
           className="mt-2.5 h-8 gap-1 rounded-full px-3 text-xs"
         >
           {t('comm.openQuestion')}

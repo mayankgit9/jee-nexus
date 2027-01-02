@@ -4,7 +4,7 @@ import { db, dbClient } from '@/lib/db'
 import { Prisma } from '@prisma/client'
 import type { Difficulty, QuestionType } from '@prisma/client'
 import type { PublicQuestion, QuestionSolution } from '@/lib/types'
-import { canonicalPyqIdsFiltered } from '@/lib/canonicalPyq'
+import { canonicalPyqIdsFiltered, canonicalPyqRangeSpec } from '@/lib/canonicalPyq'
 import { CURATED_SOLUTIONS, CURATED_PUBLIC_META } from '@/lib/curatedSolutions'
 
 /** Json columns (jsonb) already arrive parsed — coerce safely to string[] */
@@ -227,10 +227,19 @@ export function computeContentHash(text: string, subjectKey: string): string {
 
 export interface RandomFilters {
   subject?: string
+  /** multi-subject selection (unified Practice); wins over `subject` */
+  subjects?: string[]
   chapterKeys?: string[]
+  /** exact topics: union with chapterKeys (whole chapters OR these topics) */
+  topics?: { chapterKey: string; subtopic: string }[]
   years?: number[]
+  shifts?: string[]
   difficulties?: string[]
   types?: string[]
+  /** keyword search across stem / subtopic / chapter name (all tokens) */
+  search?: string
+  /** latest practice-attempt status; needs userId for correct/incorrect */
+  status?: 'all' | 'fresh' | 'correct' | 'incorrect'
   count?: number
   excludeQuestionIds?: string[]
   userId?: string
@@ -239,6 +248,145 @@ export interface RandomFilters {
 
 const VALID_DIFFICULTIES = ['easy', 'medium', 'hard'] as const
 const VALID_TYPES = ['mcq_single', 'mcq_multi', 'numerical'] as const
+const VALID_SUBJECTS = ['physics', 'chemistry', 'mathematics'] as const
+const VALID_SHIFTS = ['Morning', 'Evening'] as const
+
+const likePattern = (t: string) => `%${t.replace(/[\\%_]/g, (c) => `\\${c}`)}%`
+
+/**
+ * Shared WHERE conditions for random selection + pool counting, so the
+ * builder's live "N questions match" can never disagree with what Start
+ * actually draws from.
+ */
+async function randomConditions(f: RandomFilters): Promise<{ conditions: Prisma.Sql[]; canonCte: Prisma.Sql | null; canonJoin: Prisma.Sql }> {
+  const difficulties = f.difficulties?.filter((d): d is Difficulty =>
+    (VALID_DIFFICULTIES as readonly string[]).includes(d)
+  )
+  const types = f.types?.filter((t): t is QuestionType => (VALID_TYPES as readonly string[]).includes(t))
+  const subjects = (f.subjects?.length ? f.subjects : f.subject && f.subject !== 'all' ? [f.subject] : [])
+    .filter((k) => (VALID_SUBJECTS as readonly string[]).includes(k))
+  const shifts = f.shifts?.filter((k) => (VALID_SHIFTS as readonly string[]).includes(k))
+
+  // Repeat avoidance for logged-in users (unless revision requested or an
+  // explicit status filter already decides attempted-ness).
+  let excludeIds = [...(f.excludeQuestionIds ?? [])]
+  if (f.userId && f.includeAttempted === false && (!f.status || f.status === 'all')) {
+    const prisma = dbClient()
+    const since = new Date(Date.now() - 1000 * 60 * 60 * 24 * 14)
+    const recentAttempts = await prisma.attempt.findMany({
+      where: { userId: f.userId, createdAt: { gte: since } },
+      select: { questionId: true },
+      take: 800,
+      orderBy: { createdAt: 'desc' },
+    })
+    excludeIds = [...new Set([...excludeIds, ...recentAttempts.map((a) => a.questionId)])]
+  }
+
+  // Canonical pool only: legacy DB duplicates carried placeholder options,
+  // leaked answers and wrong chapters into practice (2025 SHM draw).
+  // Single-subject draws keep the smaller canonical id list; multi-subject
+  // uses the year-filtered list and narrows by subject key in SQL.
+  // Compact range-spec join instead of a 13,950-id IN list (Workers CPU).
+  const spec = canonicalPyqRangeSpec(
+    f.years?.length === 1 ? f.years[0] : undefined,
+    subjects.length === 1 ? subjects[0] : undefined
+  )
+  const conditions: Prisma.Sql[] = [Prisma.sql`q.verification_status != 'rejected'`]
+  let canonCte: Prisma.Sql | null = null
+  let canonJoin = Prisma.empty
+  if (spec === '') {
+    conditions.push(Prisma.sql`FALSE`)
+  } else if (spec !== null) {
+    canonCte = Prisma.sql`
+      canon AS (
+        SELECT split_part(grp, ':', 1) AS prefix,
+               split_part(rng, '-', 1)::int AS lo,
+               COALESCE(NULLIF(split_part(rng, '-', 2), ''), split_part(rng, '-', 1))::int AS hi
+        FROM unnest(string_to_array(${spec}, ';')) AS g(grp)
+        CROSS JOIN LATERAL unnest(string_to_array(split_part(grp, ':', 2), ',')) AS r(rng)
+      )`
+    canonJoin = Prisma.sql`
+      JOIN canon c
+        ON c.prefix = left(q.public_id, 14)
+       AND length(q.public_id) = 17
+       AND substring(q.public_id FROM '-([0-9][0-9])$')::int BETWEEN c.lo AND c.hi`
+  } else {
+    const canonicalIds = canonicalPyqIdsFiltered(f.years, subjects.length === 1 ? subjects[0] : undefined)
+    conditions.push(Prisma.sql`q.public_id IN (${Prisma.join(canonicalIds)})`)
+  }
+  if (subjects.length) {
+    conditions.push(Prisma.sql`s.key IN (${Prisma.join(subjects)})`)
+  }
+  // Whole chapters OR exact topics — selecting a topic in one chapter must
+  // not widen to that whole chapter, and vice versa.
+  const chapterKeys = f.chapterKeys ?? []
+  const topics = (f.topics ?? []).filter((t) => t.chapterKey && t.subtopic)
+  if (chapterKeys.length || topics.length) {
+    const parts: Prisma.Sql[] = []
+    if (chapterKeys.length) {
+      parts.push(Prisma.sql`q.chapter_id IN (SELECT id FROM chapters WHERE key IN (${Prisma.join(chapterKeys)}))`)
+    }
+    for (const t of topics.slice(0, 200)) {
+      parts.push(Prisma.sql`(q.chapter_id IN (SELECT id FROM chapters WHERE key = ${t.chapterKey}) AND q.subtopic = ${t.subtopic})`)
+    }
+    conditions.push(Prisma.sql`(${Prisma.join(parts, ' OR ')})`)
+  }
+  if (f.years?.length) conditions.push(Prisma.sql`q.source_year IN (${Prisma.join(f.years)})`)
+  if (shifts?.length) conditions.push(Prisma.sql`q.source_shift IN (${Prisma.join(shifts)})`)
+  if (difficulties?.length) conditions.push(Prisma.sql`q.difficulty IN (${Prisma.join(difficulties)})`)
+  if (types?.length) conditions.push(Prisma.sql`q.type IN (${Prisma.join(types)})`)
+  const search = (f.search ?? '').trim().slice(0, 80)
+  if (search.length >= 3) {
+    for (const token of search.split(/\s+/).filter(Boolean).slice(0, 6)) {
+      const like = likePattern(token)
+      conditions.push(Prisma.sql`(
+        q.text ILIKE ${like} ESCAPE '\\'
+        OR COALESCE(q.subtopic, '') ILIKE ${like} ESCAPE '\\'
+        OR EXISTS (SELECT 1 FROM chapters ch WHERE ch.id = q.chapter_id AND ch.name ILIKE ${like} ESCAPE '\\')
+      )`)
+    }
+  }
+  // Attempt-status filter by LATEST graded practice attempt.
+  if (f.status && f.status !== 'all') {
+    if (f.status === 'fresh') {
+      // Guests have no attempt history: everything is fresh for them.
+      if (f.userId) {
+        conditions.push(Prisma.sql`NOT EXISTS (
+          SELECT 1 FROM attempts a WHERE a.question_id = q.id AND a.user_id = ${f.userId} AND a.is_correct IS NOT NULL
+        )`)
+      }
+    } else if (f.userId) {
+      const want = f.status === 'correct'
+      conditions.push(Prisma.sql`EXISTS (
+        SELECT 1 FROM attempts a
+        WHERE a.question_id = q.id AND a.user_id = ${f.userId} AND a.is_correct = ${want}
+          AND NOT EXISTS (
+            SELECT 1 FROM attempts a2
+            WHERE a2.question_id = q.id AND a2.user_id = ${f.userId}
+              AND a2.is_correct IS NOT NULL AND a2.created_at > a.created_at
+          )
+      )`)
+    } else {
+      conditions.push(Prisma.sql`FALSE`)
+    }
+  }
+  if (excludeIds.length) conditions.push(Prisma.sql`q.id NOT IN (${Prisma.join(excludeIds)})`)
+  return { conditions, canonCte, canonJoin }
+}
+
+/** How many canonical questions match these filters (builder preview). */
+export async function countRandomPool(f: RandomFilters): Promise<number> {
+  const { conditions, canonCte, canonJoin } = await randomConditions(f)
+  const prisma = dbClient()
+  const rows = await prisma.$queryRaw<{ total: bigint | number }[]>(Prisma.sql`
+    ${canonCte ? Prisma.sql`WITH ${canonCte}` : Prisma.empty}
+    SELECT count(*) AS total FROM questions q
+    JOIN subjects s ON s.id = q.subject_id
+    ${canonJoin}
+    WHERE ${Prisma.join(conditions, ' AND ')}
+  `)
+  return Number(rows[0]?.total ?? 0)
+}
 
 /**
  * Random question selection with repeat avoidance:
@@ -251,78 +399,16 @@ export async function selectRandomQuestions(f: RandomFilters): Promise<PublicQue
   // client streams questions in batches. This bound is ONLY a transport guard
   // so a hand-crafted API call cannot request a 50k-question JSON bomb.
   const count = Math.min(Math.max(Number.isFinite(f.count) ? (f.count as number) : 1, 1), 200)
-
-  // drop invalid enum values instead of letting Postgres reject the whole query
-  const difficulties = f.difficulties?.filter((d): d is Difficulty =>
-    (VALID_DIFFICULTIES as readonly string[]).includes(d)
-  )
-  const types = f.types?.filter((t): t is QuestionType => (VALID_TYPES as readonly string[]).includes(t))
-
-  const where: Prisma.QuestionWhereInput = {
-    verificationStatus: { not: 'rejected' },
-  }
-  if (f.subject && f.subject !== 'all') where.subject = { key: f.subject }
-  if (f.chapterKeys?.length) where.chapter = { key: { in: f.chapterKeys } }
-  if (f.years?.length) where.sourceYear = { in: f.years }
-  if (difficulties?.length) where.difficulty = { in: difficulties }
-  if (types?.length) where.type = { in: types }
-
-  if (f.excludeQuestionIds?.length) {
-    where.id = { notIn: f.excludeQuestionIds }
-  }
-
-  // One client/connection for the whole selection (the db Proxy opens a
-  // fresh connection per access — ~300ms each through Hyperdrive; this
-  // function makes up to 3 sequential queries).
+  const { conditions, canonCte, canonJoin } = await randomConditions(f)
   const prisma = dbClient()
-
-  // Repeat avoidance for logged-in users (unless revision requested)
-  if (f.userId && f.includeAttempted === false) {
-    const since = new Date(Date.now() - 1000 * 60 * 60 * 24 * 14)
-    const recentAttempts = await prisma.attempt.findMany({
-      where: { userId: f.userId, createdAt: { gte: since } },
-      select: { questionId: true },
-      take: 800,
-      orderBy: { createdAt: 'desc' },
-    })
-    const attemptedIds = recentAttempts.map((a) => a.questionId)
-    const merged = [...new Set([...(f.excludeQuestionIds ?? []), ...attemptedIds])]
-    if (merged.length) {
-      const existing = (where.id ?? {}) as { notIn?: string[] }
-      where.id = { notIn: [...(existing.notIn ?? []), ...merged] }
-    }
-  }
 
   // SQL-side random sampling: `ORDER BY random() LIMIT n` keeps the sampling
   // unbiased WITHOUT shipping the whole candidate pool through the Worker.
-  // The bank grew to 12k questions — the old fetch-all-ids + JS Fisher-Yates
-  // shuffle burned the Workers free-plan CPU budget (10ms) and tripped
-  // Cloudflare 1102 "Worker exceeded resource limits" on ~25% of requests.
-  // DB time is I/O (free), only Worker CPU counts, so push the shuffle down.
-  const chapterIn = (where.chapter as { key?: { in?: string[] } } | undefined)?.key?.in
-  const yearIn = (where.sourceYear as { in?: number[] } | undefined)?.in
-  const diffIn = (where.difficulty as { in?: string[] } | undefined)?.in
-  const typeIn = (where.type as { in?: string[] } | undefined)?.in
-  const subjectKey = where.subject?.key
-  const notIn = ((where.id ?? {}) as { notIn?: string[] }).notIn
-
-  // Canonical pool only: legacy DB duplicates carried placeholder options,
-  // leaked answers and wrong chapters into practice (2025 SHM draw).
-  const canonicalIds = canonicalPyqIdsFiltered(yearIn, subjectKey)
-  const conditions: Prisma.Sql[] = [
-    Prisma.sql`q.verification_status != 'rejected'`,
-    Prisma.sql`q.public_id IN (${Prisma.join(canonicalIds)})`,
-  ]
-  if (subjectKey) conditions.push(Prisma.sql`s.key = ${subjectKey}`)
-  if (chapterIn?.length) conditions.push(Prisma.sql`q.chapter_id IN (SELECT id FROM chapters WHERE key IN (${Prisma.join(chapterIn)}))`)
-  if (yearIn?.length) conditions.push(Prisma.sql`q.source_year IN (${Prisma.join(yearIn)})`)
-  if (diffIn?.length) conditions.push(Prisma.sql`q.difficulty IN (${Prisma.join(diffIn)})`)
-  if (typeIn?.length) conditions.push(Prisma.sql`q.type IN (${Prisma.join(typeIn)})`)
-  if (notIn?.length) conditions.push(Prisma.sql`q.id NOT IN (${Prisma.join(notIn)})`)
-
   const pool = await prisma.$queryRaw<{ id: string }[]>(Prisma.sql`
+    ${canonCte ? Prisma.sql`WITH ${canonCte}` : Prisma.empty}
     SELECT q.id FROM questions q
     JOIN subjects s ON s.id = q.subject_id
+    ${canonJoin}
     WHERE ${Prisma.join(conditions, ' AND ')}
     ORDER BY random()
     LIMIT ${count}

@@ -8,9 +8,9 @@ import dynamic from 'next/dynamic'
 import { useReducedMotion } from 'framer-motion'
 import { AnimatePresence, motion } from 'framer-motion'
 import {
-  Home, Dice5, Library, BarChart3, BookMarked, User, LogIn, LogOut, Moon, Sun, Menu, X,
+  Home, Dice5, BarChart3, BookMarked, User, LogIn, LogOut, Moon, Sun, Menu, X,
   ClipboardList, ShieldCheck, Network, MessageSquare, MoreHorizontal, Search, Trophy, ChevronDown,
-  RefreshCw, NotebookPen, Sigma, CalendarCheck, Compass, Users, UsersRound, Camera, ChevronsLeft, ChevronsRight, MonitorPlay, Settings, Info,
+  RefreshCw, NotebookPen, Sigma, CalendarCheck, Compass, Users, UsersRound, Camera, ChevronsLeft, ChevronsRight, Settings, Info,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import {
@@ -39,8 +39,6 @@ function ViewLoading() {
   )
 }
 const PracticeView = dynamic(() => import('@/components/views/PracticeView').then((m) => m.PracticeView), { loading: ViewLoading })
-const PyqView = dynamic(() => import('@/components/views/PyqView').then((m) => m.PyqView), { loading: ViewLoading })
-const PyqPracticeView = dynamic(() => import('@/components/views/PyqPracticeView').then((m) => m.PyqPracticeView), { loading: ViewLoading })
 const PerformanceView = dynamic(() => import('@/components/views/PerformanceView').then((m) => m.PerformanceView), { loading: ViewLoading })
 const BookmarksView = dynamic(() => import('@/components/views/BookmarksView').then((m) => m.BookmarksView), { loading: ViewLoading })
 const ProfileView = dynamic(() => import('@/components/views/ProfileView').then((m) => m.ProfileView), { loading: ViewLoading })
@@ -88,8 +86,6 @@ const NAV_GROUPS: { labelKey: I18nKey; items: { view: string; labelKey: I18nKey;
     items: [
       { view: 'home', labelKey: 'nav.home', icon: Home },
       { view: 'practice', labelKey: 'nav.practice', icon: Dice5 },
-      { view: 'pyq', labelKey: 'nav.pyqLibrary', icon: Library },
-      { view: 'pyq-practice', labelKey: 'nav.pyqPractice', icon: MonitorPlay },
       { view: 'mock', labelKey: 'nav.mockTests', icon: ClipboardList },
       { view: 'doubt-solver', labelKey: 'nav.doubtSolver', icon: Camera },
     ],
@@ -132,7 +128,7 @@ const ADMIN_NAV = { view: 'admin', labelKey: 'nav.admin' as I18nKey, icon: Shiel
 const TAB_NAV = [
   { view: 'home', labelKey: 'nav.home', icon: Home },
   { view: 'practice', labelKey: 'nav.practice', icon: Dice5 },
-  { view: 'pyq', labelKey: 'nav.pyq', icon: Library },
+  { view: 'mock', labelKey: 'nav.mockTests', icon: ClipboardList },
   { view: 'community', labelKey: 'nav.chats', icon: MessageSquare },
 ] as const
 
@@ -394,7 +390,10 @@ function AppShell() {
 
   const taxonomy = taxonomyApi.data?.subjects ?? null
 
-  const view = route.view === 'login' ? 'login' : route.view
+  // Legacy PYQ Library / PYQ Practice (CBT) routes fold into the one
+  // unified Practice, prefilled from their params.
+  const view =
+    route.view === 'pyq' || route.view === 'pyq-practice' ? 'practice' : route.view
   // param changes must still remount views that initialize state from params
   // (PracticeView daily/subject/chapters, PyqView year/subject/chapter) even
   // though the animated page wrapper is keyed on route.view only
@@ -746,32 +745,22 @@ function AppShell() {
                     onRequireAuth={requireAuth}
                     initialSubject={route.params.subject}
                     initialChapters={
-                      route.params.chapters ? route.params.chapters.split(',').filter(Boolean) : undefined
+                      route.params.chapters
+                        ? route.params.chapters.split(',').filter(Boolean)
+                        : route.params.chapter
+                          ? [route.params.chapter]
+                          : undefined
                     }
                     dailyParam={route.params.daily}
                     retryParam={route.params.retry}
-                  />
-                )}
-                {view === 'pyq' && (
-                  <PyqView
-                    key={`pyq-${paramsKey}`}
-                    yearParam={route.params.year}
-                    subjectParam={route.params.subject}
-                    chapterParam={route.params.chapter}
+                    initialYears={
+                      route.params.year && /^\d{4}$/.test(route.params.year)
+                        ? [Number(route.params.year)]
+                        : undefined
+                    }
+                    initialSearch={route.params.search}
+                    initialMode={route.view === 'pyq-practice' || route.params.mode === 'timed' ? 'timed' : undefined}
                     qidParam={route.params.qid}
-                    searchParam={route.params.search}
-                    loggedIn={!!user}
-                    onRequireAuth={requireAuth}
-                  />
-                )}
-                {view === 'pyq-practice' && (
-                  <PyqPracticeView
-                    key={`pyq-practice-${paramsKey}`}
-                    yearParam={route.params.year}
-                    subjectParam={route.params.subject}
-                    chapterParam={route.params.chapter}
-                    loggedIn={!!user}
-                    onRequireAuth={requireAuth}
                   />
                 )}
                 {view === 'performance' && <PerformanceView onRequireAuth={requireAuth} />}
@@ -799,7 +788,7 @@ function AppShell() {
                 {view === 'leaderboard' && <LeaderboardView user={user} onRequireAuth={requireAuth} />}
                 {view === 'admin' && <AdminView isAdmin={isAdminUser(user)} />}
                 {view === 'about' && <AboutView />}
-                {view !== 'home' && view !== 'practice' && view !== 'pyq' && view !== 'pyq-practice' && view !== 'mock' && view !== 'performance' && view !== 'bookmarks' && view !== 'login' && view !== 'profile' && view !== 'settings' && view !== 'admin' && view !== 'community' && view !== 'leaderboard' && view !== 'notebook' && view !== 'revision' && view !== 'formulas' && view !== 'mindmaps' && view !== 'study' && view !== 'planner' && view !== 'peer-rooms' && view !== 'peer-group' && view !== 'doubt-solver' && view !== 'about' && (
+                {view !== 'home' && view !== 'practice' && view !== 'mock' && view !== 'performance' && view !== 'bookmarks' && view !== 'login' && view !== 'profile' && view !== 'settings' && view !== 'admin' && view !== 'community' && view !== 'leaderboard' && view !== 'notebook' && view !== 'revision' && view !== 'formulas' && view !== 'mindmaps' && view !== 'study' && view !== 'planner' && view !== 'peer-rooms' && view !== 'peer-group' && view !== 'doubt-solver' && view !== 'about' && (
                   <div className="surface relative mx-auto max-w-lg overflow-hidden rounded-[1.6rem] border-dashed p-10 text-center sm:p-14">
                     <div aria-hidden="true" className="pointer-events-none absolute -top-20 left-1/2 h-44 w-72 -translate-x-1/2 rounded-full bg-primary/15 blur-3xl" />
                     <h2 className="relative font-display text-2xl font-bold tracking-tight">{t('nav.pageNotFound')}</h2>

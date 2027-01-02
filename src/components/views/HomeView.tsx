@@ -884,11 +884,11 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
             )}
           </div>
           <div className="flex shrink-0 flex-col gap-2 sm:flex-row lg:flex-col">
-            <Button onClick={() => navigate('/pyq')} className="group h-11 gap-2 rounded-full bg-gradient-to-r from-indigo-700 to-cyan-700 px-5 font-semibold text-white shadow-[0_14px_34px_-14px_var(--primary)] transition-all duration-200 hover:-translate-y-px hover:shadow-[0_18px_40px_-14px_var(--primary)] active:translate-y-0 active:scale-[0.98] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+            <Button onClick={() => navigate('/practice')} className="group h-11 gap-2 rounded-full bg-gradient-to-r from-indigo-700 to-cyan-700 px-5 font-semibold text-white shadow-[0_14px_34px_-14px_var(--primary)] transition-all duration-200 hover:-translate-y-px hover:shadow-[0_18px_40px_-14px_var(--primary)] active:translate-y-0 active:scale-[0.98] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
               <Library className="h-4 w-4" /> {t('home.browsePyqLibrary')}
             </Button>
             {latestYear && (
-              <Button variant="outline" onClick={() => navigate(`/pyq/${latestYear.year}`)} className="h-11 rounded-full border-border/80 bg-background/40 px-5 font-semibold backdrop-blur transition-all duration-200 hover:-translate-y-px hover:border-primary/45 hover:bg-primary/[0.07] hover:text-primary active:translate-y-0 active:scale-[0.98] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+              <Button variant="outline" onClick={() => navigate(`/practice?year=${latestYear.year}`)} className="h-11 rounded-full border-border/80 bg-background/40 px-5 font-semibold backdrop-blur transition-all duration-200 hover:-translate-y-px hover:border-primary/45 hover:bg-primary/[0.07] hover:text-primary active:translate-y-0 active:scale-[0.98] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
                 {t('home.practiceYearPaper', { year: latestYear.year })}
               </Button>
             )}
@@ -899,7 +899,7 @@ export function HomeView({ user, taxonomy }: { user: SessionUser | null; taxonom
             <button
               key={y.year}
               type="button"
-              onClick={() => navigate(`/pyq/${y.year}`)}
+              onClick={() => navigate(`/practice?year=${y.year}`)}
               className={cn(
                 'min-h-9 rounded-full border px-3.5 py-1.5 font-mono text-xs font-medium tabular-nums outline-none transition-all duration-200 hover:-translate-y-px hover:border-primary/50 hover:bg-primary/[0.08] hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring active:translate-y-0 active:scale-95 motion-reduce:transition-none motion-reduce:hover:translate-y-0',
                 y.year === latestYear?.year ? 'border-primary/45 bg-gradient-to-r from-primary/[0.16] to-chart-2/[0.08] font-bold text-primary shadow-[0_10px_26px_-14px_var(--primary)]' : 'border-border/70 bg-background/35 text-muted-foreground'

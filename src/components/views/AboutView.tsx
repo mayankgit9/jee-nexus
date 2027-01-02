@@ -80,7 +80,7 @@ export function AboutView() {
               size="lg"
               variant="outline"
               className="h-auto min-h-12 whitespace-normal rounded-full border-border/80 bg-background/40 px-7 font-semibold backdrop-blur hover:border-indigo-400/50"
-              onClick={() => navigate('/pyq')}
+              onClick={() => navigate('/practice')}
             >
               {t('about.browsePyq')}
             </Button>
