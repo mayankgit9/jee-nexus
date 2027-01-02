@@ -90,6 +90,21 @@ function paperLabel(p: PyqPaper): string {
 // ---------- Custom Test Builder (Part F) ----------
 type AttemptStateFilter = 'all' | 'unattempted' | 'incorrect' | 'bookmarked'
 
+/** One exact original paper (date + shift), e.g. 8 Apr 2026 · Evening. */
+interface PaperFilter { year: number; date: string; shift: string }
+const paperFilterKey = (p: PaperFilter) => `${p.date}::${p.shift}`
+
+/** Per-subject overrides (Physics from one paper, Maths hard only, …). */
+interface SubjectBuilderFilters {
+  chapterKeys?: string[]
+  topics?: string[]
+  difficulties?: string[]
+  types?: string[]
+  years?: number[]
+  shift?: string
+  papers?: PaperFilter[]
+}
+
 /** The `filters` object POSTed to /api/exam/list (and stored in saved configs). */
 interface BuilderFilters {
   subjectKeys?: SubjectKey[]
@@ -102,6 +117,8 @@ interface BuilderFilters {
   yearRanges?: { from: number; to: number }[]
   excludeOutOfSyllabus?: boolean
   shift?: string
+  papers?: PaperFilter[]
+  subjectFilters?: Partial<Record<SubjectKey, SubjectBuilderFilters>>
   attemptState?: AttemptStateFilter
 }
 
@@ -1158,6 +1175,110 @@ const SOURCE_CHIPS: { key: AttemptStateFilter; label: string; sub: string }[] = 
 const PER_SUBJECT_CHIPS = [5, 10, 15, 20, 25, 30]
 const MINUTES_PER_QUESTION = 2.4 // JEE Main: 180 min / 75 questions
 
+
+const SESSION_MONTHS: { month: number; label: string }[] = [
+  { month: 1, label: 'Jan session' },
+  { month: 2, label: 'Feb' },
+  { month: 3, label: 'Mar' },
+  { month: 4, label: 'Apr session' },
+  { month: 6, label: 'Jun' },
+  { month: 7, label: 'Jul' },
+  { month: 8, label: 'Aug' },
+  { month: 9, label: 'Sep' },
+]
+
+/**
+ * Exact-paper picker: search + year/session narrowing over the 164 real
+ * papers, checkbox list (top matches), selected papers always shown as
+ * removable chips so a pick never hides inside the scroll list.
+ */
+function PaperPicker({ papers, selected, onToggle, onClear, subjectKey, ariaLabel }: {
+  papers: PyqPaper[]
+  selected: PaperFilter[]
+  onToggle: (p: PaperFilter) => void
+  onClear: () => void
+  subjectKey?: SubjectKey
+  ariaLabel: string
+}) {
+  const [search, setSearch] = useState('')
+  const [year, setYear] = useState<number | null>(null)
+  const [month, setMonth] = useState<number | null>(null)
+  const selectedKeys = new Set(selected.map(paperFilterKey))
+  const years = [...new Set(papers.map((p) => p.year))].sort((a, b) => b - a)
+  const months = SESSION_MONTHS.filter((m) => papers.some((p) => Number(p.date.slice(5, 7)) === m.month))
+  const q = search.trim().toLowerCase()
+  const matches = papers.filter((p) =>
+    (year == null || p.year === year) &&
+    (month == null || Number(p.date.slice(5, 7)) === month) &&
+    (!q || paperLabel(p).toLowerCase().includes(q) || p.date.includes(q) || String(p.year).includes(q))
+  )
+  const subjectCount = (p: PyqPaper) => subjectKey ? (p.subjects[subjectKey] ?? 0) : p.total
+  return (
+    <div>
+      {selected.length > 0 && (
+        <div className="mb-2 flex flex-wrap items-center gap-1.5">
+          {selected.map((p) => (
+            <button key={paperFilterKey(p)} type="button" onClick={() => onToggle(p)}
+              aria-label={`Remove paper ${paperLabel(p as PyqPaper)}`}
+              className="min-h-9 rounded-full bg-gradient-to-r from-indigo-700 to-cyan-700 px-3 py-1 text-xs font-semibold text-white shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/80">
+              {paperLabel(p as PyqPaper)} ✕
+            </button>
+          ))}
+          <Button variant="ghost" size="sm" className="h-9 rounded-full px-3 font-semibold" onClick={onClear}>Clear papers</Button>
+        </div>
+      )}
+      <div className="flex flex-wrap items-center gap-2">
+        <Input aria-label={ariaLabel} placeholder="Search papers — e.g. 8 Apr 2026, Evening…"
+          value={search} onChange={(e) => setSearch(e.target.value)}
+          className="h-11 w-full min-w-0 rounded-full border-border/80 bg-background/50 px-4 shadow-inner focus-visible:ring-cyan-400/60 sm:max-w-[300px]" />
+        <span className="text-xs text-muted-foreground">
+          {selected.length ? `${selected.length} paper${selected.length > 1 ? 's' : ''} selected · ` : ''}{matches.length} match{matches.length === 1 ? '' : 'es'}
+        </span>
+      </div>
+      <div className="mt-2 flex flex-wrap gap-1.5" aria-label="Filter papers by year">
+        <BuilderChip active={year == null} onClick={() => setYear(null)}>All years</BuilderChip>
+        {years.map((y) => (
+          <BuilderChip key={y} active={year === y} onClick={() => setYear(year === y ? null : y)}>{y}</BuilderChip>
+        ))}
+      </div>
+      <div className="mt-1.5 flex flex-wrap gap-1.5" aria-label="Filter papers by session">
+        <BuilderChip active={month == null} onClick={() => setMonth(null)}>All sessions</BuilderChip>
+        {months.map((m) => (
+          <BuilderChip key={m.month} active={month === m.month} onClick={() => setMonth(month === m.month ? null : m.month)}>{m.label}</BuilderChip>
+        ))}
+      </div>
+      <div className="mt-2 max-h-56 overflow-y-auto rounded-[1.25rem] border border-border/70 bg-background/25 p-2">
+        {papers.length === 0 && <p className="px-2 py-3 text-sm text-muted-foreground" role="status">Loading papers…</p>}
+        {papers.length > 0 && matches.length === 0 && (
+          <p className="px-2 py-3 text-sm text-muted-foreground">No paper matches — clear the search, year or session filter.</p>
+        )}
+        <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
+          {matches.slice(0, 40).map((p) => {
+            const pf: PaperFilter = { year: p.year, date: p.date, shift: p.shift }
+            const checked = selectedKeys.has(paperFilterKey(pf))
+            return (
+              <label key={paperFilterKey(pf)}
+                className={cn('flex min-h-11 cursor-pointer items-start gap-2.5 rounded-2xl border px-3 py-2.5 text-sm leading-snug transition-colors focus-within:ring-2 focus-within:ring-cyan-400/70',
+                  checked ? 'border-indigo-400/50 bg-indigo-500/[0.08]' : 'border-border/60 bg-background/25 hover:border-indigo-400/40')}>
+                <Checkbox checked={checked} onCheckedChange={() => onToggle(pf)} className="mt-0.5 h-4 w-4 shrink-0" />
+                <span className="leading-tight">
+                  {paperLabel(p)}
+                  <span className="ml-1 text-xs text-muted-foreground">
+                    ({subjectKey ? `${subjectCount(p)} in this subject` : `${p.total} Q`})
+                  </span>
+                </span>
+              </label>
+            )
+          })}
+        </div>
+        {matches.length > 40 && (
+          <p className="px-2 pt-2 text-xs text-muted-foreground">Showing first 40 of {matches.length} — search or pick a year/session to narrow down.</p>
+        )}
+      </div>
+    </div>
+  )
+}
+
 /** 4-step Create Your Own Test wizard (JEE Main only). */
 function CreateTestWizard({ seed, onCancel, onCreated }: {
   seed: SavedConfig | null
@@ -1192,6 +1313,12 @@ function CreateTestWizard({ seed, onCancel, onCreated }: {
   const [topics, setTopics] = useState<string[]>(cfg.topics ?? [])
   const [topicSearch, setTopicSearch] = useState('')
   const [shift, setShift] = useState(cfg.shift ?? '')
+  const [papers, setPapers] = useState<PaperFilter[]>(cfg.papers ?? [])
+  const [subjectFilters, setSubjectFilters] = useState<Partial<Record<SubjectKey, SubjectBuilderFilters>>>(
+    () => JSON.parse(JSON.stringify(cfg.subjectFilters ?? {})) as Partial<Record<SubjectKey, SubjectBuilderFilters>>
+  )
+  const papersApi = useApi<{ papers: PyqPaper[] }>('/api/exam/pyq-papers')
+  const allPapers = papersApi.data?.papers ?? []
   const [yearMode, setYearMode] = useState<'all' | 'last3' | 'last5' | 'custom'>(
     cfg.years?.length || cfg.year ? 'custom' : cfg.yearRanges?.length ? 'custom' : 'all'
   )
@@ -1295,6 +1422,29 @@ function CreateTestWizard({ seed, onCancel, onCreated }: {
     }
   }
 
+  const togglePaper = (list: PaperFilter[], p: PaperFilter): PaperFilter[] =>
+    list.some((x) => paperFilterKey(x) === paperFilterKey(p))
+      ? list.filter((x) => paperFilterKey(x) !== paperFilterKey(p))
+      : [...list, p].slice(0, 24)
+  const patchSubjectFilter = (k: SubjectKey, patch: Partial<SubjectBuilderFilters>) =>
+    setSubjectFilters((m) => {
+      const next = { ...(m[k] ?? {}), ...patch }
+      for (const key of Object.keys(next) as (keyof SubjectBuilderFilters)[]) {
+        const v = next[key]
+        if (v == null || (Array.isArray(v) && v.length === 0) || v === '') delete next[key]
+      }
+      const out = { ...m }
+      if (Object.keys(next).length) out[k] = next
+      else delete out[k]
+      return out
+    })
+  const subjectFilterCount = (k: SubjectKey) => {
+    const f = subjectFilters[k]
+    if (!f) return 0
+    return (f.difficulties?.length ? 1 : 0) + (f.types?.length ? 1 : 0) +
+      (f.shift ? 1 : 0) + (f.years?.length ? 1 : 0) + (f.papers?.length ? 1 : 0)
+  }
+
   const buildFilters = useCallback((): BuilderFilters => {
     const inScope = selectedChapters.filter((k) => allSelectedChapterKeys.includes(k))
     const isAllChapters = inScope.length >= allSelectedChapterKeys.length
@@ -1305,13 +1455,17 @@ function CreateTestWizard({ seed, onCancel, onCreated }: {
       ...(difficulties.length ? { difficulties } : {}),
       ...(types.length ? { types } : {}),
       ...(shift ? { shift } : {}),
+      ...(papers.length ? { papers } : {}),
+      ...(Object.keys(subjectFilters).length
+        ? { subjectFilters: Object.fromEntries(Object.entries(subjectFilters).filter(([k]) => subjects.includes(k as SubjectKey))) }
+        : {}),
       ...(source !== 'all' ? { attemptState: source } : {}),
       ...(excludeOos ? { excludeOutOfSyllabus: true } : {}),
       ...(yearMode === 'last3' ? { yearRanges: [{ from: maxYear - 2, to: maxYear }] } : {}),
       ...(yearMode === 'last5' ? { yearRanges: [{ from: maxYear - 4, to: maxYear }] } : {}),
       ...(yearMode === 'custom' && customYears.length ? { years: [...customYears].sort((a, b) => a - b) } : {}),
     }
-  }, [subjects, selectedChapters, allSelectedChapterKeys, topics, difficulties, types, shift, source, excludeOos, yearMode, customYears, maxYear])
+  }, [subjects, selectedChapters, allSelectedChapterKeys, topics, difficulties, types, shift, papers, subjectFilters, source, excludeOos, yearMode, customYears, maxYear])
 
   // Live pool estimate on the preview step (dry-run, creates nothing).
   useEffect(() => {
@@ -1480,6 +1634,9 @@ function CreateTestWizard({ seed, onCancel, onCreated }: {
     ...subjects.map((k) => SUBJECT_CHIPS.find((s) => s.key === k)?.label ?? k),
     ...(step >= 2 && taxonomy ? [`${selectedChapters.filter((k) => allSelectedChapterKeys.includes(k)).length} chapters`] : []),
     ...(step >= 3 ? [`${totalQuestions} questions`, `${totalMarks} marks`, `${minutes} min`] : []),
+    ...(papers.length ? [`${papers.length} exact paper${papers.length > 1 ? 's' : ''}`] : []),
+    ...subjects.filter((k) => subjectFilterCount(k) > 0)
+      .map((k) => `${SUBJECT_CHIPS.find((x) => x.key === k)?.label} specific`),
   ]
 
   return (
@@ -1793,8 +1950,8 @@ function CreateTestWizard({ seed, onCancel, onCreated }: {
                 </div>
               </div>
 
-              <details className="group rounded-[1.5rem] border border-border/70 bg-background/25 p-4 backdrop-blur sm:p-5">
-                <summary className="flex min-h-11 cursor-pointer list-none items-center rounded-full px-2 text-sm font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/80 focus-visible:ring-offset-2 focus-visible:ring-offset-background">More filters <span className="font-normal text-muted-foreground">(optional — difficulty, type, shift, topics)</span></summary>
+              <details open className="group rounded-[1.5rem] border border-border/70 bg-background/25 p-4 backdrop-blur sm:p-5">
+                <summary className="flex min-h-11 cursor-pointer list-none items-center rounded-full px-2 text-sm font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/80 focus-visible:ring-offset-2 focus-visible:ring-offset-background">{t('mock.moreFilters')} <span className="font-normal text-muted-foreground">{t('mock.moreFiltersDesc')}</span></summary>
                 <div className="mt-4 space-y-4">
                   <div className="grid gap-4 sm:grid-cols-3">
                     <div>
@@ -1855,6 +2012,111 @@ function CreateTestWizard({ seed, onCancel, onCreated }: {
                   )}
                 </div>
               </details>
+
+              {/* Exact papers for every subject (date + shift) */}
+              <div className="rounded-[1.5rem] border border-border/70 bg-background/25 p-4 backdrop-blur sm:p-5">
+                <Label className="mb-1 block text-sm font-bold tracking-tight">{t('mock.exactPapers')}</Label>
+                <p className="mb-3 text-xs leading-relaxed text-muted-foreground">{t('mock.exactPapersDesc')}</p>
+                <PaperPicker
+                  papers={allPapers}
+                  selected={papers}
+                  onToggle={(pf) => setPapers((a) => togglePaper(a, pf))}
+                  onClear={() => setPapers([])}
+                  ariaLabel="Search exact papers for all subjects"
+                />
+                {papersApi.error && <p className="mt-2 text-sm text-rose-600 dark:text-rose-400">{papersApi.error}</p>}
+              </div>
+
+              {/* Per-subject specifics: e.g. Physics only from 8 Apr 2026
+                  Evening, Chemistry hard only, Maths numerical only. */}
+              <div className="rounded-[1.5rem] border border-border/70 bg-background/25 p-4 backdrop-blur sm:p-5">
+                <Label className="mb-1 block text-sm font-bold tracking-tight">{t('mock.perSubjectSpecifics')}</Label>
+                <p className="mb-3 text-xs leading-relaxed text-muted-foreground">{t('mock.perSubjectSpecificsDesc')}</p>
+                <div className="space-y-3">
+                  {subjects.map((k) => {
+                    const label = SUBJECT_CHIPS.find((x) => x.key === k)?.label ?? k
+                    const f = subjectFilters[k] ?? {}
+                    const n = subjectFilterCount(k)
+                    return (
+                      <details key={k} open={n > 0} className="rounded-[1.25rem] border border-border/70 bg-background/30 p-4 backdrop-blur">
+                        <summary className="flex min-h-11 cursor-pointer list-none flex-wrap items-center gap-2 rounded-full px-2 text-sm font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/80">
+                          {label} {t('mock.onlyFrom')}
+                          {n > 0
+                            ? <Badge variant="secondary" className="rounded-full border border-indigo-400/25 bg-indigo-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-indigo-700 dark:text-cyan-200">{n} specific</Badge>
+                            : <span className="text-xs font-normal text-muted-foreground">{t('mock.usingGlobal')}</span>}
+                        </summary>
+                        <div className="mt-3 space-y-4">
+                          <div className="grid gap-4 sm:grid-cols-3">
+                            <div>
+                              <Label className="mb-2 block text-xs font-bold">{label} difficulty</Label>
+                              <div className="flex flex-wrap gap-1.5">
+                                {DIFFICULTY_CHIPS.map((d) => (
+                                  <BuilderChip key={d.key} active={(f.difficulties ?? []).includes(d.key)}
+                                    onClick={() => patchSubjectFilter(k, { difficulties: (f.difficulties ?? []).includes(d.key) ? (f.difficulties ?? []).filter((x) => x !== d.key) : [...(f.difficulties ?? []), d.key] })}>
+                                    {d.label}
+                                  </BuilderChip>
+                                ))}
+                              </div>
+                            </div>
+                            <div>
+                              <Label className="mb-2 block text-xs font-bold">{label} type</Label>
+                              <div className="flex flex-wrap gap-1.5">
+                                {TYPE_CHIPS.map((tp) => (
+                                  <BuilderChip key={tp.key} active={(f.types ?? []).includes(tp.key)}
+                                    onClick={() => patchSubjectFilter(k, { types: (f.types ?? []).includes(tp.key) ? (f.types ?? []).filter((x) => x !== tp.key) : [...(f.types ?? []), tp.key] })}>
+                                    {tp.label}
+                                  </BuilderChip>
+                                ))}
+                              </div>
+                            </div>
+                            <div>
+                              <Label className="mb-2 block text-xs font-bold">{label} shift</Label>
+                              <div className="flex flex-wrap gap-1.5">
+                                <BuilderChip active={!f.shift} onClick={() => patchSubjectFilter(k, { shift: '' })}>Any</BuilderChip>
+                                {SHIFT_CHIPS.map((sh) => (
+                                  <BuilderChip key={sh.key} active={f.shift === sh.key}
+                                    onClick={() => patchSubjectFilter(k, { shift: f.shift === sh.key ? '' : sh.key })}>
+                                    {sh.label}
+                                  </BuilderChip>
+                                ))}
+                              </div>
+                            </div>
+                          </div>
+                          <div>
+                            <Label className="mb-2 block text-xs font-bold">{label} years</Label>
+                            <div className="flex flex-wrap gap-1.5">
+                              {years.map((y) => (
+                                <BuilderChip key={y} active={(f.years ?? []).includes(y)}
+                                  onClick={() => patchSubjectFilter(k, { years: (f.years ?? []).includes(y) ? (f.years ?? []).filter((x) => x !== y) : [...(f.years ?? []), y] })}>
+                                  {y}
+                                </BuilderChip>
+                              ))}
+                              {years.length === 0 && <span className="text-xs text-muted-foreground" role="status">{t('mock.loadingYears')}</span>}
+                            </div>
+                          </div>
+                          <div>
+                            <Label className="mb-2 block text-xs font-bold">{label} {t('mock.exactPapers')}</Label>
+                            <PaperPicker
+                              papers={allPapers}
+                              selected={f.papers ?? []}
+                              onToggle={(pf) => patchSubjectFilter(k, { papers: togglePaper(f.papers ?? [], pf) })}
+                              onClear={() => patchSubjectFilter(k, { papers: [] })}
+                              subjectKey={k}
+                              ariaLabel={`Search exact papers for ${label}`}
+                            />
+                          </div>
+                          {n > 0 && (
+                            <Button variant="ghost" size="sm" className="h-9 rounded-full px-3 font-semibold"
+                              onClick={() => patchSubjectFilter(k, { difficulties: [], types: [], shift: '', years: [], papers: [] })}>
+                              Clear {label} specifics
+                            </Button>
+                          )}
+                        </div>
+                      </details>
+                    )
+                  })}
+                </div>
+              </div>
             </div>
           )}
 
@@ -1862,6 +2124,11 @@ function CreateTestWizard({ seed, onCancel, onCreated }: {
             <div className="space-y-5">
               <div>
                 <Label className="mb-2.5 block text-sm font-bold tracking-tight">Question years</Label>
+                {(papers.length > 0 || subjects.some((k) => (subjectFilters[k]?.papers?.length ?? 0) > 0)) && (
+                  <p className="mb-2 rounded-2xl border border-indigo-400/30 bg-indigo-500/10 px-3 py-2 text-xs text-indigo-800 dark:text-cyan-200">
+                    {t('mock.exactPapersYearNote')}
+                  </p>
+                )}
                 <div className="flex flex-wrap gap-2">
                   <BuilderChip active={yearMode === 'all'} onClick={() => setYearMode('all')}>All years</BuilderChip>
                   <BuilderChip active={yearMode === 'last3'} onClick={() => setYearMode('last3')}>

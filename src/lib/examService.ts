@@ -69,6 +69,21 @@ async function ensureDefaultPatternsOnce(): Promise<void> {
   })
 }
 
+/** One exact original paper (date + shift), e.g. 8 Apr 2026 Evening. */
+export interface PaperFilter { year: number; date: string; shift: string }
+
+/** Per-subject overrides: e.g. Physics only from one exact paper / hard only,
+ *  while Chemistry/Maths keep the global filters. Intersected with globals. */
+export interface SubjectBuilderFilters {
+  chapterKeys?: string[]
+  topics?: string[]
+  difficulties?: string[]
+  types?: string[]
+  years?: number[]
+  shift?: string
+  papers?: PaperFilter[]
+}
+
 /** Custom Test Builder filters (0019). All optional; combined with AND. */
 export interface BuilderFilters {
   subjectKeys?: SubjectKey[]
@@ -84,6 +99,10 @@ export interface BuilderFilters {
   /** Exclude questions from dropped JEE Main chapters/topics (see lib/syllabus). */
   excludeOutOfSyllabus?: boolean
   shift?: string
+  /** Exact original papers (date+shift) for every selected subject. */
+  papers?: PaperFilter[]
+  /** Subject-specific filters, intersected with the global ones above. */
+  subjectFilters?: Partial<Record<SubjectKey, SubjectBuilderFilters>>
   /** 'unattempted' / 'incorrect' / 'bookmarked' need a user id (server-side only) */
   attemptState?: 'all' | 'unattempted' | 'incorrect' | 'bookmarked'
 }
@@ -244,6 +263,27 @@ const VALID_SUBJECTS: SubjectKey[] = ['physics', 'chemistry', 'mathematics']
 const VALID_DIFFICULTIES: string[] = ['easy', 'medium', 'hard']
 const VALID_TYPES: string[] = ['mcq_single', 'mcq_multi', 'numerical']
 
+function intersectList<T>(a: T[] | undefined, b: T[] | undefined): T[] | undefined {
+  if (!a?.length) return b?.length ? b : undefined
+  if (!b?.length) return a
+  const set = new Set(b)
+  return a.filter((x) => set.has(x))
+}
+
+function paperKey(p: PaperFilter): string {
+  return `${p.date}::${p.shift}`
+}
+
+/** Canonical publicId prefix for an exact paper: PYQ26-0408-E- (date+shift
+ *  are encoded in the id, so this never depends on sourceDate formatting). */
+function paperPrefix(p: PaperFilter): string | null {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(p.date ?? '')
+  if (!m || Number(m[1]) !== p.year) return null
+  const shift = p.shift === 'Morning' ? 'M' : p.shift === 'Evening' ? 'E' : null
+  if (!shift) return null
+  return `PYQ${String(p.year).slice(2)}-${m[2]}${m[3]}-${shift}-`
+}
+
 /** Pool where-clause for a subject under the builder filters. */
 function poolWhere(subjectKey: SubjectKey, f: BuilderFilters | undefined, legacy: { chapterKey?: string; year?: number }): Prisma.QuestionWhereInput {
   const where: Prisma.QuestionWhereInput = {
@@ -255,34 +295,55 @@ function poolWhere(subjectKey: SubjectKey, f: BuilderFilters | undefined, legacy
   if (legacy.chapterKey) where.chapter = { key: legacy.chapterKey }
   if (legacy.year) where.sourceYear = legacy.year
   if (f) {
-    if (f.chapterKeys?.length) {
-      // intersect legacy single chapter with the list when both present
+    const sf = f.subjectFilters?.[subjectKey]
+    const chapterKeys = intersectList(f.chapterKeys, sf?.chapterKeys)
+    if (chapterKeys?.length || (f.chapterKeys?.length && sf?.chapterKeys?.length)) {
       where.chapter = legacy.chapterKey
         ? { key: legacy.chapterKey }
-        : { key: { in: f.chapterKeys } }
+        : { key: { in: chapterKeys ?? [] } }
     }
-    if (f.topics?.length) where.subtopic = { in: f.topics }
-    if (f.difficulties?.length) {
-      const ds = f.difficulties.filter((d) => VALID_DIFFICULTIES.includes(d))
-      if (ds.length) where.difficulty = { in: ds as ('easy' | 'medium' | 'hard')[] }
+    const topics = intersectList(f.topics, sf?.topics)
+    if (topics?.length || (f.topics?.length && sf?.topics?.length)) where.subtopic = { in: topics ?? [] }
+    const difficulties = intersectList(f.difficulties, sf?.difficulties)
+    if (difficulties?.length || (f.difficulties?.length && sf?.difficulties?.length)) {
+      const ds = (difficulties ?? []).filter((d) => VALID_DIFFICULTIES.includes(d))
+      where.difficulty = { in: ds as ('easy' | 'medium' | 'hard')[] }
     }
-    if (f.types?.length) {
-      const ts = f.types.filter((t) => VALID_TYPES.includes(t))
-      if (ts.length) where.type = { in: ts as ('mcq_single' | 'mcq_multi' | 'numerical')[] }
+    const types = intersectList(f.types, sf?.types)
+    if (types?.length || (f.types?.length && sf?.types?.length)) {
+      const ts = (types ?? []).filter((t) => VALID_TYPES.includes(t))
+      where.type = { in: ts as ('mcq_single' | 'mcq_multi' | 'numerical')[] }
     }
     if (f.year) where.sourceYear = f.year
-    const years = (f.years ?? []).filter((y) => Number.isInteger(y) && y >= 2000 && y <= 2100)
-    if (years.length) where.sourceYear = { in: years }
+    const years = (intersectList(f.years, sf?.years) ?? [])
+      .filter((y) => Number.isInteger(y) && y >= 2000 && y <= 2100)
+    if (years.length || (f.years?.length && sf?.years?.length)) where.sourceYear = { in: years }
     const ranges = (f.yearRanges ?? [])
       .map((r) => ({ from: Math.min(r.from, r.to), to: Math.max(r.from, r.to) }))
       .filter((r) => Number.isInteger(r.from) && Number.isInteger(r.to) && r.from >= 2000 && r.to <= 2100)
+    const and: Prisma.QuestionWhereInput[] = []
     if (ranges.length) {
-      where.AND = [
-        ...((where.AND as Prisma.QuestionWhereInput[] | undefined) ?? []),
-        { OR: ranges.map((r) => ({ sourceYear: { gte: r.from, lte: r.to } })) },
-      ]
+      and.push({ OR: ranges.map((r) => ({ sourceYear: { gte: r.from, lte: r.to } })) })
     }
-    if (f.shift) where.sourceShift = f.shift
+    // Shift: global and per-subject must agree, else honestly empty.
+    const shift = sf?.shift && f.shift && sf.shift !== f.shift ? '__no_such_shift__' : (sf?.shift ?? f.shift)
+    if (shift) where.sourceShift = shift
+    // Exact papers: intersect global and per-subject paper lists by
+    // date+shift, then match the canonical publicId prefix.
+    let papers: PaperFilter[] | undefined
+    if (f.papers?.length && sf?.papers?.length) {
+      const keys = new Set(sf.papers.map(paperKey))
+      papers = f.papers.filter((p) => keys.has(paperKey(p)))
+    } else {
+      papers = f.papers?.length ? f.papers : sf?.papers
+    }
+    if (papers) {
+      const prefixes = papers.map(paperPrefix).filter((x): x is string => !!x)
+      and.push(prefixes.length
+        ? { OR: prefixes.map((prefix) => ({ publicId: { startsWith: prefix } })) }
+        : { publicId: { in: [] } })
+    }
+    if (and.length) where.AND = and
   }
   return where
 }

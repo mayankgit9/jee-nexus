@@ -221,6 +221,49 @@ export async function POST(req: Request) {
           .slice(0, 5)
       : undefined
     const excludeOutOfSyllabus = f.excludeOutOfSyllabus === true ? true : undefined
+    // Exact papers (date+shift) + per-subject overrides. Strictly validated:
+    // a paper is only a real YYYY-MM-DD date whose year matches, Morning/
+    // Evening shift; caps keep a crafted payload from bloating the query.
+    const parsePapers = (v: unknown) => {
+      if (!Array.isArray(v)) return undefined
+      const seen = new Set<string>()
+      const out: { year: number; date: string; shift: string }[] = []
+      for (const item of v) {
+        const o = (item ?? {}) as Record<string, unknown>
+        const date = String(o.date ?? '')
+        const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date)
+        const shift = o.shift === 'Morning' || o.shift === 'Evening' ? o.shift : null
+        if (!m || !shift || Number(o.year) !== Number(m[1])) continue
+        const key = `${date}::${shift}`
+        if (seen.has(key)) continue
+        seen.add(key)
+        out.push({ year: Number(m[1]), date, shift })
+        if (out.length >= 24) break
+      }
+      return out.length ? out : undefined
+    }
+    const papers = parsePapers(f.papers)
+    const rawSubjectFilters = (f.subjectFilters ?? {}) as Record<string, unknown>
+    const subjectFilters: Record<string, Record<string, unknown>> = {}
+    for (const sk of ['physics', 'chemistry', 'mathematics']) {
+      const o = rawSubjectFilters[sk]
+      if (!o || typeof o !== 'object') continue
+      const r = o as Record<string, unknown>
+      const entry: Record<string, unknown> = {}
+      if (Array.isArray(r.chapterKeys)) entry.chapterKeys = r.chapterKeys.map(String).slice(0, 120)
+      if (Array.isArray(r.topics)) entry.topics = r.topics.map(String).slice(0, 30)
+      if (Array.isArray(r.difficulties)) entry.difficulties = r.difficulties.filter((d) => ['easy', 'medium', 'hard'].includes(String(d)))
+      if (Array.isArray(r.types)) entry.types = r.types.filter((t) => ['mcq_single', 'mcq_multi', 'numerical'].includes(String(t)))
+      if (Array.isArray(r.years)) entry.years = [...new Set(r.years.map(Number).filter((y) => Number.isInteger(y) && y >= 2000 && y <= 2100))].slice(0, 20)
+      if (r.shift === 'Morning' || r.shift === 'Evening') entry.shift = r.shift
+      const sp = parsePapers(r.papers)
+      if (sp) entry.papers = sp
+      // Drop empty arrays so "no override" stays no override.
+      for (const k of Object.keys(entry)) {
+        if (Array.isArray(entry[k]) && (entry[k] as unknown[]).length === 0) delete entry[k]
+      }
+      if (Object.keys(entry).length) subjectFilters[sk] = entry
+    }
     const filters = {
       ...(subjectKeys ? { subjectKeys } : {}),
       ...(chapterKeys ? { chapterKeys } : {}),
@@ -232,6 +275,8 @@ export async function POST(req: Request) {
       ...(years?.length ? { years } : {}),
       ...(yearRanges?.length ? { yearRanges } : {}),
       ...(excludeOutOfSyllabus ? { excludeOutOfSyllabus } : {}),
+      ...(papers ? { papers } : {}),
+      ...(Object.keys(subjectFilters).length ? { subjectFilters } : {}),
       ...(f.year ? { year: Number(f.year) } : {}),
     }
     const hasBuilderFilters = Object.keys(filters).length > 0
