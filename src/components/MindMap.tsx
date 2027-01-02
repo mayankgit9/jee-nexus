@@ -48,7 +48,8 @@ function BranchCard({ b, i, open, focused, side, onToggle }: {
  *  (stacked on small screens). Flow layout — branches can never overlap
  *  or clip, whatever the title lengths or branch count. */
 export function MindMap({ chapter, focusTopic }: { chapter: ChapterNotes; focusTopic?: string | null }) {
-  const focused = focusTopic ? topicBranchFor(chapter.chapterKey, focusTopic)?.branch.title ?? null : null
+  const focusHit = focusTopic ? topicBranchFor(chapter.chapterKey, focusTopic) : null
+  const focused = focusHit && focusHit.confidence !== 'chapter' ? focusHit.branch.title : null
   const [open, setOpen] = useState<string | null>(focused ?? chapter.branches[0]?.title ?? null)
   const toggle = (t: string) => setOpen(open === t ? null : t)
   const left = chapter.branches.filter((_, i) => i % 2 === 0)

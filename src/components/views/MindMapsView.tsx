@@ -38,7 +38,7 @@ export function MindMapsView({ chapterParam, topicParam }: { chapterParam?: stri
         <span className="flex size-10 items-center justify-center rounded-2xl bg-[image:var(--nx-grad)] text-white"><Network className="size-5" /></span>
         Mind Maps & Short Notes
       </h1>
-      <p className="mt-2 text-sm text-muted-foreground">Every JEE Main chapter, topic-wise and crisp — {ALL_MINDMAPS.length} chapters. Tap a branch on the web to open its notes.</p>
+      <p className="mt-2 text-sm text-muted-foreground">Every JEE Main chapter, topic-wise and detailed — {ALL_MINDMAPS.length} chapters, {ALL_MINDMAPS.reduce((a, c) => a + c.branches.reduce((x, b) => x + b.points.length, 0), 0).toLocaleString('en-IN')} note points. Tap a branch on the web to open its notes.</p>
       <div className="mt-5 flex flex-wrap items-center gap-2">
         {SUBJECTS.map((s) => (
           <button key={s.key} type="button" onClick={() => chooseSubject(s.key)} aria-pressed={subject === s.key}

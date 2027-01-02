@@ -887,7 +887,7 @@ export function ResultScreen({ data: initialData, onBack, fresh = false }: { dat
                     <span className="font-mono font-bold text-indigo-600 dark:text-cyan-300">{r.question.numericalAnswer}</span>
                   </p>
                 )}
-                {outcome === 'wrong' && <TopicRevisionCard chapterKey={r.question.chapterKey} subtopic={r.question.subtopic} />}
+                {outcome === 'wrong' && <TopicRevisionCard chapterKey={r.question.chapterKey} subtopic={r.question.subtopic} questionText={r.question.text} />}
                 {outcome === 'wrong' && r.question.id && (
                   <div className="mt-4 rounded-[1.25rem] border border-amber-400/25 bg-amber-400/[0.05] p-4 backdrop-blur">
                     <p className="text-xs font-medium text-muted-foreground">

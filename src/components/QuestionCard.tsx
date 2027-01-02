@@ -1192,7 +1192,7 @@ export function QuestionCard({
           </div>
         )}
         {finalResult?.isCorrect === false && (
-          <TopicRevisionCard chapterKey={question.chapter.key} subtopic={question.subtopic} />
+          <TopicRevisionCard chapterKey={question.chapter.key} subtopic={question.subtopic} questionText={question.text} />
         )}
         {finalResult?.solution && (
           <SolutionView
