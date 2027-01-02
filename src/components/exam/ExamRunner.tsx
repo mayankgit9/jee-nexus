@@ -188,6 +188,10 @@ export function ExamRunner({ data, onFinish }: { data: StartResponse; onFinish: 
   const [calcOpen, setCalcOpen] = useState(false)
   const [scratchOpen, setScratchOpen] = useState(false)
   const [isFullscreen, setIsFullscreen] = useState(false)
+  // Pseudo-fullscreen fallback for browsers without element fullscreen
+  // (iPhone Safari, some WebViews): runner expands edge-to-edge instead.
+  const [immersive, setImmersive] = useState(false)
+  const runnerRef = useRef<HTMLDivElement>(null)
   const [fontScaleIdx, setFontScaleIdx] = useState(() => {
     const saved = parseFloat(readLocal('jee-nexus:exam-font-scale') ?? '1')
     const idx = FONT_SCALES.indexOf(saved)
@@ -382,20 +386,34 @@ export function ExamRunner({ data, onFinish }: { data: StartResponse; onFinish: 
     return () => document.removeEventListener('visibilitychange', onVisibility)
   }, [started, paused, tabWarnKey])
 
-  // fullscreen state tracking
+  // Full screen: native element fullscreen where the browser allows it,
+  // with an immersive edge-to-edge fallback where it does not (iPhone
+  // Safari and some in-app WebViews have no element fullscreen at all,
+  // so the old icon-only button silently did nothing there).
   useEffect(() => {
     const onChange = () => setIsFullscreen(Boolean(document.fullscreenElement))
     document.addEventListener('fullscreenchange', onChange)
     return () => document.removeEventListener('fullscreenchange', onChange)
   }, [])
-  const toggleFullscreen = useCallback(async () => {
-    try {
-      if (document.fullscreenElement) await document.exitFullscreen()
-      else await document.documentElement.requestFullscreen()
-    } catch {
-      toast({ title: 'Fullscreen unavailable', description: 'This browser/device does not allow fullscreen for the exam page.' })
+  const enterFullscreen = useCallback(async () => {
+    const el = runnerRef.current ?? document.documentElement
+    const request = el.requestFullscreen?.bind(el)
+      ?? (el as unknown as { webkitRequestFullscreen?: () => Promise<void> }).webkitRequestFullscreen?.bind(el)
+    if (request) {
+      try { await request(); return } catch { /* fall through to immersive */ }
     }
+    setImmersive(true)
+    toast({ title: 'Full screen on', description: 'This browser does not allow true fullscreen, so the test now fills the whole screen. Tap Exit full screen to go back.' })
   }, [])
+  const exitFullscreen = useCallback(async () => {
+    setImmersive(false)
+    try { if (document.fullscreenElement) await document.exitFullscreen() } catch { /* already out */ }
+  }, [])
+  const toggleFullscreen = useCallback(async () => {
+    if (document.fullscreenElement || immersive) await exitFullscreen()
+    else await enterFullscreen()
+  }, [immersive, enterFullscreen, exitFullscreen])
+  const fullscreenActive = isFullscreen || immersive
 
   const doSubmit = useCallback(async () => {
     if (submittedRef.current) return
@@ -418,6 +436,7 @@ export function ExamRunner({ data, onFinish }: { data: StartResponse; onFinish: 
         title: `Submitted — ${r.totalMarks}/${r.maxMarks}`,
         description: r.status === 'expired' ? 'Auto-submitted at time limit.' : 'Opening your analysis…',
       })
+      void exitFullscreen()
       onFinish(data.attemptId)
     } catch (e) {
       // retry with backoff — never hammer the endpoint every second
@@ -426,7 +445,7 @@ export function ExamRunner({ data, onFinish }: { data: StartResponse; onFinish: 
       submitRetryRef.current = Math.min((submitRetryRef.current ?? 0) + 1, 5)
       toast({ title: 'Submission failed', description: (e as Error).message, variant: 'destructive' })
     }
-  }, [data.attemptId, onFinish, flushPendingNumerical, flushSaves])
+  }, [data.attemptId, onFinish, flushPendingNumerical, flushSaves, exitFullscreen])
 
   // auto-submit at zero (client trigger; server remains authoritative on grading).
   // Backoff so a failing submit is retried a few seconds apart, not every tick.
@@ -567,6 +586,7 @@ export function ExamRunner({ data, onFinish }: { data: StartResponse; onFinish: 
     // The attempt stays in_progress server-side and resumes on re-entry
     // (a paused attempt auto-resumes on Start, shifting its deadline);
     // exiting unpaused leaves the timer running.
+    void exitFullscreen()
     onFinish()
   }
 
@@ -648,6 +668,7 @@ export function ExamRunner({ data, onFinish }: { data: StartResponse; onFinish: 
     else if (key === 'c' || key === 'C') { clearResponse(); e.preventDefault() }
     else if (key === 'b' || key === 'B') { void toggleBookmark(); e.preventDefault() }
     else if ((key === 'p' || key === 'P') && pausable) { void pauseExam(); e.preventDefault() }
+    else if (key === 'f' || key === 'F') { void toggleFullscreen(); e.preventDefault() }
     else if (key === '?') { setHelpOpen(true); e.preventDefault() }
   }
   useEffect(() => {
@@ -690,10 +711,16 @@ export function ExamRunner({ data, onFinish }: { data: StartResponse; onFinish: 
         lowTime={lowTime}
         resumed={resumed}
         answeredCount={counts.answered + counts.answeredMarked}
-        onStart={() => {
+        onStart={(fullscreen) => {
           try { sessionStorage.setItem(ackKey, '1') } catch { /* ignore */ }
           questionStartRef.current = Date.now()
           setStarted(true)
+          // Must run inside this tap/click for the browser to allow it;
+          // the runner root mounts on the next paint, so retry once then.
+          if (fullscreen) {
+            void enterFullscreen()
+            requestAnimationFrame(() => { if (!document.fullscreenElement) void enterFullscreen() })
+          }
         }}
       />
     )
@@ -704,10 +731,10 @@ export function ExamRunner({ data, onFinish }: { data: StartResponse; onFinish: 
   const headerBtn = 'flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-border/80 bg-background/40 text-muted-foreground backdrop-blur transition-[color,background-color,border-color,box-shadow,transform] duration-200 motion-reduce:transition-none hover:-translate-y-px hover:border-indigo-400/50 hover:text-foreground motion-reduce:hover:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/80 focus-visible:ring-offset-2 focus-visible:ring-offset-background'
 
   return (
-    <div className="fixed inset-0 z-[60] flex flex-col overflow-hidden bg-background bg-[radial-gradient(70rem_34rem_at_15%_-10%,rgba(99,102,241,0.16),transparent_60%),radial-gradient(55rem_28rem_at_95%_0%,rgba(34,211,238,0.10),transparent_60%)]">
+    <div ref={runnerRef} data-fullscreen={fullscreenActive || undefined} className="fixed inset-0 z-[60] flex h-[100dvh] flex-col overflow-hidden bg-background bg-[radial-gradient(70rem_34rem_at_15%_-10%,rgba(99,102,241,0.16),transparent_60%),radial-gradient(55rem_28rem_at_95%_0%,rgba(34,211,238,0.10),transparent_60%)]">
       {/* exam header */}
       <header className="z-20 shrink-0 border-b border-border/70 bg-card/80 shadow-[0_14px_40px_-26px_rgba(15,23,42,0.55)] backdrop-blur-xl">
-        <div className="mx-auto flex min-h-16 w-full max-w-7xl flex-wrap items-center justify-between gap-x-3 gap-y-2 px-3 py-2.5 sm:px-4">
+        <div className={cn('mx-auto flex min-h-16 w-full flex-wrap items-center justify-between gap-x-3 gap-y-2 px-3 py-2.5 sm:px-4', fullscreenActive ? 'max-w-none' : 'max-w-7xl')}>
           <div className="flex min-w-0 items-center gap-3">
             <span className="max-w-[180px] truncate font-display text-base font-bold tracking-tight min-[420px]:max-w-[260px] sm:max-w-none">{data.exam.title}</span>
             <Badge variant="outline" className="hidden rounded-full border-amber-400/40 bg-amber-400/10 font-semibold text-amber-700 dark:text-amber-300 md:inline-flex">{data.exam.pattern.name}</Badge>
@@ -763,8 +790,13 @@ export function ExamRunner({ data, onFinish }: { data: StartResponse; onFinish: 
             <button type="button" className={headerBtn} onClick={() => setHelpOpen(true)} aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)">
               <Keyboard className="h-4 w-4" />
             </button>
-            <button type="button" className={headerBtn} onClick={toggleFullscreen} aria-label="Toggle fullscreen" title="Fullscreen">
-              {isFullscreen ? <Minimize className="h-4 w-4" /> : <Maximize className="h-4 w-4" />}
+            <button type="button" onClick={() => void toggleFullscreen()} aria-pressed={fullscreenActive}
+              aria-label={fullscreenActive ? 'Exit full screen' : 'Full screen'}
+              title={fullscreenActive ? 'Exit full screen (F)' : 'Full screen (F)'}
+              className={cn('flex h-10 shrink-0 items-center gap-1.5 rounded-full border px-3 text-xs font-bold backdrop-blur transition-[color,background-color,border-color,box-shadow,transform] duration-200 motion-reduce:transition-none hover:-translate-y-px motion-reduce:hover:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/80 focus-visible:ring-offset-2 focus-visible:ring-offset-background',
+                fullscreenActive ? 'border-transparent bg-gradient-to-r from-indigo-700 to-cyan-700 text-white shadow-md shadow-indigo-500/25' : 'border-border/80 bg-background/40 text-muted-foreground hover:border-indigo-400/50 hover:text-foreground')}>
+              {fullscreenActive ? <Minimize className="h-4 w-4" /> : <Maximize className="h-4 w-4" />}
+              <span className="hidden min-[420px]:inline">{fullscreenActive ? 'Exit full screen' : 'Full screen'}</span>
             </button>
             {pausable && (
               <Button variant="outline" size="sm" className="h-10 whitespace-normal rounded-full border-border/80 bg-background/40 backdrop-blur hover:border-indigo-400/50 hover:bg-indigo-500/[0.06] focus-visible:ring-2 focus-visible:ring-cyan-400/70" onClick={() => void pauseExam()} disabled={pauseBusy || paused}
@@ -785,7 +817,7 @@ export function ExamRunner({ data, onFinish }: { data: StartResponse; onFinish: 
         </div>
       </header>
 
-      <div className="mx-auto flex w-full max-w-7xl min-h-0 flex-1 gap-4 overflow-hidden p-3 sm:p-4">
+      <div className={cn('mx-auto flex min-h-0 w-full flex-1 gap-4 overflow-hidden', fullscreenActive ? 'max-w-none p-2 sm:p-3' : 'max-w-7xl p-3 sm:p-4')}>
         {/* question column */}
         <div className="flex min-w-0 flex-1 flex-col">
           {/* section tabs */}
@@ -1123,6 +1155,7 @@ export function ExamRunner({ data, onFinish }: { data: StartResponse; onFinish: 
               ['C', 'Clear response'],
               ['B', 'Bookmark question'],
               ...(pausable ? [['P', 'Pause test (clock freezes)']] : []),
+              ['F', 'Full screen on / off'],
               ['?', 'This help'],
             ].map(([key, label]) => (
               <div key={key} className="flex items-center justify-between rounded-2xl border border-border/70 bg-background/40 px-3.5 py-2.5 backdrop-blur">

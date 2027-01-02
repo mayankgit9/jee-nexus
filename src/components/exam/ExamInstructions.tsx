@@ -6,7 +6,7 @@
 // countdown is displayed here and the copy says so honestly — reading time
 // comes out of the exam clock, exactly like a resumed attempt.
 import { useState } from 'react'
-import { AlertTriangle, Clock3, FileCheck, Timer } from 'lucide-react'
+import { AlertTriangle, Clock3, FileCheck, Maximize, Timer } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { ScrollArea } from '@/components/ui/scroll-area'
@@ -38,7 +38,8 @@ export interface ExamInstructionsProps {
   marking?: ExamMarking
   /** Exact paper maximum (optional-numerical cap applied), if known. */
   maxMarks?: number
-  onStart: () => void
+  /** fullscreen=true when the user chose Start in full screen. */
+  onStart: (fullscreen?: boolean) => void
 }
 
 const DEFAULT_MARKING: ExamMarking = {
@@ -200,7 +201,7 @@ export function ExamInstructions(props: ExamInstructionsProps) {
               <li>Selecting an option (or typing a numerical answer) <span className="text-foreground">autosaves immediately</span> — watch the save indicator in the header. <span className="text-foreground">Save &amp; Next</span> moves on, including into the next section.</li>
               <li><span className="text-foreground">Mark for Review</span> flags a question to revisit; marking again unmarks it. An answered + marked question is still graded.</li>
               <li><span className="text-foreground">Clear Response</span> removes the saved answer for the current question.</li>
-              <li>An on-screen <span className="text-foreground">scientific calculator</span> and a <span className="text-foreground">rough-work scratchpad</span> are available from the header. Font size and fullscreen can be adjusted there too.</li>
+              <li>An on-screen <span className="text-foreground">scientific calculator</span> and a <span className="text-foreground">rough-work scratchpad</span> are available from the header. Font size and the labelled <span className="text-foreground">Full screen</span> button (or <Kbd>F</Kbd>) are in the header too — or use Start in full screen below.</li>
               <li>Keyboard: <Kbd>1</Kbd>–<Kbd>4</Kbd> select option, <Kbd>←</Kbd>/<Kbd>→</Kbd> navigate, <Kbd>S</Kbd> save &amp; next, <Kbd>M</Kbd> mark/unmark, <Kbd>C</Kbd> clear, <Kbd>?</Kbd> shortcut help.</li>
               <li>Switching tabs or minimising is counted and shown as a warning — the timer keeps running regardless.</li>
               {props.pausable ? (
@@ -227,9 +228,14 @@ export function ExamInstructions(props: ExamInstructionsProps) {
                 and that tab switches are counted. I am ready to begin.
               </span>
             </label>
-            <Button className="mt-5 h-auto min-h-12 w-full whitespace-normal px-6 py-3 text-base sm:w-auto sm:px-10 rounded-full border-0 bg-gradient-to-r from-indigo-700 via-indigo-600 to-cyan-700 font-semibold text-white shadow-lg shadow-indigo-500/25 hover:from-indigo-600 hover:to-cyan-700 focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background" disabled={!declared} onClick={props.onStart}>
-              <FileCheck className="mr-2 h-5 w-5" /> {props.resumed ? 'Resume exam' : 'Start exam'}
-            </Button>
+            <div className="mt-5 flex flex-wrap gap-2.5">
+              <Button className="h-auto min-h-12 w-full whitespace-normal px-6 py-3 text-base sm:w-auto sm:px-10 rounded-full border-0 bg-gradient-to-r from-indigo-700 via-indigo-600 to-cyan-700 font-semibold text-white shadow-lg shadow-indigo-500/25 hover:from-indigo-600 hover:to-cyan-700 focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background" disabled={!declared} onClick={() => props.onStart(false)}>
+                <FileCheck className="mr-2 h-5 w-5" /> {props.resumed ? 'Resume exam' : 'Start exam'}
+              </Button>
+              <Button variant="outline" className="h-auto min-h-12 w-full whitespace-normal px-6 py-3 text-base sm:w-auto rounded-full border-indigo-400/50 bg-background/40 font-semibold backdrop-blur hover:border-indigo-400 hover:bg-indigo-500/[0.08] focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background" disabled={!declared} onClick={() => props.onStart(true)}>
+                <Maximize className="mr-2 h-5 w-5" /> {props.resumed ? 'Resume in full screen' : 'Start in full screen'}
+              </Button>
+            </div>
             {!declared && <p className="mt-2 text-xs text-muted-foreground">Tick the declaration to enable the start button.</p>}
           </section>
         </div>
