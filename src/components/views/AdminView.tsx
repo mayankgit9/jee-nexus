@@ -6,6 +6,7 @@ import {
   ShieldCheck, Upload, ListChecks, Flag, BarChart3, Search, CheckCircle2, XCircle,
   AlertTriangle, FileJson, Loader2, ClipboardCheck, Image as ImageIcon, Sparkles,
   BadgeCheck, Cpu, Pencil, Save, RotateCcw, Eye, EyeOff, ImagePlus, ScanSearch, History,
+  Users, Mail, MapPin, ChevronDown,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
@@ -54,7 +55,7 @@ const STATUS_STYLE: Record<string, string> = {
 }
 
 export function AdminView({ isAdmin }: { isAdmin: boolean }) {
-  const [tab, setTab] = useState<'overview' | 'import' | 'questions' | 'reports' | 'solutions' | 'images'>('overview')
+  const [tab, setTab] = useState<'overview' | 'users' | 'import' | 'questions' | 'reports' | 'solutions' | 'images'>('overview')
 
   if (!isAdmin) {
     return (
@@ -80,6 +81,7 @@ export function AdminView({ isAdmin }: { isAdmin: boolean }) {
       <div className="mt-5 flex flex-wrap gap-2">
         {[
           { k: 'overview', label: 'Overview', icon: BarChart3 },
+          { k: 'users', label: 'Users', icon: Users },
           { k: 'import', label: 'Import', icon: Upload },
           { k: 'questions', label: 'Questions', icon: ListChecks },
           { k: 'reports', label: 'Reports', icon: Flag },
@@ -95,12 +97,178 @@ export function AdminView({ isAdmin }: { isAdmin: boolean }) {
       </div>
       <div className="mt-6">
         {tab === 'overview' && <OverviewTab />}
+        {tab === 'users' && <UsersTab />}
         {tab === 'import' && <ImportTab />}
         {tab === 'questions' && <QuestionsTab />}
         {tab === 'reports' && <ReportsTab />}
         {tab === 'solutions' && <SolutionsTab />}
         {tab === 'images' && <ImagesTab />}
       </div>
+    </div>
+  )
+}
+
+interface AdminUser {
+  id: string; username: string; name: string | null; email: string | null
+  avatarUrl: string | null; googleLinked: boolean; role: string
+  joinedAt: string; lastSeenAt: string | null; online: boolean
+  city: string | null; classYear: number | null; targetCollege: string | null
+  examDate: string | null; bio: string | null
+  practiceAttempts: number; practiceCorrect: number; accuracy: number | null
+  mocksSubmitted: number; mocksStarted: number
+  bestMockMarks: number | null; avgMockMarks: number | null; lastMockAt: string | null
+  bookmarks: number; mistakes: number; reportsFiled: number; friends: number; chatMessages: number
+  recentMocks: { title: string; totalMarks: number | null; maxMarks: number | null; submittedAt: string | null }[]
+}
+
+const fmtDate = (iso: string | null) =>
+  iso ? new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : '—'
+const fmtDateTime = (iso: string | null) =>
+  iso ? new Date(iso).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) : 'Never'
+
+function UsersTab() {
+  const [q, setQ] = useState('')
+  const [debouncedQ, setDebouncedQ] = useState('')
+  const [sort, setSort] = useState('newest')
+  const [page, setPage] = useState(1)
+  const [openId, setOpenId] = useState<string | null>(null)
+  useEffect(() => {
+    const t = setTimeout(() => { setDebouncedQ(q.trim()); setPage(1) }, 350)
+    return () => clearTimeout(t)
+  }, [q])
+  const params = new URLSearchParams({ sort, page: String(page) })
+  if (debouncedQ) params.set('q', debouncedQ)
+  const { data, loading, error } = useApi<{ total: number; page: number; pages: number; users: AdminUser[] }>(
+    `/api/admin/users?${params.toString()}`
+  )
+
+  return (
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-center gap-2">
+        <div className="relative min-w-52 flex-1">
+          <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+          <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search username, name or email…"
+            className="pl-9" aria-label="Search users" />
+        </div>
+        <Select value={sort} onValueChange={(v) => { setSort(v); setPage(1) }}>
+          <SelectTrigger className="w-44" aria-label="Sort users"><SelectValue /></SelectTrigger>
+          <SelectContent>
+            <SelectItem value="newest">Newest first</SelectItem>
+            <SelectItem value="active">Recently active</SelectItem>
+            <SelectItem value="attempts">Most practice</SelectItem>
+          </SelectContent>
+        </Select>
+        <span className="text-sm text-muted-foreground">{data ? `${data.total} user${data.total === 1 ? '' : 's'}` : ''}</span>
+      </div>
+
+      {loading && <div className="space-y-3"><Skeleton className="h-20" /><Skeleton className="h-20" /><Skeleton className="h-20" /></div>}
+      {error && <p className="text-sm text-rose-700 dark:text-rose-300">{error}</p>}
+      {data && data.users.length === 0 && (
+        <p className="rounded-2xl border border-dashed border-border p-8 text-center text-sm text-muted-foreground">
+          {debouncedQ ? `No users match “${debouncedQ}”.` : 'No registered users yet.'}
+        </p>
+      )}
+
+      <div className="space-y-2.5">
+        {data?.users.map((u) => {
+          const open = openId === u.id
+          return (
+            <Card key={u.id} className="overflow-hidden">
+              <button type="button" onClick={() => setOpenId(open ? null : u.id)}
+                className="flex w-full flex-wrap items-center gap-x-3 gap-y-2 p-4 text-left"
+                aria-expanded={open}>
+                <span className="relative shrink-0">
+                  {u.avatarUrl
+                    ? <img src={u.avatarUrl} alt="" className="h-10 w-10 rounded-full object-cover" referrerPolicy="no-referrer" />
+                    : <span className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/15 font-bold text-primary">
+                        {(u.name || u.username).slice(0, 1).toUpperCase()}
+                      </span>}
+                  {u.online && <span className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-background bg-emerald-500" title="Online now" />}
+                </span>
+                <span className="min-w-40 flex-1">
+                  <span className="flex flex-wrap items-center gap-1.5 font-semibold">
+                    {u.name || u.username}
+                    {u.role === 'admin' && <Badge variant="outline" className="border-amber-500/45 bg-amber-500/10 text-amber-700 dark:text-amber-300">Owner</Badge>}
+                    {u.googleLinked && <Badge variant="outline">Google</Badge>}
+                  </span>
+                  <span className="block truncate text-xs text-muted-foreground">
+                    @{u.username}{u.email ? ` · ${u.email}` : ' · no email'}
+                  </span>
+                </span>
+                <span className="hidden text-right text-xs text-muted-foreground sm:block">
+                  <span className="block text-sm font-semibold text-foreground">
+                    {u.practiceAttempts} practice{u.accuracy != null ? ` · ${u.accuracy}%` : ''}
+                  </span>
+                  {u.mocksSubmitted} mocks{u.bestMockMarks != null ? ` · best ${u.bestMockMarks}` : ''}
+                </span>
+                <span className="hidden text-right text-xs text-muted-foreground md:block">
+                  Joined {fmtDate(u.joinedAt)}
+                  <span className="block">{u.online ? 'Online now' : `Seen ${fmtDateTime(u.lastSeenAt)}`}</span>
+                </span>
+                <ChevronDown className={cn('h-4 w-4 shrink-0 text-muted-foreground transition-transform', open && 'rotate-180')} />
+              </button>
+
+              {open && (
+                <CardContent className="border-t border-border/60 pt-4">
+                  <div className="grid grid-cols-2 gap-3 text-sm sm:grid-cols-4">
+                    {[
+                      ['Practice attempts', u.practiceAttempts],
+                      ['Correct', u.practiceCorrect],
+                      ['Accuracy', u.accuracy != null ? `${u.accuracy}%` : '—'],
+                      ['Mocks submitted', `${u.mocksSubmitted} / ${u.mocksStarted} started`],
+                      ['Best mock', u.bestMockMarks ?? '—'],
+                      ['Average mock', u.avgMockMarks ?? '—'],
+                      ['Bookmarks', u.bookmarks],
+                      ['Mistake notebook', u.mistakes],
+                      ['Friends', u.friends],
+                      ['Chat messages', u.chatMessages],
+                      ['Reports filed', u.reportsFiled],
+                      ['Last mock', fmtDate(u.lastMockAt)],
+                    ].map(([label, value]) => (
+                      <div key={label} className="rounded-lg border border-border/60 px-3 py-2">
+                        <div className="font-semibold">{value}</div>
+                        <div className="text-xs text-muted-foreground">{label}</div>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
+                    {u.email && <span className="flex items-center gap-1"><Mail className="h-3.5 w-3.5" />{u.email}</span>}
+                    {u.city && <span className="flex items-center gap-1"><MapPin className="h-3.5 w-3.5" />{u.city}</span>}
+                    {u.classYear && <span>Class {u.classYear}</span>}
+                    {u.targetCollege && <span>Target: {u.targetCollege}</span>}
+                    {u.examDate && <span>Exam: {fmtDate(u.examDate)}</span>}
+                    <span>Joined {fmtDate(u.joinedAt)} · Last seen {fmtDateTime(u.lastSeenAt)}</span>
+                  </div>
+                  {u.bio && <p className="mt-2 text-sm text-muted-foreground">{u.bio}</p>}
+                  {u.recentMocks.length > 0 && (
+                    <div className="mt-3">
+                      <p className="mb-1.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Recent mocks</p>
+                      <div className="space-y-1.5">
+                        {u.recentMocks.map((m, i) => (
+                          <div key={i} className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border/60 px-3 py-2 text-sm">
+                            <span className="min-w-0 truncate">{m.title}</span>
+                            <span className="shrink-0 text-xs text-muted-foreground">
+                              <b className="text-foreground">{m.totalMarks ?? '—'}{m.maxMarks ? ` / ${m.maxMarks}` : ''}</b> · {fmtDate(m.submittedAt)}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </CardContent>
+              )}
+            </Card>
+          )
+        })}
+      </div>
+
+      {data && data.pages > 1 && (
+        <div className="flex items-center justify-center gap-3 text-sm">
+          <Button variant="outline" size="sm" disabled={page <= 1} onClick={() => setPage((p) => p - 1)}>Previous</Button>
+          <span className="text-muted-foreground">Page {data.page} of {data.pages}</span>
+          <Button variant="outline" size="sm" disabled={page >= data.pages} onClick={() => setPage((p) => p + 1)}>Next</Button>
+        </div>
+      )}
     </div>
   )
 }
