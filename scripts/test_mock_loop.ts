@@ -1,5 +1,6 @@
 // Marks-style mock analysis loop tests. Run: npx tsx scripts/test_mock_loop.ts
 import { buildMockLoop, planWeakFocus, type LoopReviewRow } from '../src/lib/mockAnalysisLoop'
+import { difficultyTag } from '../src/lib/types'
 
 let pass = 0
 let fail = 0
@@ -70,6 +71,11 @@ check('focus every weak subject represented at 30', !!plan30 &&
   ['physics', 'chemistry', 'mathematics'].every((sk) => (plan30.subjectCounts[sk] ?? 0) >= 1))
 check('focus null on clean paper', planWeakFocus(clean.focusChapters, 30) === null)
 check('focus null when no chapter keys', planWeakFocus(focus.map((c) => ({ ...c, chapterKey: null })), 30) === null)
+
+check('difficulty tags are Easy/Medium/Tough', difficultyTag('easy').label === 'Easy' &&
+  difficultyTag('medium').label === 'Medium' && difficultyTag('hard').label === 'Tough' &&
+  difficultyTag('tough').label === 'Tough' && difficultyTag('').label === 'Medium' &&
+  difficultyTag(null).label === 'Medium')
 
 console.log(`\n${pass} passed, ${fail} failed`)
 process.exit(fail ? 1 : 0)

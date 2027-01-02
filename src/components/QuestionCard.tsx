@@ -22,7 +22,8 @@ import {
 import { Textarea } from '@/components/ui/textarea'
 import { MathText } from '@/components/MathText'
 import type { PublicQuestion, QuestionSolution, SubmittedResult } from '@/lib/types'
-import { DIFFICULTY_META, TYPE_META, SUBJECT_META } from '@/lib/types'
+import { TYPE_META, SUBJECT_META } from '@/lib/types'
+import { DifficultyTag } from '@/components/DifficultyTag'
 import { api, apiWithRetry, SUBJECT_COLORS } from '@/lib/client'
 import { offlineAttempt, isOffline, newClientKey } from '@/lib/offline'
 import { dispatchStatsEvent } from '@/components/nexus/Progress'
@@ -36,14 +37,6 @@ import { loadQuestionNote, saveQuestionNote, MAX_QUESTION_NOTE } from '@/lib/que
 
 const OPTION_LABELS = ['A', 'B', 'C', 'D', 'E', 'F']
 
-// DIFFICULTY_META ships dark-theme text colors (types.ts is shared server/client);
-// these overrides are appended after it so the badge stays readable on light paper.
-const DIFFICULTY_TEXT: Record<string, string> = {
-  easy: 'text-emerald-700 dark:text-emerald-300',
-  medium: 'text-amber-700 dark:text-amber-300',
-  hard: 'text-rose-700 dark:text-rose-300',
-}
-
 export function SourceBadges({ q }: { q: PublicQuestion }) {
   const { t } = useLanguage()
   return (
@@ -51,9 +44,7 @@ export function SourceBadges({ q }: { q: PublicQuestion }) {
       <Badge variant="outline" className="border-border font-medium">
         {formatSourceLabel(q)}
       </Badge>
-      <Badge variant="outline" className={cn('font-normal', DIFFICULTY_META[q.difficulty].className, DIFFICULTY_TEXT[q.difficulty])}>
-        {DIFFICULTY_META[q.difficulty].label}
-      </Badge>
+      <DifficultyTag difficulty={q.difficulty} />
       <Badge variant="outline" className="border-border font-normal">{q.chapter.name}</Badge>
       {q.subtopic && (
         <Badge variant="outline" className="border-primary/40 font-normal text-primary">{q.subtopic}</Badge>

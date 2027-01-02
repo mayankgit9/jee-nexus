@@ -146,7 +146,7 @@ const SUBJECT_CHIPS: { key: SubjectKey; label: string }[] = [
 const DIFFICULTY_CHIPS = [
   { key: 'easy', label: 'Easy' },
   { key: 'medium', label: 'Medium' },
-  { key: 'hard', label: 'Hard' },
+  { key: 'hard', label: 'Tough' },
 ]
 const TYPE_CHIPS = [
   { key: 'mcq_single', label: 'Single MCQ' },

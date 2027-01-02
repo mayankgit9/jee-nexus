@@ -25,6 +25,7 @@ import {
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { MathText } from '@/components/MathText'
+import { DifficultyTag } from '@/components/DifficultyTag'
 import type { SubjectKey } from '@/lib/types'
 import { api, SUBJECT_COLORS } from '@/lib/client'
 import { toast } from '@/hooks/use-toast'
@@ -809,7 +810,7 @@ export function ExamRunner({ data, onFinish }: { data: StartResponse; onFinish: 
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
               <span className="rounded-full bg-gradient-to-r from-indigo-700 to-cyan-700 px-3 py-1 font-bold text-white shadow-md shadow-indigo-500/20">Question {currentIndex + 1} of {questions.length}</span>
               {/* subject/section + type only — chapter/source stay hidden in exam mode */}
-              <span>{sections[sectionIdx]?.label} · {typeLabel(q.type, marking)}</span>
+              <span className="flex items-center gap-1.5">{sections[sectionIdx]?.label} · {typeLabel(q.type, marking)} <DifficultyTag difficulty={q.difficulty} /></span>
               <span className="flex items-center gap-1.5">
                 <button
                   type="button"

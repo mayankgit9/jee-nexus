@@ -75,7 +75,7 @@ const TABS: { key: PlannerTab; label: string; icon: typeof Compass; blurb: strin
 ]
 const RATINGS: { key: SrsRating; label: string; hint: string; className: string }[] = [
   { key: 'again', label: 'Again', hint: 'tomorrow', className: 'border-rose-400/40 bg-rose-500/10 text-rose-600 hover:bg-rose-500/20 dark:text-rose-300' },
-  { key: 'hard', label: 'Hard', hint: 'soon', className: 'border-amber-400/40 bg-amber-500/10 text-amber-700 hover:bg-amber-500/20 dark:text-amber-300' },
+  { key: 'hard', label: 'Tough', hint: 'soon', className: 'border-amber-400/40 bg-amber-500/10 text-amber-700 hover:bg-amber-500/20 dark:text-amber-300' },
   { key: 'good', label: 'Good', hint: 'later', className: 'border-emerald-400/40 bg-emerald-500/10 text-emerald-700 hover:bg-emerald-500/20 dark:text-emerald-300' },
   { key: 'easy', label: 'Easy', hint: 'much later', className: 'border-violet-400/40 bg-violet-500/10 text-violet-700 hover:bg-violet-500/20 dark:text-violet-300' },
 ]

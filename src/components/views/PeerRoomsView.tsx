@@ -19,6 +19,7 @@ import {
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { MathText } from '@/components/MathText'
+import { DifficultyTag } from '@/components/DifficultyTag'
 import { PageHeader } from '@/components/nexus/PageHeader'
 import { useApi } from '@/lib/client'
 import type { SessionUser } from '@/lib/types'
@@ -573,10 +574,11 @@ export function PeerRoomsView({ user, initialCode }: { user: SessionUser | null;
                 })}
               </div>
 
-              <p className="text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">
+              <p className="flex flex-wrap items-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">
                 Question {currentIdx + 1} of {questions.length} · {current.section} · {current.question.chapterName}
                 {current.question.type === 'mcq_multi' && ' · multiple correct'}
                 {current.question.type === 'numerical' && ' · numerical'}
+                <DifficultyTag difficulty={current.question.difficulty} />
               </p>
               <div className="mt-3 rounded-[1.5rem] border border-border/70 bg-card/70 p-5 text-[15px] leading-[1.72]">
                 <MathText text={current.question.text} />

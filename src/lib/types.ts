@@ -99,7 +99,19 @@ export const SUBJECT_META: Record<SubjectKey, { name: string; colorVar: string; 
 export const DIFFICULTY_META: Record<Difficulty, { label: string; className: string }> = {
   easy: { label: 'Easy', className: 'text-emerald-400 border-emerald-400/30 bg-emerald-400/10' },
   medium: { label: 'Medium', className: 'text-amber-400 border-amber-400/30 bg-amber-400/10' },
-  hard: { label: 'Hard', className: 'text-rose-400 border-rose-400/30 bg-rose-400/10' },
+  hard: { label: 'Tough', className: 'text-rose-400 border-rose-400/30 bg-rose-400/10' },
+}
+
+/** Every question carries exactly one of these three tags. Stored values
+ * are easy/medium/hard; 'hard' (and any tough/difficult alias) displays
+ * as Tough, and anything unrecognised falls back to Medium so no
+ * question is ever left untagged. */
+export type DifficultyTagKey = 'easy' | 'medium' | 'tough'
+export function difficultyTag(value: string | null | undefined): { key: DifficultyTagKey; label: 'Easy' | 'Medium' | 'Tough' } {
+  const v = (value ?? '').toLowerCase()
+  if (v.includes('easy')) return { key: 'easy', label: 'Easy' }
+  if (v.includes('hard') || v.includes('tough') || v.includes('difficult')) return { key: 'tough', label: 'Tough' }
+  return { key: 'medium', label: 'Medium' }
 }
 
 export const TYPE_META: Record<QuestionType, { label: string; hint: string }> = {

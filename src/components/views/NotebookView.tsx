@@ -23,8 +23,9 @@ import {
   Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle,
 } from '@/components/ui/dialog'
 import { MathText } from '@/components/MathText'
-import { SUBJECT_META, DIFFICULTY_META } from '@/lib/types'
-import type { Difficulty, SubjectKey } from '@/lib/types'
+import { SUBJECT_META } from '@/lib/types'
+import { DifficultyTag } from '@/components/DifficultyTag'
+import type { SubjectKey } from '@/lib/types'
 import { api, navigate, useApi, SUBJECT_COLORS } from '@/lib/client'
 import { cn } from '@/lib/utils'
 import { toast } from '@/hooks/use-toast'
@@ -52,11 +53,6 @@ const CATEGORY_META: Record<MistakeCategory, { label: string; chip: string }> = 
 
 // DIFFICULTY_META (src/lib/types.ts) ships dark-theme text colors — layer a
 // light-mode-deep override on top (tailwind-merge resolves the conflict)
-const DIFFICULTY_TONE: Record<string, string> = {
-  easy: 'text-emerald-700 dark:text-emerald-300',
-  medium: 'text-amber-700 dark:text-amber-300',
-  hard: 'text-rose-700 dark:text-rose-300',
-}
 
 interface MistakeEntry {
   id: string
@@ -543,9 +539,6 @@ function EntryCard({
   }, [entry.personalNote, noteOpen])
 
   const subjectMeta = SUBJECT_META[entry.subject as SubjectKey]
-  const diff = DIFFICULTY_META[entry.difficulty as Difficulty] ?? {
-    label: entry.difficulty, className: 'text-muted-foreground',
-  }
   const picked = entry.lastAnswer?.selectedOptions
   const yourAnswer = !entry.lastAnswer
     ? null
@@ -684,7 +677,7 @@ function EntryCard({
           </SelectContent>
         </Select>
 
-        <Badge variant="outline" className={cn('font-normal', diff.className, DIFFICULTY_TONE[entry.difficulty])}>{diff.label}</Badge>
+        <DifficultyTag difficulty={entry.difficulty} />
         <Badge variant="outline" className="border-border/70 font-normal">{TYPE_SHORT[entry.type]}</Badge>
         {correctAnswer != null && (
           <Badge variant="outline" className="border-emerald-400/30 bg-emerald-400/10 font-normal text-emerald-700 dark:text-emerald-300">

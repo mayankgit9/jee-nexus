@@ -11,6 +11,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { QuestionCard } from '@/components/QuestionCard'
+import { DifficultyTag } from '@/components/DifficultyTag'
 import { MathText, previewText } from '@/components/MathText'
 import { useApi, navigate, SUBJECT_COLORS } from '@/lib/client'
 import type { PublicQuestion } from '@/lib/types'
@@ -469,7 +470,7 @@ export function PyqView({ yearParam, subjectParam, chapterParam, qidParam, searc
             <SelectItem value="all">All difficulties</SelectItem>
             <SelectItem value="easy">Easy</SelectItem>
             <SelectItem value="medium">Medium</SelectItem>
-            <SelectItem value="hard">Hard</SelectItem>
+            <SelectItem value="hard">Tough</SelectItem>
           </SelectContent>
         </Select>
         <Select value={statusFilter} onValueChange={(v) => { setStatusFilter(v); setPage(1) }} disabled={!loggedIn}>
@@ -564,7 +565,7 @@ export function PyqView({ yearParam, subjectParam, chapterParam, qidParam, searc
                 </div>
                 <div className="mt-3.5 flex flex-wrap items-center gap-1.5 [&>*]:rounded-full [&>*]:px-2.5">
                   <Badge variant="outline" className="text-[11px]">{q.type.replace('_', ' ')}</Badge>
-                  <Badge variant="outline" className="text-[11px] capitalize">{q.difficulty}</Badge>
+                  <DifficultyTag difficulty={q.difficulty} />
                   {q.attemptStatus && (
                     <Badge variant="outline" className={cn('text-[11px]', STATUS_META[q.attemptStatus].className)}>
                       {STATUS_META[q.attemptStatus].label}

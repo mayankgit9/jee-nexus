@@ -16,6 +16,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Line, LineChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { MathText } from '@/components/MathText'
 import { SolutionView } from '@/components/QuestionCard'
+import { DifficultyTag } from '@/components/DifficultyTag'
 import type { QuestionSolution } from '@/lib/types'
 import { SUBJECT_COLORS, api, formatDuration, navigate } from '@/lib/client'
 import { useLanguage } from '@/lib/i18n'
@@ -803,7 +804,8 @@ export function ResultScreen({ data: initialData, onBack, fresh = false }: { dat
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
                   <span className="flex flex-wrap items-center gap-1.5">
                     <span>Q{r.order + 1} · {r.question.publicId} · {r.question.chapterName}
-                      {r.question.subtopic && ` · ${displayTopicLabel(r.question.subtopic)}`} · {r.question.difficulty}</span>
+                      {r.question.subtopic && ` · ${displayTopicLabel(r.question.subtopic)}`}</span>
+                    <DifficultyTag difficulty={r.question.difficulty} />
                     {outcome === 'partial' && (
                       <Badge variant="outline" className="border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-300">partial credit</Badge>
                     )}
